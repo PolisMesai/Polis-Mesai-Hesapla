@@ -529,35 +529,42 @@
         .mchart-value { font-size: .8rem; }
       }
 
-      /* Yuvarlak (halka) grafikler: yan yana sığarsa yan yana, sığmazsa alt alta */
-      .donut-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      @media (max-width: 359px) { .donut-grid { grid-template-columns: 1fr; } }
+      /* Yuvarlak (halka) grafikler: alt alta, her biri tam genişlikte */
+      .donut-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
       .donut-panel {
         border: 1.5px solid var(--line); border-radius: 14px;
         background: var(--primary-soft); padding: 12px 10px 10px; min-width: 0;
       }
       .donut-panel h3 { margin: 0 0 4px; font-size: .92rem; text-align: center; color: var(--primary-dark); text-transform: uppercase; }
       .donut-panel .donut-sub { margin: 0 0 6px; text-align: center; font-size: .76rem; color: var(--ink-soft); line-height: 1.35; }
-      .donut-svg { display: block; width: min(150px, 100%); height: auto; margin: 0 auto; }
+      .donut-svg { display: block; width: min(190px, 62vw); height: auto; margin: 0 auto; }
       .donut-center-total { font-size: 1.05rem; font-weight: 800; fill: var(--ink); }
       .donut-center-label { font-size: .62rem; font-weight: 700; fill: var(--ink-soft); }
-      .donut-legend { margin-top: 8px; display: grid; gap: 5px; font-size: .82rem; }
+      .donut-legend { margin: 8px auto 0; max-width: 440px; display: grid; gap: 5px; font-size: .9rem; }
       .donut-legend .row { display: flex; align-items: center; gap: 7px; min-width: 0; }
       .donut-legend .dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; }
       .donut-legend .name { flex: 1 1 auto; min-width: 0; font-weight: 600; overflow-wrap: break-word; }
       .donut-legend .val { flex: 0 0 auto; font-weight: 800; white-space: nowrap; }
       .donut-note { margin-top: 10px; }
 
-      /* Renkli kategori düğmeleri: GÖREV EKLE ve TÜM GÖREVLERİN VE SAATLERİN LİSTESİ */
-      #dutyFormCard .collapse-toggle, #enteredCard .collapse-toggle {
+      /* Hangi göreve kaç kez gidildi: yatay çubuklar */
+      .count-list { max-width: 520px; margin: 4px auto 2px; display: grid; gap: 10px; }
+      .count-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .count-name { font-weight: 700; overflow-wrap: break-word; min-width: 0; }
+      .count-val { flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+      .count-track { height: 14px; margin-top: 3px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
+      .count-fill { height: 100%; min-width: 6px; border-radius: 999px; }
+      .count-empty { text-align: center; color: var(--ink-soft); font-size: .88rem; margin: 6px 0; }
+
+      /* Renkli kategori düğmesi: yalnızca GÖREV EKLE.
+         TÜM GÖREVLERİN VE SAATLERİN LİSTESİ diğer kategorilerle aynı renktedir. */
+      #dutyFormCard .collapse-toggle {
         color: #ffffff; border-radius: 12px; padding: 12px 14px;
+        background: linear-gradient(90deg, #0277bd, #039be5 55%, #00acc1);
       }
-      #dutyFormCard .collapse-toggle { background: linear-gradient(90deg, #0277bd, #039be5 55%, #00acc1); }
-      #enteredCard .collapse-toggle { background: linear-gradient(90deg, #6a1b9a, #8e24aa 55%, #3949ab); }
-      #dutyFormCard .collapse-icon, #enteredCard .collapse-icon {
+      #dutyFormCard .collapse-icon {
         background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .55); color: #ffffff;
       }
-      #enteredCard { border-color: #8e24aa; }
 
       /* Açılır kapanır bölümler (en üsttekiler hariç) */
       .collapse-toggle {
@@ -584,6 +591,8 @@
       .collapse-body[hidden] { display: none !important; }
       .plan-body { font-size: .93rem; }
       .plan-body p { margin: 6px 0; }
+      .plan-body ul { margin: 6px 0; padding-left: 20px; }
+      .plan-body li { margin: 4px 0; }
       @media (prefers-reduced-motion: reduce) {
         .collapse-icon { transition: none; }
       }
@@ -1081,29 +1090,6 @@
         </div>
       </div>
 
-      <section class="card collapsible app-only" aria-label="Görev Saatleri Grafikleri" id="donutCard">
-        <button class="collapse-toggle" type="button" aria-expanded="true" aria-controls="donutBody">
-          <span class="collapse-title">GÖREV SAATLERİ GRAFİKLERİ</span>
-          <span class="collapse-icon" aria-hidden="true">▾</span>
-        </button>
-        <div class="collapse-body" id="donutBody">
-          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri gösterilir.</p>
-          <div class="donut-grid">
-            <div class="donut-panel">
-              <h3>Hafta İçi · Hafta Sonu · Resmî Tatil</h3>
-              <p class="donut-sub">Görev saatlerinin gün türüne göre dağılımı</p>
-              <div id="donutDayType"></div>
-            </div>
-            <div class="donut-panel">
-              <h3>Gündüz · Gece</h3>
-              <p class="donut-sub">Güneşin doğuş ve batış saatlerine göre dağılım</p>
-              <div id="donutDayNight"></div>
-            </div>
-          </div>
-          <p class="hint donut-note" id="donutNote"></p>
-        </div>
-      </section>
-
       <section class="card collapsible app-only" aria-label="Görev Ekle" id="dutyFormCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="dutyFormBody">
           <span class="collapse-title">GÖREV EKLE</span>
@@ -1181,6 +1167,34 @@
           <p class="hint"><strong>Görevler bu cihazın tarayıcısında saklanır ve kendiliğinden silinmez.</strong> Sayfayı yenilesen, kapatsan veya uygulamayı kapatıp yeniden açsan bile görevlerin aynen kalır; ay değiştirmen veya bir görevin seçimini kaldırman da silmez. Bir görevi yalnızca sen silebilirsin: Sil düğmesine dokunduktan sonra beliren kırmızı <strong>"Emin misin? Silmek için tekrar dokun"</strong> düğmesine bir kez daha dokunman gerekir. Tek dokunuşla veya yanlışlıkla silme olmaz.</p>
           <div id="dutyList"></div>
           <div class="empty-note" id="dutyEmpty">Bu ay için görev yok.</div>
+        </div>
+      </section>
+
+      <section class="card collapsible app-only" aria-label="Görev Saatleri Grafikleri" id="donutCard">
+        <button class="collapse-toggle" type="button" aria-expanded="true" aria-controls="donutBody">
+          <span class="collapse-title">GÖREV SAATLERİ GRAFİKLERİ</span>
+          <span class="collapse-icon" aria-hidden="true">▾</span>
+        </button>
+        <div class="collapse-body" id="donutBody">
+          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri ve hangi göreve kaç kez gidildiği gösterilir.</p>
+          <div class="donut-grid">
+            <div class="donut-panel">
+              <h3>Hafta İçi · Hafta Sonu · Resmî Tatil</h3>
+              <p class="donut-sub">Görev saatlerinin gün türüne göre dağılımı</p>
+              <div id="donutDayType"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Gündüz · Gece</h3>
+              <p class="donut-sub">Güneşin doğuş ve batış saatlerine göre dağılım</p>
+              <div id="donutDayNight"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Hangi Göreve Kaç Kez Gidildi</h3>
+              <p class="donut-sub">Seçili ayda seçili görevlerin sayısı</p>
+              <div id="dutyCounts"></div>
+            </div>
+          </div>
+          <p class="hint donut-note" id="donutNote"></p>
         </div>
       </section>
 
@@ -2149,7 +2163,7 @@
         var note = document.getElementById("donutNote");
         if (!typeBox || !nightBox) return;
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
-        if (hint) hint.textContent = monthLabel + " ayında seçili görevlerin hesaplanan saatleri gösterilir.";
+        if (hint) hint.textContent = monthLabel + " ayında seçili görevlerin hesaplanan saatleri ve hangi göreve kaç kez gidildiği gösterilir.";
         var selected = monthDuties.filter(function (d) { return d.selected; });
         var weekday = 0, weekend = 0, holiday = 0;
         var dayH = 0, nightH = 0, excludedH = 0;
@@ -2177,6 +2191,39 @@
           { label: "Gündüz", value: dayH, color: "#f9a825" },
           { label: "Gece", value: nightH, color: "#3949ab" }
         ], monthLabel + " görev saatleri: gündüz " + fmt(dayH) + " saat, gece " + fmt(nightH) + " saat");
+
+        /* Hangi göreve kaç kez gidildi: seçili ayın seçili görevleri,
+           görev adına göre sayılır (örn. Maç 3 kez, Eylem 2 kez). */
+        var countBox = document.getElementById("dutyCounts");
+        if (countBox) {
+          var cmap = {}, corder = [];
+          selected.forEach(function (d) {
+            var key = norm(d.title).trim();
+            if (!key) return;
+            if (!cmap[key]) { cmap[key] = { title: d.title, count: 0, last: "" }; corder.push(key); }
+            cmap[key].count++;
+            if (d.date >= cmap[key].last) { cmap[key].last = d.date; cmap[key].title = d.title; }
+          });
+          var counts = corder.map(function (k) { return cmap[k]; })
+            .sort(function (a, b) {
+              return b.count - a.count || a.title.localeCompare(b.title, "tr-TR");
+            });
+          if (!counts.length) {
+            countBox.innerHTML = "<p class='count-empty'>Bu ay seçili görev yok; görev ekleyip seçtikçe burada görünür.</p>";
+          } else {
+            var palette = ["#0288d1", "#fb8c00", "#8e24aa", "#00897b", "#c2185b", "#5e35b1", "#7cb342", "#3949ab"];
+            var maxCount = counts[0].count;
+            countBox.innerHTML = "<div class='count-list'>" + counts.map(function (c, i) {
+              var pct = Math.round(c.count / maxCount * 1000) / 10;
+              return "<div class='count-row'>" +
+                "<div class='count-head'><span class='count-name'>" + esc(c.title) + "</span>" +
+                "<span class='count-val'>" + c.count + "</span></div>" +
+                "<div class='count-track' role='img' aria-label='" + esc(c.title) + " görevine " + c.count + " kez gidildi'>" +
+                "<div class='count-fill' style='width:" + pct + "%;background:" + palette[i % palette.length] + "'></div>" +
+                "</div></div>";
+            }).join("") + "</div>";
+          }
+        }
         if (note) {
           var text = "Resmî tatil hafta sonuna denk gelse de resmî tatil sayılır. Gündüz ve gece, her görev gününde Kıbrıs'a göre güneşin doğuş ve batış saatleriyle ayrılır.";
           if (excludedH > 0.001) text += " Başlangıç–bitiş saati girilmeyen " + fmt(excludedH) + " saatlik görev gündüz/gece grafiğine katılmadı.";
@@ -2294,151 +2341,200 @@
         var dt = parseDateStr(dateKey);
         return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] + " " + dt.getFullYear() + " " + DAY_NAMES[dt.getDay()];
       }
-      function dayTypeLabel(dateKey) {
-        if (holidayName(dateKey)) return "resmî tatil";
-        return isWeekend(dateKey) ? "hafta sonu" : "hafta içi";
-      }
-      function dayMultiplier(dateKey) {
-        return (isWeekend(dateKey) || holidayName(dateKey)) ? 1.5 : 1.1;
-      }
-
-      /* Kalan saatleri tamamlama önerisi: aynı ay içinde tamamlanan ve
-         ileride tamamlanacak (planlanmış) seçili görevler hesaba katılır;
-         kalan için en erken ve en az saatle tamamlama yolları, gerçek
-         tarihlerle önerilir. */
+      /* Kalan saatleri tamamlama önerisi (kısa ve öz):
+         Aynı ayda ve önceki aylarda gidilen görevlerin adı ve saatleri
+         baz alınır; ilerideki planlı görevler de hesaba katılır.
+         Öneri, kalanı en az fazla ve en az görevle kapatacak şekilde,
+         kullanıcının kendi görevlerinden seçilir. */
       function renderPlan(remaining, ym, monthDuties, target, worked) {
         var body = document.getElementById("planBody");
         if (!body) return;
-        var matchNote = "<p><strong>Maç görevleri sabittir:</strong> hafta içi oynanan maçlar <strong>3 saat</strong>, hafta sonu oynanan maçlar <strong>4,5 saat</strong> olarak hesaplanır.</p>";
         var now = new Date();
         var todayStr = dateStr(now.getFullYear(), now.getMonth() + 1, now.getDate());
-        var selected = (monthDuties || []).filter(function (d) { return d.selected; })
-          .slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
-        var completed = selected.filter(function (d) { return d.date < todayStr; });
-        var planned = selected.filter(function (d) { return d.date >= todayStr; });
-        function sumComputed(list) {
-          return list.reduce(function (sum, d) { return sum + computedHours(d); }, 0);
-        }
-        var completedH = sumComputed(completed);
-        var plannedH = sumComputed(planned);
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
-
-        var summary = "<p>" + monthLabel + " için hedef <strong>" + fmt(target) + " saat</strong>. " +
-          "Tamamlanan görevlerden <strong>" + fmt(completedH) + " saat</strong> (" + completed.length + " görev)" +
-          (planned.length
-            ? ", ileride tamamlanacak planlanmış görevlerden <strong>" + fmt(plannedH) + " saat</strong> (" + planned.length + " görev, ilki " + fmtDateLong(planned[0].date) + ") gelecek"
-            : ", ileride planlanmış görev yok") +
-          ". Toplam <strong>" + fmt(worked) + " saat</strong> oluyor.</p>";
+        var selected = (monthDuties || []).filter(function (d) { return d.selected; });
+        var planned = selected.filter(function (d) { return d.date >= todayStr; });
+        var plannedH = planned.reduce(function (sum, d) { return sum + computedHours(d); }, 0);
+        var plannedNote = planned.length
+          ? " İlerideki planlı " + planned.length + " görevin (" + fmt(plannedH) + " saat) zaten sayıldı."
+          : "";
 
         if (remaining < -0.001) {
-          body.innerHTML = summary +
-            "<p>Tamamlamana gerek yok, <strong>" + fmt(-remaining) + " saat fazla</strong> çalışmışsın. Hedef doldu.</p>" + matchNote;
+          body.innerHTML = "<p><strong>" + monthLabel + ": hedef tamamlandı, " + fmt(-remaining) +
+            " saat fazla var.</strong>" + plannedNote + "</p>";
           return;
         }
-        if (Math.abs(remaining) <= 0.001) {
-          body.innerHTML = summary + "<p>Hedef tam olarak tamamlandı, kalan saat yok.</p>" + matchNote;
+        if (remaining <= 0.001) {
+          body.innerHTML = "<p><strong>" + monthLabel + ": hedef tam tamamlandı, kalan saat yok.</strong>" +
+            plannedNote + "</p>";
           return;
         }
 
-        /* Bu ay içinde bugünden itibaren yeni görev yapılabilecek günler */
+        /* Bu ayda yeni görev yapılabilecek günler (bugünden itibaren) */
         var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
-        var upcoming = [];
+        var avail = { weekday: 0, high: 0, weekend: 0 };
         for (var dd = 1; dd <= daysInMonth; dd++) {
           var ds = dateStr(ym.y, ym.m, dd);
-          if (ds >= todayStr) upcoming.push(ds);
+          if (ds < todayStr) continue;
+          if (isWeekend(ds)) { avail.weekend++; avail.high++; }
+          else if (holidayName(ds)) { avail.high++; }
+          else { avail.weekday++; }
         }
-        if (!upcoming.length) {
-          body.innerHTML = summary +
-            "<p>Kalan: <strong>" + fmt(remaining) + " saat</strong>. Ancak bu ay içinde yeni görev yapılabilecek gün kalmadı; kalan saat bu ay kapanmaz.</p>" + matchNote;
+        if (!avail.weekday && !avail.high) {
+          body.innerHTML = "<p><strong>Kalan: " + fmt(remaining) + " saat.</strong> " + monthLabel +
+            " ayı geçtiği için bu ay içinde kapanmaz.</p>";
           return;
         }
 
-        /* Kullanıcının olağan görev süresi: seçili görevlerin ortancası.
-           Hiç görev yoksa tek görevlik hesap gösterilir. */
-        var rawList = selected.filter(function (d) { return d.hours !== null && !isMatchDuty(d.title); })
-          .map(function (d) { return d.hours; }).sort(function (a, b) { return a - b; });
-        var typicalRaw = rawList.length ? rawList[Math.floor(rawList.length / 2)] : null;
+        var html = "<p><strong>Kalan: " + fmt(remaining) + " saat.</strong>" + plannedNote + "</p>";
+        var need = remaining;
 
-        var html = summary +
-          "<p>Planlanmış görevler de sayıldıktan sonra kalan: <strong>" + fmt(remaining) + " saat</strong>. " +
-          "Bunu kapatmanın en iyi ve en erken yolları:</p>";
-
-        /* Bir günde yapılabilecek görev süresi: kullanıcının olağan
-           süresi; hiç görev yoksa 9 saat varsayılır ve bu açıkça yazılır.
-           Kalan tek güne sığmıyorsa öneri günlere bölünür; tek güne
-           24 saatten uzun görev önerilmez. */
-        var assumedRaw = typicalRaw || 9;
-        var firstDay = upcoming[0];
-        var firstRaw = remaining / dayMultiplier(firstDay);
-        var bestDay = null;
-        upcoming.forEach(function (ds) {
-          if (!bestDay && dayMultiplier(ds) === 1.5) bestDay = ds;
-        });
-        if (firstRaw <= assumedRaw + 0.001) {
-          html += "<p><strong>En erken:</strong> " + fmtDateLong(firstDay) + " (" + dayTypeLabel(firstDay) +
-            ") günü toplam <strong>" + fmt(firstRaw) + " saatlik</strong> görev yaparsan kalan o gün kapanır.</p>";
-          if (bestDay && bestDay !== firstDay && remaining / 1.5 <= assumedRaw + 0.001) {
-            html += "<p><strong>En az saatle:</strong> " + fmtDateLong(bestDay) + " (" + dayTypeLabel(bestDay) +
-              ") gününe bırakırsan <strong>" + fmt(remaining / 1.5) + " saatlik</strong> görev yeterli olur (×1,5 ile hesaplanır).</p>";
-          }
-        }
-
-        /* Olağan görev süresiyle iki takvim önerisi:
-           a) her gün bir görevle en erken bitiş
-           b) yalnızca hafta sonu / resmî tatilde görevle en az çalışma.
-           Son gün, kalanı kapatacak kadar kısaltılır. */
-        function buildSchedule(onlyHighRate) {
-          var acc = 0, entries = [], totalRaw = 0;
-          for (var i = 0; i < upcoming.length && acc < remaining - 0.001; i++) {
-            var ds2 = upcoming[i];
-            if (onlyHighRate && dayMultiplier(ds2) !== 1.5) continue;
-            var needRaw = Math.min(assumedRaw, (remaining - acc) / dayMultiplier(ds2));
-            acc += needRaw * dayMultiplier(ds2);
-            totalRaw += needRaw;
-            entries.push({ date: ds2, raw: needRaw });
-          }
-          return { entries: entries, totalRaw: totalRaw, done: acc >= remaining - 0.001 };
-        }
-        var early = buildSchedule(false);
-        var light = buildSchedule(true);
-        function entryList(entries) {
-          return entries.map(function (en) {
-            return fmtDateLong(en.date) + " (" + dayTypeLabel(en.date) + ", " + fmt(en.raw) + " saat)";
+        /* İleride olup seçili olmayan görevler: önce onları seçmek en kolayı */
+        var futureUnselected = (monthDuties || []).filter(function (d) {
+          return !d.selected && d.date >= todayStr && computedHours(d) > 0.001;
+        }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
+        if (futureUnselected.length) {
+          var fuH = futureUnselected.reduce(function (sum, d) { return sum + computedHours(d); }, 0);
+          var fuNames = futureUnselected.slice(0, 3).map(function (d) {
+            return esc(d.title) + " (" + fmtDateLong(d.date) + ", " + fmt(computedHours(d)) + " saat)";
           }).join(", ");
-        }
-        html += "<p>" + (typicalRaw
-          ? "Genelde <strong>" + fmt(typicalRaw) + " saatlik</strong> görevler yapıyorsun; buna göre:"
-          : "<strong>" + fmt(assumedRaw) + " saatlik</strong> görevler yapabildiğini varsayarsak (görev ekledikçe bu hesap senin olağan görev sürene göre güncellenir):") + "</p>";
-        if (early.done) {
-          html += "<p><strong>En erken bitiş:</strong> " + entryList(early.entries) +
-            " görevlerini yaparsan kalan <strong>" + fmtDateLong(early.entries[early.entries.length - 1].date) +
-            "</strong> günü kapanır (toplam " + fmt(early.totalRaw) + " saat çalışma).</p>";
-        }
-        if (light.done && light.entries.map(function (en) { return en.date; }).join() !==
-            early.entries.map(function (en) { return en.date; }).join()) {
-          html += "<p><strong>Daha az çalışarak:</strong> yalnızca hafta sonu ve resmî tatillerde, " + entryList(light.entries) +
-            " görevlerini yaparsan kalan <strong>" + fmtDateLong(light.entries[light.entries.length - 1].date) +
-            "</strong> günü kapanır (toplam " + fmt(light.totalRaw) + " saat çalışma).</p>";
-        }
-        if (early.done && light.done) {
-          var earlyEnd = early.entries[early.entries.length - 1].date;
-          var lightEnd = light.entries[light.entries.length - 1].date;
-          var gapDays = Math.round((parseDateStr(lightEnd) - parseDateStr(earlyEnd)) / 86400000);
-          if (light.totalRaw < early.totalRaw - 0.001 && gapDays <= 3) {
-            html += "<p><strong>Önerim:</strong> hafta sonu / resmî tatil yolunu seç; yalnızca " +
-              (gapDays > 0 ? gapDays + " gün geç" : "aynı gün") + " bitirirsin ama daha az saat çalışırsın.</p>";
-          } else if (early.totalRaw <= light.totalRaw + 0.001) {
-            html += "<p><strong>Önerim:</strong> en erken bitiş yolunu seç; hem erken hem de daha az çalışarak kapanıyor.</p>";
-          } else {
-            html += "<p><strong>Önerim:</strong> acelen varsa en erken bitiş yolunu, yoksa daha az çalışarak bitiren yolu seç.</p>";
+          if (futureUnselected.length > 3) fuNames += " ve " + (futureUnselected.length - 3) + " görev daha";
+          if (fuH >= need - 0.001) {
+            body.innerHTML = html + "<p><strong>Öneri:</strong> ilerideki " + fuNames +
+              " görevini/görevlerini seçersen kalan kapanır, yeni göreve gerek kalmaz.</p>";
+            return;
           }
-        } else if (!early.done) {
-          html += "<p>Bu ay kalan günlerde " + fmt(assumedRaw) + " saatlik görevlerle kalan kapanmıyor; daha uzun görevler veya aynı gün birden çok görev gerekir. " +
-            "Hafta sonu ve resmî tatildeki görevler ×1,5 ile sayıldığı için kalanı en hızlı onlar kapatır.</p>";
+          html += "<p>İleride seçili olmayan görevin var: " + fuNames + ". Seçersen kalan <strong>" +
+            fmt(need - fuH) + " saate</strong> düşer; üstüne:</p>";
+          need = need - fuH;
         }
 
-        html += "<p>Görevler (maç hariç) hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5 ile hesaplanır. " +
-          "Yeni görev ekledikçe bu öneri kendiliğinden güncellenir.</p>" + matchNote;
+        /* Görev profilleri: daha önce gidilen görevler (aynı ay + önceki aylar).
+           Hiç geçmiş görev yoksa ilerideki görevlerin adı/saati baz alınır. */
+        function buildProfiles(list) {
+          var map = {}, order = [];
+          list.forEach(function (d) {
+            if (d.hours === null || d.hours === undefined || !(d.hours > 0)) return;
+            var key = norm(d.title).trim();
+            if (!key) return;
+            if (!map[key]) { map[key] = { title: d.title, hours: [], count: 0, last: "" }; order.push(key); }
+            map[key].hours.push(d.hours);
+            map[key].count++;
+            if (d.date >= map[key].last) { map[key].last = d.date; map[key].title = d.title; }
+          });
+          return order.map(function (k) {
+            var p = map[k];
+            var sorted = p.hours.slice().sort(function (a, b) { return a - b; });
+            p.raw = sorted[Math.floor(sorted.length / 2)]; /* olağan süresi (ortanca) */
+            p.isMatch = isMatchDuty(p.title);
+            return p;
+          }).sort(function (a, b) { return b.count - a.count || (a.last < b.last ? 1 : -1); });
+        }
+        var past = state.duties.filter(function (d) { return d.date < todayStr; });
+        var profiles = buildProfiles(past);
+        if (!profiles.length) {
+          profiles = buildProfiles(state.duties.filter(function (d) { return d.date >= todayStr; }));
+        }
+
+        if (!profiles.length) {
+          html += "<p><strong>Öneri:</strong> hafta sonu veya resmî tatilde toplam <strong>" +
+            fmt(need / 1.5) + " saatlik</strong> görev kalanı kapatır; hafta içi olursa <strong>" +
+            fmt(need / 1.1) + " saat</strong> gerekir. Görev ekledikçe öneri, gittiğin görevlerin adı ve saatlerine göre yapılır.</p>";
+          body.innerHTML = html;
+          return;
+        }
+
+        /* Her görev için hafta içi ve hafta sonu/resmî tatil seçenekleri.
+           Maç sabittir: hafta içi 3, hafta sonu 4,5 saat. */
+        var variants = [];
+        profiles.slice(0, 6).forEach(function (p) {
+          if (p.isMatch) {
+            variants.push({ title: p.title, isMatch: true, when: "hafta içi", per: 3, cap: avail.weekday });
+            variants.push({ title: p.title, isMatch: true, when: "hafta sonu", per: 4.5, cap: avail.weekend });
+          } else {
+            variants.push({ title: p.title, isMatch: false, when: "hafta içi", per: p.raw * 1.1, cap: avail.weekday });
+            variants.push({ title: p.title, isMatch: false, when: "hafta sonu/resmî tatil", per: p.raw * 1.5, cap: avail.high });
+          }
+        });
+        variants = variants.filter(function (v) { return v.per > 0.001 && v.cap > 0; });
+
+        /* Kalanı kapatan seçenekler: tek türden tekrarlar + en çok 4 görevlik
+           karışımlar. Puan: fazla saat + görev başına küçük ceza; böylece
+           hem az fazla hem az görev tercih edilir. */
+        var candidates = [];
+        function addCandidate(items) {
+          var total = items.reduce(function (sum, v) { return sum + v.per; }, 0);
+          if (total < need - 0.001) return;
+          var usage = {};
+          for (var i = 0; i < items.length; i++) {
+            var k = items[i].title + "|" + items[i].when;
+            usage[k] = (usage[k] || 0) + 1;
+            if (usage[k] > items[i].cap) return;
+          }
+          candidates.push({
+            items: items.slice(), total: total,
+            score: (total - need) + 2 * (items.length - 1),
+            sig: items.map(function (v) { return v.title + "|" + v.when; }).sort().join(";")
+          });
+        }
+        variants.forEach(function (v) {
+          var n = Math.ceil(need / v.per - 0.001);
+          if (n >= 1 && n <= v.cap) {
+            var items = [];
+            for (var i = 0; i < n; i++) items.push(v);
+            addCandidate(items);
+          }
+        });
+        (function search(start, items, sum) {
+          if (sum >= need - 0.001) { if (items.length) addCandidate(items); return; }
+          if (items.length >= 4) return;
+          for (var i = start; i < variants.length; i++) {
+            items.push(variants[i]);
+            search(i, items, sum + variants[i].per);
+            items.pop();
+          }
+        })(0, [], 0);
+
+        if (!candidates.length) {
+          html += "<p><strong>Öneri:</strong> bu ay kalan günlerde, daha önce gittiğin görevlerle kalan kapanmıyor; " +
+            "hafta sonu/resmî tatilde toplam <strong>" + fmt(need / 1.5) +
+            " saatlik</strong> görev gerekir.</p>";
+          body.innerHTML = html;
+          return;
+        }
+        candidates.sort(function (a, b) {
+          return a.score - b.score || a.items.length - b.items.length || a.total - b.total;
+        });
+        var seen = {}, top = [];
+        candidates.forEach(function (c) {
+          if (!seen[c.sig] && top.length < 6) { seen[c.sig] = true; top.push(c); }
+        });
+        var picks = [top[0]];
+        for (var ti = 1; ti < top.length; ti++) {
+          if (top[ti].sig !== top[0].sig) { picks.push(top[ti]); break; }
+        }
+
+        function comboText(c) {
+          var groups = [], gmap = {};
+          c.items.forEach(function (v) {
+            var k = v.title + "|" + v.when;
+            if (!gmap[k]) { gmap[k] = { v: v, n: 0 }; groups.push(gmap[k]); }
+            gmap[k].n++;
+          });
+          var parts = groups.map(function (g) {
+            var label = g.v.isMatch
+              ? g.v.when + " maça git"
+              : g.v.when + " " + esc(g.v.title) + " görevine git";
+            return (g.n > 1 ? g.n + " kez " : "") + label +
+              " (" + fmt(g.v.per * g.n) + " saat)";
+          });
+          return parts.join(" + ") + " = <strong>" + fmt(c.total) + " saat</strong>, kalan kapanır.";
+        }
+
+        html += "<ul>" +
+          "<li><strong>Öneri:</strong> " + comboText(picks[0]) + "</li>" +
+          (picks[1] ? "<li><strong>Alternatif:</strong> " + comboText(picks[1]) + "</li>" : "") +
+          "</ul>";
         body.innerHTML = html;
       }
 
