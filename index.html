@@ -395,6 +395,9 @@
       .excess-progress-track { height: 14px; background: var(--excess-red-soft); border: 1px solid var(--excess-red); border-radius: 999px; overflow: hidden; margin-top: 6px; }
       .excess-progress-fill { height: 100%; width: 0%; background: linear-gradient(180deg, var(--chart-excess-1), var(--chart-excess-2)); border-radius: 999px; transition: width .35s ease; }
       .progress-sub { font-size: .85rem; color: var(--ink-soft); margin-top: 5px; }
+      /* Fazla mesai 10 saati aşınca çubuğun altında 5 saniye görünen yeşil mesaj */
+      .excess-praise { margin: 10px 0 0; color: var(--good); font-weight: 700; font-size: .95rem; line-height: 1.45; text-align: center; }
+      .excess-praise[hidden] { display: none !important; }
       .excess-banner { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--excess-red-soft); border: 1.5px solid var(--excess-red); color: var(--excess-red); font-weight: 800; text-align: center; font-size: 1rem; line-height: 1.4; }
       .excess-banner[hidden] { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .progress-fill, .excess-progress-fill { transition: none; } }
@@ -556,13 +559,15 @@
       .count-fill { height: 100%; min-width: 6px; border-radius: 999px; }
       .count-empty { text-align: center; color: var(--ink-soft); font-size: .88rem; margin: 6px 0; }
 
-      /* Renkli kategori düğmesi: yalnızca GÖREV EKLE.
-         TÜM GÖREVLERİN VE SAATLERİN LİSTESİ diğer kategorilerle aynı renktedir. */
-      #dutyFormCard .collapse-toggle {
+      /* Yeşil kategori düğmeleri: GÖREV EKLE ve
+         TÜM GÖREVLERİN VE SAATLERİN LİSTESİ, yazıları beyaz. */
+      #dutyFormCard .collapse-toggle,
+      #enteredCard .collapse-toggle {
         color: #ffffff; border-radius: 12px; padding: 12px 14px;
-        background: linear-gradient(90deg, #0277bd, #039be5 55%, #00acc1);
+        background: #15803d;
       }
-      #dutyFormCard .collapse-icon {
+      #dutyFormCard .collapse-icon,
+      #enteredCard .collapse-icon {
         background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .55); color: #ffffff;
       }
 
@@ -688,7 +693,7 @@
       }
 
       /* PDF rapor düğmesi */
-      .pdf-row { margin-top: 14px; }
+      .pdf-row { margin-top: 16px; }
       .pdf-row .btn { width: 100%; font-size: 1rem; padding: 13px 16px; }
 
       /* PDF rapor alanı: ekranda gizli, yalnızca rapor üretilirken kullanılır */
@@ -830,6 +835,58 @@
         border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 2.5rem;
       }
       input[readonly] { background: var(--primary-soft); color: var(--ink-soft); }
+
+      /* Karşılama mesajı: sabah 08.00–12.00 arasında ilk açılışta
+         bir kez "Günaydın İyi Görevler Dilerim", gece 21.00–04.00
+         arasında uygulama kapatılırken bir kez "İyi Geceler" üstte
+         belirir; 2 saniye sonra kendiliğinden silinir, dokununca da kapanır. */
+      .greeting-toast {
+        position: fixed; z-index: 900;
+        top: calc(env(safe-area-inset-top, 0px) + 14px);
+        left: 50%;
+        width: min(92vw, 420px);
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(2, 71, 110, .22);
+        padding: 14px 12px 16px 16px;
+        opacity: 0; pointer-events: none;
+        transform: translate(-50%, -14px);
+        transition: opacity .35s ease, transform .35s ease;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .greeting-toast[hidden] { display: none !important; }
+      .greeting-toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+      .greeting-icon {
+        flex: 0 0 auto;
+        width: 46px; height: 46px; border-radius: 50%;
+        background: var(--primary-soft); color: var(--primary-dark);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .greeting-icon svg { width: 26px; height: 26px; }
+      .greeting-texts { flex: 1 1 auto; min-width: 0; }
+      .greeting-main { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: var(--primary-dark); }
+      .greeting-sub { margin: 2px 0 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.35; }
+      .greeting-sub:empty { display: none; }
+      .greeting-close {
+        flex: 0 0 auto;
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
+        border: none; border-radius: 50%;
+        background: transparent; color: var(--ink-soft);
+        font-size: 1.35rem; line-height: 1; cursor: pointer;
+      }
+      /* Mesajın ne kadar süre sonra silineceğini gösteren ince çubuk */
+      .greeting-progress {
+        position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+        background: var(--accent); transform-origin: left; transform: scaleX(0);
+      }
+      .greeting-toast.show .greeting-progress { animation: greeting-countdown 2s linear forwards; }
+      @keyframes greeting-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+      @media (prefers-reduced-motion: reduce) {
+        .greeting-toast { transition: none; }
+        .greeting-toast.show .greeting-progress { animation: none; }
+      }
     </style>
     <script>
       /* Onay daha önce verilmişse kapıyı hiç gösterme (yanıp sönmeyi önler) */
@@ -862,6 +919,16 @@
         <p><strong>Resmi Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmi işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmi çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
+    </div>
+
+    <div class="greeting-toast" id="greetingToast" role="status" aria-live="polite" hidden>
+      <span class="greeting-icon" id="greetingIcon" aria-hidden="true"></span>
+      <div class="greeting-texts">
+        <p class="greeting-main" id="greetingMain"></p>
+        <p class="greeting-sub" id="greetingSub"></p>
+      </div>
+      <button class="greeting-close" id="greetingClose" type="button" aria-label="Mesajı kapat">&times;</button>
+      <span class="greeting-progress" aria-hidden="true"></span>
     </div>
 
     <div class="wrap">
@@ -932,19 +999,19 @@
                 <div class="mini-title">Aylık özet</div>
                 <div class="mini-stats">
                   <div class="mini-stat"><div class="mk">Toplam</div><div class="mv">180</div><div class="ms">saat</div></div>
-                  <div class="mini-stat"><div class="mk">%25 hedef</div><div class="mv">45</div><div class="ms">ödenecek</div></div>
+                  <div class="mini-stat"><div class="mk">%25 Mesai</div><div class="mv">45</div><div class="ms">ödenecek</div></div>
                   <div class="mini-stat"><div class="mk">Çalışılan</div><div class="mv">32,5</div><div class="ms">saat</div></div>
                   <div class="mini-stat"><div class="mk">Kalan</div><div class="mv">12,5</div><div class="ms">saat</div></div>
                 </div>
                 <div class="mini-progress">
-                  <div class="mp-head"><span>Hedefe ilerleme</span><span>%72,2</span></div>
+                  <div class="mp-head"><span>Mesaide İlerleme</span><span>%72,2</span></div>
                   <div class="mini-track"><div class="mini-fill"></div></div>
                   <div class="mini-sub">32,5 / 45 saat — kalan 12,5 saat.</div>
                 </div>
               </div>
               <div class="mini-btn">Aylık Mesai Raporunu PDF Olarak Al</div>
             </div>
-            <figcaption><strong>Aylık özetini gör</strong><span>Toplam mesai, %25 hedef, çalışılan ve kalan saat tek ekranda.</span></figcaption>
+            <figcaption><strong>Aylık özetini gör</strong><span>Toplam mesai, %25 Mesai, çalışılan ve kalan saat tek ekranda.</span></figcaption>
           </figure>
 
           <figure class="shot">
@@ -1013,7 +1080,7 @@
 
       <section class="store-card store-about store-only" aria-label="Bu uygulama hakkında">
         <h2>Bu uygulama hakkında</h2>
-        <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25 hedefini, çalışılan ve kalan saatini anında gör. Hedefi aşarsan fazla çalışman ayrıca gösterilir.</p>
+        <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25 Mesai saatini, çalışılan ve kalan saatini anında gör. Hedefi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
             <li>Görevlerini tarih, başlangıç ve bitiş saatiyle kendin ekle; çalıştığın saat otomatik hesaplanır, görevleri sonradan düzenleyebilir veya silebilirsin.</li>
@@ -1050,7 +1117,7 @@
             <div class="s">saat</div>
           </div>
           <div class="stat">
-            <div class="k">%25 hedef</div>
+            <div class="k">%25 Mesai</div>
             <div class="v" id="statTarget">—</div>
             <div class="s">ödenecek saat</div>
           </div>
@@ -1066,20 +1133,17 @@
           </div>
         </div>
         <div class="excess-banner" id="excessBanner" hidden></div>
-        <div class="progress-wrap" aria-label="Hedefe ilerleme">
-          <div class="progress-head"><span>Hedefe ilerleme</span><span class="pct" id="progressPct">%0,0</span></div>
-          <div class="progress-track" role="progressbar" aria-label="Çalışılan saatin hedefe oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-wrap" aria-label="Mesaide İlerleme">
+          <div class="progress-head"><span>Mesaide İlerleme</span><span class="pct" id="progressPct">%0,0</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Çalışılan saatin %25 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
           <div class="excess-progress" id="excessProgress" hidden>
             <div class="excess-progress-head"><span>Fazla mesai</span><span class="pct" id="excessProgressValue"></span></div>
-            <div class="excess-progress-track" role="progressbar" aria-label="Fazla mesai saatinin hedefe oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="excessProgressTrack"><div class="excess-progress-fill" id="excessProgressFill"></div></div>
+            <div class="excess-progress-track" role="progressbar" aria-label="Fazla mesai saatinin %25 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="excessProgressTrack"><div class="excess-progress-fill" id="excessProgressFill"></div></div>
           </div>
           <div class="progress-sub" id="progressSub"></div>
+          <p class="excess-praise" id="excessPraise" role="status" aria-live="polite" hidden>“Sınır tanımayan görev bilincinizin karşılığı maddi olarak ödenemez, manevi değeri ise paha biçilemez.”</p>
         </div>
         <p class="disclaimer-small">Bu uygulama resmi bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmi çizelgeler esas alınmalıdır.</p>
-        <div class="pdf-row">
-          <button class="btn" id="pdfBtn" type="button">Aylık Mesai Raporunu PDF Olarak Al</button>
-          <div class="msg" id="pdfMsg" role="status"></div>
-        </div>
       </section>
 
       <div class="backup-reminder app-only" id="backupReminder" hidden>
@@ -1214,7 +1278,7 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="monthlyBody" hidden>
-          <p class="hint">Her ay için iki ayrı çubuk vardır: mavi çubuk hedefe kadar olan normal çalışma, açık kırmızı çubuk hedefi aşan fazla çalışmadır; ince çizgi %25 hedeftir.</p>
+          <p class="hint">Her ay için iki ayrı çubuk vardır: mavi çubuk hedefe kadar olan normal çalışma, açık kırmızı çubuk hedefi aşan fazla çalışmadır; ince çizgi %25 Mesai çizgisidir.</p>
           <div id="monthlyChart" class="monthly-chart"></div>
           <div id="monthlyBreakdown"></div>
         </div>
@@ -1316,6 +1380,11 @@
           <div class="msg" id="shareMsg" role="status"></div>
         </div>
       </section>
+
+      <div class="pdf-row app-only">
+        <button class="btn" id="pdfBtn" type="button">Aylık Mesai Raporunu PDF Olarak Al</button>
+        <div class="msg" id="pdfMsg" role="status"></div>
+      </div>
 
       <footer>
         <strong>Bu uygulama PM Caner DEMİR tarafından tasarlandı.</strong>
@@ -1964,6 +2033,33 @@
         }).join(";");
       }
 
+      /* Fazla mesai 10 saati aşarsa ilerleme çubuğunun altında yeşil
+         mesaj 5 saniye görünür, sonra silinir. Aynı ayda koşul sürerken
+         her çizimde yeniden gösterilmez; o ayda koşul ortadan kalkıp
+         yeniden oluşursa veya başka bir ayda aşılırsa yeniden gösterilir. */
+      var excessPraiseTimer = null;
+      var excessPraiseShownFor = null;
+      function updateExcessPraise(ym, remaining) {
+        var el = document.getElementById("excessPraise");
+        if (!el) return;
+        var monthKey = ym.y + "-" + ym.m;
+        if (-remaining > 10.001) {
+          if (excessPraiseShownFor !== monthKey) {
+            excessPraiseShownFor = monthKey;
+            el.hidden = false;
+            if (excessPraiseTimer) clearTimeout(excessPraiseTimer);
+            excessPraiseTimer = setTimeout(function () {
+              el.hidden = true;
+              excessPraiseTimer = null;
+            }, 5000);
+          }
+        } else {
+          if (excessPraiseShownFor === monthKey) excessPraiseShownFor = null;
+          if (excessPraiseTimer) { clearTimeout(excessPraiseTimer); excessPraiseTimer = null; }
+          el.hidden = true;
+        }
+      }
+
       function render() {
         var ym = monthOf();
         var total = monthMesai(ym.y, ym.m);
@@ -2016,7 +2112,7 @@
           fillEl.classList.toggle("done", pctRaw >= 100);
         }
         /* Fazla mesai: ana çubuğun hemen altında ayrı kırmızı çubuk.
-           Çubuğun doluluğu, fazla saatin %25 hedefe oranıdır. */
+           Çubuğun doluluğu, fazla saatin %25 Mesaiye oranıdır. */
         var excessWrap = document.getElementById("excessProgress");
         var excessFill = document.getElementById("excessProgressFill");
         var excessValue = document.getElementById("excessProgressValue");
@@ -2041,6 +2137,7 @@
           if (remaining < -0.001) subEl.textContent = fmt(worked) + " saat çalışıldı, hedef " + fmt(target) + " saat — hedef tamamlandı, " + fmt(-remaining) + " saat fazla var.";
           else subEl.textContent = fmt(worked) + " saat / " + fmt(target) + " saat hedef — kalan " + fmt(Math.max(0, remaining)) + " saat.";
         }
+        updateExcessPraise(ym, remaining);
 
         var mSig = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties);
         if (sigChanged("calendar", mSig)) renderCalendar(ym, monthDuties);
@@ -2610,7 +2707,7 @@
       /* Ay ay grafik: her ay için iki ayrı yatay çubuk.
          Mavi çubuk = hedefe kadar olan normal çalışma,
          açık kırmızı çubuk = hedefi aşan fazla çalışma;
-         ince çizgi normal çubukta %25 hedefi gösterir.
+         ince çizgi normal çubukta %25 Mesaiyi gösterir.
          İki çubuk da aynı ölçeği kullanır.
          render() her görev ekleme / düzenleme / silme / seçim değişiminde
          çağrıldığı için grafik sayfayı yenilemeden anında güncellenir. */
@@ -2631,7 +2728,7 @@
         var s = "<div class='chart-legend'>" +
           "<span><i class='sw' style='background:linear-gradient(90deg,var(--chart-normal-1),var(--chart-normal-2))'></i>Normal çalışma</span>" +
           "<span><i class='sw' style='background:linear-gradient(90deg,var(--chart-excess-1),var(--chart-excess-2))'></i>Fazla çalışma</span>" +
-          "<span><i class='sw tick'></i>%25 hedef</span></div>";
+          "<span><i class='sw tick'></i>%25 Mesai</span></div>";
 
         data.forEach(function (d) {
           var normalPart = Math.min(d.worked, d.target);
@@ -2692,8 +2789,8 @@
           var excessCell = d.excess > 0.001 ? "<strong style='color:var(--excess-red)'>" + fmt(d.excess) + " saat</strong>" : "—";
           return "<tr><td>" + d.label + "</td><td class='num'>" + fmt(d.total) + " saat</td><td class='num'>" + fmt(d.target) + " saat</td><td class='num'>" + fmt(d.worked) + " saat</td><td class='num'>" + excessCell + "</td></tr>";
         }).join("");
-        box.innerHTML = "<table class='entered'><thead><tr><th>Ay</th><th class='num'>Normal mesai</th><th class='num'>%25 hedef</th><th class='num'>Çalışılan</th><th class='num'>Fazla</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-          "<p class='hint' style='margin-top:10px'>Normal mesai: hafta içi perşembe 9 saat, diğer hafta içi günler 7,5 saat; hafta sonu ve resmî tatiller hariç. Fazla, çalışılan saatin %25 hedefini aştığı miktardır; aşma yoksa — görünür.</p>";
+        box.innerHTML = "<table class='entered'><thead><tr><th>Ay</th><th class='num'>Normal mesai</th><th class='num'>%25 Mesai</th><th class='num'>Çalışılan</th><th class='num'>Fazla</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+          "<p class='hint' style='margin-top:10px'>Normal mesai: hafta içi perşembe 9 saat, diğer hafta içi günler 7,5 saat; hafta sonu ve resmî tatiller hariç. Fazla, çalışılan saatin %25 Mesai saatini aştığı miktardır; aşma yoksa — görünür.</p>";
       }
 
       function renderSuggestions() {
@@ -2926,7 +3023,7 @@
       /* Rapordaki ay ay sütun grafiği: sayfadaki grafiğin baskı sürümü.
          Renkler sabit verilir ki PDF'de aynen görünsün. Mavi = çalışılanın
          hedefe kadar olan kısmı, açık kırmızı = hedefi aşan fazla kısım,
-         kesikli çizgi = o ayın %25 hedefi. */
+         kesikli çizgi = o ayın %25 Mesaisi. */
       function buildReportChartSvg() {
         var map = {};
         state.duties.forEach(function (d) { map[d.date.slice(0, 7)] = true; });
@@ -2961,7 +3058,7 @@
         var s = "<div class='r-chart-legend'>" +
           "<span><i style='background:#0288d1'></i>Çalışılan (hedefe kadar)</span>" +
           "<span><i style='background:#e53935'></i>Fazla çalışma</span>" +
-          "<span><i class='dash'></i>%25 hedef</span></div>";
+          "<span><i class='dash'></i>%25 Mesai</span></div>";
         s += "<svg viewBox='0 0 " + width + " " + height + "' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='Aylara göre çalışılan saat sütun grafiği'>";
         s += "<defs>" +
           "<linearGradient id='rGradNormal' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#4fc3f7'/><stop offset='1' stop-color='#0288d1'/></linearGradient>" +
@@ -3041,13 +3138,13 @@
           "<h2>Özet</h2>" +
           "<div class='summary-grid'>" +
             "<div class='sum-cell'><div class='k'>Toplam normal mesai</div><div class='v'>" + fmt(total) + " saat</div></div>" +
-            "<div class='sum-cell'><div class='k'>%25 hedef</div><div class='v'>" + fmt(target) + " saat</div></div>" +
+            "<div class='sum-cell'><div class='k'>%25 Mesai</div><div class='v'>" + fmt(target) + " saat</div></div>" +
             "<div class='sum-cell'><div class='k'>Çalışılan</div><div class='v'>" + fmt(worked) + " saat</div></div>" +
             "<div class='sum-cell'><div class='k'>Kalan</div><div class='v'>" + fmt(Math.max(0, remaining)) + " saat</div></div>" +
           "</div>" +
           (remaining < -0.001 ? "<p style='color:#e53935'><strong>" + fmt(-remaining) + " saat fazla</strong> çalışıldı; hedef tamamlandı.</p>" : "") +
           "<div class='r-progress'>" +
-            "<div class='r-progress-head'><span class='l'>Hedefe ilerleme</span><span class='r'>%" + fmtPct(pctRaw) + "</span></div>" +
+            "<div class='r-progress-head'><span class='l'>Mesaide İlerleme</span><span class='r'>%" + fmtPct(pctRaw) + "</span></div>" +
             "<div class='r-progress-track'><div class='r-progress-fill' style='width:" + rNormalPct + "%;background:" + (pctRaw >= 100 ? "#1b7a43" : "#0277bd") + "'></div></div>" +
             (rHasExcess
               ? "<div class='r-excess-head'><span class='l'>Fazla mesai</span><span class='r'>" + fmt(-remaining) + " saat</span></div>" +
@@ -3524,7 +3621,7 @@
             h2("Özet");
             var sumData = [
               ["TOPLAM NORMAL MESAİ", fmt(total) + " saat"],
-              ["%25 HEDEF", fmt(target) + " saat"],
+              ["%25 MESAİ", fmt(target) + " saat"],
               ["ÇALIŞILAN", fmt(worked) + " saat"],
               ["KALAN", fmt(Math.max(0, remaining)) + " saat"]
             ];
@@ -3544,7 +3641,7 @@
             }
 
             ctx.fillStyle = "#01579b"; ctx.font = reportFont(700, 11.5); ctx.textAlign = "left";
-            ctx.fillText("Hedefe ilerleme", MX, y + 12);
+            ctx.fillText("Mesaide İlerleme", MX, y + 12);
             ctx.font = reportFont(800, 13); ctx.textAlign = "right";
             ctx.fillText("%" + fmtPct(pctRaw), MX + CW, y + 12);
             y += 18;
@@ -4117,6 +4214,177 @@
             if (aboutToggleText) aboutToggleText.textContent = willShow ? "Daha az göster" : "Devamını oku";
           });
         }
+      })();
+    </script>
+    <script>
+      "use strict";
+
+      /* ---------- Karşılama mesajı ----------
+         Yalnızca iki mesaj vardır ve her biri sadece 1 kez görünür:
+         1) Gündüz 08.00–12.00 arasında uygulama ilk açıldığında
+            "Günaydın İyi Görevler Dilerim" (günde bir kez).
+         2) Akşam 21.00–04.00 arasında uygulama kapatılırken
+            "İyi Geceler" (o gece bir kez).
+         İki mesaj da 2 saniye sonra kendiliğinden silinir;
+         dokununca hemen kapanır.
+         Telefonlar kapanma anında ekrana yeni mesaj çizilmesine izin
+         vermediği için gece mesajı kapatılırken ekrana hazırlanır;
+         uygulama yeniden öne geldiğinde (veya yeniden açıldığında)
+         2 saniye görünür, sonra silinir.
+         Mesaj yalnızca yüklü uygulamada görünür, tanıtım
+         sayfasında görünmez. */
+      (function setupGreeting() {
+        var toast = document.getElementById("greetingToast");
+        if (!toast) return;
+        if (!document.documentElement.classList.contains("standalone-app")) return;
+
+        var iconEl = document.getElementById("greetingIcon");
+        var mainEl = document.getElementById("greetingMain");
+        var subEl = document.getElementById("greetingSub");
+        var closeBtn = document.getElementById("greetingClose");
+
+        var SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg>';
+        var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';
+
+        var MORNING_KEY = "mesai-hesabi-gunaydin-gosterildi-v1";
+        var NIGHT_KEY = "mesai-hesabi-iyi-geceler-gosterildi-v1";
+        var NIGHT_PENDING_KEY = "mesai-hesabi-iyi-geceler-bekliyor-v1";
+        var SHOW_MS = 2000;
+
+        function storageGet(key) {
+          try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function storageSet(key, value) {
+          try { localStorage.setItem(key, value); } catch (e) {}
+        }
+        function storageRemove(key) {
+          try { localStorage.removeItem(key); } catch (e) {}
+        }
+
+        function dateKey(d) {
+          var m = d.getMonth() + 1;
+          var day = d.getDate();
+          return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+        }
+
+        /* 21.00–04.00 arası tek gece sayılır: gece yarısından sonra
+           kapanış da bir önceki akşam başlayan geceye yazılır. */
+        function nightKeyFor(d) {
+          var h = d.getHours();
+          if (h >= 21) return dateKey(d);
+          if (h < 4) {
+            var prev = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+            return dateKey(prev);
+          }
+          return null;
+        }
+
+        var hideTimer = null;
+        var removeTimer = null;
+
+        function dismiss() {
+          if (hideTimer) { window.clearTimeout(hideTimer); hideTimer = null; }
+          toast.classList.remove("show");
+          if (removeTimer) window.clearTimeout(removeTimer);
+          removeTimer = window.setTimeout(function () { toast.hidden = true; }, 400);
+        }
+
+        function showMessage(text, icon, onShown) {
+          if (document.visibilityState === "hidden") return;
+          /* Bilgilendirme kapısı açıkken mesaj onun arkasında
+             kaybolmasın; onay verilince gösterilir. */
+          var gate = document.getElementById("disclaimerGate");
+          if (gate && !gate.hidden) {
+            var accept = document.getElementById("gateAcceptBtn");
+            if (accept) {
+              accept.addEventListener("click", function () {
+                window.setTimeout(function () { showMessage(text, icon, onShown); }, 350);
+              }, { once: true });
+            }
+            return;
+          }
+          iconEl.innerHTML = icon;
+          mainEl.textContent = text;
+          subEl.textContent = "";
+          if (removeTimer) { window.clearTimeout(removeTimer); removeTimer = null; }
+          toast.hidden = false;
+          /* İlerleme çubuğu animasyonu her gösterimde baştan başlasın */
+          toast.classList.remove("show");
+          void toast.offsetWidth;
+          toast.classList.add("show");
+          if (onShown) onShown();
+          if (hideTimer) window.clearTimeout(hideTimer);
+          hideTimer = window.setTimeout(dismiss, SHOW_MS);
+        }
+
+        toast.addEventListener("click", dismiss);
+        if (closeBtn) closeBtn.addEventListener("click", dismiss);
+
+        /* Gündüz 08.00–12.00: o gün ilk açılışta sadece 1 kez */
+        function maybeShowMorning() {
+          var now = new Date();
+          var h = now.getHours();
+          if (h < 8 || h >= 12) return;
+          if (document.visibilityState === "hidden") return;
+          var today = dateKey(now);
+          if (storageGet(MORNING_KEY) === today) return;
+          showMessage("Günaydın İyi Görevler Dilerim", SUN, function () {
+            storageSet(MORNING_KEY, today);
+          });
+        }
+
+        /* Kapatılırken hazırlanan gece mesajı: uygulama yeniden öne
+           gelince ya da yeniden açılınca 2 saniye görünür, silinir. */
+        function maybeShowPendingNight() {
+          var pending = storageGet(NIGHT_PENDING_KEY);
+          if (!pending) return false;
+          var currentNight = nightKeyFor(new Date());
+          if (!currentNight || pending !== currentNight) {
+            /* Gece geçtiyse bekleyen mesaj gösterilmez */
+            storageRemove(NIGHT_PENDING_KEY);
+            return false;
+          }
+          if (document.visibilityState === "hidden") return false;
+          showMessage("İyi Geceler", MOON, function () {
+            storageSet(NIGHT_KEY, pending);
+            storageRemove(NIGHT_PENDING_KEY);
+          });
+          return true;
+        }
+
+        /* Akşam 21.00–04.00 arasında kapatılırken sadece 1 kez:
+           mesaj ekrana hazırlanır, dönüşte 2 saniye okunup silinir. */
+        function prepareNightFarewell() {
+          var night = nightKeyFor(new Date());
+          if (!night) { dismiss(); return; }
+          if (storageGet(NIGHT_KEY) === night) { dismiss(); return; }
+          storageSet(NIGHT_PENDING_KEY, night);
+          iconEl.innerHTML = MOON;
+          mainEl.textContent = "İyi Geceler";
+          subEl.textContent = "";
+          if (hideTimer) { window.clearTimeout(hideTimer); hideTimer = null; }
+          if (removeTimer) { window.clearTimeout(removeTimer); removeTimer = null; }
+          toast.hidden = false;
+          toast.classList.add("show");
+        }
+
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "hidden") {
+            prepareNightFarewell();
+          } else if (document.visibilityState === "visible") {
+            if (!maybeShowPendingNight()) {
+              dismiss();
+              maybeShowMorning();
+            }
+          }
+        });
+        window.addEventListener("pagehide", prepareNightFarewell);
+
+        /* İlk açılış: bekleyen gece mesajı varsa o, yoksa
+           08.00–12.00 arasındaysa günaydın mesajı gösterilir. */
+        window.setTimeout(function () {
+          if (!maybeShowPendingNight()) maybeShowMorning();
+        }, 600);
       })();
     </script>
   </body>
