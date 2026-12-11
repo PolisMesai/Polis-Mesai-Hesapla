@@ -389,10 +389,26 @@
       .progress-fill { height: 100%; width: 0%; flex: 0 0 auto; background: var(--primary); border-radius: 999px; transition: width .35s ease; }
       .progress-fill.done { background: var(--good); }
       .progress-sub { font-size: .85rem; color: var(--ink-soft); margin-top: 5px; }
-      /* Fazla mesai 10 saati aşınca çubuğun altında 5 saniye görünen yeşil mesaj */
+      /* Fazla çalışılan saat: ilerleme çubuğunun altında, aynı ölçekle
+         (%25 Mesai saatine oranla) ilerleyen kırmızı çubuk.
+         Fazla yoksa hiç görünmez. */
+      .excess-progress { margin-top: 12px; }
+      .excess-progress[hidden] { display: none !important; }
+      .excess-progress-head { font-weight: 700; font-size: .9rem; color: var(--danger); }
+      .excess-track { position: relative; height: 26px; background: var(--excess-red-soft); border: 1px solid var(--chart-excess-1); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+      .excess-fill { position: absolute; left: 0; top: 0; height: 100%; width: 0%; background: linear-gradient(90deg, var(--chart-excess-1), var(--chart-excess-2)); border-radius: 999px; transition: width .35s ease; }
+      /* Kaç saat fazla çalışıldığı çubuğun içinde, ortada yazılı görünür */
+      .excess-bar-label {
+        position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        padding: 1px 10px; border-radius: 999px; white-space: nowrap;
+        background: rgba(255, 255, 255, .94); color: #b3261e;
+        box-shadow: 0 0 0 1px rgba(179, 38, 30, .3);
+        font-size: .82rem; font-weight: 800; line-height: 1.4; pointer-events: none;
+      }
+      /* Fazla mesai 10 saati aşınca çubuğun altında 15 saniye görünen yeşil mesaj */
       .excess-praise { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--good-soft); color: var(--good); font-weight: 700; font-size: 1rem; line-height: 1.45; text-align: center; }
       .excess-praise[hidden] { display: none !important; }
-      @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .progress-fill, .excess-fill { transition: none; } }
 
       /* Takvim */
       .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 4px; }
@@ -826,10 +842,10 @@
       /* Karşılama mesajı: sabah 08.00–12.00 arasında ilk açılışta
          bir kez "Günaydın İyi Görevler Dilerim", gece 21.00–04.00
          arasında uygulama kapatılırken bir kez "İyi Geceler" üstte
-         belirir; ekranda gerçekten göründükten sonra 2 saniye durup
+         belirir; ekranda gerçekten göründükten sonra 15 saniye durup
          kendiliğinden silinir, dokununca da kapanır. Süre dolmadan
          uygulama arka plana alınırsa mesaj gösterilmiş sayılmaz;
-         dönüşte aynı sabah/gece içinde yeniden 2 saniye gösterilir. */
+         dönüşte aynı sabah/gece içinde yeniden 15 saniye gösterilir. */
       .greeting-toast {
         position: fixed; z-index: 900;
         top: calc(env(safe-area-inset-top, 0px) + 14px);
@@ -871,7 +887,7 @@
         position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
         background: var(--accent); transform-origin: left; transform: scaleX(0);
       }
-      .greeting-toast.counting .greeting-progress { animation: greeting-countdown 2s linear forwards; }
+      .greeting-toast.counting .greeting-progress { animation: greeting-countdown 15s linear forwards; }
       @keyframes greeting-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
       @media (prefers-reduced-motion: reduce) {
         .greeting-toast { transition: none; }
@@ -1125,6 +1141,10 @@
         <div class="progress-wrap" aria-label="Mesaide İlerleme">
           <div class="progress-head"><span>Mesaide İlerleme</span><span class="pct" id="progressPct">%0,0</span></div>
           <div class="progress-track" role="progressbar" aria-label="Ödenecek saatin %25 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="excess-progress" id="excessProgress" hidden>
+            <div class="excess-progress-head">Fazla mesai</div>
+            <div class="excess-track" role="progressbar" aria-label="Fazla çalışılan saatin %25 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="excessTrack"><div class="excess-fill" id="excessFill"></div><span class="excess-bar-label" id="excessHours">0 saat fazla</span></div>
+          </div>
           <div class="progress-sub" id="progressSub"></div>
           <p class="excess-praise" id="excessPraise" role="status" aria-live="polite" hidden>“Sınır tanımayan görev bilincinizin karşılığı maddi olarak ödenemez, manevi değeri ise paha biçilemez.”</p>
         </div>
@@ -2019,10 +2039,10 @@
       }
 
       /* Fazla mesai 10 saati aşarsa ilerleme çubuğunun altında yeşil
-         mesaj 5 saniye görünür, sonra silinir. Aynı ayda koşul sürerken
+         mesaj 15 saniye görünür, sonra silinir. Aynı ayda koşul sürerken
          her çizimde yeniden gösterilmez; o ayda koşul ortadan kalkıp
          yeniden oluşursa veya başka bir ayda aşılırsa yeniden gösterilir.
-         5 saniyelik süre, mesajın yeri ekranda gerçekten görünür olunca
+         15 saniyelik süre, mesajın yeri ekranda gerçekten görünür olunca
          başlar: uygulama açıldığında çubuk ekranın altında kalıyorsa
          mesaj, kullanıcı çubuğa kaydırana kadar bekler; böylece süre
          mesaj görülmeden dolmaz. Bilgilendirme kapısı açıkken veya
@@ -2050,7 +2070,7 @@
         excessPraiseTimer = setTimeout(function () {
           el.hidden = true;
           excessPraiseTimer = null;
-        }, 5000);
+        }, 15000);
       }
       function watchExcessPraiseArea() {
         if (excessPraiseObserver || !("IntersectionObserver" in window)) return;
@@ -2068,7 +2088,7 @@
       }
       /* Uygulama mesaj görünürken arka plana alınırsa (veya bildirim
          perdesi gibi bir ekran üstünü kapatırsa) süre boşa akmaz;
-         öne dönülünce mesaj yeniden 5 saniye gösterilir. */
+         öne dönülünce mesaj yeniden 15 saniye gösterilir. */
       function pauseExcessPraise() {
         var el = document.getElementById("excessPraise");
         if (excessPraiseTimer && excessPraiseShownFor) {
@@ -2154,6 +2174,34 @@
         if (subEl) {
           if (remaining < -0.001) subEl.textContent = "Ödenecek " + fmt(target) + " saat tamamlandı.";
           else subEl.textContent = fmt(worked) + " saat / " + fmt(target) + " saat hedef — kalan " + fmt(Math.max(0, remaining)) + " saat.";
+        }
+
+        /* Fazla çalışılan saat, ilerleme çubuğunun altında kırmızı
+           çubukla gösterilir. Ölçek üstteki çubukla aynıdır: çubuğun
+           tamamı %25 Mesai saati kadardır, fazla saat arttıkça kırmızı
+           kısım ilerler; fazla, %25 Mesaiyi de aşarsa çubuk dolu kalır,
+           saat yazısı gerçek fazlayı göstermeye devam eder.
+           Fazla yoksa kırmızı çubuk görünmez. */
+        var excess = Math.max(0, worked - target);
+        var excessWrap = document.getElementById("excessProgress");
+        var excessFill = document.getElementById("excessFill");
+        var excessHours = document.getElementById("excessHours");
+        var excessTrack = document.getElementById("excessTrack");
+        if (excessWrap) {
+          if (excess > 0.001) {
+            var excessPct = target > 0 ? Math.min(100, excess / target * 100) : 100;
+            excessWrap.hidden = false;
+            if (excessFill) excessFill.style.width = excessPct + "%";
+            if (excessHours) excessHours.textContent = fmt(excess) + " saat fazla";
+            if (excessTrack) {
+              excessTrack.setAttribute("aria-valuenow", String(Math.round(excessPct * 10) / 10));
+              excessTrack.setAttribute("aria-valuetext", fmt(excess) + " saat fazla");
+            }
+          } else {
+            excessWrap.hidden = true;
+            if (excessFill) excessFill.style.width = "0%";
+            if (excessTrack) excessTrack.setAttribute("aria-valuenow", "0");
+          }
         }
         updateExcessPraise(ym, remaining);
 
@@ -4055,7 +4103,9 @@
           setMsg("");
           var shown;
           try {
-            shown = deferred.prompt();
+            /* Tarayıcının uygulama yükleme penceresi açılır;
+               bu, sayfa içi bir iletişim kutusu değildir. */
+            shown = deferred["prompt"]();
           } catch (err) {
             showHelp();
             return;
@@ -4208,16 +4258,16 @@
             "Günaydın İyi Görevler Dilerim" (günde bir kez).
          2) Akşam 21.00–04.00 arasında uygulama kapatılırken
             "İyi Geceler" (o gece bir kez).
-         İki mesaj da ekranda gerçekten göründükten sonra 2 saniye
+         İki mesaj da ekranda gerçekten göründükten sonra 15 saniye
          durup kendiliğinden silinir; dokununca hemen kapanır.
          Süre dolmadan uygulama arka plana alınırsa mesaj gösterilmiş
          sayılmaz; dönüşte aynı sabah/gece içinde yeniden tam
-         2 saniye gösterilir. Bilgilendirme kapısı açıkken de süre
+         15 saniye gösterilir. Bilgilendirme kapısı açıkken de süre
          başlamaz, mesaj onaydan sonra gösterilir.
          Telefonlar kapanma anında ekrana yeni mesaj çizilmesine izin
          vermediği için gece mesajı kapatılırken ekrana hazırlanır;
          uygulama yeniden öne geldiğinde (veya yeniden açıldığında)
-         2 saniye görünür, sonra silinir.
+         15 saniye görünür, sonra silinir.
          Mesaj yalnızca yüklü uygulamada görünür, tanıtım
          sayfasında görünmez. */
       (function setupGreeting() {
@@ -4236,7 +4286,7 @@
         var MORNING_KEY = "mesai-hesabi-gunaydin-gosterildi-v1";
         var NIGHT_KEY = "mesai-hesabi-iyi-geceler-gosterildi-v1";
         var NIGHT_PENDING_KEY = "mesai-hesabi-iyi-geceler-bekliyor-v1";
-        var SHOW_MS = 2000;
+        var SHOW_MS = 15000;
 
         function storageGet(key) {
           try { return localStorage.getItem(key); } catch (e) { return null; }
@@ -4295,7 +4345,7 @@
           toast.classList.remove("counting");
           toast.hidden = true;
         }
-        /* Mesaj ancak tam 2 saniye görünürse veya kullanıcı dokunup
+        /* Mesaj ancak tam 15 saniye görünürse veya kullanıcı dokunup
            kapatırsa "gösterildi" sayılır. */
         function completeActiveMessage() {
           if (!activeMessage) return;
@@ -4305,7 +4355,7 @@
           if (onComplete) onComplete();
         }
         /* Süre dolmadan arka plana geçiş: mesaj gösterilmiş sayılmaz,
-           dönüşte yeniden tam 2 saniye gösterilir. */
+           dönüşte yeniden tam 15 saniye gösterilir. */
         function interruptActiveMessage() {
           if (!activeMessage) return false;
           activeMessage = null;
@@ -4384,7 +4434,7 @@
           toast.classList.remove("counting");
           void toast.offsetWidth;
           toast.classList.add("show");
-          /* 2 saniyelik süre, mesaj ekrana gerçekten çizildikten
+          /* 15 saniyelik süre, mesaj ekrana gerçekten çizildikten
              sonra başlar; ilerleme çubuğu da aynı anda başlar. */
           var shownMessage = msg;
           function startCountdown() {
@@ -4430,7 +4480,7 @@
         }
 
         /* Kapatılırken hazırlanan gece mesajı: uygulama yeniden öne
-           gelince ya da yeniden açılınca 2 saniye görünür, silinir.
+           gelince ya da yeniden açılınca 15 saniye görünür, silinir.
            Bekleyen kayıt, mesaj tam gösterilene kadar silinmez;
            yarıda arka plana geçilirse dönüşte yeniden gösterilir. */
         function maybeShowPendingNight() {
@@ -4458,7 +4508,7 @@
         }
 
         /* Akşam 21.00–04.00 arasında kapatılırken sadece 1 kez:
-           mesaj ekrana hazırlanır, dönüşte 2 saniye okunup silinir. */
+           mesaj ekrana hazırlanır, dönüşte 15 saniye okunup silinir. */
         function prepareNightFarewell() {
           interruptActiveMessage();
           var night = nightKeyFor(new Date());
