@@ -266,6 +266,38 @@
         50% { transform: translateY(7px); }
       }
       @media (prefers-reduced-motion: reduce) { .share-arrow { animation: none; } }
+      /* iPhone'da "Uygulamayı İndir" düğmesine basınca çıkan alt
+         bilgilendirme: Safari'nin Paylaş düğmesi ekranın altında
+         olduğu için kutu onun hemen üstünde durur, ok tam orayı
+         gösterir. Düğme Paylaş ekranını kendisi açamaz: sayfanın
+         açtığı paylaş ekranında Apple "Ana Ekrana Ekle" yazısını
+         göstermez; o yazı yalnızca Safari'nin kendi Paylaş
+         düğmesinde çıkar. Bu yüzden iki dokunuşun ikincisi
+         Safari'nin Paylaş düğmesidir, kutu onu işaret eder. */
+      .share-guide {
+        position: fixed; left: 12px; right: 12px;
+        bottom: calc(78px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        z-index: 950;
+        max-width: 520px; margin: 0 auto;
+        background: var(--card); color: var(--ink);
+        border: 2px solid var(--store-green); border-radius: 18px;
+        padding: 14px 16px 10px; text-align: center;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+      }
+      .share-guide[hidden] { display: none !important; }
+      .share-guide .sg-title { font-size: 1.12rem; font-weight: 900; line-height: 1.3; }
+      .share-guide .sg-steps { margin-top: 6px; font-size: 1rem; line-height: 1.45; }
+      .share-guide .sg-arrow {
+        font-size: 2.4rem; line-height: 1.05; font-weight: 900;
+        color: var(--store-green); margin-top: 2px;
+        animation: share-bounce 1.1s ease-in-out infinite;
+      }
+      .share-guide .sg-close {
+        margin-top: 4px; padding: 8px 18px; border: none; border-radius: 999px;
+        background: var(--primary-soft); color: var(--ink);
+        font: inherit; font-weight: 700; cursor: pointer;
+      }
+      @media (prefers-reduced-motion: reduce) { .share-guide .sg-arrow { animation: none; } }
 
       /* Açıklama bölümü başlığı */
       .store-card h2 { margin: 0; font-size: 1.12rem; color: var(--ink); }
@@ -1075,6 +1107,12 @@
             <p id="installHelpDone">Yükledikten sonra uygulamayı ana ekrandaki amblem simgesinden aç; hesaplayıcı orada tarayıcı görünmeden tam ekran açılır.</p>
           </div>
           <div class="msg install-msg" id="installMsg" role="status"></div>
+          <div class="share-guide" id="shareGuide" role="dialog" aria-label="Ana ekrana ekleme adımları" hidden>
+            <div class="sg-title">Şimdi alttaki Paylaş düğmesine bas</div>
+            <div class="sg-steps">Açılan ekranda <strong>Ana Ekrana Ekle</strong> yazısına bas, sonra sağ üstteki <strong>Ekle</strong> yazısına bas. Bitti!</div>
+            <div class="sg-arrow" aria-hidden="true">&#8595;</div>
+            <button class="sg-close" id="shareGuideClose" type="button">Anladım, kapat</button>
+          </div>
         </div>
       </header>
 
@@ -4093,12 +4131,18 @@
             de, target="_blank" bağlantısı da uygulama içi tarayıcılarda
             (WhatsApp, Muse önizlemesi vb.) açılamayıp boş beyaz sayfa
             gösteriyor; ikisi de denendi, ikisi de beyaz sayfa verdi.
-         3) iPhone, Safari değil (WhatsApp vb.): düğme "Safari'de Aç"
-            olur; link kendiliğinden kopyalanır, Safari açılır,
+         3) iPhone, Safari değil (WhatsApp vb.): düğme "Uygulamayı
+            İndir" olur; link kendiliğinden kopyalanır, Safari açılır,
             açılmazsa evrensel yedek (Safari'ye yapıştır) gösterilir.
-         4) iPhone Safari: Apple otomatik yükleme penceresi vermez;
-            3 büyük adım (Paylaş > Ana Ekrana Ekle > Ekle) sayfa
-            açılır açılmaz görünür.
+         4) iPhone Safari: düğme "Uygulamayı İndir" olur. Apple
+            otomatik yükleme penceresi vermez; düğme Paylaş ekranını
+            da kendisi açamaz, çünkü sayfanın açtığı paylaş ekranında
+            (navigator.share) "Ana Ekrana Ekle" yazısı çıkmaz, o yazı
+            yalnızca Safari'nin kendi Paylaş düğmesinde vardır.
+            Düğmeye basınca ekranın altında, Safari'nin alttaki
+            Paylaş düğmesini okla gösteren bilgilendirme çıkar;
+            kişi Paylaş > Ana Ekrana Ekle > Ekle der. 3 büyük adım
+            ayrıca sayfa açılır açılmaz görünür.
          Uygulama zaten yüklü (standalone) açılmışsa düğme gizlidir. */
       (function setupInstallButton() {
         var area = document.getElementById("installArea");
@@ -4133,7 +4177,7 @@
         /* Gerçek Safari mi, WhatsApp vb. uygulama içi tarayıcı mı?
            Uygulama içi tarayıcının kimliğinde "Safari/" yazısı olmaz;
            Chrome/Firefox iOS sürümlerinde de kendi işaretleri vardır.
-           Safari'de değilsek düğme "Safari'de Aç" olur: linki
+           Safari'de değilsek düğme "Uygulamayı İndir" olur: linki
            kendiliğinden kopyalar ve Safari'yi açmayı dener. */
         var isIosSafari = isIos && /safari\//i.test(ua) && !isInApp &&
           !/crios\/|fxios\/|edgios\/|opios\/|duckduckgo|yabrowser/i.test(ua);
@@ -4162,18 +4206,33 @@
         var safariFallback = document.getElementById("safariFallback");
         var safariFallbackTitle = document.getElementById("safariFallbackTitle");
         var shareArrow = document.getElementById("shareArrow");
+        var shareGuide = document.getElementById("shareGuide");
+        var shareGuideClose = document.getElementById("shareGuideClose");
+        var shareGuideTimer = null;
+        function hideShareGuide() {
+          if (shareGuide) shareGuide.hidden = true;
+          if (shareGuideTimer) { window.clearTimeout(shareGuideTimer); shareGuideTimer = null; }
+        }
+        function showShareGuide() {
+          if (!shareGuide) return;
+          shareGuide.hidden = false;
+          if (shareGuideTimer) window.clearTimeout(shareGuideTimer);
+          /* Bilgilendirme 15 saniye durur, sonra kendiliğinden kapanır */
+          shareGuideTimer = window.setTimeout(hideShareGuide, 15000);
+        }
+        if (shareGuideClose) shareGuideClose.addEventListener("click", hideShareGuide);
         var installHelpDone = document.getElementById("installHelpDone");
         if (isIos && installHelpDone) installHelpDone.hidden = true;
         if (isIosNonSafari) {
           /* WhatsApp vb. içinden gelen iPhone kullanıcısı: tek dokunuş.
              Düğme linki kendiliğinden kopyalar, Safari'yi açmayı
              dener ve ne yapılacağını hemen altında gösterir. */
-          if (btnText) btnText.textContent = "Safari'de Aç";
-          if (hint) hint.innerHTML = "Bu düğmeye bas: link <strong>kendiliğinden kopyalanır</strong> ve <strong>Safari açılır</strong>. Safari'de 3 dokunuşla uygulamayı ana ekrana eklersin; adımlar düğmenin altında.";
+          if (btnText) btnText.textContent = "Uygulamayı İndir";
+          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas: önce <strong>Safari açılır</strong> (link kendiliğinden kopyalanır). Safari'de alttaki <strong>Paylaş</strong> düğmesine basıp <strong>Ana Ekrana Ekle</strong> dersin; adımlar düğmenin altında.";
           if (copyLinkBtn) copyLinkBtn.textContent = "Linki Tekrar Kopyala";
         } else if (isIosSafari) {
-          if (btnText) btnText.textContent = "Ana Ekrana Ekle";
-          if (hint) hint.innerHTML = "Safari'desin, gerisi <strong>3 dokunuş</strong>: alttaki <strong>Paylaş</strong> düğmesine bas, <strong>Ana Ekrana Ekle</strong> de, <strong>Ekle</strong> de. Adımlar hemen aşağıda.";
+          if (btnText) btnText.textContent = "Uygulamayı İndir";
+          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas; ekranın altında ne yapacağın çıkar. Gerisi <strong>3 dokunuş</strong>: alttaki <strong>Paylaş</strong> düğmesine bas, <strong>Ana Ekrana Ekle</strong> de, <strong>Ekle</strong> de.";
           if (shareArrow) shareArrow.hidden = false;
         } else if (isSamsungBrowser && hint) {
           hint.innerHTML = "<strong>Uygulamayı Yükle</strong> düğmesine bas; yükleme penceresi açılır, <strong>Yükle</strong> de. Pencere açılmazsa alttaki <strong>☰</strong> menüsünden <strong>Sayfayı ekle &gt; Ana ekran</strong> yazısını seç ya da sayfayı <strong>Chrome</strong>'da açıp düğmeye orada bas. Yüklenince hesaplayıcı ana ekrandaki amblem simgesinden, tarayıcı görünmeden tam ekran açılır.";
@@ -4303,7 +4362,7 @@
         }
         if (copyLinkBtn) copyLinkBtn.addEventListener("click", function () { copyInstallLink(); });
 
-        /* ---------- Safari'de Aç: her iPhone'da aynı kısa yol ----------
+        /* ---------- iPhone İndir: her iPhone'da aynı kısa yol ----------
            WhatsApp vb. uygulama içinden gelen kişi tek düğmeye basar:
            1) Link kendiliğinden kopyalanır (her telefonda çalışır).
            2) Safari'yi doğrudan açmak denenir (x-safari-https).
@@ -4379,7 +4438,7 @@
             openNativePrompt(window.__deferredInstallPrompt);
             return;
           }
-          /* 2) iPhone ama Safari değil (WhatsApp vb.): Safari'de Aç.
+          /* 2) iPhone ama Safari değil (WhatsApp vb.): İndir düğmesi Safari'yi açar.
                 Link kendiliğinden kopyalanır, Safari açılır; açılmazsa
                 evrensel yedek (Safari'ye yapıştır) ekranda durur.
                 Gömülü önizlemede sayfa geçişi deneme, adımları göster. */
@@ -4387,13 +4446,16 @@
             openInSafari();
             return;
           }
-          /* 3) iPhone Safari: adımlar zaten açık; düğme oraya götürür */
+          /* 3) iPhone Safari: "Uygulamayı İndir" düğmesi Paylaş
+                ekranını kendisi açamaz (sayfanın açtığı paylaş
+                ekranında "Ana Ekrana Ekle" çıkmaz); onun yerine
+                ekranın altında Safari'nin alttaki Paylaş düğmesini
+                okla gösteren bilgilendirme çıkar. Kişi Paylaş'a
+                basar, açılan ekranda Ana Ekrana Ekle > Ekle der. */
           if (isIosSafari) {
             showHelp();
-            setMsg("Alttaki Paylaş düğmesine bas, Ana Ekrana Ekle de, Ekle de. Bitti!", true);
-            if (help.scrollIntoView) {
-              try { help.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (err) {}
-            }
+            showShareGuide();
+            setMsg("Şimdi alttaki Paylaş düğmesine bas, Ana Ekrana Ekle de, Ekle de. Bitti!", true);
             return;
           }
           /* 4) WhatsApp vb. uygulama içi tarayıcıda ya da gömülü
