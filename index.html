@@ -775,7 +775,7 @@
       .share-duty:active { background: #e8f7e6; }
       .share-duty:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .share-duty svg { flex: 0 0 auto; }
-      .row-actions .share-duty { min-height: 2rem; padding: 4px 9px; font-size: .78rem; white-space: nowrap; }
+      .row-actions .share-duty { min-height: 2.5rem; padding: 4px 9px; font-size: .78rem; white-space: nowrap; }
       @media (max-width: 560px) {
         .row-actions .share-duty { padding: 4px 8px; font-size: .75rem; }
       }
@@ -957,12 +957,12 @@
       /* Sütun genişlikleri sabit: tablo telefonda ekrana tam sığar,
          İşlem sütunundaki simgeler taşmaz */
       table.entered th:nth-child(1) { width: 10.5%; }
-      table.entered th:nth-child(2) { width: 24.5%; }
+      table.entered th:nth-child(2) { width: 22%; }
       table.entered th:nth-child(3) { width: 17.5%; }
-      table.entered th:nth-child(4) { width: 8%; }
+      table.entered th:nth-child(4) { width: 9.5%; }
       table.entered th:nth-child(5) { width: 11.5%; }
-      table.entered th:nth-child(6) { width: 9.5%; }
-      table.entered th:nth-child(7) { width: 18.5%; }
+      table.entered th:nth-child(6) { width: 11.5%; }
+      table.entered th:nth-child(7) { width: 17.5%; }
       table.entered td.num, table.entered th.num { text-align: right; white-space: nowrap; }
       table.entered td { vertical-align: middle; }
       /* Seçim (mavi tik) bu listeden yapılır: seçili satır açık mavi,
@@ -975,19 +975,19 @@
       table.entered tr.pending-row td { background: var(--pending-bg); }
       table.entered th .check-mini {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 15px; height: 15px; border-radius: 4px; margin-right: 3px;
+        width: 17px; height: 17px; border-radius: 5px; margin-right: 3px;
         background: var(--primary); color: #ffffff;
-        font-size: .62rem; font-weight: 900; vertical-align: -2px;
+        font-size: .68rem; font-weight: 900; vertical-align: -3px;
       }
       /* TARİH / SAAT / GÜN başlığı gerekirse boşluklardan alt satıra
          geçer; hiçbir kelime bölünmez */
       table.entered th.date-head { white-space: normal; line-height: 1.35; }
       .sel-check {
-        width: 32px; height: 32px; min-height: 32px; padding: 0;
+        width: 36px; height: 36px; min-height: 36px; padding: 0;
         display: inline-flex; align-items: center; justify-content: center;
-        border: 2px solid #9db3c2; border-radius: 9px;
+        border: 2px solid #9db3c2; border-radius: 10px;
         background: var(--card); color: #ffffff;
-        font: inherit; font-size: 1.05rem; font-weight: 900; line-height: 1;
+        font: inherit; font-size: 1.15rem; font-weight: 900; line-height: 1;
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
       .sel-check.on { background: var(--primary); border-color: var(--primary); }
@@ -1023,37 +1023,68 @@
          sütunu başlığın tek parça sığacağı kadar geniştir; görev
          sütunu "Bitiş bekleniyor" yazısının kelimeleri bölünmeden
          sığacağı kadardır. Sayı hücreleri gerekirse yalnızca
-         boşluktan alt satıra geçer, kelime ortadan bölünmez. */
+         boşluktan alt satıra geçer, kelime ortadan bölünmez.
+         İŞLEM düğmeleri büyüktür ve sütunda alt alta dizilir; bu
+         yüzden İŞLEM sütunu tek düğme genişliğinde tutulur, artan
+         genişlik SEÇ, SAAT ve SONUÇ sütunlarına verilir: saatler
+         yuvarlanmadan tam yazıldığı için (18,8 yerine 18,75) SAAT
+         ve SONUÇ sütunları uzun sayıların bölünmeden, taşmadan
+         sığacağı genişliktedir. İŞLEM dışında hiçbir sütun
+         eskisinden daralmaz, yazı ve sayılar kaymaz. */
       @media (max-width: 560px) {
         .wrap { padding-left: 12px; padding-right: 12px; }
         section.card { padding: 13px; }
         table.entered { font-size: .75rem; }
         table.entered th { letter-spacing: 0; }
-        table.entered th, table.entered td { padding: 6px 2px; }
+        table.entered th, table.entered td { padding: 6px 1px; }
         table.entered th { font-size: .54rem; }
-        table.entered th .check-mini { width: 13px; height: 13px; font-size: .55rem; margin-right: 2px; }
-        .sel-check { width: 30px; height: 30px; min-height: 30px; font-size: 1rem; }
+        table.entered th:nth-child(1) { width: 11.5%; }
+        table.entered th:nth-child(2) { width: 22%; }
+        table.entered th:nth-child(3) { width: 17.5%; }
+        table.entered th:nth-child(4) { width: 11%; }
+        table.entered th:nth-child(5) { width: 11.5%; }
+        table.entered th:nth-child(6) { width: 12.5%; }
+        table.entered th:nth-child(7) { width: 14%; }
+        table.entered th .check-mini { width: 14px; height: 14px; font-size: .58rem; margin-right: 2px; }
+        .sel-check { width: 34px; height: 34px; min-height: 34px; font-size: 1.1rem; }
         .d-date { font-size: .69rem; letter-spacing: -.4px; }
         .d-time { font-size: .71rem; letter-spacing: -.3px; }
         .entered-sub.pending-sub { font-size: .72rem; }
         table.entered td.num { white-space: normal; word-break: normal; overflow-wrap: normal; }
         table.entered .entered-sub { font-size: .68rem; overflow-wrap: normal; }
-        table.entered .row-actions { gap: 3px; }
+        table.entered .row-actions { gap: 5px; justify-content: center; }
         table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
-          width: 28px; height: 28px; min-height: 28px;
+          width: 38px; height: 38px; min-height: 38px; border-radius: 10px;
         }
+        /* Silme onayı dar sütuna sığar: kırmızı düğmede yalnızca
+           "Sil?" yazısı görünür, taşma olmaz */
+        table.entered .row-actions .icon-btn.confirming {
+          width: auto; padding: 0 6px; font-size: .72rem;
+        }
+        table.entered .row-actions .icon-btn.confirming svg { display: none; }
       }
       @media (max-width: 380px) {
         table.entered { font-size: .71rem; }
         table.entered th { font-size: .52rem; }
-        .sel-check { width: 28px; height: 28px; min-height: 28px; }
+        /* Dar telefonda da uzun sayılar (18,75) bölünmez: SAAT ve
+           SONUÇ biraz daha geniş, İŞLEM tek düğme genişliğinde */
+        table.entered th:nth-child(1) { width: 11%; }
+        table.entered th:nth-child(2) { width: 21.5%; }
+        table.entered th:nth-child(3) { width: 17.5%; }
+        table.entered th:nth-child(4) { width: 11.5%; }
+        table.entered th:nth-child(5) { width: 11.5%; }
+        table.entered th:nth-child(6) { width: 13%; }
+        table.entered th:nth-child(7) { width: 14%; }
+        table.entered th .check-mini { width: 13px; height: 13px; font-size: .55rem; }
+        .sel-check { width: 30px; height: 30px; min-height: 30px; }
         .d-date { font-size: .64rem; }
         .d-time { font-size: .67rem; }
         table.entered .entered-sub { font-size: .64rem; }
         .entered-sub.pending-sub { font-size: .66rem; }
         table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
-          width: 26px; height: 26px; min-height: 26px;
+          width: 36px; height: 36px; min-height: 36px;
         }
+        table.entered .row-actions .icon-btn.confirming { padding: 0 5px; font-size: .7rem; }
       }
 
       /* Uygulamayı Paylaş: karekod ve düğmeler (link açıkça gösterilmez) */
@@ -1249,8 +1280,10 @@
       .approval-pending[hidden] { display: none !important; }
 
       /* Görev düğmeleri simgelidir: kalem = düzenle, kırmızı çarpı = sil,
-         WhatsApp simgesi = görevi paylaş. Yazı olmadığı için düğmeler
-         telefonda ekrana tam sığar. */
+         WhatsApp simgesi = görevi paylaş. Düğmeler SEÇ tik kutusuyla
+         uyumlu, rahat dokunulacak büyüklüktedir; telefonda İŞLEM
+         sütununda alt alta dizilir, tablo yine ekrana tam sığar,
+         hiçbir yazı ya da sayı kaymaz, bölünmez. */
       .icon-btn {
         flex: 0 0 auto;
         display: inline-flex; align-items: center; justify-content: center; gap: 4px;
@@ -1269,9 +1302,9 @@
         width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0;
         justify-content: center; border-radius: 10px;
       }
-      .row-actions { gap: 4px; }
+      .row-actions { gap: 6px; }
       .row-actions .icon-btn, .row-actions .share-duty.icon-only {
-        width: 2rem; height: 2rem; min-height: 2rem; border-radius: 8px;
+        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; border-radius: 11px;
       }
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
@@ -1751,7 +1784,7 @@
       <div class="black-frame app-only">
       <section class="card app-only" aria-label="Aylık takvim" id="calendarCard">
         <h2 id="calTitle">TAKVİM</h2>
-        <p class="hint">Bu uygulamaya eklediğin görevler, ait oldukları günün hücresinde isimleriyle (varsa başlama–bitiş saatiyle) görünür. Takvim yalnızca bu uygulamada eklediğin görevleri gösterir; telefonunun takvim uygulamasından veri alınmaz. <strong>Boş bir güne dokunursan Görev Ekle sayfası o tarih hazır açılır. Görev olan güne dokunursan Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir.</strong></p>
+        <p class="hint">Bu uygulamaya eklediğin görevler, kapsadıkları her günün hücresinde isimleriyle ve o güne ait saat aralığıyla görünür; ertesi güne sarkan görev iki günde de kendi saat kısmıyla yer alır. Takvim yalnızca bu uygulamada eklediğin görevleri gösterir; telefonunun takvim uygulamasından veri alınmaz. <strong>Boş bir güne dokunursan Görev Ekle sayfası o tarih hazır açılır. Görev olan güne dokunursan Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir.</strong></p>
         <div class="cal-head"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="legend">
@@ -1997,6 +2030,7 @@
               </div>
             </div>
           </div>
+          <p class="date-info" id="dutyEndDateInfo"></p>
           <div>
             <label for="dutyHours">Görevin Kaç Saat Olduğu</label>
             <div class="hours-row">
@@ -2640,9 +2674,11 @@
       function parseDateStr(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
       function isWeekend(s) { var g = parseDateStr(s).getDay(); return g === 0 || g === 6; }
       function holidayName(s) { return HOLIDAYS[s] || null; }
+      /* Saatler tam hâliyle gösterilir: iki ondalık basamağa kadar,
+         yuvarlama yapılmaz (örn. 18,75 / 18,95; 37,7 ve 19 aynen kalır) */
       function fmt(n) {
-        var r = Math.round(n * 10) / 10;
-        return r.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+        var r = Math.round(n * 100) / 100;
+        return r.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
       }
       function fmtPct(n) {
         var r = Math.round(n * 10) / 10;
@@ -2700,6 +2736,41 @@
       }
       function fmtDateDots(dateKey) {
         return dateKey.split("-").reverse().join(".");
+      }
+      function fmtDateSlash(dateKey) {
+        return dateKey.split("-").reverse().join("/");
+      }
+      /* Görevin bitiş günü: ertesi güne ya da daha ileri güne sarkan
+         görevde bitiş tarihi başlangıçtan farklıdır, her yerde iki
+         tarih de açıkça yazılır; tek günlü görevde tek tarih kalır. */
+      function dutyEndKey(d) {
+        return addDaysStr(d.date, dutyEndOffset(d));
+      }
+      function dutyDateRangeDots(d) {
+        return dutyEndOffset(d) > 0
+          ? fmtDateDots(d.date) + " - " + fmtDateDots(dutyEndKey(d))
+          : fmtDateDots(d.date);
+      }
+      function dutyLongDateText(dateKey) {
+        var dt = parseDateStr(dateKey);
+        return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] + " " +
+          dt.getFullYear() + " " + DAY_NAMES[dt.getDay()];
+      }
+      function dutyLongRangeText(d) {
+        return dutyEndOffset(d) > 0
+          ? dutyLongDateText(d.date) + " - " + dutyLongDateText(dutyEndKey(d))
+          : dutyLongDateText(d.date);
+      }
+      /* Rapor tarih sütunu: çok günlü görevde başlangıç ve bitiş
+         tarihi, gün adı ve hafta içi/sonu bilgisiyle birlikte */
+      function dutyDayInfoDots(d) {
+        function one(k) {
+          var dt = parseDateStr(k);
+          return fmtDateDots(k) + " " + DAY_NAMES[dt.getDay()] +
+            (isWeekend(k) ? " (Hafta sonu)" : " (Hafta içi)") +
+            (holidayName(k) ? " — Resmî tatil: " + holidayName(k) : "");
+        }
+        return dutyEndOffset(d) > 0 ? one(d.date) + " - " + one(dutyEndKey(d)) : one(d.date);
       }
       /* Maç başlığında gündüz/gece zaten yazmıyorsa yanına eklenir */
       function dutyDisplayTitle(title, period) {
@@ -2773,22 +2844,22 @@
       /* Görev değişimi mesajı: adı, tarihi, günü, hafta içi/sonu
          olduğu ve saatleri hazır yazılır */
       function dutyShareMessage(d) {
-        var dt = parseDateStr(d.date);
+        function dayText(k) {
+          return dutyLongDateText(k) + " (" + (isWeekend(k) ? "Hafta sonu" : "Hafta içi") +
+            (holidayName(k) ? " · Resmî tatil" : "") + ")";
+        }
         var lines = [
           "Görev: " + dutyDisplayTitle(d.title, matchPeriodOf(d)),
-          "Tarih: " + dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] + " " + dt.getFullYear() + " " +
-            DAY_NAMES[dt.getDay()] + " (" + (isWeekend(d.date) ? "Hafta sonu" : "Hafta içi") +
-            (holidayName(d.date) ? " · Resmî tatil" : "") + ")"
+          "Tarih: " + (dutyEndOffset(d) > 0
+            ? dayText(d.date) + " - " + dayText(dutyEndKey(d))
+            : dayText(d.date))
         ];
         if (isMatchDuty(d.title)) {
           lines.push("Saat: " + (matchPeriodLabel(matchPeriodOf(d)) || "Maç") +
             (typeof d.hours === "number" ? " · " + fmt(d.hours) + " saat" : ""));
         } else if (d.start) {
           var saat = "Saat: " + d.start;
-          if (d.end) {
-            saat += " – " + (dutyEndOffset(d) > 0
-              ? fmtDateDots(addDaysStr(d.date, dutyEndOffset(d))) + " " : "") + d.end;
-          }
+          if (d.end) saat += " – " + d.end;
           if (typeof d.hours === "number") saat += " (" + fmt(d.hours) + " saat)";
           lines.push(saat);
         }
@@ -2918,6 +2989,16 @@
         }
         return segs.length ? segs
           : [{ date: d.date, raw: d.hours, mult: multiplierFor(d.title, d.date), computed: d.hours * multiplierFor(d.title, d.date) }];
+      }
+      /* Görev, kapsadığı her günde görünür: saati belli görevde
+         gün parçalarından, bitişi henüz girilmemiş görevde
+         başlangıç–bitiş tarihi aralığından anlaşılır. */
+      function dutyCoversDate(d, dateKey) {
+        var segs = dutySegments(d);
+        if (segs.length) {
+          return segs.some(function (seg) { return seg.date === dateKey; });
+        }
+        return d.date <= dateKey && dateKey <= dutyEndKey(d);
       }
       function computedHours(d) {
         return dutySegments(d).reduce(function (sum, x) { return sum + x.computed; }, 0);
@@ -3398,19 +3479,29 @@
           var html = "<span class='dnum'>" + d + "</span>";
           if (holidayName(s)) html += "<span class='hol'>" + esc(holidayName(s)) + "</span>";
           var dayDuties = monthDuties.filter(function (x) {
-            var segs = dutySegments(x);
-            return segs.length
-              ? segs.some(function (seg) { return seg.date === s; })
-              : x.date === s;
+            return dutyCoversDate(x, s);
           });
           dayDuties.forEach(function (x) {
             var label = esc(dutyDisplayTitle(x.title, matchPeriodOf(x)));
+            /* Her gün hücresinde o güne düşen saat kısmı görünür:
+               ilk gün başlangıçtan gece yarısına, ara günler tam gün,
+               son gün gece yarısından bitişe kadar. */
             if (x.start) {
-              label += "<span class='ttime'>" + esc(x.start) +
-                (x.end ? " – " + (dutyEndOffset(x) > 0 ? esc(fmtDateShort(addDaysStr(x.date, dutyEndOffset(x)))) + " " : "") + esc(x.end) : "") +
-                "</span>";
+              var t;
+              if (dutyEndOffset(x) > 0 && x.end) {
+                if (s === x.date) t = x.start + " – 24:00";
+                else if (s === dutyEndKey(x)) t = "00:00 – " + x.end;
+                else t = "00:00 – 24:00";
+              } else if (dutyEndOffset(x) > 0) {
+                t = s === x.date ? x.start + " –" : "devam";
+              } else {
+                t = x.start + (x.end ? " – " + x.end : "");
+              }
+              label += "<span class='ttime'>" + esc(t) + "</span>";
             }
-            html += "<span class='tag" + (isPendingDuty(x) ? " future" : x.selected ? "" : " off") + "' data-duty-id='" + x.id + "' title='" + esc(dutyDisplayTitle(x.title, matchPeriodOf(x))) + "'>" + label + "</span>";
+            var tagTitle = dutyDisplayTitle(x.title, matchPeriodOf(x)) + " — " + dutyDateRangeDots(x) +
+              (x.start ? " " + x.start + (x.end ? " – " + x.end : "") : "");
+            html += "<span class='tag" + (isPendingDuty(x) ? " future" : x.selected ? "" : " off") + "' data-duty-id='" + x.id + "' title='" + esc(tagTitle) + "'>" + label + "</span>";
           });
           cell.innerHTML = html;
           /* Boş güne dokununca Görev Ekle sayfası o tarih hazır açılır.
@@ -3452,10 +3543,7 @@
          Gün kartı yoktur. */
       function dutiesOnDate(dateKey) {
         return state.duties.filter(function (x) {
-          var segs = dutySegments(x);
-          return segs.length
-            ? segs.some(function (seg) { return seg.date === dateKey; })
-            : x.date === dateKey;
+          return dutyCoversDate(x, dateKey);
         });
       }
 
@@ -3634,7 +3722,7 @@
         if (futureUnselected.length) {
           var fuH = futureUnselected.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
           var fuNames = futureUnselected.slice(0, 3).map(function (d) {
-            return esc(d.title) + " (" + fmtDateLong(d.date) + ", bu aya " + fmt(dutyMonthPortion(d, ymKeyOf(ym)).computed) + " saat)";
+            return esc(d.title) + " (" + dutyLongRangeText(d) + ", bu aya " + fmt(dutyMonthPortion(d, ymKeyOf(ym)).computed) + " saat)";
           }).join(", ");
           if (futureUnselected.length > 3) fuNames += " ve " + (futureUnselected.length - 3) + " görev daha";
           if (fuH >= need - 0.001) {
@@ -3785,15 +3873,16 @@
          kutusuna dokunmak seçimi değiştirir; kalem düzenler,
          kırmızı çarpı onay isteyip siler. */
       var DAY_SHORT = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
-      /* Çok günlü görevde tarih aralığı kısa yazılır: 12-13/12/2026 */
-      function enteredDateLabel(d) {
-        var offset = dutyEndOffset(d);
-        if (!offset) return fmtDateDots(d.date);
-        var endKey = addDaysStr(d.date, offset);
-        var a = d.date.split("-"), b = endKey.split("-");
-        if (a[0] === b[0] && a[1] === b[1]) return a[2] + "-" + b[2] + "/" + b[1] + "/" + b[0];
-        if (a[0] === b[0]) return a[2] + "/" + a[1] + "-" + b[2] + "/" + b[1] + "/" + b[0];
-        return fmtDateDots(d.date) + " - " + fmtDateDots(endKey);
+      /* Ertelenen görevde iki tarih de tam yazılır:
+         20/12/2026 - 21/12/2026. Tarihler alt alta dizilir ki
+         dar sütunda bölünmeden, taşmadan sığsın; tek günlü
+         görevde tek tarih görünür. */
+      function enteredDateHtml(d) {
+        if (!dutyEndOffset(d)) {
+          return "<span class='d-date'>" + fmtDateSlash(d.date) + "</span>";
+        }
+        return "<span class='d-date'>" + fmtDateSlash(d.date) + " -</span>" +
+          "<span class='d-date'>" + fmtDateSlash(dutyEndKey(d)) + "</span>";
       }
       function renderEntered(ym, monthDuties) {
         var box = document.getElementById("enteredRules");
@@ -3826,12 +3915,30 @@
           var timeLabel = d.start
             ? d.start.replace(":", ".") + (d.end ? " - " + d.end.replace(":", ".") : "")
             : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Sabit saat" : "—"));
-          var kind = isWeekend(d.date) ? "Hafta sonu" : "Hafta içi";
-          var dayHtml = holidayName(d.date)
-            ? "<span class='d-day'>" + DAY_SHORT[dt.getDay()] + " · <span class='hol-badge'>Resmi Tatil</span></span>" +
-              "<span class='d-kind'>" + kind + "</span>"
-            : "<span class='d-day'>" + DAY_SHORT[dt.getDay()] + " · " + kind + "</span>";
-          var dateCell = "<td class='date-cell'><span class='d-date'>" + enteredDateLabel(d) + "</span>" +
+          /* Çok günlü görevde iki günün adı da yazılır (örn.
+             Paz - Pzt) ve her günün hafta içi/sonu bilgisi ayrı
+             satırda görünür; resmî tatil rozeti günlerden biri
+             tatildeyse çıkar. */
+          var offset = dutyEndOffset(d);
+          var endKey = dutyEndKey(d);
+          var kindStart = isWeekend(d.date) ? "Hafta sonu" : "Hafta içi";
+          var kindEnd = isWeekend(endKey) ? "Hafta sonu" : "Hafta içi";
+          var kind = offset && kindStart !== kindEnd ? kindStart + " - " + kindEnd : kindStart;
+          var dayNames = offset
+            ? DAY_SHORT[dt.getDay()] + " - " + DAY_SHORT[parseDateStr(endKey).getDay()]
+            : DAY_SHORT[dt.getDay()];
+          var anyHoliday = holidayName(d.date) || (offset && holidayName(endKey));
+          var dayHtml;
+          if (anyHoliday) {
+            dayHtml = "<span class='d-day'>" + dayNames + " · <span class='hol-badge'>Resmi Tatil</span></span>" +
+              "<span class='d-kind'>" + kind + "</span>";
+          } else if (offset) {
+            dayHtml = "<span class='d-day'>" + dayNames + "</span>" +
+              "<span class='d-kind'>" + kind + "</span>";
+          } else {
+            dayHtml = "<span class='d-day'>" + dayNames + " · " + kind + "</span>";
+          }
+          var dateCell = "<td class='date-cell'>" + enteredDateHtml(d) +
             "<span class='d-time'>" + esc(timeLabel) + "</span>" + dayHtml + "</td>";
           var checkCell = "<td class='sel-cell'><button type='button' class='sel-check" + (d.selected ? " on" : "") +
             "' data-id='" + d.id + "' aria-pressed='" + (d.selected ? "true" : "false") +
@@ -3845,12 +3952,12 @@
             (pending
               ? "<button type='button' class='share-duty icon-only entered-share' data-id='" + d.id +
                 "' title='Görevi Paylaş' aria-label='" + esc(d.title) + " görevini WhatsApp grubunda paylaş'>" +
-                waIconSvg(18) + "</button>"
+                waIconSvg(23) + "</button>"
               : "") +
             "<button type='button' class='icon-btn entered-edit' data-id='" + d.id +
-            "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(17) + "</button>" +
+            "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(22) + "</button>" +
             "<button type='button' class='icon-btn entered-del' data-id='" + d.id +
-            "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(16) + "</button></div></td></tr>";
+            "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(20) + "</button></div></td></tr>";
           var saatCell = d.hours === null ? "—" : fmt(portion.raw) + " sa";
           /* Mavi tiki olmayan görev hesaba katılmaz: sonuç 0 sa */
           var sonucCell = (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
@@ -3915,13 +4022,13 @@
             ev.stopPropagation();
             if (!confirming) {
               confirming = true;
-              btn.innerHTML = crossIconSvg(13) + "<span>Sil?</span>";
+              btn.innerHTML = crossIconSvg(15) + "<span>Sil?</span>";
               btn.classList.add("confirming");
               btn.title = "Silmek için tekrar dokun";
               timer = setTimeout(function () {
                 confirming = false;
                 if (btn.isConnected) {
-                  btn.innerHTML = crossIconSvg(16);
+                  btn.innerHTML = crossIconSvg(20);
                   btn.classList.remove("confirming");
                   btn.title = "Görevi sil";
                 }
@@ -4191,6 +4298,12 @@
         hoursEl.value = hours === null ? "" : fmtHoursInput(hours);
         hoursEl.readOnly = true;
 
+        var endInfoEl = document.getElementById("dutyEndDateInfo");
+        if (endInfoEl) {
+          endInfoEl.textContent = (!isMatch && endDate)
+            ? "Bitiş: " + dutyDateInfoText(endDate)
+            : "";
+        }
         var infoEl = document.getElementById("dutyDateInfo");
         if (infoEl) {
           infoEl.textContent = dutyDateInfoText(date);
@@ -4272,12 +4385,16 @@
                 endDateEl.value = el.value;
               }
             }
-            if (id === "dutyEnd" && el.value) {
-              /* Bitiş saati başlangıçtan önceyse görev ertesi gün bitiyor demektir */
+            if (id === "dutyEnd" || id === "dutyStart") {
+              /* Bitiş saati başlangıçtan önceyse görev ertesi gün
+                 bitiyor demektir: bitiş tarihi kendiliğinden ertesi
+                 güne geçer, başlangıç tarihiyle aynı görünmez.
+                 Saatler hangi sırayla yazılırsa yazılsın geçerli. */
               var date = document.getElementById("dutyDate").value;
               var start = document.getElementById("dutyStart").value;
+              var end = document.getElementById("dutyEnd").value;
               var endDateEl2 = document.getElementById("dutyEndDate");
-              if (date && start && el.value <= start && (!endDateEl2.value || endDateEl2.value === date)) {
+              if (date && start && end && end <= start && (!endDateEl2.value || endDateEl2.value === date)) {
                 endDateEl2.value = addDaysStr(date, 1);
               }
             }
@@ -4980,15 +5097,11 @@
           html += "<p>Bu ay için girilmiş görev yok.</p>";
         } else {
           var rows = monthDuties.map(function (d) {
-            var dt = parseDateStr(d.date);
-            var dayInfo = d.date.split("-").reverse().join(".") + " " + DAY_NAMES[dt.getDay()] +
-              (isWeekend(d.date) ? " (Hafta sonu)" : " (Hafta içi)") + (holidayName(d.date) ? " — Resmî tatil: " + esc(holidayName(d.date)) : "");
+            var dayInfo = esc(dutyDayInfoDots(d));
             var portion = dutyMonthPortion(d, ymKeyOf(ym));
             var hoursCell = d.hours === null ? "Bitiş bekleniyor" : fmt(portion.raw) + " sa";
             var timeCell = d.start
-              ? esc(d.start) + (d.end
-                  ? " – " + (dutyEndOffset(d) > 0 ? esc(fmtDateDots(addDaysStr(d.date, dutyEndOffset(d)))) + " " : "") + esc(d.end)
-                  : (dutyEndDateOf(d) ? " · bitiş tarihi: " + esc(fmtDateDots(dutyEndDateOf(d))) : ""))
+              ? esc(d.start) + (d.end ? " – " + esc(d.end) : "")
               : (matchPeriodOf(d) ? esc(matchPeriodLabel(matchPeriodOf(d))) : "—");
             return "<tr><td>" + dayInfo + "</td><td>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d))) + "</td><td>" + timeCell + "</td>" +
               "<td class='num'>" + hoursCell + "</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
@@ -5012,8 +5125,7 @@
         for (var d2 = 1; d2 <= daysInMonth; d2++) {
           var s2 = dateStr(ym.y, ym.m, d2);
           var dayDuties = monthDuties.filter(function (x) {
-            var segs = dutySegments(x);
-            return segs.length ? segs.some(function (seg) { return seg.date === s2; }) : x.date === s2;
+            return dutyCoversDate(x, s2);
           });
           var tags = dayDuties.map(function (x) { return "<span class='dt'>" + esc(dutyDisplayTitle(x.title, matchPeriodOf(x))) + "</span>"; }).join("");
           cells += "<td class='" + (isWeekend(s2) ? "wknd" : "") + "'><span class='dn'>" + d2 + "</span>" + tags + "</td>";
@@ -5308,10 +5420,7 @@
             /* ---- Ölçüm: her bölümün yüksekliği önceden hesaplanır ---- */
             var colW = [170, 170, 92, 58, 56, 68, 112];
             var dutyRows = monthDuties.map(function (d) {
-              var dt = parseDateStr(d.date);
-              var dayInfo = d.date.split("-").reverse().join(".") + " " + DAY_NAMES[dt.getDay()] +
-                (isWeekend(d.date) ? " (Hafta sonu)" : " (Hafta içi)") +
-                (holidayName(d.date) ? " — Resmî tatil: " + holidayName(d.date) : "");
+              var dayInfo = dutyDayInfoDots(d);
               mctx.font = reportFont(400, 11);
               var cells = [
                 wrapReportText(mctx, dayInfo, colW[0] - 10),
@@ -5348,8 +5457,7 @@
               var tags = [];
               mctx.font = reportFont(600, 8);
               monthDuties.filter(function (x) {
-                var segs = dutySegments(x);
-                return segs.length ? segs.some(function (seg) { return seg.date === s2; }) : x.date === s2;
+                return dutyCoversDate(x, s2);
               }).forEach(function (x) {
                 wrapReportText(mctx, x.title, calColW - 6).forEach(function (l) { tags.push(l); });
               });
