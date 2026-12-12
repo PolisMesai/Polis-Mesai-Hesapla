@@ -249,13 +249,23 @@
         display: flex; align-items: center; justify-content: center;
         color: var(--primary);
       }
+      /* Ana Ekrana Ekle simgesi, iPhone'daki hâliyle: köşeleri iyice
+         yuvarlak tek kare ve içinde artı. Dış kutu yok; simgenin
+         karesi tek başına görünür, iç içe iki kare olmaz. */
+      .big-steps .step-icon.plus-app {
+        background: none; border: none; border-radius: 0;
+      }
+      .plus-app-icon {
+        display: inline-block; vertical-align: -0.24em;
+        color: var(--primary);
+      }
       .safari-fallback {
         background: var(--card); border: 1.5px solid var(--line);
         border-radius: 12px; padding: 12px 12px 2px; margin: 0 0 14px;
       }
       .safari-fallback[hidden] { display: none !important; }
       .install-help .ios-done { margin: 8px 0 2px; font-weight: 700; }
-      /* Safari'de Paylaş düğmesi ekranın altında; ok orayı gösterir */
+      /* Safari'de sayfa adının yeri telefona göre değişir; ok ekranın altını gösterir */
       .share-arrow {
         text-align: center; font-size: 2.1rem; line-height: 1.1;
         color: var(--store-green); font-weight: 900; margin-top: 4px;
@@ -267,13 +277,14 @@
       }
       @media (prefers-reduced-motion: reduce) { .share-arrow { animation: none; } }
       /* iPhone'da "Uygulamayı İndir" düğmesine basınca çıkan alt
-         bilgilendirme: Safari'nin Paylaş düğmesi ekranın altında
-         olduğu için kutu onun hemen üstünde durur, ok tam orayı
-         gösterir. Düğme Paylaş ekranını kendisi açamaz: sayfanın
-         açtığı paylaş ekranında Apple "Ana Ekrana Ekle" yazısını
-         göstermez; o yazı yalnızca Safari'nin kendi Paylaş
-         düğmesinde çıkar. Bu yüzden iki dokunuşun ikincisi
-         Safari'nin Paylaş düğmesidir, kutu onu işaret eder. */
+         bilgilendirme: Safari'de sayfa adının önündeki 3 kısa çizgi
+         ekranın altında olduğu için kutu onun hemen üstünde durur,
+         ok tam orayı gösterir. Düğme Paylaş ekranını kendisi
+         açamaz: sayfanın açtığı paylaş ekranında Apple "Ana Ekrana
+         Ekle" yazısını göstermez; o yazı yalnızca Safari'nin kendi
+         menüsündeki Paylaş yazısından sonra çıkar. Bu yüzden ilk
+         dokunuş sayfa adının önündeki 3 kısa çizgidir, kutu onu
+         işaret eder. */
       .share-guide {
         position: fixed; left: 12px; right: 12px;
         bottom: calc(78px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -1091,14 +1102,16 @@
                 <p>Safari kendiliğinden açılmadıysa sadece şunu yap:</p>
                 <ol class="big-steps">
                   <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><span><strong>Safari</strong> simgesine bas, Safari'yi aç.</span></li>
-                  <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span>Üstteki <strong>adres yerine uzun bas</strong>, <strong>Yapıştır</strong> yazısına bas.</span></li>
+                  <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span><span>Adres yerine (<strong>altta ya da üstte</strong> olabilir) uzun bas, <strong>Yapıştır</strong> yazısına bas.</span></li>
                   <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span><strong>Git</strong> yazısına bas. Sayfa Safari'de açılır.</span></li>
                 </ol>
               </div>
-              <p class="ios-title">Safari'de 3 dokunuşla ekle:</p>
+              <p class="ios-title">Safari'de ekle:</p>
+              <p>Sayfa adının yeri iPhone'a göre değişir. Bazı telefonlarda altta <strong>3 kısa çizgi</strong>, bazılarında <strong>Paylaş simgesi</strong> görünür. Sende hangisi varsa ona bas:</p>
               <ol class="big-steps">
-                <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg></span><span>Alttaki <strong>Paylaş</strong> düğmesine bas. (Kare içinden yukarı ok çıkan simge)</span></li>
-                <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg></span><span><strong>Ana Ekrana Ekle</strong> yazısına bas.</span></li>
+                <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/></svg></span><span>Altta sayfa adının (<strong>polismesai.github.io</strong> yazısının) önünde üst üste <strong>3 kısa çizgi</strong> görüyorsan önce ona bas. 3 çizgi yoksa alttaki <strong>Paylaş simgesine</strong> (kare içinden yukarı ok çıkan simge) bas.</span></li>
+                <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg></span><span><strong>3 çizgiye</strong> bastıysan açılan menüde en üstteki <strong>Paylaş</strong> yazısına bas. (Yanında kare içinden yukarı ok çıkan simge var) <strong>Paylaş simgesine</strong> bastıysan bu adımı geç.</span></li>
+                <li><span class="step-icon plus-app" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2"/><path d="M12 7.8v8.4"/><path d="M7.8 12h8.4"/></svg></span><span>Açılan ekranda <strong>kare içinde artı (+)</strong> simgesi olan <strong>Ana Ekrana Ekle</strong> yazısına bas.</span></li>
                 <li><span class="step-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span><span>Sağ üstteki <strong>Ekle</strong> yazısına bas. Bitti!</span></li>
               </ol>
               <p class="ios-done">Sonra uygulamayı ana ekrandaki amblem simgesinden aç.</p>
@@ -1108,8 +1121,8 @@
           </div>
           <div class="msg install-msg" id="installMsg" role="status"></div>
           <div class="share-guide" id="shareGuide" role="dialog" aria-label="Ana ekrana ekleme adımları" hidden>
-            <div class="sg-title">Şimdi alttaki Paylaş düğmesine bas</div>
-            <div class="sg-steps">Açılan ekranda <strong>Ana Ekrana Ekle</strong> yazısına bas, sonra sağ üstteki <strong>Ekle</strong> yazısına bas. Bitti!</div>
+            <div class="sg-title">Şimdi alttaki 3 kısa çizgiye ya da Paylaş simgesine bas</div>
+            <div class="sg-steps">Sayfa adının yeri telefona göre değişir: altta <strong>polismesai.github.io</strong> yazısının önünde <strong>3 kısa çizgi</strong> varsa ona bas, açılan menüde <strong>Paylaş</strong> yazısına bas. 3 çizgi yoksa alttaki <strong>Paylaş simgesine</strong> (kare içinden yukarı ok) bas. Sonra <svg class="plus-app-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2"/><path d="M12 7.8v8.4"/><path d="M7.8 12h8.4"/></svg> <strong>kare içinde artı (+)</strong> simgeli <strong>Ana Ekrana Ekle</strong> yazısına, en son sağ üstteki <strong>Ekle</strong> yazısına bas. Bitti!</div>
             <div class="sg-arrow" aria-hidden="true">&#8595;</div>
             <button class="sg-close" id="shareGuideClose" type="button">Anladım, kapat</button>
           </div>
@@ -4138,10 +4151,11 @@
             otomatik yükleme penceresi vermez; düğme Paylaş ekranını
             da kendisi açamaz, çünkü sayfanın açtığı paylaş ekranında
             (navigator.share) "Ana Ekrana Ekle" yazısı çıkmaz, o yazı
-            yalnızca Safari'nin kendi Paylaş düğmesinde vardır.
-            Düğmeye basınca ekranın altında, Safari'nin alttaki
-            Paylaş düğmesini okla gösteren bilgilendirme çıkar;
-            kişi Paylaş > Ana Ekrana Ekle > Ekle der. 3 büyük adım
+            yalnızca Safari'nin kendi menüsündeki Paylaş yazısından
+            sonra çıkar. Düğmeye basınca ekranın altında, sayfa
+            adının önündeki 3 kısa çizgiyi okla gösteren
+            bilgilendirme çıkar; kişi 3 kısa çizgi > Paylaş > Ana
+            Ekrana Ekle > Ekle der. 4 büyük adım
             ayrıca sayfa açılır açılmaz görünür.
          Uygulama zaten yüklü (standalone) açılmışsa düğme gizlidir. */
       (function setupInstallButton() {
@@ -4228,11 +4242,11 @@
              Düğme linki kendiliğinden kopyalar, Safari'yi açmayı
              dener ve ne yapılacağını hemen altında gösterir. */
           if (btnText) btnText.textContent = "Uygulamayı İndir";
-          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas: önce <strong>Safari açılır</strong> (link kendiliğinden kopyalanır). Safari'de alttaki <strong>Paylaş</strong> düğmesine basıp <strong>Ana Ekrana Ekle</strong> dersin; adımlar düğmenin altında.";
+          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas: önce <strong>Safari açılır</strong> (link kendiliğinden kopyalanır). Safari'de altta <strong>3 kısa çizgi</strong> görürsen ona basıp <strong>Paylaş</strong> de; görmezsen alttaki <strong>Paylaş simgesine</strong> bas. Sonra <strong>Ana Ekrana Ekle</strong> de; adımlar düğmenin altında.";
           if (copyLinkBtn) copyLinkBtn.textContent = "Linki Tekrar Kopyala";
         } else if (isIosSafari) {
           if (btnText) btnText.textContent = "Uygulamayı İndir";
-          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas; ekranın altında ne yapacağın çıkar. Gerisi <strong>3 dokunuş</strong>: alttaki <strong>Paylaş</strong> düğmesine bas, <strong>Ana Ekrana Ekle</strong> de, <strong>Ekle</strong> de.";
+          if (hint) hint.innerHTML = "<strong>Uygulamayı İndir</strong> düğmesine bas; ekranın altında ne yapacağın çıkar. Gerisi <strong>3-4 dokunuş</strong>: altta <strong>3 kısa çizgi</strong> varsa ona basıp <strong>Paylaş</strong> de, yoksa alttaki <strong>Paylaş simgesine</strong> bas; sonra <strong>Ana Ekrana Ekle</strong> de, <strong>Ekle</strong> de.";
           if (shareArrow) shareArrow.hidden = false;
         } else if (isSamsungBrowser && hint) {
           hint.innerHTML = "<strong>Uygulamayı Yükle</strong> düğmesine bas; yükleme penceresi açılır, <strong>Yükle</strong> de. Pencere açılmazsa alttaki <strong>☰</strong> menüsünden <strong>Sayfayı ekle &gt; Ana ekran</strong> yazısını seç ya da sayfayı <strong>Chrome</strong>'da açıp düğmeye orada bas. Yüklenince hesaplayıcı ana ekrandaki amblem simgesinden, tarayıcı görünmeden tam ekran açılır.";
@@ -4336,7 +4350,7 @@
             if (typeof onDone === "function") { onDone(ok); return; }
             setMsg(ok
               ? (isIos
-                ? "Link kopyalandı ✓ Safari'yi aç, adres yerine uzun basıp Yapıştır de, sonra aşağıdaki 3 dokunuşu yap."
+                ? "Link kopyalandı ✓ Safari'yi aç, adres yerine uzun basıp Yapıştır de, sonra aşağıdaki adımları yap."
                 : "Link kopyalandı. Chrome'u açıp adres çubuğuna yapıştır, sonra Uygulamayı Yükle düğmesine bas.")
               : "Link kendiliğinden kopyalanamadı. Yukarıdaki linke uzun basıp kopyala, sonra " + (isIos ? "Safari'ye" : "Chrome'a") + " yapıştır.", ok);
           }
@@ -4366,12 +4380,12 @@
            WhatsApp vb. uygulama içinden gelen kişi tek düğmeye basar:
            1) Link kendiliğinden kopyalanır (her telefonda çalışır).
            2) Safari'yi doğrudan açmak denenir (x-safari-https).
-           3) Safari açılırsa sayfa orada 3 dokunuşu gösterir;
+           3) Safari açılırsa sayfa orada 4 dokunuşu gösterir;
               açılmazsa kişi bu sayfada kalır ve evrensel yedeği
               görür: Safari'yi aç, adres yerine uzun bas, Yapıştır.
            Telefona özel ayar, kısayol uygulaması ya da profil yok;
            Apple tek dokunuşla yüklemeye izin vermediği için son
-           adım her iPhone'da aynıdır: Paylaş > Ana Ekrana Ekle > Ekle.
+           adım her iPhone'da aynıdır: altta 3 kısa çizgi varsa ona basıp Paylaş, yoksa alttaki Paylaş simgesi; sonra Ana Ekrana Ekle > Ekle.
            Yedek adımlar Safari açılmadan ÖNCE ekrana konur ki
            açma denemesi boşa çıkarsa kişi boş sayfada kalmasın. */
         function openInSafari() {
@@ -4413,7 +4427,7 @@
           showHelp();
           setMsg((isInApp || isEmbedded)
             ? (isIos
-              ? "Önce Safari'ye geç: yukarıdaki düğmeyle linki kopyala, Safari'de adres yerine uzun basıp Yapıştır de. Sonra 3 dokunuş: Paylaş > Ana Ekrana Ekle > Ekle."
+              ? "Önce Safari'ye geç: yukarıdaki düğmeyle linki kopyala, Safari'de adres yerine uzun basıp Yapıştır de. Sonra altta 3 kısa çizgi varsa ona basıp Paylaş de, yoksa alttaki Paylaş simgesine bas; Ana Ekrana Ekle > Ekle de."
               : "Yükleme bu uygulamanın içinde yapılamıyor. Sağ üstteki üç nokta (⋮) menüsünden Tarayıcıda aç yazısını seç ya da yukarıdaki düğmeyle linki kopyalayıp Chrome'a yapıştır; orada Uygulamayı Yükle düğmesine basman yeter.")
             : alreadyInstalled
               ? "Uygulama bu telefonda zaten yüklü olduğu için yükleme penceresi açılmıyor. Ana ekrandaki amblem simgesinden aç; simge açılmıyor ya da bu sayfayı açıyorsa eski simgeyi silip buradan yeniden yükle, görevlerin silinmez."
@@ -4426,7 +4440,7 @@
         }
 
         /* Safari'de adımlar düğmeye basmadan da görünsün:
-           kişi sayfayı açar açmaz 3 dokunuşu görür. */
+           kişi sayfayı açar açmaz 4 dokunuşu görür. */
         if (isIosSafari) showHelp();
 
         var waiting = false;
@@ -4449,13 +4463,13 @@
           /* 3) iPhone Safari: "Uygulamayı İndir" düğmesi Paylaş
                 ekranını kendisi açamaz (sayfanın açtığı paylaş
                 ekranında "Ana Ekrana Ekle" çıkmaz); onun yerine
-                ekranın altında Safari'nin alttaki Paylaş düğmesini
-                okla gösteren bilgilendirme çıkar. Kişi Paylaş'a
-                basar, açılan ekranda Ana Ekrana Ekle > Ekle der. */
+                ekranın altında sayfa adının önündeki 3 kısa çizgiyi
+                okla gösteren bilgilendirme çıkar. Kişi 3 kısa çizgiye
+                basar, açılan menüde Paylaş > Ana Ekrana Ekle > Ekle der. */
           if (isIosSafari) {
             showHelp();
             showShareGuide();
-            setMsg("Şimdi alttaki Paylaş düğmesine bas, Ana Ekrana Ekle de, Ekle de. Bitti!", true);
+            setMsg("Şimdi altta 3 kısa çizgi varsa ona basıp Paylaş de; yoksa alttaki Paylaş simgesine bas. Sonra Ana Ekrana Ekle de, Ekle de. Bitti!", true);
             return;
           }
           /* 4) WhatsApp vb. uygulama içi tarayıcıda ya da gömülü
