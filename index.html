@@ -53,6 +53,8 @@
         --good-soft: #e2f4e8;
         --warn: #9a6206;
         --warn-soft: #fdf0d5;
+        --pending-bg: #ffffff;
+        --pending-ink: #01579b;
         --danger: #b3261e;
         --holiday: #7b1fa2;
         --chart-normal-1: #4fc3f7;
@@ -84,6 +86,8 @@
           --good-soft: #123f2a;
           --warn: #f2c879;
           --warn-soft: #453311;
+          --pending-bg: #0e3552;
+          --pending-ink: #81d4fa;
           --danger: #f2a19c;
           --holiday: #ce93d8;
           --chart-normal-1: #81d4fa;
@@ -541,63 +545,6 @@
       .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--ink-soft); margin-top: 10px; }
       .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
 
-      /* Görev listesi */
-      .duty {
-        display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-start;
-        width: 100%; text-align: left;
-        border: 1.5px solid var(--line);
-        background: var(--card);
-        border-radius: 12px;
-        padding: 11px 12px;
-        margin-top: 8px;
-        cursor: pointer;
-        font: inherit; color: var(--ink);
-        word-break: normal; overflow-wrap: break-word;
-      }
-      .duty .check {
-        flex: 0 0 auto;
-        width: 26px; height: 26px; border-radius: 8px;
-        border: 2px solid var(--primary);
-        display: flex; align-items: center; justify-content: center;
-        color: #fff; font-weight: 900; margin-top: 1px;
-      }
-      .duty.selected { border-color: var(--primary); background: var(--primary-soft); }
-      .duty.selected .check { background: var(--primary); }
-      .duty:not(.selected) { opacity: .72; }
-      .duty:not(.selected) .check { color: transparent; }
-      /* Metin alanı her zaman geniş kalsın: onay kutusu hariç satırın
-         neredeyse tamamını alır; saat, Düzenle ve sil düğmeleri sığmazsa
-         metnin altına, bir sonraki satıra geçer. Böylece görev adı, tarih
-         ve saat bilgisi dar bir sütuna sıkışıp harf harf kırılmaz. */
-      .duty .body { flex: 1 1 calc(100% - 40px); min-width: min(220px, calc(100% - 40px)); word-break: normal; overflow-wrap: break-word; }
-      .duty .title { display: block; font-weight: 700; word-break: normal; overflow-wrap: break-word; white-space: normal; line-height: 1.35; }
-      .duty .meta { display: block; font-size: .85rem; color: var(--ink-soft); word-break: normal; overflow-wrap: break-word; white-space: normal; line-height: 1.45; margin-top: 2px; }
-      .duty .calc-note { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
-      .duty .calc { flex: 0 1 auto; margin-left: 36px; font-size: .9rem; font-weight: 700; color: var(--primary-dark); white-space: normal; word-break: normal; overflow-wrap: break-word; line-height: 1.4; }
-      .duty .edit { margin-left: auto; }
-      .duty .body > br { display: none; }
-      @media (min-width: 640px) {
-        .duty .body { flex: 1 1 220px; min-width: 220px; }
-        .duty .calc { margin-left: 0; }
-        .duty .edit { margin-left: 0; }
-      }
-      .duty .del {
-        flex: 0 0 auto;
-        background: transparent; border: 1.5px solid var(--danger); color: var(--danger);
-        font: inherit; font-size: .8rem; font-weight: 700;
-        border-radius: 8px; cursor: pointer; padding: 6px 12px; min-height: 2.5rem;
-      }
-      .duty .del.confirming {
-        background: var(--danger); color: #fff;
-        font-size: .8rem; font-weight: 700; line-height: 1.25;
-        border-radius: 8px; padding: 6px 10px; width: auto; max-width: 110px;
-      }
-      .badge {
-        display: inline-block; font-size: .72rem; font-weight: 700;
-        border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px;
-      }
-      .badge.hol { background: var(--warn-soft); color: var(--warn); }
-      .badge.src { background: var(--bg-soft); color: var(--ink-soft); }
       .empty-note { color: var(--ink-soft); font-size: .92rem; padding: 8px 0 2px; }
 
       details.plan { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--primary-soft); }
@@ -812,10 +759,6 @@
 
       /* İleri tarihli (bitişi beklenen) görev takvimde gri görünür */
       .cal-day .tag.future { background: #8b98a3; color: #ffffff; opacity: 1; }
-      /* Bitişi beklenen görev kartı: mavi tiksiz, gri kenarlıklı */
-      .duty.pending { border-color: #b6c0c8; background: var(--bg-soft); opacity: .92; }
-      .duty.pending .check { border-color: #8b98a3; }
-      .duty.pending .calc { color: var(--ink-soft); }
 
       /* Görevi Paylaş düğmesi: başında çok küçük WhatsApp simgesi.
          Yalnızca mavi tiki olmayan ileri tarihli görevlerde görünür;
@@ -1013,17 +956,57 @@
       table.entered th { color: var(--ink-soft); font-size: .8rem; text-transform: uppercase; letter-spacing: .3px; white-space: nowrap; overflow-wrap: normal; }
       /* Sütun genişlikleri sabit: tablo telefonda ekrana tam sığar,
          İşlem sütunundaki simgeler taşmaz */
-      table.entered th:nth-child(1) { width: 20%; }
-      table.entered th:nth-child(2) { width: 22%; }
-      table.entered th:nth-child(3) { width: 10%; }
-      table.entered th:nth-child(4) { width: 12%; }
-      table.entered th:nth-child(5) { width: 13%; }
-      table.entered th:nth-child(6) { width: 23%; }
+      table.entered th:nth-child(1) { width: 10.5%; }
+      table.entered th:nth-child(2) { width: 24.5%; }
+      table.entered th:nth-child(3) { width: 17.5%; }
+      table.entered th:nth-child(4) { width: 8%; }
+      table.entered th:nth-child(5) { width: 11.5%; }
+      table.entered th:nth-child(6) { width: 9.5%; }
+      table.entered th:nth-child(7) { width: 18.5%; }
       table.entered td.num, table.entered th.num { text-align: right; white-space: nowrap; }
-      table.entered td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+      table.entered td { vertical-align: middle; }
+      /* Seçim (mavi tik) bu listeden yapılır: seçili satır açık mavi,
+         satıra ya da tik kutusuna dokunmak seçimi değiştirir */
+      table.entered tr[data-id] { cursor: pointer; }
+      table.entered tr.selected-row td { background: var(--primary-soft); }
+      /* Tiksiz (Bitiş bekleniyor) satır beyaz/sade zemindedir;
+         tikli satırların açık mavi zemininden renk farkıyla
+         belirgin ayrılır, boş tik kutusu sade gri çerçevelidir */
+      table.entered tr.pending-row td { background: var(--pending-bg); }
+      table.entered th .check-mini {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 15px; height: 15px; border-radius: 4px; margin-right: 3px;
+        background: var(--primary); color: #ffffff;
+        font-size: .62rem; font-weight: 900; vertical-align: -2px;
+      }
+      /* TARİH / SAAT / GÜN başlığı gerekirse boşluklardan alt satıra
+         geçer; hiçbir kelime bölünmez */
+      table.entered th.date-head { white-space: normal; line-height: 1.35; }
+      .sel-check {
+        width: 32px; height: 32px; min-height: 32px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 2px solid #9db3c2; border-radius: 9px;
+        background: var(--card); color: #ffffff;
+        font: inherit; font-size: 1.05rem; font-weight: 900; line-height: 1;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .sel-check.on { background: var(--primary); border-color: var(--primary); }
+      .sel-check:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      table.entered td.sel-cell { padding-left: 2px; padding-right: 2px; }
+      table.entered td.date-cell { font-variant-numeric: tabular-nums; }
+      .d-date, .d-time, .d-day, .d-kind { display: block; line-height: 1.4; }
+      .d-date { font-weight: 600; white-space: nowrap; }
+      .d-time { white-space: nowrap; }
+      .d-day, .d-kind { color: var(--ink-soft); font-size: .82em; }
+      .hol-badge {
+        display: inline-block; background: #ef5350; color: #ffffff;
+        border-radius: 6px; padding: 1px 6px;
+        font-size: .92em; font-weight: 700; line-height: 1.35; white-space: nowrap;
+      }
+      .entered-sub.pending-sub { color: var(--pending-ink); font-weight: 800; font-size: .82rem; }
       /* Takvimde görev olan güne dokununca o günün görevi listede
          kısa süre belirginleşir */
-      table.entered tr.cal-highlight td { background: var(--primary-soft); }
+      table.entered tr.cal-highlight td { background: var(--today-bg); }
       .entered-total {
         margin-top: 12px;
         padding: 12px 14px;
@@ -1045,29 +1028,31 @@
         .wrap { padding-left: 12px; padding-right: 12px; }
         section.card { padding: 13px; }
         table.entered { font-size: .75rem; }
-        table.entered th { font-size: .60rem; letter-spacing: 0; }
+        table.entered th { letter-spacing: 0; }
         table.entered th, table.entered td { padding: 6px 2px; }
-        table.entered th:nth-child(1) { width: 21%; }
-        table.entered th:nth-child(2) { width: 20%; }
-        table.entered th:nth-child(3) { width: 9%; }
-        table.entered th:nth-child(4) { width: 15%; }
-        table.entered th:nth-child(5) { width: 14%; }
-        table.entered th:nth-child(6) { width: 21%; }
-        table.entered td:first-child { font-size: .73rem; letter-spacing: -.2px; }
+        table.entered th { font-size: .54rem; }
+        table.entered th .check-mini { width: 13px; height: 13px; font-size: .55rem; margin-right: 2px; }
+        .sel-check { width: 30px; height: 30px; min-height: 30px; font-size: 1rem; }
+        .d-date { font-size: .69rem; letter-spacing: -.4px; }
+        .d-time { font-size: .71rem; letter-spacing: -.3px; }
+        .entered-sub.pending-sub { font-size: .72rem; }
         table.entered td.num { white-space: normal; word-break: normal; overflow-wrap: normal; }
         table.entered .entered-sub { font-size: .68rem; overflow-wrap: normal; }
         table.entered .row-actions { gap: 3px; }
         table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
-          width: 31px; height: 31px; min-height: 31px;
+          width: 28px; height: 28px; min-height: 28px;
         }
       }
       @media (max-width: 380px) {
         table.entered { font-size: .71rem; }
-        table.entered th { font-size: .56rem; }
-        table.entered td:first-child { font-size: .68rem; }
+        table.entered th { font-size: .52rem; }
+        .sel-check { width: 28px; height: 28px; min-height: 28px; }
+        .d-date { font-size: .64rem; }
+        .d-time { font-size: .67rem; }
         table.entered .entered-sub { font-size: .64rem; }
+        .entered-sub.pending-sub { font-size: .66rem; }
         table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
-          width: 28px; height: 28px; min-height: 28px;
+          width: 26px; height: 26px; min-height: 26px;
         }
       }
 
@@ -1263,12 +1248,6 @@
       }
       .approval-pending[hidden] { display: none !important; }
 
-      .duty .edit {
-        flex: 0 0 auto;
-        background: transparent; border: 1.5px solid var(--line); color: var(--primary-dark);
-        font: inherit; font-size: .8rem; font-weight: 700;
-        border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 2.5rem;
-      }
       /* Görev düğmeleri simgelidir: kalem = düzenle, kırmızı çarpı = sil,
          WhatsApp simgesi = görevi paylaş. Yazı olmadığı için düğmeler
          telefonda ekrana tam sığar. */
@@ -1281,9 +1260,7 @@
       }
       .icon-btn svg { display: block; flex: 0 0 auto; }
       .icon-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-      .duty .edit.icon-btn { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
-      .duty .del.icon-btn { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
-      .duty .del.icon-btn.confirming, .row-actions .icon-btn.confirming {
+      .row-actions .icon-btn.confirming {
         width: auto; max-width: none; padding: 0 10px;
         background: var(--danger); color: #ffffff; border: 1.5px solid var(--danger);
         font-size: .8rem; font-weight: 800; white-space: nowrap;
@@ -1299,13 +1276,11 @@
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
       .row-actions .entered-del { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
-      /* Takvimden gelince görev kartı belirginleşir */
-      .duty.cal-highlight { outline: 3px solid var(--accent); outline-offset: 1px; }
       .cal-day .tag { cursor: pointer; }
       input[readonly] { background: var(--primary-soft); color: var(--ink-soft); }
 
 
-      /* Takvim ile Takvimde Tamamlanan Görevler: ince siyah çerçeve */
+      /* Takvim: ince siyah çerçeve */
       .black-frame {
         margin-top: 16px; padding: 12px;
         border: 1.5px solid #111111; border-radius: 18px;
@@ -1646,7 +1621,7 @@
                 <div class="mini-duty">11 Ara · Görev adı 07–16</div>
                 <div class="mini-legend"><span><i></i>Görev</span><span><i class="wk"></i>Hafta sonu</span></div>
               </div>
-              <div class="mini-btn">TAKVİMDE TAMAMLANAN GÖREVLER</div>
+              <div class="mini-btn">EKLENEN TÜM GÖREVLERİN LİSTESİ</div>
             </div>
             <figcaption><strong>Takvimde gör</strong><span>Eklediğin görevler takvimde isimleriyle görünsün.</span></figcaption>
           </figure>
@@ -1678,7 +1653,7 @@
         <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25 Mesai saatini, çalışılan ve kalan saatini anında gör. Hedefi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
-            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: görevin adını yazarken önceden gittiğin görevler açılır listede görünür. Başlangıç ve bitiş tarihini, saatini seçersen görevin kaç saat olduğu kendiliğinden dolar. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; mavi tikli olmayan gri göreve dokununca Takvimde Tamamlanan Görevler'de o görev açılır, WhatsApp simgesiyle paylaşabilirsin; mavi tikli göreve dokununca Eklenen Tüm Görevlerin Listesi açılır. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
+            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: görevin adını yazarken önceden gittiğin görevler açılır listede görünür. Başlangıç ve bitiş tarihini, saatini seçersen görevin kaç saat olduğu kendiliğinden dolar. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan ileri tarihli görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
             <li><strong>Maç görevleri sabittir:</strong> hafta içi 3 saat, hafta sonu 4,5 saat; saati kendiliğinden dolar, eklerken Gündüz Maçı veya Gece Maçı seçilir, grafikte doğru görünür. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
@@ -1754,7 +1729,7 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
-          <p class="hint"><strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> silmeden önce onay ister, silmek için bir kez daha dokunman gerekir. Mavi tiki olmayan ileri tarihli görevde <strong>WhatsApp</strong> simgesi görevi paylaşır.</p>
+          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan ileri tarihli görevde <strong>WhatsApp</strong> simgesi görevi paylaşır.</p>
           <div id="enteredRules"></div>
           <div class="entered-total" id="enteredTotalWrap"><span>Toplam saat</span><span class="total-value" id="enteredTotal">0 saat</span></div>
         </div>
@@ -1776,7 +1751,7 @@
       <div class="black-frame app-only">
       <section class="card app-only" aria-label="Aylık takvim" id="calendarCard">
         <h2 id="calTitle">TAKVİM</h2>
-        <p class="hint">Bu uygulamaya eklediğin görevler, ait oldukları günün hücresinde isimleriyle (varsa başlama–bitiş saatiyle) görünür. Takvim yalnızca bu uygulamada eklediğin görevleri gösterir; telefonunun takvim uygulamasından veri alınmaz. <strong>Boş bir güne dokunursan Görev Ekle sayfası o tarih hazır açılır. Mavi tikli olmayan gri göreve dokunursan Takvimde Tamamlanan Görevler'de o görev açılır, WhatsApp simgesiyle paylaşabilirsin. Mavi tikli göreve dokunursan Eklenen Tüm Görevlerin Listesi açılır.</strong></p>
+        <p class="hint">Bu uygulamaya eklediğin görevler, ait oldukları günün hücresinde isimleriyle (varsa başlama–bitiş saatiyle) görünür. Takvim yalnızca bu uygulamada eklediğin görevleri gösterir; telefonunun takvim uygulamasından veri alınmaz. <strong>Boş bir güne dokunursan Görev Ekle sayfası o tarih hazır açılır. Görev olan güne dokunursan Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir.</strong></p>
         <div class="cal-head"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="legend">
@@ -1788,18 +1763,6 @@
         </div>
       </section>
 
-      <section class="card collapsible app-only" aria-label="Takvimde Tamamlanan Görevler" id="dutiesCard">
-        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="dutiesBody">
-          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1e88e5"/><path d="m8.2 12.4 2.5 2.5 5.1-5.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TAKVİMDE TAMAMLANAN GÖREVLER</span>
-          <span class="collapse-icon" aria-hidden="true">▾</span>
-        </button>
-        <div class="collapse-body" id="dutiesBody" hidden>
-          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece seçili görevler çalışılan saate katılır; eksik veya fazla durum özetde otomatik gösterilir. Her görevi <strong>kalem</strong> simgesiyle düzenleyebilir, <strong>kırmızı çarpıyla</strong> silebilirsin; silmeden önce onay istenir.</p>
-          <p class="hint"><strong>İleri tarihli görevler takvimde gri görünür; mavi tik yapılmadan hesaba katılmaz, Bitiş bekleniyor yazar. Mavi tik yapınca hesaba katılır.</strong></p>
-          <div id="dutyList"></div>
-          <div class="empty-note" id="dutyEmpty">Bu ay için görev yok.</div>
-        </div>
-      </section>
       </div>
 
       <section class="card collapsible app-only" aria-label="Aylık Görev Saatleri Grafikleri" id="donutCard">
@@ -1947,7 +1910,7 @@
 
       <footer>
         <strong>Bu uygulama PM Caner DEMİR tarafından tasarlandı.</strong>
-        <div>Sürüm 12.12.2026</div>
+        <div>Sürüm 13.12.2026</div>
       </footer>
 
       <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmi bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmi çizelgeler esas alınmalıdır.</p>
@@ -3208,7 +3171,6 @@
 
         var mSig = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties);
         if (sigChanged("calendar", mSig)) renderCalendar(ym, monthDuties);
-        if (sigChanged("duties", mSig)) renderDuties(ym, monthDuties);
         renderPlan(remaining, ym, monthDuties, target, worked);
         if (sigChanged("donuts", mSig)) renderDonuts(ym, monthDuties);
         if (sigChanged("entered", mSig)) renderEntered(ym, monthDuties);
@@ -3452,10 +3414,8 @@
           });
           cell.innerHTML = html;
           /* Boş güne dokununca Görev Ekle sayfası o tarih hazır açılır.
-             Mavi tikli olmayan gri göreve dokununca Takvimde Tamamlanan
-             Görevler'deki o görev açılır (WhatsApp simgesi orada görünür);
-             mavi tikli göreve dokununca Eklenen Tüm Görevlerin Listesi
-             açılır. */
+             Görev olan güne (gri ya da mavi tikli) dokununca Eklenen
+             Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. */
           cell.setAttribute("role", "button");
           cell.setAttribute("tabindex", "0");
           if (dayDuties.length) {
@@ -3486,11 +3446,9 @@
 
       /* Takvimde dokununca:
          - Gün boşsa Görev Ekle sayfası o tarih hazır açılır.
-         - Mavi tikli olmayan gri göreve dokununca Takvimde
-           Tamamlanan Görevler açılır, o görev belirginleşir ve
-           Görevi Paylaş WhatsApp simgesi orada görünür.
-         - Mavi tikli (gri olmayan) göreve dokununca Eklenen Tüm
-           Görevlerin Listesi açılır, görev orada belirginleşir.
+         - Görev olan güne (gri ya da mavi tikli) dokununca Eklenen
+           Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir
+           ve ekrana gelir.
          Gün kartı yoktur. */
       function dutiesOnDate(dateKey) {
         return state.duties.filter(function (x) {
@@ -3519,32 +3477,13 @@
         }
       }
 
-      function highlightCompletedDuties(list) {
-        openCollapsibleById("dutiesCard");
-        var firstRow = null;
-        list.forEach(function (d) {
-          var row = document.querySelector("#dutyList .duty[data-id='" + d.id + "']");
-          if (row) {
-            row.classList.add("cal-highlight");
-            if (!firstRow) firstRow = row;
-            setTimeout(function () { row.classList.remove("cal-highlight"); }, 3000);
-          }
-        });
-        var target = firstRow || document.getElementById("dutiesCard");
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: firstRow ? "center" : "start" });
-        }
-      }
-
-      /* Takvimde tek göreve dokununca: mavi tikliyse Eklenen Tüm
-         Görevlerin Listesi, mavi tiksiz griyse Takvimde Tamamlanan
-         Görevler'deki o görev açılır */
+      /* Takvimde tek göreve dokununca Eklenen Tüm Görevlerin
+         Listesi açılır, o görev belirginleşir */
       function handleCalDutyTap(id) {
         var duty = null;
         state.duties.forEach(function (x) { if (x.id === id) duty = x; });
         if (!duty) return;
-        if (duty.selected) highlightEnteredDuties([duty]);
-        else highlightCompletedDuties([duty]);
+        highlightEnteredDuties([duty]);
       }
 
       function handleCalDayTap(dateKey) {
@@ -3553,125 +3492,7 @@
           openSheetForDate(dateKey);
           return;
         }
-        var grey = dayDuties.filter(function (d) { return !d.selected; });
-        if (grey.length === dayDuties.length) highlightCompletedDuties(grey);
-        else highlightEnteredDuties(dayDuties);
-      }
-
-      function dutyMeta(d) {
-        var dt = parseDateStr(d.date);
-        var parts = [d.date.split("-").reverse().join(".") + " " + DAY_NAMES[dt.getDay()]];
-        parts.push(isWeekend(d.date) ? "Hafta sonu" : "Hafta içi");
-        var meta = parts.join(" · ");
-        if (d.start) {
-          meta += "<br>Saat: " + esc(d.start);
-          if (d.end) {
-            meta += " – " + (dutyEndOffset(d) > 0
-              ? esc(fmtDateDots(addDaysStr(d.date, dutyEndOffset(d)))) + " " + esc(d.end) +
-                " (" + esc(endOffsetLabel(dutyEndOffset(d))) + ")"
-              : esc(d.end));
-          } else if (dutyEndDateOf(d)) {
-            meta += " başlangıç · bitiş tarihi: " + esc(fmtDateDots(dutyEndDateOf(d)));
-          }
-        }
-        if (isMatchDuty(d.title)) {
-          meta += matchPeriodOf(d)
-            ? "<br>" + esc(matchPeriodLabel(matchPeriodOf(d))) + ": sabit saat"
-            : "<br>Maç görevi: sabit saat · gündüz/gece seçilmedi; kalem simgesiyle seçebilirsin";
-        }
-        else if (d.hours === null) meta += "<br>Bitiş saati henüz girilmedi; bitiş saati eklenince hesaplanır";
-        if (holidayName(d.date)) meta += "<span class='badge hol'>Resmî tatil</span>";
-        return meta;
-      }
-
-      function renderDuties(ym, monthDuties) {
-        var list = document.getElementById("dutyList");
-        list.innerHTML = "";
-        var sorted = monthDuties.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
-        document.getElementById("dutyEmpty").style.display = sorted.length ? "none" : "block";
-        sorted.forEach(function (d) {
-          var pending = isPendingDuty(d);
-          var row = document.createElement("div");
-          row.className = "duty" + (d.selected ? " selected" : "") + (pending ? " pending" : "");
-          row.setAttribute("data-id", d.id);
-          row.setAttribute("role", "button");
-          row.setAttribute("tabindex", "0");
-          row.setAttribute("aria-pressed", d.selected ? "true" : "false");
-          var portion = dutyMonthPortion(d, ymKeyOf(ym));
-          var calcHtml = pending
-            ? "Bitiş bekleniyor" + (d.hours === null
-                ? "<br>= 0 sa"
-                : "<br><span class='calc-note'>mavi tik yapınca = " + fmt(portion.computed) + " sa</span>")
-            : d.hours === null
-            ? "Bitiş bekleniyor<br>= 0 sa"
-            : fmt(portion.raw) + " sa " + multiplierLabel(d, ymKeyOf(ym)) +
-              "<br>= " + fmt(portion.computed) + " sa" +
-              (Math.abs(portion.raw - d.hours) > 0.001
-                ? "<br><span class='calc-note'>bu aya düşen kısmı</span>" : "");
-          row.innerHTML =
-            "<span class='check'>✓</span>" +
-            "<span class='body'><span class='title'>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d))) + "</span><br><span class='meta'>" + dutyMeta(d) + "</span></span>" +
-            "<span class='calc'>" + calcHtml + "</span>";
-          /* Görevi Paylaş: yalnızca mavi tiki olmayan ileri tarihli
-             görevlerde; yalnızca WhatsApp simgesi görünür, yazı yoktur */
-          if (pending) {
-            var shareBtn = document.createElement("button");
-            shareBtn.className = "share-duty icon-only"; shareBtn.type = "button";
-            shareBtn.innerHTML = waIconSvg(20);
-            shareBtn.title = "Görevi Paylaş";
-            shareBtn.setAttribute("aria-label", d.title + " görevini WhatsApp grubunda paylaş");
-            shareBtn.addEventListener("click", function (ev) {
-              ev.stopPropagation();
-              openDutyShare(d);
-            });
-            row.appendChild(shareBtn);
-          }
-          var editBtn = document.createElement("button");
-          editBtn.className = "edit icon-btn"; editBtn.type = "button";
-          editBtn.innerHTML = pencilIconSvg(19); editBtn.title = "Düzenle";
-          editBtn.setAttribute("aria-label", d.title + " görevini düzenle");
-          editBtn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            startEdit(d);
-          });
-          row.appendChild(editBtn);
-          var del = document.createElement("button");
-          del.className = "del icon-btn"; del.type = "button";
-          del.innerHTML = crossIconSvg(18); del.title = "Görevi sil";
-          del.setAttribute("aria-label", d.title + " görevini sil");
-          /* İki aşamalı silme: görev yalnızca kullanıcı bilinçli olarak iki kez
-             onaylarsa silinir; tek dokunuş veya yanlışlıkla silme olmaz. */
-          var confirming = false, confirmTimer = null;
-          del.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            if (!confirming) {
-              confirming = true;
-              del.innerHTML = crossIconSvg(15) + "<span>Sil?</span>";
-              del.classList.add("confirming");
-              del.title = "Silmek için tekrar dokun";
-              del.setAttribute("aria-label", d.title + " görevini silmek için tekrar dokun");
-              confirmTimer = setTimeout(function () {
-                confirming = false;
-                if (del.isConnected) {
-                  del.innerHTML = crossIconSvg(18);
-                  del.classList.remove("confirming");
-                  del.title = "Görevi sil";
-                  del.setAttribute("aria-label", d.title + " görevini sil");
-                }
-              }, 5000);
-              return;
-            }
-            if (confirmTimer) clearTimeout(confirmTimer);
-            if (editingId === d.id) cancelEdit();
-            state.duties = state.duties.filter(function (x) { return x.id !== d.id; });
-            render();
-          });
-          row.appendChild(del);
-          function toggle() { d.selected = !d.selected; render(); }
-          row.addEventListener("click", toggle);
-          row.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
-          list.appendChild(row);
-        });
+        highlightEnteredDuties(dayDuties);
       }
 
       function fmtDateLong(dateKey) {
@@ -3955,6 +3776,25 @@
         body.innerHTML = html;
       }
 
+      /* EKLENEN TÜM GÖREVLERİN LİSTESİ tek listedir: seçim (mavi
+         tik) buradan yapılır; yalnızca mavi tikli görevler
+         çalışılan saate ve toplam saate katılır. İleri tarihli
+         tiksiz görevde "Bitiş bekleniyor" yazar, sonuç 0 sa görünür
+         ve WhatsApp simgesiyle paylaşılabilir; mavi tik yapılınca
+         hesaba katılır ve simge kaybolur. Satıra ya da tik
+         kutusuna dokunmak seçimi değiştirir; kalem düzenler,
+         kırmızı çarpı onay isteyip siler. */
+      var DAY_SHORT = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
+      /* Çok günlü görevde tarih aralığı kısa yazılır: 12-13/12/2026 */
+      function enteredDateLabel(d) {
+        var offset = dutyEndOffset(d);
+        if (!offset) return fmtDateDots(d.date);
+        var endKey = addDaysStr(d.date, offset);
+        var a = d.date.split("-"), b = endKey.split("-");
+        if (a[0] === b[0] && a[1] === b[1]) return a[2] + "-" + b[2] + "/" + b[1] + "/" + b[0];
+        if (a[0] === b[0]) return a[2] + "/" + a[1] + "-" + b[2] + "/" + b[1] + "/" + b[0];
+        return fmtDateDots(d.date) + " - " + fmtDateDots(endKey);
+      }
       function renderEntered(ym, monthDuties) {
         var box = document.getElementById("enteredRules");
         var totalEl = document.getElementById("enteredTotal");
@@ -3967,15 +3807,37 @@
         var sorted = manual.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
         var rows = sorted.map(function (d) {
           var portion = dutyMonthPortion(d, ymKeyOf(ym));
-          var sub = "";
-          if (d.hours !== null && Math.abs(portion.raw - d.hours) > 0.001) {
-            sub = "Bu aya düşen kısmı gösteriliyor; görevin tamamı " + fmt(d.hours) + " sa";
-          } else if (matchPeriodOf(d)) sub = matchPeriodLabel(matchPeriodOf(d));
-          else if (dutyEndOffset(d) > 0 && d.end) sub = "Bitiş: " + fmtDateDots(addDaysStr(d.date, dutyEndOffset(d))) + " " + d.end;
-          else if (dutyEndDateOf(d)) sub = "Bitiş tarihi: " + fmtDateDots(dutyEndDateOf(d));
           var pending = isPendingDuty(d);
-          if (pending || d.hours === null) sub = sub ? sub + " · Bitiş bekleniyor" : "Bitiş bekleniyor";
-          var titleCell = esc(d.title) + (sub ? "<span class='entered-sub'>" + esc(sub) + "</span>" : "");
+          var subHtml = "";
+          if (d.hours !== null && Math.abs(portion.raw - d.hours) > 0.001) {
+            subHtml += "<span class='entered-sub'>Bu aya düşen kısmı gösteriliyor; görevin tamamı " + fmt(d.hours) + " sa</span>";
+          }
+          /* "Bitiş bekleniyor" yalnızca görev adının altında, bir kez
+             yazılır; Saat ve Sonuç sütunlarında tekrarlanmaz. */
+          if (pending || d.hours === null) {
+            subHtml += "<span class='entered-sub pending-sub'>Bitiş bekleniyor</span>";
+          }
+          var titleCell = esc(d.title) + subHtml;
+          /* TARİH / SAAT / GÜN: tarih, başlangıç-bitiş saati, gün
+             kısaltması + Hafta içi/sonu; resmî tatilse kırmızı
+             "Resmi Tatil" rozeti. Saati olmayan maçta saat yerine
+             Gündüz Maçı / Gece Maçı yazar. */
+          var dt = parseDateStr(d.date);
+          var timeLabel = d.start
+            ? d.start.replace(":", ".") + (d.end ? " - " + d.end.replace(":", ".") : "")
+            : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Sabit saat" : "—"));
+          var kind = isWeekend(d.date) ? "Hafta sonu" : "Hafta içi";
+          var dayHtml = holidayName(d.date)
+            ? "<span class='d-day'>" + DAY_SHORT[dt.getDay()] + " · <span class='hol-badge'>Resmi Tatil</span></span>" +
+              "<span class='d-kind'>" + kind + "</span>"
+            : "<span class='d-day'>" + DAY_SHORT[dt.getDay()] + " · " + kind + "</span>";
+          var dateCell = "<td class='date-cell'><span class='d-date'>" + enteredDateLabel(d) + "</span>" +
+            "<span class='d-time'>" + esc(timeLabel) + "</span>" + dayHtml + "</td>";
+          var checkCell = "<td class='sel-cell'><button type='button' class='sel-check" + (d.selected ? " on" : "") +
+            "' data-id='" + d.id + "' aria-pressed='" + (d.selected ? "true" : "false") +
+            "' title='" + (d.selected ? "Seçimi kaldır" : "Seç") +
+            "' aria-label='" + esc(d.title) + " görevini " + (d.selected ? "seçimden kaldır" : "seç") + "'>" +
+            (d.selected ? "✓" : "") + "</button></td>";
           /* Görevi Paylaş: yalnızca mavi tiki olmayan ileri tarihli
              görevlerde; yalnızca WhatsApp simgesi görünür, yazı yoktur.
              Düzenle kalem, sil kırmızı çarpı simgesidir. */
@@ -3989,49 +3851,68 @@
             "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(17) + "</button>" +
             "<button type='button' class='icon-btn entered-del' data-id='" + d.id +
             "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(16) + "</button></div></td></tr>";
-          /* "Bitiş bekleniyor" yalnızca görev adının altında, bir kez
-             yazılır; Saat ve Sonuç sütunlarında tekrarlanmaz (dar
-             sütunda kelime bölünmesine yol açıyordu). Bitişi
-             beklenen görev hesaba katılmadığı için sonuç 0 sa'dır. */
-          if (d.hours === null) {
-            return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
-              "<td class='num'>—</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td><td class='num'><strong>0 sa</strong></td>" +
-              actions;
-          }
-          return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
-            "<td class='num'>" + fmt(portion.raw) + " sa</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
-            (pending
-              ? "<td class='num'><strong>0 sa</strong></td>"
-              : "<td class='num'><strong>" + fmt(portion.computed) + " sa</strong></td>") +
-            actions;
+          var saatCell = d.hours === null ? "—" : fmt(portion.raw) + " sa";
+          /* Mavi tiki olmayan görev hesaba katılmaz: sonuç 0 sa */
+          var sonucCell = (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
+          return "<tr data-id='" + d.id + "' class='" + (d.selected ? "selected-row" : "") + (pending ? " pending-row" : "") + "'>" +
+            checkCell + dateCell + "<td>" + titleCell + "</td>" +
+            "<td class='num'>" + saatCell + "</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
+            "<td class='num'><strong>" + sonucCell + "</strong></td>" + actions;
         }).join("");
-        box.innerHTML = "<table class='entered'><thead><tr><th>Tarih</th><th>Görev</th><th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th>İşlem</th></tr></thead><tbody>" + rows + "</tbody></table>";
-        /* Bitişi beklenen ileri tarihli görevler toplama katılmaz */
+        box.innerHTML = "<table class='entered'><thead><tr>" +
+          "<th><span class='check-mini' aria-hidden='true'>✓</span>Seç</th>" +
+          "<th class='date-head'>Tarih / Saat / Gün</th><th>Görev</th>" +
+          "<th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th>İşlem</th>" +
+          "</tr></thead><tbody>" + rows + "</tbody></table>";
+        /* Toplam saate yalnızca mavi tikli görevler katılır */
         var total = manual.reduce(function (sum, d) {
-          return sum + (isPendingDuty(d) ? 0 : dutyMonthPortion(d, ymKeyOf(ym)).computed);
+          return sum + (d.selected ? dutyMonthPortion(d, ymKeyOf(ym)).computed : 0);
         }, 0);
         if (totalEl) totalEl.textContent = fmt(total) + " saat";
+        function dutyById(id) {
+          var target = null;
+          state.duties.forEach(function (x) { if (x.id === id) target = x; });
+          return target;
+        }
+        /* Seçim: tik kutusuna ya da satırın kendisine dokunulur */
+        function toggleDuty(id) {
+          var target = dutyById(id);
+          if (!target) return;
+          target.selected = !target.selected;
+          render();
+        }
+        box.querySelectorAll(".sel-check").forEach(function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            toggleDuty(+btn.getAttribute("data-id"));
+          });
+        });
+        box.querySelectorAll("tr[data-id]").forEach(function (row) {
+          row.addEventListener("click", function () {
+            toggleDuty(+row.getAttribute("data-id"));
+          });
+        });
         /* Düzenle: Görev Ekle panelini açıp görevi yükler.
-           Sil: önce onay ister, ikinci dokunuşta siler. */
+           Sil: önce onay ister, ikinci dokunuşta siler.
+           Bu düğmeler seçimi değiştirmez. */
         box.querySelectorAll(".entered-share").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = +btn.getAttribute("data-id");
-            var target = null;
-            state.duties.forEach(function (x) { if (x.id === id) target = x; });
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var target = dutyById(+btn.getAttribute("data-id"));
             if (target) openDutyShare(target);
           });
         });
         box.querySelectorAll(".entered-edit").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var id = +btn.getAttribute("data-id");
-            var target = null;
-            state.duties.forEach(function (x) { if (x.id === id) target = x; });
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var target = dutyById(+btn.getAttribute("data-id"));
             if (target) startEdit(target);
           });
         });
         box.querySelectorAll(".entered-del").forEach(function (btn) {
           var confirming = false, timer = null;
-          btn.addEventListener("click", function () {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
             if (!confirming) {
               confirming = true;
               btn.innerHTML = crossIconSvg(13) + "<span>Sil?</span>";
