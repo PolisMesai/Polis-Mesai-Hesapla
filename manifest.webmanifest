@@ -1,7 +1,15 @@
 {
   "background_color": "#ffffff",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "description": "Polis mesai ve görev saati hesaplama uygulaması.",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "icons": [
     {
       "purpose": "any",
@@ -22,11 +30,19 @@
       "type": "image/png"
     }
   ],
+  "id": "./index.html",
   "lang": "tr",
   "name": "Polis Mesai Hesapla",
   "orientation": "portrait",
+  "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://polismesai.github.io/Polis-Mesai-Hesapla/manifest.webmanifest"
+    }
+  ],
   "scope": "./",
-  "short_name": "Polis Mesai Hesapla",
-  "start_url": "./index.html",
+  "short_name": "Polis Mesai",
+  "start_url": "./index.html?uygulama=1",
   "theme_color": "#0288d1"
 }
