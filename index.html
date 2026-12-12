@@ -1101,14 +1101,6 @@
         font: inherit; font-size: .8rem; font-weight: 700;
         border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 2.5rem;
       }
-      /* Grupta Paylaş: görev değişimi mesajını hazır metinle WhatsApp'ta açar */
-      .duty .share {
-        flex: 0 0 auto; display: inline-flex; align-items: center;
-        background: #8fe3ae; border: 1.5px solid #8fe3ae; color: #14532d;
-        font: inherit; font-size: .8rem; font-weight: 700; text-decoration: none;
-        border-radius: 8px; padding: 6px 10px; cursor: pointer; min-height: 2.5rem;
-      }
-      .duty .share:active { background: #6fd598; }
       input[readonly] { background: var(--primary-soft); color: var(--ink-soft); }
 
 
@@ -1568,7 +1560,7 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
-          <p class="hint"><strong>Düzenle</strong> düğmesi görevi panelde açar; <strong>Sil</strong> düğmesi silmeden önce onay ister, silmek için düğmeye bir kez daha dokunman gerekir. <strong>Grupta Paylaş</strong> düğmesi görevin adı, tarihi, saatleri ve yeriyle hazır değişim mesajını WhatsApp'ta açar; grubunu seçip gönderirsin.</p>
+          <p class="hint"><strong>Düzenle</strong> düğmesi görevi panelde açar; <strong>Sil</strong> düğmesi silmeden önce onay ister, silmek için düğmeye bir kez daha dokunman gerekir.</p>
           <div id="enteredRules"></div>
           <div class="entered-total" id="enteredTotalWrap"><span>Toplam saat</span><span class="total-value" id="enteredTotal">0 saat</span></div>
         </div>
@@ -1785,10 +1777,6 @@
               <input type="text" id="dutyTitle" placeholder="Görevin adını yaz" autocomplete="off" enterkeyhint="done" role="combobox" aria-expanded="false" aria-controls="titleDropdown" aria-autocomplete="list" />
               <div class="title-dropdown" id="titleDropdown" role="listbox" aria-label="Önceden gittiğin görevler" hidden></div>
             </div>
-          </div>
-          <div>
-            <label for="dutyPlace">Görev Yeri</label>
-            <input type="text" id="dutyPlace" placeholder="Görevin yerini yaz (isteğe bağlı)" autocomplete="off" enterkeyhint="done" />
           </div>
           <div class="match-note" id="matchNote" hidden>
             <div class="match-period-row" id="matchPeriodRow" role="group" aria-label="Maç gündüz mü gece mi">
@@ -3145,40 +3133,6 @@
         }
       }
 
-      /* Grupta Paylaş: görev değişimi mesajı görevin adı, tarihi,
-         saatleri ve (girildiyse) yeriyle otomatik hazırlanır; düğme
-         hazır metinle WhatsApp paylaşımını açar, kullanıcı grubunu
-         seçip gönderir. Paylaşım yalnızca dokunuşla başlar,
-         kendiliğinden mesaj gönderilmez. */
-      function dutyShareText(d) {
-        var dt = parseDateStr(d.date);
-        var lines = [
-          "Merhaba, görev değişimi yapmak istiyorum.",
-          "Görev: " + d.title,
-          "Tarih: " + dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] + " " + dt.getFullYear() + " " + DAY_NAMES[dt.getDay()]
-        ];
-        if (isMatchDuty(d.title)) {
-          var period = matchPeriodLabel(matchPeriodOf(d));
-          lines.push("Saat: " + (period ? period + ", " : "") + "sabit " + fmt(matchHours(d.date)) +
-            " saat (" + (isWeekend(d.date) ? "hafta sonu" : "hafta içi") + ")");
-        } else if (d.start && d.end) {
-          lines.push("Saat: " + d.start + " – " + (dutyEndOffset(d) > 0
-            ? fmtDateDots(addDaysStr(d.date, dutyEndOffset(d))) + " " + d.end
-            : d.end));
-        } else if (d.start) {
-          lines.push("Saat: " + d.start + " başlangıç, bitiş saati henüz belli değil");
-        } else if (typeof d.hours === "number" && d.hours > 0) {
-          lines.push("Saat: " + fmt(d.hours) + " saat");
-        }
-        var place = typeof d.place === "string" ? d.place.trim() : "";
-        if (place) lines.push("Yer: " + place);
-        lines.push("Benim yerime gidebilecek veya değişmek isteyen var mı?");
-        return lines.join("\n");
-      }
-      function dutyShareUrl(d) {
-        return "https://wa.me/?text=" + encodeURIComponent(dutyShareText(d));
-      }
-
       function dutyMeta(d) {
         var dt = parseDateStr(d.date);
         var parts = [d.date.split("-").reverse().join(".") + " " + DAY_NAMES[dt.getDay()]];
@@ -3201,7 +3155,6 @@
             : "<br>Maç görevi: sabit saat · gündüz/gece seçilmedi; Düzenle ile seçebilirsin";
         }
         else if (d.hours === null) meta += "<br>Bitiş saati henüz girilmedi; bitiş saati eklenince hesaplanır";
-        if (typeof d.place === "string" && d.place.trim()) meta += "<br>Yer: " + esc(d.place.trim());
         if (holidayName(d.date)) meta += "<span class='badge hol'>Resmî tatil</span>";
         return meta;
       }
@@ -3236,13 +3189,6 @@
             startEdit(d);
           });
           row.appendChild(editBtn);
-          var shareBtn = document.createElement("a");
-          shareBtn.className = "share"; shareBtn.textContent = "Grupta Paylaş";
-          shareBtn.href = dutyShareUrl(d);
-          shareBtn.target = "_blank"; shareBtn.rel = "noopener";
-          shareBtn.setAttribute("aria-label", d.title + " görevini WhatsApp grubunda paylaş");
-          shareBtn.addEventListener("click", function (ev) { ev.stopPropagation(); });
-          row.appendChild(shareBtn);
           var del = document.createElement("button");
           del.className = "del"; del.type = "button"; del.textContent = "Sil"; del.title = "Görevi sil";
           del.setAttribute("aria-label", d.title + " görevini sil");
@@ -3500,21 +3446,16 @@
           } else if (matchPeriodOf(d)) sub = matchPeriodLabel(matchPeriodOf(d));
           else if (dutyEndOffset(d) > 0 && d.end) sub = "Bitiş: " + fmtDateDots(addDaysStr(d.date, dutyEndOffset(d))) + " " + d.end;
           else if (dutyEndDateOf(d)) sub = "Bitiş tarihi: " + fmtDateDots(dutyEndDateOf(d));
-          var titleCell = esc(d.title) + (sub ? "<span class='entered-sub'>" + esc(sub) + "</span>" : "") +
-            (typeof d.place === "string" && d.place.trim()
-              ? "<span class='entered-sub'>Yer: " + esc(d.place.trim()) + "</span>" : "");
-          var shareCell = "<a class='btn mini whatsapp entered-share' href='" + esc(dutyShareUrl(d)) +
-            "' target='_blank' rel='noopener' aria-label='" + esc(d.title) +
-            " görevini WhatsApp grubunda paylaş'>Grupta Paylaş</a>";
+          var titleCell = esc(d.title) + (sub ? "<span class='entered-sub'>" + esc(sub) + "</span>" : "");
           if (d.hours === null) {
             return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
               "<td class='num'>Bitiş bekleniyor</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td><td class='num'><strong>0 sa</strong></td>" +
-              "<td><div class='row-actions'><button type='button' class='btn mini secondary entered-edit' data-id='" + d.id + "'>Düzenle</button>" + shareCell +
+              "<td><div class='row-actions'><button type='button' class='btn mini secondary entered-edit' data-id='" + d.id + "'>Düzenle</button>" +
               "<button type='button' class='btn mini danger-outline entered-del' data-id='" + d.id + "'>Sil</button></div></td></tr>";
           }
           return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
             "<td class='num'>" + fmt(portion.raw) + " sa</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td><td class='num'><strong>" + fmt(portion.computed) + " sa</strong></td>" +
-            "<td><div class='row-actions'><button type='button' class='btn mini secondary entered-edit' data-id='" + d.id + "'>Düzenle</button>" + shareCell +
+            "<td><div class='row-actions'><button type='button' class='btn mini secondary entered-edit' data-id='" + d.id + "'>Düzenle</button>" +
             "<button type='button' class='btn mini danger-outline entered-del' data-id='" + d.id + "'>Sil</button></div></td></tr>";
         }).join("");
         box.innerHTML = "<table class='entered'><thead><tr><th>Tarih</th><th>Görev</th><th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th>İşlem</th></tr></thead><tbody>" + rows + "</tbody></table>";
@@ -3712,11 +3653,13 @@
       }
 
       /* ---------- Görev ekleme ve düzenleme ---------- */
-      function addDuty(date, title, hours, start, end, endDate, matchPeriod, place) {
+      function addDuty(date, title, hours, start, end, endDate, matchPeriod) {
         state.duties.push({
           id: state.nextId++, date: date, title: title, hours: hours, source: "manuel", selected: true,
           start: start || "", end: end || "", endDate: endDate || "", matchPeriod: matchPeriod || "",
-          place: place || ""
+          /* Eski kayıtlardaki yer bilgisi veri kaybı olmasın diye saklanan
+             veride korunur; formda ve listede gösterilmez. */
+          place: ""
         });
       }
       /* Başlangıç tarih+saati ile bitiş tarih+saati arasındaki saat.
@@ -4108,7 +4051,6 @@
 
       function clearDutyForm() {
         document.getElementById("dutyTitle").value = "";
-        document.getElementById("dutyPlace").value = "";
         document.getElementById("dutyStart").value = "";
         document.getElementById("dutyEnd").value = "";
         document.getElementById("dutyHours").value = "";
@@ -4229,7 +4171,6 @@
       function loadDutyIntoForm(d, date) {
         document.getElementById("dutyDate").value = date;
         document.getElementById("dutyTitle").value = d.title;
-        document.getElementById("dutyPlace").value = typeof d.place === "string" ? d.place : "";
         document.getElementById("dutyStart").value = d.start || "";
         document.getElementById("dutyEnd").value = d.end || "";
         document.getElementById("dutyEndDate").value = d.end
@@ -4294,7 +4235,6 @@
         var msg = document.getElementById("addMsg");
         var date = document.getElementById("dutyDate").value;
         var title = document.getElementById("dutyTitle").value.trim();
-        var place = document.getElementById("dutyPlace").value.trim().slice(0, 200);
         var start = document.getElementById("dutyStart").value;
         var end = document.getElementById("dutyEnd").value;
         var endDate = document.getElementById("dutyEndDate").value;
@@ -4365,11 +4305,11 @@
           if (target) {
             target.date = date; target.title = title; target.hours = hours;
             target.start = saveStart; target.end = saveEnd;
-            target.endDate = saveEndDate; target.matchPeriod = savePeriod; target.place = place;
+            target.endDate = saveEndDate; target.matchPeriod = savePeriod;
           }
           cancelEdit();
         } else {
-          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, place);
+          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod);
           addedIds.push(state.duties[state.duties.length - 1].id);
           clearDutyForm();
         }
