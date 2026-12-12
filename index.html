@@ -359,7 +359,7 @@
       .mini-title { font-size: .72rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 7px; }
       .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .mini-stat { background: var(--primary-soft); border-radius: 9px; padding: 5px 6px; min-width: 0; }
-      .mini-stat .mk { font-size: .5rem; font-weight: 700; letter-spacing: .2px; color: var(--ink-soft); text-transform: uppercase; overflow-wrap: break-word; }
+      .mini-stat .mk { font-size: .46rem; font-weight: 700; letter-spacing: 0; color: var(--ink-soft); text-transform: uppercase; overflow-wrap: normal; word-break: normal; }
       .mini-stat .mv { font-size: .84rem; font-weight: 800; color: var(--primary-dark); line-height: 1.2; }
       .mini-stat .ms { font-size: .54rem; color: var(--ink-soft); overflow-wrap: break-word; }
       .mini-progress { margin-top: 9px; }
@@ -772,16 +772,19 @@
       /* Sağ altta sabit yüzen Görev Ekle düğmesi: her bölümde görünür,
          dokununca görev ekle sayfası açılır. Yalnızca yüklü
          uygulamada görünür (app-only); tanıtım sayfasında yoktur. */
-      /* İki yüzen düğme de birebir aynı boyutta, modern yuvarlak ve
-         hafif gölgeli: Görev Ekle sayfanın mavi tonunda, artısı ve
-         yazısı beyaz; WhatsApp düğmesinde gönderilen resimdeki gibi
-         beyaz zemin üzerinde yeşil konuşma balonu/telefon simgesi. */
+      /* İki yüzen düğme de birebir aynı boyutta ve modern yuvarlak:
+         gölge yoktur, ikisinin de çevresinde hafif siyah yuvarlak
+         çizgi (ince siyah çerçeve) vardır. Görev Ekle sayfanın mavi
+         tonunda, artısı ve yazısı beyaz; WhatsApp düğmesinde
+         gönderilen resimdeki gibi beyaz zemin üzerinde yeşil
+         konuşma balonu/telefon simgesi. */
       .fab-add, .fab-wa {
         position: fixed; z-index: 800;
         bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
         width: 5.4rem; height: 5.4rem; padding: 7px;
-        border: none; border-radius: 50%; cursor: pointer;
+        border: 1.5px solid rgba(17, 17, 17, .5); border-radius: 50%; cursor: pointer;
+        box-shadow: none;
         text-decoration: none;
         font: inherit; font-size: .74rem; font-weight: 900; line-height: 1.15; text-align: center;
         -webkit-tap-highlight-color: transparent;
@@ -790,8 +793,6 @@
         right: calc(16px + env(safe-area-inset-right, 0px));
         background: linear-gradient(180deg, #039be5 0%, #0277bd 55%, #01579b 100%);
         color: #ffffff;
-        text-shadow: 0 1px 2px rgba(1, 50, 90, .4);
-        box-shadow: 0 6px 18px rgba(2, 119, 189, .38), inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -3px 7px rgba(1, 60, 105, .25);
       }
       .fab-add:active, .fab-wa:active { filter: brightness(.93); }
       .fab-add:focus-visible, .fab-wa:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
@@ -806,9 +807,7 @@
       .fab-wa {
         left: calc(16px + env(safe-area-inset-left, 0px));
         background: linear-gradient(180deg, #ffffff 0%, #f2fbf0 100%);
-        border: 1.5px solid #c4e5c0;
         color: #0e8a09;
-        box-shadow: 0 6px 18px rgba(18, 120, 16, .28), inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -3px 7px rgba(18, 120, 16, .10);
       }
 
       /* İleri tarihli (bitişi beklenen) görev takvimde gri görünür */
@@ -1009,17 +1008,19 @@
       ul.rules { margin: 6px 0; padding-left: 20px; font-size: .93rem; }
       ul.rules li { margin: 3px 0; }
       table.entered { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .92rem; margin-top: 6px; }
-      table.entered th, table.entered td { border-bottom: 1px solid var(--line); padding: 7px 5px; text-align: left; overflow-wrap: break-word; }
-      table.entered th { color: var(--ink-soft); font-size: .8rem; text-transform: uppercase; letter-spacing: .3px; }
+      table.entered th, table.entered td { border-bottom: 1px solid var(--line); padding: 7px 5px; text-align: left; overflow-wrap: break-word; word-break: normal; hyphens: none; }
+      /* Başlıklar tek parça kalır: ÇARPAN gibi başlıklar bölünmez */
+      table.entered th { color: var(--ink-soft); font-size: .8rem; text-transform: uppercase; letter-spacing: .3px; white-space: nowrap; overflow-wrap: normal; }
       /* Sütun genişlikleri sabit: tablo telefonda ekrana tam sığar,
          İşlem sütunundaki simgeler taşmaz */
-      table.entered th:nth-child(1) { width: 21%; }
-      table.entered th:nth-child(2) { width: 21%; }
+      table.entered th:nth-child(1) { width: 20%; }
+      table.entered th:nth-child(2) { width: 22%; }
       table.entered th:nth-child(3) { width: 10%; }
-      table.entered th:nth-child(4) { width: 11%; }
-      table.entered th:nth-child(5) { width: 14%; }
+      table.entered th:nth-child(4) { width: 12%; }
+      table.entered th:nth-child(5) { width: 13%; }
       table.entered th:nth-child(6) { width: 23%; }
       table.entered td.num, table.entered th.num { text-align: right; white-space: nowrap; }
+      table.entered td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
       /* Takvimde görev olan güne dokununca o günün görevi listede
          kısa süre belirginleşir */
       table.entered tr.cal-highlight td { background: var(--primary-soft); }
@@ -1033,12 +1034,41 @@
         font-weight: 700; color: var(--primary-dark);
       }
       .entered-total .total-value { font-size: 1.15rem; font-weight: 800; }
+      /* Telefonda yazılar ve düğmeler sayfaya göre ayarlanır: kart
+         iç boşluğu biraz daralır, tablo sütunları hiçbir kelime
+         bölünmeyecek ve taşma olmayacak genişliktedir. Çarpan
+         sütunu başlığın tek parça sığacağı kadar geniştir; görev
+         sütunu "Bitiş bekleniyor" yazısının kelimeleri bölünmeden
+         sığacağı kadardır. Sayı hücreleri gerekirse yalnızca
+         boşluktan alt satıra geçer, kelime ortadan bölünmez. */
       @media (max-width: 560px) {
-        table.entered { font-size: .76rem; }
-        table.entered th { font-size: .64rem; letter-spacing: 0; }
-        table.entered th, table.entered td { padding: 6px 3px; }
-        table.entered td.num, table.entered th.num { white-space: normal; }
-        table.entered .entered-sub { font-size: .68rem; }
+        .wrap { padding-left: 12px; padding-right: 12px; }
+        section.card { padding: 13px; }
+        table.entered { font-size: .75rem; }
+        table.entered th { font-size: .60rem; letter-spacing: 0; }
+        table.entered th, table.entered td { padding: 6px 2px; }
+        table.entered th:nth-child(1) { width: 21%; }
+        table.entered th:nth-child(2) { width: 20%; }
+        table.entered th:nth-child(3) { width: 9%; }
+        table.entered th:nth-child(4) { width: 15%; }
+        table.entered th:nth-child(5) { width: 14%; }
+        table.entered th:nth-child(6) { width: 21%; }
+        table.entered td:first-child { font-size: .73rem; letter-spacing: -.2px; }
+        table.entered td.num { white-space: normal; word-break: normal; overflow-wrap: normal; }
+        table.entered .entered-sub { font-size: .68rem; overflow-wrap: normal; }
+        table.entered .row-actions { gap: 3px; }
+        table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
+          width: 31px; height: 31px; min-height: 31px;
+        }
+      }
+      @media (max-width: 380px) {
+        table.entered { font-size: .71rem; }
+        table.entered th { font-size: .56rem; }
+        table.entered td:first-child { font-size: .68rem; }
+        table.entered .entered-sub { font-size: .64rem; }
+        table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
+          width: 28px; height: 28px; min-height: 28px;
+        }
       }
 
       /* Uygulamayı Paylaş: karekod ve düğmeler (link açıkça gösterilmez) */
@@ -3944,7 +3974,7 @@
           else if (dutyEndOffset(d) > 0 && d.end) sub = "Bitiş: " + fmtDateDots(addDaysStr(d.date, dutyEndOffset(d))) + " " + d.end;
           else if (dutyEndDateOf(d)) sub = "Bitiş tarihi: " + fmtDateDots(dutyEndDateOf(d));
           var pending = isPendingDuty(d);
-          if (pending) sub = sub ? sub + " · Bitiş bekleniyor" : "Bitiş bekleniyor";
+          if (pending || d.hours === null) sub = sub ? sub + " · Bitiş bekleniyor" : "Bitiş bekleniyor";
           var titleCell = esc(d.title) + (sub ? "<span class='entered-sub'>" + esc(sub) + "</span>" : "");
           /* Görevi Paylaş: yalnızca mavi tiki olmayan ileri tarihli
              görevlerde; yalnızca WhatsApp simgesi görünür, yazı yoktur.
@@ -3959,15 +3989,19 @@
             "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(17) + "</button>" +
             "<button type='button' class='icon-btn entered-del' data-id='" + d.id +
             "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(16) + "</button></div></td></tr>";
+          /* "Bitiş bekleniyor" yalnızca görev adının altında, bir kez
+             yazılır; Saat ve Sonuç sütunlarında tekrarlanmaz (dar
+             sütunda kelime bölünmesine yol açıyordu). Bitişi
+             beklenen görev hesaba katılmadığı için sonuç 0 sa'dır. */
           if (d.hours === null) {
             return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
-              "<td class='num'>Bitiş bekleniyor</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td><td class='num'><strong>0 sa</strong></td>" +
+              "<td class='num'>—</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td><td class='num'><strong>0 sa</strong></td>" +
               actions;
           }
           return "<tr><td>" + d.date.split("-").reverse().join(".") + "</td><td>" + titleCell + "</td>" +
             "<td class='num'>" + fmt(portion.raw) + " sa</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
             (pending
-              ? "<td class='num'>Bitiş bekleniyor</td>"
+              ? "<td class='num'><strong>0 sa</strong></td>"
               : "<td class='num'><strong>" + fmt(portion.computed) + " sa</strong></td>") +
             actions;
         }).join("");
