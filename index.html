@@ -736,8 +736,7 @@
         font-weight: 700; font-size: .92rem; line-height: 1.45;
       }
       .match-note[hidden], #dutyTimesWrap[hidden] { display: none !important; }
-      .match-note p { margin: 0; }
-      .match-period-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+      .match-period-row { display: flex; gap: 10px; flex-wrap: wrap; }
       .match-period-row .chip {
         flex: 1 1 140px; text-align: center; font-size: 1rem; padding: 12px 14px;
         background: var(--card); color: var(--ink);
@@ -810,24 +809,19 @@
       }
       .title-dropdown[hidden] { display: none !important; }
       .title-option {
-        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        display: flex; align-items: center; justify-content: flex-start; gap: 10px;
         width: 100%; text-align: left; cursor: pointer; font: inherit;
         border: none; border-radius: 9px; background: transparent; color: var(--ink);
         padding: 11px 12px; min-height: 2.9rem; font-weight: 700;
         -webkit-tap-highlight-color: transparent;
       }
       .title-option:active, .title-option:focus-visible { background: var(--primary-soft); outline: none; }
-      .title-option .t-count {
-        flex: 0 0 auto; font-size: .78rem; font-weight: 800;
-        background: var(--primary-soft); color: var(--primary-dark);
-        border-radius: 999px; padding: 2px 8px; white-space: nowrap;
-      }
       /* Başlangıç / bitiş: tarih ve saat yan yana */
       .datetime-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; }
       .datetime-grid label { margin-top: 12px; }
       #dutyFormWrap.match-mode .datetime-grid { grid-template-columns: minmax(0, 1fr); }
       #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden] { display: none !important; }
-      /* Görevin kaç saat olduğu: elle yazılabilir, saatlerden de dolar */
+      /* Görevin kaç saat olduğu: başlangıç–bitişten kendiliğinden hesaplanır, elle yazılamaz */
       .hours-row { display: flex; align-items: center; gap: 10px; }
       .hours-row input { flex: 1 1 auto; min-width: 0; font-size: 1.15rem; font-weight: 800; }
       .hours-row .hours-unit { flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); }
@@ -879,7 +873,8 @@
       }
       .duty-summary input#dutyHours:focus { outline: none; }
       .add-row { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
-      .add-row #addDutyBtn { flex: 1 1 180px; font-size: 1.02rem; padding: 13px 16px; }
+      .add-row #addDutyBtn { flex: 1 1 150px; font-size: 1.02rem; padding: 13px 16px; }
+      .add-row #clearDutyBtn { flex: 0 1 110px; font-size: 1.02rem; padding: 13px 16px; }
       .add-row #addAndNewBtn { flex: 1 1 180px; font-size: 1.02rem; padding: 13px 16px; }
       /* Birden çok güne ekleme: Tek gün / Her hafta aynı gün / Seçili günler */
       .repeat-box { margin-top: 14px; }
@@ -1433,7 +1428,7 @@
         <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25 Mesai saatini, çalışılan ve kalan saatini anında gör. Hedefi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
-            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: görevin adını yazarken önceden gittiğin görevler açılır listede görünür. Başlangıç ve bitiş tarihini, saatini seçersen görevin kaç saat olduğu kendiliğinden dolar; kaç saat olduğunu elle yazarsan bitiş saati ona göre kendiliğinden ayarlanır, ikisi her zaman aynı olur. Tekrarla düğmesiyle aynı görevi başka güne kopyalayabilir, takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca eklediğin görevler bölümüne gidersin, görevini orada düzenleyip silebilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
+            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: görevin adını yazarken önceden gittiğin görevler açılır listede görünür. Başlangıç ve bitiş tarihini, saatini seçersen görevin kaç saat olduğu kendiliğinden dolar. Tekrarla düğmesiyle aynı görevi başka güne kopyalayabilir, takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca eklediğin görevler bölümüne gidersin, görevini orada düzenleyip silebilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
             <li><strong>Maç görevleri sabittir:</strong> hafta içi 3 saat, hafta sonu 4,5 saat; saati kendiliğinden dolar, eklerken Gündüz Maçı veya Gece Maçı seçilir, grafikte doğru görünür. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
@@ -1724,10 +1719,8 @@
               <input type="text" id="dutyTitle" placeholder="Görevin adını yaz" autocomplete="off" enterkeyhint="done" role="combobox" aria-expanded="false" aria-controls="titleDropdown" aria-autocomplete="list" />
               <div class="title-dropdown" id="titleDropdown" role="listbox" aria-label="Önceden gittiğin görevler" hidden></div>
             </div>
-            <p class="date-info">Önceden gittiğin görevler, ad alanına dokununca açılır listede görünür; dokunup seçebilirsin.</p>
           </div>
           <div class="match-note" id="matchNote" hidden>
-            <p>Maç görevinde saat kendiliğinden dolar: <strong>hafta içi 3 saat, hafta sonu 4,5 saat</strong>. Maçın gündüz mü gece mi olduğunu seç; grafikte doğru tarafta görünmesi için bu seçim gerekir.</p>
             <div class="match-period-row" id="matchPeriodRow" role="group" aria-label="Maç gündüz mü gece mi">
               <button class="chip" type="button" data-period="gunduz" aria-pressed="false">Gündüz Maçı</button>
               <button class="chip" type="button" data-period="gece" aria-pressed="false">Gece Maçı</button>
@@ -1760,14 +1753,14 @@
           <div>
             <label for="dutyHours">Görevin Kaç Saat Olduğu</label>
             <div class="hours-row">
-              <input type="text" id="dutyHours" inputmode="decimal" placeholder="örn. 9" autocomplete="off" enterkeyhint="done" aria-describedby="dutyHoursHint" />
+              <input type="text" id="dutyHours" readonly autocomplete="off" />
               <span class="hours-unit">saat</span>
             </div>
-            <p class="date-info" id="dutyHoursHint">Başlangıç ve bitiş saatini yazarsan kaç saat olduğu kendiliğinden dolar. Kaç saat olduğunu elle yazarsan bitiş saati ona göre kendiliğinden ayarlanır; ikisi her zaman aynı olur.</p>
           </div>
           <div class="duty-preview-box" id="dutyPreview" aria-live="polite"></div>
           <div class="add-row">
             <button class="btn" id="addDutyBtn" type="button">Görevi ekle</button>
+            <button class="btn secondary" id="clearDutyBtn" type="button">Temizle</button>
             <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none">Vazgeç</button>
           </div>
           <div class="undo-row">
@@ -1832,18 +1825,12 @@
       /* Formda seçili maç türü: "gunduz", "gece" veya henüz seçilmediyse "".
          Maç saati yine sabittir; seçim yalnızca gündüz–gece grafiği içindir. */
       var formMatchPeriod = "";
-      /* Başlangıç–bitiş saatleri ile görevin kaç saat olduğu her zaman
-         aynı olmak zorundadır; çelişme durumu olmaz. Biri değişince
-         diğeri kendiliğinden ona uyar: başlangıç/bitiş değişirse kaç
-         saat olduğu aralıktan dolar, kaç saat olduğu elle yazılırsa
-         bitiş saati ona göre ayarlanır. Maçta saat sabittir.
-         formWasMatch: başlık maçtan başka göreve çevrilince sabit maç
-         saatinin elle yazılmış gibi kalmaması için.
-         formEndCleared: bitiş saati bilerek boşaltıldıysa, saat veya
-         başlangıç yeniden yazılana kadar bitiş kendiliğinden geri
-         doldurulmaz. */
-      var formWasMatch = false;
-      var formEndCleared = false;
+      /* Görevin kaç saat olduğu elle yazılamaz; başlangıç–bitiş
+         aralığından kendiliğinden hesaplanır. Maçta saat sabittir.
+         formPreservedHours: bitiş saati olmadan saatle kaydedilmiş
+         eski bir görev düzenlenirken/tekrarlanırken o saatin
+         kaybolmaması için; bitiş saati girilince aralık esas alınır. */
+      var formPreservedHours = null;
       /* Açılır listede gösterilecek önceden gidilen görev adları */
       var titleSuggestionsList = [];
 
@@ -3072,7 +3059,7 @@
             ? "<br>" + esc(matchPeriodLabel(matchPeriodOf(d))) + ": sabit saat"
             : "<br>Maç görevi: sabit saat · gündüz/gece seçilmedi; Düzenle ile seçebilirsin";
         }
-        else if (d.hours === null) meta += "<br>Bitiş saati henüz girilmedi; bitiş saati eklenince ya da saat elle yazılınca hesaplanır";
+        else if (d.hours === null) meta += "<br>Bitiş saati henüz girilmedi; bitiş saati eklenince hesaplanır";
         if (holidayName(d.date)) meta += "<span class='badge hol'>Resmî tatil</span>";
         return meta;
       }
@@ -3633,14 +3620,6 @@
         return text;
       }
 
-      /* Elle yazılan saat: "9", "4,5" veya "4.5" kabul edilir */
-      function parseHoursInput(v) {
-        if (v === null || v === undefined) return null;
-        var t = String(v).trim().replace(/\s+/g, "").replace(",", ".");
-        if (!t) return null;
-        var n = parseFloat(t);
-        return isFinite(n) && n > 0 ? n : null;
-      }
       /* Saat alanına yazılacak hâli: en çok iki ondalık, virgüllü */
       function fmtHoursInput(n) {
         if (n === null || n === undefined || !isFinite(n)) return "";
@@ -3648,23 +3627,14 @@
       }
       var prevDutyDate = "";
 
-      /* Form her değiştiğinde başlangıç–bitiş saatleri ile görevin
-         kaç saat olduğu birbirine uydurulur; çelişme durumu olmaz:
-         - Başlangıç veya bitiş tarihi/saati değişirse kaç saat
-           olduğu aralıktan kendiliğinden dolar.
-         - Kaç saat olduğu elle yazılırsa bitiş tarihi ve saati,
-           başlangıca yazılan saat eklenerek kendiliğinden ayarlanır
-           (24 saatten uzun görevde bitiş tarihi de ileri gider).
-         - Başlangıç ve kaç saat olduğu yazılı, bitiş boşsa bitiş
-           kendiliğinden dolar; bitiş bilerek boşaltıldıysa saat veya
-           başlangıç yeniden yazılana kadar geri doldurulmaz.
-         - Saat alanı yazılırken alanın kendisi yeniden yazılmaz
-           (örn. "14," yazarken virgül silinmez); alandan çıkınca
-           aralıkla aynı hâle getirilir. Saat alanı boşaltılıp yeni
-           saat yazılabilir; boş bırakılırsa aralıktan geri dolar.
-         Maçta saat sabittir. sourceId değişen alanın kimliği,
-         isCommit alandan çıkıldığını (change) gösterir. */
-      function refreshHoursField(sourceId, isCommit) {
+      /* Form her değiştiğinde görevin kaç saat olduğu kendiliğinden
+         hesaplanır; saat alanı elle yazılamaz (readonly):
+         - Maçta sabit saat dolar (hafta içi 3, hafta sonu 4,5).
+         - Diğer görevlerde saat, başlangıç–bitiş aralığıdır; bitiş
+           henüz girilmediyse alan boş kalır, bitiş sonra eklenince dolar.
+         - Bitişsiz saatle kaydedilmiş eski görevde kayıtlı saat
+           korunur; bitiş saati girilince aralık esas alınır. */
+      function refreshHoursField() {
         var dateEl = document.getElementById("dutyDate");
         var titleEl = document.getElementById("dutyTitle");
         var startEl = document.getElementById("dutyStart");
@@ -3683,50 +3653,14 @@
           if (nt.indexOf("gunduz") !== -1) formMatchPeriod = "gunduz";
           else if (nt.indexOf("gece") !== -1) formMatchPeriod = "gece";
         }
-        var typedHours = parseHoursInput(hoursEl.value);
-        var hours = null;
-        var intervalInvalid = false;
-        if (isMatch) {
-          hours = date ? matchHours(date) : null;
-          hoursEl.value = hours === null ? "" : fmtHoursInput(hours);
-        } else {
-          /* Elle yazılan saate göre bitişi ayarla: bitiş = başlangıç + saat.
-             Saat dakikaya yuvarlanır; böylece aralık ile yazılan saat
-             birebir aynı olur. */
-          if (typedHours !== null && typedHours <= 24 * 31 && date && start &&
-              (sourceId === "dutyHours" || (!end && !formEndCleared))) {
-            var totalMin = timeToMinutes(start) + Math.max(1, Math.round(typedHours * 60));
-            endDateEl.value = addDaysStr(date, Math.floor(totalMin / 1440));
-            endEl.value = pad(Math.floor((totalMin % 1440) / 60)) + ":" + pad(totalMin % 60);
-            end = endEl.value;
-            endDate = endDateEl.value;
-          }
-          var interval = formDiffHours(date, start, endDate, end);
-          intervalInvalid = !!((date && endDate && endDate < date) ||
-            (date && start && end && interval === null));
-          if (interval !== null) {
-            hours = interval;
-            if (sourceId !== "dutyHours" || isCommit) {
-              hoursEl.value = fmtHoursInput(interval);
-            }
-          } else if (formWasMatch && sourceId === "dutyTitle") {
-            /* Maç başlığı başka göreve çevrildi; sabit maç saati
-               elle yazılmış saat gibi kalmasın */
-            hoursEl.value = "";
-            hours = null;
-          } else {
-            hours = typedHours;
-          }
-        }
-        formWasMatch = isMatch;
-        hoursEl.readOnly = isMatch;
-        var hintEl = document.getElementById("dutyHoursHint");
-        if (hintEl) {
-          hintEl.textContent = isMatch
-            ? "Maç saati kendiliğinden dolar; elle değiştirilemez."
-            : "Başlangıç ve bitiş saatini yazarsan kaç saat olduğu kendiliğinden dolar. " +
-              "Kaç saat olduğunu elle yazarsan bitiş saati ona göre kendiliğinden ayarlanır; ikisi her zaman aynı olur.";
-        }
+        var interval = isMatch ? null : formDiffHours(date, start, endDate, end);
+        var intervalInvalid = !isMatch && !!((date && endDate && endDate < date) ||
+          (date && start && end && interval === null));
+        var hours = isMatch
+          ? (date ? matchHours(date) : null)
+          : interval !== null ? interval : formPreservedHours;
+        hoursEl.value = hours === null ? "" : fmtHoursInput(hours);
+        hoursEl.readOnly = true;
 
         var infoEl = document.getElementById("dutyDateInfo");
         if (infoEl) {
@@ -3755,7 +3689,7 @@
         var preview = document.getElementById("dutyPreview");
         var html;
         if (!title) {
-          html = "Görevin adını yaz; önceden gittiğin görevler açılır listede görünür.";
+          html = "Görevin adını yaz.";
         } else if (!date) {
           html = esc(title) + " — başlangıç tarihini seç.";
         } else if (isMatch) {
@@ -3770,18 +3704,17 @@
               : " — bitiş, başlangıçtan sonra olmalı; görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç.");
         } else if (end && !start) {
           html = esc(title) + " · " + esc(dutyDateInfoText(date)) + " · bitiş " + esc(end) +
-            " — başlangıç saatini de seç; kaç saat olduğu başlangıç–bitiş aralığından kendiliğinden dolar.";
-        } else if ((typedHours !== null && typedHours > 24 * 31) ||
-                   (hours !== null && hours > 24 * 31)) {
+            " — başlangıç saatini de seç.";
+        } else if (hours !== null && hours > 24 * 31) {
           html = esc(title) + " · " + esc(dutyDateInfoText(date)) +
-            " — görev 31 günden uzun görünüyor; saati ve bitiş tarihini kontrol et.";
+            " — görev 31 günden uzun görünüyor; bitiş tarihini kontrol et.";
         } else if (hours === null) {
           if (start) {
             html = esc(title) + " · " + esc(dutyDateInfoText(date)) + " · " + esc(start) + " başlangıç" +
-              " — bitiş saatini seçersen görevin kaç saat olduğu kendiliğinden dolar; kaç saat olduğunu elle yazarsan bitiş saati ona göre ayarlanır. İkisini de boş bırakırsan bitişi sonra da ekleyebilirsin.";
+              " — bitişi sonra da ekleyebilirsin.";
           } else {
             html = esc(title) + " · " + esc(dutyDateInfoText(date)) +
-              " — başlangıç saatini seç ya da görevin kaç saat olduğunu elle yaz.";
+              " — başlangıç saatini seç. Bitişi sonra da ekleyebilirsin.";
           }
         } else {
           var temp = {
@@ -3859,18 +3792,14 @@
           btn.setAttribute("role", "option");
           var name = document.createElement("span");
           name.textContent = t.title;
-          var count = document.createElement("span");
-          count.className = "t-count";
-          count.textContent = t.count + " kez";
           btn.appendChild(name);
-          btn.appendChild(count);
-          btn.setAttribute("aria-label", t.title + " görevini seç (" + t.count + " kez girilmiş)");
+          btn.setAttribute("aria-label", t.title + " görevini seç");
           btn.addEventListener("pointerdown", function (ev) {
             ev.preventDefault();
             titleEl.value = t.title;
             titleEl.classList.remove("invalid");
             hideTitleDropdown();
-            refreshHoursField("dutyTitle", false);
+            refreshHoursField();
             titleEl.focus({ preventScroll: true });
           });
           box.appendChild(btn);
@@ -3879,17 +3808,13 @@
         titleEl.setAttribute("aria-expanded", "true");
       }
 
-      ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours"].forEach(function (id) {
+      ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate"].forEach(function (id) {
         var el = document.getElementById(id);
         el.addEventListener("input", function () {
           el.classList.remove("invalid");
-          /* Bitiş bilerek boşaltıldıysa geri doldurma; saat veya
-             başlangıç yeniden yazılırsa bitiş yine kendiliğinden dolar */
-          if (id === "dutyEnd") formEndCleared = el.value === "";
-          if ((id === "dutyHours" || id === "dutyStart") && el.value.trim() !== "") {
-            formEndCleared = false;
-          }
-          if (id !== "dutyTitle" && id !== "dutyHours") {
+          /* Bitiş saati girilince eski kayıtlı saat yerine aralık esas alınır */
+          if (id === "dutyEnd" && el.value) formPreservedHours = null;
+          if (id !== "dutyTitle") {
             if (id === "dutyDate" && el.value) {
               /* Bitiş tarihi, başlangıçla aynı gün farkını korur */
               var endDateEl = document.getElementById("dutyEndDate");
@@ -3909,11 +3834,10 @@
               }
             }
           }
-          refreshHoursField(id, false);
+          refreshHoursField();
           if (id === "dutyTitle") showTitleDropdown();
         });
-        /* Alandan çıkınca saat alanı aralıkla birebir aynı hâle getirilir */
-        el.addEventListener("change", function () { refreshHoursField(id, true); });
+        el.addEventListener("change", function () { refreshHoursField(); });
         /* Klavyede Enter: görevi ekle */
         el.addEventListener("keydown", function (ev) {
           if (ev.key === "Enter") {
@@ -3967,7 +3891,27 @@
         if (lastFabFocus && lastFabFocus.focus) lastFabFocus.focus({ preventScroll: true });
         else document.getElementById("fabAddBtn").focus({ preventScroll: true });
       }
-      document.getElementById("fabAddBtn").addEventListener("click", openTemplateSheet);
+      /* Yuvarlak Görev Ekle düğmesi: sayfa her açılışta o günün
+         tarihiyle açılır. Formda yazılı görev bilgisi silinmez;
+         bitiş tarihi, başlangıçla aynı gün farkını koruyarak
+         bugüne taşınır. Düzenleme açıksa önce düzenleme bırakılır. */
+      function openAddSheet() {
+        if (editingId !== null) cancelEdit();
+        var today = dateOffsetStr(0);
+        var dateEl = document.getElementById("dutyDate");
+        var endDateEl = document.getElementById("dutyEndDate");
+        if (dateEl.value && endDateEl.value) {
+          endDateEl.value = addDaysStr(endDateEl.value, dayDiffStr(dateEl.value, today));
+        } else {
+          endDateEl.value = today;
+        }
+        dateEl.value = today;
+        dateEl.classList.remove("invalid");
+        endDateEl.classList.remove("invalid");
+        refreshHoursField();
+        openTemplateSheet();
+      }
+      document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
       document.getElementById("templateSheet").addEventListener("click", function (ev) {
         if (ev.target === this) closeTemplateSheet();
@@ -3984,8 +3928,7 @@
         var date = document.getElementById("dutyDate").value;
         document.getElementById("dutyEndDate").value = date;
         formMatchPeriod = "";
-        formWasMatch = false;
-        formEndCleared = false;
+        formPreservedHours = null;
         hideTitleDropdown();
         ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours"].forEach(function (id) {
           document.getElementById(id).classList.remove("invalid");
@@ -3994,6 +3937,19 @@
         if (matchNote) matchNote.classList.remove("invalid");
         refreshHoursField();
       }
+      /* Temizle: formu boşaltır, tarih o günün tarihine döner.
+         Düzenleme açıksa düzenleme de bırakılır. */
+      document.getElementById("clearDutyBtn").addEventListener("click", function () {
+        if (editingId !== null) cancelEdit();
+        else clearDutyForm();
+        var today = dateOffsetStr(0);
+        document.getElementById("dutyDate").value = today;
+        document.getElementById("dutyEndDate").value = today;
+        hideUndo();
+        var msg = document.getElementById("addMsg");
+        msg.className = "msg"; msg.textContent = "";
+        refreshHoursField();
+      });
       /* ---------- Açılır kapanır bölümler ---------- */
       function setCollapsible(toggle, open) {
         if (!toggle) return;
@@ -4080,12 +4036,12 @@
         refreshHoursField();
       });
 
-      /* Düzenleme ve Tekrarla formu doldurur. Başlangıç–bitiş
-         aralığı ile kaç saat olduğu her zaman aynı gösterilir:
-         eski kayıtta ikisi farklıysa formda aralık esas alınır ve
-         kaydedilince kayıt da aynı hâle gelir. Bitiş saati yoksa
-         kendiliğinden doldurulmaz; saat veya başlangıç yeniden
-         yazılırsa bitiş ona göre ayarlanır. Maçta saat sabittir. */
+      /* Düzenleme ve Tekrarla formu doldurur. Kaç saat olduğu
+         başlangıç–bitiş aralığından kendiliğinden hesaplanır; eski
+         kayıtta ikisi farklıysa aralık esas alınır. Bitiş saati
+         olmadan saatle kaydedilmiş eski görevde kayıtlı saat
+         korunur; bitiş girilince aralık esas alınır. Maçta saat
+         sabittir. */
       function loadDutyIntoForm(d, date) {
         document.getElementById("dutyDate").value = date;
         document.getElementById("dutyTitle").value = d.title;
@@ -4094,11 +4050,11 @@
         document.getElementById("dutyEndDate").value = d.end
           ? addDaysStr(date, dutyEndOffset(d))
           : (dutyEndDateOf(d) && date === d.date ? dutyEndDateOf(d) : date);
-        document.getElementById("dutyHours").value =
-          d.hours === null || d.hours === undefined ? "" : fmtHoursInput(d.hours);
+        document.getElementById("dutyHours").value = "";
         formMatchPeriod = matchPeriodOf(d);
-        formWasMatch = isMatchDuty(d.title);
-        formEndCleared = !d.end;
+        formPreservedHours = (!isMatchDuty(d.title) && !d.end &&
+          typeof d.hours === "number" && isFinite(d.hours) &&
+          d.hours > 0 && d.hours <= 24 * 31) ? d.hours : null;
         ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours"].forEach(function (id) {
           document.getElementById(id).classList.remove("invalid");
         });
@@ -4115,12 +4071,10 @@
         document.getElementById("cancelEditBtn").style.display = "";
         var msg = document.getElementById("addMsg");
         msg.className = "msg";
-        if (isMatchDuty(d.title)) {
-          msg.textContent = formMatchPeriod
-            ? "Düzenliyorsun: " + dutyDisplayTitle(d.title, formMatchPeriod) + ". Maç saati kendiliğinden dolar; gündüz/gece seçimini değiştirebilirsin."
-            : "Düzenliyorsun: " + d.title + ". Bu maçta gündüz/gece seçilmemiş; Gündüz Maçı veya Gece Maçı seçersen grafikte görünür.";
+        if (isMatchDuty(d.title) && !formMatchPeriod) {
+          msg.textContent = "Düzenliyorsun: " + d.title + ". Gündüz Maçı veya Gece Maçı seç.";
         } else {
-          msg.textContent = "Düzenliyorsun: " + d.title + ". Başlangıç–bitiş saatleri ile kaç saat olduğu her zaman aynı olur; birini değiştirirsen diğeri kendiliğinden ona uyar.";
+          msg.textContent = "Düzenliyorsun: " + dutyDisplayTitle(d.title, formMatchPeriod) + ".";
         }
         openTemplateSheet();
       }
@@ -4182,7 +4136,6 @@
         var start = document.getElementById("dutyStart").value;
         var end = document.getElementById("dutyEnd").value;
         var endDate = document.getElementById("dutyEndDate").value;
-        var hoursText = document.getElementById("dutyHours").value;
         var isMatch = isMatchDuty(title);
         msg.className = "msg";
         function missing(id, text) {
@@ -4205,17 +4158,12 @@
           if (firstBtn) firstBtn.focus({ preventScroll: true });
           return;
         }
-        var typedHours = parseHoursInput(hoursText);
-        if (!isMatch && hoursText.trim() !== "" && typedHours === null) {
-          missing("dutyHours", "Görevin kaç saat olduğunu sayı olarak yaz; örn. 9 veya 4,5.");
-          return;
-        }
         if (!isMatch && end && !start) {
           missing("dutyStart", "Bitiş saatini yazdın; başlangıç saatini de seç.");
           return;
         }
-        if (!isMatch && !start && typedHours === null) {
-          missing("dutyStart", "Başlangıç saatini seç ya da görevin kaç saat olduğunu elle yaz. Bitişi sonra da ekleyebilirsin.");
+        if (!isMatch && !start && formPreservedHours === null) {
+          missing("dutyStart", "Başlangıç saatini seç. Bitişi sonra da ekleyebilirsin.");
           return;
         }
         if (!isMatch && endDate && endDate < date) {
@@ -4226,17 +4174,17 @@
           missing("dutyEndDate", "Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç.");
           return;
         }
-        /* Kaydedilen saat her zaman başlangıç–bitiş aralığıyla aynıdır:
-           aralık varsa saat aralıktan alınır. Aralık yoksa (bitiş
-           sonra eklenecekse veya yalnızca saat yazıldıysa) elle
-           yazılan saat kaydedilir. */
+        /* Kaydedilen saat başlangıç–bitiş aralığından hesaplanır;
+           elle yazılamaz. Bitiş henüz yoksa saat boş kalır (bitiş
+           sonra eklenince dolar); bitişsiz saatle kaydedilmiş eski
+           görevde kayıtlı saat korunur. */
         var intervalHours = isMatch ? null : formDiffHours(date, start, endDate, end);
         var hours = isMatch ? matchHours(date)
           : intervalHours !== null ? intervalHours
-          : typedHours;
+          : formPreservedHours;
         if (hours !== null && hours > 24 * 31) {
-          missing(intervalHours !== null ? "dutyEndDate" : "dutyHours",
-            "Görev 31 günden uzun görünüyor; saati ve bitiş tarihini kontrol et.");
+          missing("dutyEndDate",
+            "Görev 31 günden uzun görünüyor; bitiş tarihini kontrol et.");
           return;
         }
         /* Maçta saat alanları saklanmaz; gündüz/gece seçimi saklanır.
@@ -4271,7 +4219,7 @@
         var segs = dutySegments(tempDuty);
         var totalComputed = segs.reduce(function (sum, x) { return sum + x.computed; }, 0);
         var resultText = hours === null
-          ? "bitiş saati girilince ya da saat elle yazılınca hesaplanacak"
+          ? "bitiş saati girilince hesaplanacak"
           : isMatch
             ? "sabit " + fmt(hours) + " saat"
             : segs.length > 1
