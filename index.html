@@ -67,6 +67,7 @@
         --today-line: #f2c94c;
         --store-green: #01875f;
         --store-green-dark: #016e4e;
+        --earn: #00702a;
         --shadow: 0 2px 10px rgba(2, 119, 189, .12);
         color-scheme: light;
       }
@@ -100,6 +101,7 @@
           --today-line: #f2c94c;
           --store-green: #0a9d6e;
           --store-green-dark: #07875d;
+        --earn: #5ee88a;
           --shadow: 0 2px 10px rgba(0, 0, 0, .35);
           color-scheme: dark;
         }
@@ -135,6 +137,107 @@
       .store-head-text { min-width: 0; padding-top: 2px; }
       header.hero h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; color: var(--ink); letter-spacing: .1px; overflow-wrap: break-word; }
       .store-sub { margin: 5px 0 0; color: var(--ink-soft); font-size: .88rem; }
+
+      /* Net maaş + ek mesai kazancı: başlık kartının alt kısmı.
+         Kazanç tutarları dijital yeşil, tek parça yazılır. */
+      .salary-box { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+      .salary-row { display: flex; gap: 10px; align-items: end; flex-wrap: nowrap; max-width: 100%; }
+      .salary-field { flex: 1 1 0; min-width: 0; }
+      .salary-field label { margin-top: 0; }
+      .salary-field input { font-size: 1.08rem; font-weight: 800; min-height: 2.75rem; }
+      .salary-save { flex: 0 0 auto; min-width: 7rem; }
+      .salary-subrow {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 8px 14px; flex-wrap: wrap; margin-top: 8px;
+      }
+      .hide-toggle {
+        display: inline-flex; align-items: center; gap: 8px;
+        margin: 0; min-height: 2.75rem; font-weight: 700; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .hide-toggle input[type="checkbox"] {
+        width: 1.45rem; height: 1.45rem; flex: 0 0 auto; margin: 0;
+        accent-color: var(--primary); cursor: pointer;
+      }
+      /* Ek mesai kazancı: etiketi kutunun üstünde durur; kutu tam
+         genişlik değildir, sola yaslıdır ve yalnızca ₺ işareti ile
+         tutarı içerir, tutarın basamağına göre genişleyip daralır. */
+      .salary-total { margin-top: 10px; }
+      .salary-total[hidden] { display: none !important; }
+      .salary-total-label {
+        display: block; margin-bottom: 6px;
+        font-weight: 800; color: var(--primary-dark); font-size: 1rem;
+      }
+      .salary-total-box {
+        display: flex; align-items: center; gap: 12px;
+        width: fit-content; max-width: 100%;
+        padding: 12px 14px;
+        background: var(--good-soft);
+        border: 1.5px solid var(--good);
+        border-radius: 14px;
+        font-weight: 800; color: var(--primary-dark); font-size: 1rem;
+      }
+      .salary-total-sign {
+        flex: 0 0 auto;
+        width: 2.4rem; height: 2.4rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 50%;
+        background: var(--earn); color: var(--card);
+        font-size: 1.35rem; font-weight: 900; line-height: 1;
+      }
+      .salary-total .earn-digital { font-size: clamp(.95rem, 5vw, 1.12rem); }
+      @media (max-width: 380px) {
+        .salary-total-box { gap: 10px; padding: 10px 12px; font-size: .94rem; }
+        .salary-total-label { font-size: .94rem; }
+        .salary-total-sign { width: 2.1rem; height: 2.1rem; font-size: 1.15rem; }
+      }
+      /* Sabit ödemeler (Seçim/İhraç): ek mesai kutusunun altında
+         + satırı ve toplam alacağın satırı; tutarlar dijital yeşil,
+         sayı bölünmez, etiket gerekirse alt satıra geçer. */
+      .salary-fixed {
+        margin-top: 8px; padding: 10px 12px;
+        border: 1.5px solid var(--good); border-radius: 14px;
+        background: var(--card); font-weight: 700; color: var(--primary-dark);
+      }
+      .salary-fixed[hidden] { display: none !important; }
+      .salary-fixed-line, .salary-grand-line {
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px;
+      }
+      .salary-grand-line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--good); font-weight: 900; }
+      .salary-fixed .earn-digital { font-size: clamp(.92rem, 4.6vw, 1.08rem); }
+      .salary-paytime { margin-top: 8px; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
+      .salary-paytime[hidden] { display: none !important; }
+      .salary-hpnote { margin-top: 6px; font-size: .85rem; color: var(--ink-soft); }
+      .salary-hpnote[hidden] { display: none !important; }
+      .earn-digital, .duty-earn, .entered-total .total-earn {
+        font-family: ui-monospace, "SF Mono", "Roboto Mono", Consolas, monospace;
+        color: var(--earn); font-weight: 800; letter-spacing: .4px; white-space: nowrap;
+      }
+      .salary-msg { margin-top: 4px; min-height: 1.2em; font-size: .9rem; font-weight: 600; }
+      .salary-msg.ok { color: var(--good); }
+      .salary-msg.err { color: var(--danger); }
+      /* Görev kazancı: SAAT / ÇARPAN / SONUÇ sütunlarının altında,
+         dijital yeşil; sayı bölünmez, tablo telefona tam sığar. */
+      table.entered tr.has-earn td { border-bottom: none; padding-bottom: 2px; }
+      table.entered tr.earn-row td { background: var(--primary-soft); padding-top: 0; padding-bottom: 8px; }
+      table.entered td.earn-cell { text-align: right; }
+      /* ₺ tutarları telefonda taşmaz: yazı ekran genişliğine göre
+         kendiliğinden küçülür, sayı tek parça kalır (bölünmez). */
+      .duty-earn { font-size: clamp(.56rem, 2.9vw, .78rem); letter-spacing: 0; }
+      /* Sabit ödeme satırı: tutar tek parça, "(Sabit Ödeme)" yazısı
+         gerekirse alt satıra geçer; telefonda taşma olmaz. */
+      .duty-earn.fixed-earn { white-space: normal; }
+      .earn-amount { white-space: nowrap; }
+      .duty-earn.fixed-missing { color: var(--ink-soft); font-family: inherit; font-weight: 700; white-space: normal; }
+      /* Mesaiye dahil olmayan görevde SONUÇ sütunu: yazı kelime
+         kelime alt alta dizilir, dar sütunda taşmaz. */
+      table.entered td.num .sonuc-excluded {
+        display: block; white-space: normal; text-align: right;
+        font-size: .82em; line-height: 1.3; font-weight: 700; color: var(--ink-soft);
+      }
+      .entered-total .total-earn { font-size: clamp(.9rem, 4.6vw, 1.05rem); min-width: 0; white-space: normal; text-align: right; }
+      .entered-total .total-earn-fixed { white-space: nowrap; font-size: .82em; }
+      .entered-total .total-earn[hidden] { display: none !important; }
       @media (min-width: 640px) {
         header.hero img.emblem { width: 104px; height: 104px; border-radius: 24px; }
         header.hero h1 { font-size: 1.8rem; }
@@ -396,7 +499,7 @@
         position: absolute; left: 50%; bottom: 3px; transform: translateX(-50%);
         width: 5px; height: 5px; border-radius: 50%; background: var(--primary);
       }
-      .mini-duty { margin-top: 7px; background: var(--primary-soft); border-radius: 7px; padding: 4px 7px; font-size: .6rem; font-weight: 700; color: var(--primary-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .mini-duty { margin-top: 7px; background: var(--primary-soft); border-radius: 7px; padding: 4px 7px; font-size: .6rem; font-weight: 700; color: var(--primary-dark); line-height: 1.35; overflow-wrap: break-word; }
       .mini-legend { display: flex; gap: 10px; margin-top: 8px; font-size: .58rem; color: var(--ink-soft); flex-wrap: wrap; }
       .mini-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); margin-right: 3px; }
       .mini-legend i.wk { border-radius: 2px; background: var(--primary-soft); border: 1px solid var(--line); }
@@ -607,6 +710,39 @@
       .count-track { height: 14px; margin-top: 3px; border-radius: 999px; background: var(--bg-soft); overflow: hidden; }
       .count-fill { height: 100%; min-width: 6px; border-radius: 999px; }
       .count-empty { text-align: center; color: var(--ink-soft); font-size: .88rem; margin: 6px 0; }
+
+      /* Saat grafiği: akrep-yelkovansız analog kadran. Dış halka
+         24-12, iç halka 12-24 saatleri; her saate bir kutu.
+         Renkler açık tonda, en fazla 4 renk: beyaz (çalışılmayan),
+         açık sarı, açık turuncu, açık kırmızı (çok tekrarlanan). */
+      .clock-svg { display: block; width: min(340px, 88vw); height: auto; margin: 2px auto 0; }
+      .clock-box { stroke: #b0bec5; stroke-width: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .clock-box:focus { outline: none; stroke: var(--primary-dark); stroke-width: 2.5; }
+      .clock-box.selected { stroke: var(--primary-dark); stroke-width: 3.5; }
+      .clock-num-big { font-size: 16px; font-weight: 800; fill: #0d2f47; }
+      .clock-num-small { font-size: 11.5px; font-weight: 700; fill: #546e7a; }
+      .clock-center-month { font-size: 13px; font-weight: 700; fill: #01579b; }
+      .clock-center-total { font-size: 15px; font-weight: 800; fill: #0d2f47; }
+      /* Renk açıklaması: kare kutucuk + 4 rengin anlamı.
+         Saat saat oran listesi yoktur; oran yalnızca kutu
+         seçilince bilgi kısmında görünür. */
+      .clock-legend { margin: 10px auto 0; max-width: 480px; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; font-size: .86rem; }
+      .clock-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+      .clock-legend-item .sq { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 2px; border: 1px solid #90a4ae; }
+      .clock-detail {
+        margin: 12px auto 0; max-width: 480px; text-align: left;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--card); padding: 10px 12px;
+      }
+      .clock-detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .clock-detail-title { font-size: 1.02rem; font-weight: 800; color: var(--primary-dark); }
+      .clock-detail-sum { font-weight: 800; white-space: nowrap; }
+      .clock-detail-list { margin-top: 8px; display: grid; gap: 6px; font-size: .9rem; }
+      .clock-duty-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .clock-duty-name { font-weight: 700; overflow-wrap: break-word; min-width: 0; }
+      .clock-duty-date { color: var(--ink-soft); white-space: nowrap; }
+      .clock-duty-dur { margin-left: auto; font-weight: 800; white-space: nowrap; }
+      .clock-detail-empty { margin-top: 6px; font-size: .9rem; color: var(--ink-soft); }
 
       /* EKLENEN TÜM GÖREVLERİN LİSTESİ: diğer kategorilerle aynı,
          sayfayla uyumlu mavi tonlar (yeşil değildir). */
@@ -885,7 +1021,8 @@
       .datetime-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; }
       .datetime-grid label { margin-top: 12px; }
       #dutyFormWrap.match-mode .datetime-grid { grid-template-columns: minmax(0, 1fr); }
-      #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden] { display: none !important; }
+      #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden], #fixedPayWrap[hidden], #excludedNote[hidden] { display: none !important; }
+      #dutyFixedPay { font-size: 1.08rem; font-weight: 800; min-height: 2.75rem; }
       /* Görevin kaç saat olduğu: başlangıç–bitişten kendiliğinden hesaplanır, elle yazılamaz */
       .hours-row { display: flex; align-items: center; gap: 10px; }
       /* Kutu 4 hane büyüklüğünde */
@@ -1522,6 +1659,27 @@
           </div>
         </div>
 
+        <div class="salary-box app-only" aria-label="Net maaş ve ek mesai kazancı">
+          <div class="salary-row">
+            <div class="salary-field">
+              <label for="salaryInput" id="salaryLabel">Net Maaş (TL)</label>
+              <input type="text" id="salaryInput" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Örn. 100.000" />
+            </div>
+            <button class="btn salary-save" id="salarySaveBtn" type="button">Kaydet</button>
+          </div>
+          <div class="salary-hpnote" id="salaryHpNote" hidden>Bu ay Hayat Pahalılığı güncellemesi uygulanır</div>
+          <div class="salary-subrow">
+            <label class="hide-toggle" for="salaryHideChk"><input type="checkbox" id="salaryHideChk" /> Gizle</label>
+          </div>
+          <div class="salary-total" id="salaryTotalWrap" hidden><span class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın: </span><span class="salary-total-box"><span class="salary-total-sign" aria-hidden="true">₺</span><span class="earn-digital" id="salaryTotal">0,00 TL</span></span></div>
+          <div class="salary-fixed" id="salaryFixedWrap" hidden>
+            <div class="salary-fixed-line"><span>+ Sabit Ödemeler (Seçim/İhraç):</span><span class="earn-digital" id="salaryFixedTotal"></span></div>
+            <div class="salary-grand-line"><span>Toplam Alacağın:</span><span class="earn-digital" id="salaryGrandTotal"></span></div>
+          </div>
+          <div class="salary-paytime" id="salaryPayTime" hidden></div>
+          <div class="salary-msg" id="salaryMsg" role="status" aria-live="polite"></div>
+        </div>
+
         <div class="store-stats store-only" aria-label="Uygulama bilgileri">
           <div class="store-stat">
             <div class="sv">Ücretsiz</div>
@@ -1762,9 +1920,9 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
-          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan ileri tarihli görevde <strong>WhatsApp</strong> simgesi görevi paylaşır.</p>
+          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan ileri tarihli görevde <strong>WhatsApp</strong> simgesi görevi paylaşır.</p>
           <div id="enteredRules"></div>
-          <div class="entered-total" id="enteredTotalWrap"><span>Toplam saat</span><span class="total-value" id="enteredTotal">0 saat</span></div>
+          <div class="entered-total" id="enteredTotalWrap"><span>TOPLAM</span><span class="total-earn" id="enteredTotalEarn" hidden></span><span class="total-value" id="enteredTotal">0 saat</span></div>
         </div>
       </section>
 
@@ -1804,12 +1962,16 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="donutBody">
-          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri ve hangi göreve kaç kez gidildiği gösterilir.</p>
+          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği ve hangi saatlerde çalışıldığı gösterilir.</p>
           <div class="donut-grid">
             <div class="donut-panel">
               <h3>Hangi Göreve Kaç Kez Gidildi</h3>
               <p class="donut-sub">Seçili ayda seçili görevlerin sayısı</p>
               <div id="dutyCounts"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Hangi Saatlerde Çalışıldı</h3>
+              <div id="clockChart"></div>
             </div>
             <div class="donut-panel">
               <h3>Hafta İçi · Hafta Sonu · Resmî Tatil</h3>
@@ -1850,6 +2012,8 @@
             <li>Toplam mesainin <strong>%25</strong>'i kadar saatin ücreti ödenir; hedef bu saattir.</li>
             <li>Görevler (maç hariç) hafta içi <strong>×1,1</strong>, hafta sonu ve resmî tatilde <strong>×1,5</strong> ile çarpılır.</li>
             <li><strong>Maç görevleri sabittir, değişmez:</strong> hafta içi oynanan maçlar <strong>3 saat</strong>, hafta sonu oynanan maçlar <strong>4,5 saat</strong> olarak hesaplanır. Maç eklerken <strong>Gündüz Maçı</strong> veya <strong>Gece Maçı</strong> seçilir; bu seçim yalnızca gündüz–gece grafiğinde maçın doğru tarafta görünmesi içindir, saati değiştirmez.</li>
+            <li><strong>Seçim ve İhraç görevleri</strong> %25 kuralından bağımsızdır: saatleri mesai hesabına katılmaz, kotayı tüketmez; görev eklerken elle yazılan <strong>sabit ödemesi</strong> ekstra (+ ödeme) olarak gösterilir.</li>
+            <li><strong>Denetleme, Huzur Operasyonu ve Alarm görevleri</strong> mesai olarak hesaplanmaz, ödenekleri yoktur; takvime kaydedilir ve görev listesinde görünür ama çalışılan saate, kazanca ve saat grafiklerine eklenmez.</li>
             <li><strong>24 saatten uzun görevler</strong> bitiş tarihi seçilerek tek kayıt girilir. Her günün saati, denk geldiği günün hafta içi, hafta sonu veya resmî tatil durumuna göre ayrı ayrı hesaplanır ve kendi ayına yazılır; ay sınırı aşılırsa her ayın kısmı o ayda görünür. Gece yarısını geçen görevde de her günün kısmı kendi gününün kuralıyla çarpılır.</li>
           </ul>
         </div>
@@ -1893,7 +2057,7 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="backupBody" hidden>
-          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini ve notlarını bu telefonda kendiliğinden yedekler, <strong>yedek telefonda otomatik yenilenir</strong>; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin.</p>
+          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini ve notlarını bu telefonda kendiliğinden yedekler; yedek dosyası maaşlarını da içerir, <strong>yedek telefonda otomatik yenilenir</strong>; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin.</p>
           <p class="hint"><strong>Yedek yeni telefona kendiliğinden geçmez.</strong> Telefon değişince yedek dosyası indirilip yeni telefonda geri yüklenmelidir. Uygulama, yedek dosyan eskidiğinde sana kendiliğinden hatırlatır.</p>
           <div class="backup-status" id="backupStatus" role="status"></div>
           <div class="backup-actions">
@@ -1930,7 +2094,7 @@
           </figure>
           <div class="share-actions">
             <a class="btn whatsapp" id="whatsappBtn" href="https://wa.me/?text=Polis%20Mesai%20Hesapla%20uygulamas%C4%B1%3A%20g%C3%B6rev%20ve%20mesai%20saatlerini%20hesaplamak%20i%C3%A7in%20bu%20linki%20a%C3%A7%3A%20https%3A%2F%2Fpolismesai.github.io%2FPolis-Mesai-Hesapla%2F" target="_blank" rel="noopener">WhatsApp ile Gönder</a>
-            <button class="btn secondary" id="copyLinkBtn" type="button">Linki Kopyala</button>
+            <button class="btn secondary" id="shareCopyLinkBtn" type="button">Linki Kopyala</button>
           </div>
           <div class="msg" id="shareMsg" role="status"></div>
         </div>
@@ -2038,6 +2202,11 @@
               <span class="hours-unit">saat</span>
             </div>
           </div>
+          <div id="fixedPayWrap" hidden>
+            <label for="dutyFixedPay">Sabit Ödeme (TL)</label>
+            <input type="text" id="dutyFixedPay" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Örn. 5.000" />
+          </div>
+          <p class="date-info" id="excludedNote" hidden>Bu görev mesai hesabına katılmaz; takvime kaydedilir, listede görünür.</p>
           <div class="add-row">
             <button class="btn" id="addDutyBtn" type="button">Görevi ekle</button>
             <button class="btn secondary" id="clearDutyBtn" type="button">Temizle</button>
@@ -2110,17 +2279,30 @@
         "2026-11-15": "KKTC Cumhuriyet Bayramı",
         /* 2027 */
         "2027-01-01": "Yılbaşı",
-        "2027-03-10": "Ramazan Bayramı", "2027-03-11": "Ramazan Bayramı", "2027-03-12": "Ramazan Bayramı",
+        "2027-03-09": "Ramazan Bayramı", "2027-03-10": "Ramazan Bayramı", "2027-03-11": "Ramazan Bayramı",
         "2027-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
         "2027-05-01": "İşçi Bayramı",
         "2027-05-19": "Gençlik ve Spor Bayramı",
-        "2027-05-27": "Kurban Bayramı", "2027-05-28": "Kurban Bayramı", "2027-05-29": "Kurban Bayramı", "2027-05-30": "Kurban Bayramı",
+        "2027-05-16": "Kurban Bayramı", "2027-05-17": "Kurban Bayramı", "2027-05-18": "Kurban Bayramı", "2027-05-19": "Kurban Bayramı",
         "2027-07-15": "Demokrasi ve Millî Birlik Günü",
         "2027-07-20": "Barış ve Özgürlük Bayramı",
         "2027-08-01": "Toplumsal Direniş Bayramı",
         "2027-08-30": "Zafer Bayramı",
         "2027-10-29": "Cumhuriyet Bayramı",
-        "2027-11-15": "KKTC Cumhuriyet Bayramı"
+        "2027-11-15": "KKTC Cumhuriyet Bayramı",
+        /* 2028 */
+        "2028-01-01": "Yılbaşı",
+        "2028-02-26": "Ramazan Bayramı", "2028-02-27": "Ramazan Bayramı", "2028-02-28": "Ramazan Bayramı",
+        "2028-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
+        "2028-05-01": "İşçi Bayramı",
+        "2028-05-05": "Kurban Bayramı", "2028-05-06": "Kurban Bayramı", "2028-05-07": "Kurban Bayramı", "2028-05-08": "Kurban Bayramı",
+        "2028-05-19": "Gençlik ve Spor Bayramı",
+        "2028-07-15": "Demokrasi ve Millî Birlik Günü",
+        "2028-07-20": "Barış ve Özgürlük Bayramı",
+        "2028-08-01": "Toplumsal Direniş Bayramı",
+        "2028-08-30": "Zafer Bayramı",
+        "2028-10-29": "Cumhuriyet Bayramı",
+        "2028-11-15": "KKTC Cumhuriyet Bayramı"
       };
 
       var DAY_NAMES = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
@@ -2224,7 +2406,10 @@
               /* Maçta gündüz/gece seçimi; eski maçlarda yoktur, boş kalır */
               matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
               /* Görev yeri (isteğe bağlı); eski kayıtlarda yoktur, boş kalır */
-              place: typeof d.place === "string" ? d.place : ""
+              place: typeof d.place === "string" ? d.place : "",
+              /* Seçim/İhraç sabit ödemesi (elle girilir); eski
+                 kayıtlarda yoktur, girilmemiş sayılır */
+              fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0) ? d.fixedPay : null
             };
           });
         }
@@ -2319,7 +2504,8 @@
       function dataSignature(duties, notes) {
         var d = duties.map(function (x) {
           return x.id + ":" + x.date + ":" + x.title + ":" + x.hours + ":" + (x.selected ? 1 : 0) + ":" + x.start + ":" + x.end +
-            ":" + (x.endDate || "") + ":" + (x.matchPeriod || "") + ":" + (x.place || "");
+            ":" + (x.endDate || "") + ":" + (x.matchPeriod || "") + ":" + (x.place || "") +
+            ":" + (typeof x.fixedPay === "number" ? x.fixedPay : "");
         }).join(";");
         var n = notes.map(function (x) {
           var atts = (x.attachments || []).map(function (a) { return a.name + ":" + a.size; }).join(",");
@@ -2444,6 +2630,10 @@
           exportedAt: new Date().toISOString(),
           duties: deepCopy(state.duties),
           notes: deepCopy(state.notes),
+          /* Ay ay net maaşlar ve Gizle durumu da yedeğe girer:
+             telefon değişince kazanç hesabı kaybolmasın */
+          salaries: deepCopy(salaryState.salaries),
+          hideSalary: !!salaryState.hide,
           nextId: state.nextId
         };
       }
@@ -2534,7 +2724,9 @@
             end: (typeof d.end === "string" && timeOk.test(d.end)) ? d.end : "",
             endDate: endDate,
             matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
-            place: typeof d.place === "string" ? d.place.trim().slice(0, 200) : ""
+            place: typeof d.place === "string" ? d.place.trim().slice(0, 200) : "",
+            fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) &&
+              d.fixedPay >= 0 && d.fixedPay <= 100000000) ? d.fixedPay : null
           });
         });
         return out;
@@ -2570,7 +2762,22 @@
         duties.concat(notes).forEach(function (x) { if (x.id && x.id > maxId) maxId = x.id; });
         var nextId = Math.max(maxId + 1, (typeof raw.nextId === "number" && raw.nextId > 0) ? raw.nextId : 1);
         duties.concat(notes).forEach(function (x) { if (!x.id) x.id = nextId++; });
-        pendingRestore = { duties: duties, notes: notes, nextId: nextId };
+        /* Yedek dosyasında maaş varsa o da geri yüklenir; eski
+           yedeklerde ve otomatik yedeklerde maaş alanı yoktur,
+           o durumda bu telefondaki maaş aynen kalır */
+        var salaries = null;
+        if (raw.salaries && typeof raw.salaries === "object") {
+          salaries = {};
+          Object.keys(raw.salaries).forEach(function (k) {
+            var v = raw.salaries[k];
+            if (/^\d{4}-\d{2}$/.test(k) && typeof v === "number" && isFinite(v) && v > 0) {
+              salaries[k] = v;
+            }
+          });
+          if (!Object.keys(salaries).length) salaries = null;
+        }
+        pendingRestore = { duties: duties, notes: notes, nextId: nextId,
+          salaries: salaries, hideSalary: !!raw.hideSalary };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
@@ -2586,6 +2793,12 @@
         state.duties = pendingRestore.duties;
         state.notes = pendingRestore.notes;
         state.nextId = pendingRestore.nextId;
+        if (pendingRestore.salaries) {
+          salaryState.salaries = pendingRestore.salaries;
+          salaryState.hide = pendingRestore.hideSalary;
+          saveSalaryState();
+          refreshSalaryUi(true);
+        }
         pendingRestore = null;
         document.getElementById("restoreConfirm").hidden = true;
         editingId = null;
@@ -2674,11 +2887,12 @@
       function parseDateStr(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
       function isWeekend(s) { var g = parseDateStr(s).getDay(); return g === 0 || g === 6; }
       function holidayName(s) { return HOLIDAYS[s] || null; }
-      /* Saatler tam hâliyle gösterilir: iki ondalık basamağa kadar,
-         yuvarlama yapılmaz (örn. 18,75 / 18,95; 37,7 ve 19 aynen kalır) */
+      /* Saatler tam hâliyle gösterilir: üç ondalık basamağa kadar,
+         yuvarlama yapılmaz (örn. 18,75 / 18,95; Kasım kotası 40,875;
+         37,7 ve 19 aynen kalır) */
       function fmt(n) {
-        var r = Math.round(n * 100) / 100;
-        return r.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+        var r = Math.round(n * 1000) / 1000;
+        return r.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
       }
       function fmtPct(n) {
         var r = Math.round(n * 10) / 10;
@@ -2696,6 +2910,24 @@
       function isMatchDuty(title) {
         return norm(title).split(/[^a-z0-9]+/).indexOf("mac") !== -1;
       }
+      /* Görev türü başlıktan anlaşılır (Türkçe büyük/küçük harf
+         duyarsız, başlık içinde geçmesi yeterli):
+         - "fixed": Seçim / İhraç. %25 kuralından bağımsız sabit
+           ödemesi vardır; ödeme elle girilir, + ödeme olarak
+           ekstra gösterilir. Saatleri mesai hesabına katılmaz.
+         - "excluded": Denetleme / Huzur Operasyonu / Alarm.
+           Mesai olarak hesaplanmaz, ödeneği yoktur; takvime
+           kaydedilir, listede görünür ama hesaplara eklenmez.
+         Başlık ikisini de içerirse mesai dışı kuralı geçerlidir. */
+      function dutyKind(title) {
+        var n = norm(title || "");
+        if (n.indexOf("denetleme") !== -1 ||
+            n.indexOf("huzur operasyonu") !== -1 ||
+            n.indexOf("alarm") !== -1) return "excluded";
+        if (n.indexOf("secim") !== -1 || n.indexOf("ihrac") !== -1) return "fixed";
+        return "normal";
+      }
+      function isFixedPayDuty(d) { return !!d && dutyKind(d.title) === "fixed"; }
       /* Maç saatleri sabittir: hafta içi 3, hafta sonu 4,5 saat */
       function matchHours(s) { return isWeekend(s) ? 4.5 : 3; }
 
@@ -2960,7 +3192,7 @@
          kaydedilince ikisi aynı hâle gelir.
          Başlangıç–bitiş saati yoksa (elle saat yazılmışsa) saatin
          tamamı başlangıç gününün kuralıyla hesaplanır. Maç sabittir. */
-      function dutySegments(d) {
+      function dutySegmentsRaw(d) {
         if (!d || d.hours === null || d.hours === undefined || !(d.hours > 0)) return [];
         if (isMatchDuty(d.title)) {
           return [{ date: d.date, raw: d.hours, mult: 1, computed: d.hours }];
@@ -2989,6 +3221,19 @@
         }
         return segs.length ? segs
           : [{ date: d.date, raw: d.hours, mult: multiplierFor(d.title, d.date), computed: d.hours * multiplierFor(d.title, d.date) }];
+      }
+      /* Seçim/İhraç ile Denetleme/Huzur Operasyonu/Alarm
+         görevlerinin saatleri mesai hesabına katılmaz: gün
+         parçaları takvim ve liste için aynen durur (ham saat),
+         hesaplanan saat her yerde 0 olur. Böylece çalışılan
+         saat, %25 kotası, ilerleme, kazanç ve saat grafikleri
+         bu görevlerden etkilenmez. */
+      function dutySegments(d) {
+        var segs = dutySegmentsRaw(d);
+        if (d && dutyKind(d.title) !== "normal") {
+          segs.forEach(function (x) { x.computed = 0; });
+        }
+        return segs;
       }
       /* Görev, kapsadığı her günde görünür: saati belli görevde
          gün parçalarından, bitişi henüz girilmemiş görevde
@@ -3068,6 +3313,255 @@
         return total;
       }
 
+      /* ---------- Net maaş ve ek mesai kazancı ----------
+         Net maaş her ay için ayrı kaydedilir: kullanıcı bir ayı
+         açtığında maaş alanı o ayın maaşını gösterir, Kaydet'e
+         basınca maaş yalnızca o aya kaydedilir. Maaş ay ay
+         değişebilir (örn. zam ayında yeni maaş girilir, eski
+         aylar kendi maaşıyla hesaplanır). Bir ay için maaş
+         kaydedilmemişse en yakın önceki ayın maaşı o ayda hazır
+         görünür ve hesapta kullanılır; değiştirilip Kaydet'e
+         basılırsa o ayın maaşı güncellenir. Hiç maaş
+         kaydedilmemişse kazançlar görünmez. Eski tek maaş kaydı,
+         ayına özel maaş girilene kadar geçerli sayılır.
+         Ödenecek Saatlik Ücret = O Ayki Net Maaş / sabit katsayı
+         (166,17667357162485; 166,2 katsayısının kuruşu kuruşuna
+         hâli). 0,25 çarpanı saat ücretine uygulanmaz; yalnızca
+         ödenecek saat kotasındadır (kota = o ayın toplam mesai
+         saati × 0,25). Aylık toplam saat ay ay değiştiği için
+         kota ve alınan tutar da ay ay değişir.
+         Görev Kazancı = görevin sonuç saati (çarpan uygulanmış;
+         Maç'ta sabit 3 veya 4,5) × Saat Ücreti. Ödeme kotada
+         durur: görevler tarih sırasıyla ödenir, kotayı aşan
+         görevde yalnızca ödenen kısmın kazancı yazılır, kota
+         dolduktan sonraki görevlerde kazanç yazılmaz.
+         Kazanç yalnızca mavi tikli, zamanı gelmiş (ileri tarih/
+         saatli olmayan) ve bitişi girilmiş görevlerde yazılır;
+         ileri tarih/saatli mavi tikli görevler toplama da katılmaz.
+         Hesap yuvarlamasız yapılır, tutarlar kuruşuyla gösterilir;
+         toplam, yuvarlanmamış değerlerin toplamından çıkar.
+         WhatsApp görev paylaşımına ücret eklenmez.
+         Gizle tiklenince maaş ve tüm kazançlar ***** görünür. */
+      var SALARY_KEY = "mesai-hesabi-maas-v1";
+      var HOURLY_DIVISOR = 166.17667357162485;
+      /* salaries: "YYYY-MM" -> o ayın net maaşı. "0000-00" anahtarı
+         eski tek maaş kaydıdır; ayına özel maaş girilene kadar her
+         ayda geçerli sayılır, böylece eski kazançlar kaybolmaz. */
+      var salaryState = { salaries: {}, hide: false };
+      var salaryInputBackup = null;
+      var salaryUiMonthKey = null;
+      var salaryMsgTimer = null;
+      (function loadSalary() {
+        try {
+          var raw = localStorage.getItem(SALARY_KEY);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (d && d.salaries && typeof d.salaries === "object") {
+            Object.keys(d.salaries).forEach(function (k) {
+              var v = d.salaries[k];
+              if (/^\d{4}-\d{2}$/.test(k) && typeof v === "number" && isFinite(v) && v > 0) {
+                salaryState.salaries[k] = v;
+              }
+            });
+          } else if (d && typeof d.salary === "number" && d.salary > 0) {
+            salaryState.salaries["0000-00"] = d.salary;
+          }
+          salaryState.hide = !!(d && d.hide);
+        } catch (e) { /* okunamazsa maaş girilmemiş gibi devam */ }
+      })();
+      function saveSalaryState() {
+        try {
+          localStorage.setItem(SALARY_KEY, JSON.stringify({ salaries: salaryState.salaries, hide: salaryState.hide }));
+        } catch (e) { /* saklama kullanılamıyorsa sayfa açıkken çalışmaya devam eder */ }
+      }
+      /* Bir ayda geçerli maaş: o ayın kendi maaşı; yoksa en yakın
+         önceki ayın maaşı. Hiç maaş yoksa null. */
+      function salaryForMonth(ymKey) {
+        var bestKey = null;
+        Object.keys(salaryState.salaries).forEach(function (k) {
+          if (k <= ymKey && (bestKey === null || k > bestKey)) bestKey = k;
+        });
+        if (bestKey === null) return null;
+        return { value: salaryState.salaries[bestKey], key: bestKey, own: bestKey === ymKey };
+      }
+      function fmtMoney(n) {
+        return n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+      }
+      /* Kazanç yazısı ₺ işaretiyle başlar; Gizle tikliyse
+         "₺ *****" görünür. Maaş kutusunda işaret kutunun
+         başında ayrıca durduğu için orada işaretsiz yazılır. */
+      function earnText(amount, withSign) {
+        var t = salaryState.hide ? "*****" : fmtMoney(amount);
+        return withSign === false ? t : "₺ " + t;
+      }
+      /* Sabit ödeme yazısı: "+₺5.000,00 TL"; Gizle tikliyse
+         "+₺ *****". Toplam yazıları da "₺52.309,00 TL" biçimindedir. */
+      function fixedPayText(amount) {
+        return "+₺" + (salaryState.hide ? " *****" : fmtMoney(amount));
+      }
+      function moneyText(amount) {
+        return "₺" + (salaryState.hide ? " *****" : fmtMoney(amount));
+      }
+      /* Maaş yazısı: 100000 / 100.000 / 100.000,50 / 100000,5 kabul edilir */
+      function parseSalaryInput(text) {
+        var t = String(text || "").replace(/\s+/g, "").replace(/TL$/i, "");
+        if (!t) return null;
+        if (t.indexOf(",") !== -1) {
+          t = t.replace(/\./g, "").replace(",", ".");
+        } else if (/^\d{1,3}(\.\d{3})+$/.test(t)) {
+          t = t.replace(/\./g, "");
+        }
+        if (!/^\d+(\.\d+)?$/.test(t)) return null;
+        var v = parseFloat(t);
+        return (isFinite(v) && v > 0) ? v : null;
+      }
+      function fmtSalaryInput(v) {
+        return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      /* Açılan ayın kazançları: görev kimliğine göre tutar + toplam.
+         O ayda geçerli maaş yoksa ek mesai kazancı görünmez.
+         Seçim/İhraç sabit ödemeleri maaş ve %25 kuralından
+         bağımsızdır: görev seçili, zamanı gelmiş ve bitişi
+         girilmişse, başlangıç ayına elle girilen tutarıyla
+         ekstra eklenir (kotayı tüketmez). Tutar girilmemişse
+         fixedById içinde null durur, listede "Sabit ödeme
+         girilmedi" yazılır. İleri tarihli/tiksiz görevde ödeme
+         görünmez, toplama da katılmaz. */
+      function monthEarnings(ym, monthDuties) {
+        var byId = {}, total = 0;
+        var fixedById = {}, fixedTotal = 0;
+        var ymKey = ymKeyOf(ym);
+        var nowMs = Date.now();
+        (monthDuties || []).forEach(function (d) {
+          if (!isFixedPayDuty(d)) return;
+          if (d.date.slice(0, 7) !== ymKey) return;
+          if (!d.selected || d.hours === null || isFutureDuty(d, nowMs)) return;
+          var amt = (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0)
+            ? d.fixedPay : null;
+          fixedById[d.id] = amt;
+          if (amt !== null) fixedTotal += amt;
+        });
+        function result(salary) {
+          return { byId: byId, total: total, salary: salary,
+            fixedById: fixedById, fixedTotal: fixedTotal,
+            grandTotal: total + fixedTotal };
+        }
+        var sal = salaryForMonth(ymKey);
+        if (!sal) return result(null);
+        var monthTotal = monthMesai(ym.y, ym.m);
+        if (!(monthTotal > 0)) return result(sal.value);
+        var hourly = sal.value / HOURLY_DIVISOR;
+        var remaining = monthTotal * 0.25;
+        var now = Date.now();
+        var eligible = monthDuties.filter(function (d) {
+          return dutyKind(d.title) === "normal" &&
+            d.selected && d.hours !== null && !isFutureDuty(d, now) &&
+            dutyMonthPortion(d, ymKey).computed > 0.000001;
+        }).sort(function (a, b) {
+          if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+          var sa = a.start || "", sb = b.start || "";
+          if (sa !== sb) return sa < sb ? -1 : 1;
+          return a.id - b.id;
+        });
+        eligible.forEach(function (d) {
+          if (remaining <= 0.000000001) return;
+          var paid = Math.min(dutyMonthPortion(d, ymKey).computed, remaining);
+          remaining -= paid;
+          var earn = paid * hourly;
+          byId[d.id] = earn;
+          total += earn;
+        });
+        return result(sal.value);
+      }
+      function salaryMsg(text, ok) {
+        var el = document.getElementById("salaryMsg");
+        if (!el) return;
+        el.className = "salary-msg " + (ok ? "ok" : "err");
+        el.textContent = text;
+        if (salaryMsgTimer) clearTimeout(salaryMsgTimer);
+        salaryMsgTimer = setTimeout(function () { el.textContent = ""; }, 15000);
+      }
+      /* Maaş kutusunun görünümü: etiket ve alan açılan ayı gösterir;
+         o ayın maaşı yoksa en yakın önceki ayın maaşı hazır görünür.
+         Gizliyken maaş ***** yazar ve yazı alanı kilitlenir; tik
+         kaldırılınca tutar geri gelir. Aynı ayda yeniden çizim,
+         kullanıcının yazmakta olduğu değeri silmez. */
+      function refreshSalaryUi(force) {
+        var input = document.getElementById("salaryInput");
+        var chk = document.getElementById("salaryHideChk");
+        if (!input || !chk) return;
+        var ym = monthOf();
+        var key = ymKeyOf(ym);
+        var sal = salaryForMonth(key);
+        var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
+        var label = document.getElementById("salaryLabel");
+        if (label) label.textContent = monthLabel + " Net Maaşı (TL)";
+        var totalLabel = document.getElementById("salaryTotalLabel");
+        if (totalLabel) totalLabel.textContent = monthLabel + " Ek Mesai Kazancın: ";
+        /* Hayat Pahalılığı hatırlatması yalnızca Ocak ve Temmuz
+           aylarında görünür; tutar olmadığı için Gizle tikliyse de
+           görünmeye devam eder. */
+        var hpNote = document.getElementById("salaryHpNote");
+        if (hpNote) hpNote.hidden = !(ym.m === 1 || ym.m === 7);
+        chk.checked = salaryState.hide;
+        var monthChanged = salaryUiMonthKey !== key;
+        if (monthChanged) { salaryUiMonthKey = key; salaryInputBackup = null; }
+        if (salaryState.hide) {
+          if (!monthChanged && input.value !== "*****" && input.value) salaryInputBackup = input.value;
+          if (sal || salaryInputBackup) {
+            input.value = "*****";
+            input.readOnly = true;
+          } else {
+            input.readOnly = false;
+            if (monthChanged || force) input.value = "";
+          }
+        } else {
+          input.readOnly = false;
+          if (monthChanged || force || input.value === "*****") {
+            input.value = salaryInputBackup ? salaryInputBackup : (sal ? fmtSalaryInput(sal.value) : "");
+            salaryInputBackup = null;
+          }
+        }
+      }
+      (function wireSalary() {
+        var input = document.getElementById("salaryInput");
+        var saveBtn = document.getElementById("salarySaveBtn");
+        var chk = document.getElementById("salaryHideChk");
+        if (!input || !saveBtn || !chk) return;
+        refreshSalaryUi(true);
+        function doSave() {
+          if (input.value === "*****") {
+            salaryMsg("Maaşı değiştirmek için önce Gizle işaretini kaldır.", false);
+            return;
+          }
+          var ym = monthOf();
+          var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
+          var v = parseSalaryInput(input.value);
+          if (v === null) {
+            salaryMsg(monthLabel + " net maaşını TL olarak yazıp Kaydet'e bas. Örn. 100.000", false);
+            input.focus();
+            return;
+          }
+          salaryState.salaries[ymKeyOf(ym)] = v;
+          salaryInputBackup = null;
+          saveSalaryState();
+          input.value = fmtSalaryInput(v);
+          refreshSalaryUi(true);
+          salaryMsg(monthLabel + " net maaşın kaydedildi.", true);
+          render();
+        }
+        saveBtn.addEventListener("click", doSave);
+        input.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") { ev.preventDefault(); doSave(); }
+        });
+        chk.addEventListener("change", function () {
+          salaryState.hide = chk.checked;
+          saveSalaryState();
+          refreshSalaryUi();
+          render();
+        });
+      })();
+
       /* ---------- Render ---------- */
       /* Bölüm imzaları: bir bölümün girdisi değişmediyse o bölüm yeniden
          çizilmez; yalnızca değişen bölüm güncellenir. */
@@ -3080,7 +3574,8 @@
       function dutiesSig(list) {
         return list.map(function (d) {
           return d.id + ":" + d.date + ":" + d.title + ":" + d.hours + ":" + (d.selected ? 1 : 0) + ":" + d.start + ":" + d.end +
-            ":" + (d.endDate || "") + ":" + (d.matchPeriod || "") + ":" + (d.place || "");
+            ":" + (d.endDate || "") + ":" + (d.matchPeriod || "") + ":" + (d.place || "") +
+            ":" + (typeof d.fixedPay === "number" ? d.fixedPay : "");
         }).join(";");
       }
 
@@ -3185,6 +3680,43 @@
         var monthDuties = dutiesInMonth(ym);
         var worked = monthWorkedHours(ymKeyOf(ym));
         var remaining = target - worked;
+        var earnings = monthEarnings(ym, monthDuties);
+        refreshSalaryUi();
+        var salaryTotalWrap = document.getElementById("salaryTotalWrap");
+        if (salaryTotalWrap) {
+          salaryTotalWrap.hidden = !earnings.salary;
+          document.getElementById("salaryTotal").textContent = earnText(earnings.total, false);
+        }
+        /* Sabit ödemeler (Seçim/İhraç): ek mesai kutusunun altında
+           + satırı ve Toplam Alacağın (ek mesai + sabit ödemeler)
+           satırı. Sabit ödeme yoksa satırlar görünmez; Gizle
+           tikliyse tutarlar ***** olur. Maaş girilmemişse ek
+           mesai bilinmediği için toplam yalnızca sabit ödemedir,
+           maaş girilince ikisi birlikte toplanır. */
+        var salaryFixedWrap = document.getElementById("salaryFixedWrap");
+        if (salaryFixedWrap) {
+          salaryFixedWrap.hidden = !(earnings.fixedTotal > 0);
+          if (earnings.fixedTotal > 0) {
+            document.getElementById("salaryFixedTotal").textContent = moneyText(earnings.fixedTotal);
+            document.getElementById("salaryGrandTotal").textContent = moneyText(earnings.grandTotal);
+          }
+        }
+        /* Tahmini ödeme zamanı: ek mesailer genellikle 3 ay
+           geriden gelir; seçili ayın 3 ay sonrasının adı yazılır
+           (yıl aşımında ay adı doğru gelir), 2 – 3 ay arası
+           değişebileceği belirtilir. Kazanç yoksa görünmez; Gizle
+           tikli olsa da tutar olmadığı için görünmeye devam eder. */
+        var salaryPayTime = document.getElementById("salaryPayTime");
+        if (salaryPayTime) {
+          var hasEarning = !!earnings.salary && earnings.total > 0;
+          salaryPayTime.hidden = !hasEarning;
+          if (hasEarning) {
+            salaryPayTime.textContent = "Tahmini Ödeme Zamanı: Genelde 3 ay geriden geliyor (örn. " +
+              MONTH_NAMES[ym.m - 1] + " mesaisi " +
+              MONTH_NAMES[(ym.m - 1 + 3) % 12] +
+              " döneminde yatar; 2 – 3 ay arası değişebilir)";
+          }
+        }
 
         document.getElementById("statTotal").textContent = fmt(total);
         document.getElementById("statTarget").textContent = fmt(target);
@@ -3254,7 +3786,7 @@
         if (sigChanged("calendar", mSig)) renderCalendar(ym, monthDuties);
         renderPlan(remaining, ym, monthDuties, target, worked);
         if (sigChanged("donuts", mSig)) renderDonuts(ym, monthDuties);
-        if (sigChanged("entered", mSig)) renderEntered(ym, monthDuties);
+        if (sigChanged("entered", mSig + "#" + (earnings.salary || "") + "#" + (salaryState.hide ? 1 : 0))) renderEntered(ym, monthDuties, earnings);
         if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties))) renderMonthlyBreakdown();
         if (sigChanged("suggest", state.duties.map(function (d) { return d.title; }).join(";"))) renderSuggestions();
         scheduleSave("duties");
@@ -3317,6 +3849,8 @@
          Çok günlü görevde bitiş tarihi hesaba katılır; her günün
          güneş doğuş–batışı ayrı ayrı bakılır. */
       function dutyDayNightComputed(d, ymKey) {
+        /* Mesaiye dahil olmayan görevler gündüz/gece grafiğine girmez */
+        if (dutyKind(d.title) !== "normal") return { day: 0, night: 0 };
         if (isMatchDuty(d.title) && matchPeriodOf(d)) {
           if (ymKey && d.date.slice(0, 7) !== ymKey) return { day: 0, night: 0 };
           var mh = (d.hours === null || d.hours === undefined) ? matchHours(d.date) : d.hours;
@@ -3382,6 +3916,214 @@
         return svg + legend;
       }
 
+      /* ---------- Saat grafiği (analog kadran) ----------
+         Akrep-yelkovan yoktur; ortada beyaz boşluk vardır.
+         Kadran 12 saatliktir: büyük sayılar 12, 1, 2... 11;
+         küçük sayılar her büyük sayının altında (merkeze doğru)
+         yazar: 13, 1'in altında; 14, 2'nin altında; ... 23,
+         11'in altında; 24, 12'nin altında. Her saat için ayrı
+         bir kutu vardır (toplam 24 kutu): dış halkada gece
+         yarısından öğlene (24-12), iç halkada öğleden gece
+         yarısına (12-24) olan saatler.
+         Yalnızca seçili ayın seçili (mavi tikli) ve saati belli
+         görevleri girer; görev hangi saatleri kapsıyorsa o
+         saatlerin kutuları dolar ve oranı artar. Ertesi güne ve
+         çok güne sarkan görevler saat saat bölünür; her dakikanın
+         saati, o dakikanın ait olduğu ayın grafiğine yazılır.
+         Maç görevlerinde başlangıç-bitiş saati olmadığı için Maç
+         bu grafiğe girmez; Seçim/İhraç ve mesai dışı görevler
+         (Denetleme, Huzur Operasyonu, Alarm) da girmez.
+         Renk en fazla 4 tanedir, açık tondadır: beyaz çalışılmayan
+         saat, açık sarı az, açık turuncu orta, açık kırmızı çok
+         tekrarlanan ortak saatlerdir; eşikler ayın en yoğun
+         saatine göre orantılıdır. Oran, o saatte çalışılan
+         dakikanın ayın saati belli toplam çalışma dakikasına
+         oranıdır. Kutuya dokununca o saatin görevleri görünür;
+         aynı kutuya tekrar dokununca seçim kapanır. Görev
+         eklendikçe, düzenlendikçe veya silindikçe grafik
+         renderDonuts ile birlikte anında güncellenir. */
+      var clockSelHour = null;   /* seçili kutunun saati (0-23) */
+      var clockSelYm = null;     /* seçimin ait olduğu ay */
+      var clockLastYm = null;
+      var clockLastSelected = [];
+      var clockFocusHour = null;
+
+      function clockColor(minutes, maxMinutes) {
+        if (!(minutes > 0)) return "#ffffff";
+        var ratio = maxMinutes > 0 ? minutes / maxMinutes : 0;
+        if (ratio <= 1 / 3) return "#ffe082";  /* açık sarı: az çalışılan */
+        if (ratio <= 2 / 3) return "#ffcc80";  /* açık turuncu: orta */
+        return "#ef9a9a";                      /* açık kırmızı: çok tekrarlanan */
+      }
+
+      function fmtClockDur(minutes) {
+        var m = Math.round(minutes);
+        var h = Math.floor(m / 60), rest = m % 60;
+        if (h > 0 && rest > 0) return h + " saat " + rest + " dakika";
+        if (h > 0) return h + " saat";
+        return rest + " dakika";
+      }
+
+      function renderClockChart(ym, selected) {
+        var box = document.getElementById("clockChart");
+        if (!box) return;
+        clockLastYm = ym;
+        clockLastSelected = selected;
+        var ymKey = ymKeyOf(ym);
+        if (clockSelYm !== ymKey) { clockSelYm = ymKey; clockSelHour = null; }
+
+        var mins = [], details = [], h;
+        for (h = 0; h < 24; h++) { mins[h] = 0; details[h] = []; }
+        selected.forEach(function (d) {
+          if (dutyKind(d.title) !== "normal") return;
+          if (isMatchDuty(d.title)) return;
+          var startMin = timeToMinutes(d.start), endMin = timeToMinutes(d.end);
+          if (startMin === null || endMin === null || !d.date) return;
+          var p = d.date.split("-");
+          var baseDay = Math.floor(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+          var startAbs = baseDay * 1440 + startMin;
+          var endAbs = (baseDay + dutyEndOffset(d)) * 1440 + endMin;
+          if (endAbs <= startAbs) endAbs += 1440;
+          for (var t = Math.floor(startAbs / 60) * 60; t < endAbs; t += 60) {
+            var overlap = Math.min(endAbs, t + 60) - Math.max(startAbs, t);
+            if (overlap <= 0) continue;
+            var dayIdx = Math.floor(t / 1440);
+            var dt = new Date(dayIdx * 86400000);
+            var key = dateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+            if (key.slice(0, 7) !== ymKey) continue;
+            var hour = ((t / 60) % 24 + 24) % 24;
+            mins[hour] += overlap;
+            var found = null;
+            details[hour].forEach(function (x) {
+              if (x.id === d.id && x.date === key) found = x;
+            });
+            if (found) found.minutes += overlap;
+            else details[hour].push({ id: d.id, title: d.title, date: key, minutes: overlap });
+          }
+        });
+        details.forEach(function (list) {
+          list.sort(function (a, b) {
+            return a.date < b.date ? -1 : a.date > b.date ? 1
+              : a.title.localeCompare(b.title, "tr-TR");
+          });
+        });
+        var totalMin = mins.reduce(function (s, x) { return s + x; }, 0);
+        var maxMin = Math.max.apply(null, mins);
+        function pctOf(hour) { return totalMin > 0 ? mins[hour] / totalMin * 100 : 0; }
+        function rangeLong(hour) { return pad(hour) + ".00-" + pad((hour + 1) % 24) + ".00"; }
+
+        /* Kadran: dış halka 24-12, iç halka 12-24; kutular ince
+           çizgiyle ayrılır, ortada beyaz boşluk kalır. */
+        var cx = 170, cy = 170;
+        function pt(r, deg) {
+          var a = deg * Math.PI / 180;
+          return (cx + r * Math.sin(a)).toFixed(1) + " " + (cy - r * Math.cos(a)).toFixed(1);
+        }
+        function segmentPath(rIn, rOut, k) {
+          var a0 = k * 30, a1 = (k + 1) * 30;
+          return "M " + pt(rOut, a0) +
+            " A " + rOut + " " + rOut + " 0 0 1 " + pt(rOut, a1) +
+            " L " + pt(rIn, a1) +
+            " A " + rIn + " " + rIn + " 0 0 0 " + pt(rIn, a0) + " Z";
+        }
+        var paths = [];
+        for (var k = 0; k < 12; k++) {
+          paths.push({ hour: k, d: segmentPath(116, 142, k) });       /* dış halka */
+          paths.push({ hour: 12 + k, d: segmentPath(66, 96, k) });    /* iç halka */
+        }
+        /* Seçili kutu en son çizilir ki kalın çerçevesi görünsün */
+        paths.sort(function (a, b) {
+          return (a.hour === clockSelHour ? 1 : 0) - (b.hour === clockSelHour ? 1 : 0);
+        });
+        var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
+        var svg = "<svg class='clock-svg' viewBox='0 0 340 340' role='group' aria-label='" +
+          esc(monthLabel + " hangi saatlerde çalışıldı grafiği") + "'>";
+        svg += "<circle cx='170' cy='170' r='166' fill='#ffffff' stroke='#b9d9ee' stroke-width='1.5'/>";
+        paths.forEach(function (seg) {
+          var hour = seg.hour;
+          svg += "<path class='clock-box" + (hour === clockSelHour ? " selected" : "") +
+            "' data-clock-hour='" + hour + "' d='" + seg.d + "' fill='" +
+            clockColor(mins[hour], maxMin) + "' tabindex='0' role='button' aria-pressed='" +
+            (hour === clockSelHour ? "true" : "false") + "' aria-label='" +
+            esc(rangeLong(hour) + " arası " + fmtClockDur(mins[hour]) +
+              " çalışma, oran %" + fmtPct(pctOf(hour))) + "'><title>" +
+            esc(rangeLong(hour) + " · %" + fmtPct(pctOf(hour))) + "</title></path>";
+        });
+        svg += "<circle cx='170' cy='170' r='142' fill='none' stroke='#90a4ae' stroke-width='1.5'/>";
+        svg += "<circle cx='170' cy='170' r='66' fill='none' stroke='#90a4ae' stroke-width='1.5'/>";
+        for (k = 0; k < 12; k++) {
+          var bigPos = pt(154, k * 30).split(" ");
+          var smallPos = pt(106, k * 30).split(" ");
+          svg += "<text class='clock-num-big' x='" + bigPos[0] + "' y='" + bigPos[1] +
+            "' text-anchor='middle' dominant-baseline='central'>" + (k === 0 ? 12 : k) + "</text>";
+          svg += "<text class='clock-num-small' x='" + smallPos[0] + "' y='" + smallPos[1] +
+            "' text-anchor='middle' dominant-baseline='central'>" + (k === 0 ? 24 : 12 + k) + "</text>";
+        }
+        svg += "<text class='clock-center-month' x='170' y='158' text-anchor='middle'>" +
+          esc(monthLabel) + "</text>";
+        svg += "<text class='clock-center-total' x='170' y='180' text-anchor='middle'>" +
+          fmt(totalMin / 60) + " saat</text>";
+        svg += "</svg>";
+
+        /* Renk açıklaması: kare kutucuklarla 4 rengin anlamı.
+           Saat saat oran listesi yoktur; oran yalnızca kutu
+           seçilince bilgi kısmında görünür. */
+        var legend = "<div class='clock-legend'>" +
+          [["#ffffff", "Çalışılmayan saat"],
+           ["#ffe082", "Az çalışılan saat"],
+           ["#ffcc80", "Orta çalışılan saat"],
+           ["#ef9a9a", "Çok tekrarlanan ortak saatler"]].map(function (item) {
+            return "<span class='clock-legend-item'><span class='sq' style='background:" +
+              item[0] + "'></span>" + item[1] + "</span>";
+          }).join("") + "</div>";
+
+        /* Seçili kutunun bilgisi: aralık, toplam süre, oran ve
+           o saate denk gelen görevler (adı + tarihi + süresi) */
+        var detail = "";
+        if (clockSelHour !== null) {
+          var sh = clockSelHour;
+          detail = "<div class='clock-detail'><div class='clock-detail-head'>" +
+            "<span class='clock-detail-title'>" + rangeLong(sh) + "</span>" +
+            "<span class='clock-detail-sum'>" + fmtClockDur(mins[sh]) +
+            " · %" + fmtPct(pctOf(sh)) + "</span></div>";
+          if (details[sh].length) {
+            detail += "<div class='clock-detail-list'>" + details[sh].map(function (x) {
+              return "<div class='clock-duty-row'><span class='clock-duty-name'>" + esc(x.title) +
+                "</span><span class='clock-duty-date'>" + fmtDateDots(x.date) +
+                "</span><span class='clock-duty-dur'>" + fmtClockDur(x.minutes) + "</span></div>";
+            }).join("") + "</div>";
+          } else {
+            detail += "<p class='clock-detail-empty'>Bu saatte çalışma yok.</p>";
+          }
+          detail += "</div>";
+        }
+
+        box.innerHTML = svg + legend + detail;
+
+        function toggleClockHour(hour, refocus) {
+          clockSelHour = clockSelHour === hour ? null : hour;
+          clockFocusHour = refocus ? hour : null;
+          renderClockChart(clockLastYm, clockLastSelected);
+        }
+        box.querySelectorAll("[data-clock-hour]").forEach(function (el) {
+          var hour = +el.getAttribute("data-clock-hour");
+          el.addEventListener("click", function () { toggleClockHour(hour, false); });
+          if (el.tagName.toLowerCase() === "path") {
+            el.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                toggleClockHour(hour, true);
+              }
+            });
+          }
+        });
+        if (clockFocusHour !== null) {
+          var target = box.querySelector("path[data-clock-hour='" + clockFocusHour + "']");
+          clockFocusHour = null;
+          if (target && target.focus) target.focus();
+        }
+      }
+
       function renderDonuts(ym, monthDuties) {
         var hint = document.getElementById("donutHint");
         var typeBox = document.getElementById("donutDayType");
@@ -3389,11 +4131,14 @@
         var note = document.getElementById("donutNote");
         if (!typeBox || !nightBox) return;
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
-        if (hint) hint.textContent = monthLabel + " ayında seçili görevlerin hesaplanan saatleri ve hangi göreve kaç kez gidildiği gösterilir.";
+        if (hint) hint.textContent = monthLabel + " ayında seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği ve hangi saatlerde çalışıldığı gösterilir.";
         var selected = monthDuties.filter(function (d) { return d.selected; });
         var weekday = 0, weekend = 0, holiday = 0;
         var dayH = 0, nightH = 0, excludedH = 0;
         selected.forEach(function (d) {
+          /* Seçim/İhraç ve mesai dışı görevler saat grafiklerine
+             girmez; sayı grafiğinde sayılmaya devam ederler */
+          if (dutyKind(d.title) !== "normal") return;
           /* Her günün kısmı kendi gününün türüne yazılır */
           dutyMonthPortion(d, ymKeyOf(ym)).segs.forEach(function (seg) {
             if (holidayName(seg.date)) holiday += seg.computed;
@@ -3451,6 +4196,9 @@
             }).join("") + "</div>";
           }
         }
+        /* Saat grafiği: hangi görevlerin altında, aynı seçili
+           görevlerle; görev değişince kutular ve oranlar yenilenir */
+        renderClockChart(ym, selected);
         if (note) {
           var text = "Resmî tatil hafta sonuna denk gelse de resmî tatil sayılır. Gündüz ve gece, her görev gününde Kıbrıs'a göre güneşin doğuş ve batış saatleriyle ayrılır.";
           if (excludedH > 0.001) text += " Gündüz/gece bilgisi olmayan " + fmt(excludedH) + " saatlik görev (saati girilmeyen görevler ve Gündüz/Gece seçilmemiş eski maçlar) gündüz/gece grafiğine katılmadı; eski maçı kalem simgesiyle açıp Gündüz Maçı veya Gece Maçı seçersen grafiğe katılır.";
@@ -3679,7 +4427,9 @@
         var todayStr = dateStr(now.getFullYear(), now.getMonth() + 1, now.getDate());
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
         var selected = (monthDuties || []).filter(function (d) { return d.selected; });
-        var planned = selected.filter(function (d) { return d.date >= todayStr; });
+        var planned = selected.filter(function (d) {
+          return d.date >= todayStr && dutyKind(d.title) === "normal";
+        });
         var plannedH = planned.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
         var plannedNote = planned.length
           ? " İlerideki planlı " + planned.length + " görevin (" + fmt(plannedH) + " saat) zaten sayıldı."
@@ -3740,6 +4490,7 @@
         function buildProfiles(list) {
           var map = {}, order = [];
           list.forEach(function (d) {
+            if (dutyKind(d.title) !== "normal") return;
             if (d.hours === null || d.hours === undefined || !(d.hours > 0)) return;
             var key = norm(d.title).trim();
             if (!key) return;
@@ -3884,13 +4635,29 @@
         return "<span class='d-date'>" + fmtDateSlash(d.date) + " -</span>" +
           "<span class='d-date'>" + fmtDateSlash(dutyEndKey(d)) + "</span>";
       }
-      function renderEntered(ym, monthDuties) {
+      function renderEntered(ym, monthDuties, earnings) {
         var box = document.getElementById("enteredRules");
         var totalEl = document.getElementById("enteredTotal");
+        var totalEarnEl = document.getElementById("enteredTotalEarn");
+        if (!earnings) earnings = monthEarnings(ym, monthDuties);
+        function showTotalEarn() {
+          if (!totalEarnEl) return;
+          /* Toplam kazanç: ek mesai + sabit ödemeler. Sabit ödeme
+             varsa yanında "+₺… TL sabit ödeme" bilgisi durur.
+             Maaş girilmemişse yalnızca sabit ödeme gösterilir. */
+          var show = !!earnings.salary || earnings.fixedTotal > 0;
+          totalEarnEl.hidden = !show;
+          if (!show) { totalEarnEl.innerHTML = ""; return; }
+          totalEarnEl.innerHTML = "<span class='earn-amount'>" + esc(moneyText(earnings.grandTotal)) + "</span>" +
+            (earnings.fixedTotal > 0
+              ? " <span class='total-earn-fixed'>(" + esc(fixedPayText(earnings.fixedTotal)) + " sabit ödeme)</span>"
+              : "");
+        }
         var manual = monthDuties.filter(function (d) { return d.source === "manuel"; });
         if (!manual.length) {
           box.innerHTML = "<p class='empty-note'>Görev yazılmadı. Bu ay girilmiş görev yok.</p>";
           if (totalEl) totalEl.textContent = "0 saat";
+          showTotalEarn();
           return;
         }
         var sorted = manual.slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
@@ -3959,12 +4726,44 @@
             "<button type='button' class='icon-btn entered-del' data-id='" + d.id +
             "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(20) + "</button></div></td></tr>";
           var saatCell = d.hours === null ? "—" : fmt(portion.raw) + " sa";
-          /* Mavi tiki olmayan görev hesaba katılmaz: sonuç 0 sa */
-          var sonucCell = (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
-          return "<tr data-id='" + d.id + "' class='" + (d.selected ? "selected-row" : "") + (pending ? " pending-row" : "") + "'>" +
+          var kind = dutyKind(d.title);
+          /* Mavi tiki olmayan görev hesaba katılmaz: sonuç 0 sa.
+             Seçim/İhraç ile Denetleme/Huzur Operasyonu/Alarm
+             görevlerinde sonuç yerine "Mesaiye dahil değil" yazar,
+             çarpan da uygulanmaz. */
+          var sonucCell = kind !== "normal"
+            ? "<span class='sonuc-excluded'>Mesaiye dahil değil</span>"
+            : (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
+          var carpanCell = kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym));
+          /* Kazanç, SAAT / ÇARPAN / SONUÇ kısmının altında dijital
+             yeşil yazılır. İleri tarih/saatli, tiksiz, bitişi
+             beklenen ve kota dolduktan sonraki görevlerde yazılmaz.
+             Seçim/İhraç görevinde aynı yerde sabit ödeme ekstra
+             gösterilir: "+₺… TL (Sabit Ödeme)"; tutar girilmemişse
+             "Sabit ödeme girilmedi" yazılır. Mesai dışı görevlerde
+             kazanç satırı yoktur. */
+          var earn = earnings.byId[d.id];
+          var hasEarn = typeof earn === "number";
+          var earnRow = "";
+          if (hasEarn) {
+            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td colspan='3'></td>" +
+              "<td colspan='3' class='earn-cell'><span class='duty-earn'>" + earnText(earn) + "</span></td><td></td></tr>";
+          } else if (kind === "fixed" &&
+                     Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id)) {
+            var fixedAmt = earnings.fixedById[d.id];
+            hasEarn = true;
+            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td></td>" +
+              "<td colspan='5' class='earn-cell'>" +
+              (fixedAmt === null
+                ? "<span class='duty-earn fixed-missing'>Sabit ödeme girilmedi</span>"
+                : "<span class='duty-earn fixed-earn'><span class='earn-amount'>" +
+                  esc(fixedPayText(fixedAmt)) + "</span> (Sabit Ödeme)</span>") +
+              "</td><td></td></tr>";
+          }
+          return "<tr data-id='" + d.id + "' class='" + (d.selected ? "selected-row" : "") + (pending ? " pending-row" : "") + (hasEarn ? " has-earn" : "") + "'>" +
             checkCell + dateCell + "<td>" + titleCell + "</td>" +
-            "<td class='num'>" + saatCell + "</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
-            "<td class='num'><strong>" + sonucCell + "</strong></td>" + actions;
+            "<td class='num'>" + saatCell + "</td><td class='num'>" + carpanCell + "</td>" +
+            "<td class='num'><strong>" + sonucCell + "</strong></td>" + actions + earnRow;
         }).join("");
         box.innerHTML = "<table class='entered'><thead><tr>" +
           "<th><span class='check-mini' aria-hidden='true'>✓</span>Seç</th>" +
@@ -3976,6 +4775,7 @@
           return sum + (d.selected ? dutyMonthPortion(d, ymKeyOf(ym)).computed : 0);
         }, 0);
         if (totalEl) totalEl.textContent = fmt(total) + " saat";
+        showTotalEarn();
         function dutyById(id) {
           var target = null;
           state.duties.forEach(function (x) { if (x.id === id) target = x; });
@@ -4204,10 +5004,11 @@
       }
 
       /* ---------- Görev ekleme ve düzenleme ---------- */
-      function addDuty(date, title, hours, start, end, endDate, matchPeriod) {
+      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay) {
         var duty = {
           id: state.nextId++, date: date, title: title, hours: hours, source: "manuel", selected: true,
           start: start || "", end: end || "", endDate: endDate || "", matchPeriod: matchPeriod || "",
+          fixedPay: (typeof fixedPay === "number" && isFinite(fixedPay) && fixedPay >= 0) ? fixedPay : null,
           /* Eski kayıtlardaki yer bilgisi veri kaybı olmasın diye saklanan
              veride korunur; formda ve listede gösterilmez. */
           place: ""
@@ -4320,6 +5121,15 @@
         document.getElementById("dutyEndWrap").hidden = isMatch;
         var matchNote = document.getElementById("matchNote");
         matchNote.hidden = !isMatch;
+        /* Seçim/İhraç başlığında Sabit Ödeme alanı görünür;
+           Denetleme/Huzur Operasyonu/Alarm başlığında görevin
+           mesai hesabına katılmadığı yazılır. İkisi de varsa
+           mesai dışı kuralı geçerlidir, ödeme alanı açılmaz. */
+        var kind = dutyKind(title);
+        var fixedWrap = document.getElementById("fixedPayWrap");
+        if (fixedWrap) fixedWrap.hidden = kind !== "fixed";
+        var excludedNote = document.getElementById("excludedNote");
+        if (excludedNote) excludedNote.hidden = kind !== "excluded";
         if (formMatchPeriod) matchNote.classList.remove("invalid");
         document.querySelectorAll("#matchPeriodRow .chip").forEach(function (chip) {
           var on = chip.getAttribute("data-period") === formMatchPeriod;
@@ -4423,6 +5233,21 @@
         titleEl.addEventListener("click", showTitleDropdown);
         titleEl.addEventListener("blur", function () {
           setTimeout(hideTitleDropdown, 180);
+        });
+      })();
+
+      /* Sabit Ödeme alanı: yazıldıkça hata işareti kalkar,
+         Enter görevi ekler */
+      (function () {
+        var el = document.getElementById("dutyFixedPay");
+        if (!el) return;
+        el.addEventListener("input", function () { el.classList.remove("invalid"); });
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            hideTitleDropdown();
+            document.getElementById("addDutyBtn").click();
+          }
         });
       })();
 
@@ -4665,6 +5490,8 @@
 
       function clearDutyForm() {
         document.getElementById("dutyTitle").value = "";
+        document.getElementById("dutyFixedPay").value = "";
+        document.getElementById("dutyFixedPay").classList.remove("invalid");
         document.getElementById("dutyStart").value = "";
         document.getElementById("dutyEnd").value = "";
         document.getElementById("dutyHours").value = "";
@@ -4747,7 +5574,7 @@
           if (ok) done(); else fail();
         }
       }
-      document.getElementById("copyLinkBtn").addEventListener("click", copyShareLink);
+      document.getElementById("shareCopyLinkBtn").addEventListener("click", copyShareLink);
 
       /* Yanlışlıkla eklemeye karşı: eklenen görev 15 saniye boyunca
          tek dokunuşla geri alınabilir. Toplu eklemede Geri al,
@@ -4795,6 +5622,11 @@
           ? addDaysStr(date, dutyEndOffset(d))
           : (dutyEndDateOf(d) && date === d.date ? dutyEndDateOf(d) : date);
         document.getElementById("dutyHours").value = "";
+        /* Düzenlemede kayıtlı sabit ödeme tutarı alana gelir */
+        document.getElementById("dutyFixedPay").value =
+          (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0)
+            ? fmtSalaryInput(d.fixedPay) : "";
+        document.getElementById("dutyFixedPay").classList.remove("invalid");
         formMatchPeriod = matchPeriodOf(d);
         formPreservedHours = (!isMatchDuty(d.title) && !d.end &&
           typeof d.hours === "number" && isFinite(d.hours) &&
@@ -4895,6 +5727,24 @@
           missing("dutyEndDate", "Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç.");
           return;
         }
+        /* Seçim/İhraç sabit ödemesi elle girilir; boş bırakılırsa
+           görev yine kaydedilir, listede "Sabit ödeme girilmedi"
+           görünür, sonra düzenlenip tutar eklenebilir. Yanlış
+           yazılmış tutar kaydedilmez. */
+        var kind = dutyKind(title);
+        var fixedPay = null;
+        if (kind === "fixed") {
+          var fixedText = document.getElementById("dutyFixedPay").value.trim();
+          if (fixedText) {
+            fixedPay = /^0([.,]0+)?$/.test(fixedText.replace(/\s+/g, ""))
+              ? 0 : parseSalaryInput(fixedText);
+            if (fixedPay === null) {
+              missing("dutyFixedPay",
+                "Sabit ödemeyi TL olarak yaz. Örn. 5.000 — boş bırakırsan sonra düzenleyip ekleyebilirsin.");
+              return;
+            }
+          }
+        }
         /* Kaydedilen saat başlangıç–bitiş aralığından hesaplanır;
            elle yazılamaz. Bitiş henüz yoksa saat boş kalır (bitiş
            sonra eklenince dolar); bitişsiz saatle kaydedilmiş eski
@@ -4925,13 +5775,14 @@
             target.date = date; target.title = title; target.hours = hours;
             target.start = saveStart; target.end = saveEnd;
             target.endDate = saveEndDate; target.matchPeriod = savePeriod;
+            target.fixedPay = fixedPay;
             /* Görev ileri saat/tarihe taşındıysa mavi tiki kalkar,
                bitişi beklenir; tik yapılınca yeniden hesaba katılır */
             if (!wasFuture && isFutureDuty(target)) target.selected = false;
           }
           cancelEdit();
         } else {
-          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod);
+          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay);
           addedIds.push(state.duties[state.duties.length - 1].id);
           clearDutyForm();
         }
@@ -5096,6 +5947,7 @@
         if (!monthDuties.length) {
           html += "<p>Bu ay için girilmiş görev yok.</p>";
         } else {
+          var reportEarnings = monthEarnings(ym, monthDuties);
           var rows = monthDuties.map(function (d) {
             var dayInfo = esc(dutyDayInfoDots(d));
             var portion = dutyMonthPortion(d, ymKeyOf(ym));
@@ -5103,13 +5955,22 @@
             var timeCell = d.start
               ? esc(d.start) + (d.end ? " – " + esc(d.end) : "")
               : (matchPeriodOf(d) ? esc(matchPeriodLabel(matchPeriodOf(d))) : "—");
+            var kind = dutyKind(d.title);
+            var sonucCell = kind !== "normal" ? "Mesaiye dahil değil" : fmt(portion.computed) + " sa";
+            var statusCell = d.selected ? "Seçili" : "Seçili değil";
+            if (kind === "fixed" &&
+                Object.prototype.hasOwnProperty.call(reportEarnings.fixedById, d.id)) {
+              var fAmt = reportEarnings.fixedById[d.id];
+              statusCell += fAmt === null ? " · Sabit ödeme girilmedi"
+                : " · Sabit Ödeme " + fixedPayText(fAmt);
+            }
             return "<tr><td>" + dayInfo + "</td><td>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d))) + "</td><td>" + timeCell + "</td>" +
-              "<td class='num'>" + hoursCell + "</td><td class='num'>" + multiplierLabel(d, ymKeyOf(ym)) + "</td>" +
-              "<td class='num'><strong>" + fmt(portion.computed) + " sa</strong></td><td>" + (d.selected ? "Seçili" : "Seçili değil") + "</td></tr>";
+              "<td class='num'>" + hoursCell + "</td><td class='num'>" + (kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym))) + "</td>" +
+              "<td class='num'><strong>" + sonucCell + "</strong></td><td>" + esc(statusCell) + "</td></tr>";
           }).join("");
           var grandTotal = monthDuties.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
           html += "<table><thead><tr><th>Tarih</th><th>Görev</th><th>Saat aralığı</th><th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th>Durum</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-            "<p><strong>Tüm görevlerin toplamı:</strong> " + fmt(grandTotal) + " saat &nbsp;·&nbsp; <strong>Seçili görevlerle çalışılan:</strong> " + fmt(worked) + " saat</p>";
+            "<p><strong>Mesaiye katılan görevlerin toplamı:</strong> " + fmt(grandTotal) + " saat &nbsp;·&nbsp; <strong>Seçili görevlerle çalışılan:</strong> " + fmt(worked) + " saat</p>";
         }
         /* Takvim özeti: mini takvim + ay bilgileri */
         var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
@@ -5419,17 +6280,27 @@
 
             /* ---- Ölçüm: her bölümün yüksekliği önceden hesaplanır ---- */
             var colW = [170, 170, 92, 58, 56, 68, 112];
+            var reportEarnings = monthEarnings(ym, monthDuties);
             var dutyRows = monthDuties.map(function (d) {
               var dayInfo = dutyDayInfoDots(d);
               mctx.font = reportFont(400, 11);
-              var cells = [
+              var kind = dutyKind(d.title);
+            var statusText = d.selected ? "Seçili" : "Seçili değil";
+            if (kind === "fixed" &&
+                Object.prototype.hasOwnProperty.call(reportEarnings.fixedById, d.id)) {
+              var fAmt2 = reportEarnings.fixedById[d.id];
+              statusText += fAmt2 === null ? " · Sabit ödeme girilmedi"
+                : " · Sabit Ödeme " + fixedPayText(fAmt2);
+            }
+            var cells = [
                 wrapReportText(mctx, dayInfo, colW[0] - 10),
                 wrapReportText(mctx, d.title, colW[1] - 10),
                 wrapReportText(mctx, d.start ? d.start + (d.end ? " – " + d.end : "") : "—", colW[2] - 10),
                 wrapReportText(mctx, d.hours === null ? "Bitiş bekleniyor" : fmt(dutyMonthPortion(d, ymKeyOf(ym)).raw) + " sa", colW[3] - 10),
-                [multiplierLabel(d, ymKeyOf(ym))],
-                [fmt(dutyMonthPortion(d, ymKeyOf(ym)).computed) + " sa"],
-                wrapReportText(mctx, d.selected ? "Seçili" : "Seçili değil", colW[6] - 10)
+                [kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym))],
+                wrapReportText(mctx, kind !== "normal" ? "Mesaiye dahil değil"
+                  : fmt(dutyMonthPortion(d, ymKeyOf(ym)).computed) + " sa", colW[5] - 10),
+                wrapReportText(mctx, statusText, colW[6] - 10)
               ];
               var maxLines = Math.max.apply(null, cells.map(function (c) { return c.length; }));
               return { cells: cells, h: Math.max(24, maxLines * 14 + 8) };
@@ -5437,7 +6308,7 @@
             var grandTotal = monthDuties.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
             mctx.font = reportFont(400, 11.5);
             var totalsLines = monthDuties.length
-              ? wrapReportText(mctx, "Tüm görevlerin toplamı: " + fmt(grandTotal) + " saat  ·  Seçili görevlerle çalışılan: " + fmt(worked) + " saat", CW)
+              ? wrapReportText(mctx, "Mesaiye katılan görevlerin toplamı: " + fmt(grandTotal) + " saat  ·  Seçili görevlerle çalışılan: " + fmt(worked) + " saat", CW)
               : [];
 
             var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
