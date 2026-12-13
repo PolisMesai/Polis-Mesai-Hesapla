@@ -708,9 +708,8 @@
       }
       video.promo-video[hidden] { display: none !important; }
       .promo-sound-hint {
-        position: absolute; left: 50%; bottom: 14px;
-        transform: translateX(-50%);
-        display: inline-flex; align-items: center; gap: 7px;
+        display: flex; align-items: center; gap: 7px;
+        width: fit-content; margin: 10px auto 0;
         padding: 9px 16px; border: none; border-radius: 999px;
         background: rgba(10, 35, 60, .85); color: #ffffff;
         font: inherit; font-weight: 700; font-size: .92rem;
@@ -9227,7 +9226,7 @@
          standart kontroller görünür; ipucu kaybolur.
          Yükle düğmesi videodan bağımsız, hemen çalışır.
          Video kökteki tanitim.mp4 dosyasından oynar; o adres
-         bulunamazsa kökteki kopya bir kez daha denenir, o da
+         bulunamazsa kökteki dosya yeniden denenir, o da
          olmazsa kapak resmi ve kısa bir yazı görünür. */
       (function setupPromoVideo() {
         var video = document.getElementById("promoVideo");
@@ -9245,7 +9244,7 @@
         }
 
         var soundOn = false;
-        var triedRootCopy = false;
+        var triedAssetsCopy = false;
         var failed = false;
 
         function playQuietly() {
@@ -9260,8 +9259,8 @@
           fallback.hidden = false;
         }
         video.addEventListener("error", function () {
-          if (!triedRootCopy) {
-            triedRootCopy = true;
+          if (!triedAssetsCopy) {
+            triedAssetsCopy = true;
             video.src = "tanitim.mp4";
             video.load();
             playQuietly();
@@ -9279,7 +9278,7 @@
           };
           fallbackImg.addEventListener("error", fixFallbackImg);
           /* Resim bu betik çalışmadan önce hata verdiyse olay kaçmıştır;
-             o durumda da kökteki kopyaya geç. */
+             o durumda da kökteki dosyaya geç. */
           if (fallbackImg.complete && fallbackImg.naturalWidth === 0) fixFallbackImg();
         }
 
