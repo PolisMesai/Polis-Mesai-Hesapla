@@ -33,6 +33,9 @@
         --primary: #0277bd;
         --primary-dark: #01579b;
         --primary-soft: #e1f2fc;
+        --duty-selected-bg: #bfe6fb;
+        --duty-selected-ink: #0d2f47;
+        --duty-selected-sub: #24536e;
         --accent: #039be5;
         --good: #1b7a43;
         --good-soft: #e2f4e8;
@@ -67,6 +70,9 @@
           --primary: #29b6f6;
           --primary-dark: #81d4fa;
           --primary-soft: #123f5e;
+          --duty-selected-bg: #a8dcf8;
+          --duty-selected-ink: #0d2f47;
+          --duty-selected-sub: #24536e;
           --accent: #4fc3f7;
           --good: #7fd79b;
           --good-soft: #123f2a;
@@ -1299,16 +1305,7 @@
         .sheet-panel { border-radius: 20px; }
       }
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .sheet-head-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
-      .sheet-ok {
-        min-height: 2.75rem; padding: 8px 18px; border-radius: 999px;
-        border: 1.5px solid var(--primary); background: var(--primary);
-        color: #ffffff; font: inherit; font-weight: 900; font-size: .98rem;
-        cursor: pointer; -webkit-tap-highlight-color: transparent;
-      }
-      .sheet-ok:active { filter: brightness(.93); }
-      .sheet-ok:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-      .sheet-head h2 { margin: 0; font-size: 1.15rem; color: var(--primary-dark); text-transform: uppercase; }
+      .sheet-head h2 { margin: 0; font-size: 1.18rem; letter-spacing: .2px; color: var(--primary-dark); text-transform: uppercase; }
       .sheet-close {
         flex: 0 0 auto; width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
         border: 1.5px solid var(--line); border-radius: 50%;
@@ -1405,20 +1402,21 @@
          tarih ve saat adımına gidilir, saatleri kullanıcı seçer;
          klavye yalnızca "Yeni görev yaz" ile açılır. Panel, klavye
          açılınca visualViewport ile klavyenin üstünde kalır. */
-      .wizard-steps { display: flex; gap: 6px; margin: 12px 0 4px; }
+      .wizard-steps { display: flex; gap: 8px; margin: 14px 0 0; }
       .wizard-step-dot {
         flex: 1 1 0; min-width: 0; font: inherit; cursor: pointer;
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft);
-        border-radius: 999px; padding: 7px 4px; min-height: 3rem;
-        font-size: .82rem; font-weight: 800; line-height: 1.2; text-align: center;
+        border-radius: 999px; padding: 7px 4px; min-height: 2.9rem;
+        font-size: .8rem; font-weight: 800; line-height: 1.2; text-align: center;
         -webkit-tap-highlight-color: transparent;
       }
       .wizard-step-dot .ws-num {
         display: inline-flex; align-items: center; justify-content: center;
-        width: 20px; height: 20px; border-radius: 50%; margin-right: 4px;
+        width: 18px; height: 18px; border-radius: 50%; margin-right: 3px;
         background: var(--primary-soft); color: var(--primary-dark);
         font-size: .78rem; font-weight: 900; vertical-align: -5px;
       }
+      .wizard-step-dot[data-wstep="2"] { flex: 1.45 1 0; }
       .wizard-step-dot.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
       .wizard-step-dot.active .ws-num { background: #ffffff; color: var(--primary-dark); }
       .wizard-step-dot.done { color: var(--primary-dark); border-color: var(--primary); }
@@ -1426,7 +1424,7 @@
       /* Adım göstergesinin altında ilerleme çubuğu: adım
          ilerledikçe dolar */
       .wizard-progress {
-        height: 6px; margin-top: 8px; border-radius: 999px;
+        height: 6px; margin-top: 10px; border-radius: 999px;
         background: var(--primary-soft); overflow: hidden;
       }
       .wizard-progress-fill {
@@ -1444,18 +1442,23 @@
         touch-action: none; cursor: grab;
       }
       @media (max-width: 639px) { .sheet-handle { display: block; } }
+      @media (max-width: 360px) {
+        .wizard-step-dot { font-size: .76rem; padding: 7px 2px; }
+        .wizard-step-dot .ws-num { width: 16px; height: 16px; }
+        .wizard-nav .btn { font-size: .9rem; }
+      }
       /* Adım ekranındaki tüm dokunma alanları en az 48px */
       .wizard-pane .chip { min-height: 3rem; }
-      .wizard-bottom .btn { min-height: 3.25rem; }
+      .wizard-bottom .btn { min-height: 3.5rem; }
       .wizard-pane[hidden], #newDutyWrap[hidden] { display: none !important; }
-      .wizard-pane h3 { margin: 12px 0 2px; font-size: 1.02rem; color: var(--primary-dark); }
-      .wizard-hint { margin: 2px 0 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.45; }
+      .wizard-pane h3 { margin: 14px 0 4px; font-size: 1.05rem; color: var(--primary-dark); }
+      .wizard-hint { margin: 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.5; }
       /* Alt çubuk: Geri/İleri ve mikrofon panelin altında yapışkan
          durur; içerik kaydırılırken de sağ başparmağın altında
          kalır, tek elle rahat dokunulur */
       .wizard-bottom {
         position: sticky; bottom: 0; z-index: 6;
-        margin: 14px -16px calc(-16px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        margin: 12px -16px calc(-16px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         padding: 10px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         background: var(--card); border-top: 1.5px solid var(--line);
         box-shadow: 0 -6px 18px rgba(2, 71, 110, .14);
@@ -1465,11 +1468,10 @@
          ekranı kavramadan ulaşır */
       .mic-btn {
         flex: 0 0 auto; align-self: center;
-        width: 4.9rem; height: 4.9rem; min-height: 4.9rem; padding: 6px 4px;
-        display: inline-flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 1px;
-        font: inherit; font-weight: 900; font-size: .7rem;
-        line-height: 1.15; text-align: center; cursor: pointer;
+        width: 4.5rem; height: 4.5rem; min-height: 4.5rem; padding: 6px;
+        display: inline-flex;
+        align-items: center; justify-content: center;
+        cursor: pointer;
         border: 1.5px solid #2e7d32; border-radius: 50%;
         background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 55%, #81c784 100%);
         color: #14532d;
@@ -1500,40 +1502,109 @@
         color: var(--ink); font-size: .92rem; font-weight: 700; line-height: 1.45;
       }
       .voice-unsupported[hidden] { display: none !important; }
-      /* Tekrarlayan görevler alt alta dikey listedir; liste kendi
-         içinde yukarı-aşağı kaydırılır, çip yazıları kesilmez */
+      /* Görev seçimi, saat seçicideki gibi dikey bir seçim
+         tekerleğidir: en fazla 3 görev görünür (ortadaki görev
+         ile üstünde ve altında birer görev); diğerleri
+         yukarı-aşağı kaydırılarak görülür. Kaydırma durunca en
+         yakın göreve oturur (snap). Görevler beyaz/nötr durur;
+         kaydırma tek başına maviyi değiştirmez, ortadaki görev
+         yalnızca ince çerçeveyle belli olur. Yalnızca dokunulan
+         görev açık mavi zeminle seçili görünür ve ortaya kayar;
+         İleri'ye basınca seçili görevle devam edilir, hiç görev
+         seçilmeden İleri'ye basılırsa ortadaki görev seçili
+         sayılıp açık maviye döner. Silindir yoktur: kartlar
+         eğilmez; üstteki ve alttaki biraz küçük ve soluk
+         (geride), ortadaki biraz büyük ve net (önde) durur. "+ Yeni görev yaz" tekerleğin
+         dışında, üstünde görünür kalır */
+      .duty-wheel-wrap {
+        --dw-item: 84px; --dw-gap: 8px;
+        position: relative; margin-top: 12px;
+      }
+      .duty-wheel-wrap[hidden] { display: none !important; }
+      /* Ortadaki alanın bandı (saat seçicideki gibi): üstteki
+         kart + boşluk kadar aşağıda, bir kart yüksekliğinde.
+         Dolgusu yoktur; açık mavi zemin yalnızca dokunulan
+         görevde olur, ortadaki görev yalnızca ince çerçeveyle
+         belli olur */
+      .duty-wheel-wrap::before {
+        content: ""; position: absolute; left: 0; right: 0;
+        top: calc(var(--dw-item) + var(--dw-gap));
+        height: var(--dw-item); z-index: 0;
+        background: transparent;
+        border-top: 1.5px solid var(--line);
+        border-bottom: 1.5px solid var(--line);
+        border-radius: 16px; pointer-events: none;
+      }
       .duty-chip-grid {
-        display: flex; flex-direction: column; gap: 10px;
-        margin: 12px 0 0; padding: 2px 2px 10px;
-        max-height: min(46dvh, 430px);
+        position: relative; z-index: 1;
+        display: flex; flex-direction: column; gap: var(--dw-gap);
+        margin: 0;
+        /* Üst/alt dolgu bir kart + boşluk: ilk ve son görev de
+           ortaya oturabilir; alan tam 3 kart yüksekliğindedir,
+           dördüncü görev ancak kaydırırken görünür */
+        padding: calc(var(--dw-item) + var(--dw-gap)) 2px;
+        height: calc(var(--dw-item) * 3 + var(--dw-gap) * 2);
+        box-sizing: border-box;
         overflow-y: auto; overflow-x: hidden;
-        scroll-snap-type: y proximity;
-        -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+        scroll-snap-type: y mandatory; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
         overscroll-behavior: contain;
       }
+      .duty-chip-grid::-webkit-scrollbar { display: none; }
       .duty-chip {
         position: relative; overflow: hidden;
-        flex: 0 0 auto; width: 100%; box-sizing: border-box;
-        scroll-snap-align: start;
+        flex: 0 0 var(--dw-item); height: var(--dw-item);
+        width: 100%; box-sizing: border-box;
+        scroll-snap-align: center; scroll-snap-stop: always;
+        display: flex; flex-direction: column; justify-content: center;
         font: inherit; cursor: pointer; text-align: left; min-width: 0;
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
-        border-radius: 16px; padding: 14px 16px; min-height: 4.6rem;
+        border-radius: 16px; padding: 9px 15px;
+        /* Üstteki ve alttaki görev okunaklı ama ortadakinden
+           daha soluk ve biraz küçük durur (geride); ortadaki
+           biraz büyük ve net durur (önde). Kartlar eğilmez,
+           silindir yoktur; boyut ve solukluk kaydırma
+           konumuna göre dutyWheelUpdate içinde hesaplanır */
+        opacity: .68;
+        transform-origin: 50% 50%;
         -webkit-tap-highlight-color: transparent;
         /* Dokunmada yazı seçimi ve iOS dokunma baloncuğu çıkmaz */
         -webkit-touch-callout: none; user-select: none; -webkit-user-select: none;
       }
-      .duty-chip:active { background: var(--primary-soft); }
-      .duty-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-      .duty-chip .dc-title { display: block; font-weight: 900; font-size: 1.08rem; line-height: 1.25; overflow-wrap: anywhere; }
-      .duty-chip .dc-sub { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
-      .duty-chip.active .dc-sub { color: rgba(255, 255, 255, .88); }
+      @media (prefers-reduced-motion: no-preference) {
+        /* Boyut ve solukluk kaydırma konumuna bağlıdır,
+           geçişle geciktirilmez; yalnızca açık mavi zemin yumuşar */
+        .duty-chip { transition: background .15s ease, border-color .15s ease; }
+      }
+      /* Ortada duran görev beyaz/nötr kalır, yalnızca ince
+         çerçeveyle ve tam opaklıkla belli olur; kaydırma
+         açık maviyi değiştirmez */
+      .duty-chip.wheel-center {
+        opacity: 1; border: 1.5px solid var(--primary);
+        background: var(--card);
+        box-shadow: 0 4px 14px rgba(2, 119, 189, .18);
+      }
+      .duty-chip:active { background: var(--card); }
+      /* Açık mavi zemin yalnızca dokunularak seçilen
+         görevdedir; kaydırılıp ortadan uzaklaşsa da açık mavi
+         kalır. Yazı koyu ve okunaklıdır */
+      .duty-chip.active {
+        opacity: 1; background: var(--duty-selected-bg);
+        border-color: var(--primary); color: var(--duty-selected-ink);
+      }
+      .duty-chip.active:active { background: var(--duty-selected-bg); }
+      .duty-chip:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .duty-chip .dc-title { display: block; font-weight: 900; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+      .duty-chip .dc-sub { display: block; font-size: .83rem; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+      .duty-chip.active .dc-sub { color: var(--duty-selected-sub); }
 .new-duty-btn {
-        width: 100%; margin-top: 10px; font: inherit; cursor: pointer;
-        border: 1.5px dashed #2e7d32;
+        width: 100%; margin-top: 12px; font: inherit; cursor: pointer;
+        border: 2px dashed #2e7d32;
         background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
         color: #14532d;
-        border-radius: 14px; padding: 12px; min-height: 3.4rem;
-        font-weight: 900; font-size: .98rem;
+        border-radius: 14px; padding: 12px; min-height: 3.6rem;
+        font-weight: 900; font-size: 1.02rem;
+        box-shadow: 0 2px 8px rgba(46, 125, 50, .18);
         -webkit-tap-highlight-color: transparent;
       }
       .new-duty-btn:active { background: #a5d6a7; }
@@ -1569,9 +1640,18 @@
       }
       .wizard-warn[hidden] { display: none !important; }
       .wizard-warn .btn { margin-top: 10px; width: 100%; }
-      .wizard-nav { display: flex; gap: 9px; flex-wrap: nowrap; align-items: stretch; }
-      .wizard-nav .btn { flex: 1 1 0; min-width: 0; font-size: 1rem; padding: 12px 6px; }
-      .wizard-nav #addDutyBtn { flex: 1.35 1 0; }
+      .wizard-nav { display: flex; gap: 7px; flex-wrap: nowrap; align-items: center; }
+      .wizard-nav .btn { flex: 1 1 0; min-width: 0; font-size: .96rem; font-weight: 800; padding: 12px 3px; white-space: nowrap; }
+      .wizard-nav #wizardBackBtn { flex: .78 1 0; }
+      .wizard-nav #clearDutyBtn { flex: 1.18 1 0; }
+      .wizard-nav #addDutyBtn { flex: .92 1 0; }
+      /* Kaydet: alt çubukta belirgin yeşil; basınca görev
+         kaydedilir ve ekran kapanır */
+      .wizard-nav #saveDutyBtn {
+        flex: 1.18 1 0; background: #2e7d32; color: #ffffff;
+        border: 1.5px solid #1b5e20;
+      }
+      .wizard-nav #saveDutyBtn:active { background: #1b5e20; }
       .wizard-nav .btn[hidden] { display: none !important; }
       /* Klavye açılınca panel klavyenin üstünde kalır */
       .sheet-overlay, .time-picker-overlay, .share-overlay { top: var(--vv-top, 0px); height: var(--vv-height, 100dvh); }
@@ -2457,7 +2537,7 @@
                 <div class="mini-label">Görevin Kaç Saat Olduğu</div>
                 <div class="mini-input">9 saat</div>
               </div>
-              <div class="mini-btn">İleri · Özet · Görevi Ekle</div>
+              <div class="mini-btn">İleri · Özet · Kaydet</div>
             </div>
             <figcaption><strong>Adım adım görev ekle</strong><span>Sağ alttaki yuvarlak düğmeden aç; görev düğmesine dokun; aynı saatlerle tekrarlanan görevin saatleri kendiliğinden dolsun, özeti görüp ekle. İstersen sesle de ekleyebilirsin.</span></figcaption>
           </figure>
@@ -2856,10 +2936,7 @@
         <div class="sheet-handle" id="templateSheetHandle" aria-hidden="true"></div>
         <div class="sheet-head">
           <h2 id="templateSheetTitle">Görev Ekle</h2>
-          <div class="sheet-head-actions">
-            <button class="sheet-ok" id="templateSheetOkBtn" type="button">Tamam</button>
-            <button class="sheet-close" id="templateSheetClose" type="button" aria-label="Kapat">×</button>
-          </div>
+          <button class="sheet-close" id="templateSheetClose" type="button" aria-label="Kapat">×</button>
         </div>
         <div id="dutyFormWrap">
           <div class="wizard-steps" role="tablist" aria-label="Görev ekleme adımları">
@@ -2872,9 +2949,9 @@
           </div>
           <div class="wizard-pane" id="wizardStep1">
             <h3>1. Görevi seç</h3>
-            <p class="wizard-hint">Bir göreve dokun; tekrarlayan görevde saatler hazır gelir. İstersen mikrofona dokunup tek cümleyle söyle.</p>
-            <div class="duty-chip-grid" id="dutyChips"></div>
-            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz görevin yok; ilk görevini aşağıdan yaz. Sonraki sefer düğme olarak burada çıkar.</p>
+            <p class="wizard-hint">Görevleri yukarı-aşağı kaydır; seçmek istediğin göreve dokun, açık mavi olur, sonra İleri'ye bas. Hiçbirine dokunmazsan İleri ortadaki görevi seçer. Tekrarlayan görevde saatler hazır gelir. İstersen mikrofona dokunup tek cümleyle söyle.</p>
+            <!-- Açık yeşil Yeni görev yaz düğmesi listenin üstünde,
+                 kaydırma gerekmeden her zaman görünür -->
             <button class="new-duty-btn" id="newDutyBtn" type="button">+ Yeni görev yaz</button>
             <div id="newDutyWrap" hidden>
               <label for="dutyTitle">Görevin Adı</label>
@@ -2889,6 +2966,8 @@
                 <button class="chip" type="button" data-period="gece" aria-pressed="false">Gece Maçı</button>
               </div>
             </div>
+            <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Görev seçimi; yukarı-aşağı kaydır, dokunduğun görev açık mavi olur ve seçilir"></div></div>
+            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz görevin yok; ilk görevini yukarıdaki Yeni görev yaz düğmesiyle yaz. Sonraki sefer düğme olarak burada çıkar.</p>
           </div>
 
           <div class="wizard-pane" id="wizardStep2" hidden>
@@ -2960,13 +3039,15 @@
             </div>
             <div class="wizard-warn" id="wizardWarn" role="alert" hidden>
               <span id="wizardWarnText"></span>
-              <button class="btn" id="wizardWarnConfirmBtn" type="button">Evet, doğru — görevi ekle</button>
+              <button class="btn" id="wizardWarnConfirmBtn" type="button">Evet, doğru — Kaydet</button>
             </div>
           </div>
 
-          <!-- Alt çubuk yapışkandır: Geri/İleri ve sağ alttaki büyük
-               yuvarlak mikrofon, içerik kaydırılırken de sağ
-               başparmağın altında kalır -->
+          <!-- Alt çubuk yapışkandır: Temizle, İleri ve Kaydet
+               düğmeleri ile sağ alttaki büyük yuvarlak mikrofon,
+               içerik kaydırılırken de hep altta görünür.
+               Yukarıda Tamam düğmesi yoktur; Kaydet görevi
+               kaydedip ekranı kapatır -->
           <div class="wizard-bottom">
             <div class="voice-status" id="voiceStatus" role="status" aria-live="polite"></div>
             <div class="wizard-nav">
@@ -2974,7 +3055,8 @@
               <button class="btn secondary" id="clearDutyBtn" type="button">Temizle</button>
               <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none">Vazgeç</button>
               <button class="btn" id="addDutyBtn" type="button">İleri</button>
-              <button class="mic-btn" id="voiceBtn" type="button" aria-label="Sesle görev ekle" aria-pressed="false"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span id="voiceBtnText">Sesle Ekle</span></button>
+              <button class="btn save-duty-btn" id="saveDutyBtn" type="button">Kaydet</button>
+              <button class="mic-btn" id="voiceBtn" type="button" aria-label="Sesle görev ekle" aria-pressed="false"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
             </div>
             <div class="voice-unsupported" id="voiceUnsupported" role="status" hidden></div>
             <div class="undo-row">
@@ -7457,6 +7539,13 @@
         var el = document.getElementById(id);
         el.addEventListener("input", function () {
           el.classList.remove("invalid");
+          /* Görev adı elle değiştirilirse tekerlekteki mavi
+             seçim artık o görevi göstermez, kalkar */
+          if (id === "dutyTitle" && dutyWheelSelectedTitle &&
+              norm(el.value.trim()) !== norm(dutyWheelSelectedTitle)) {
+            dutyWheelSelectedTitle = "";
+            dutyWheelPending = false;
+          }
           /* Bitiş saati girilince eski kayıtlı saat yerine aralık esas alınır */
           if (id === "dutyEnd" && el.value) formPreservedHours = null;
           /* Maçta başlangıç saati girilince Gündüz Maçı / Gece Maçı
@@ -7621,11 +7710,8 @@
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
-      /* Tamam: ekranı kapatır; düzenleme açıksa düzenleme bırakılır */
-      document.getElementById("templateSheetOkBtn").addEventListener("click", function () {
-        if (editingId !== null) cancelEdit();
-        closeTemplateSheet();
-      });
+      /* Yukarıda Tamam düğmesi yoktur; kapatma X ile, kayıt
+         alt çubuktaki Kaydet ile yapılır */
       document.getElementById("templateSheet").addEventListener("click", function (ev) {
         if (ev.target === this) closeTemplateSheet();
       });
@@ -7915,6 +8001,10 @@
       });
 
       function clearDutyForm() {
+        /* Form temizlenince tekerlekteki mavi seçim de kalkar;
+           görev İleri ile hazırlanırken seçim yeniden yazılır */
+        dutyWheelSelectedTitle = "";
+        dutyWheelPending = false;
         document.getElementById("dutyTitle").value = "";
         var fixedPayEl = document.getElementById("dutyFixedPay");
         fixedPayEl.value = "";
@@ -8099,11 +8189,15 @@
 
       function startEdit(d) {
         editingId = d.id;
+        /* Düzenlenen görev tekerlekte mavi (seçili) görünür;
+           başka göreve dokunulursa mavi ona geçer */
+        dutyWheelSelectedTitle = d.title;
+        dutyWheelPending = false;
         hideUndo();
         document.getElementById("templateSheetTitle").textContent = "Görevi Düzenle";
         loadDutyIntoForm(d, d.date);
-        document.getElementById("addDutyBtn").textContent = "Değişiklikleri kaydet";
-        document.getElementById("cancelEditBtn").style.display = "";
+        document.getElementById("addDutyBtn").textContent = "İleri";
+        document.getElementById("cancelEditBtn").style.display = "none";
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
         wizardEndLater = !d.end && !isMatchDuty(d.title);
@@ -8128,7 +8222,7 @@
         editingId = null;
         clearDutyForm();
         document.getElementById("templateSheetTitle").textContent = "Görev Ekle";
-        document.getElementById("addDutyBtn").textContent = "Görevi ekle";
+        document.getElementById("addDutyBtn").textContent = "İleri";
         document.getElementById("cancelEditBtn").style.display = "none";
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
@@ -8181,29 +8275,29 @@
           el.focus();
           el.scrollIntoView({ behavior: "smooth", block: "center" });
         }
-        if (!title) { missing("dutyTitle", "Görevin adını yaz ya da açılır listeden önceden gittiğin bir görevi seç."); return; }
-        if (!date) { missing("dutyDate", "Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir."); return; }
+        if (!title) { missing("dutyTitle", "Görevin adını yaz ya da açılır listeden önceden gittiğin bir görevi seç."); return false; }
+        if (!date) { missing("dutyDate", "Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir."); return false; }
         if (isMatch && !start) {
           missing("dutyStart", "Maçın başlangıç saatini yaz. Bitiş saati sabit süreyle kendiliğinden hesaplanır.");
-          return;
+          return false;
         }
         /* Gündüz/Gece seçilmemişse başlangıç saatinden önerilir */
         if (isMatch && !formMatchPeriod) formMatchPeriod = suggestMatchPeriod(start);
         if (end && !start) {
           missing("dutyStart", "Bitiş saatini yazdın; başlangıç saatini de yaz.");
-          return;
+          return false;
         }
         if (!start && formPreservedHours === null) {
           missing("dutyStart", "Başlangıç saatini yaz. Bitişi sonra da ekleyebilirsin.");
-          return;
+          return false;
         }
         if (endDate && endDate < date) {
           missing("dutyEndDate", "Bitiş tarihi, başlangıç tarihinden önce olamaz. Bitiş tarihini kontrol et.");
-          return;
+          return false;
         }
         if (end && endDate === date && end <= start) {
           missing("dutyEndDate", "Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç.");
-          return;
+          return false;
         }
         /* Seçim/İhraç sabit ödemesi elle girilir; boş bırakılırsa
            görev yine kaydedilir, listede "Sabit ödeme girilmedi"
@@ -8235,7 +8329,7 @@
             if (fixedPay === null) {
               missing("dutyFixedPay",
                 "Sabit ödemeyi TL olarak yaz. Örn. 5.000 — boş bırakırsan sonra düzenleyip ekleyebilirsin.");
-              return;
+              return false;
             }
           }
         }
@@ -8250,7 +8344,7 @@
         if (hours !== null && hours > 24 * 31) {
           missing("dutyEndDate",
             "Görev 31 günden uzun görünüyor; bitiş tarihini kontrol et.");
-          return;
+          return false;
         }
         /* Maçta da başlangıç–bitiş saatleri saklanır; bitiş,
            başlangıca sabit süre eklenerek kendiliğinden çıkar
@@ -8304,13 +8398,16 @@
         } else hideUndo();
         refreshHoursField();
         wizardAfterSubmit();
+        return true;
       }
       document.getElementById("addDutyBtn").addEventListener("click", wizardPrimaryAction);
 
       /* ---------- Adım adım görev ekleme ----------
-         1) Görevi seç: önceden eklenen görevler sıklığa göre
-         büyük düğmeler hâlinde çıkar; hangi düğmeye dokunulursa
-         o görev seçili tarihle hazır gelir. Aynı görev aynı
+         1) Görevi seç: önceden eklenen görevler sıklığa göre,
+         en fazla 3'ü görünen tekerlekte çıkar; görevler beyaz
+         durur, dokunulan açık maviye dönüp seçilir, İleri'ye
+         basınca o görev seçili tarihle hazır gelir. Hiç seçim
+         yokken İleri ortadaki görevi seçer. Aynı görev aynı
          başlangıç–bitiş saatleriyle en az iki kez tekrarlanmışsa
          saatler kendiliğinden dolar ve özet adımına gidilir;
          düzen yoksa tarih ve saat adımına gidilir, saatleri
@@ -8475,21 +8572,17 @@
         if (isMatchDuty(p.title)) {
           if (p.hasPattern) {
             return p.start.replace(":", ".") + " başlangıç · " +
-              p.patternCount + " kez aynı saat · " +
               "sabit saat · hafta içi 3, hafta sonu 4,5 sa";
           }
-          return (p.count < 2 ? "1 kez eklendi" : "Başlangıç saati değişiyor") +
-            " · başlangıcı sen seç · hafta içi 3, hafta sonu 4,5 sa";
+          return "başlangıcı sen seç · hafta içi 3, hafta sonu 4,5 sa";
         }
         var parts = [];
         if (p.hasPattern) {
           parts.push(p.start.replace(":", ".") + " – " + p.end.replace(":", ".") +
             (p.offset === 1 ? " (ertesi gün)" : p.offset > 1 ? " (+" + p.offset + " gün)" : ""));
           if (p.patternHours !== null) parts.push(fmt(p.patternHours) + " sa");
-          parts.push(p.patternCount + " kez aynı saat");
         } else {
-          parts.push(p.count < 2 ? "1 kez eklendi · saatleri sen seç"
-            : "Saatleri değişiyor · saatleri sen seç");
+          parts.push("saatleri sen seç");
         }
         if (dutyKind(p.title) === "fixed") parts.push("sabit ödeme");
         if (dutyKind(p.title) === "excluded") parts.push("mesaiye dahil değil");
@@ -8506,8 +8599,8 @@
         if (v.end && v.endDate === v.date && v.end <= v.start) return false;
         return true;
       }
-      /* Çipe dokunma görevi hazırlar: kullanıcı hangi görev
-         çipine dokunursa o görev, bugünün tarihiyle (takvimden
+      /* Dokunulup mavi seçilen görev İleri ile hazırlanır:
+         o görev, bugünün tarihiyle (takvimden
          boş güne dokunulduysa ya da tarih adımında gün
          seçildiyse o günle) hazır gelir. Geçmişte aynı görev
          aynı başlangıç–bitiş saatleriyle en az iki kez
@@ -8562,61 +8655,184 @@
         wizardGoStep(dutyKind(profile.title) === "fixed" ? 2
           : wizardReadyForSummary() ? 3 : 2);
       }
+      /* Görev tekerleği: görevler beyaz/nötr durur, ortada
+         duran yalnızca ince çerçeveyle belli olur; kaydırma
+         durunca snap en yakın göreve oturtur ama maviyi
+         değiştirmez. Mavi dolgu yalnızca dokunulan görevdedir:
+         dokunma görevi seçer (dutyWheelSelectedTitle) ve
+         İleri'ye basılana kadar bekler (dutyWheelPending);
+         İleri seçili görevle devam eder, hiç seçim yoksa
+         ortadaki görevi seçili sayıp açık maviye çevirir */
+      var dutyWheelCenterTitle = "";
+      var dutyWheelSelectedTitle = "";
+      var dutyWheelPending = false;
+      var dutyWheelRaf = null;
+      function dutyWheelChips() {
+        return Array.prototype.slice.call(
+          document.querySelectorAll("#dutyChips .duty-chip"));
+      }
+      function dutyWheelUpdate() {
+        var box = document.getElementById("dutyChips");
+        if (!box || !box.clientHeight) return null;
+        var centerY = box.scrollTop + box.clientHeight / 2;
+        var chips = dutyWheelChips();
+        var best = null, bestDist = Infinity;
+        chips.forEach(function (chip) {
+          var chipCenter = chip.offsetTop + chip.offsetHeight / 2;
+          var dist = Math.abs(chipCenter - centerY);
+          if (dist < bestDist) { bestDist = dist; best = chip; }
+        });
+        /* Düz derinlik görünümü (silindir yok, kartlar
+           eğilmez): ortadaki görev biraz önde, büyük ve net;
+           üstteki ve alttaki geride, biraz küçük ve soluk.
+           Boyut ve solukluk merkeze uzaklığa göre kaydırma
+           sırasında akıcı değişir. Yalnızca transform ve
+           opacity yazılır, düzen yeniden hesaplanmaz;
+           telefonda takılma yapmaz. Hareket azaltma açıksa
+           hepsi aynı boyutta ve net durur */
+        var reduce = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var step = chips.length > 1
+          ? Math.abs(chips[1].offsetTop - chips[0].offsetTop)
+          : (chips.length ? chips[0].offsetHeight + 8 : 92);
+        if (!step) step = 92;
+        chips.forEach(function (chip) {
+          /* Ortada olmak seçili olmak değildir: ince çerçeve
+             ortaya, açık mavi zemin ve aria-selected yalnızca
+             dokunularak seçilen göreve aittir */
+          chip.classList.toggle("wheel-center", chip === best);
+          chip.setAttribute("aria-selected",
+            chip.classList.contains("active") ? "true" : "false");
+          if (reduce) {
+            if (chip.style.transform) chip.style.transform = "";
+            if (chip.style.opacity) chip.style.opacity = "";
+            if (chip.style.zIndex) chip.style.zIndex = "";
+            return;
+          }
+          var rel = (chip.offsetTop + chip.offsetHeight / 2 - centerY) / step;
+          var dist = Math.min(Math.abs(rel), 1.6);
+          /* Ortadaki tam boy (önde), bir adım uzaktaki yaklaşık
+             %93 boyunda (geride); eğim ve döndürme yoktur */
+          var scale = (1 - Math.min(dist, 1) * 0.07).toFixed(3);
+          chip.style.transform = "scale(" + scale + ")";
+          chip.style.zIndex = dist < 0.5 ? "2" : "1";
+          var opacity = 1 - Math.min(dist, 1) * 0.32;
+          /* Açık mavi seçili görev ortadan uzaklaşsa da
+             belirgin kalır */
+          if (chip.classList.contains("active")) opacity = Math.max(opacity, 0.92);
+          chip.style.opacity = opacity.toFixed(3);
+        });
+        dutyWheelCenterTitle = best ? (best.getAttribute("data-title") || "") : "";
+        return best;
+      }
+      function dutyWheelCenterChip(chip, smooth) {
+        var box = document.getElementById("dutyChips");
+        if (!box || !chip || !box.clientHeight) return;
+        var top = chip.offsetTop - (box.clientHeight - chip.offsetHeight) / 2;
+        var reduce = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (box.scrollTo) {
+          box.scrollTo({ top: Math.max(0, top),
+            behavior: smooth && !reduce ? "smooth" : "auto" });
+        } else {
+          box.scrollTop = Math.max(0, top);
+        }
+        if (!smooth) dutyWheelUpdate();
+      }
+      function dutyWheelCenterProfile() {
+        dutyWheelUpdate();
+        return dutyWheelCenterTitle ? profileForTitle(dutyWheelCenterTitle) : null;
+      }
+      (function wireDutyWheel() {
+        var box = document.getElementById("dutyChips");
+        if (!box) return;
+        box.addEventListener("scroll", function () {
+          if (dutyWheelRaf) return;
+          dutyWheelRaf = requestAnimationFrame(function () {
+            dutyWheelRaf = null;
+            dutyWheelUpdate();
+          });
+        }, { passive: true });
+      })();
       function renderDutyChips() {
         var box = document.getElementById("dutyChips");
         var empty = document.getElementById("dutyChipsEmpty");
         if (!box) return;
         /* Çipler kullanım sıklığına göre sıralıdır: en çok gidilen
            en başta, eşitlikte son kullanılan önce (dutyProfiles).
-           "Yeni görev yaz" düğmesi her zaman sonda durur. */
+           "Yeni görev yaz" düğmesi listenin üstünde, her zaman görünür durur. */
         wizardProfilesCache = dutyProfiles();
         box.innerHTML = "";
         if (empty) empty.hidden = wizardProfilesCache.length > 0;
+        var wheelWrap = document.getElementById("dutyWheelWrap");
+        if (wheelWrap) wheelWrap.hidden = wizardProfilesCache.length === 0;
         wizardProfilesCache.slice(0, 24).forEach(function (p) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "duty-chip";
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", "false");
           btn.setAttribute("data-title", p.title);
           var isFixedChip = dutyKind(p.title) === "fixed";
           btn.setAttribute("aria-label", p.title + (isFixedChip
-            ? " görevini seç; dokunursan son ödeme tutarı dolu olarak tarih, saat ve ödeme adımına gidersin"
+            ? " görevini seç; dokunursan açık mavi olur, İleri'ye basınca son ödeme tutarı dolu olarak tarih, saat ve ödeme adımına gidersin"
             : p.hasPattern
-              ? " görevini seç; dokunursan seçili tarih ve tekrarlanan saatleriyle özet adımına gidersin"
-              : " görevini seç; dokunursan tarih ve saat adımına gidersin, saatleri kendin seçersin"));
+              ? " görevini seç; dokunursan açık mavi olur, İleri'ye basınca seçili tarih ve tekrarlanan saatleriyle özet adımına gidersin"
+              : " görevini seç; dokunursan açık mavi olur, İleri'ye basınca tarih ve saat adımına gidersin, saatleri kendin seçersin"));
           btn.title = isFixedChip
-            ? "Dokun: tarih, saat ve ödeme adımına git"
-            : p.hasPattern ? "Dokun: özet adımına git"
-            : "Dokun: tarih ve saat adımına git";
+            ? "Dokun: açık mavi olur; İleri ile tarih, saat ve ödeme adımına git"
+            : p.hasPattern ? "Dokun: açık mavi olur; İleri ile özet adımına git"
+            : "Dokun: açık mavi olur; İleri ile tarih ve saat adımına git";
           var t = document.createElement("span");
           t.className = "dc-title"; t.textContent = p.title;
           var sub = document.createElement("span");
           sub.className = "dc-sub"; sub.textContent = profileSubText(p);
           btn.appendChild(t); btn.appendChild(sub);
           btn.addEventListener("click", function () {
-            if (editingId !== null) {
-              /* Düzenlerken çip, görevin adını forma getirir;
-                 tekrarlanan düzeni varsa saatleri de dolar,
-                 yoksa saatler olduğu gibi kalır ve tarih/saat
-                 adımında değiştirilir. Yeni görev tekrarı
-                 başlatmaz */
-              applyDutyProfile(p.title);
-              wizardGoStep(2);
-              return;
-            }
-            /* Dokunma seçilen görevi hazırlar: tekrarlanan
-               düzeni varsa saatler dolar ve özet açılır, düzen
-               yoksa tarih ve saat adımı açılır; sabit
-               ödemelilerde ödeme adımı hazır açılır */
-            selectDutyChip(p);
+            /* Dokunulan görev (ortada olsun olmasın) açık maviye
+               döner ve seçilir; ortaya kayar ama adım
+               değişmez. Görev, İleri'ye basınca hazırlanır:
+               tekrarlanan düzeni varsa saatler dolar ve özet
+               açılır, düzen yoksa tarih ve saat adımı açılır;
+               sabit ödemelilerde ödeme adımı hazır açılır.
+               Düzenlerken de dokunma yalnızca seçer; İleri,
+               görevin adını (düzeni varsa saatleriyle) forma
+               getirip tarih/saat adımına gider, yeni görev
+               tekrarı başlatmaz */
+            dutyWheelSelectedTitle = p.title;
+            dutyWheelPending = true;
+            wizardNewDutyOpen = false;
+            var titleEl = document.getElementById("dutyTitle");
+            titleEl.value = p.title;
+            titleEl.classList.remove("invalid");
+            hideTitleDropdown();
+            dutyWheelCenterChip(btn, true);
+            refreshHoursField();
           });
           box.appendChild(btn);
         });
         wizardSync();
+        /* Tekerlek, yazılı görev varsa onunla, yoksa en sık
+           gidilen görev ortada olacak şekilde açılır */
+        requestAnimationFrame(function () {
+          var title = document.getElementById("dutyTitle").value.trim();
+          var target = null;
+          dutyWheelChips().forEach(function (chip) {
+            if (title && norm(chip.getAttribute("data-title") || "") === norm(title)) {
+              target = chip;
+            }
+          });
+          if (target) dutyWheelCenterChip(target, false);
+          else { box.scrollTop = 0; dutyWheelUpdate(); }
+        });
       }
-      /* Görev düğmesine dokununca yalnızca tekrarlanan
+      /* Seçilen görev forma işlenirken yalnızca tekrarlanan
          düzenin saatleri dolar; düzen yoksa saat alanlarına
-         dokunulmaz */
+         dokunulmaz. Forma işlenen görev tekerlekte açık mavi
+         (seçili) görünür; bekleyen dokunma seçimi kalmaz */
       function applyDutyProfile(title) {
+        dutyWheelSelectedTitle = title;
+        dutyWheelPending = false;
         wizardNewDutyOpen = false;
         var dateEl = document.getElementById("dutyDate");
         var titleEl = document.getElementById("dutyTitle");
@@ -8742,22 +8958,16 @@
         }
         var progressBar = document.getElementById("wizardProgress");
         if (progressBar) progressBar.setAttribute("aria-valuenow", wizardStep);
-        /* Görev çiplerinde seçili olan belirginleşir ve dikey
-           listede görünür alana kayar */
-        var titleKey = norm(v.title);
-        var chipsWrap = document.getElementById("dutyChips");
+        /* Görev tekerleğinde açık mavi zemin yalnızca dokunularak
+           seçilen (ya da İleri ile ortadakinden seçilen)
+           görevdedir; kaydırma açık maviyi değiştirmez ve seçili
+           görev kendiliğinden ortaya çekilmez */
+        var selectedKey = norm(dutyWheelSelectedTitle || "");
         document.querySelectorAll("#dutyChips .duty-chip").forEach(function (chip) {
-          var isActive = !!titleKey &&
-            norm(chip.getAttribute("data-title") || "") === titleKey;
+          var isActive = !!selectedKey &&
+            norm(chip.getAttribute("data-title") || "") === selectedKey;
           chip.classList.toggle("active", isActive);
-          if (isActive && chipsWrap && wizardStep === 1) {
-            var top = chip.offsetTop - chipsWrap.offsetTop;
-            if (top < chipsWrap.scrollTop ||
-                top + chip.offsetHeight >
-                  chipsWrap.scrollTop + chipsWrap.clientHeight) {
-              chipsWrap.scrollTop = Math.max(0, top - 8);
-            }
-          }
+          chip.setAttribute("aria-selected", isActive ? "true" : "false");
         });
         /* Yeni görev alanı: düzenlerken veya düğmelerde olmayan
            bir ad yazılmışken görünür; düğmeden seçimde gizli kalır,
@@ -8882,15 +9092,22 @@
         /* Alt düğmeler */
         var backBtn = document.getElementById("wizardBackBtn");
         if (backBtn) backBtn.hidden = wizardStep === 1;
-        /* Düzenlerken Vazgeç zaten formu bırakır; Temizle gizlenir
-           ki alt çubuk düğmeleri sıkışıp yazılar kesilmesin */
+        /* Temizle, İleri ve Kaydet hep alt çubuktadır.
+           Düzenlemede de aynı düzen geçerlidir; Temizle
+           düzenlemeyi bırakıp formu boşaltır, Kaydet
+           düzenlemeyi kaydeder. Özet adımında İleri yoktur,
+           kayıt Kaydet ile yapılır */
         var clearBtn = document.getElementById("clearDutyBtn");
-        if (clearBtn) clearBtn.hidden = editingId !== null;
+        if (clearBtn) clearBtn.hidden = false;
+        var cancelBtn = document.getElementById("cancelEditBtn");
+        if (cancelBtn) cancelBtn.style.display = "none";
         var primary = document.getElementById("addDutyBtn");
         if (primary) {
-          primary.textContent = wizardStep < 3 ? "İleri"
-            : editingId !== null ? "Değişiklikleri kaydet" : "Görevi Ekle";
+          primary.textContent = "İleri";
+          primary.hidden = wizardStep >= 3;
         }
+        var saveBtn = document.getElementById("saveDutyBtn");
+        if (saveBtn) { saveBtn.hidden = false; saveBtn.textContent = "Kaydet"; }
       }
       function wizardGoStep(n) {
         wizardStep = Math.min(3, Math.max(1, n));
@@ -8901,12 +9118,16 @@
           var viaVoice = voiceApplying;
           stopVoice();
           if (!viaVoice) {
-            voiceStatus("Dinleme durdu — özeti kontrol edip Görevi Ekle'ye dokun.");
+            voiceStatus("Dinleme durdu — özeti kontrol edip Kaydet'e dokun.");
           }
         }
         var msg = document.getElementById("addMsg");
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         wizardSync();
+        /* 1. adıma dönünce görev görünümü tazelenir */
+        if (wizardStep === 1) {
+          requestAnimationFrame(function () { dutyWheelUpdate(); });
+        }
         var panel = document.querySelector("#templateSheet .sheet-panel");
         if (panel) panel.scrollTop = 0;
       }
@@ -8964,15 +9185,63 @@
         }
         return true;
       }
+      /* Dokunularak mavi seçilen görev İleri (ya da Kaydet /
+         adım düğmesi) ile forma hazırlanır; seçim bir kez
+         işlenir, sonra adım 1'e dönülürse İleri formdaki
+         düzenlemeleri silmeden ilerler */
+      function dutyWheelConsumeSelection() {
+        if (!dutyWheelPending || !dutyWheelSelectedTitle) return false;
+        var profile = profileForTitle(dutyWheelSelectedTitle);
+        dutyWheelPending = false;
+        if (!profile) return false;
+        if (editingId !== null) {
+          applyDutyProfile(profile.title);
+          wizardGoStep(2);
+          return true;
+        }
+        /* Maçta dokunmadan sonra seçilen Gündüz/Gece,
+           hazırlama sırasında kaybolmaz */
+        var period = formMatchPeriod;
+        selectDutyChip(profile);
+        if (period && isMatchDuty(profile.title)) {
+          formMatchPeriod = period;
+          refreshHoursField();
+        }
+        return true;
+      }
       function wizardPrimaryAction() {
+        if (wizardStep === 1 && dutyWheelConsumeSelection()) return;
+        if (wizardStep === 1 && editingId === null && !wizardNewDutyOpen &&
+            !document.getElementById("dutyTitle").value.trim()) {
+          /* Hiç görev seçilmeden İleri'ye basılırsa tekerleğin
+             ortasındaki görev seçili sayılır ve açık maviye döner */
+          var centerProfile = dutyWheelCenterProfile();
+          if (centerProfile) {
+            dutyWheelSelectedTitle = centerProfile.title;
+            wizardSync();
+            selectDutyChip(centerProfile);
+            return;
+          }
+        }
         if (wizardStep < 3) {
           if (!wizardValidate(wizardStep)) return;
           wizardGoStep(wizardStep + 1);
           return;
         }
+        wizardSaveAction();
+      }
+      /* Kaydet (alt çubuk): özet adımındaki kayıt işinin aynısı.
+         Adım 1/2'de basılırsa eksik alan varsa kullanıcı ilgili
+         adıma yönlendirilir, eksik yoksa görev kaydedilir ve
+         ekran kapanır. Süre uyarısı varsa önce özet adımında
+         onay istenir. Düzenlemede Kaydet düzenlemeyi kaydeder */
+      function wizardSaveAction() {
+        /* 1. adımda mavi seçili görev varsa önce o hazırlanır */
+        if (wizardStep === 1) dutyWheelConsumeSelection();
         if (!wizardValidate(2)) return;
         var warns = wizardWarnings();
         if (warns.length && wizardConfirmedSig !== wizardFormSig()) {
+          if (wizardStep < 3) wizardGoStep(3);
           var warnBox = document.getElementById("wizardWarn");
           var warnText = document.getElementById("wizardWarnText");
           if (warnText) warnText.textContent = warns.join(" ");
@@ -8982,8 +9251,9 @@
           }
           return;
         }
-        submitDuty();
+        if (submitDuty()) closeTemplateSheet();
       }
+      document.getElementById("saveDutyBtn").addEventListener("click", wizardSaveAction);
       function wizardAfterSubmit() {
         stopVoice();
         voiceStatus("");
@@ -8998,6 +9268,10 @@
           dot.addEventListener("click", function () {
             var n = +dot.getAttribute("data-wstep");
             if (n < wizardStep) { wizardGoStep(n); return; }
+            /* Mavi seçili görev varken ileri adım düğmesi de
+               İleri gibi seçili görevle devam eder */
+            if (n > wizardStep && wizardStep === 1 &&
+                dutyWheelConsumeSelection()) return;
             if (n > wizardStep && wizardValidate(wizardStep)) wizardGoStep(n);
           });
         });
@@ -9011,6 +9285,9 @@
           /* Düğmeden seçilmiş görevin adı/saatleri yeni göreve taşınmaz */
           var titleEl0 = document.getElementById("dutyTitle");
           if (titleEl0.value && profileForTitle(titleEl0.value) && editingId === null) {
+            /* Yeni görev yazılınca tekerlekteki mavi seçim kalkar */
+            dutyWheelSelectedTitle = "";
+            dutyWheelPending = false;
             titleEl0.value = "";
             document.getElementById("dutyStart").value = "";
             document.getElementById("dutyEnd").value = "";
@@ -9073,7 +9350,7 @@
           wizardConfirmedSig = wizardFormSig();
           var warnBox = document.getElementById("wizardWarn");
           if (warnBox) warnBox.hidden = true;
-          submitDuty();
+          if (submitDuty()) closeTemplateSheet();
         });
       })();
 
@@ -9123,14 +9400,12 @@
       }
       function voiceUi() {
         var btn = document.getElementById("voiceBtn");
-        var label = document.getElementById("voiceBtnText");
         if (btn) {
           btn.classList.toggle("listening", voiceWanted);
           btn.setAttribute("aria-pressed", voiceWanted ? "true" : "false");
           btn.setAttribute("aria-label", voiceWanted
             ? "Dinliyorum, kapatmak için dokun" : "Sesle görev ekle");
         }
-        if (label) label.textContent = voiceWanted ? "Dinliyorum…" : "Sesle Ekle";
       }
       function stopVoice() {
         voiceWanted = false;
@@ -9305,6 +9580,8 @@
           var known = profileForTitle(parsed.title);
           if (known) applyDutyProfile(known.title);
           else {
+            dutyWheelSelectedTitle = "";
+            dutyWheelPending = false;
             titleEl.value = parsed.title;
             wizardNewDutyOpen = true;
             var wrap = document.getElementById("newDutyWrap");
@@ -9355,7 +9632,7 @@
         else target = 3;
         if (target === 3) {
           voiceStatus("Duydum: “" + rawText.trim() +
-            "” — özeti kontrol edip Görevi Ekle'ye dokun; yanlışsa Geri ile düzelt.");
+            "” — özeti kontrol edip Kaydet'e dokun; yanlışsa Geri ile düzelt.");
         } else if (voiceWanted) {
           voiceStatus("Duydum: “" + rawText.trim() +
             "” — devamını söyleyebilirsin ya da dokunarak ilerleyebilirsin.");
