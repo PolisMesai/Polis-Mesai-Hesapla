@@ -1574,6 +1574,13 @@
       }
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
       .sheet-head h2 { margin: 0; font-size: 1.18rem; letter-spacing: .2px; color: var(--primary-dark); text-transform: uppercase; }
+      /* Seçilen/yazılan görev adı sayfanın başında siyah kalın:
+         adım değişse de üstte kalır, görev değişince anında güncellenir */
+      .selected-duty-name {
+        margin: 8px 0 2px; font-size: 1.5rem; font-weight: 900;
+        color: #000000; line-height: 1.2; overflow-wrap: anywhere;
+      }
+      .selected-duty-name[hidden] { display: none !important; }
       .sheet-close {
         flex: 0 0 auto; width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
         border: 1.5px solid var(--line); border-radius: 50%;
@@ -1770,17 +1777,29 @@
         color: var(--ink); font-size: .92rem; font-weight: 700; line-height: 1.45;
       }
       .voice-unsupported[hidden] { display: none !important; }
+      /* Yarım anlaşılan sözde tahmin onayı: "Bunu mu demek
+         istedin?" yazısı ile büyük Evet/Hayır düğmeleri alt
+         çubukta görünür; sözlü evet/hayır da anlaşılır */
+      .voice-suggest {
+        margin: 0 2px 10px; padding: 12px;
+        background: var(--warn-soft); border: 1.5px solid var(--warn);
+        border-radius: 14px; color: var(--ink);
+      }
+      .voice-suggest[hidden] { display: none !important; }
+      .voice-suggest .vs-text {
+        font-size: 1.02rem; font-weight: 800; line-height: 1.4;
+      }
+      .voice-suggest .vs-actions { display: flex; gap: 10px; margin-top: 10px; }
+      .voice-suggest .vs-actions .btn { flex: 1 1 0; min-height: 3.25rem; font-size: 1.05rem; }
       /* Görev seçimi, saat seçicideki gibi dikey bir seçim
          tekerleğidir: en fazla 3 görev görünür (ortadaki görev
          ile üstünde ve altında birer görev); diğerleri
          yukarı-aşağı kaydırılarak görülür. Kaydırma durunca en
          yakın göreve oturur (snap). Görevler beyaz/nötr durur;
-         kaydırma tek başına maviyi değiştirmez, ortadaki görev
-         yalnızca ince çerçeveyle belli olur. Yalnızca dokunulan
-         görev açık mavi zeminle seçili görünür ve ortaya kayar;
-         İleri'ye basınca seçili görevle devam edilir, hiç görev
-         seçilmeden İleri'ye basılırsa ortadaki görev seçili
-         sayılıp açık maviye döner. Silindir yoktur: kartlar
+         kaydırma tek başına seçimi değiştirmez, ortadaki görev
+         yalnızca ince çerçeveyle belli olur. Karta dokununca
+         görev hemen eklenir; hiç dokunmadan İleri'ye basılırsa
+         ortadaki görev özet adımında kontrol edilerek eklenir. Silindir yoktur: kartlar
          eğilmez; üstteki ve alttaki biraz küçük ve soluk
          (geride), ortadaki biraz büyük ve net (önde) durur. "+ Yeni görev yaz" tekerleğin
          dışında, üstünde görünür kalır */
@@ -3034,7 +3053,7 @@
               </div>
               <div class="mini-btn">İleri · Özet · Kaydet</div>
             </div>
-            <figcaption><strong>Adım adım görev ekle</strong><span>Sağ alttaki yuvarlak düğmeden aç; görev düğmesine dokun; aynı saatlerle tekrarlanan görevin saatleri kendiliğinden dolsun, özeti görüp ekle. İstersen sesle de ekleyebilirsin.</span></figcaption>
+            <figcaption><strong>Adım adım görev ekle</strong><span>Sağ alttaki yuvarlak düğmeden aç; görev düğmesine dokun, görev hemen eklensin. İstersen sesle de ekleyebilirsin.</span></figcaption>
           </figure>
 
           <figure class="shot">
@@ -3085,7 +3104,7 @@
         <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25 Mesai saatini, çalışılan ve kalan saatini anında gör. Hedefi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
-            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: hangi görev düğmesine dokunursan o görev seçili tarihle hazır gelir; geçmişte aynı görev aynı başlangıç–bitiş saatleriyle en az iki kez tekrarlanmışsa saatleri kendiliğinden dolar ve özet adımına gidersin, kontrol edip eklersin. Böyle bir düzen yoksa (görev bir kez eklenmişse ya da aynı görev farklı saatlerle eklenmişse) saatler kendiliğinden dolmaz, tarih ve saat adımında saatleri kendin seçersin. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen görevi sesle de söyleyebilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar ama açıkça görünür; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
+            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: hangi görev düğmesine dokunursan o görev seçili tarihe hemen eklenir; saatler tekrarlanan düzenden, yoksa en son kullanılan saatlerden, yoksa bilinen varsayılan saatlerden alınır ve kartın altında görünür. Saati bilinmeyen özel görevde dokununca tarih ve saat adımı açılır. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen görevi sesle de söyleyebilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar ama açıkça görünür; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
             <li><strong>Maç görevleri sabittir:</strong> hafta içi 3 saat, hafta sonu 4,5 saat; maçın başlangıç saati girilir, bitiş saati sabit süre eklenerek kendiliğinden hesaplanır. Gündüz Maçı / Gece Maçı başlangıç saatinden önerilir, istenirse değiştirilir. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
@@ -3443,6 +3462,7 @@
           <h2 id="templateSheetTitle">Görev Ekle</h2>
           <button class="sheet-close" id="templateSheetClose" type="button" aria-label="Kapat">×</button>
         </div>
+        <div class="selected-duty-name" id="selectedDutyName" aria-live="polite" hidden></div>
         <div id="dutyFormWrap">
           <div class="wizard-steps" role="tablist" aria-label="Görev ekleme adımları">
             <button class="wizard-step-dot active" type="button" data-wstep="1" aria-current="step"><span class="ws-num">1</span>Görev</button>
@@ -3454,7 +3474,7 @@
           </div>
           <div class="wizard-pane" id="wizardStep1">
             <h3>1. Görevi seç</h3>
-            <p class="wizard-hint">Görevleri yukarı-aşağı kaydır; seçmek istediğin göreve dokun, açık mavi olur, sonra İleri'ye bas. Hiçbirine dokunmazsan İleri ortadaki görevi seçer. Tekrarlayan görevde saatler hazır gelir. İstersen mikrofona dokunup tek cümleyle söyle.</p>
+            <p class="wizard-hint">Eklemek istediğin göreve dokun; görev hemen eklenir. İstersen mikrofona dokunup söyle: görev adı, tarih ve saatlerin yanında "temizle", "ileri", "geri", "kaydet", "kapat" gibi düğmeleri de sesle söyleyebilirsin.</p>
             <!-- Açık yeşil Yeni görev yaz düğmesi listenin üstünde,
                  kaydırma gerekmeden her zaman görünür -->
             <button class="new-duty-btn" id="newDutyBtn" type="button">+ Yeni görev yaz</button>
@@ -3471,7 +3491,7 @@
                 <button class="chip" type="button" data-period="gece" aria-pressed="false">Gece Maçı</button>
               </div>
             </div>
-            <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Görev seçimi; yukarı-aşağı kaydır, dokunduğun görev açık mavi olur ve seçilir"></div></div>
+            <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Görev seçimi; yukarı-aşağı kaydır, dokunduğun görev hemen eklenir"></div></div>
             <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz görevin yok; ilk görevini yukarıdaki Yeni görev yaz düğmesiyle yaz. Sonraki sefer düğme olarak burada çıkar.</p>
           </div>
 
@@ -3555,6 +3575,13 @@
                kaydedip ekranı kapatır -->
           <div class="wizard-bottom">
             <div class="voice-status" id="voiceStatus" role="status" aria-live="polite"></div>
+            <div class="voice-suggest" id="voiceSuggest" role="alertdialog" aria-label="Sesli tahmin onayı" hidden>
+              <div class="vs-text" id="voiceSuggestText"></div>
+              <div class="vs-actions">
+                <button class="btn" id="voiceSuggestYesBtn" type="button">Evet</button>
+                <button class="btn secondary" id="voiceSuggestNoBtn" type="button">Hayır</button>
+              </div>
+            </div>
             <div class="wizard-nav">
               <button class="btn secondary" id="wizardBackBtn" type="button" hidden>Geri</button>
               <button class="btn secondary" id="clearDutyBtn" type="button">Temizle</button>
@@ -3682,6 +3709,12 @@
          eski bir görev düzenlenirken o saatin
          kaybolmaması için; bitiş saati girilince aralık esas alınır. */
       var formPreservedHours = null;
+      /* Kendiliğinden doldurulan bitiş saati/tarihi ve süresi:
+         başlangıç yeniden seçilirse bitiş aynı süreyle kayar;
+         bitiş elle değiştirilirse bu iz silinir, elle yazılan
+         bitişin üstüne yazılmaz */
+      var autoEndSig = "";
+      var autoEndHours = null;
       /* Açılır listede gösterilecek önceden gidilen görev adları */
       var titleSuggestionsList = [];
 
@@ -4379,6 +4412,49 @@
         if (m === null) return "";
         var h = Math.floor(m / 60);
         return (h >= 18 || h < 6) ? "gece" : "gunduz";
+      }
+      /* Bilinen görevlerin varsayılan saatleri: görev daha önce
+         hiç eklenmemişse (ya da saatli kaydı yoksa) dokununca
+         bu saatlerle eklenir. Liman Sabah 08.00–16.00 (8 sa),
+         Liman Gece 22.00–05.00 (7 sa), Maraş/Kapalı Maraş
+         08.00–17.00 (9 sa), Pile Gündüz 08.00–17.00 (9 sa),
+         Pile Gece/Akşam 17.00–07.30 (14,5 sa), Maç 19.00
+         başlangıç (hafta içi 3, hafta sonu 4,5 sa). Saati
+         bilinmeyen özel görevde null döner; dokununca saat
+         adımı açılır. */
+      function knownDutyDefaultTimes(title, date) {
+        var n = norm(title || "");
+        function t(start, end, offset) {
+          return { start: start, end: end, offset: offset || 0 };
+        }
+        if (isMatchDuty(title)) {
+          var me = date ? matchEndFromStart(date, "19:00") : null;
+          return t("19:00", me ? me.end : "", me ? me.offset : 0);
+        }
+        if (n.indexOf("pile") !== -1 &&
+            (n.indexOf("gece") !== -1 || n.indexOf("aksam") !== -1)) {
+          return t("17:00", "07:30", 1);
+        }
+        if (n.indexOf("pile") !== -1 && n.indexOf("gunduz") !== -1) {
+          return t("08:00", "17:00", 0);
+        }
+        if (n.indexOf("liman") !== -1 && n.indexOf("gece") !== -1) {
+          return t("22:00", "05:00", 1);
+        }
+        if (n.indexOf("liman") !== -1 && n.indexOf("sabah") !== -1) {
+          return t("08:00", "16:00", 0);
+        }
+        if (n.indexOf("maras") !== -1) return t("08:00", "17:00", 0);
+        return null;
+      }
+      /* Bilinen görevin süresi (saat): başlangıç seçilince
+         bitiş bu süreyle kendiliğinden dolar */
+      function knownDutyHours(title, date) {
+        var d = knownDutyDefaultTimes(title, date);
+        if (!d || !d.end) return null;
+        var s = timeToMinutes(d.start), e = timeToMinutes(d.end);
+        if (s === null || e === null) return null;
+        return d.offset * 24 + (e - s) / 60;
       }
 
       /* Maçın gündüz/gece seçimi ve çok günlü görevlerin bitiş tarihi.
@@ -9429,11 +9505,45 @@
           }
           /* Bitiş saati girilince eski kayıtlı saat yerine aralık esas alınır */
           if (id === "dutyEnd" && el.value) formPreservedHours = null;
+          /* Bitiş elle değiştirilirse kendiliğinden doldurma izi
+             silinir; başlangıç yeniden seçilse de elle yazılan
+             bitişin üstüne yazılmaz */
+          if (id === "dutyEnd") { autoEndSig = ""; autoEndHours = null; }
           /* Maçta başlangıç saati girilince Gündüz Maçı / Gece Maçı
              kendiliğinden önerilir; kullanıcı sonra değiştirebilir */
           if (id === "dutyStart" && el.value &&
               isMatchDuty(document.getElementById("dutyTitle").value)) {
             formMatchPeriod = suggestMatchPeriod(el.value);
+          }
+          /* Bilinen görevde (Maraş 9, Liman Sabah 8, Liman Gece 7,
+             Pile Gündüz 9, Pile Gece/Akşam 14,5 saat) başlangıç
+             seçilince bitiş kendiliğinden dolar. Bitiş daha önce
+             kendiliğinden dolmuşsa başlangıç değişince aynı
+             süreyle kayar; elle yazılmış bitişe dokunulmaz */
+          if (id === "dutyStart" && el.value &&
+              !isMatchDuty(document.getElementById("dutyTitle").value)) {
+            var titleNow = document.getElementById("dutyTitle").value.trim();
+            var dateNow = document.getElementById("dutyDate").value;
+            var endElNow = document.getElementById("dutyEnd");
+            var endDateElNow = document.getElementById("dutyEndDate");
+            var curSig = endElNow.value + "|" + endDateElNow.value;
+            var fillHours = !endElNow.value
+              ? knownDutyHours(titleNow, dateNow)
+              : (curSig === autoEndSig
+                  ? (autoEndHours || knownDutyHours(titleNow, dateNow)) : null);
+            var startMinNow = timeToMinutes(el.value);
+            if (fillHours && dateNow && startMinNow !== null) {
+              var totalMin = startMinNow + Math.round(fillHours * 60);
+              var fillOffset = Math.floor(totalMin / 1440);
+              var fillEndMin = totalMin - fillOffset * 1440;
+              endElNow.value = pad(Math.floor(fillEndMin / 60)) + ":" +
+                pad(fillEndMin % 60);
+              endDateElNow.value = addDaysStr(dateNow, fillOffset);
+              autoEndSig = endElNow.value + "|" + endDateElNow.value;
+              autoEndHours = fillHours;
+              formPreservedHours = null;
+              wizardEndLater = false;
+            }
           }
           if (id !== "dutyTitle") {
             if (id === "dutyDate" && el.value) {
@@ -9900,6 +10010,8 @@
         document.getElementById("dutyEndDate").value = date;
         formMatchPeriod = "";
         formPreservedHours = null;
+        autoEndSig = "";
+        autoEndHours = null;
         hideTitleDropdown();
         ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours"].forEach(function (id) {
           document.getElementById(id).classList.remove("invalid");
@@ -10289,16 +10401,16 @@
 
       /* ---------- Adım adım görev ekleme ----------
          1) Görevi seç: önceden eklenen görevler sıklığa göre,
-         en fazla 3'ü görünen tekerlekte çıkar; görevler beyaz
-         durur, dokunulan açık maviye dönüp seçilir, İleri'ye
-         basınca o görev seçili tarihle hazır gelir. Hiç seçim
-         yokken İleri ortadaki görevi seçer. Aynı görev aynı
-         başlangıç–bitiş saatleriyle en az iki kez tekrarlanmışsa
-         saatler kendiliğinden dolar ve özet adımına gidilir;
-         düzen yoksa tarih ve saat adımına gidilir, saatleri
-         kullanıcı seçer. Klavye açılmaz. Sabit
-         ödemeli görevde son tutar dolu olarak tarih/saat ve ödeme
-         adımı açılır. "Yeni görev yaz" seçilirse klavye yalnızca
+         en fazla 3'ü görünen tekerlekte çıkar; karta dokununca
+         görev seçili tarihe hemen eklenir, ekran kapanır ve
+         "Eklendi" kartı çıkar. Saatler tekrarlanan düzenden,
+         yoksa en son kullanılan saatlerden, yoksa bilinen
+         varsayılan saatlerden alınır; saati bilinmeyen özel
+         görevde dokununca tarih ve saat adımı açılır. Hiç
+         dokunmadan İleri'ye basılırsa ortadaki görev özet
+         adımında kontrol edilerek eklenir. Klavye açılmaz.
+         Sabit ödemeli görevde son tutar kullanılır. "Yeni
+         görev yaz" seçilirse klavye yalnızca
          o zaman açılır ve normal adım akışı izlenir.
          2) Tarih ve saatler: tarih hazır gelir; bitiş tarihi
          saatlerden kendiliğinden çıkar ama açıkça görünür
@@ -10339,6 +10451,7 @@
           if (!map[k]) {
             map[k] = { key: k, title: d.title, count: 0, last: "",
               patterns: {}, startPatterns: {}, hoursList: [],
+              lastTimes: null,
               fixedPay: null, fixedPayDate: "", fixedPayId: 0 };
             order.push(k);
           }
@@ -10347,6 +10460,16 @@
           if (d.date >= p.last) { p.last = d.date; p.title = d.title; }
           var off = dutyEndOffset(d);
           var per = matchPeriodOf(d);
+          /* En son kullanılan saatler: dokununca eklemede
+             tekrarlanan düzen yoksa bunlar kullanılır. Maçta
+             başlangıç saati yeterlidir; diğer görevlerde
+             başlangıç ve bitişin ikisi de gerekir */
+          if (d.start && isMatchDuty(d.title) &&
+              (!p.lastTimes || d.date > p.lastTimes.date ||
+               (d.date === p.lastTimes.date && (d.id || 0) >= p.lastTimes.id))) {
+            p.lastTimes = { start: d.start, end: d.end || "", offset: off,
+              date: d.date, id: d.id || 0 };
+          }
           if (d.start) {
             var sp = p.startPatterns[d.start];
             if (!sp) {
@@ -10377,6 +10500,11 @@
               if (d.date > pat.last ||
                   (d.date === pat.last && (d.id || 0) >= pat.lastId)) {
                 pat.last = d.date; pat.lastId = d.id || 0;
+              }
+              if (!p.lastTimes || d.date > p.lastTimes.date ||
+                  (d.date === p.lastTimes.date && (d.id || 0) >= p.lastTimes.id)) {
+                p.lastTimes = { start: d.start, end: d.end, offset: off,
+                  date: d.date, id: d.id || 0 };
               }
             }
           }
@@ -10453,19 +10581,45 @@
         }
         return null;
       }
+      /* Dokununca görev hemen eklenir; saatler şu sırayla
+         bulunur: 1) aynı görev aynı saatlerle en az iki kez
+         tekrarlanmışsa o düzen, 2) görev daha önce en az bir
+         kez eklenmişse en son kullanılan saatleri, 3) bilinen
+         görevin varsayılan saatleri. Hiçbiri yoksa (saati
+         bilinmeyen özel görev) null döner ve dokununca saat
+         adımı açılır */
+      function resolvedTapTimes(p, date) {
+        if (!p) return null;
+        if (p.hasPattern && p.start) {
+          return { start: p.start, end: p.end, offset: p.offset };
+        }
+        if (p.lastTimes && p.lastTimes.start &&
+            (p.lastTimes.end || isMatchDuty(p.title))) {
+          return { start: p.lastTimes.start, end: p.lastTimes.end,
+            offset: p.lastTimes.offset };
+        }
+        return knownDutyDefaultTimes(p.title, date);
+      }
+      /* Kartın altında, dokununca eklenecek saatler görünür */
       function profileSubText(p) {
+        var date = document.getElementById("dutyDate").value || dateOffsetStr(0);
+        var r = resolvedTapTimes(p, date);
         if (isMatchDuty(p.title)) {
-          if (p.hasPattern) {
-            return p.start.replace(":", ".") + " başlangıç · " +
+          if (r && r.start) {
+            return r.start.replace(":", ".") + " başlangıç · " +
               "sabit saat · hafta içi 3, hafta sonu 4,5 sa";
           }
           return "başlangıcı sen seç · hafta içi 3, hafta sonu 4,5 sa";
         }
         var parts = [];
-        if (p.hasPattern) {
-          parts.push(p.start.replace(":", ".") + " – " + p.end.replace(":", ".") +
-            (p.offset === 1 ? " (ertesi gün)" : p.offset > 1 ? " (+" + p.offset + " gün)" : ""));
-          if (p.patternHours !== null) parts.push(fmt(p.patternHours) + " sa");
+        if (r && r.start && r.end) {
+          parts.push(r.start.replace(":", ".") + " – " + r.end.replace(":", ".") +
+            (r.offset === 1 ? " (ertesi gün)" : r.offset > 1 ? " (+" + r.offset + " gün)" : ""));
+          var sMin = timeToMinutes(r.start), eMin = timeToMinutes(r.end);
+          if (sMin !== null && eMin !== null) {
+            var hrs = r.offset * 24 + (eMin - sMin) / 60;
+            if (hrs > 0) parts.push(fmt(hrs) + " sa");
+          }
         } else {
           parts.push("saatleri sen seç");
         }
@@ -10484,23 +10638,19 @@
         if (v.end && v.endDate === v.date && v.end <= v.start) return false;
         return true;
       }
-      /* Dokunulup mavi seçilen görev İleri ile hazırlanır:
-         o görev, bugünün tarihiyle (takvimden
-         boş güne dokunulduysa ya da tarih adımında gün
-         seçildiyse o günle) hazır gelir. Geçmişte aynı görev
-         aynı başlangıç–bitiş saatleriyle en az iki kez
-         tekrarlanmışsa saatler kendiliğinden dolar ve özet
-         adımı açılır; kullanıcı kontrol edip Ekle'ye basar ya
-         da Geri ile tarih/saat adımına döner. Böyle bir düzen
-         yoksa saatler dolmaz, tarih ve saat adımına gidilir ve
-         saatleri kullanıcı seçer. Maçta aynı başlangıç saati
-         en az iki kez tekrarlanmışsa o saat ve sabit süreyle
-         özet gelir, Gündüz/Gece başlangıç saatinden önerilir
-         ve özetten değiştirilebilir; tekrar yoksa başlangıç
-         saati tarih/saat adımında seçilir. Seçim/İhraç gibi
-         sabit ödemeli görevde ödeme alanı son tutarla dolu
-         olarak tarih/saat ve ödeme adımı açılır. İleri tarihli
-         tekrar, eklenirken mavi tik kuralına uyar. */
+      /* Seçilen görev, bugünün tarihiyle (takvimden boş güne
+         dokunulduysa ya da tarih adımında gün seçildiyse o
+         günle) hazırlanır. Saatler resolvedTapTimes sırasıyla
+         dolar: tekrarlanan düzen, yoksa en son kullanılan
+         saatler, yoksa bilinen görevin varsayılan saatleri.
+         Karta dokunulursa görev bu saatlerle hemen eklenir;
+         İleri ile seçilirse özet adımı açılır, kullanıcı
+         kontrol edip Kaydet'e basar. Saati bilinmeyen özel
+         görevde saatler dolmaz, tarih ve saat adımı açılır.
+         Maçta Gündüz/Gece başlangıç saatinden önerilir.
+         Seçim/İhraç gibi sabit ödemeli görevde ödeme alanı
+         son tutarla dolar. İleri tarihli görev, eklenirken
+         mavi tik kuralına uyar. */
       function selectedDutyTargetDate() {
         return document.getElementById("dutyDate").value || dateOffsetStr(0);
       }
@@ -10510,14 +10660,32 @@
         var dateEl = document.getElementById("dutyDate");
         dateEl.value = target;
         /* Önceki seçimden saat/ödeme taşınmaz: form hedef tarih
-           korunarak temizlenir, sonra yalnızca tekrarlanan
-           düzenin saatleri ve (sabit ödemeliyse) son ödeme
-           tutarı dolar; düzen yoksa saatler boş kalır */
+           korunarak temizlenir, sonra tekrarlanan düzenin
+           saatleri ve (sabit ödemeliyse) son ödeme tutarı
+           dolar; düzen yoksa en son kullanılan saatler, o da
+           yoksa bilinen görevin varsayılan saatleri dolar */
         clearDutyForm();
         applyDutyProfile(profile.title);
         var start = document.getElementById("dutyStart").value;
         var end = document.getElementById("dutyEnd").value;
         var endDateEl = document.getElementById("dutyEndDate");
+        if (!start || (!end && !isMatchDuty(profile.title))) {
+          var resolved = resolvedTapTimes(profile, target);
+          if (resolved && resolved.start) {
+            start = resolved.start;
+            document.getElementById("dutyStart").value = start;
+            if (resolved.end) {
+              end = resolved.end;
+              document.getElementById("dutyEnd").value = end;
+              endDateEl.value = addDaysStr(target, resolved.offset || 0);
+              var rsMin = timeToMinutes(start), reMin = timeToMinutes(end);
+              autoEndSig = end + "|" + endDateEl.value;
+              autoEndHours = (rsMin !== null && reMin !== null)
+                ? (resolved.offset || 0) * 24 + (reMin - rsMin) / 60 : null;
+            }
+            formPreservedHours = null;
+          }
+        }
         if (isMatchDuty(profile.title)) {
           var nt = norm(profile.title);
           if (start && nt.indexOf("gunduz") === -1 && nt.indexOf("gece") === -1) {
@@ -10542,12 +10710,11 @@
       }
       /* Görev tekerleği: görevler beyaz/nötr durur, ortada
          duran yalnızca ince çerçeveyle belli olur; kaydırma
-         durunca snap en yakın göreve oturtur ama maviyi
-         değiştirmez. Mavi dolgu yalnızca dokunulan görevdedir:
-         dokunma görevi seçer (dutyWheelSelectedTitle) ve
-         İleri'ye basılana kadar bekler (dutyWheelPending);
-         İleri seçili görevle devam eder, hiç seçim yoksa
-         ortadaki görevi seçili sayıp açık maviye çevirir */
+         durunca snap en yakın göreve oturtur ama seçimi
+         değiştirmez. Karta dokunma görevi hemen ekler
+         (dutyWheelSelectedTitle/dutyWheelPending hazırlama
+         sırasında kullanılır); hiç dokunmadan İleri'ye
+         basılırsa ortadaki görev özet adımına hazırlanır */
       var dutyWheelCenterTitle = "";
       var dutyWheelSelectedTitle = "";
       var dutyWheelPending = false;
@@ -10659,31 +10826,33 @@
           btn.setAttribute("aria-selected", "false");
           btn.setAttribute("data-title", p.title);
           var isFixedChip = dutyKind(p.title) === "fixed";
-          btn.setAttribute("aria-label", p.title + (isFixedChip
-            ? " görevini seç; dokunursan açık mavi olur, İleri'ye basınca son ödeme tutarı dolu olarak tarih, saat ve ödeme adımına gidersin"
-            : p.hasPattern
-              ? " görevini seç; dokunursan açık mavi olur, İleri'ye basınca seçili tarih ve tekrarlanan saatleriyle özet adımına gidersin"
-              : " görevini seç; dokunursan açık mavi olur, İleri'ye basınca tarih ve saat adımına gidersin, saatleri kendin seçersin"));
-          btn.title = isFixedChip
-            ? "Dokun: açık mavi olur; İleri ile tarih, saat ve ödeme adımına git"
-            : p.hasPattern ? "Dokun: açık mavi olur; İleri ile özet adımına git"
-            : "Dokun: açık mavi olur; İleri ile tarih ve saat adımına git";
+          var tapTimes = resolvedTapTimes(p, selectedDutyTargetDate());
+          var tapReady = !!(tapTimes && tapTimes.start &&
+            (tapTimes.end || isMatchDuty(p.title)));
+          btn.setAttribute("aria-label", p.title + (tapReady
+            ? " görevine dokunursan seçili tarihe " +
+              profileSubText(p) + " ile hemen eklenir" +
+              (isFixedChip ? ", son ödeme tutarı kullanılır" : "")
+            : " görevine dokunursan tarih ve saat adımına gidersin, saatleri kendin seçersin"));
+          btn.title = tapReady
+            ? "Dokun: görev hemen eklenir"
+            : "Dokun: tarih ve saat adımına git";
           var t = document.createElement("span");
           t.className = "dc-title"; t.textContent = p.title;
           var sub = document.createElement("span");
           sub.className = "dc-sub"; sub.textContent = profileSubText(p);
           btn.appendChild(t); btn.appendChild(sub);
           btn.addEventListener("click", function () {
-            /* Dokunulan görev (ortada olsun olmasın) açık maviye
-               döner ve seçilir; ortaya kayar ama adım
-               değişmez. Görev, İleri'ye basınca hazırlanır:
-               tekrarlanan düzeni varsa saatler dolar ve özet
-               açılır, düzen yoksa tarih ve saat adımı açılır;
-               sabit ödemelilerde ödeme adımı hazır açılır.
-               Düzenlerken de dokunma yalnızca seçer; İleri,
-               görevin adını (düzeni varsa saatleriyle) forma
-               getirip tarih/saat adımına gider, yeni görev
-               tekrarı başlatmaz */
+            /* Karta dokunmak görevi hemen ekler: saatler
+               tekrarlanan düzenden, yoksa en son kullanılan
+               saatlerden, yoksa bilinen varsayılan saatlerden
+               alınır; ekran kapanır, "Eklendi" kartı (Geri
+               al/Tamam) çıkar. Saati bilinmeyen özel görevde
+               dokununca tarih ve saat adımı açılır. Kaydırma
+               seçim değiştirmez, yalnızca dokunma ekler.
+               Düzenlerken dokunma yalnızca seçer; İleri,
+               görevin adını forma getirip tarih/saat adımına
+               gider, yeni görev tekrarı başlatmaz */
             dutyWheelSelectedTitle = p.title;
             dutyWheelPending = true;
             wizardNewDutyOpen = false;
@@ -10691,8 +10860,21 @@
             titleEl.value = p.title;
             titleEl.classList.remove("invalid");
             hideTitleDropdown();
-            dutyWheelCenterChip(btn, true);
-            refreshHoursField();
+            if (editingId !== null) {
+              dutyWheelCenterChip(btn, true);
+              refreshHoursField();
+              return;
+            }
+            /* Görevi seçili tarih ve çözülen saatlerle hazırla;
+               saatler tamsa doğrudan kaydet (süre uyarısı
+               varsa özet adımında onay istenir), eksikse
+               hazırlama zaten saat adımını açmıştır */
+            dutyWheelConsumeSelection();
+            var startNow = document.getElementById("dutyStart").value;
+            var endNow = document.getElementById("dutyEnd").value;
+            if (startNow && (endNow || isMatchDuty(p.title))) {
+              wizardSaveAction();
+            }
           });
           box.appendChild(btn);
         });
@@ -10825,6 +11007,17 @@
         var c = wizardComputed();
         var v = c.v;
         if (v.end) wizardEndLater = false;
+        /* Seçili görev adı başlık altında siyah kalın görünür;
+           yazıldıkça/seçildikçe (sesle de) anında güncellenir,
+           görev yoksa görünmez */
+        var selectedNameEl = document.getElementById("selectedDutyName");
+        if (selectedNameEl) {
+          var shownTitle = v.title
+            ? dutyDisplayTitle(v.title, c.isMatch ? formMatchPeriod : "")
+            : (dutyWheelSelectedTitle || "");
+          selectedNameEl.textContent = shownTitle;
+          selectedNameEl.hidden = !shownTitle;
+        }
         /* Adım göstergesi ve paneller */
         [1, 2, 3].forEach(function (n) {
           var pane = document.getElementById("wizardStep" + n);
@@ -10996,16 +11189,19 @@
       }
       function wizardGoStep(n) {
         wizardStep = Math.min(3, Math.max(1, n));
-        /* Özet adımına gelince dinleme kendiliğinden durur;
-           kullanıcı özeti kontrol edip Ekle'ye dokunur. Sesle
-           gelindiyse "Duydum" yazısı korunur. */
-        if (wizardStep === 3 && voiceWanted) {
-          var viaVoice = voiceApplying;
-          stopVoice();
-          if (!viaVoice) {
-            voiceStatus("Dinleme durdu — özeti kontrol edip Kaydet'e dokun.");
-          }
+        /* Adım değişince saat seçici açık kalmaz; eksik saat
+           uyarısı gerekirse seçiciyi yeniden açar */
+        var pickerEl = document.getElementById("timePicker");
+        if (pickerEl && !pickerEl.hidden) {
+          tpCancelAuto();
+          pickerEl.hidden = true;
+          timePickerTarget = null;
         }
+        /* Dinleme özet adımında da sürer: kullanıcı "kaydet",
+           "evet", "hayır", "geri", "temizle" diyerek düğmelere
+           dokunmadan devam edebilir. Dinleme yalnızca mikrofona
+           tekrar dokununca, sayfa kapanınca ya da görev
+           kaydedilince durur. */
         var msg = document.getElementById("addMsg");
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         wizardSync();
@@ -11246,8 +11442,9 @@
          dokununca dinleme başlar ve her seferinde yeniden
          dokunmak gerekmez: kullanıcı "20 Aralık Pile Akşam,
          17.00'den 07.30'a" gibi tek cümleyle söylerse alanlar
-         dolar, akış kendiliğinden özet adımına geçer ve dinleme
-         orada durur. Adım adım konuşursa ("20 Aralık", sonra
+         dolar, akış kendiliğinden özet adımına geçer; dinleme
+         özetde de sürer, "kaydet/evet/hayır/geri" sesle çalışır.
+         Adım adım konuşursa ("20 Aralık", sonra
          "Pile Akşam", sonra saatler) dinleme adım değişince
          kendiliğinden sürer; tarayıcı sessizlikte tanımayı
          kapatırsa kendiliğinden yeniden başlar. Mikrofona
@@ -11294,6 +11491,8 @@
       }
       function stopVoice() {
         voiceWanted = false;
+        hideVoiceSuggestion();
+        voiceExpect = "";
         if (voiceRestartTimer) {
           clearTimeout(voiceRestartTimer);
           voiceRestartTimer = null;
@@ -11312,12 +11511,22 @@
         "on iki": 12, "on uc": 13, "on dort": 14, "on bes": 15, "on alti": 16,
         "on yedi": 17, "on sekiz": 18, "on dokuz": 19, "yirmi": 20,
         "yirmi bir": 21, "yirmi iki": 22, "yirmi uc": 23, "sifir": 0 };
-      /* Konuşulanı çöz: tarih, saatler, görev adı, gündüz/gece */
+      /* Konuşulanı çöz: tarih, başlangıç ve bitiş saatleri,
+         görev adı, gündüz/gece. Bitiş saati şu söylenişlerin
+         hepsinde yakalanır: "17.00'den 07.30'a", "17 ile 7.30
+         arası", "saat 17'den sabah 7 buçuğa", "bitiş 07.30",
+         "17.00 - 07.30", "17 den 7 buçuğa". Ses tanıma saatleri
+         çoğu zaman noktasız ve ekli yazar ("7 buçuğa",
+         "yediye", "17'den"); ayrıştırıcı bu hâlleri de çözer.
+         Cümle bağlaçla yarım kalırsa ("17 den" deyip durursa)
+         incomplete işaretlenir; akış özet adımına geçip
+         dinlemeyi kapatmaz, bitişin söylenmesini bekler. */
       function parseVoiceText(rawText) {
         var text = " " + norm(rawText).replace(/[^a-z0-9.:/ ]+/g, " ")
           .replace(/\s+/g, " ").trim() + " ";
-        var out = { date: "", times: [], title: "", period: "",
-          endOffset: null, score: 0 };
+        var out = { date: "", times: [], start: "", end: "",
+          startExplicit: false, endExplicit: false, title: "",
+          period: "", endOffset: null, incomplete: false, score: 0 };
         var rest = text;
         function eat(re) {
           var m = rest.match(re);
@@ -11345,17 +11554,89 @@
             rest = rest.replace(md[0], " ");
           }
         }
-        /* Tarih: 20.12 / 20/12/2026 */
+        /* Tarih: yirmi aralık (gün sözle söylenirse) */
         if (!out.date) {
-          var nd = rest.match(/\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b/);
-          var ndIsTime = nd && /saat\s*$/.test(rest.slice(0, nd.index));
-          if (nd && !ndIsTime && +nd[2] >= 1 && +nd[2] <= 12 && +nd[1] >= 1 && +nd[1] <= 31) {
-            var y2 = nd[3] ? (+nd[3] < 100 ? 2000 + +nd[3] : +nd[3]) : today.getFullYear();
-            out.date = dateStr(y2, +nd[2], +nd[1]); out.score += 3;
-            rest = rest.replace(nd[0], " ");
+          var dayWords = { "bir": 1, "iki": 2, "uc": 3, "dort": 4,
+            "bes": 5, "alti": 6, "yedi": 7, "sekiz": 8, "dokuz": 9,
+            "on": 10, "on bir": 11, "on iki": 12, "on uc": 13,
+            "on dort": 14, "on bes": 15, "on alti": 16, "on yedi": 17,
+            "on sekiz": 18, "on dokuz": 19, "yirmi": 20,
+            "yirmi bir": 21, "yirmi iki": 22, "yirmi uc": 23,
+            "yirmi dort": 24, "yirmi bes": 25, "yirmi alti": 26,
+            "yirmi yedi": 27, "yirmi sekiz": 28, "yirmi dokuz": 29,
+            "otuz": 30, "otuz bir": 31 };
+          var dayAlt = Object.keys(dayWords)
+            .sort(function (a, b) { return b.length - a.length; }).join("|");
+          var wd = rest.match(new RegExp("\\b(" + dayAlt +
+            ")\\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\\b"));
+          if (wd) {
+            var wmo = VOICE_MONTHS.indexOf(wd[2]) + 1;
+            var wcand = dateStr(today.getFullYear(), wmo, dayWords[wd[1]]);
+            if (dayDiffStr(wcand, todayKey) > 180) {
+              wcand = dateStr(today.getFullYear() + 1, wmo, dayWords[wd[1]]);
+            }
+            out.date = wcand; out.score += 3;
+            rest = rest.replace(wd[0], " ");
           }
         }
-        /* Tarih: hafta günü adı (önümüzdeki o gün) */
+        /* Tarih: 20/12/2026 (eğik çizgili hâl saat değildir) */
+        if (!out.date) {
+          var sd = rest.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+          if (sd && +sd[2] >= 1 && +sd[2] <= 12 && +sd[1] >= 1 && +sd[1] <= 31) {
+            var sy = sd[3] ? (+sd[3] < 100 ? 2000 + +sd[3] : +sd[3]) : today.getFullYear();
+            out.date = dateStr(sy, +sd[2], +sd[1]); out.score += 3;
+            rest = rest.replace(sd[0], " ");
+          }
+        }
+        /* Tarih: 20.12 / 20.12.2026. Noktalı sayı saat de
+           olabilir ("17.10"); ikisi şöyle ayrılır: saat sözüyle
+           (saat/bitiş/başlangıç/sabah/akşam...) geliyorsa saattir;
+           iki noktalı sayı yalnızca bağlaçla ayrılmışsa ikisi de
+           saattir ("17.10 - 07.05"); arada görev adı varsa ilki
+           tarihtir ("20.12 Pile Akşam 17.00"); tek noktalı sayı
+           cümlenin başındaysa tarih, görevden sonraysa saattir. */
+        if (!out.date) {
+          var dotted = [];
+          var dre = /\b(\d{1,2})[.:](\d{2})([a-z]*)\b/g, dm;
+          while ((dm = dre.exec(rest)) !== null) {
+            dotted.push({ a: +dm[1], b: +dm[2], idx: dm.index,
+              end: dm.index + dm[0].length });
+          }
+          var first = dotted[0];
+          var takeDate = false;
+          if (first && first.a >= 1 && first.a <= 31 &&
+              first.b >= 1 && first.b <= 12) {
+            var beforeFirst = rest.slice(0, first.idx);
+            var timeContext = /\b(saat|bitis|bitisi|baslangic|baslangici|sabah|aksam|gece|ogle|oglen)\s*$/
+              .test(beforeFirst);
+            if (!timeContext) {
+              if (dotted.length === 1) {
+                takeDate = !/[a-z]/.test(beforeFirst);
+              } else if (dotted.length >= 3) {
+                takeDate = true;
+              } else {
+                var betweenWords = rest.slice(first.end, dotted[1].idx)
+                  .trim().split(/\s+/).filter(function (w) {
+                    return w && ["den", "dan", "ten", "tan", "ile", "a",
+                      "e", "ye", "ya", "arasi", "kadar"].indexOf(w) === -1;
+                  });
+                takeDate = betweenWords.length > 0;
+              }
+            }
+          }
+          if (takeDate) {
+            var dateEnd = first.end;
+            var yearMatch = rest.slice(dateEnd).match(/^[./](\d{2,4})\b/);
+            var dy = today.getFullYear();
+            if (yearMatch) {
+              dy = +yearMatch[1] < 100 ? 2000 + +yearMatch[1] : +yearMatch[1];
+              dateEnd += yearMatch[0].length;
+            }
+            out.date = dateStr(dy, first.b, first.a); out.score += 3;
+            rest = rest.slice(0, first.idx) + " " + rest.slice(dateEnd);
+          }
+        }
+        /* Hafta günü adı (önümüzdeki o gün) */
         if (!out.date) {
           for (var di = 0; di < VOICE_DAYS.length; di++) {
             if (new RegExp("\\b" + VOICE_DAYS[di] + "\\b").test(rest)) {
@@ -11369,45 +11650,286 @@
         /* Bitiş günü sözü */
         if (eat(/\bertesi gun\b/)) { out.endOffset = 1; out.score += 1; }
         else if (eat(/\bayni gun\b/)) { out.endOffset = 0; out.score += 1; }
-        /* Saatler: 17.00 / 17:30 */
-        var timeRe = /\b(\d{1,2})[.:](\d{2})\b/g, tm;
-        while ((tm = timeRe.exec(rest)) !== null) {
-          var hh = Math.min(23, +tm[1]), mm = Math.min(59, +tm[2]);
-          out.times.push(pad(hh) + ":" + pad(mm));
-        }
-        if (out.times.length) {
-          out.score += out.times.length * 2;
-          rest = rest.replace(/\b\d{1,2}[.:]\d{2}\b/g, " ");
-        }
-        /* Saatler: "saat 17", "17 buçuk", "saat yedi buçuk" */
-        if (!out.times.length) {
-          var wordAlt = Object.keys(VOICE_NUMBERS)
-            .sort(function (a, b) { return b.length - a.length; }).join("|");
-          var sm = rest.match(new RegExp(
-            "\\bsaat\\s+(\\d{1,2}|" + wordAlt + ")(?:\\s+(bucuk|ceyrek))?\\b"));
-          if (!sm) {
-            sm = rest.match(new RegExp(
-              "\\b(\\d{1,2}|" + wordAlt + ")\\s+(bucuk)\\b"));
-          }
-          if (sm) {
-            var hv = /^\d+$/.test(sm[1]) ? +sm[1] : VOICE_NUMBERS[sm[1]];
-            if (hv !== undefined && hv <= 23) {
-              var mv = sm[2] === "bucuk" ? 30 : sm[2] === "ceyrek" ? 15 : 0;
-              out.times.push(pad(hv) + ":" + pad(mv));
-              out.score += 2;
-              rest = rest.replace(sm[0], " ");
+
+        /* ---- Saatler: sözcük sözcük tarama ---- */
+        var restBeforeTimes = rest;
+        var tokens = rest.trim() ? rest.trim().split(/\s+/) : [];
+        var consumed = tokens.map(function () { return false; });
+        var mentions = [];
+        var CONNECTORS = { "den": 1, "dan": 1, "ten": 1, "tan": 1,
+          "ile": 1, "a": 1, "e": 1, "ye": 1, "ya": 1, "kadar": 1,
+          "arasi": 1, "de": 1, "da": 1, "te": 1, "ta": 1 };
+        var RANGE_OPENERS = { "den": 1, "dan": 1, "ten": 1, "tan": 1, "ile": 1 };
+        var MODIFIERS = { "sabah": 1, "aksam": 1, "gece": 1,
+          "ogle": 1, "oglen": 1 };
+        var SUFFIXES = ["den", "dan", "ten", "tan", "ye", "ya",
+          "de", "da", "te", "ta", "e", "a"];
+        /* Sayı sözü: "yedi", ekli "yediye/yediden", bitişik
+           "oniki/onikiye" hâlleriyle */
+        function hourWordValue(tok) {
+          var joined = {};
+          Object.keys(VOICE_NUMBERS).forEach(function (k) {
+            joined[k.replace(/\s+/g, "")] = VOICE_NUMBERS[k];
+          });
+          if (joined[tok] !== undefined) return { v: joined[tok], suffix: "" };
+          for (var s = 0; s < SUFFIXES.length; s++) {
+            var suf = SUFFIXES[s];
+            if (tok.length > suf.length &&
+                tok.slice(tok.length - suf.length) === suf) {
+              var base = tok.slice(0, tok.length - suf.length);
+              if (joined[base] !== undefined) {
+                return { v: joined[base], suffix: suf };
+              }
             }
           }
+          return null;
         }
-        /* Maç gündüz/gece */
-        if (/\bgunduz\b/.test(rest) && /\bmac/.test(rest)) out.period = "gunduz";
-        else if (/\bgece\b/.test(rest) && /\bmac/.test(rest)) out.period = "gece";
-        /* Görev adı: önce önceden eklenen görevlerden en uzun eşleşme */
+        function digitHourValue(tok) {
+          var m = tok.match(/^(\d{1,2})([a-z]*)$/);
+          if (!m) return null;
+          if (m[2] && SUFFIXES.indexOf(m[2]) === -1) return null;
+          return { v: +m[1], suffix: m[2] || "" };
+        }
+        /* Dakika sözü: buçuk/buçuğa, çeyrek/çeyreğe, otuz/otuza,
+           kırk beş/kırk beşe, on beş */
+        function minuteWordAt(i) {
+          var tok = tokens[i] || "";
+          if (/^bucu[kg][a-z]*$/.test(tok)) return { m: 30, len: 1 };
+          if (/^ceyre[kg][a-z]*$/.test(tok)) {
+            /* "çeyrek geçe" = :15; "gece" sözü de tüketilir */
+            return { m: 15, len: tokens[i + 1] === "gece" ? 2 : 1 };
+          }
+          if (/^otuz[a-z]*$/.test(tok)) return { m: 30, len: 1 };
+          if (tok === "kirk" && /^bes[a-z]*$/.test(tokens[i + 1] || "")) {
+            return { m: 45, len: 2 };
+          }
+          if (tok === "on" && /^bes[a-z]*$/.test(tokens[i + 1] || "")) {
+            return { m: 15, len: 2 };
+          }
+          return null;
+        }
+        /* i konumundaki saat çekirdeği. context: "keyword"
+           (saat/bitiş/başlangıç sözünden sonra), "modifier"
+           (sabah/akşam/gece/öğle sözünden sonra), "range"
+           (önceki saat "den/ile" ile açık kalmış) ya da "".
+           Bağlamsız yalın sayı ancak eki/bağlacı varsa ya da
+           dakika sözüyle geliyorsa saat sayılır; böylece tarih
+           günü ve "9 saat" gibi süreler saat sanılmaz. */
+        function timeCoreAt(i, context) {
+          var tok = tokens[i] || "";
+          var dottedTok = tok.match(/^(\d{1,2})[.:](\d{2})([a-z]*)$/);
+          if (dottedTok) {
+            if (+dottedTok[1] > 23 || +dottedTok[2] > 59) return null;
+            return { h: +dottedTok[1], m: +dottedTok[2], len: 1,
+              suffix: dottedTok[3] || "" };
+          }
+          var hour = digitHourValue(tok) || hourWordValue(tok);
+          var hourLen = 1;
+          /* İki sözcüklü saat: "on yediden" (17), "yirmi üçe" (23) */
+          if ((tok === "on" || tok === "yirmi") && tokens[i + 1]) {
+            var secondWord = hourWordValue(tokens[i + 1]);
+            if (secondWord && secondWord.v >= 1 && secondWord.v <= 9 &&
+                hour.v + secondWord.v <= 23) {
+              hour = { v: hour.v + secondWord.v, suffix: secondWord.suffix };
+              hourLen = 2;
+            }
+          }
+          if (!hour || hour.v > 23) return null;
+          var minute = minuteWordAt(i + hourLen);
+          if (minute) {
+            return { h: hour.v, m: minute.m, len: hourLen + minute.len,
+              suffix: hour.suffix };
+          }
+          /* "saat 7 30" gibi rakamla dakika */
+          var digitMinute = (tokens[i + hourLen] || "").match(/^(\d{2})$/);
+          if (digitMinute && +digitMinute[1] <= 59 &&
+              (context === "keyword" ||
+               CONNECTORS[tokens[i + hourLen + 1] || ""])) {
+            return { h: hour.v, m: +digitMinute[1], len: hourLen + 1,
+              suffix: hour.suffix };
+          }
+          if (context === "keyword" || context === "range") {
+            return { h: hour.v, m: 0, len: hourLen, suffix: hour.suffix };
+          }
+          /* "akşam 5" gibi niteleyiciyle yalın saat; tarih zaten
+             söylenmişse "Pile Akşam 17"deki 17 de başlangıçtır,
+             tarih söylenmemişse gün sayısı sanılmaması için
+             12'den büyük yalın sayı saat sayılmaz */
+          if (context === "modifier" && (hour.v <= 12 || out.date)) {
+            return { h: hour.v, m: 0, len: hourLen, suffix: hour.suffix };
+          }
+          if (hour.suffix) {
+            return { h: hour.v, m: 0, len: hourLen, suffix: hour.suffix };
+          }
+          if (CONNECTORS[tokens[i + hourLen] || ""]) {
+            return { h: hour.v, m: 0, len: hourLen, suffix: "" };
+          }
+          return null;
+        }
+        function applyModifier(h, modifier) {
+          if (modifier === "aksam" || modifier === "gece") {
+            if (h >= 1 && h <= 11) return h + 12;
+            if (h === 12) return 0;
+          } else if (modifier === "sabah") {
+            if (h === 12) return 0;
+          } else if (modifier === "ogle" || modifier === "oglen") {
+            if (h >= 1 && h <= 5) return h + 12;
+          } else if (modifier === "ogleden-sonra") {
+            if (h < 12) return h + 12;
+          }
+          return h;
+        }
+        /* Saat bulundu: işaretle, ardındaki bağlacı da tüket
+           ("07.30'a kadar" iki bağlaç). Bağlaç "den/ile" ise
+           aralık açık kalır, sıradaki saat bitiş olur. */
+        function addMention(from, core, role, modifier) {
+          var end = from + core.len;
+          var trailing = "";
+          var eaten = 0;
+          while (eaten < 2 && CONNECTORS[tokens[end] || ""]) {
+            if (!trailing) trailing = tokens[end];
+            end++; eaten++;
+          }
+          for (var k = from; k < end; k++) consumed[k] = true;
+          mentions.push({
+            time: pad(applyModifier(core.h, modifier)) + ":" + pad(core.m),
+            role: role || ""
+          });
+          return { next: end, rangeOpen: !!RANGE_OPENERS[trailing] };
+        }
+        var pendingRange = false;
+        var i = 0;
+        while (i < tokens.length) {
+          if (consumed[i]) { i++; continue; }
+          var tok = tokens[i];
+          /* "bitiş 07.30" / "başlangıç saati 17" / "saat 17'den
+             sabah 7 buçuğa" */
+          if (tok === "bitis" || tok === "bitisi" ||
+              tok === "baslangic" || tok === "baslangici" ||
+              tok === "saat") {
+            var role = (tok === "bitis" || tok === "bitisi") ? "end"
+              : (tok === "baslangic" || tok === "baslangici") ? "start" : "";
+            var j = i + 1;
+            if (tokens[j] === "saati") j++;
+            var kwModifier = "";
+            if (tokens[j] === "ogleden" && tokens[j + 1] === "sonra") {
+              kwModifier = "ogleden-sonra"; j += 2;
+            } else if (MODIFIERS[tokens[j] || ""]) {
+              kwModifier = tokens[j]; j++;
+            }
+            var kwCore = timeCoreAt(j, "keyword");
+            if (kwCore) {
+              for (var c1 = i; c1 < j; c1++) consumed[c1] = true;
+              var kwAdded = addMention(j, kwCore, role, kwModifier);
+              pendingRange = kwAdded.rangeOpen;
+              i = kwAdded.next;
+              continue;
+            }
+            i++;
+            continue;
+          }
+          /* "sabah 7 buçuğa" / "akşam 5'ten" */
+          var modifier = "";
+          var modLen = 0;
+          if (tok === "ogleden" && tokens[i + 1] === "sonra") {
+            modifier = "ogleden-sonra"; modLen = 2;
+          } else if (MODIFIERS[tok]) {
+            modifier = tok; modLen = 1;
+          }
+          if (modifier) {
+            var modCore = timeCoreAt(i + modLen,
+              pendingRange ? "range" : "modifier");
+            if (modCore) {
+              for (var c2 = i; c2 < i + modLen; c2++) consumed[c2] = true;
+              /* "Pile Akşam 17 den..." cümlesinde akşam görev
+                 adının parçasıdır; görev daha önce eklenmemişse
+                 adı "Pile"ye düşmesin diye sözcük başlıkta kalır
+                 (saat yine akşam diye çevrilir) */
+              if (i > 0 && (tokens[i - 1] === "pile" ||
+                            tokens[i - 1] === "liman")) {
+                consumed[i] = false;
+              }
+              var modAdded = addMention(i + modLen, modCore, "", modifier);
+              pendingRange = modAdded.rangeOpen;
+              i = modAdded.next;
+              continue;
+            }
+            i++;
+            continue;
+          }
+          /* "17 7 arası" yalın iki saat */
+          var bareA = digitHourValue(tok) || hourWordValue(tok);
+          var bareB = (tokens[i + 1] !== undefined)
+            ? (digitHourValue(tokens[i + 1]) || hourWordValue(tokens[i + 1]))
+            : null;
+          if (bareA && bareB && !bareA.suffix && !bareB.suffix &&
+              bareA.v <= 23 && bareB.v <= 23 &&
+              tokens[i + 2] === "arasi") {
+            var firstAdded = addMention(i,
+              { h: bareA.v, m: 0, len: 1, suffix: "" }, "", "");
+            var secondAdded = addMention(i + 1,
+              { h: bareB.v, m: 0, len: 1, suffix: "" }, "", "");
+            pendingRange = secondAdded.rangeOpen;
+            i = secondAdded.next;
+            continue;
+          }
+          var core = timeCoreAt(i, pendingRange ? "range" : "");
+          if (core) {
+            var added = addMention(i, core, "", "");
+            pendingRange = added.rangeOpen;
+            i = added.next;
+            continue;
+          }
+          i++;
+        }
+        /* Cümle yarım mı kaldı: bağlaçla bitiyorsa ya da
+           "bitiş" deyip saat söylenmediyse devamı beklenir */
+        var lastTok = tokens.length ? tokens[tokens.length - 1] : "";
+        var prevTok = tokens.length > 1 ? tokens[tokens.length - 2] : "";
+        /* "9 saat" süre bildirimidir, yarım cümle değildir */
+        var saatIsDuration = lastTok === "saat" &&
+          (!!digitHourValue(prevTok) || !!hourWordValue(prevTok));
+        if (pendingRange ||
+            (["den", "dan", "ten", "tan", "ile", "saat", "bitis",
+              "bitisi", "baslangic", "baslangici"].indexOf(lastTok) !== -1 &&
+             !saatIsDuration)) {
+          out.incomplete = true;
+        }
+        /* Rolleri dağıt: açıkça söylenen başlangıç/bitiş kendi
+           yerine, kalanlar sırayla başlangıç sonra bitiş olur */
+        var unassigned = [];
+        mentions.forEach(function (mention) {
+          if (mention.role === "start" && !out.start) {
+            out.start = mention.time; out.startExplicit = true;
+          } else if (mention.role === "end" && !out.end) {
+            out.end = mention.time; out.endExplicit = true;
+          } else {
+            unassigned.push(mention.time);
+          }
+        });
+        unassigned.forEach(function (time) {
+          if (!out.start) out.start = time;
+          else if (!out.end) out.end = time;
+        });
+        out.times = [out.start, out.end].filter(function (t) { return !!t; });
+        out.score += mentions.length * 2 + (out.end ? 1 : 0);
+        rest = tokens.filter(function (t, idx) { return !consumed[idx]; })
+          .join(" ");
+
+        /* Maç gündüz/gece (saat sözleri tüketilmeden önceki hâl:
+           "gece maçı"ndaki gece saat niteleyicisi sanılmasın) */
+        if (/\bgunduz\b/.test(restBeforeTimes) && /\bmac/.test(restBeforeTimes)) out.period = "gunduz";
+        else if (/\bgece\b/.test(restBeforeTimes) && /\bmac/.test(restBeforeTimes)) out.period = "gece";
+        /* Görev adı: önce önceden eklenen görevlerden en uzun
+           eşleşme. Eşleşme saatler tüketilmeden önceki metinde
+           aranır; "Pile Akşam 17 den..." cümlesinde akşam saat
+           niteleyicisi olarak tüketilse de görev adı bulunur. */
         var profiles = wizardProfilesCache || dutyProfiles();
         var bestTitle = "";
         profiles.forEach(function (p) {
           var k = norm(p.title).trim();
-          if (k && rest.indexOf(k) !== -1 && k.length > norm(bestTitle).length) {
+          if (k && restBeforeTimes.indexOf(k) !== -1 &&
+              k.length > norm(bestTitle).length) {
             bestTitle = p.title;
           }
         });
@@ -11416,10 +11938,15 @@
         } else {
           /* Kalan sözler görev adı sayılır (dolgu sözleri atılır) */
           var filler = { "gorev": 1, "gorevi": 1, "ekle": 1, "saat": 1,
-            "tarih": 1, "tarihi": 1, "baslangic": 1, "bitis": 1,
-            "gunduz": 1, "gece": 1, "mac": 1, "maci": 1 };
+            "saati": 1, "tarih": 1, "tarihi": 1, "baslangic": 1,
+            "baslangici": 1, "bitis": 1, "bitisi": 1, "gunduz": 1,
+            "gece": 1, "mac": 1, "maci": 1, "den": 1, "dan": 1,
+            "ten": 1, "tan": 1, "ile": 1, "arasi": 1, "kadar": 1,
+            "a": 1, "e": 1, "ye": 1, "ya": 1, "de": 1, "da": 1,
+            "te": 1, "ta": 1, "sonra": 1 };
           var words = rest.trim().split(/\s+/).filter(function (w) {
-            return w && !filler[w] && !/^\d+$/.test(w);
+            return w && !filler[w] && !/^\d+$/.test(w) &&
+              !/^\d{1,2}[.:]\d{2}[a-z]*$/.test(w);
           });
           if (words.length && words.join(" ").length >= 2) {
             /* Yazımı koru: duyulan sözlerin aslı (örn. "Pile Akşam") */
@@ -11429,8 +11956,8 @@
               .trim().split(/\s+/);
             var kept = [];
             if (rawWords.length === normWords.length) {
-              normWords.forEach(function (w, i) {
-                if (words.indexOf(w) !== -1) kept.push(rawWords[i]);
+              normWords.forEach(function (w, idx) {
+                if (words.indexOf(w) !== -1) kept.push(rawWords[idx]);
               });
             }
             out.title = kept.length
@@ -11442,7 +11969,7 @@
                 }).join(" ");
             if (out.period) out.title = "Maç";
             out.score += 1;
-          } else if (out.period || /\bmac/.test(rest)) {
+          } else if (out.period || /\bmac/.test(restBeforeTimes)) {
             out.title = "Maç"; out.score += 2;
           }
         }
@@ -11461,10 +11988,21 @@
           dateEl.value = parsed.date;
           endDateEl.value = addDaysStr(parsed.date, offset);
         }
+        /* Görev adı tekrarlanan düzenden saat doldurduysa bu
+           bitiş "kendiliğinden dolmuş" sayılır; başlangıç sesle
+           değişirse bitiş bilinen süreyle kayar */
+        var endFromProfile = false;
         if (parsed.title) {
           var known = profileForTitle(parsed.title);
-          if (known) applyDutyProfile(known.title);
-          else {
+          if (known) {
+            var endBeforeProfile = endEl.value;
+            applyDutyProfile(known.title);
+            if (endEl.value &&
+                (endEl.value !== endBeforeProfile ||
+                 (known.end && endEl.value === known.end))) {
+              endFromProfile = true;
+            }
+          } else {
             dutyWheelSelectedTitle = "";
             dutyWheelPending = false;
             titleEl.value = parsed.title;
@@ -11475,29 +12013,86 @@
         }
         if (parsed.period) formMatchPeriod = parsed.period;
         var isMatch = isMatchDuty(titleEl.value);
-        if (isMatch && parsed.times.length) {
-          /* Maçta söylenen ilk saat başlangıçtır; bitiş sabit
-             süreyle kendiliğinden hesaplanır. Gündüz/Gece
-             söylenmediyse başlangıç saatinden önerilir. */
-          startEl.value = parsed.times[0];
-          if (!parsed.period) formMatchPeriod = suggestMatchPeriod(startEl.value);
-          wizardEndLater = false;
-          formPreservedHours = null;
-        } else if (!isMatch && parsed.times.length) {
-          if (parsed.times.length >= 2) {
-            startEl.value = parsed.times[0];
-            endEl.value = parsed.times[1];
-          } else if (wizardStep === 2 && startEl.value && !endEl.value) {
-            endEl.value = parsed.times[0];
-          } else {
-            startEl.value = parsed.times[0];
+        var endAutoFilled = false;
+        if (isMatch) {
+          /* Maçta söylenen başlangıçtır; bitiş sabit süreyle
+             kendiliğinden hesaplanır. Gündüz/Gece söylenmediyse
+             başlangıç saatinden önerilir. */
+          if (parsed.start) {
+            startEl.value = parsed.start;
+            if (!parsed.period) formMatchPeriod = suggestMatchPeriod(startEl.value);
+            wizardEndLater = false;
+            formPreservedHours = null;
+            autoEndSig = ""; autoEndHours = null;
           }
+        } else if (parsed.start && parsed.end) {
+          startEl.value = parsed.start;
+          endEl.value = parsed.end;
           wizardEndLater = false;
           formPreservedHours = null;
+          autoEndSig = ""; autoEndHours = null;
+        } else if (parsed.end) {
+          /* Yalnızca bitiş söylendi ("bitiş 7 buçuk"): başlangıç
+             formda neyse o kalır, yoksa adımda sorulur */
+          endEl.value = parsed.end;
+          wizardEndLater = false;
+          formPreservedHours = null;
+          autoEndSig = ""; autoEndHours = null;
+        } else if (parsed.start) {
+          if (!parsed.startExplicit && !parsed.title && !parsed.date &&
+              wizardStep === 2 && startEl.value && !endEl.value) {
+            /* Adım adım konuşmada başlangıç zaten yazılıysa tek
+               söylenen saat bitiştir ("17 den" sonrası "7 buçuğa") */
+            endEl.value = parsed.start;
+            wizardEndLater = false;
+            formPreservedHours = null;
+            autoEndSig = ""; autoEndHours = null;
+          } else {
+            startEl.value = parsed.start;
+            formPreservedHours = null;
+          }
         }
+        /* Bitiş söylenmediyse bilinen süreyle doldurulur
+           (Pile Akşam 14,5, Maraş 9, Liman Sabah 8, Liman Gece 7,
+           Pile Gündüz 9 saat; ya da tekrarlanan düzenin süresi).
+           Elle yazılmış bitişe dokunulmaz; cümle yarım kaldıysa
+           ("17 den" deyip durduysa) doldurulmaz, devamı beklenir;
+           "Bitiş sonra girilecek" seçildiyse de doldurulmaz. */
+        if (!isMatch && !parsed.end && !parsed.incomplete &&
+            !wizardEndLater && startEl.value && dateEl.value) {
+          var endIsAuto = !!endEl.value &&
+            (endEl.value + "|" + endDateEl.value) === autoEndSig;
+          if (!endEl.value || endIsAuto || endFromProfile) {
+            var voiceProfile = profileForTitle(titleEl.value);
+            var fillHours = knownDutyHours(titleEl.value, dateEl.value) ||
+              (voiceProfile && voiceProfile.patternHours) || null;
+            var voiceStartMin = timeToMinutes(startEl.value);
+            if (fillHours && voiceStartMin !== null) {
+              var fillTotal = voiceStartMin + Math.round(fillHours * 60);
+              var fillOffset = Math.floor(fillTotal / 1440);
+              var fillEndMin = fillTotal - fillOffset * 1440;
+              endEl.value = pad(Math.floor(fillEndMin / 60)) + ":" +
+                pad(fillEndMin % 60);
+              endDateEl.value = addDaysStr(dateEl.value, fillOffset);
+              autoEndSig = endEl.value + "|" + endDateEl.value;
+              autoEndHours = fillHours;
+              wizardEndLater = false;
+              formPreservedHours = null;
+              endAutoFilled = true;
+            }
+          }
+        }
+        /* Bitiş tarihi: açıkça "ertesi gün/aynı gün" dendiysa o;
+           bitiş bu cümlede söylendiyse bitiş başlangıçtan küçük
+           ya da eşitse ertesi gün, büyükse aynı gün; yalnızca
+           başlangıç söylendiyse eski bitiş tarihine dokunulmaz,
+           yalnızca gece yarısını aşma düzeltilir */
         if (!isMatch && dateEl.value && startEl.value && endEl.value) {
           if (parsed.endOffset !== null) {
             endDateEl.value = addDaysStr(dateEl.value, parsed.endOffset);
+          } else if (parsed.end) {
+            endDateEl.value = addDaysStr(dateEl.value,
+              endEl.value <= startEl.value ? 1 : 0);
           } else if (endEl.value <= startEl.value &&
                      (!endDateEl.value || endDateEl.value === dateEl.value)) {
             endDateEl.value = addDaysStr(dateEl.value, 1);
@@ -11506,18 +12101,35 @@
           }
         }
         refreshHoursField();
-        /* Uygun adıma git: eksik varsa oraya, tamamsa özete.
-           Özet adımında dinleme kendiliğinden durur; eksik
-           varsa dinleme sürer, kullanıcı devamını söyleyebilir
+        /* Uygun adıma git: görev eksikse 1, tarih/başlangıç
+           eksikse ya da bitiş ne söylenmiş ne bilinen süreyle
+           dolmuşsa 2 (dinleme sürer, bitiş söylenebilir),
+           tamamsa özet. Özet adımında dinleme kendiliğinden
+           durur; eksik varsa kullanıcı devamını söyleyebilir
            ya da dokunarak ilerleyebilir. */
         var v = wizardFormValues();
         var target;
         if (!v.title) target = 1;
+        else if (parsed.incomplete) target = 2;
         else if (!v.date || (!v.start && formPreservedHours === null)) target = 2;
+        else if (!isMatch && !v.end && dutyKind(v.title) === "normal" &&
+                 !wizardEndLater && formPreservedHours === null) target = 2;
         else target = 3;
         if (target === 3) {
+          voiceStatus("Duydum: “" + rawText.trim() + "” — " +
+            (endAutoFilled && parsed.start
+              ? "bitiş bilinen süreyle dolduruldu; farklıysa “bitiş …” söyle ya da Geri ile düzelt. Doğruysa “kaydet” de."
+              : "özeti kontrol et; doğruysa “kaydet” de ya da Kaydet'e dokun, yanlışsa “geri” de."));
+        } else if (parsed.incomplete) {
           voiceStatus("Duydum: “" + rawText.trim() +
-            "” — özeti kontrol edip Kaydet'e dokun; yanlışsa Geri ile düzelt.");
+            "” — devamını söyle, bitiş saatini de söyle.");
+        } else if (v.title && v.start && !v.end &&
+                   dutyKind(v.title) === "normal" && !wizardEndLater) {
+          voiceStatus("Duydum: “" + rawText.trim() +
+            "” — bitiş saatini söyle (örn. “bitiş 7 buçuk”) ya da dokunarak devam et.");
+        } else if (v.title && !v.start && v.end) {
+          voiceStatus("Duydum: “" + rawText.trim() +
+            "” — başlangıç saatini de söyle.");
         } else if (voiceWanted) {
           voiceStatus("Duydum: “" + rawText.trim() +
             "” — devamını söyleyebilirsin ya da dokunarak ilerleyebilirsin.");
@@ -11529,6 +12141,1265 @@
         wizardGoStep(target);
         voiceApplying = false;
         return target;
+      }
+      /* ---------- Tam sesli denetim ----------
+         Görev Ekle sayfasında yazan her düğme ve alan sesle de
+         çalışır: Temizle, İleri, Geri, Geri al, Kaydet, Tamam,
+         Vazgeç/Kapat, Yeni görev yaz, Bugün/Yarın, Aynı gün/
+         Ertesi gün/+1 gün, Bitiş sonra girilecek, Gündüz/Gece
+         Maçı, adım düğmeleri (Görev, Tarih ve Saat, Özet),
+         Başlangıç/Bitiş Tarihi ve Saati, Sabit Ödeme ve kayıtlı
+         görev adları. Komut tek başına da, tek cümlede alanlarla
+         birlikte de verilebilir ("kapalı maraş yarın başlangıç 8
+         bitiş 17 kaydet"). Kelime yarım anlaşılırsa en yakın
+         eşleşme tahmin edilir; güven düşükse ekranda "Bunu mu
+         demek istedin?" çıkar, Evet/Hayır düğmelerinin yanında
+         sözlü "evet"/"hayır" da anlaşılır. Güven yüksekse
+         (tam söylenen komut/görev) doğrudan çalışır. */
+      var voicePending = null; /* onay bekleyen tahmin */
+      var voiceExpect = ""; /* sorulan alan: title/startDate/endDate/startTime/endTime/fixedPay */
+      var VOICE_KNOWN_DUTIES = ["Kapalı Maraş", "Maraş", "Pile Akşam",
+        "Pile Gece", "Pile Gündüz", "Liman Sabah", "Liman Gece", "Maç",
+        "Gündüz Maçı", "Gece Maçı", "Seçim", "İhraç", "Denetleme",
+        "Huzur Operasyonu", "Alarm"];
+      function voiceRawTokens(raw) {
+        return String(raw || "").trim().split(/\s+/).filter(function (t) { return !!t; });
+      }
+      function voiceTokenNorm(tok) {
+        return norm(tok).replace(/[^a-z0-9.:/+]/g, "");
+      }
+      function voiceNormTokens(raw) {
+        return voiceRawTokens(raw).map(voiceTokenNorm);
+      }
+      function voiceNormText(raw) {
+        return voiceNormTokens(raw).filter(function (t) { return !!t; }).join(" ");
+      }
+      function voiceFeedback(raw, msg) {
+        voiceStatus("Duydum: “" + String(raw || "").trim() + "” — " + msg);
+      }
+      function hideVoiceSuggestion() {
+        voicePending = null;
+        var box = document.getElementById("voiceSuggest");
+        if (box) box.hidden = true;
+      }
+      function showVoiceSuggestion(label, run, alternatives, raw, onNo) {
+        voicePending = { label: label, run: run,
+          alternatives: alternatives || [], raw: raw || "", onNo: onNo || null };
+        var box = document.getElementById("voiceSuggest");
+        var text = document.getElementById("voiceSuggestText");
+        if (text) {
+          text.textContent = "Bunu mu demek istedin: “" + label +
+            "”? Sözlü “evet” ya da “hayır” de, istersen düğmelere dokun.";
+        }
+        if (box) box.hidden = false;
+        voiceStatus("Duydum: “" + String(raw || "").trim() +
+          "” — emin olamadım, tahminimi onaylar mısın?");
+      }
+      function resolveVoiceSuggestion(yes) {
+        if (!voicePending) return false;
+        var pending = voicePending;
+        if (yes) {
+          hideVoiceSuggestion();
+          pending.run();
+          return true;
+        }
+        var alts = pending.alternatives.slice();
+        var onNo = pending.onNo;
+        hideVoiceSuggestion();
+        if (alts.length) {
+          var next = alts.shift();
+          showVoiceSuggestion(next.label, next.run, alts, pending.raw, onNo);
+        } else if (onNo) {
+          onNo();
+        } else {
+          voiceStatus("Anlaşıldı, “" + pending.label +
+            "” yapmadım. Tekrar söyleyebilirsin; dinliyorum.");
+        }
+        return true;
+      }
+      (function wireVoiceSuggest() {
+        var yesBtn = document.getElementById("voiceSuggestYesBtn");
+        var noBtn = document.getElementById("voiceSuggestNoBtn");
+        if (yesBtn) yesBtn.addEventListener("click", function () {
+          resolveVoiceSuggestion(true);
+        });
+        if (noBtn) noBtn.addEventListener("click", function () {
+          resolveVoiceSuggestion(false);
+        });
+      })();
+      function voiceIsYes(normText) {
+        return ["evet", "tamam", "dogru", "aynen", "oyle", "onayliyorum",
+          "onayla", "olur", "tabii", "tabi"].indexOf(normText) !== -1;
+      }
+      function voiceIsNo(normText) {
+        return ["hayir", "yok", "degil", "yanlis", "olmaz",
+          "istemiyorum"].indexOf(normText) !== -1;
+      }
+      function voiceEditDistance(a, b) {
+        var m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        var prev = [], cur = [], i, j;
+        for (j = 0; j <= n; j++) prev[j] = j;
+        for (i = 1; i <= m; i++) {
+          cur[0] = i;
+          for (j = 1; j <= n; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+              prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+          }
+          var tmp = prev; prev = cur; cur = tmp;
+        }
+        return prev[n];
+      }
+      /* Yarım/yanlış duyulan sözün adaya yakınlığı (0-1):
+         tam eşleşme 1, yarım kelime ("temiz", "kapalı mar")
+         yüksek ama onay isteyen aralıkta, tek sözcüğü söylenen
+         çok sözcüklü görev ("pile") daha düşük. */
+      function voicePhraseScore(utter, phrase) {
+        if (!utter || !phrase) return 0;
+        if (utter === phrase) return 1;
+        var ut = utter.split(" "), pt = phrase.split(" ");
+        if (phrase.indexOf(utter) === 0 && utter.length >= 3) return 0.82;
+        if (ut.length <= pt.length && utter.length >= 4) {
+          var prefixOk = true;
+          for (var i = 0; i < ut.length; i++) {
+            if (pt[i].indexOf(ut[i]) !== 0) { prefixOk = false; break; }
+          }
+          if (prefixOk) return 0.8 - (pt.length - ut.length) * 0.04;
+        }
+        if (utter.length >= 3 && ut.every(function (t) {
+          return pt.indexOf(t) !== -1;
+        })) return 0.68;
+        var ratio = 1 - voiceEditDistance(utter, phrase) /
+          Math.max(utter.length, phrase.length);
+        if (ratio >= 0.72) return ratio * 0.9;
+        if (ut.length === pt.length && ut.length > 1) {
+          var sum = 0;
+          for (var k = 0; k < ut.length; k++) {
+            sum += 1 - voiceEditDistance(ut[k], pt[k]) /
+              Math.max(ut[k].length, pt[k].length);
+          }
+          var avg = sum / ut.length;
+          if (avg >= 0.75) return avg * 0.88;
+        }
+        return 0;
+      }
+      /* Görev adının geçtiği sözcükler komut sanılmaz:
+         "İleri Karakol kaydet" cümlesinde ileri görev adıdır */
+      function voiceMaskedTokens(normTokens) {
+        var masked = normTokens.map(function () { return false; });
+        var phrases = [];
+        (wizardProfilesCache || dutyProfiles()).forEach(function (p) {
+          phrases.push(norm(p.title).trim());
+        });
+        VOICE_KNOWN_DUTIES.forEach(function (t) { phrases.push(norm(t)); });
+        phrases.sort(function (a, b) { return b.length - a.length; });
+        phrases.forEach(function (phrase) {
+          var pt = phrase.split(" ");
+          for (var i = 0; i + pt.length <= normTokens.length; i++) {
+            var ok = true;
+            for (var j = 0; j < pt.length; j++) {
+              if (normTokens[i + j] !== pt[j]) { ok = false; break; }
+            }
+            if (ok) {
+              for (var k = 0; k < pt.length; k++) masked[i + k] = true;
+            }
+          }
+        });
+        return masked;
+      }
+      function voiceFindPhrase(normTokens, phrase, masked) {
+        var pt = phrase.split(" ");
+        for (var i = 0; i + pt.length <= normTokens.length; i++) {
+          var ok = true;
+          for (var j = 0; j < pt.length; j++) {
+            if (normTokens[i + j] !== pt[j] || (masked && masked[i + j])) {
+              ok = false; break;
+            }
+          }
+          if (ok) return { start: i, end: i + pt.length };
+        }
+        return null;
+      }
+      function voiceRemoveTokens(raw, ranges) {
+        var toks = voiceRawTokens(raw);
+        var drop = {};
+        (ranges || []).forEach(function (r) {
+          for (var i = r.start; i < r.end; i++) drop[i] = true;
+        });
+        return toks.filter(function (t, i) { return !drop[i]; }).join(" ");
+      }
+      function voiceStepLabel(step) {
+        return step === 1 ? "Görev" : step === 2 ? "Tarih ve Saat" : "Özet";
+      }
+      function voiceDoClear(raw) {
+        voiceExpect = "";
+        document.getElementById("clearDutyBtn").click();
+        voiceFeedback(raw, "Temizlendi. Görev adını söyleyebilirsin.");
+      }
+      function voiceDoNext(raw) {
+        if (wizardStep >= 3) {
+          voiceFeedback(raw, "Özet adımındasın; doğruysa “kaydet” de, yanlışsa “geri” de.");
+          return;
+        }
+        var before = wizardStep;
+        wizardPrimaryAction();
+        var msgEl = document.getElementById("addMsg");
+        var warn = msgEl && msgEl.textContent ? msgEl.textContent : "";
+        if (wizardStep !== before) {
+          voiceFeedback(raw, "İleri: " + voiceStepLabel(wizardStep) + " adımındasın." +
+            (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+        } else {
+          voiceFeedback(raw, warn || "Eksik bilgi var; söyleyerek ya da dokunarak tamamla.");
+        }
+      }
+      function voiceDoBack(raw) {
+        if (wizardStep > 1) {
+          wizardGoStep(wizardStep - 1);
+          voiceFeedback(raw, "Geri: " + voiceStepLabel(wizardStep) + " adımındasın.");
+        } else {
+          voiceFeedback(raw, "Zaten ilk adımdasın (Görev).");
+        }
+      }
+      function voiceDoSave(raw) {
+        voiceExpect = "";
+        wizardSaveAction();
+        var sheet = document.getElementById("templateSheet");
+        if (sheet && sheet.hidden) return; /* Eklendi kartı geri bildirimi verir */
+        var warnBox = document.getElementById("wizardWarn");
+        if (warnBox && !warnBox.hidden) {
+          var warnText = document.getElementById("wizardWarnText");
+          voiceFeedback(raw, (warnText && warnText.textContent
+            ? warnText.textContent + " " : "") +
+            "Evet dersen kaydederim, hayır dersen özetde kalırız.");
+          return;
+        }
+        var msgEl = document.getElementById("addMsg");
+        voiceFeedback(raw, (msgEl && msgEl.textContent) ||
+          "Kaydedilemedi; eksik alanı söyleyerek tamamla.");
+      }
+      function voiceDoEvet(raw) {
+        var warnBox = document.getElementById("wizardWarn");
+        if (warnBox && !warnBox.hidden) {
+          document.getElementById("wizardWarnConfirmBtn").click();
+          return;
+        }
+        if (wizardStep >= 3) { voiceDoSave(raw); return; }
+        voiceDoNext(raw);
+      }
+      function voiceDoHayir(raw) {
+        var warnBox = document.getElementById("wizardWarn");
+        if (warnBox && !warnBox.hidden) {
+          warnBox.hidden = true;
+          voiceFeedback(raw, "Kaydetmedim; özetdeyiz. Neyi düzeltmemi istersin? Örn. “bitiş 18”.");
+          return;
+        }
+        voiceFeedback(raw, "Tamam, bir şey değiştirmedim. Neyi düzeltmemi istersin?");
+      }
+      function voiceDoTamam(raw) {
+        var picker = document.getElementById("timePicker");
+        if (picker && !picker.hidden) {
+          document.getElementById("tpOkBtn").click();
+          voiceFeedback(raw, "Saat seçildi.");
+          return;
+        }
+        voiceDoEvet(raw);
+      }
+      function voiceDoUndo(raw) {
+        var btn = document.getElementById("undoAddBtn");
+        if (btn && !btn.hidden) {
+          btn.click();
+          voiceFeedback(raw, "Son eklenen görev geri alındı.");
+        } else {
+          voiceFeedback(raw, "Geri alınacak ekleme yok.");
+        }
+      }
+      function voiceGoStepCommand(n, raw) {
+        if (n === wizardStep) {
+          voiceFeedback(raw, "Zaten " + voiceStepLabel(n) + " adımındasın.");
+          return;
+        }
+        if (n < wizardStep) {
+          wizardGoStep(n);
+        } else if (wizardStep === 1 && dutyWheelConsumeSelection()) {
+          voiceFeedback(raw, voiceStepLabel(wizardStep) + " adımındasın." +
+            (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+          return;
+        } else if (wizardValidate(wizardStep)) {
+          wizardGoStep(n);
+        } else {
+          var msgEl = document.getElementById("addMsg");
+          voiceFeedback(raw, (msgEl && msgEl.textContent) ||
+            "Önce bu adımı tamamla.");
+          return;
+        }
+        voiceFeedback(raw, voiceStepLabel(wizardStep) + " adımındasın." +
+          (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+      }
+      function voiceOpenNewDuty(raw) {
+        document.getElementById("newDutyBtn").click();
+        /* Sesle açıldıysa klavye ekranı kaplamasın */
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+        wizardGoStep(1);
+        voiceExpect = "title";
+        voiceFeedback(raw, "Yeni görev alanı açıldı; görevin adını söyle.");
+      }
+      function voiceExpectField(kind, raw) {
+        if (kind === "fixedPay") {
+          var wrap = document.getElementById("fixedPayWrap");
+          if (!wrap || wrap.hidden) {
+            voiceFeedback(raw, "Sabit ödeme yalnızca Seçim/İhraç görevinde olur; önce o görevi seç.");
+            return;
+          }
+        }
+        wizardGoStep(2);
+        voiceExpect = kind;
+        var prompts = {
+          startDate: "Başlangıç tarihini söyle (örn. “20 Aralık”, “yarın” ya da “pazartesi”).",
+          endDate: "Bitiş tarihini söyle (örn. “21 Aralık” ya da “ertesi gün”).",
+          startTime: "Başlangıç saatini söyle (örn. “8” ya da “17.30”).",
+          endTime: "Bitiş saatini söyle (örn. “17” ya da “7 buçuk”).",
+          fixedPay: "Sabit ödeme tutarını söyle (örn. “beş bin lira”)."
+        };
+        voiceFeedback(raw, prompts[kind] || "Söyle, dinliyorum.");
+      }
+      function voiceSetQuickDate(offset, raw) {
+        document.getElementById(offset ? "quickTomorrowBtn" : "quickTodayBtn").click();
+        refreshHoursField();
+        var date = document.getElementById("dutyDate").value;
+        voiceFeedback(raw, "Başlangıç tarihi " + dutyLongDateText(date) + " oldu.");
+      }
+      function voiceSetEndOffset(offset, raw) {
+        var v = wizardFormValues();
+        if (!v.date) {
+          voiceFeedback(raw, "Önce başlangıç tarihini söyle.");
+          return;
+        }
+        if (offset === 0) document.getElementById("endSameDayBtn").click();
+        else if (offset === 1) document.getElementById("endNextDayBtn").click();
+        else document.getElementById("endPlusDayBtn").click();
+        refreshHoursField();
+        var endDate = document.getElementById("dutyEndDate").value;
+        var off = dayDiffStr(v.date, endDate);
+        voiceFeedback(raw, "Bitiş " + dutyLongDateText(endDate) +
+          (off === 1 ? " (ertesi gün)" : off > 1 ? " (+" + off + " gün)" : " (aynı gün)") +
+          " oldu.");
+      }
+      function voiceSetEndLater(raw) {
+        if (!wizardEndLater || document.getElementById("dutyEnd").value) {
+          document.getElementById("endLaterBtn").click();
+        }
+        refreshHoursField();
+        voiceFeedback(raw, "Bitiş sonra girilecek diye işaretlendi.");
+      }
+      function voiceSetPeriod(period, raw) {
+        var title = document.getElementById("dutyTitle").value.trim();
+        if (!title || isMatchDuty(title)) {
+          applyVoiceResult(period === "gece" ? "gece maçı" : "gündüz maçı");
+          voiceFeedback(raw, (period === "gece" ? "Gece Maçı" : "Gündüz Maçı") +
+            " seçildi." + (wizardStep === 3 ? " Doğruysa “kaydet” de."
+              : " Başlangıç saatini söyle."));
+        } else {
+          voiceFeedback(raw, "Gündüz/Gece Maçı yalnızca Maç görevinde seçilir.");
+        }
+      }
+      function voiceHelp(raw) {
+        voiceFeedback(raw, "Şunları söyleyebilirsin: görev adı, “bugün/yarın/20 Aralık”, " +
+          "“başlangıç 8, bitiş 17”, “aynı gün/ertesi gün”, “yeni görev”, " +
+          "“temizle”, “ileri”, “geri”, “kaydet”, “tamam”, “kapat”, “evet/hayır”.");
+      }
+      /* Sabit ödeme tutarı: "beş bin lira", "2.500 TL" */
+      function voiceWordAmount(tokens, from) {
+        var ones = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6,
+          yedi: 7, sekiz: 8, dokuz: 9 };
+        var tens = { on: 10, yirmi: 20, otuz: 30, kirk: 40, elli: 50,
+          altmis: 60, yetmis: 70, seksen: 80, doksan: 90 };
+        var total = 0, current = 0, i = from, used = 0;
+        while (i < tokens.length) {
+          var t = tokens[i];
+          if (ones[t] !== undefined) current += ones[t];
+          else if (tens[t] !== undefined) current += tens[t];
+          else if (t === "yuz") current = (current || 1) * 100;
+          else if (t === "bin") { total += (current || 1) * 1000; current = 0; }
+          else if (t === "milyon") { total += (current || 1) * 1000000; current = 0; }
+          else break;
+          i++; used++;
+        }
+        var value = total + current;
+        return used && value > 0 ? { value: value, end: i } : null;
+      }
+      function voiceExtractFixedPay(raw) {
+        var toks = voiceNormTokens(raw);
+        var i, m;
+        for (i = 0; i < toks.length; i++) {
+          var kwLen = 0;
+          if (toks[i] === "sabit" && toks[i + 1] === "odeme") kwLen = 2;
+          else if (["odeme", "ucret", "ucreti", "tutar", "tutari"].indexOf(toks[i]) !== -1) kwLen = 1;
+          if (kwLen) {
+            var j = i + kwLen;
+            if (/^\d/.test(toks[j] || "")) {
+              m = (toks[j] || "").match(/^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?$/);
+              if (m) {
+                var v = parseFloat(m[1].replace(/\./g, "") +
+                  (m[2] ? "." + m[2] : ""));
+                var end = j + 1;
+                if (["lira", "tl"].indexOf(toks[end]) !== -1) end++;
+                return { value: v, rest: voiceRemoveTokens(raw, [{ start: i, end: end }]) };
+              }
+            }
+            var wa = voiceWordAmount(toks, j);
+            if (wa) {
+              var end2 = wa.end;
+              if (["lira", "tl"].indexOf(toks[end2]) !== -1) end2++;
+              return { value: wa.value, rest: voiceRemoveTokens(raw, [{ start: i, end: end2 }]) };
+            }
+          }
+          if (["lira", "tl"].indexOf(toks[i]) !== -1 && i > 0) {
+            if (/^\d/.test(toks[i - 1])) {
+              m = toks[i - 1].match(/^(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?$/);
+              if (m) {
+                return { value: parseFloat(m[1].replace(/\./g, "") +
+                    (m[2] ? "." + m[2] : "")),
+                  rest: voiceRemoveTokens(raw, [{ start: i - 1, end: i + 1 }]) };
+              }
+            }
+            for (var s = Math.max(0, i - 5); s < i; s++) {
+              var wa2 = voiceWordAmount(toks, s);
+              if (wa2 && wa2.end === i) {
+                return { value: wa2.value,
+                  rest: voiceRemoveTokens(raw, [{ start: s, end: i + 1 }]) };
+              }
+            }
+          }
+        }
+        return null;
+      }
+      function voiceApplyFixedPay(value, raw) {
+        var el = document.getElementById("dutyFixedPay");
+        if (salaryState.hide) {
+          el.dataset.fixedPayDraft = fmtSalaryInput(value);
+          el.value = "*****";
+          delete el.dataset.maskedFixedPay;
+          return "sabit ödeme yazıldı";
+        }
+        el.value = fmtSalaryInput(value);
+        delete el.dataset.fixedPayDraft;
+        delete el.dataset.maskedFixedPay;
+        return "sabit ödeme " + fmtSalaryInput(value) + " TL yazıldı";
+      }
+      /* "bitiş tarihi 22 Aralık" / "bitiş 21 Aralık": bitiş tarihi
+         başlangıçtan ayrı söylenir */
+      function voiceExtractEndDate(raw) {
+        var toks = voiceNormTokens(raw);
+        var months = VOICE_MONTHS.join("|");
+        var dateStart = new RegExp("^(bugun|yarin|obur|\\d{1,2}|" +
+          VOICE_DAYS.join("|") + ")$");
+        for (var i = 0; i < toks.length; i++) {
+          if (toks[i] !== "bitis") continue;
+          var segStart = -1;
+          if (toks[i + 1] === "tarihi" || toks[i + 1] === "tarih") segStart = i;
+          else if (dateStart.test(toks[i + 1] || "") &&
+              !/^\d{1,2}[.:]\d{2}$/.test(toks[i + 1] || "") &&
+              !(new RegExp("^\\d{1,2}$").test(toks[i + 1] || "") &&
+                !(new RegExp("^(" + months + ")$").test(toks[i + 2] || "")))) {
+            segStart = i;
+          }
+          if (segStart === -1) continue;
+          var end = segStart + 1;
+          while (end < toks.length &&
+              ["baslangic", "kaydet", "ileri", "temizle", "kapat",
+               "tamam", "bitis"].indexOf(toks[end]) === -1) end++;
+          var segment = toks.slice(segStart, end).join(" ");
+          var parsed = parseVoiceText(segment);
+          if (parsed.date || parsed.endOffset !== null) {
+            return { date: parsed.date, offset: parsed.endOffset,
+              rest: voiceRemoveTokens(raw, [{ start: segStart, end: end }]) };
+          }
+        }
+        return null;
+      }
+      function voicePureDuty(fieldRaw) {
+        var toks = voiceNormTokens(fieldRaw).filter(function (t) {
+          return ["gorev", "gorevi", "gorevine", "sec", "seciyorum",
+            "lutfen"].indexOf(t) === -1;
+        });
+        var joined = toks.join(" ");
+        if (!joined) return null;
+        var profiles = wizardProfilesCache || dutyProfiles();
+        for (var i = 0; i < profiles.length; i++) {
+          if (norm(profiles[i].title).trim() === joined) {
+            return { title: profiles[i].title, profile: profiles[i] };
+          }
+        }
+        for (var k = 0; k < VOICE_KNOWN_DUTIES.length; k++) {
+          if (norm(VOICE_KNOWN_DUTIES[k]) === joined) {
+            return { title: VOICE_KNOWN_DUTIES[k], profile: null };
+          }
+        }
+        return null;
+      }
+      function voiceFormSummaryText() {
+        var v = wizardFormValues();
+        var parts = [];
+        if (v.title) parts.push(v.title + " seçildi");
+        if (v.date) parts.push("başlangıç tarihi " + dutyLongDateText(v.date));
+        if (v.start) {
+          parts.push("başlangıç " + v.start.replace(":", ".") +
+            (v.end ? ", bitiş " + v.end.replace(":", ".") +
+              (v.endDate && v.date && v.endDate !== v.date
+                ? (dayDiffStr(v.date, v.endDate) === 1
+                  ? " (ertesi gün)" : " (+" + dayDiffStr(v.date, v.endDate) + " gün)")
+                : " (aynı gün)") : ""));
+        }
+        return parts.join("; ");
+      }
+      function voiceFillKnownDuty(label, raw) {
+        var isPeriodLabel = /maçı$/i.test(label) && label !== "Maç";
+        var title = isPeriodLabel ? "Maç" : label;
+        var dateEl = document.getElementById("dutyDate");
+        if (!dateEl.value) dateEl.value = dateOffsetStr(0);
+        document.getElementById("dutyTitle").value = title;
+        dutyWheelSelectedTitle = "";
+        dutyWheelPending = false;
+        wizardNewDutyOpen = true;
+        var wrap = document.getElementById("newDutyWrap");
+        if (wrap) wrap.hidden = false;
+        if (isPeriodLabel) {
+          formMatchPeriod = norm(label).indexOf("gece") !== -1 ? "gece" : "gunduz";
+        }
+        var defaults = knownDutyDefaultTimes(title, dateEl.value);
+        if (defaults && defaults.start) {
+          document.getElementById("dutyStart").value = defaults.start;
+          if (defaults.end) {
+            document.getElementById("dutyEnd").value = defaults.end;
+            document.getElementById("dutyEndDate").value =
+              addDaysStr(dateEl.value, defaults.offset || 0);
+          }
+          wizardEndLater = false;
+          formPreservedHours = null;
+          if (isMatchDuty(title) && !formMatchPeriod) {
+            formMatchPeriod = suggestMatchPeriod(defaults.start);
+          }
+        }
+        refreshHoursField();
+        wizardGoStep(wizardReadyForSummary() ? 3 : 2);
+        voiceFeedback(raw, voiceFormSummaryText() + "." +
+          (wizardStep === 3 ? " Doğruysa “kaydet” de."
+            : dutyKind(title) === "fixed"
+              ? " Sabit ödeme tutarını söyle."
+              : " Tarih ve saatleri söyle."));
+      }
+      function voiceSelectProfile(profile, raw, pureMode) {
+        if (editingId !== null) {
+          dutyWheelSelectedTitle = profile.title;
+          dutyWheelPending = true;
+          document.getElementById("dutyTitle").value = profile.title;
+          refreshHoursField();
+          wizardGoStep(2);
+          voiceFeedback(raw, profile.title +
+            " seçildi; tarih ve saatleri söyleyerek düzeltebilirsin.");
+          return;
+        }
+        dutyWheelSelectedTitle = profile.title;
+        dutyWheelPending = true;
+        wizardNewDutyOpen = false;
+        document.getElementById("dutyTitle").value = profile.title;
+        hideTitleDropdown();
+        dutyWheelConsumeSelection();
+        if (pureMode === "tap") {
+          var startNow = document.getElementById("dutyStart").value;
+          var endNow = document.getElementById("dutyEnd").value;
+          if (startNow && (endNow || isMatchDuty(profile.title))) {
+            wizardSaveAction();
+            var sheet = document.getElementById("templateSheet");
+            if (!sheet.hidden) {
+              var warnBox = document.getElementById("wizardWarn");
+              if (warnBox && !warnBox.hidden) {
+                voiceFeedback(raw, profile.title +
+                  " hazır; süre uyarısı var. Evet dersen kaydederim, hayır dersen özetde kalırız.");
+              }
+            }
+            return;
+          }
+        }
+        voiceFeedback(raw, voiceFormSummaryText() + "." +
+          (wizardStep === 3 ? " Doğruysa “kaydet” de."
+            : " Saatleri söyle (örn. “başlangıç 8, bitiş 17”)."));
+      }
+      /* Tahmin adayları: sayfadaki tüm düğmeler/alanlar, kayıtlı
+         görevler ve bilinen görev adları */
+      function voiceCandidates() {
+        var list = [];
+        function cmd(label, phrases, run) {
+          list.push({ label: label, phrases: phrases, run: run, order: list.length });
+        }
+        cmd("Temizle", ["temizle"], function (raw) { voiceDoClear(raw); });
+        cmd("Kaydet", ["kaydet"], function (raw) { voiceDoSave(raw); });
+        cmd("İleri", ["ileri"], function (raw) { voiceDoNext(raw); });
+        cmd("Geri", ["geri"], function (raw) { voiceDoBack(raw); });
+        cmd("Geri al", ["geri al"], function (raw) { voiceDoUndo(raw); });
+        cmd("Tamam", ["tamam"], function (raw) { voiceDoTamam(raw); });
+        cmd("Kapat", ["kapat"], function (raw) {
+          voiceExpect = ""; closeTemplateSheet();
+        });
+        cmd("Vazgeç", ["vazgec"], function (raw) {
+          voiceExpect = ""; closeTemplateSheet();
+        });
+        cmd("Yeni görev yaz", ["yeni gorev yaz", "yeni gorev"],
+          function (raw) { voiceOpenNewDuty(raw); });
+        cmd("Evet", ["evet"], function (raw) { voiceDoEvet(raw); });
+        cmd("Hayır", ["hayir"], function (raw) { voiceDoHayir(raw); });
+        cmd("Bugün", ["bugun"], function (raw) { voiceSetQuickDate(0, raw); });
+        cmd("Yarın", ["yarin"], function (raw) { voiceSetQuickDate(1, raw); });
+        cmd("Aynı gün", ["ayni gun"], function (raw) { voiceSetEndOffset(0, raw); });
+        cmd("Ertesi gün", ["ertesi gun"], function (raw) { voiceSetEndOffset(1, raw); });
+        cmd("+1 gün", ["+1 gun", "arti bir gun"],
+          function (raw) { voiceSetEndOffset(2, raw); });
+        cmd("Bitiş sonra girilecek", ["bitis sonra girilecek"],
+          function (raw) { voiceSetEndLater(raw); });
+        cmd("Gündüz Maçı", ["gunduz maci"], function (raw) { voiceSetPeriod("gunduz", raw); });
+        cmd("Gece Maçı", ["gece maci"], function (raw) { voiceSetPeriod("gece", raw); });
+        cmd("Görev", ["gorev"], function (raw) { voiceGoStepCommand(1, raw); });
+        cmd("Tarih ve Saat", ["tarih ve saat"],
+          function (raw) { voiceGoStepCommand(2, raw); });
+        cmd("Özet", ["ozet"], function (raw) { voiceGoStepCommand(3, raw); });
+        cmd("Başlangıç Saati", ["baslangic saati"],
+          function (raw) { voiceExpectField("startTime", raw); });
+        cmd("Bitiş Saati", ["bitis saati"],
+          function (raw) { voiceExpectField("endTime", raw); });
+        cmd("Başlangıç Tarihi", ["baslangic tarihi"],
+          function (raw) { voiceExpectField("startDate", raw); });
+        cmd("Bitiş Tarihi", ["bitis tarihi"],
+          function (raw) { voiceExpectField("endDate", raw); });
+        cmd("Sabit Ödeme", ["sabit odeme"],
+          function (raw) { voiceExpectField("fixedPay", raw); });
+        cmd("Yardım", ["yardim"], function (raw) { voiceHelp(raw); });
+        var seen = {};
+        (wizardProfilesCache || dutyProfiles()).forEach(function (p) {
+          seen[norm(p.title).trim()] = true;
+          (function (profile) {
+            cmd(profile.title, [norm(profile.title).trim()], function (raw) {
+              voiceSelectProfile(profile, raw,
+                wizardStep === 1 && editingId === null ? "tap" : "prepare");
+            });
+          })(p);
+        });
+        VOICE_KNOWN_DUTIES.forEach(function (label) {
+          if (seen[norm(label)]) return;
+          (function (knownLabel) {
+            cmd(knownLabel, [norm(knownLabel)], function (raw) {
+              voiceFillKnownDuty(knownLabel, raw);
+            });
+          })(label);
+        });
+        return list;
+      }
+      function voiceFuzzyCandidates(normText) {
+        var scored = [];
+        voiceCandidates().forEach(function (cand) {
+          var best = 0;
+          cand.phrases.forEach(function (phrase) {
+            best = Math.max(best, voicePhraseScore(normText, phrase));
+          });
+          if (best >= 0.6) scored.push({ cand: cand, score: best });
+        });
+        scored.sort(function (a, b) {
+          return b.score - a.score || a.cand.order - b.cand.order;
+        });
+        var seen = {}, out = [];
+        scored.forEach(function (item) {
+          if (seen[item.cand.label]) return;
+          seen[item.cand.label] = true;
+          out.push(item);
+        });
+        return out.slice(0, 3);
+      }
+      function voiceShowFuzzy(normText, raw) {
+        var found = voiceFuzzyCandidates(normText);
+        if (!found.length) return false;
+        var alternatives = found.slice(1).map(function (item) {
+          return { label: item.cand.label, run: function () {
+            item.cand.run(raw);
+          } };
+        });
+        showVoiceSuggestion(found[0].cand.label, function () {
+          found[0].cand.run(raw);
+        }, alternatives, raw, null);
+        return true;
+      }
+      /* Cümle içinde yarım/yanlış duyulan komut sözcüğü:
+         "kapalı maraş ... kayd" -> Kaydet tahmini */
+      function voicePartialCommandInSentence(fieldRaw, raw, actionId) {
+        var toks = voiceNormTokens(fieldRaw);
+        var masked = voiceMaskedTokens(toks);
+        var commands = [
+          { id: "temizle", label: "Temizle", phrase: "temizle" },
+          { id: "kaydet", label: "Kaydet", phrase: "kaydet" },
+          { id: "ileri", label: "İleri", phrase: "ileri" },
+          { id: "geri", label: "Geri", phrase: "geri" },
+          { id: "kapat", label: "Kapat", phrase: "kapat" },
+          { id: "vazgec", label: "Vazgeç", phrase: "vazgec" },
+          { id: "tamam", label: "Tamam", phrase: "tamam" }
+        ];
+        for (var i = 0; i < toks.length; i++) {
+          var tok = toks[i];
+          if (!tok || masked[i] || tok.length < 4) continue;
+          for (var c = 0; c < commands.length; c++) {
+            var phrase = commands[c].phrase;
+            if (tok === phrase) continue;
+            var isPrefix = phrase.indexOf(tok) === 0;
+            var ratio = 1 - voiceEditDistance(tok, phrase) /
+              Math.max(tok.length, phrase.length);
+            if (isPrefix || ratio >= 0.8) {
+              (function (index, cmdDef) {
+                var correctedToks = voiceRawTokens(fieldRaw);
+                correctedToks[index] = cmdDef.phrase;
+                var corrected = correctedToks.join(" ") +
+                  (actionId ? " " + actionId : "");
+                showVoiceSuggestion(cmdDef.label, function () {
+                  handleVoiceUtterance(corrected, { confirmed: true });
+                }, [], raw, function () {
+                  handleVoiceUtterance(fieldRaw +
+                    (actionId ? " " + actionId : ""), { confirmed: true });
+                });
+              })(i, commands[c]);
+              return true;
+            }
+          }
+        }
+        return false;
+      }
+      function voiceApplyFields(fieldRaw, raw, opts) {
+        opts = opts || {};
+        var fieldNorm = voiceNormText(fieldRaw);
+        if (!fieldNorm) return { applied: false };
+        /* Sorulan alanın cevabı tek başına geldiyse o alana yaz */
+        if (voiceExpect && !opts.confirmed) {
+          var expectParsed = parseVoiceText(fieldRaw);
+          var expectKind = voiceExpect;
+          if (expectKind === "title" && !expectParsed.date &&
+              !expectParsed.start && !expectParsed.end) {
+            voiceExpect = "";
+            var titleText = fieldRaw.trim().replace(/\s+/g, " ");
+            titleText = titleText.split(" ").map(function (w) {
+              return w.charAt(0).toLocaleUpperCase("tr-TR") + w.slice(1);
+            }).join(" ");
+            document.getElementById("dutyTitle").value = titleText;
+            dutyWheelSelectedTitle = "";
+            dutyWheelPending = false;
+            wizardNewDutyOpen = true;
+            var wrap = document.getElementById("newDutyWrap");
+            if (wrap) wrap.hidden = false;
+            refreshHoursField();
+            wizardGoStep(2);
+            voiceFeedback(raw, "Görev adı “" + titleText +
+              "” oldu; tarih ve saatleri söyle.");
+            return { applied: true };
+          }
+          var expectBareTime = "";
+          if (expectKind === "startTime" || expectKind === "endTime") {
+            var bareNorm = voiceNormText(fieldRaw);
+            var bareHour = bareNorm.match(/^(\d{1,2})$/);
+            var bareHM = bareNorm.match(/^(\d{1,2})[.:](\d{2})$/);
+            if (bareHM && +bareHM[1] <= 23 && +bareHM[2] <= 59) {
+              expectBareTime = pad(+bareHM[1]) + ":" + pad(+bareHM[2]);
+            } else if (bareHour && +bareHour[1] <= 23) {
+              expectBareTime = pad(+bareHour[1]) + ":00";
+            } else if (VOICE_NUMBERS[bareNorm] !== undefined &&
+                VOICE_NUMBERS[bareNorm] <= 23) {
+              expectBareTime = pad(VOICE_NUMBERS[bareNorm]) + ":00";
+            }
+          }
+          if ((expectKind === "startTime" || expectKind === "endTime") &&
+              (expectParsed.start || expectParsed.end || expectBareTime) &&
+              !expectParsed.title && !expectParsed.date) {
+            voiceExpect = "";
+            var timeVal = expectBareTime || expectParsed.start || expectParsed.end;
+            document.getElementById(expectKind === "startTime"
+              ? "dutyStart" : "dutyEnd").value = timeVal;
+            if (expectKind === "endTime") wizardEndLater = false;
+            formPreservedHours = null;
+            var v0 = wizardFormValues();
+            if (v0.date && v0.start && v0.end && v0.endDate === v0.date &&
+                v0.end <= v0.start) {
+              document.getElementById("dutyEndDate").value =
+                addDaysStr(v0.date, 1);
+            }
+            refreshHoursField();
+            wizardGoStep(wizardReadyForSummary() ? 3 : 2);
+            voiceFeedback(raw, (expectKind === "startTime"
+              ? "Başlangıç " : "Bitiş ") + timeVal.replace(":", ".") +
+              " oldu." + (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+            return { applied: true };
+          }
+          if ((expectKind === "startDate" || expectKind === "endDate") &&
+              !expectParsed.date && expectParsed.endOffset === null) {
+            var bareDay = voiceNormText(fieldRaw).match(/^(\d{1,2})$/);
+            if (bareDay && +bareDay[1] >= 1 && +bareDay[1] <= 31) {
+              var baseForDay = document.getElementById("dutyDate").value ||
+                dateOffsetStr(0);
+              var baseParts = baseForDay.split("-");
+              expectParsed.date = dateStr(+baseParts[0], +baseParts[1],
+                +bareDay[1]);
+            }
+          }
+          if ((expectKind === "startDate" || expectKind === "endDate") &&
+              (expectParsed.date || expectParsed.endOffset !== null) &&
+              !expectParsed.title && !expectParsed.start && !expectParsed.end) {
+            voiceExpect = "";
+            if (expectKind === "startDate" && expectParsed.date) {
+              var oldOffset = 0;
+              var dateEl0 = document.getElementById("dutyDate");
+              var endDateEl0 = document.getElementById("dutyEndDate");
+              if (dateEl0.value && endDateEl0.value) {
+                oldOffset = Math.max(0, dayDiffStr(dateEl0.value, endDateEl0.value));
+              }
+              dateEl0.value = expectParsed.date;
+              endDateEl0.value = addDaysStr(expectParsed.date, oldOffset);
+            } else {
+              var baseDate = document.getElementById("dutyDate").value ||
+                dateOffsetStr(0);
+              document.getElementById("dutyEndDate").value = expectParsed.date ||
+                addDaysStr(baseDate, expectParsed.endOffset || 0);
+            }
+            refreshHoursField();
+            wizardGoStep(wizardReadyForSummary() ? 3 : 2);
+            voiceFeedback(raw, voiceFormSummaryText() + "." +
+              (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+            return { applied: true };
+          }
+          if (expectKind === "fixedPay") {
+            var payOnly = voiceExtractFixedPay(fieldRaw);
+            var bareAmount = null;
+            if (!payOnly) {
+              var bareToks = voiceNormTokens(fieldRaw);
+              if (bareToks.length === 1 && /^\d/.test(bareToks[0])) {
+                bareAmount = parseFloat(bareToks[0].replace(/\./g, "")
+                  .replace(",", "."));
+              } else {
+                var waOnly = voiceWordAmount(bareToks, 0);
+                if (waOnly && waOnly.end === bareToks.length) {
+                  bareAmount = waOnly.value;
+                }
+              }
+            }
+            var amountVal = payOnly ? payOnly.value : bareAmount;
+            if (amountVal) {
+              voiceExpect = "";
+              var payMsg = voiceApplyFixedPay(amountVal, raw);
+              refreshHoursField();
+              wizardGoStep(wizardReadyForSummary() ? 3 : 2);
+              voiceFeedback(raw, payMsg + "." +
+                (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+              return { applied: true };
+            }
+          }
+        }
+        /* Yalnızca görev adı söylendiyse dokunmadaki gibi:
+           1. adımda hazır saatlerle hemen eklenir, başka adımda
+           ya da ardından komut gelecekse hazırlanıp özet açılır */
+        var pure = voicePureDuty(fieldRaw);
+        if (pure && pure.profile) {
+          voiceSelectProfile(pure.profile, raw,
+            opts.pureMode || (wizardStep === 1 && editingId === null
+              ? "tap" : "prepare"));
+          return { applied: true, pure: true };
+        }
+        if (pure && !pure.profile) {
+          voiceFillKnownDuty(pure.title, raw);
+          return { applied: true, pure: true };
+        }
+        var endDateExtract = voiceExtractEndDate(fieldRaw);
+        var workRaw = endDateExtract ? endDateExtract.rest : fieldRaw;
+        var payExtract = voiceExtractFixedPay(workRaw);
+        if (payExtract) workRaw = payExtract.rest;
+        var parsed = parseVoiceText(workRaw);
+        /* Bilinmeyen görev adı kayıtlı/bilinen göreve yakınsa
+           tahmin sorulur ("kapalı mar yarın ... kaydet") */
+        if (!opts.confirmed && parsed.title && !profileForTitle(parsed.title)) {
+          var titleNorm = norm(parsed.title).trim();
+          var isKnownExact = VOICE_KNOWN_DUTIES.some(function (t) {
+            return norm(t) === titleNorm;
+          });
+          if (!isKnownExact) {
+            var found = voiceFuzzyCandidates(titleNorm).filter(function (item) {
+              return item.score >= 0.62 && item.score < 1;
+            });
+            var dutyFound = found.filter(function (item) {
+              return !!profileForTitle(item.cand.label) ||
+                VOICE_KNOWN_DUTIES.indexOf(item.cand.label) !== -1;
+            });
+            if (dutyFound.length) {
+              var titleToks = titleNorm.split(" ");
+              var restToks = voiceNormTokens(workRaw).filter(function (t) {
+                return titleToks.indexOf(t) === -1;
+              });
+              var alternatives = dutyFound.slice(1).map(function (item) {
+                return { label: item.cand.label, run: function () {
+                  handleVoiceUtterance(item.cand.label + " " +
+                    restToks.join(" ") +
+                    (opts.actionId ? " " + opts.actionId : ""),
+                    { confirmed: true });
+                } };
+              });
+              showVoiceSuggestion(dutyFound[0].cand.label, function () {
+                handleVoiceUtterance(dutyFound[0].cand.label + " " +
+                  restToks.join(" ") +
+                  (opts.actionId ? " " + opts.actionId : ""),
+                  { confirmed: true });
+              }, alternatives, raw, function () {
+                handleVoiceUtterance(fieldRaw +
+                  (opts.actionId ? " " + opts.actionId : ""),
+                  { confirmed: true });
+              });
+              return { applied: false, suggested: true };
+            }
+          }
+        }
+        if (!opts.confirmed &&
+            voicePartialCommandInSentence(workRaw, raw, opts.actionId)) {
+          return { applied: false, suggested: true };
+        }
+        var titleMentioned = !!parsed.title;
+        if (voiceNormText(workRaw)) applyVoiceResult(workRaw);
+        var extraParts = [];
+        if (endDateExtract) {
+          var base = document.getElementById("dutyDate").value || dateOffsetStr(0);
+          document.getElementById("dutyEndDate").value = endDateExtract.date ||
+            addDaysStr(base, endDateExtract.offset || 0);
+          extraParts.push("bitiş tarihi " +
+            dutyLongDateText(document.getElementById("dutyEndDate").value));
+        }
+        if (payExtract) extraParts.push(voiceApplyFixedPay(payExtract.value, raw));
+        /* Görev adı ve tarih söylendi ama saat söylenmediyse
+           hazır saatler dolar (dokunmadaki sıra ile) */
+        var v = wizardFormValues();
+        if (titleMentioned && v.title && v.date && !v.start &&
+            dutyKind(v.title) !== "fixed") {
+          var prof = profileForTitle(v.title);
+          var resolved = prof ? resolvedTapTimes(prof, v.date)
+            : knownDutyDefaultTimes(v.title, v.date);
+          if (resolved && resolved.start) {
+            document.getElementById("dutyStart").value = resolved.start;
+            if (resolved.end) {
+              document.getElementById("dutyEnd").value = resolved.end;
+              if (!endDateExtract) {
+                document.getElementById("dutyEndDate").value =
+                  addDaysStr(v.date, resolved.offset || 0);
+              }
+              wizardEndLater = false;
+            }
+            formPreservedHours = null;
+            if (isMatchDuty(v.title) && !formMatchPeriod) {
+              formMatchPeriod = suggestMatchPeriod(resolved.start);
+            }
+          }
+        }
+        refreshHoursField();
+        v = wizardFormValues();
+        if (v.title && v.date) {
+          wizardGoStep(wizardReadyForSummary() ||
+            (v.start && (v.end || wizardEndLater || isMatchDuty(v.title) ||
+              dutyKind(v.title) !== "normal")) ? 3 : 2);
+        }
+        var parts = [];
+        var summaryText = voiceFormSummaryText();
+        if (summaryText) parts.push(summaryText);
+        extraParts.forEach(function (p) { parts.push(p); });
+        if (parsed.period) {
+          parts.push(parsed.period === "gece" ? "Gece Maçı" : "Gündüz Maçı");
+        }
+        if (parsed.incomplete) {
+          parts.push("devamını söyle, bitiş saatini de söyle");
+        } else if (!v.title) {
+          parts.push("görev adını söyle");
+        } else if (!v.start && formPreservedHours === null) {
+          parts.push("başlangıç saatini söyle");
+        } else if (!v.end && !isMatchDuty(v.title) &&
+            dutyKind(v.title) === "normal" && !wizardEndLater &&
+            formPreservedHours === null) {
+          parts.push("bitiş saatini söyle ya da “bitiş sonra girilecek” de");
+        } else if (wizardStep === 3 && !opts.actionId) {
+          parts.push("özet hazır; doğruysa “kaydet” de");
+        }
+        voiceFeedback(raw, parts.join("; ") + ".");
+        if (voiceExpect && v.title) voiceExpect = "";
+        return { applied: true, parsed: parsed };
+      }
+      var VOICE_ACTIONS = [
+        { id: "geri-al", phrases: ["geri al"] },
+        { id: "kaydet", phrases: ["kaydet", "gorevi kaydet"] },
+        { id: "temizle", phrases: ["temizle", "formu temizle",
+          "hepsini temizle", "sifirla"] },
+        { id: "ileri", phrases: ["ileri", "devam et", "sonraki adim"] },
+        { id: "geri", phrases: ["geri", "onceki adim", "geri don"] },
+        { id: "tamam", phrases: ["tamam"] },
+        { id: "kapat", phrases: ["kapat", "cikis"] },
+        { id: "vazgec", phrases: ["vazgec", "iptal et", "iptal"] },
+        { id: "evet", phrases: ["evet", "onayla"] },
+        { id: "hayir", phrases: ["hayir"] }
+      ];
+      function voiceExecuteAction(actionId, raw, fieldsApplied) {
+        if (actionId === "kaydet") voiceDoSave(raw);
+        else if (actionId === "temizle") voiceDoClear(raw);
+        else if (actionId === "ileri") {
+          if (fieldsApplied && wizardStep >= 3) {
+            voiceFeedback(raw, "Özet hazır; doğruysa “kaydet” de.");
+          } else voiceDoNext(raw);
+        } else if (actionId === "geri") voiceDoBack(raw);
+        else if (actionId === "geri-al") voiceDoUndo(raw);
+        else if (actionId === "tamam") voiceDoTamam(raw);
+        else if (actionId === "kapat" || actionId === "vazgec") {
+          voiceExpect = "";
+          closeTemplateSheet();
+        } else if (actionId === "evet") voiceDoEvet(raw);
+        else if (actionId === "hayir") voiceDoHayir(raw);
+      }
+      function voicePureDirective(normText, raw) {
+        var map = {
+          "yeni gorev": function () { voiceOpenNewDuty(raw); },
+          "yeni gorev yaz": function () { voiceOpenNewDuty(raw); },
+          "yeni gorev ekle": function () { voiceOpenNewDuty(raw); },
+          "bugun": function () { voiceSetQuickDate(0, raw); },
+          "yarin": function () { voiceSetQuickDate(1, raw); },
+          "ayni gun": function () { voiceSetEndOffset(0, raw); },
+          "ertesi gun": function () { voiceSetEndOffset(1, raw); },
+          "+1 gun": function () { voiceSetEndOffset(2, raw); },
+          "arti bir gun": function () { voiceSetEndOffset(2, raw); },
+          "bir gun ekle": function () { voiceSetEndOffset(2, raw); },
+          "bir gun daha": function () { voiceSetEndOffset(2, raw); },
+          "bitis sonra girilecek": function () { voiceSetEndLater(raw); },
+          "bitis sonra": function () { voiceSetEndLater(raw); },
+          "gunduz maci": function () { voiceSetPeriod("gunduz", raw); },
+          "gece maci": function () { voiceSetPeriod("gece", raw); },
+          "gorev": function () { voiceGoStepCommand(1, raw); },
+          "gorev adimi": function () { voiceGoStepCommand(1, raw); },
+          "birinci adim": function () { voiceGoStepCommand(1, raw); },
+          "1 adim": function () { voiceGoStepCommand(1, raw); },
+          "tarih ve saat": function () { voiceGoStepCommand(2, raw); },
+          "tarih saat": function () { voiceGoStepCommand(2, raw); },
+          "ikinci adim": function () { voiceGoStepCommand(2, raw); },
+          "2 adim": function () { voiceGoStepCommand(2, raw); },
+          "ozet": function () { voiceGoStepCommand(3, raw); },
+          "ozet adimi": function () { voiceGoStepCommand(3, raw); },
+          "ucuncu adim": function () { voiceGoStepCommand(3, raw); },
+          "3 adim": function () { voiceGoStepCommand(3, raw); },
+          "baslangic tarihi": function () { voiceExpectField("startDate", raw); },
+          "baslangic saati": function () { voiceExpectField("startTime", raw); },
+          "baslangic": function () { voiceExpectField("startTime", raw); },
+          "bitis tarihi": function () { voiceExpectField("endDate", raw); },
+          "bitis saati": function () { voiceExpectField("endTime", raw); },
+          "sabit odeme": function () { voiceExpectField("fixedPay", raw); },
+          "yardim": function () { voiceHelp(raw); },
+          "ne soyleyebilirim": function () { voiceHelp(raw); },
+          "komutlar": function () { voiceHelp(raw); }
+        };
+        if (map[normText]) { map[normText](); return true; }
+        if (normText === "gunduz" || normText === "gece") {
+          var title = document.getElementById("dutyTitle").value.trim();
+          if (isMatchDuty(title)) {
+            voiceSetPeriod(normText === "gece" ? "gece" : "gunduz", raw);
+            return true;
+          }
+        }
+        if (["mikrofonu kapat", "dinlemeyi durdur", "dinlemeyi kapat",
+             "mikrofon kapat", "sus"].indexOf(normText) !== -1) {
+          stopVoice();
+          voiceStatus("Dinleme kapandı; devam etmek için mikrofona dokun.");
+          return true;
+        }
+        return false;
+      }
+      function voicePickerHandle(raw, normText) {
+        var picker = document.getElementById("timePicker");
+        if (!picker || picker.hidden) return false;
+        if (["tamam", "oldu"].indexOf(normText) !== -1) {
+          document.getElementById("tpOkBtn").click();
+          voiceFeedback(raw, "Saat seçildi.");
+          return true;
+        }
+        if (["vazgec", "kapat", "iptal", "geri"].indexOf(normText) !== -1) {
+          document.getElementById("tpCancelBtn").click();
+          voiceFeedback(raw, "Saat seçimi kapatıldı.");
+          return true;
+        }
+        if (["temizle", "saati temizle"].indexOf(normText) !== -1) {
+          document.getElementById("tpClearBtn").click();
+          voiceFeedback(raw, "Saat temizlendi.");
+          return true;
+        }
+        var timeVal = "";
+        var hm = normText.match(/^saat (\d{1,2}) dakika (\d{1,2})$/);
+        var dm = normText.match(/^dakika (\d{1,2})$/);
+        var bare = normText.match(/^(\d{1,2})[.: ](\d{2})$/);
+        var hourOnly = normText.match(/^(\d{1,2})$/);
+        if (hm) timeVal = pad(Math.min(23, +hm[1])) + ":" + pad(Math.min(59, +hm[2]));
+        else if (dm) {
+          var curHour = document.getElementById("tpHourInput").value || "00";
+          timeVal = pad(Math.min(23, parseInt(curHour, 10) || 0)) + ":" +
+            pad(Math.min(59, +dm[1]));
+        } else if (bare) {
+          timeVal = pad(Math.min(23, +bare[1])) + ":" + pad(Math.min(59, +bare[2]));
+        } else if (hourOnly && +hourOnly[1] <= 23) {
+          timeVal = pad(+hourOnly[1]) + ":00";
+        } else {
+          var parsed = parseVoiceText(raw);
+          if (parsed.start && !parsed.title && !parsed.date) {
+            timeVal = parsed.start;
+          }
+        }
+        if (timeVal) {
+          applyTimePicker(timeVal);
+          refreshHoursField();
+          if (wizardReadyForSummary()) wizardGoStep(3);
+          voiceFeedback(raw, "Saat " + timeVal.replace(":", ".") + " oldu." +
+            (wizardStep === 3 ? " Doğruysa “kaydet” de." : ""));
+          return true;
+        }
+        return false;
+      }
+      function handleVoiceUtterance(rawText, opts) {
+        opts = opts || {};
+        var raw = String(rawText || "").trim();
+        if (!raw) return;
+        var normText = voiceNormText(raw);
+        if (!normText) return;
+        /* Onay bekleyen tahmin: sözlü evet/hayır */
+        if (voicePending) {
+          if (voiceIsYes(normText)) { resolveVoiceSuggestion(true); return; }
+          if (voiceIsNo(normText)) { resolveVoiceSuggestion(false); return; }
+          hideVoiceSuggestion();
+        }
+        if (voicePickerHandle(raw, normText)) return;
+        var normTokens = voiceNormTokens(raw);
+        var masked = voiceMaskedTokens(normTokens);
+        /* Başta gelen yönlendirmeler: "temizle ...", "yeni görev ...",
+           "evet ...", "hayır ..." */
+        var prefixPhrases = [
+          { id: "temizle", phrases: ["temizle", "formu temizle", "sifirla"] },
+          { id: "yeni", phrases: ["yeni gorev yaz", "yeni gorev"] },
+          { id: "evet", phrases: ["evet"] },
+          { id: "hayir", phrases: ["hayir"] }
+        ];
+        for (var pi = 0; pi < prefixPhrases.length; pi++) {
+          var foundPrefix = null;
+          prefixPhrases[pi].phrases.forEach(function (phrase) {
+            var hit = voiceFindPhrase(normTokens, phrase, masked);
+            if (hit && hit.start === 0 &&
+                (!foundPrefix || hit.end > foundPrefix.end)) foundPrefix = hit;
+          });
+          if (foundPrefix && foundPrefix.end < normTokens.length) {
+            var restRaw = voiceRemoveTokens(raw, [foundPrefix]);
+            if (voiceNormText(restRaw)) {
+              if (prefixPhrases[pi].id === "temizle") {
+                document.getElementById("clearDutyBtn").click();
+                voiceExpect = "";
+                handleVoiceUtterance(restRaw, opts);
+              } else if (prefixPhrases[pi].id === "yeni") {
+                voiceOpenNewDuty(raw);
+                handleVoiceUtterance(restRaw, opts);
+              } else {
+                handleVoiceUtterance(restRaw, opts);
+              }
+              return;
+            }
+          }
+        }
+        /* Cümledeki tam komut (kaydet/ileri/geri/temizle/kapat/
+           tamam/vazgeç/geri al/evet/hayır): alanlar önce dolar,
+           komut düğmeye dokunulmuş gibi sonra çalışır */
+        var bestAction = null;
+        VOICE_ACTIONS.forEach(function (action) {
+          action.phrases.forEach(function (phrase) {
+            var hit = voiceFindPhrase(normTokens, phrase, masked);
+            if (!hit) return;
+            if (!bestAction || hit.start > bestAction.hit.start ||
+                (hit.start === bestAction.hit.start &&
+                 hit.end > bestAction.hit.end)) {
+              bestAction = { id: action.id, hit: hit };
+            }
+          });
+        });
+        /* "ekle/devam/oldu/çık" yalnızca sonda ya da tek başına */
+        if (!bestAction) {
+          var tailSynonyms = { ekle: "kaydet", devam: "ileri",
+            oldu: "tamam", cik: "kapat" };
+          var lastTok = normTokens[normTokens.length - 1];
+          if (tailSynonyms[lastTok] && !masked[normTokens.length - 1]) {
+            bestAction = { id: tailSynonyms[lastTok],
+              hit: { start: normTokens.length - 1, end: normTokens.length } };
+          }
+        }
+        if (bestAction) {
+          var fieldRaw = voiceRemoveTokens(raw, [bestAction.hit]);
+          var fieldNorm = voiceNormText(fieldRaw);
+          var fillerOnly = !fieldNorm || fieldNorm.split(" ").every(function (t) {
+            return ["gorev", "gorevi", "lutfen", "bir", "de", "da", "ve",
+              "simdi", "bunu", "onu"].indexOf(t) !== -1;
+          });
+          if (fillerOnly) {
+            voiceExecuteAction(bestAction.id, raw, false);
+            return;
+          }
+          if (bestAction.id === "temizle") {
+            document.getElementById("clearDutyBtn").click();
+            voiceExpect = "";
+            handleVoiceUtterance(fieldRaw, opts);
+            return;
+          }
+          if (["kapat", "vazgec", "geri-al"].indexOf(bestAction.id) !== -1) {
+            voiceExecuteAction(bestAction.id, raw, false);
+            return;
+          }
+          var applied = voiceApplyFields(fieldRaw, raw, {
+            confirmed: opts.confirmed, pureMode: "prepare",
+            actionId: bestAction.id
+          });
+          if (applied && applied.suggested) return;
+          voiceExecuteAction(bestAction.id, raw, true);
+          return;
+        }
+        /* Tek başına söylenen düğme/alan adları */
+        if (voicePureDirective(normText, raw)) return;
+        /* Yarım anlaşılan kısa söz: tahmin sorulur */
+        var parsedCheck = parseVoiceText(raw);
+        if (!opts.confirmed && !voiceExpect &&
+            normTokens.filter(function (t) { return !!t; }).length <= 4 &&
+            !parsedCheck.date && !parsedCheck.start && !parsedCheck.end &&
+            !voicePureDuty(raw)) {
+          if (voiceShowFuzzy(normText, raw)) return;
+        }
+        var result = voiceApplyFields(raw, raw, { confirmed: opts.confirmed });
+        if (result && result.suggested) return;
+        if (!result || !result.applied) {
+          voiceFeedback(raw, "Anlaşılmadı; tekrar söyler misin? " +
+            "“Yardım” dersen söyleyebileceklerini yazarım.");
+        }
+      }
+      /* Tanıma alternatiflerinden en anlamlısını seç: tam komut
+         ve tam görev adı, yarım duyulan hâlinden önce gelir */
+      function voiceAlternativeScore(text) {
+        var normText = voiceNormText(text);
+        if (!normText) return -1;
+        var score = parseVoiceText(text).score;
+        if (voicePending && (voiceIsYes(normText) || voiceIsNo(normText))) {
+          score += 20;
+        }
+        var warnBox = document.getElementById("wizardWarn");
+        if (warnBox && !warnBox.hidden &&
+            (voiceIsYes(normText) || voiceIsNo(normText))) score += 15;
+        var normTokens = voiceNormTokens(text);
+        var masked = voiceMaskedTokens(normTokens);
+        VOICE_ACTIONS.forEach(function (action) {
+          action.phrases.forEach(function (phrase) {
+            if (voiceFindPhrase(normTokens, phrase, masked)) score += 8;
+          });
+        });
+        var found = voiceFuzzyCandidates(normText);
+        if (found.length) score += found[0].score * 3;
+        return score;
       }
       (function wireVoice() {
         var btn = document.getElementById("voiceBtn");
@@ -11584,10 +13455,10 @@
               var best = "", bestScore = -1;
               for (var a = 0; a < result.length; a++) {
                 var t = result[a].transcript || "";
-                var sc = parseVoiceText(t).score;
+                var sc = voiceAlternativeScore(t);
                 if (sc > bestScore) { bestScore = sc; best = t; }
               }
-              if (best.trim()) applyVoiceResult(best);
+              if (best.trim()) handleVoiceUtterance(best);
               else if (voiceWanted) {
                 voiceStatus("Anlaşılmadı; tekrar söyler misin ya da dokunarak ekle.");
               }
@@ -11635,7 +13506,7 @@
           voiceStartedAt = Date.now();
           voiceSilentRestarts = 0;
           voiceUi();
-          voiceStatus("Dinliyorum — tek cümleyle söyle: “20 Aralık Pile Akşam, 17.00'den 07.30'a”. Adım adım da söyleyebilirsin; kapatmak için mikrofona tekrar dokun.");
+          voiceStatus("Dinliyorum — görev adı, tarih ve saatleri söyle; “temizle”, “ileri”, “geri”, “kaydet”, “kapat” gibi düğmeleri de sesle söyleyebilirsin. Örn. “20 Aralık Pile Akşam, 17.00'den 07.30'a, kaydet”. Kapatmak için mikrofona tekrar dokun.");
           startVoiceRec();
         });
       })();
