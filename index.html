@@ -1276,6 +1276,27 @@
         transition: transform .18s ease;
       }
       .collapse-toggle[aria-expanded="true"] .collapse-arrow { transform: rotate(180deg); }
+      /* Net maaş başlığı siyah çizgiyle çevrilidir; buton gibi
+         görünür (siyah çerçeve, hafif gölge, basınca hafif
+         çökme). Açılır kapanır davranışı ve ok simgesi aynen
+         kalır; başlık boyutu/düzeni bozulmaz. */
+      .collapse-toggle.salary-toggle {
+        border: 2px solid #000000; border-radius: 11px;
+        padding: 2px 10px;
+        background: var(--primary-soft); color: var(--primary-dark);
+        box-shadow: 0 2px 0 #000000, 0 3px 8px rgba(0, 0, 0, .18);
+        transition: box-shadow .12s ease, transform .12s ease;
+      }
+      .collapse-toggle.salary-toggle:active {
+        transform: translateY(1px);
+        box-shadow: 0 1px 0 #000000, 0 2px 5px rgba(0, 0, 0, .18);
+      }
+      .collapse-toggle.salary-toggle .collapse-icon {
+        background: var(--card); border-color: #000000;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .collapse-toggle.salary-toggle { transition: none; }
+      }
       .collapse-body { margin-top: 8px; }
       .collapse-body[hidden] { display: none !important; }
       .plan-robot-row { display: flex; align-items: flex-start; gap: 12px; }
