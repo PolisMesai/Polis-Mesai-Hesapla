@@ -1299,6 +1299,15 @@
         .sheet-panel { border-radius: 20px; }
       }
       .sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .sheet-head-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+      .sheet-ok {
+        min-height: 2.75rem; padding: 8px 18px; border-radius: 999px;
+        border: 1.5px solid var(--primary); background: var(--primary);
+        color: #ffffff; font: inherit; font-weight: 900; font-size: .98rem;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .sheet-ok:active { filter: brightness(.93); }
+      .sheet-ok:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .sheet-head h2 { margin: 0; font-size: 1.15rem; color: var(--primary-dark); text-transform: uppercase; }
       .sheet-close {
         flex: 0 0 auto; width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
@@ -1461,9 +1470,9 @@
         align-items: center; justify-content: center; gap: 1px;
         font: inherit; font-weight: 900; font-size: .7rem;
         line-height: 1.15; text-align: center; cursor: pointer;
-        border: 1.5px solid rgba(17, 17, 17, .5); border-radius: 50%;
-        background: linear-gradient(180deg, #039be5 0%, #0277bd 55%, #01579b 100%);
-        color: #ffffff;
+        border: 1.5px solid #2e7d32; border-radius: 50%;
+        background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 55%, #81c784 100%);
+        color: #14532d;
         -webkit-tap-highlight-color: transparent;
       }
       .mic-btn svg { flex: 0 0 auto; display: block; }
@@ -1472,7 +1481,7 @@
       .mic-btn[hidden] { display: none !important; }
       /* Dinlerken kırmızı ve halkası atan düğme: "Dinliyorum…"
          durumu bir bakışta anlaşılır */
-      .mic-btn.listening { background: #c62828; }
+      .mic-btn.listening { background: #c62828; border-color: #8e1414; color: #ffffff; }
       @media (prefers-reduced-motion: no-preference) {
         .mic-btn.listening { animation: mic-ring 1.4s ease-out infinite; }
         .mic-btn.listening svg { animation: mic-pulse 1s ease-in-out infinite; }
@@ -1485,18 +1494,26 @@
       }
       .voice-status { margin: 0 2px 8px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
       .voice-status:empty { display: none; }
-      /* Görev seçimleri yatay kaydırılabilir büyük çiplerdir;
-         sıradaki çip kenardan görünür, kaydırılabildiği anlaşılır */
-      .duty-chip-grid {
-        display: flex; gap: 10px; margin: 12px -16px 0;
-        padding: 2px 16px 10px; overflow-x: auto;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      .voice-unsupported {
+        margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+        background: var(--warn-soft); border: 1.5px solid var(--warn);
+        color: var(--ink); font-size: .92rem; font-weight: 700; line-height: 1.45;
       }
-      .duty-chip-grid::-webkit-scrollbar { display: none; }
+      .voice-unsupported[hidden] { display: none !important; }
+      /* Tekrarlayan görevler alt alta dikey listedir; liste kendi
+         içinde yukarı-aşağı kaydırılır, çip yazıları kesilmez */
+      .duty-chip-grid {
+        display: flex; flex-direction: column; gap: 10px;
+        margin: 12px 0 0; padding: 2px 2px 10px;
+        max-height: min(46dvh, 430px);
+        overflow-y: auto; overflow-x: hidden;
+        scroll-snap-type: y proximity;
+        -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+        overscroll-behavior: contain;
+      }
       .duty-chip {
         position: relative; overflow: hidden;
-        flex: 0 0 auto; width: min(62vw, 248px);
+        flex: 0 0 auto; width: 100%; box-sizing: border-box;
         scroll-snap-align: start;
         font: inherit; cursor: pointer; text-align: left; min-width: 0;
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
@@ -1508,16 +1525,18 @@
       .duty-chip:active { background: var(--primary-soft); }
       .duty-chip.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
       .duty-chip .dc-title { display: block; font-weight: 900; font-size: 1.08rem; line-height: 1.25; overflow-wrap: anywhere; }
-      .duty-chip .dc-sub { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.35; }
+      .duty-chip .dc-sub { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-top: 2px; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
       .duty-chip.active .dc-sub { color: rgba(255, 255, 255, .88); }
 .new-duty-btn {
         width: 100%; margin-top: 10px; font: inherit; cursor: pointer;
-        border: 1.5px dashed var(--primary); background: transparent; color: var(--primary-dark);
+        border: 1.5px dashed #2e7d32;
+        background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+        color: #14532d;
         border-radius: 14px; padding: 12px; min-height: 3.4rem;
         font-weight: 900; font-size: .98rem;
         -webkit-tap-highlight-color: transparent;
       }
-      .new-duty-btn:active { background: var(--primary-soft); }
+      .new-duty-btn:active { background: #a5d6a7; }
       .quick-date-row, .end-offset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
       .end-offset-row[hidden], .end-later-btn[hidden] { display: none !important; }
       .quick-date-row .chip, .end-offset-row .chip { flex: 1 1 auto; text-align: center; }
@@ -1958,7 +1977,7 @@
       }
       .row-actions { gap: 6px; }
       .row-actions .icon-btn, .row-actions .share-duty.icon-only {
-        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; border-radius: 11px;
+        width: 2.75rem; height: 2.75rem; min-height: 2.75rem; border-radius: 11px;
       }
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
@@ -2837,7 +2856,10 @@
         <div class="sheet-handle" id="templateSheetHandle" aria-hidden="true"></div>
         <div class="sheet-head">
           <h2 id="templateSheetTitle">Görev Ekle</h2>
-          <button class="sheet-close" id="templateSheetClose" type="button" aria-label="Kapat">×</button>
+          <div class="sheet-head-actions">
+            <button class="sheet-ok" id="templateSheetOkBtn" type="button">Tamam</button>
+            <button class="sheet-close" id="templateSheetClose" type="button" aria-label="Kapat">×</button>
+          </div>
         </div>
         <div id="dutyFormWrap">
           <div class="wizard-steps" role="tablist" aria-label="Görev ekleme adımları">
@@ -2850,9 +2872,9 @@
           </div>
           <div class="wizard-pane" id="wizardStep1">
             <h3>1. Görevi seç</h3>
-            <p class="wizard-hint">Hangi göreve dokunursan o görev, seçili tarihle (bugün ya da takvimden dokunduğun gün) hazır gelir. Geçmişte aynı görev aynı başlangıç–bitiş saatleriyle en az iki kez tekrarlanmışsa saatler kendiliğinden dolar ve özet açılır; istersen özetten Geri ile tarih ve saatleri değiştirirsin. Böyle bir düzen yoksa saatler dolmaz, tarih ve saat adımında saatleri kendin seçersin. Seçim/İhraç gibi sabit ödemeli görevlerde dokunma, son ödeme tutarı dolu olarak ödeme adımını açar. Klavye yalnızca yeni görev yazarken açılır. İstersen sağ alttaki mikrofona bir kez dokunup görevi tek cümleyle söyle.</p>
+            <p class="wizard-hint">Bir göreve dokun; tekrarlayan görevde saatler hazır gelir. İstersen mikrofona dokunup tek cümleyle söyle.</p>
             <div class="duty-chip-grid" id="dutyChips"></div>
-            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz eklenmiş görevin yok. İlk görevini aşağıdan yaz; sonraki sefer düğme olarak burada çıkar. Aynı görevi aynı saatlerle ikinci kez eklersen saatlerini de hatırlar.</p>
+            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz görevin yok; ilk görevini aşağıdan yaz. Sonraki sefer düğme olarak burada çıkar.</p>
             <button class="new-duty-btn" id="newDutyBtn" type="button">+ Yeni görev yaz</button>
             <div id="newDutyWrap" hidden>
               <label for="dutyTitle">Görevin Adı</label>
@@ -2889,17 +2911,17 @@
             <div id="dutyEndWrap">
               <div class="datetime-grid">
                 <div>
-                  <label for="dutyEnd" id="dutyEndLabel">Bitiş Saati</label>
-                  <input type="text" class="digital-time" id="dutyEnd" readonly placeholder="--:--" autocomplete="off" aria-haspopup="dialog" aria-label="Bitiş Saati, saat ve dakikayı yaz" />
-                </div>
-                <div>
                   <label for="dutyEndDate">Bitiş Tarihi</label>
                   <input type="date" id="dutyEndDate" />
+                </div>
+                <div>
+                  <label for="dutyEnd" id="dutyEndLabel">Bitiş Saati</label>
+                  <input type="text" class="digital-time" id="dutyEnd" readonly placeholder="--:--" autocomplete="off" aria-haspopup="dialog" aria-label="Bitiş Saati, saat ve dakikayı yaz" />
                 </div>
               </div>
               <div class="end-date-bar">
                 <div class="edb-title" id="endDateBarTitle">Bitiş tarihi saatlerden kendiliğinden çıkar</div>
-                <div class="edb-sub" id="endDateBarSub">Bitiş saati başlangıçtan küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.</div>
+                <div class="edb-sub" id="endDateBarSub">Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.</div>
                 <div class="end-offset-row" id="endOffsetRow" role="group" aria-label="Bitiş günü seçimi">
                   <button class="chip" type="button" id="endSameDayBtn" aria-pressed="false">Aynı gün</button>
                   <button class="chip" type="button" id="endNextDayBtn" aria-pressed="false">Ertesi gün</button>
@@ -2954,6 +2976,7 @@
               <button class="btn" id="addDutyBtn" type="button">İleri</button>
               <button class="mic-btn" id="voiceBtn" type="button" aria-label="Sesle görev ekle" aria-pressed="false"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span id="voiceBtnText">Sesle Ekle</span></button>
             </div>
+            <div class="voice-unsupported" id="voiceUnsupported" role="status" hidden></div>
             <div class="undo-row">
               <div class="msg" id="addMsg" role="status"></div>
               <button class="btn secondary small" id="undoAddBtn" type="button" hidden>Geri al</button>
@@ -6966,71 +6989,92 @@
         }, 0);
         if (totalEl) totalEl.textContent = fmt(total) + " saat";
         showTotalEarn();
-        function dutyById(id) {
-          var target = null;
-          state.duties.forEach(function (x) { if (x.id === id) target = x; });
-          return target;
-        }
-        /* Seçim: tik kutusuna ya da satırın kendisine dokunulur */
-        function toggleDuty(id) {
-          var target = dutyById(id);
-          if (!target) return;
-          target.selected = !target.selected;
-          render();
-        }
-        box.querySelectorAll(".sel-check").forEach(function (btn) {
-          btn.addEventListener("click", function (ev) {
+        /* Liste tıklamaları tek delegasyonla dinlenir (wireEnteredList):
+           tablo yeniden çizilse de düzenle/sil/paylaş/seçim çalışır. */
+        wireEnteredList();
+      }
+
+      /* EKLENEN TÜM GÖREVLERİN LİSTESİ tıklamaları, kapsayıcıda tek
+         dinleyiciyle karşılanır. Önceden her çizimde düğmelere ayrı
+         dinleyici bağlanıyordu; tablo imza önbelleğiyle yeniden
+         çizilmediğinde ya da çizim yarıda kaldığında kalem düğmesi
+         tepkisiz kalabiliyordu. Delegasyonda dokunuş önce düğmeye
+         bakılır: kalem düzenleme ekranını açar, kırmızı çarpı onay
+         isteyip siler, WhatsApp paylaşır; bunlar seçimi değiştirmez.
+         Tik kutusu ve satırın kendisi seçimi değiştirir. Kimlik
+         karşılaştırması metin üzerinden yapılır. */
+      var enteredListWired = false;
+      function wireEnteredList() {
+        if (enteredListWired) return;
+        var box = document.getElementById("enteredRules");
+        if (!box) return;
+        enteredListWired = true;
+        box.addEventListener("click", function (ev) {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          function dutyByIdAttr(el) {
+            var id = el.getAttribute("data-id");
+            var target = null;
+            state.duties.forEach(function (x) {
+              if (String(x.id) === String(id)) target = x;
+            });
+            return target;
+          }
+          var editBtn = t.closest(".entered-edit");
+          if (editBtn) {
+            ev.preventDefault();
             ev.stopPropagation();
-            toggleDuty(+btn.getAttribute("data-id"));
-          });
-        });
-        box.querySelectorAll("tr[data-id]").forEach(function (row) {
-          row.addEventListener("click", function () {
-            toggleDuty(+row.getAttribute("data-id"));
-          });
-        });
-        /* Düzenle: Görev Ekle panelini açıp görevi yükler.
-           Sil: önce onay ister, ikinci dokunuşta siler.
-           Bu düğmeler seçimi değiştirmez. */
-        box.querySelectorAll(".entered-share").forEach(function (btn) {
-          btn.addEventListener("click", function (ev) {
+            var editTarget = dutyByIdAttr(editBtn);
+            if (editTarget) startEdit(editTarget);
+            return;
+          }
+          var shareBtn = t.closest(".entered-share");
+          if (shareBtn) {
+            ev.preventDefault();
             ev.stopPropagation();
-            var target = dutyById(+btn.getAttribute("data-id"));
-            if (target) openDutyShare(target);
-          });
-        });
-        box.querySelectorAll(".entered-edit").forEach(function (btn) {
-          btn.addEventListener("click", function (ev) {
+            var shareTarget = dutyByIdAttr(shareBtn);
+            if (shareTarget) openDutyShare(shareTarget);
+            return;
+          }
+          var delBtn = t.closest(".entered-del");
+          if (delBtn) {
+            ev.preventDefault();
             ev.stopPropagation();
-            var target = dutyById(+btn.getAttribute("data-id"));
-            if (target) startEdit(target);
-          });
-        });
-        box.querySelectorAll(".entered-del").forEach(function (btn) {
-          var confirming = false, timer = null;
-          btn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            if (!confirming) {
-              confirming = true;
-              btn.innerHTML = crossIconSvg(15) + "<span>Sil?</span>";
-              btn.classList.add("confirming");
-              btn.title = "Silmek için tekrar dokun";
-              timer = setTimeout(function () {
-                confirming = false;
-                if (btn.isConnected) {
-                  btn.innerHTML = crossIconSvg(20);
-                  btn.classList.remove("confirming");
-                  btn.title = "Görevi sil";
+            if (!delBtn.dataset.confirming) {
+              delBtn.dataset.confirming = "1";
+              delBtn.innerHTML = crossIconSvg(15) + "<span>Sil?</span>";
+              delBtn.classList.add("confirming");
+              delBtn.title = "Silmek için tekrar dokun";
+              delBtn._confirmTimer = setTimeout(function () {
+                delete delBtn.dataset.confirming;
+                if (delBtn.isConnected) {
+                  delBtn.innerHTML = crossIconSvg(20);
+                  delBtn.classList.remove("confirming");
+                  delBtn.title = "Görevi sil";
                 }
               }, 5000);
               return;
             }
-            if (timer) clearTimeout(timer);
-            var id = +btn.getAttribute("data-id");
-            if (editingId === id) cancelEdit();
-            state.duties = state.duties.filter(function (x) { return x.id !== id; });
+            if (delBtn._confirmTimer) clearTimeout(delBtn._confirmTimer);
+            var delTarget = dutyByIdAttr(delBtn);
+            if (!delTarget) return;
+            if (editingId === delTarget.id) cancelEdit();
+            state.duties = state.duties.filter(function (x) {
+              return x.id !== delTarget.id;
+            });
             render();
-          });
+            return;
+          }
+          var checkBtn = t.closest(".sel-check");
+          var row = t.closest("tr[data-id]");
+          var toggleEl = checkBtn || row;
+          if (toggleEl) {
+            var toggleTarget = dutyByIdAttr(toggleEl);
+            if (toggleTarget) {
+              toggleTarget.selected = !toggleTarget.selected;
+              render();
+            }
+          }
         });
       }
 
@@ -7344,8 +7388,8 @@
         if (laterBtnEl) laterBtnEl.hidden = isMatch;
         var barSub = document.getElementById("endDateBarSub");
         if (barSub) barSub.textContent = isMatch
-          ? "Maç süresi sabittir: hafta içi 3 saat, hafta sonu 4,5 saat. Bitiş, başlangıç saatine göre kendiliğinden çıkar."
-          : "Bitiş saati başlangıçtan küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.";
+          ? "Maç süresi sabit: hafta içi 3, hafta sonu 4,5 saat. Bitiş kendiliğinden çıkar."
+          : "Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.";
         var matchNote = document.getElementById("matchNote");
         matchNote.hidden = !isMatch;
         var summaryMatchNote = document.getElementById("summaryMatchNote");
@@ -7526,9 +7570,9 @@
          Görev ekleme sayfada ayrı bölüm değildir; formun tamamı
          sağ alttaki sabit yuvarlak düğmeden açılan bu sayfadadır. */
       var lastFabFocus = null;
-      function openTemplateSheet() {
+      function openTemplateSheet(force) {
         var sheet = document.getElementById("templateSheet");
-        if (!sheet || !sheet.hidden) return;
+        if (!sheet || (!sheet.hidden && !force)) return;
         lastFabFocus = document.activeElement;
         renderSuggestions();
         renderDutyChips();
@@ -7536,6 +7580,9 @@
         wizardGoStep(1);
         sheet.hidden = false;
         document.body.classList.add("sheet-open");
+        if (!voiceSupported()) {
+          voiceUnsupportedMsg("Sesle ekleme bu telefonda çalışmıyor; görevleri dokunarak ekleyebilirsiniz.");
+        }
         document.getElementById("fabAddBtn").setAttribute("aria-expanded", "true");
         var panel = sheet.querySelector(".sheet-panel");
         if (panel) panel.scrollTop = 0;
@@ -7574,6 +7621,11 @@
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
+      /* Tamam: ekranı kapatır; düzenleme açıksa düzenleme bırakılır */
+      document.getElementById("templateSheetOkBtn").addEventListener("click", function () {
+        if (editingId !== null) cancelEdit();
+        closeTemplateSheet();
+      });
       document.getElementById("templateSheet").addEventListener("click", function (ev) {
         if (ev.target === this) closeTemplateSheet();
       });
@@ -8057,8 +8109,17 @@
         wizardEndLater = !d.end && !isMatchDuty(d.title);
         wizardConfirmedSig = "";
         wizardNewDutyOpen = true;
-        openTemplateSheet();
-        wizardGoStep(1);
+        /* Panel kapalıysa açılır, açıksa da tazelenir; düzenleme
+           doğrudan tarih ve saat adımında görünür ki kaleme
+           dokununca ekranın açıldığı hemen anlaşılsın. Ad değiştir-
+           mek için Geri ile 1. adıma dönülür. */
+        openTemplateSheet(true);
+        var sheet = document.getElementById("templateSheet");
+        if (sheet && sheet.hidden) {
+          sheet.hidden = false;
+          document.body.classList.add("sheet-open");
+        }
+        wizardGoStep(2);
         var wrap = document.getElementById("newDutyWrap");
         if (wrap) wrap.hidden = false;
         wizardSync();
@@ -8681,8 +8742,8 @@
         }
         var progressBar = document.getElementById("wizardProgress");
         if (progressBar) progressBar.setAttribute("aria-valuenow", wizardStep);
-        /* Görev çiplerinde seçili olan belirginleşir ve yatay
-           sırada görünür alana kayar */
+        /* Görev çiplerinde seçili olan belirginleşir ve dikey
+           listede görünür alana kayar */
         var titleKey = norm(v.title);
         var chipsWrap = document.getElementById("dutyChips");
         document.querySelectorAll("#dutyChips .duty-chip").forEach(function (chip) {
@@ -8690,11 +8751,11 @@
             norm(chip.getAttribute("data-title") || "") === titleKey;
           chip.classList.toggle("active", isActive);
           if (isActive && chipsWrap && wizardStep === 1) {
-            var left = chip.offsetLeft - chipsWrap.offsetLeft;
-            if (left < chipsWrap.scrollLeft ||
-                left + chip.offsetWidth >
-                  chipsWrap.scrollLeft + chipsWrap.clientWidth) {
-              chipsWrap.scrollLeft = Math.max(0, left - 16);
+            var top = chip.offsetTop - chipsWrap.offsetTop;
+            if (top < chipsWrap.scrollTop ||
+                top + chip.offsetHeight >
+                  chipsWrap.scrollTop + chipsWrap.clientHeight) {
+              chipsWrap.scrollTop = Math.max(0, top - 8);
             }
           }
         });
@@ -8821,6 +8882,10 @@
         /* Alt düğmeler */
         var backBtn = document.getElementById("wizardBackBtn");
         if (backBtn) backBtn.hidden = wizardStep === 1;
+        /* Düzenlerken Vazgeç zaten formu bırakır; Temizle gizlenir
+           ki alt çubuk düğmeleri sıkışıp yazılar kesilmesin */
+        var clearBtn = document.getElementById("clearDutyBtn");
+        if (clearBtn) clearBtn.hidden = editingId !== null;
         var primary = document.getElementById("addDutyBtn");
         if (primary) {
           primary.textContent = wizardStep < 3 ? "İleri"
@@ -9027,7 +9092,7 @@
          tekrar dokununca dinleme kapanır. Seçenekler (görev
          düğmeleri, tarih, saatler) hep önünde durur; ses
          yalnızca doldurur, yanlış duyarsa dokunarak düzeltilir.
-         Tanıma desteklenmiyorsa düğme görünmez, kısa not çıkar;
+         Tanıma desteklenmiyorsa düğme görünür kalır, altında uyarı çıkar;
          izin reddedilirse dokunarak devam edilir. */
       var voiceRec = null;
       var voiceListening = false; /* tanıma şu an çalışıyor mu */
@@ -9042,6 +9107,19 @@
       function voiceStatus(text) {
         var el = document.getElementById("voiceStatus");
         if (el) el.textContent = text || "";
+      }
+      /* Sesle ekleme çalışmıyorsa (destek yok / izin reddi) uyarı,
+         düğmenin altında açıkça yazılır; düğme görünür kalır. */
+      function voiceUnsupportedMsg(text) {
+        var el = document.getElementById("voiceUnsupported");
+        if (!el) return;
+        if (text) {
+          el.textContent = text;
+          el.hidden = false;
+        } else {
+          el.textContent = "";
+          el.hidden = true;
+        }
       }
       function voiceUi() {
         var btn = document.getElementById("voiceBtn");
@@ -9294,8 +9372,10 @@
         var btn = document.getElementById("voiceBtn");
         if (!btn) return;
         if (!voiceSupported()) {
-          btn.hidden = true;
-          voiceStatus("Bu telefonda sesli ekleme çalışmıyor; dokunarak ekleyebilirsin.");
+          voiceUnsupportedMsg("Sesle ekleme bu telefonda çalışmıyor; görevleri dokunarak ekleyebilirsiniz.");
+          btn.addEventListener("click", function () {
+            voiceUnsupportedMsg("Sesle ekleme bu telefonda çalışmıyor; görevleri dokunarak ekleyebilirsiniz.");
+          });
           return;
         }
         /* Dinleme açıkken tarayıcı sessizlikte tanımayı kapatırsa
@@ -9356,9 +9436,11 @@
           rec.onerror = function (ev) {
             if (rec !== voiceRec) return;
             var err = ev && ev.error;
-            if (err === "not-allowed" || err === "service-not-allowed") {
+            if (err === "not-allowed" || err === "service-not-allowed" ||
+                err === "audio-capture") {
               stopVoice();
-              voiceStatus("Mikrofon izni verilmedi; dokunarak eklemeye devam edebilirsin.");
+              voiceStatus("");
+              voiceUnsupportedMsg("Mikrofon izni verilmedi; sesle ekleme bu telefonda çalışmıyor, görevleri dokunarak ekleyebilirsiniz.");
             } else if (err === "network") {
               stopVoice();
               voiceStatus("Ses tanıma için internet gerekir; dokunarak ekleyebilirsin.");
@@ -9386,6 +9468,7 @@
         }
         btn.addEventListener("click", function () {
           if (voiceWanted) { stopVoice(); voiceStatus(""); return; }
+          voiceUnsupportedMsg("");
           voiceWanted = true;
           voiceStartedAt = Date.now();
           voiceSilentRestarts = 0;
@@ -9597,6 +9680,130 @@
           return d.hours === null && !isMatchDuty(d.title);
         });
 
+        /* Takvim analizi: seçili görevlerin ay içinde hangi
+           günlere denk geldiği, boş günler, hafta sonu yoğunluğu,
+           ardışık görev günleri ve en uzun boş aralık */
+        var calDaysInMonth = new Date(ym.y, ym.m, 0).getDate();
+        var calDutyDaySet = {};
+        var calDayComputed = {};
+        cur.duties.filter(function (d) { return d.selected; }).forEach(function (d) {
+          dutyMonthPortion(d, cur.key).segs.forEach(function (seg) {
+            calDutyDaySet[seg.date] = true;
+            calDayComputed[seg.date] =
+              (calDayComputed[seg.date] || 0) + seg.computed;
+          });
+        });
+        var calDutyDays = Object.keys(calDutyDaySet).sort();
+        var calWeekendTotal = 0, calWeekendDuty = 0, calHolidayDuty = 0;
+        var calEmptyWeekends = [];
+        var calWeekdayCounts = [0, 0, 0, 0, 0, 0, 0];
+        var calLongestRun = 0, calRun = 0, calLongestGap = 0, calGap = 0;
+        var calRunStart = "", calLongestRunStart = "";
+        for (var calD = 1; calD <= calDaysInMonth; calD++) {
+          var calKey = dateStr(ym.y, ym.m, calD);
+          var calHas = !!calDutyDaySet[calKey];
+          if (isWeekend(calKey)) {
+            calWeekendTotal++;
+            if (calHas) calWeekendDuty++;
+            else calEmptyWeekends.push(calKey);
+          }
+          if (calHas && holidayName(calKey)) calHolidayDuty++;
+          if (calHas) {
+            calWeekdayCounts[parseDateStr(calKey).getDay()]++;
+            if (!calRun) calRunStart = calKey;
+            calRun++;
+            if (calRun > calLongestRun) {
+              calLongestRun = calRun;
+              calLongestRunStart = calRunStart;
+            }
+            calGap = 0;
+          } else {
+            calRun = 0;
+            calGap++;
+            if (calGap > calLongestGap) calLongestGap = calGap;
+          }
+        }
+        var calBusiestWeekday = 0;
+        calWeekdayCounts.forEach(function (n, i) {
+          if (n > calWeekdayCounts[calBusiestWeekday]) calBusiestWeekday = i;
+        });
+        var calBusiestDay = null;
+        calDutyDays.forEach(function (k) {
+          if (!calBusiestDay ||
+              calDayComputed[k] > calDayComputed[calBusiestDay]) {
+            calBusiestDay = k;
+          }
+        });
+        var todayKey = dateOffsetStr(0);
+        var isCurrentMonth = cur.key === todayKey.slice(0, 7);
+        var calUpcomingEmptyWeekends = calEmptyWeekends.filter(function (k) {
+          return !isCurrentMonth || k >= todayKey;
+        });
+
+        /* Bu ay hangi göreve kaç kez gidildi (sayı grafiği) */
+        var curCountMap = {}, curCountOrder = [];
+        cur.duties.filter(function (d) {
+          return d.selected && inMonth(d, ym);
+        }).forEach(function (d) {
+          var k = norm(d.title).trim();
+          if (!k) return;
+          if (!curCountMap[k]) {
+            curCountMap[k] = { title: d.title, count: 0, computed: 0 };
+            curCountOrder.push(k);
+          }
+          curCountMap[k].count++;
+          curCountMap[k].computed += dutyMonthPortion(d, cur.key).computed;
+        });
+        var curCounts = curCountOrder.map(function (k) {
+          return curCountMap[k];
+        }).sort(function (a, b) {
+          return b.count - a.count || b.computed - a.computed;
+        });
+
+        /* Hangi saatlerde çalışıldı (kadran grafiği): saat saat dakika */
+        var clockMins = [];
+        for (var ch = 0; ch < 24; ch++) clockMins[ch] = 0;
+        cur.duties.filter(function (d) { return d.selected; }).forEach(function (d) {
+          if (dutyKind(d.title) !== "normal") return;
+          var sMin = timeToMinutes(d.start), eMin = timeToMinutes(d.end);
+          if (sMin === null || eMin === null || !d.date) return;
+          var dp = d.date.split("-");
+          var baseDay = Math.floor(
+            Date.UTC(+dp[0], +dp[1] - 1, +dp[2]) / 86400000);
+          var startAbs = baseDay * 1440 + sMin;
+          var endAbs = (baseDay + dutyEndOffset(d)) * 1440 + eMin;
+          if (endAbs <= startAbs) endAbs += 1440;
+          for (var t = Math.floor(startAbs / 60) * 60; t < endAbs; t += 60) {
+            var overlap = Math.min(endAbs, t + 60) - Math.max(startAbs, t);
+            if (overlap <= 0) continue;
+            var dayIdx = Math.floor(t / 1440);
+            var dt2 = new Date(dayIdx * 86400000);
+            var segKey = dateStr(dt2.getUTCFullYear(),
+              dt2.getUTCMonth() + 1, dt2.getUTCDate());
+            if (segKey.slice(0, 7) !== cur.key) continue;
+            clockMins[((t / 60) % 24 + 24) % 24] += overlap;
+          }
+        });
+        var clockTotalMin = clockMins.reduce(function (a, b) { return a + b; }, 0);
+        var clockPeakHour = 0;
+        clockMins.forEach(function (n, i) {
+          if (n > clockMins[clockPeakHour]) clockPeakHour = i;
+        });
+        var clockNightMin = 0;
+        for (var nh = 0; nh < 6; nh++) clockNightMin += clockMins[nh];
+
+        /* Yıllık görünüm: kota dolan / aşılan aylar ve toplam */
+        var yearQuotaFilled = 0, yearExcessMonths = 0, yearWorkedTotal = 0;
+        var yearExcessTotal = 0;
+        allMonths.forEach(function (m) {
+          yearWorkedTotal += m.worked;
+          if (m.worked >= m.target - 0.001 && m.target > 0) yearQuotaFilled++;
+          if (m.worked > m.target + 0.001) {
+            yearExcessMonths++;
+            yearExcessTotal += m.worked - m.target;
+          }
+        });
+
         /* Robot özeti */
         var robot = [];
         robot.push("Merhaba! " + cur.label + " ayını inceledim: " +
@@ -9617,6 +9824,14 @@
             (bestDuty.earnPerHour !== null && !hide
               ? " ve saat başına yaklaşık " + fmtMoney(bestDuty.earnPerHour) +
                 " kazandırıyor" : "") + ".");
+        }
+        if (calDutyDays.length) {
+          robot.push("Takvimde " + calDaysInMonth + " günün " +
+            calDutyDays.length + "'ünde görevin var; hafta sonlarının " +
+            calWeekendDuty + "/" + calWeekendTotal + "'inde çalışmışsın" +
+            (calLongestRun >= 2
+              ? ", en uzun ardışık görev dizin " + calLongestRun + " gün"
+              : "") + ".");
         }
         if (prev.worked > 0.001) {
           var diffPrev = cur.worked - prev.worked;
@@ -9885,6 +10100,206 @@
         } else {
           html += "<p>Net maaş kaydedilince maaş değişimlerinin ek mesaiye " +
             "etkisi de burada gösterilir.</p>";
+        }
+
+        /* 8) Takvim analizi */
+        html += "<h3>Takvim Analizi</h3>";
+        if (calDutyDays.length) {
+          html += "<p>" + esc(cur.label) + " takviminde <strong>" +
+            calDaysInMonth + " günün " + calDutyDays.length +
+            "'ünde</strong> seçili görevin var, " +
+            (calDaysInMonth - calDutyDays.length) + " gün boş. " +
+            "İlk görev <strong>" + fmtDateDots(calDutyDays[0]) +
+            "</strong>, son görev <strong>" +
+            fmtDateDots(calDutyDays[calDutyDays.length - 1]) +
+            "</strong> tarihinde.</p>";
+          html += "<p>Hafta sonu yoğunluğu: <strong>" + calWeekendTotal +
+            " hafta sonu gününün " + calWeekendDuty + "'inde</strong> " +
+            "görevin var" +
+            (calHolidayDuty
+              ? "; resmî tatile denk gelen görev günü <strong>" +
+                calHolidayDuty + "</strong>"
+              : "") +
+            ". Hafta sonu ve resmî tatil ×1,5 çarpanlı olduğu için bu " +
+            "günlerdeki görevler kotayı daha hızlı doldurur.</p>";
+          if (calLongestRun >= 2) {
+            html += "<p>En uzun ardışık görev dizin <strong>" +
+              calLongestRun + " gün</strong> (" +
+              fmtDateDots(calLongestRunStart) + " tarihinden başlayarak). " +
+              (calLongestRun >= 3
+                ? "Üç gün ve üzeri ardışık görev yorucudur; dizinin " +
+                  "ardına boş gün bırakmak dinlenmeni korur."
+                : "Kısa diziler hâlinde çalışıyorsun; aralara boş gün " +
+                  "girmesi dinlenme açısından iyi.") + "</p>";
+          }
+          html += "<p>En uzun boş aralık <strong>" + calLongestGap +
+            " gün</strong>. En sık görev günü <strong>" +
+            DAY_NAMES[calBusiestWeekday] + "</strong> (" +
+            calWeekdayCounts[calBusiestWeekday] + " kez)" +
+            (calBusiestDay
+              ? "; en yoğun gün <strong>" + fmtDateDots(calBusiestDay) +
+                "</strong> (" + fmt(calDayComputed[calBusiestDay]) +
+                " sonuç saati)"
+              : "") + ".</p>";
+          if (cur.remaining > 0.001 && calUpcomingEmptyWeekends.length) {
+            html += "<p>Kalan " + fmt(cur.remaining) + " saat için boş " +
+              "hafta sonu günleri: <strong>" +
+              calUpcomingEmptyWeekends.slice(0, 4).map(function (k) {
+                return fmtDateDots(k) + " " +
+                  DAY_NAMES[parseDateStr(k).getDay()];
+              }).join(", ") + "</strong>. Bu günlere görev alırsan " +
+              "×1,5 çarpanla kalan daha az çalışma süresiyle kapanır.</p>";
+          }
+        } else {
+          html += "<p>Bu ayın takviminde seçili görev günü yok; görev " +
+            "ekledikçe hangi günlerde çalıştığın, boş günlerin ve " +
+            "hafta sonu yoğunluğun burada yorumlanır.</p>";
+        }
+
+        /* 9) Grafiklerin karşılaştırması: sayı, kadran, yıllık, ilerleme */
+        html += "<h3>Grafiklerin Karşılaştırması</h3>";
+        if (curCounts.length) {
+          var topCount = curCounts[0];
+          html += "<p><strong>Hangi göreve kaç kez:</strong> bu ay en sık " +
+            "<strong>" + esc(topCount.title) + "</strong> görevine " +
+            "gittin (" + topCount.count + " kez, " +
+            fmt(topCount.computed) + " sonuç saati). " +
+            curCounts.slice(0, 4).map(function (c) {
+              return esc(c.title) + " " + c.count + " kez";
+            }).join(", ") + "." +
+            (cur.worked > 0.001
+              ? " " + esc(topCount.title) + " tek başına bu ayın " +
+                "çalışılan saatinin %" +
+                fmtPct(Math.min(100, topCount.computed / cur.worked * 100)) +
+                "'ini oluşturuyor."
+              : "") + "</p>";
+          var maxCurCount = topCount.count;
+          curCounts.slice(0, 5).forEach(function (c) {
+            html += aiBar(c.title, c.count, maxCurCount, c.count + " kez");
+          });
+        }
+        if (clockTotalMin > 0) {
+          html += "<p><strong>Hangi saatlerde çalışıldı:</strong> en " +
+            "yoğun saat aralığın <strong>" + pad(clockPeakHour) + ".00-" +
+            pad((clockPeakHour + 1) % 24) + ".00</strong> (toplam " +
+            fmt(clockMins[clockPeakHour] / 60) + " saat). " +
+            "00.00-06.00 arası gece çalışman, saati belli çalışmanın " +
+            "%" + fmtPct(clockNightMin / clockTotalMin * 100) + "'i" +
+            (clockNightMin / clockTotalMin > 0.25
+              ? "; gece ağırlığı belirgin, ertesi güne sarkan görevlerin " +
+                "bitiş tarihlerini özet adımında kontrol etmen özellikle " +
+                "önemli."
+              : ".") + "</p>";
+        } else {
+          html += "<p><strong>Hangi saatlerde çalışıldı:</strong> bu ay " +
+            "başlangıç-bitiş saati belli seçili görev yok; saatleri " +
+            "girilen görevler kadran grafiğine ve bu yoruma katılır.</p>";
+        }
+        if (allMonths.length) {
+          html += "<p><strong>Yıllık çalışma saatleri:</strong> kayıtlı " +
+            allMonths.length + " ayda toplam <strong>" +
+            fmt(yearWorkedTotal) + " saat</strong> çalıştın; " +
+            yearQuotaFilled + " ayda kota doldu" +
+            (yearExcessMonths
+              ? ", " + yearExcessMonths + " ayda kota aşıldı (toplam " +
+                fmt(yearExcessTotal) + " saat ödenmeyen fazla)"
+              : "") +
+            ". Ay ortalaman " + fmt(avgWorked) + " saat" +
+            (bestMonth && bestMonth.worked > 0.001
+              ? "; en yoğun ayın " + esc(bestMonth.label) + " (" +
+                fmt(bestMonth.worked) + " saat)"
+              : "") + ".</p>";
+          var yearMax = Math.max.apply(null, allMonths.map(function (m) {
+            return Math.max(m.worked, m.target);
+          }).concat([0.001]));
+          allMonths.slice(-6).forEach(function (m) {
+            html += aiBar(m.label, m.worked, yearMax,
+              fmt(m.worked) + " / " + fmt(m.target) + " saat",
+              m.worked > m.target + 0.001 ? "excess" : "");
+          });
+        }
+        html += "<p><strong>Mesaide İlerleme:</strong> kotanın %" +
+          fmtPct(pctDone) + "'i doldu (" + fmt(payable) + " / " +
+          fmt(cur.target) + " ödenecek saat)" +
+          (excess > 0.001
+            ? "; ilerleme çubuğu %100'de durur, " + fmt(excess) +
+              " saat fazla kırmızı çubukta ayrıca görünür ve ödenmez."
+            : cur.remaining > 0.001
+              ? "; kalan " + fmt(cur.remaining) + " saat, hafta sonu " +
+                "görevleriyle ×1,5 çarpan sayesinde " +
+                fmt(cur.remaining / 1.5) + " saatlik çalışmayla kapanır."
+              : "; kota tam doldu.") + "</p>";
+        if (isCurrentMonth && cur.remaining > 0.001) {
+          var daysLeft = calDaysInMonth - (+todayKey.slice(8, 10)) + 1;
+          if (daysLeft > 0) {
+            html += "<p>Bugünden ay sonuna <strong>" + daysLeft +
+              " gün</strong> kaldı; kalanı bu günlere yayarsan günde " +
+              "ortalama <strong>" + fmt(cur.remaining / daysLeft) +
+              " sonuç saati</strong> gerekir. Boş hafta sonu günleri " +
+              "bu hesabı en hızlı kapatır.</p>";
+          }
+        }
+
+        /* 10) Öneriler: tüm bölümlerden çıkan somut adımlar */
+        var aiAdvice = [];
+        if (excess > 0.001) {
+          aiAdvice.push("Bu ay kotayı " + fmt(excess) + " saat aştın; " +
+            "yeni görevi gelecek aya bırakırsan aynı çalışma ödenecek " +
+            "saate yazılır.");
+        } else if (cur.remaining > 0.001) {
+          aiAdvice.push("Kalan " + fmt(cur.remaining) + " saat için " +
+            (calUpcomingEmptyWeekends.length
+              ? "boş hafta sonu günlerinden birine (" +
+                fmtDateDots(calUpcomingEmptyWeekends[0]) + ") görev almak " +
+                "×1,5 çarpanla en az çalışmayla kapatır."
+              : "hafta sonu/resmî tatil görevi ×1,5 çarpanla en az " +
+                "çalışmayla kapatır."));
+        } else {
+          aiAdvice.push("Kota tam doldu; bu ay ek görev alırsan tamamı " +
+            "ödenmeyen fazlaya girer.");
+        }
+        if (bestDuty) {
+          aiAdvice.push("Saat başına en verimli görevin " + bestDuty.title +
+            " (1 saat = " + fmt(bestDuty.perRawHour) + " sonuç saati); " +
+            "seçme şansın olduğunda bu görevi hafta sonuna denk getirmek " +
+            "kazancı artırır.");
+        }
+        if (calLongestRun >= 3) {
+          aiAdvice.push(calLongestRun + " gün ardışık görev dizin var; " +
+            "ardına en az bir boş gün bırakmak dinlenmeni korur.");
+        }
+        if (dnTotal > 0.001 && nightH > dayH) {
+          aiAdvice.push("Çalışmanın çoğu geceye denk geliyor; gece " +
+            "görevlerinin ertesi gün bitişlerini ve gündüz dinlenmeni " +
+            "planlamak yorgunluğu azaltır.");
+        }
+        if (typeTotal > 0.001 && (weekend + holiday) / typeTotal < 0.2 &&
+            cur.remaining > 0.001) {
+          aiAdvice.push("Sonuç saatlerinin yalnızca %" +
+            fmtPct((weekend + holiday) / typeTotal * 100) +
+            "'i ×1,5 çarpanlı günlerden geliyor; hafta sonu görevi " +
+            "oranını artırmak kotayı aynı sürede daha çabuk doldurur.");
+        }
+        if (pendingFuture.length) {
+          aiAdvice.push(pendingFuture.length + " ileri tarihli görevin " +
+            "mavi tiksiz duruyor; zamanı gelince tiklersen hesaba katılır, " +
+            "gitmeyeceksen WhatsApp simgesiyle paylaşabilirsin.");
+        }
+        if (missingEnd.length) {
+          aiAdvice.push(missingEnd.length + " görevin bitişi girilmemiş; " +
+            "kalem simgesiyle açıp bitiş saatini eklersen saatleri ve " +
+            "kazançları hesaba katılır.");
+        }
+        if (yearExcessMonths >= 2) {
+          aiAdvice.push("Kayıtlı aylardan " + yearExcessMonths +
+            "'inde kota aşıldı (toplam " + fmt(yearExcessTotal) +
+            " saat ödenmeyen fazla); ay ortasında Mesaide İlerleme " +
+            "çubuğuna bakıp görevleri aylara yaymak bu kaybı azaltır.");
+        }
+        if (aiAdvice.length) {
+          html += "<h3>Öneriler</h3><ul>" + aiAdvice.map(function (t) {
+            return "<li>" + esc(t) + "</li>";
+          }).join("") + "</ul>";
         }
 
         html += "<p class='ai-note'>Bu analiz telefonda hesaplanır; internet " +
