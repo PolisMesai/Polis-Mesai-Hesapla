@@ -1403,13 +1403,14 @@
       /* İleri tarihli (bitişi beklenen) görev takvimde gri görünür */
       .cal-day .tag.future { background: #8b98a3; color: #ffffff; opacity: 1; }
 
-      /* Görevi Paylaş düğmesi: başında çok küçük WhatsApp simgesi.
+      /* Görevi Paylaş düğmesi: beyaz zemin üzerinde büyük yeşil
+         WhatsApp simgesi, köşesinde paylaş işaretli yeşil rozet.
          Mavi tiki olmayan her görevde görünür; takvimde görünmez. */
       .share-duty {
         flex: 0 0 auto;
         display: inline-flex; align-items: center; gap: 6px;
         background: #ffffff; color: #12a50f;
-        border: 1.5px solid #bfe3bd; border-radius: 8px; cursor: pointer;
+        border: 2px solid #63c95e; border-radius: 8px; cursor: pointer;
         font: inherit; font-size: .8rem; font-weight: 700;
         padding: 6px 10px; min-height: 2.5rem;
         -webkit-tap-highlight-color: transparent;
@@ -2269,12 +2270,14 @@
         table.entered th, table.entered td { padding: 6px 1px; }
         table.entered th { font-size: .54rem; }
         table.entered th:nth-child(1) { width: 11.5%; }
-        table.entered th:nth-child(2) { width: 22%; }
+        table.entered th:nth-child(2) { width: 20.5%; }
         table.entered th:nth-child(3) { width: 17.5%; }
         table.entered th:nth-child(4) { width: 11%; }
         table.entered th:nth-child(5) { width: 11.5%; }
         table.entered th:nth-child(6) { width: 12.5%; }
-        table.entered th:nth-child(7) { width: 14%; }
+        /* İŞLEM, 48px'lik büyük WhatsApp paylaş düğmesinin
+           sığacağı genişlikte; artan yer TARİH sütunundan alınır */
+        table.entered th:nth-child(7) { width: 15.5%; }
         table.entered th .check-mini { width: 14px; height: 14px; font-size: .58rem; margin-right: 2px; }
         .sel-check { width: 34px; height: 34px; min-height: 34px; font-size: 1.1rem; }
         .d-date { font-size: .69rem; letter-spacing: -.4px; }
@@ -2283,8 +2286,13 @@
         table.entered td.num { white-space: normal; word-break: normal; overflow-wrap: normal; }
         table.entered .entered-sub { font-size: .68rem; overflow-wrap: normal; }
         table.entered .row-actions { gap: 5px; justify-content: center; }
-        table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
+        table.entered .row-actions .icon-btn {
           width: 38px; height: 38px; min-height: 38px; border-radius: 10px;
+        }
+        /* WhatsApp paylaş düğmesi telefonda da en az 48px:
+           rahat dokunulur, simge belirgin görünür */
+        table.entered .row-actions .share-duty.icon-only {
+          width: 48px; height: 48px; min-height: 48px; border-radius: 12px;
         }
         /* Silme onayı dar sütuna sığar: kırmızı düğmede yalnızca
            "Sil?" yazısı görünür, taşma olmaz */
@@ -2298,21 +2306,25 @@
         table.entered th { font-size: .52rem; }
         /* Dar telefonda da uzun sayılar (18,75) bölünmez: SAAT ve
            SONUÇ biraz daha geniş, İŞLEM tek düğme genişliğinde */
-        table.entered th:nth-child(1) { width: 11%; }
-        table.entered th:nth-child(2) { width: 21.5%; }
-        table.entered th:nth-child(3) { width: 17.5%; }
+        table.entered th:nth-child(1) { width: 10.5%; }
+        table.entered th:nth-child(2) { width: 20%; }
+        table.entered th:nth-child(3) { width: 17%; }
         table.entered th:nth-child(4) { width: 11.5%; }
         table.entered th:nth-child(5) { width: 11.5%; }
         table.entered th:nth-child(6) { width: 13%; }
-        table.entered th:nth-child(7) { width: 14%; }
+        /* Dar telefonda da 48px'lik paylaş düğmesi sütuna sığar */
+        table.entered th:nth-child(7) { width: 16.5%; }
         table.entered th .check-mini { width: 13px; height: 13px; font-size: .55rem; }
         .sel-check { width: 30px; height: 30px; min-height: 30px; }
         .d-date { font-size: .64rem; }
         .d-time { font-size: .67rem; }
         table.entered .entered-sub { font-size: .64rem; }
         .entered-sub.pending-sub { font-size: .66rem; }
-        table.entered .row-actions .icon-btn, table.entered .row-actions .share-duty.icon-only {
+        table.entered .row-actions .icon-btn {
           width: 36px; height: 36px; min-height: 36px;
+        }
+        table.entered .row-actions .share-duty.icon-only {
+          width: 48px; height: 48px; min-height: 48px;
         }
         table.entered .row-actions .icon-btn.confirming { padding: 0 5px; font-size: .7rem; }
       }
@@ -2533,13 +2545,28 @@
         background: var(--danger); color: #ffffff; border: 1.5px solid var(--danger);
         font-size: .8rem; font-weight: 800; white-space: nowrap;
       }
+      /* WhatsApp paylaş düğmesi diğer simgelerden belirgin büyük:
+         beyaz zemin, büyük yeşil balon ve köşede paylaş rozeti */
       .share-duty.icon-only {
-        width: 2.5rem; height: 2.5rem; min-height: 2.5rem; padding: 0;
-        justify-content: center; border-radius: 10px;
+        position: relative;
+        width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0;
+        justify-content: center; border-radius: 13px;
+      }
+      .share-duty .share-badge {
+        position: absolute; top: 1px; right: 1px;
+        width: 19px; height: 19px; border-radius: 50%;
+        background: #12a50f; color: #ffffff;
+        border: 1.5px solid #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .28);
+        display: flex; align-items: center; justify-content: center;
+        pointer-events: none;
       }
       .row-actions { gap: 6px; }
-      .row-actions .icon-btn, .row-actions .share-duty.icon-only {
+      .row-actions .icon-btn {
         width: 2.75rem; height: 2.75rem; min-height: 2.75rem; border-radius: 11px;
+      }
+      .row-actions .share-duty.icon-only {
+        width: 3.25rem; height: 3.25rem; min-height: 3.25rem; border-radius: 13px;
       }
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
@@ -3197,7 +3224,7 @@
           <span class="collapse-icon" aria-hidden="true">▾</span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
-          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan görevde <strong>WhatsApp</strong> simgesi görevi paylaşır.</p>
+          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan görevde köşesi <strong>paylaş işaretli büyük WhatsApp</strong> simgesi görevi paylaşır.</p>
           <div id="enteredRules"></div>
           <div class="entered-total" id="enteredTotalWrap"><span>TOPLAM</span><span class="total-earn" id="enteredTotalEarn" hidden></span><span class="total-value" id="enteredTotal">0 saat</span></div>
         </div>
@@ -4605,6 +4632,15 @@
          içinde telefon; rengi düğmenin yazı renginden alır */
       function waIconSvg(size) {
         return "<svg width='" + size + "' height='" + size + "' viewBox='0 0 100 100' fill='currentColor' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round' fill-rule='evenodd' aria-hidden='true'><path d='M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z'/></svg>";
+      }
+      /* Paylaş işareti: üç nokta ve aralarındaki bağlantı çizgileri;
+         WhatsApp simgesinin köşesindeki yeşil rozetin içinde beyaz */
+      function shareIconSvg(size) {
+        return "<svg width='" + size + "' height='" + size + "' viewBox='0 0 24 24' fill='none' aria-hidden='true'>" +
+          "<path d='M8.7 10.5l6.6-3.8M8.7 13.5l6.6 3.8' stroke='currentColor' stroke-width='2.3' stroke-linecap='round'/>" +
+          "<circle cx='5.8' cy='12' r='2.9' fill='currentColor'/>" +
+          "<circle cx='18.2' cy='5.2' r='2.9' fill='currentColor'/>" +
+          "<circle cx='18.2' cy='18.8' r='2.9' fill='currentColor'/></svg>";
       }
       /* Kalem (düzenle) ve kırmızı çarpı (sil) simgeleri */
       function pencilIconSvg(size) {
@@ -8921,15 +8957,17 @@
             (d.selected ? "✓" : "") + "</button></td>";
           /* Görevi Paylaş: mavi tiki olmayan her görevde (ileri
              tarihli, ileri saatli ve "Bitiş bekleniyor"
-             durumundakiler dahil) WhatsApp simgesi görünür, yazı
-             yoktur; görev mavi tiklenince simge kaybolur.
+             durumundakiler dahil) büyük WhatsApp simgesi ve
+             köşesinde paylaş işaretli rozet görünür, yazı yoktur;
+             görev mavi tiklenince simge kaybolur.
              Düzenle kalem, sil kırmızı çarpı simgesidir. */
           var shareable = !d.selected;
           var actions = "<td><div class='row-actions'>" +
             (shareable
               ? "<button type='button' class='share-duty icon-only entered-share' data-id='" + d.id +
                 "' title='Görevi Paylaş' aria-label='" + esc(d.title) + " görevini WhatsApp grubunda paylaş'>" +
-                waIconSvg(23) + "</button>"
+                waIconSvg(31) +
+                "<span class='share-badge' aria-hidden='true'>" + shareIconSvg(11) + "</span></button>"
               : "") +
             "<button type='button' class='icon-btn entered-edit' data-id='" + d.id +
             "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(22) + "</button>" +
