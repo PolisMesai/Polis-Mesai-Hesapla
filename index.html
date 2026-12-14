@@ -288,6 +288,14 @@
       .salary-cal-status { margin: 8px 0 2px; font-size: .92rem; line-height: 1.4; font-weight: 900; color: var(--good); }
       .salary-cal-status[hidden] { display: none !important; }
       .salary-cal-help { margin: 0 0 9px; font-size: .84rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft); }
+      /* Borç kesintisi uyarısı: tutar içermez, Gizle açıkken de görünür. */
+      .salary-cal-debt-note {
+        margin: 9px 0 2px; padding: 8px 10px;
+        border: 1.5px solid var(--warn); border-radius: 12px;
+        background: var(--warn-soft); color: var(--ink);
+        font-size: .92rem; line-height: 1.4; font-weight: 800;
+        overflow-wrap: break-word;
+      }
       .salary-cal-panel label { display: block; margin: 8px 0 4px; font-size: .88rem; font-weight: 800; color: var(--primary-dark); }
       .salary-cal-panel label:first-of-type { margin-top: 0; }
       .salary-cal-panel select, .salary-cal-panel input { width: 100%; font-weight: 800; }
@@ -2476,6 +2484,7 @@
               <p class="salary-cal-status" id="salaryCalStatus" hidden></p>
               <label for="salaryCalMonth">Kalibrasyon ayı</label>
               <select id="salaryCalMonth"></select>
+              <p class="salary-cal-debt-note">Bankaya borç kesintisiyle düşük yatıyorsa bordrodaki net maaşını gir.</p>
               <div class="salary-cal-grid">
                 <div>
                   <label for="salaryCalNet">O ayın net maaşı (TL)</label>
