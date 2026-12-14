@@ -6383,7 +6383,10 @@
          saparsa (örn. yanlış dönemin ödemesi girilmişse)
          kaydetmeden önce uyarı çıkar; kullanıcı "Vazgeç" ile
          kaydetmez ya da "Yine de kaydet" ile bilerek kaydeder.
-         Sapma %8 içindeyse uyarısız kaydedilir. Uyarı beklerken
+         Sapma %8 içindeyse uyarısız kaydedilir. Kayıt başarılı
+         olunca panelde "✓ Kalibrasyon yapıldı" kısa süre görünür
+         ve panel yaklaşık 1,5 saniye sonra kendiliğinden kapanır;
+         uyarı durumlarında panel kapanmaz. Uyarı beklerken
          ay/alan değişirse veya dönem değişirse bekleyen onay
          düşer; eski değerler kaydedilemez.
          Gizle açıkken tutarlar ***** görünür, bölen sayısı
@@ -6395,6 +6398,13 @@
       var calPrefilledFor = "";
       var calPending = null; /* uyarı sonrası onay bekleyen kayıt */
       var calUiEra = ""; /* panelin en son gösterdiği dönem */
+      var calAutoCloseTimer = null; /* Kaydet sonrası kendiliğinden kapanma */
+      function cancelCalAutoClose() {
+        if (calAutoCloseTimer !== null) {
+          clearTimeout(calAutoCloseTimer);
+          calAutoCloseTimer = null;
+        }
+      }
       function monthPaidHours(ym) {
         var key = ymKeyOf(ym);
         var quota = monthMesai(ym.y, ym.m) * 0.25;
@@ -6620,6 +6630,7 @@
         }
       }
       function openCalibrationPanel(message) {
+        cancelCalAutoClose();
         calPanelOpen = true;
         clearCalWarning();
         calUiSig = "";
@@ -6629,6 +6640,7 @@
         if (panel) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
       function closeCalibrationPanel() {
+        cancelCalAutoClose();
         calPanelOpen = false;
         clearCalWarning();
         calUiSig = "";
@@ -6766,9 +6778,21 @@
              hemen girsin diye yedek zorlanır. */
           maybeAutoSnapshot(true);
           calMsg(salaryState.hide
-            ? "✓ " + year + " kalibre edildi — hesabın kesin."
-            : "✓ " + year + " kalibre edildi — hesabın kesin. Bölen: " +
-              fmtDivisor(values.divisor), true);
+            ? "✓ Kalibrasyon yapıldı — " + year + " hesabın kesin."
+            : "✓ Kalibrasyon yapıldı — " + year +
+              " hesabın kesin. Bölen: " + fmtDivisor(values.divisor), true);
+          /* Kaydet başarılı: "Kalibrasyon yapıldı" kısa süre
+             görünür, sonra panel kendiliğinden kapanır ve yüzen
+             Görev Ekle / WhatsApp Grup düğmeleri geri gelir.
+             Uyarı durumlarında bu yola girilmez, panel açık kalır;
+             "Yine de kaydet" de buradan geçtiği için aynı kapanma
+             davranışı uygulanır. Kullanıcı paneli elle kapatır ya
+             da yeniden açarsa bekleyen kapanma iptal olur. */
+          cancelCalAutoClose();
+          calAutoCloseTimer = setTimeout(function () {
+            calAutoCloseTimer = null;
+            if (calPanelOpen) closeCalibrationPanel();
+          }, 1500);
         }
         /* Kaydetme kontrolü: önce bölen aralığı, sonra seçili
            dönemin tahminiyle uyum. Uyarı çıkarsa kayıt, kullanıcı
