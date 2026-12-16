@@ -725,12 +725,24 @@
         margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line);
         font-weight: 900; color: var(--primary-dark);
       }
-      /* Polis robotu yorumu: grafiğin altında robot resmi ve yanında
-         daktilo gibi yazılan yorum; dokununca yazım tamamlanır. */
-      .fx-robot-row { display: flex; align-items: flex-start; gap: 12px; margin-top: 14px; }
+      /* Polis robotu yorumu: grafiğin altında robot resmi ve
+         hoparlör üstte durur; daktilo gibi yazılan yorum resmin
+         altında tam genişlikte akar, yanlardan sıkışmaz.
+         Dokununca yazım tamamlanır. */
+      .fx-robot-row {
+        display: grid; align-items: center;
+        grid-template-columns: auto auto 1fr;
+        grid-template-areas: "img voice ." "body body body";
+        column-gap: 12px; row-gap: 10px;
+        margin: 14px -6px 0;
+      }
       .fx-robot-row[hidden] { display: none !important; }
-      .fx-robot-body { flex: 1 1 auto; min-width: 0; font-size: .93rem; line-height: 1.5; cursor: pointer; }
-      .fx-robot-body p { margin: 0 0 6px; }
+      .fx-robot-body {
+        grid-area: body; width: 100%; min-width: 0;
+        font-size: 1rem; line-height: 1.62; cursor: pointer;
+        hyphens: none; word-break: normal; overflow-wrap: break-word;
+      }
+      .fx-robot-body p { margin: 0 0 9px; }
       .fx-robot-body p:last-child { margin-bottom: 0; }
       .fx-robot-total { font-weight: 800; color: var(--primary-dark); }
       /* Ücretler gizliyken robot yorumu kapalıdır; yanında yalnızca
@@ -741,7 +753,8 @@
       }
       .fx-robot-locked svg { flex: 0 0 auto; }
       /* Robot analizlerinde isteğe bağlı sesli okuma: hoparlör
-         simgesi düğmesi yorumun yanında durur; tıklayınca okuma
+         simgesi düğmesi robot resminin yanında, yazının üstünde
+         durur; tıklayınca okuma
          başlar, tekrar tıklayınca durur. Okuma sürerken düğme
          kırmızı ve belirgindir, ses dalgaları nabız gibi atar. */
       .robot-voice-btn {
@@ -1570,14 +1583,32 @@
       }
       .collapse-body { margin-top: 10px; }
       .collapse-body[hidden] { display: none !important; }
-      .plan-robot-row { display: flex; align-items: flex-start; gap: 12px; }
+      /* Robot yazıları (kalan saat önerisi ve yapay zekâ özeti):
+         robot resmi ile hoparlör üstte, yazı altında tam
+         genişlikte; resim ve düğme yazıyı yanlardan sıkıştırmaz,
+         yan boşluklar azaltılmıştır. */
+      .plan-robot-row {
+        display: grid; align-items: center;
+        grid-template-columns: auto auto 1fr;
+        grid-template-areas: "img voice ." "body body body";
+        column-gap: 12px; row-gap: 10px;
+        margin-left: -6px; margin-right: -6px;
+      }
       .plan-robot-img {
+        grid-area: img;
         flex: 0 0 auto; width: 68px; height: 68px; object-fit: cover;
         border-radius: 16px; border: 1.5px solid var(--line);
       }
       @media (max-width: 420px) { .plan-robot-img { width: 56px; height: 56px; border-radius: 13px; } }
-      .plan-body { flex: 1 1 auto; min-width: 0; font-size: .93rem; cursor: pointer; }
-      .plan-body p { margin: 6px 0; }
+      .fx-robot-row .robot-voice-btn,
+      .plan-robot-row .robot-voice-btn { grid-area: voice; align-self: center; }
+      .plan-body {
+        grid-area: body; width: 100%; min-width: 0;
+        font-size: 1rem; line-height: 1.62; cursor: pointer;
+        hyphens: none; word-break: normal; overflow-wrap: break-word;
+      }
+      .plan-body p { margin: 0 0 9px; }
+      .plan-body p:last-child { margin-bottom: 0; }
       .plan-type-cursor {
         display: inline-block; margin-left: 1px; color: var(--primary);
         font-weight: 900; animation: plan-cursor-blink .65s steps(1) infinite;
@@ -2261,7 +2292,8 @@
       @media (min-width: 640px) { .sheet-panel { max-height: calc(var(--vv-height, 100dvh) - 40px); } }
 
       /* ---------- Yapay zekâ analizi: aylık dergi düzeni ----------
-         Kısa özet robotun yanında durur; "Detaylı analiz" açılınca
+         Kısa özet robot resminin altında tam genişlikte durur;
+         "Detaylı analiz" açılınca
          içerik bir aylık dergi sayfası gibi dizilir: üstte kapak
          başlığı (robot resmi + ay), altında numaralı bölümler,
          her bölümde satır başı girintili paragraflar, başlıkların
@@ -2295,8 +2327,8 @@
       /* Dergi sayfası: okuma genişliği, rahat iç boşluk */
       details.ai-details .ai-details-body {
         max-width: 72ch; margin: 0 auto; box-sizing: border-box;
-        padding: 28px 24px 32px; counter-reset: ai-sec;
-        overflow-wrap: break-word;
+        padding: 28px 18px 32px; counter-reset: ai-sec;
+        overflow-wrap: break-word; hyphens: none; word-break: normal;
       }
       /* Kapak başlığı: robot resmi, dergi adı ve ay */
       .ai-mag-head {
@@ -2415,7 +2447,7 @@
       }
       /* Telefonda dergi sayfası ekrana tam sığar, taşma olmaz */
       @media (max-width: 560px) {
-        details.ai-details .ai-details-body { padding: 22px 17px 26px; }
+        details.ai-details .ai-details-body { padding: 22px 12px 26px; }
         .ai-mag-head { gap: 14px; padding-bottom: 17px; }
         .ai-mag-head img { width: 72px; height: 72px; border-radius: 16px; }
         .ai-details-body .ai-mag-month { font-size: 1.6rem; }
