@@ -763,6 +763,27 @@
         cursor: pointer;
       }
       .robot-voice-toast[hidden] { display: none !important; }
+      /* Okuma sürerken beliren hız düğmesi: dokundukça
+         0,75x, 1x, 1,25x, 1,5x arasında değişir. */
+      .robot-speed-btn {
+        position: fixed; z-index: 949; left: 50%;
+        bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%);
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 46px; padding: 8px 18px; cursor: pointer;
+        border-radius: 999px; border: 2px solid var(--primary-dark);
+        background: var(--primary); color: #ffffff;
+        font-weight: 800; font-size: 1rem; line-height: 1;
+        box-shadow: 0 10px 28px rgba(2, 71, 110, .35);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .robot-speed-btn svg { width: 24px; height: 24px; display: block; }
+      .robot-speed-btn:active { transform: translateX(-50%) scale(.96); }
+      .robot-speed-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .robot-speed-btn[hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) {
+        .robot-speed-btn:active { transform: translateX(-50%); }
+      }
       /* Bölümün en altındaki Kapat düğmesi: tam genişlikte,
          belirgin; bölüm kapalıyken gövdeyle birlikte gizlenir. */
       .fx-close-btn {
@@ -3070,6 +3091,7 @@
     </div>
 
     <div class="robot-voice-toast" id="robotVoiceToast" role="status" aria-live="polite" hidden></div>
+    <button class="robot-speed-btn" id="robotSpeedBtn" type="button" hidden aria-label="Okuma hızı: 1x. Değiştirmek için dokun" title="Okuma hızı"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 15l3.8-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/></svg><span>Hız <span id="robotSpeedLabel">1x</span></span></button>
 
     <div class="wrap">
 
@@ -12527,7 +12549,124 @@
       function voiceSupported() {
         return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
       }
-      /* Sesli geri bildirim: cihazın Türkçe sesiyle konuşur
+      /* ---------- Erkek spiker sesi (tüm sesli okumalar) ----------
+         Robot yorumları, detaylı analiz, "Bunu mu söylemek
+         istediniz?" sorusu ve "Göreviniz kaydedildi" bildirimi
+         aynı sesle okunur: doğal, tok, diksiyonu düzgün erkek
+         haber spikeri. Cihazda Türkçe erkek sesi varsa o seçilir
+         (örn. Cem, Ahmet); yoksa en doğal/en tok Türkçe ses
+         seçilir, hata çıkmaz. Doğal (neural/natural/enhanced)
+         sesler robotik/monoton okumayı önlediği için yeğlenir.
+         Hız orta, normal konuşma temposundadır; perde tok
+         olması için hafif düşüktür ama doğallığı bozacak kadar
+         indirilmez. Cümle vurgusu ve nefes duraklamaları
+         cümle türüne göre ayarlanır (soru, başlık, uzun cümle). */
+      var ANNOUNCER_MALE_NAMES = [
+        "cem", "ahmet", "emre", "murat", "mehmet", "mustafa",
+        "kerem", "tolga", "serkan", "burak", "hakan", "mert",
+        "okan", "yusuf", "osman", "haluk", "ersin", "levent",
+        "taner", "caner", "ugur", "male", "erkek", "man"
+      ];
+      var ANNOUNCER_FEMALE_NAMES = [
+        "yelda", "emel", "filiz", "ayse", "fatma", "zeynep",
+        "elif", "merve", "selin", "derya", "sevim", "nese",
+        "pinar", "esra", "burcu", "ceren", "dilek", "hande",
+        "ipek", "melis", "naz", "ozge", "seda", "simge",
+        "tugce", "yasemin", "female", "kadin", "woman"
+      ];
+      function announcerVoiceKey(voice) {
+        var s = ((voice && voice.name) || "") + " " +
+          ((voice && voice.voiceURI) || "");
+        s = s.toLocaleLowerCase("tr-TR");
+        var map = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o",
+          "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u" };
+        return s.replace(/[çğıöşüâîû]/g, function (ch) {
+          return map[ch] || ch;
+        });
+      }
+      function announcerNameHit(key, names) {
+        for (var i = 0; i < names.length; i++) {
+          var n = names[i];
+          /* "AhmetNeural" gibi bitişik yazımlarda da bulunur;
+             kısa adlarda (cem, naz, man) kelime sınırı aranır ki
+             başka kelimenin içinde yanlış eşleşme olmasın. */
+          if (n.length >= 4) {
+            if (key.indexOf(n) !== -1) return true;
+          } else if (new RegExp("(^|[^a-z])" + n + "([^a-z]|$)")
+              .test(key)) {
+            return true;
+          }
+        }
+        return false;
+      }
+      /* En uygun Türkçe sesi puanlayarak seçer; erkek ve doğal
+         ses en yüksek puanı alır. Türkçe ses yoksa null döner,
+         dil etiketi (tr-TR) cihazın varsayılanını kullanır. */
+      function pickAnnouncerVoice() {
+        var best = null, bestScore = -Infinity, bestMale = false;
+        try {
+          var voices = window.speechSynthesis.getVoices
+            ? window.speechSynthesis.getVoices() : [];
+          for (var i = 0; i < voices.length; i++) {
+            var v = voices[i];
+            if (!/^tr/i.test(v.lang || "")) continue;
+            var key = announcerVoiceKey(v);
+            var male = announcerNameHit(key, ANNOUNCER_MALE_NAMES) ||
+              /(^|[-_ ])m[1-7]([-_ ]|$)/.test(key);
+            var female =
+              announcerNameHit(key, ANNOUNCER_FEMALE_NAMES) ||
+              /(^|[-_ ])f[1-4]([-_ ]|$)/.test(key);
+            var score = 0;
+            if (male && !female) score += 100;
+            if (female && !male) score -= 100;
+            /* Doğal insan sesi robotik okumayı önler */
+            if (/neural|natural|enhanced|premium|wavenet|studio/
+                .test(key)) score += 40;
+            if (/google/.test(key)) score += 10;
+            if (/microsoft/.test(key)) score += 6;
+            if (v.localService) score += 4;
+            if (v.default) score += 2;
+            if (/^tr[-_]tr/i.test(v.lang || "")) score += 3;
+            if (score > bestScore) {
+              best = v; bestScore = score; bestMale = male && !female;
+            }
+          }
+        } catch (e) { /* ses listesi alınamazsa dil etiketi yeter */ }
+        return { voice: best, male: bestMale };
+      }
+      /* Spiker ayarlarını bir okumaya uygular. opts: heading
+         (başlık: biraz yavaş ve tok), question (soru vurgusu),
+         exclaim (ünlem vurgusu), long (uzun cümle: nefes için
+         hafif yavaş), index (cümle sırası; monotonluğu kırmak
+         için perde/hız cümleden cümleye çok hafif değişir). */
+      function applyAnnouncerVoice(utter, opts) {
+        opts = opts || {};
+        var picked = pickAnnouncerVoice();
+        utter.lang = "tr-TR";
+        if (picked.voice) utter.voice = picked.voice;
+        /* Orta hız: normal konuşma temposu, rahat anlaşılır */
+        var rate = 0.98;
+        /* Tok perde: erkek seste hafif, kadın/bilinmeyen seste
+           biraz daha düşük; doğallık bozulmayacak ölçüde */
+        var pitch = picked.male ? 0.95 : 0.88;
+        if (opts.heading) { rate = 0.94; pitch -= 0.02; }
+        if (opts.question) { rate = 0.97; pitch += 0.05; }
+        if (opts.exclaim) { pitch += 0.03; }
+        if (opts.long) { rate -= 0.02; }
+        if (typeof opts.index === "number") {
+          var pitchSteps = [0, 0.015, -0.01, 0.01, -0.005];
+          var rateSteps = [0, -0.01, 0.01, -0.005, 0.005];
+          pitch += pitchSteps[opts.index % pitchSteps.length];
+          rate += rateSteps[opts.index % rateSteps.length];
+        }
+        /* Kullanıcının hız seçimi (0,75x-1,5x) orta hızı çarpar */
+        if (opts.speed) rate *= opts.speed;
+        utter.rate = Math.max(0.65, Math.min(1.55, rate));
+        utter.pitch = Math.max(0.8, Math.min(1.05, pitch));
+        utter.volume = 1;
+        return utter;
+      }
+      /* Sesli geri bildirim: erkek spiker sesiyle konuşur
          (speechSynthesis, tr-TR). Ses yoksa ya da hata olursa
          sessizce geçilir; ekrandaki yazı yeterli olur. */
       function speakTurkish(text) {
@@ -12539,16 +12678,14 @@
               !window.SpeechSynthesisUtterance) return false;
           var synth = window.speechSynthesis;
           if (synth.speaking || synth.pending) synth.cancel();
-          var utter = new window.SpeechSynthesisUtterance(text);
-          utter.lang = "tr-TR";
-          var voices = synth.getVoices ? synth.getVoices() : [];
-          for (var i = 0; i < voices.length; i++) {
-            if (/^tr/i.test(voices[i].lang || "")) {
-              utter.voice = voices[i];
-              break;
-            }
-          }
-          utter.rate = 1;
+          var spoken = (typeof robotVoiceSpeechText === "function")
+            ? robotVoiceSpeechText(text) : text;
+          var utter = new window.SpeechSynthesisUtterance(spoken);
+          applyAnnouncerVoice(utter, {
+            question: /\?\s*$/.test(spoken),
+            exclaim: /!\s*$/.test(spoken),
+            long: spoken.length > 110
+          });
           synth.speak(utter);
           return true;
         } catch (e) {
@@ -12577,7 +12714,53 @@
          tempoyla açılır; sesin kelime sınırları daha hızlı
          gelirse yazı sese yetişir, cümle bitince yazı cümlenin
          tamamına ulaşır. */
-      var ROBOT_VOICE_MS_PER_CHAR = 70;
+      /* Orta hızdaki spiker okumasına (rate ~0,98) uygun tempo */
+      var ROBOT_VOICE_MS_PER_CHAR = 72;
+      /* Okuma hızı: varsayılan 1x orta hız; okuma sırasında
+         hız düğmesiyle 0,75x, 1x, 1,25x, 1,5x seçilir. Hız
+         değişince cümle kaldığı kelimeden yeni hızla sürer,
+         daktilo yazısı da aynı hızda ilerler. */
+      var ROBOT_VOICE_SPEEDS = [0.75, 1, 1.25, 1.5];
+      var robotVoiceSpeedIdx = 1;
+      function robotVoiceSpeed() {
+        return ROBOT_VOICE_SPEEDS[robotVoiceSpeedIdx];
+      }
+      function robotVoiceSpeedLabel() {
+        return String(robotVoiceSpeed()).replace(".", ",") + "x";
+      }
+      function robotVoiceSpeedUi() {
+        var label = document.getElementById("robotSpeedLabel");
+        if (label) label.textContent = robotVoiceSpeedLabel();
+        var btn = document.getElementById("robotSpeedBtn");
+        if (btn) {
+          btn.setAttribute("aria-label", "Okuma hızı: " +
+            robotVoiceSpeedLabel() + ". Değiştirmek için dokun");
+        }
+      }
+      function cycleRobotVoiceSpeed() {
+        robotVoiceSpeedIdx =
+          (robotVoiceSpeedIdx + 1) % ROBOT_VOICE_SPEEDS.length;
+        robotVoiceSpeedUi();
+        var st = robotVoiceState;
+        if (!st || st.inPause || !st.sentSpoken) return;
+        /* Cümlenin okunan kısmını kestirip kalanını yeni hızla
+           okumaya devam eder; cümle baştan tekrarlanmaz. */
+        var spoken = st.sentSpoken;
+        var elapsed = Date.now() - (st.utterStartAt || Date.now());
+        var est = (st.sentOffset || 0) +
+          elapsed * (st.speedUsed || 1) / ROBOT_VOICE_MS_PER_CHAR;
+        var at = Math.max(st.boundaryAt || 0, Math.floor(est));
+        while (at < spoken.length && !/\s/.test(spoken[at])) at++;
+        while (at < spoken.length && /\s/.test(spoken[at])) at++;
+        if (spoken.length - at < 12) return; /* cümle bitmek üzere */
+        st.generation = (st.generation || 0) + 1;
+        if (st.revealTimer) {
+          clearInterval(st.revealTimer);
+          st.revealTimer = null;
+        }
+        try { window.speechSynthesis.cancel(); } catch (e) { /* yoksay */ }
+        robotVoiceSpeakNext(st, at);
+      }
       function robotVoiceSupported() {
         return !!("speechSynthesis" in window &&
           window.SpeechSynthesisUtterance);
@@ -12615,6 +12798,12 @@
         btn.setAttribute("aria-label", reading
           ? "Okumayı durdur" : btn.dataset.voiceLabel);
         btn.title = reading ? "Okumayı durdur" : "Sesli oku";
+        /* Hız düğmesi yalnızca okuma sürerken görünür */
+        var speedBtn = document.getElementById("robotSpeedBtn");
+        if (speedBtn) {
+          speedBtn.hidden = !reading;
+          if (reading) robotVoiceSpeedUi();
+        }
       }
       /* Metni cümlelere böler; sayı içindeki nokta/virgül
          (24.405,40, 07.00) cümleyi bölmez. Paragraf sonu da
@@ -12676,17 +12865,49 @@
              .replace(/·/g, ", ")
              .replace(/—/g, ", ")
              .replace(/–/g, "-");
-        return t.replace(/\s+/g, " ").trim();
+        /* Spiker diksiyonu: yüzdeler, işaretler, saatler ve
+           kısaltmalar yazıldığı gibi değil, söylendiği gibi
+           okunur; sayılar anlaşılır olur. */
+        t = t.replace(/([+-])\s*%\s*(\d)/g, function (m, sign, d) {
+               return (sign === "+" ? " artı yüzde " : " eksi yüzde ") + d;
+             })
+             .replace(/%\s*(\d)/g, " yüzde $1")
+             .replace(/(\d)\s*%/g, "$1 yüzde")
+             .replace(/\+\s*(?=[\d])/g, " artı ")
+             .replace(/\bTL\b/g, " lira ")
+             .replace(/\bKKTC\b/g, " Kuzey Kıbrıs Türk Cumhuriyeti ")
+             .replace(/(^|\s)örn\./gi, "$1örneğin ")
+             .replace(/\bvb\./gi, " ve benzeri ")
+             .replace(/\bvs\./gi, " vesaire ");
+        /* Saatler: 07.00 "yedi", 07.30 "yedi buçuk",
+           14.15 "on dört on beş" diye okunur. Tarihler
+           (16.12.2026) ve tutarlar (24.405) bozulmaz. */
+        t = t.replace(/\b([01]?\d|2[0-3])\.([0-5]\d)\b(?!\.\d)/g,
+          function (m, h, min) {
+            var hour = parseInt(h, 10);
+            if (min === "00") return String(hour);
+            if (min === "30") return hour + " buçuk";
+            return hour + " " + parseInt(min, 10);
+          });
+        /* Saat/tarih aralığında kısa nefes duraklaması */
+        t = t.replace(/(\d)\s*-\s*(\d)/g, "$1 - $2");
+        /* Parantez ve noktalı virgül nefes duraklamasına döner */
+        t = t.replace(/[()]/g, ", ").replace(/;/g, ", ")
+             .replace(/\.{3,}|…/g, ". ")
+             .replace(/["“”«»]/g, "");
+        /* Uzun cümlede bağlaç öncesine nefes virgülü konur;
+           okuma monotonlaşmaz, vurgu doğal olur. */
+        if (t.length > 90) {
+          t = t.replace(/([^,\s])\s+(ancak|ama|fakat|çünkü|oysa)\s+/gi,
+            "$1, $2 ");
+        }
+        return t.replace(/\s+,/g, ",").replace(/,\s*,/g, ",")
+          .replace(/\s+([.!?])/g, "$1")
+          .replace(/\s+/g, " ").trim();
       }
       function robotVoicePickVoice() {
-        try {
-          var voices = window.speechSynthesis.getVoices
-            ? window.speechSynthesis.getVoices() : [];
-          for (var i = 0; i < voices.length; i++) {
-            if (/^tr/i.test(voices[i].lang || "")) return voices[i];
-          }
-        } catch (e) { /* ses listesi alınamazsa dil etiketi yeter */ }
-        return null;
+        /* Robot da aynı erkek spiker sesini kullanır */
+        return pickAnnouncerVoice().voice;
       }
       /* Daktilo gövdesindeki yazıyı parça parça toplar; paragraf
          değişiminde araya satır sonu girer ki cümleler karışmasın. */
@@ -12800,7 +13021,7 @@
       }
       /* Sıradaki cümleyi okur; yazı sesle birlikte ilerler,
          cümle sonunda duraklanıp sonrakine geçilir. */
-      function robotVoiceSpeakNext(st) {
+      function robotVoiceSpeakNext(st, resumeOffset) {
         if (robotVoiceState !== st) return;
         if (st.idx >= st.sentences.length) {
           stopRobotVoice(true);
@@ -12808,7 +13029,23 @@
         }
         var sent = st.sentences[st.idx];
         if (st.mode === "blocks") robotVoiceHighlight(st, sent.block);
-        var spoken = robotVoiceSpeechText(sent.text);
+        var spokenFull = robotVoiceSpeechText(sent.text);
+        /* Hız değişiminde cümle kaldığı kelimeden sürer */
+        var offset = resumeOffset || 0;
+        var spoken = spokenFull.slice(offset);
+        if (!spoken.trim()) {
+          st.idx++;
+          robotVoiceSpeakNext(st);
+          return;
+        }
+        var generation = st.generation || 0;
+        var speed = robotVoiceSpeed();
+        st.sentSpoken = spokenFull;
+        st.sentOffset = offset;
+        st.boundaryAt = offset;
+        st.utterStartAt = Date.now();
+        st.speedUsed = speed;
+        st.inPause = false;
         var utter;
         try {
           utter = new window.SpeechSynthesisUtterance(spoken);
@@ -12818,16 +13055,21 @@
             "Yazıyı ekrandan okuyabilirsin.");
           return;
         }
-        utter.lang = "tr-TR";
-        utter.rate = 1;
-        utter.pitch = 1;
-        var voice = robotVoicePickVoice();
-        if (voice) utter.voice = voice;
+        /* Erkek spiker: doğal tok ses, orta hız, cümle vurgusu */
+        applyAnnouncerVoice(utter, {
+          heading: !!sent.heading,
+          question: /\?\s*["'”)]?$/.test(sent.text),
+          exclaim: /!\s*["'”)]?$/.test(sent.text),
+          long: spokenFull.length > 110,
+          index: st.idx,
+          speed: speed
+        });
         st.utter = utter;
         var t0 = Date.now();
         var done = false;
         function finish() {
-          if (done || robotVoiceState !== st) return;
+          if (done || robotVoiceState !== st ||
+              generation !== (st.generation || 0)) return;
           done = true;
           if (st.revealTimer) {
             clearInterval(st.revealTimer);
@@ -12835,15 +13077,20 @@
           }
           if (st.mode === "type") robotVoiceReveal(st, sent.end);
           st.idx++;
-          var pause = /[.!?…]["'”)]?$/.test(sent.text) ? 420 : 240;
-          if (sent.heading) pause = 540;
+          /* Nefes duraklaması: cümle sonu, soru/ünlem ve
+             başlıktan sonra spiker gibi kısa ara verilir */
+          var pause = /[.!?…]["'”)]?$/.test(sent.text) ? 460 : 260;
+          if (/[?!]["'”)]?$/.test(sent.text)) pause = 520;
+          if (sent.heading) pause = 620;
+          st.inPause = true;
           st.timer = setTimeout(function () {
             robotVoiceSpeakNext(st);
           }, pause);
         }
         utter.onend = finish;
         utter.onerror = function (e) {
-          if (robotVoiceState !== st) return;
+          if (robotVoiceState !== st ||
+              generation !== (st.generation || 0)) return;
           if (st.idx === 0 && e &&
               (e.error === "synthesis-failed" ||
                e.error === "language-unavailable" ||
@@ -12857,17 +13104,25 @@
         };
         /* Ses kelime kelime ilerledikçe yazı da aynı yere açılır */
         utter.onboundary = function (e) {
-          if (robotVoiceState !== st || st.mode !== "type") return;
-          if (typeof e.charIndex !== "number" || !spoken.length) return;
-          var at = e.charIndex + (e.charLength || 0);
-          var frac = Math.min(1, Math.max(0, at / spoken.length));
+          if (robotVoiceState !== st ||
+              generation !== (st.generation || 0)) return;
+          if (typeof e.charIndex !== "number" || !spokenFull.length) return;
+          var at = offset + e.charIndex + (e.charLength || 0);
+          st.boundaryAt = Math.max(st.boundaryAt || 0, at);
+          if (st.mode !== "type") return;
+          var frac = Math.min(1, Math.max(0, at / spokenFull.length));
           robotVoiceReveal(st, sent.start + frac * (sent.end - sent.start));
         };
         st.revealTimer = setInterval(function () {
-          if (robotVoiceState !== st) return;
+          if (robotVoiceState !== st ||
+              generation !== (st.generation || 0)) return;
           var elapsed = Date.now() - t0;
           if (st.mode === "type") {
-            var est = elapsed / ROBOT_VOICE_MS_PER_CHAR;
+            /* Yazı seçilen hızla aynı tempoda açılır */
+            var startChars = spokenFull.length
+              ? offset / spokenFull.length * (sent.end - sent.start) : 0;
+            var est = startChars +
+              elapsed * speed / ROBOT_VOICE_MS_PER_CHAR;
             robotVoiceReveal(st, sent.start +
               Math.min(sent.end - sent.start, est));
           }
@@ -12875,7 +13130,7 @@
             var synth = window.speechSynthesis;
             if (synth.paused) synth.resume();
             /* Bitiş bildirimi gelmezse okuma takılı kalmaz */
-            if (elapsed > spoken.length * 140 + 6000 &&
+            if (elapsed > spoken.length * 140 / speed + 6000 &&
                 !synth.speaking && !synth.pending) {
               finish();
             }
@@ -13007,6 +13262,13 @@
          tetiklemez (yazımı tamamlama, detaylı analizi açıp
          kapatma çalışmaz); yalnızca okuma başlar/durur. */
       document.addEventListener("click", function (e) {
+        if (e.target && e.target.closest &&
+            e.target.closest("#robotSpeedBtn")) {
+          e.preventDefault();
+          e.stopPropagation();
+          cycleRobotVoiceSpeed();
+          return;
+        }
         var btn = e.target && e.target.closest
           ? e.target.closest("[data-robot-voice]") : null;
         if (!btn) return;
@@ -13028,11 +13290,14 @@
         document.addEventListener("visibilitychange", function () {
           if (document.hidden) stopRobotVoice(true);
         });
-        if (robotVoiceSupported() &&
-            window.speechSynthesis.addEventListener) {
-          /* Ses listesi geç gelirse ilk okumada hazır olur */
-          window.speechSynthesis.addEventListener(
-            "voiceschanged", function () { robotVoicePickVoice(); });
+        if (robotVoiceSupported()) {
+          /* Erkek spiker sesi listesi önden yüklensin; liste
+             geç gelirse ilk okumada hazır olur */
+          robotVoicePickVoice();
+          if (window.speechSynthesis.addEventListener) {
+            window.speechSynthesis.addEventListener(
+              "voiceschanged", function () { robotVoicePickVoice(); });
+          }
         }
       })();
       function voiceStatus(text) {
