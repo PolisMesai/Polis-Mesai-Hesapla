@@ -152,11 +152,10 @@
       /* Net maaş + ek mesai kazancı: başlık kartının alt kısmı,
          kompakt durur. İki ana kutu da tam genişlikte ve birebir
          aynı yüksekliktedir; Kaydet düğmesi maaş kutusunun içinde
-         durur, kutunun boyutunu değiştirmez. Maaş kaydedilince
-         kutuda tutar yerine "✓ Net maaş girildi" yazar; Gizle'den
-         sonra kilit açılınca da tutar görünmez, yalnızca kutuya
-         dokunulup kilit yeniden açılınca düzenleme için görünür.
-         Kazanç
+         durur, kutunun boyutunu değiştirmez. Uygulama tutarlar
+         gizli başlar; kilit kapalıyken kutuda tutar yerine
+         "✓ Net maaş girildi" yazar, kilit açılınca tutar
+         kutuda da görünür. Kazanç
          tutarları dijital yeşil, tek parça yazılır. */
       .salary-box { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
       /* Net maaş başlığı diğer kategoriler gibi açılır kapanırdır:
@@ -241,8 +240,8 @@
         font-size: clamp(1rem, 4.6vw, 1.15rem); font-weight: 900; letter-spacing: .2px;
       }
       .salary-field input:focus { outline: 2px solid var(--accent); outline-offset: 2px; background: var(--card); }
-      /* Maaş girildikten sonra kutuda tutar görünmez; onay yazısıyla
-         durur. Dokununca kilit doğrulamasıyla tutar açılır. */
+      /* Kilit kapalıyken kutuda tutar görünmez; onay yazısıyla
+         durur. Kilit açılınca tutar kutuda görünür. */
       .salary-field input.salary-entered {
         color: var(--good); cursor: pointer; letter-spacing: 0;
         font-size: clamp(.88rem, 4vw, 1.08rem); white-space: nowrap;
@@ -763,27 +762,6 @@
         cursor: pointer;
       }
       .robot-voice-toast[hidden] { display: none !important; }
-      /* Okuma sürerken beliren hız düğmesi: dokundukça
-         0,75x, 1x, 1,25x, 1,5x arasında değişir. */
-      .robot-speed-btn {
-        position: fixed; z-index: 949; left: 50%;
-        bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        transform: translateX(-50%);
-        display: inline-flex; align-items: center; gap: 7px;
-        min-height: 46px; padding: 8px 18px; cursor: pointer;
-        border-radius: 999px; border: 2px solid var(--primary-dark);
-        background: var(--primary); color: #ffffff;
-        font-weight: 800; font-size: 1rem; line-height: 1;
-        box-shadow: 0 10px 28px rgba(2, 71, 110, .35);
-        -webkit-tap-highlight-color: transparent;
-      }
-      .robot-speed-btn svg { width: 24px; height: 24px; display: block; }
-      .robot-speed-btn:active { transform: translateX(-50%) scale(.96); }
-      .robot-speed-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-      .robot-speed-btn[hidden] { display: none !important; }
-      @media (prefers-reduced-motion: reduce) {
-        .robot-speed-btn:active { transform: translateX(-50%); }
-      }
       /* Bölümün en altındaki Kapat düğmesi: tam genişlikte,
          belirgin; bölüm kapalıyken gövdeyle birlikte gizlenir. */
       .fx-close-btn {
@@ -1356,15 +1334,57 @@
          üstte mesai tablosu, altında döviz tablosu. Hücreler
          nefes alır, yazı okunaklıdır; dar telefonda yatay kaydırma
          yalnızca tablo kutusunun içinde olur, sayfa kaymaz. */
-      .year-table-title { margin: 18px 0 8px; font-size: 1.02rem; font-weight: 900; color: var(--primary-dark); }
-      .year-fx-title { margin: 20px 0 8px; font-size: 1.02rem; font-weight: 900; color: var(--primary-dark); }
+      .year-table-title { margin: 18px 0 4px; font-size: 1.02rem; font-weight: 900; color: var(--primary-dark); line-height: 1.35; }
+      .year-fx-title { margin: 20px 0 4px; font-size: 1.02rem; font-weight: 900; color: var(--primary-dark); line-height: 1.35; }
+      .year-table-desc { margin: 0 0 9px; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--ink-soft); }
+      /* Döviz ay ay: her ay bir blok; içinde dolar/euro/sterlin
+         satırları, ay başı ve ay sonu/bugün alış-satış TL
+         değerleri ve yüzde değişim. Telefonda yatay kaydırma
+         olmadan tam sığar, sayılar bölünmez. */
+      .year-fx-grid { display: grid; grid-template-columns: 1fr; gap: 10px; min-width: 0; }
+      @media (min-width: 760px) {
+        .year-fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .year-fx-month {
+        min-width: 0; padding: 9px 11px 7px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--card);
+      }
+      .year-fx-month.year-current { background: var(--primary-soft); border-color: var(--primary); }
+      .year-fx-month-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 8px; min-width: 0; margin-bottom: 5px;
+      }
+      .year-fx-month-name { font-weight: 900; color: var(--primary-dark); }
+      .year-fx-range { font-size: .78rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+      .year-fx-row {
+        display: grid; min-width: 0; align-items: center;
+        grid-template-columns: minmax(74px, .95fr) 1.25fr 1.25fr;
+        gap: 4px 8px; padding: 5px 0;
+        border-top: 1px solid var(--line);
+      }
+      .year-fx-row.year-fx-cols { border-top: none; padding: 0 0 2px; }
+      .year-fx-col-label {
+        font-size: .74rem; font-weight: 800; line-height: 1.3;
+        color: var(--ink-soft); text-align: right;
+      }
+      .year-fx-cur-name { font-weight: 900; color: var(--ink); white-space: nowrap; font-size: .92rem; }
+      .year-fx-pct { display: block; font-size: .8rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+      .year-fx-pct.fx-gain { color: var(--good); }
+      .year-fx-pct.fx-loss { color: var(--danger); }
+      .year-fx-pct.fx-flat { color: var(--ink-soft); }
+      .year-fx-vals {
+        text-align: right; white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(.8rem, 3.8vw, .94rem); font-weight: 800; color: var(--ink);
+      }
+      .year-fx-vals .year-fx-slash { color: var(--ink-soft); font-weight: 600; padding: 0 1px; }
       .year-table-wrap {
         overflow-x: auto; -webkit-overflow-scrolling: touch;
         border: 1.5px solid var(--line); border-radius: 12px; background: var(--card);
       }
       table.year-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
       table.year-mesai-table { min-width: 640px; }
-      table.year-fx-table { min-width: 360px; }
       table.year-table th, table.year-table td {
         padding: 10px 9px; border-bottom: 1px solid var(--line);
         text-align: left; vertical-align: middle; line-height: 1.35;
@@ -2629,6 +2649,56 @@
       .note-item .when { font-size: .8rem; font-weight: 700; color: var(--primary-dark); }
       .note-item .txt { margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
       .note-item .del { float: right; background: transparent; border: 1.5px solid var(--danger); color: var(--danger); cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 5px 12px; min-height: 2.25rem; }
+      .note-item .del.confirming { background: var(--danger); color: #fff; }
+
+      /* Not ekleri: resmî belge uyarısı, Resim Ekle / Dosya Ekle
+         düğmeleri, eklenmeyi bekleyen ekler ve nottaki ekler */
+      .note-official-warning {
+        display: flex; gap: 9px; align-items: flex-start;
+        margin: 0 0 12px; padding: 11px 13px; border-radius: 12px;
+        background: var(--warn-soft); border: 1.5px solid var(--warn);
+        color: var(--ink); font-size: .92rem; line-height: 1.5; font-weight: 600;
+      }
+      .note-official-warning svg { flex: 0 0 auto; margin-top: 1px; color: var(--warn); }
+      .note-official-warning p { margin: 0; }
+      .note-attach-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .note-attach-row .btn { flex: 1 1 140px; }
+      .note-attach-hint { margin: 7px 0 0; font-size: .82rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft); }
+      .note-pending { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .note-pending:empty { display: none; }
+      .note-att-item {
+        display: flex; align-items: center; gap: 10px; min-width: 0;
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 8px 10px; background: var(--card);
+      }
+      .note-att-thumb {
+        flex: 0 0 auto; width: 56px; height: 56px; object-fit: cover;
+        border-radius: 8px; border: 1px solid var(--line); display: block;
+      }
+      .note-att-icon {
+        flex: 0 0 auto; width: 56px; height: 56px; border-radius: 8px;
+        border: 1px solid var(--line); background: var(--primary-soft);
+        color: var(--primary-dark); display: flex; align-items: center; justify-content: center;
+      }
+      .note-att-meta { flex: 1 1 auto; min-width: 0; }
+      .note-att-name { font-weight: 700; overflow-wrap: anywhere; line-height: 1.3; }
+      .note-att-size { font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-top: 1px; }
+      .note-att-remove {
+        flex: 0 0 auto; background: transparent; border: 1.5px solid var(--danger);
+        color: var(--danger); cursor: pointer; font: inherit; font-size: .82rem;
+        font-weight: 700; border-radius: 8px; padding: 6px 12px; min-height: 2.5rem;
+      }
+      .note-att-remove.confirming { background: var(--danger); color: #fff; }
+      .note-attachments { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; clear: both; }
+      .note-attachments .note-att-item { background: var(--card); }
+      .note-attachments a.note-att-name { color: var(--primary-dark); }
+      .note-img { cursor: zoom-in; }
+      .note-img.expanded {
+        width: 100%; height: auto; max-height: 70vh; object-fit: contain;
+        cursor: zoom-out; background: var(--card);
+      }
+      .note-att-item.expanded { flex-wrap: wrap; }
+      .note-att-item.expanded .note-img { flex: 1 1 100%; }
 
       /* Tablodaki satır işlemleri (Düzenle / Sil) */
       .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -3091,7 +3161,6 @@
     </div>
 
     <div class="robot-voice-toast" id="robotVoiceToast" role="status" aria-live="polite" hidden></div>
-    <button class="robot-speed-btn" id="robotSpeedBtn" type="button" hidden aria-label="Okuma hızı: 1x. Değiştirmek için dokun" title="Okuma hızı"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 15a8 8 0 1 1 15 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M12 15l3.8-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.7" fill="currentColor"/></svg><span>Hız <span id="robotSpeedLabel">1x</span></span></button>
 
     <div class="wrap">
 
@@ -3633,9 +3702,21 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="notesBody" hidden>
+          <div class="note-official-warning" role="note">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.6 20H2.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6v4.6" stroke="var(--warn-soft)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.35" fill="var(--warn-soft)"/></svg>
+            <p><strong>Resmi belge yüklemeyin.</strong> Bu uygulama resmi bir kurum uygulaması değildir; resmi belgeler yalnızca resmi kanallarla paylaşılmalıdır. Eklediğiniz resim ve dosyalar yalnızca bu telefonda saklanır.</p>
+          </div>
           <p class="hint">Notlar da görevler gibi bu cihazın tarayıcısında saklanır; sayfayı yenilesen veya kapatıp yeniden açsan bile silinmez. Bir notu yalnızca Sil düğmesine basarak silebilirsin.</p>
           <label for="noteText">Notun</label>
           <textarea id="noteText" placeholder="Notunu buraya yaz…"></textarea>
+          <div class="note-attach-row">
+            <button class="btn secondary" id="noteImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4 3.5"/></svg>Resim Ekle</button>
+            <button class="btn secondary" id="noteFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6"/></svg>Dosya Ekle</button>
+          </div>
+          <input id="noteImageInput" type="file" accept="image/*" multiple hidden>
+          <input id="noteFileInput" type="file" multiple hidden>
+          <p class="note-attach-hint">Resimler telefonda saklanabilmesi için küçültülerek eklenir. Dosya en fazla 2 MB olabilir.</p>
+          <div class="note-pending" id="notePendingAtts" aria-live="polite"></div>
           <div class="msg" id="noteMsg" role="status"></div>
           <div style="margin-top:10px">
             <button class="btn" id="addNoteBtn" type="button">Notu ekle</button>
@@ -4478,7 +4559,7 @@
       function sanitizeNotes(list) {
         var seen = {}, out = [];
         (list || []).forEach(function (n) {
-          if (!n || typeof n.text !== "string" || !n.text.trim()) return;
+          if (!n || typeof n.text !== "string") return;
           var atts = [];
           if (Object.prototype.toString.call(n.attachments) === "[object Array]") {
             atts = n.attachments.filter(function (a) {
@@ -4488,6 +4569,8 @@
               return { name: a.name, type: a.type, dataUrl: a.dataUrl, size: typeof a.size === "number" ? a.size : 0 };
             });
           }
+          /* Yazısız ama resim/dosya ekli not da geçerlidir */
+          if (!n.text.trim() && !atts.length) return;
           var id = (typeof n.id === "number" && n.id > 0 && !seen[n.id]) ? n.id : null;
           if (id !== null) seen[id] = 1;
           out.push({
@@ -4570,9 +4653,9 @@
           if (pendingRestore.hasCleared) {
             salaryState.cleared = pendingRestore.clearedSalaries || {};
           }
-          if (pendingRestore.hasHide) {
-            salaryState.hide = pendingRestore.hideSalary;
-          }
+          /* Geri yüklemede de tutarlar gizli başlar; kilit
+             açılmadan maaş tutarı hiçbir yerde görünmez. */
+          salaryState.hide = true;
           if (pendingRestore.salaryEra) salaryState.era = pendingRestore.salaryEra;
           if (pendingRestore.hasCalibration) {
             salaryState.calibrations = pendingRestore.salaryCalibrations;
@@ -5277,26 +5360,21 @@
          Hesap yuvarlamasız yapılır, tutarlar kuruşuyla gösterilir;
          toplam, yuvarlanmamış değerlerin toplamından çıkar.
          WhatsApp görev paylaşımına ücret eklenmez.
-         Maaş girilip Kaydet'e basılınca maaş kutusunda tutar
-         görünmez; kutuda "✓ Net maaş girildi" yazar. Ek mesai
-         kazancı, kullanıcı Gizle'ye basmadıkça görünmeye devam
-         eder. Gizle'den sonra Göster ile kilit açılınca ek mesai
-         kazancı ve diğer ücretler görünür ama net maaş tutarı
-         yine görünmez; kutuda yalnızca "✓ Net maaş girildi"
-         yazar. Tutar yalnızca kullanıcı maaşı değiştirmek
-         istediğinde görünür: "✓ Net maaş girildi" kutusuna
-         dokununca telefonun ekran kilidi doğrulaması istenir,
-         doğrulama geçerse tutar düzenleme için görünür; tekrar
-         Kaydet'e basınca tutar yine gizlenir ve kutu
-         "✓ Net maaş girildi" hâline döner. Gizle'ye
+         Uygulama her açılışta tutarlar gizli başlar: net maaş
+         her yerde (maaş kutusu, ek mesai, döviz kartları,
+         yıllık tablolar, PDF ve analizler) kilit açılmadan
+         görünmez; maaş kutusunda "✓ Net maaş girildi", diğer
+         tutarlarda ***** yazar. Kilit işaretine basılıp ekran
+         kilidi doğrulaması geçince tüm tutarlar her yerde
+         görünür; maaş kutusunda da tutar yazar. Gizle'ye
          basılınca ek mesai ve tüm ücretler ***** görünür, maaş
-         kutusu "✓ Net maaş girildi" hâlinde kalır. Ekran kilidi
+         kutusu "✓ Net maaş girildi" hâline döner. Ekran kilidi
          (parmak izi / yüz / PIN / desen) WebAuthn platform
          doğrulamasıyla istenir; ilk gizlemede cihaz kilidi kaydı
          oluşturulur. Cihaz bunu desteklemiyorsa kullanıcı kilitli
          kalmaz: kayıtlı net maaşını doğru yeniden yazarak açar ve
-         bu durum açıkça söylenir. Gizle durumu ile kilit kaydı
-         kalıcı saklanır; sayfa kapatılıp açılınca korunur, tutar
+         bu durum açıkça söylenir. Kilit kaydı kalıcı saklanır;
+         sayfa kapatılıp açılınca tutarlar yine gizli başlar,
          kendiliğinden açılmaz. */
       var SALARY_KEY = "mesai-hesabi-maas-v1";
       var HOURLY_DIVISOR_BEFORE = 166.17667357162485;
@@ -5416,7 +5494,9 @@
          lockCredentialId/lockRpId/lockUserId: bu telefonun ekran
          kilidi (WebAuthn) kaydı; yalnızca bu telefonda geçerlidir,
          yedek dosyasına girmez. */
-      var salaryState = { salaries: {}, cleared: {}, hide: false, era: "before", open: true,
+      /* hide her açılışta true başlar: tutarlar kilit açılmadan
+         hiçbir yerde görünmez; kilit açılınca her yerde görünür. */
+      var salaryState = { salaries: {}, cleared: {}, hide: true, era: "before", open: true,
         calibrations: { before: {}, after: {} },
         lockCredentialId: "", lockRpId: "", lockUserId: "" };
       var salaryInputBackup = null;
@@ -5467,7 +5547,10 @@
               }
             });
           }
-          salaryState.hide = !!(d && d.hide);
+          /* Kayıtlı Gizle durumu açılışta uygulanmaz: uygulama
+             her açılışta tutarlar gizli başlar, kilit açılınca
+             (ekran kilidi doğrulaması) her yerde görünür. */
+          salaryState.hide = true;
           salaryState.era = (d && d.era === "after") ? "after" : "before";
           /* Maaş bölümü varsayılan açık; kapatma tercihi hatırlanır. */
           salaryState.open = !(d && d.open === false);
@@ -5850,10 +5933,16 @@
          kur tablosu görünür kalır. Kaynak adı arayüzde yazılmaz. */
       var FX_KEY = "mesai-hesabi-doviz-v1";
       var FX_URL = "https://online.sundoviz.com/services/apirates.php?app=online";
+      /* halfSpread: günlük resmî alış-satış kurunda alış ve
+         satış, orta kurun bu oran kadar altında/üstündedir
+         (dolar ve euroda %0,09, sterlinde %0,26). Yıllık
+         tabloda alış/satış, orta kurdan bu oranla bulunur ve
+         resmî bültendeki alış-satış değerleriyle birebir
+         aynı çıkar. */
       var FX_CURRENCIES = [
-        { code: "usd", api: "USD", name: "Dolar", word: "dolar", dat: "dolara", buyId: "fxUsdBuy", sellId: "fxUsdSell", convId: "fxConvUsd", sign: "$" },
-        { code: "eur", api: "EUR", name: "Euro", word: "euro", dat: "euroya", buyId: "fxEurBuy", sellId: "fxEurSell", convId: "fxConvEur", sign: "€" },
-        { code: "gbp", api: "GBP", name: "Sterlin", word: "sterlin", dat: "sterline", buyId: "fxGbpBuy", sellId: "fxGbpSell", convId: "fxConvGbp", sign: "£" }
+        { code: "usd", api: "USD", name: "Dolar", word: "dolar", dat: "dolara", buyId: "fxUsdBuy", sellId: "fxUsdSell", convId: "fxConvUsd", sign: "$", halfSpread: 0.0009 },
+        { code: "eur", api: "EUR", name: "Euro", word: "euro", dat: "euroya", buyId: "fxEurBuy", sellId: "fxEurSell", convId: "fxConvEur", sign: "€", halfSpread: 0.0009 },
+        { code: "gbp", api: "GBP", name: "Sterlin", word: "sterlin", dat: "sterline", buyId: "fxGbpBuy", sellId: "fxGbpSell", convId: "fxConvGbp", sign: "£", halfSpread: 0.0026 }
       ];
       function fxCurrency(code) {
         for (var i = 0; i < FX_CURRENCIES.length; i++) {
@@ -6074,8 +6163,13 @@
          kurlarıdır; hafta sonu ve tatilde en yakın önceki iş
          gününün kuru kullanılır ve kullanılan kurun tarihi
          satırda yazılır. Robot ayrıca ek mesai ücretini, sabit
-         ödemeleri, toplam alacağı ve net maaşın ay başı–ay
-         sonu/bugün döviz karşılığını analiz eder. Farklar
+         ödemeleri, toplam alacağı ve net maaşın döviz
+         karşılığını analiz eder: net maaş hem yıllık (yıl
+         başı → ay sonu/bugün) hem aylık (ay başı → ay
+         sonu/bugün; içinde bulunulan ayda ayın kaçıncı
+         günündeysek bugüne kadar) karşılaştırılır, ek mesai
+         ve görevler aylık (görev günü → ay sonu/bugün)
+         karşılaştırılır. Farklar
          gerçekleşmiş kâr/zarar gibi anlatılmaz; ödeme gününe
          kadar kur değişebileceği için karşılaştırma olduğu
          açıkça söylenir. Yukarıdaki kutucuklar bugünkü satış
@@ -6250,13 +6344,18 @@
       /* Saklı kurlarla hesabı yapar. Ödenen görevlerin ya da
          net maaşın karşılaştırma kuru yoksa null döner (kurlar
          çekilir); yalnızca durum satırları varsa kursuz da
-         hesap döner. Net maaş, ayın ilk günündeki kurla ay
-         sonu/bugün kuru arasında karşılaştırılır. */
+         hesap döner. Ek mesai ve görevler aylık karşılaştırılır
+         (görev günü → ay sonu/bugün). Net maaş iki aralıkta
+         karşılaştırılır: yıllık (yılın ilk günü → ay
+         sonu/bugün) ve aylık (ayın ilk günü → ay sonu/bugün;
+         içinde bulunulan ayda ayın kaçıncı günündeysek
+         bugüne kadar). */
       function fxChartCompute(ym, items, earnings) {
         items = items || [];
         var cur = fxChartState.cur;
         var today = fxTodayKey();
         var monthStart = dateStr(ym.y, ym.m, 1);
+        var yearStart = dateStr(ym.y, 1, 1);
         var monthEnd = fxMonthEndKey(ym);
         var monthEnded = monthEnd < today;
         var endKey = monthEnded ? monthEnd : today;
@@ -6266,8 +6365,10 @@
         var salaryValue = earnings && earnings.salary > 0
           ? earnings.salary : null;
         var salaryFuture = monthStart > today;
+        /* Yıllık karşılaştırma, seçili ay gelecekte olsa bile
+           yıl başladıysa yıl başı → bugün aralığında yapılır. */
         var needEnd = paidItems.length > 0 ||
-          (!!salaryValue && !salaryFuture);
+          (!!salaryValue && yearStart <= today);
         var endInfo = needEnd ? fxRateOnOrBefore(cur, endKey) : null;
         if (needEnd && !endInfo) return null;
         var rows = [], totThen = 0, totEnd = 0, totTl = 0, totAmount = 0;
@@ -6326,29 +6427,52 @@
         if (salaryValue) {
           salary = { value: salaryValue,
             own: earnings.salaryOwn !== false,
-            key: earnings.salaryKey || null };
-          if (salaryFuture) {
-            salary.future = true;
-          } else {
-            var startInfo = fxRateOnOrBefore(cur, monthStart);
-            if (startInfo && endInfo) {
-              salary.monthStart = monthStart;
-              salary.startRate = startInfo.rate;
-              salary.startRateDate = startInfo.date;
-              salary.valStart = salaryValue / startInfo.rate;
-              salary.valEnd = salaryValue / endInfo.rate;
-              salary.diff = salary.valEnd - salary.valStart;
-              salary.pct = salary.valStart > 0
-                ? salary.diff / salary.valStart * 100 : 0;
-              salary.tlDiff = salary.diff * endInfo.rate;
+            key: earnings.salaryKey || null,
+            monthStart: monthStart, yearStart: yearStart,
+            monthly: null, yearly: null };
+          if (salaryFuture) salary.future = true;
+          if (yearStart > today) salary.yearFuture = true;
+          if (endInfo) salary.valEnd = salaryValue / endInfo.rate;
+          /* Bir aralığın (yıllık/aylık) maaş karşılaştırması:
+             başlangıç gününün kuruyla ay sonu/bugün kuru. */
+          var salaryRange = function (startKey) {
+            var startInfo = fxRateOnOrBefore(cur, startKey);
+            if (!startInfo || !endInfo) return null;
+            var valStart = salaryValue / startInfo.rate;
+            var valEnd = salaryValue / endInfo.rate;
+            var diff = valEnd - valStart;
+            return {
+              start: startKey,
+              startRate: startInfo.rate,
+              startRateDate: startInfo.date,
+              valStart: valStart, valEnd: valEnd, diff: diff,
+              pct: valStart > 0 ? diff / valStart * 100 : 0,
+              tlDiff: diff * endInfo.rate
+            };
+          };
+          if (!salaryFuture) {
+            salary.monthly = salaryRange(monthStart);
+            if (salary.monthly) {
+              /* Eski alanlar aylık karşılaştırmayı gösterir */
+              salary.startRate = salary.monthly.startRate;
+              salary.startRateDate = salary.monthly.startRateDate;
+              salary.valStart = salary.monthly.valStart;
+              salary.diff = salary.monthly.diff;
+              salary.pct = salary.monthly.pct;
+              salary.tlDiff = salary.monthly.tlDiff;
             } else {
               salary.unavailable = true;
             }
           }
+          if (!salary.yearFuture) {
+            salary.yearly = salaryRange(yearStart);
+            if (!salary.yearly) salary.yearlyUnavailable = true;
+          }
         }
         return {
           cur: fxCurrency(cur), rows: rows,
-          monthStart: monthStart, endKey: endKey,
+          monthStart: monthStart, yearStart: yearStart,
+          todayKey: today, endKey: endKey,
           monthEnded: monthEnded,
           endRate: endInfo ? endInfo.rate : 0,
           endRateDate: endInfo ? endInfo.date : "",
@@ -6369,12 +6493,17 @@
         });
         var hasSalary = !!(earnings && earnings.salary > 0);
         if (!hasPaid && !hasSalary) return false;
-        /* Gelecek ayın kuru henüz yoktur; çekilecek bir şey yok */
-        if (dateStr(ym.y, ym.m, 1) > fxTodayKey()) return false;
+        /* Gelecek yılın kuru henüz yoktur; çekilecek bir şey
+           yok. Seçili ay gelecekte olsa bile yıl başladıysa
+           maaşın yıllık karşılaştırması için kur çekilir. */
+        if (dateStr(ym.y, 1, 1) > fxTodayKey()) return false;
         if (!comp) return true;
-        /* Ay başladı ama net maaşın ay başı kuru yoksa çekmeyi dene */
-        if (comp.salary && comp.salary.unavailable &&
-            fxChartState.fetchedOn[fxChartState.cur] !== fxTodayKey()) {
+        /* Net maaşın yıl başı ya da ay başı kuru yoksa çekmeyi
+           dene (bugün ay aralığı çekilmiş olsa bile yıl başı
+           kuru eksik olabilir; başarısız çekim failedSig ile
+           tekrar tekrar denenmez) */
+        if (comp.salary && (comp.salary.unavailable ||
+            comp.salary.yearlyUnavailable)) {
           return true;
         }
         /* Ay bitmediyse bugünkü en son kur gerekir; bugün
@@ -6396,7 +6525,12 @@
           it.segments.forEach(function (seg) { dates.push(seg.date); });
         });
         if (earnings && earnings.salary > 0) {
-          dates.push(dateStr(ym.y, ym.m, 1));
+          /* Maaş yıllık (yıl başı) ve aylık (ay başı)
+             karşılaştırılır; iki başlangıç kuru da gerekir.
+             Gelecek ayın ay başı henüz gelmediyse yalnızca
+             yıl başı istenir. */
+          if (dateStr(ym.y, 1, 1) <= today) dates.push(dateStr(ym.y, 1, 1));
+          if (dateStr(ym.y, ym.m, 1) <= today) dates.push(dateStr(ym.y, ym.m, 1));
         }
         if (!dates.length) return Promise.resolve(false);
         var earliest = dates[0];
@@ -6453,21 +6587,158 @@
           return ok;
         });
       }
-      /* Ayın başı ile sonu arasındaki döviz değişimi (%): ayın ilk
-         gününün kuru (hafta sonu/tatilde en yakın önceki iş günü)
-         ile ayın son gününün kuru karşılaştırılır; içinde
-         bulunulan ayda son gün yerine bugün alınır. Gelecek
-         aylarda ve kur yoksa null döner, tabloda — görünür. */
-      function yearlyFxChange(year, month, code) {
+      /* Yıllık döviz tablosu: her ay için dolar/euro/sterlinin
+         ay başı ve ay sonu (içinde bulunulan ayda bugün)
+         alış-satış TL değerleri ve yüzde değişim. Değerler
+         günlük resmî kurdandır: servisten günün orta kuru
+         alınır, alış ve satış orta kurun sabit makas oranıyla
+         (FX_CURRENCIES.halfSpread) bulunur; sonuç resmî
+         bültendeki alış-satışla birebir aynıdır. Hafta sonu
+         ve tatilde en yakın önceki iş gününün kuru kullanılır.
+         Kurlar ayrı havuzda saklanır; görev/maaş
+         karşılaştırmasının referans kurlarıyla karışmaz. */
+      var YEARLY_FX_KEY = "mesai-hesabi-doviz-yillik-v1";
+      var yearlyFxState = {
+        rates: { usd: {}, eur: {}, gbp: {} },
+        fetchedOn: { usd: "", eur: "", gbp: "" },
+        lastFetchedAt: "",
+        loadingKey: "", failedKey: "", doneKey: ""
+      };
+      (function loadYearlyFx() {
+        try {
+          var raw = localStorage.getItem(YEARLY_FX_KEY);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (!d || typeof d !== "object") return;
+          if (typeof d.lastFetchedAt === "string") {
+            yearlyFxState.lastFetchedAt = d.lastFetchedAt;
+          }
+          FX_CURRENCIES.forEach(function (c) {
+            var saved = d.rates && d.rates[c.code];
+            if (saved && typeof saved === "object") {
+              Object.keys(saved).forEach(function (k) {
+                var v = saved[k];
+                if (/^\d{4}-\d{2}-\d{2}$/.test(k) &&
+                    typeof v === "number" && isFinite(v) && v > 0) {
+                  yearlyFxState.rates[c.code][k] = v;
+                }
+              });
+            }
+            if (d.fetchedOn && typeof d.fetchedOn[c.code] === "string") {
+              yearlyFxState.fetchedOn[c.code] = d.fetchedOn[c.code];
+            }
+          });
+        } catch (e) { /* okunamazsa kurlar bölüm açılınca yeniden çekilir */ }
+      })();
+      function saveYearlyFx() {
+        try {
+          localStorage.setItem(YEARLY_FX_KEY, JSON.stringify({
+            rates: yearlyFxState.rates,
+            fetchedOn: yearlyFxState.fetchedOn,
+            lastFetchedAt: yearlyFxState.lastFetchedAt
+          }));
+        } catch (e) { /* saklama kullanılamıyorsa sayfa açıkken çalışmaya devam eder */ }
+      }
+      function yearlyFxRateOnOrBefore(code, dateKey) {
+        var map = yearlyFxState.rates[code] || {};
+        for (var i = 0; i <= 14; i++) {
+          var k = addDaysStr(dateKey, -i);
+          if (typeof map[k] === "number" && map[k] > 0) {
+            return { date: k, rate: map[k] };
+          }
+        }
+        return null;
+      }
+      function yearlyFxBuySell(cur, info) {
+        if (!info) return null;
+        return {
+          rateDate: info.date, mid: info.rate,
+          buy: info.rate * (1 - cur.halfSpread),
+          sell: info.rate * (1 + cur.halfSpread)
+        };
+      }
+      /* Bir ayın bir dövizdeki ay başı / ay sonu-bugün
+         alış-satışı ve yüzde değişimi. Gelecek ayda hepsi
+         boştur, tabloda — görünür. Resmî kur henüz yoksa
+         yüzde, eski referans kur havuzundan gösterilir;
+         alış-satış uydurulmaz, — kalır. */
+      function yearlyFxMonth(year, month, cur) {
         var today = fxTodayKey();
         var startKey = dateStr(year, month, 1);
-        if (startKey > today) return null;
         var monthEnd = fxMonthEndKey({ y: year, m: month });
-        var endKey = monthEnd < today ? monthEnd : today;
-        var startInfo = fxRateOnOrBefore(code, startKey);
-        var endInfo = fxRateOnOrBefore(code, endKey);
-        if (!startInfo || !endInfo || !(startInfo.rate > 0)) return null;
-        return (endInfo.rate - startInfo.rate) / startInfo.rate * 100;
+        var monthEnded = monthEnd < today;
+        var endKey = monthEnded ? monthEnd : today;
+        var out = {
+          pct: null, start: null, end: null,
+          endLabel: monthEnded ? "Ay sonu" : "Bugün"
+        };
+        if (startKey > today) return out;
+        var startInfo = yearlyFxRateOnOrBefore(cur.code, startKey);
+        var endInfo = yearlyFxRateOnOrBefore(cur.code, endKey);
+        out.start = yearlyFxBuySell(cur, startInfo);
+        out.end = yearlyFxBuySell(cur, endInfo);
+        if (startInfo && endInfo && startInfo.rate > 0) {
+          out.pct = (endInfo.rate - startInfo.rate) /
+            startInfo.rate * 100;
+        } else {
+          var legacyStart = fxRateOnOrBefore(cur.code, startKey);
+          var legacyEnd = fxRateOnOrBefore(cur.code, endKey);
+          if (legacyStart && legacyEnd && legacyStart.rate > 0) {
+            out.pct = (legacyEnd.rate - legacyStart.rate) /
+              legacyStart.rate * 100;
+          }
+        }
+        return out;
+      }
+      function yearlyFxChange(year, month, code) {
+        return yearlyFxMonth(year, month, fxCurrency(code)).pct;
+      }
+      function yearlyFxRateText(v) {
+        if (typeof v !== "number" || !isFinite(v)) return "—";
+        return v.toLocaleString("tr-TR", {
+          minimumFractionDigits: 4, maximumFractionDigits: 4
+        });
+      }
+      /* Yılın resmî orta kurlarını çeker (para birimi başına
+         tek istek, bütün yıl). Kaynak adı arayüzde yazılmaz. */
+      function yearlyFxFetchRange(cur, startKey, endKey) {
+        if (!window.fetch) return Promise.resolve(false);
+        var url = "https://api.frankfurter.dev/v2/providers/TCMB/rates" +
+          "?base=" + cur.api + "&quotes=TRY&from=" + startKey +
+          "&to=" + endKey;
+        var options = { cache: "no-store" };
+        var timeoutId = null;
+        if (window.AbortController) {
+          var controller = new AbortController();
+          options.signal = controller.signal;
+          timeoutId = setTimeout(function () { controller.abort(); }, 12000);
+        }
+        return fetch(url, options).then(function (res) {
+          if (!res.ok) throw new Error("http");
+          return res.json();
+        }).then(function (json) {
+          if (!Array.isArray(json)) throw new Error("data");
+          var added = 0;
+          json.forEach(function (row) {
+            if (row && row.base === cur.api && row.quote === "TRY" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(row.date) &&
+                typeof row.rate === "number" &&
+                isFinite(row.rate) && row.rate > 0) {
+              yearlyFxState.rates[cur.code][row.date] = row.rate;
+              added++;
+            }
+          });
+          if (!added) throw new Error("data");
+          yearlyFxState.fetchedOn[cur.code] = fxTodayKey();
+          yearlyFxState.lastFetchedAt = new Date().toISOString();
+          saveYearlyFx();
+          return true;
+        }).catch(function () {
+          return false;
+        }).then(function (ok) {
+          if (timeoutId) clearTimeout(timeoutId);
+          return ok;
+        });
       }
       /* Yıllık döviz tablosunun güncellik satırı: kurların son
          başarıyla alındığı tarih-saat; eski kayıtta yalnızca gün
@@ -6475,7 +6746,8 @@
          "Kurlar alınamadı" görünür. Kurlar yenilenince
          lastFetchedAt güncellenir ve tablo yeniden çizilir. */
       function yearlyFxUpdatedText() {
-        var at = fxChartState.lastFetchedAt ? new Date(fxChartState.lastFetchedAt) : null;
+        var at = yearlyFxState.lastFetchedAt
+          ? new Date(yearlyFxState.lastFetchedAt) : null;
         if (at && isFinite(at.getTime())) {
           return "Son güncelleme: " + pad(at.getDate()) + "." +
             pad(at.getMonth() + 1) + "." + at.getFullYear() + " " +
@@ -6484,7 +6756,7 @@
         }
         var lastDay = "";
         FX_CURRENCIES.forEach(function (c) {
-          var day = fxChartState.fetchedOn[c.code] || "";
+          var day = yearlyFxState.fetchedOn[c.code] || "";
           if (/^\d{4}-\d{2}-\d{2}$/.test(day) && day > lastDay) lastDay = day;
         });
         if (lastDay) {
@@ -6494,7 +6766,6 @@
         }
         return "Kurlar alınamadı";
       }
-      var yearlyFxState = { loadingKey: "", failedKey: "", doneKey: "" };
       function yearlyFxNeedsFetch(year) {
         var now = new Date();
         if (year > now.getFullYear()) return false;
@@ -6502,14 +6773,15 @@
         for (var m = 1; m <= 12; m++) {
           if (dateStr(year, m, 1) > today) break;
           for (var i = 0; i < FX_CURRENCIES.length; i++) {
-            if (yearlyFxChange(year, m, FX_CURRENCIES[i].code) === null) return true;
+            var data = yearlyFxMonth(year, m, FX_CURRENCIES[i]);
+            if (!data.start || !data.end) return true;
           }
         }
         /* İçinde bulunulan yılda bugünkü en son kur gerekir;
            bugün çekildiyse tekrar istenmez. */
         if (year === now.getFullYear()) {
           for (var j = 0; j < FX_CURRENCIES.length; j++) {
-            if (fxChartState.fetchedOn[FX_CURRENCIES[j].code] !== today) return true;
+            if (yearlyFxState.fetchedOn[FX_CURRENCIES[j].code] !== today) return true;
           }
         }
         return false;
@@ -6531,7 +6803,7 @@
         var startKey = addDaysStr(dateStr(year, 1, 1), -14);
         var endKey = year < now.getFullYear() ? dateStr(year, 12, 31) : fxTodayKey();
         Promise.all(FX_CURRENCIES.map(function (cur) {
-          return fxFetchHistRange(cur, startKey, endKey);
+          return yearlyFxFetchRange(cur, startKey, endKey);
         })).then(function (results) {
           yearlyFxState.loadingKey = "";
           if (results.every(function (ok) { return ok; })) yearlyFxState.doneKey = key;
@@ -6558,6 +6830,24 @@
         var dt = parseDateStr(dateKey);
         return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()];
       }
+      function fxFullDateText(dateKey) {
+        var dt = parseDateStr(dateKey);
+        return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()] +
+          " " + dt.getFullYear();
+      }
+      /* Maaş aylık karşılaştırmasının bitiş etiketi: ay bittiyse
+         "ay sonu", içinde bulunulan ayda "bugün, ayın X. günü"
+         (ayın kaçıncı günündeysek ona göre). */
+      function fxSalaryMonthlyEndText(comp) {
+        if (comp.monthEnded) return "ay sonu";
+        var today = parseDateStr(comp.todayKey || fxTodayKey());
+        return "bugün, ayın " + today.getDate() + ". günü";
+      }
+      function fxSalaryMonthlyEndShort(comp) {
+        if (comp.monthEnded) return "ay sonu";
+        var today = parseDateStr(comp.todayKey || fxTodayKey());
+        return "bugün (ayın " + today.getDate() + ". günü)";
+      }
       function fxSignedPct(pct) {
         var sign = pct >= 0.005 ? "+" : pct <= -0.005 ? "-" : "";
         return sign + "%" + fmtPct(Math.abs(pct));
@@ -6579,9 +6869,12 @@
             "ödenen bir alacak oluşmadı.";
         }
         var text = (comp.flags.salaryMissing
-            ? "Hesaplanabilen tamamlanmış görev alacaklarının toplamı "
-            : "Tamamlanmış görevlerden toplam alacağın ") +
-          fmtMoney(comp.totalAmount) + "; görev günlerindeki karşılığı " +
+            ? "Hesaplanabilen tamamlanmış görev alacaklarının aylık toplamı "
+            : "Tamamlanmış görevlerden aylık toplam alacağın ") +
+          fmtMoney(comp.totalAmount) +
+          " (aylık karşılaştırma: görev günlerinden " +
+          (comp.monthEnded ? "ay sonuna" : "bugüne") +
+          "); görev günlerindeki karşılığı " +
           fmtMoneyNumber(comp.totalThen) + " " + comp.cur.sign + ", " +
           when + " karşılığı " + fmtMoneyNumber(comp.totalEnd) + " " +
           comp.cur.sign + " (" + fxSignedPct(comp.totalPct) + "). ";
@@ -6604,7 +6897,8 @@
           "kur değişebileceği için gerçekleşmiş kâr ya da zarar değildir.";
         return text;
       }
-      /* Ek mesai ücreti ve sabit ödemeler ayrı ayrı */
+      /* Ek mesai ücreti ve sabit ödemeler ayrı ayrı; ikisi de
+         aylık karşılaştırılır (görev günleri → ay sonu/bugün) */
       function fxOvertimeText(comp) {
         var when = fxWhenText(comp);
         var parts = [];
@@ -6613,9 +6907,11 @@
             "görevlerin ek mesai ücreti hesaplanamadı; net maaşını " +
             "kaydedersen robot onu da analiz eder.");
         } else if (comp.overtime.amount > 0) {
-          parts.push("Ek mesai ücretin " +
+          parts.push("Ek mesai ücretin aylık karşılaştırmada " +
             fmtMoney(comp.overtime.amount) +
-            "; görev günlerindeki karşılığı " +
+            " (görev günlerinden " +
+            (comp.monthEnded ? "ay sonuna" : "bugüne") +
+            "); görev günlerindeki karşılığı " +
             fmtMoneyNumber(comp.overtime.valThen) + " " + comp.cur.sign +
             ", " + when + " karşılığı " +
             fmtMoneyNumber(comp.overtime.valEnd) + " " + comp.cur.sign +
@@ -6625,9 +6921,9 @@
             "oluşmadı (0,00 TL).");
         }
         if (comp.fixed.amount > 0) {
-          parts.push("Sabit ödemelerin toplamı " +
+          parts.push("Sabit ödemelerin aylık toplamı " +
             fmtMoney(comp.fixed.amount) +
-            "; görev günlerindeki karşılığı " +
+            " (aylık karşılaştırma); görev günlerindeki karşılığı " +
             fmtMoneyNumber(comp.fixed.valThen) + " " + comp.cur.sign +
             ", " + when + " karşılığı " +
             fmtMoneyNumber(comp.fixed.valEnd) + " " + comp.cur.sign +
@@ -6635,10 +6931,11 @@
         }
         return parts.join(" ");
       }
-      /* Net maaşın döviz karşısındaki durumu: ayın ilk
-         günündeki kur ile ay sonu/bugün kuru karşılaştırılır;
-         maaş ve tamamlanmış görev alacakları birlikte de
-         söylenir. */
+      /* Net maaşın döviz karşısındaki durumu iki aralıkta
+         söylenir: yıllık (yıl başı → ay sonu/bugün) ve aylık
+         (ay başı → ay sonu/bugün; içinde bulunulan ayda ayın
+         kaçıncı günündeysek bugüne kadar). Maaş ve
+         tamamlanmış görev alacakları birlikte de söylenir. */
       function fxSalaryText(comp) {
         var when = fxWhenText(comp);
         var sal = comp.salary;
@@ -6650,38 +6947,63 @@
         var ownNote = sal.own ? ""
           : " Bu ay için ayrıca maaş kaydedilmediği için önceki " +
             "ayın net maaşı kullanıldı.";
+        if (sal.yearFuture) {
+          return "Net maaşın " + fmtMoney(sal.value) +
+            "; bu yıl henüz başlamadığı için yıl başı ve ay başı " +
+            "kuru yok, maaşın döviz karşılığı yıl başlayınca " +
+            "hesaplanır." + ownNote;
+        }
+        var endDateText = fxFullDateText(comp.endKey);
+        var rangeSentence = function (label, range, startWord, endWord) {
+          var s = label + " (" + startWord + " " +
+            fxFullDateText(range.start) + " → " + endWord + " " +
+            endDateText + "): " + startWord + " kurla " +
+            fmtMoneyNumber(range.valStart) + " " + comp.cur.sign +
+            ", " + when + " kurla " +
+            fmtMoneyNumber(range.valEnd) + " " + comp.cur.sign +
+            " (" + fxSignedPct(range.pct) + ").";
+          if (Math.abs(range.pct) >= 0.05) {
+            s += range.diff > 0
+              ? " Maaşının döviz karşılığı yaklaşık " +
+                fmtMoney(Math.abs(range.tlDiff)) + " arttı."
+              : " Maaşının döviz karşılığı yaklaşık " +
+                fmtMoney(Math.abs(range.tlDiff)) + " azaldı.";
+          }
+          return s;
+        };
+        var parts = ["Net maaşın " + fmtMoney(sal.value) +
+          "; döviz karşısında yıllık ve aylık karşılaştırdım."];
+        if (sal.yearly) {
+          parts.push(rangeSentence("Yıllık karşılaştırma",
+            sal.yearly, "yıl başı",
+            comp.monthEnded ? "ay sonu" : "bugün"));
+        } else {
+          parts.push("Yıllık karşılaştırma: yıl başı kuru " +
+            "alınamadığı için şu an hesaplanamadı.");
+        }
         if (sal.future) {
-          return "Net maaşın " + fmtMoney(sal.value) +
-            "; bu ay henüz başlamadığı için ay başı kuru yok, " +
-            "maaşın döviz karşılığı ay başlayınca hesaplanır." + ownNote;
+          parts.push("Aylık karşılaştırma: bu ay henüz " +
+            "başlamadığı için ay başı kuru yok; ay başlayınca, " +
+            "ayın kaçıncı günündeysek o güne kadar hesaplanır.");
+        } else if (sal.monthly) {
+          parts.push(rangeSentence("Aylık karşılaştırma",
+            sal.monthly, "ay başı",
+            fxSalaryMonthlyEndText(comp)));
+        } else {
+          parts.push("Aylık karşılaştırma: ay başı kuru " +
+            "alınamadığı için şu an hesaplanamadı.");
         }
-        if (sal.unavailable) {
-          return "Net maaşın " + fmtMoney(sal.value) +
-            "; ay başı kuru alınamadığı için maaşın döviz " +
-            "değişimi şu an hesaplanamadı." + ownNote;
-        }
-        var text = "Net maaşın " + fmtMoney(sal.value) +
-          "; ayın ilk günündeki kurla " +
-          fmtMoneyNumber(sal.valStart) + " " + comp.cur.sign + ", " +
-          when + " kurla " + fmtMoneyNumber(sal.valEnd) + " " +
-          comp.cur.sign + " (" + fxSignedPct(sal.pct) + "). ";
-        if (Math.abs(sal.pct) >= 0.05) {
-          text += sal.diff > 0
-            ? "Maaşının döviz karşılığı yaklaşık " +
-              fmtMoney(Math.abs(sal.tlDiff)) + " arttı. "
-            : "Maaşının döviz karşılığı yaklaşık " +
-              fmtMoney(Math.abs(sal.tlDiff)) + " azaldı. ";
-        }
-        if (ownNote) text += ownNote.trim() + " ";
-        if (comp.paidCount > 0) {
-          text += "Net maaşın ve tamamlanmış görev alacakların " +
-            "birlikte " + when + " yaklaşık " +
+        if (ownNote) parts.push(ownNote.trim());
+        if (comp.paidCount > 0 && typeof sal.valEnd === "number") {
+          parts.push("Net maaşın ve tamamlanmış görev " +
+            "alacakların birlikte " + when + " yaklaşık " +
             fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " +
-            comp.cur.sign + " ediyor.";
+            comp.cur.sign + " ediyor.");
         }
-        return text;
+        return parts.join(" ");
       }
-      /* Tek görevin robot/PDF cümlesi: ödenen görevde ücret ve
+      /* Tek görevin robot/PDF cümlesi (aylık karşılaştırma:
+         görev günü → ay sonu/bugün): ödenen görevde ücret ve
          değişim, ödenmeyende sebebi açıkça yazılır. */
       function fxRowDetailText(comp, r) {
         var when = fxWhenText(comp);
@@ -6712,7 +7034,8 @@
         var text = head + " (" +
           (r.kind === "fixed"
             ? listFixedPayText(r.amount) : listMoneyText(r.amount)) +
-          "): görev günü " + fmtMoneyNumber(r.valThen) + " " +
+          ", aylık karşılaştırma): görev günü " +
+          fmtMoneyNumber(r.valThen) + " " +
           comp.cur.sign + " → " + when + " " +
           fmtMoneyNumber(r.valEnd) + " " + comp.cur.sign +
           " (" + fxSignedPct(r.pct) + ").";
@@ -6825,7 +7148,18 @@
         }
         var html = "<p>Merhaba! Yalnızca mavi tikli ve bitişi " +
           "geçmiş tamamlanmış görevleri inceledim; tamamlanmayan " +
-          "ve mavi tiksiz görevleri analize katmadım.</p>";
+          "ve mavi tiksiz görevleri analize katmadım. Ek mesaiyi " +
+          "ve görevleri aylık (görev günü → " +
+          (comp.monthEnded ? "ay sonu" : "bugün") + ")" +
+          (comp.salary
+            ? ", net maaşı hem yıllık (yıl başı → " +
+              (comp.monthEnded ? "ay sonu" : "bugün") +
+              ") hem aylık (ay başı → " +
+              (comp.salary.future
+                ? "ayın kaçıncı günündeysek o gün"
+                : fxSalaryMonthlyEndText(comp)) +
+              ") karşılaştırdım"
+            : " karşılaştırdım") + ".</p>";
         html += "<p><strong>Dolar, Euro veya Sterlin " +
           "düğmelerinden birine basarsan</strong> tablo, grafik ve " +
           "bu yorum seçtiğin paraya göre değişir. Şu an <strong>" +
@@ -6947,8 +7281,14 @@
             (comp.salary
               ? (comp.salary.startRateDate || "") + ":" +
                 (comp.salary.startRate || 0) + ":" +
+                (comp.salary.yearly
+                  ? comp.salary.yearly.startRateDate + ":" +
+                    comp.salary.yearly.startRate
+                  : "") + ":" +
                 (comp.salary.future ? "f" : "") +
-                (comp.salary.unavailable ? "u" : "")
+                (comp.salary.unavailable ? "u" : "") +
+                (comp.salary.yearlyUnavailable ? "yu" : "") +
+                (comp.salary.yearFuture ? "yf" : "")
               : "yok")
             : "yok");
       }
@@ -7035,8 +7375,10 @@
           "<div class='fx-duty-meta'>" + metaParts.join(" · ") + "</div>" +
           "</div>";
       }
-      /* Özet kartları: ek mesai, sabit ödemeler, toplam alacak,
-         net maaş ve ikisi birlikte. Her satır ayrı renkli kart;
+      /* Özet kartları: ek mesai (aylık), sabit ödemeler
+         (aylık), toplam alacak (aylık), net maaş yıllık ve
+         aylık iki ayrı kart ve maaş+alacaklar birlikte. Her
+         satır ayrı renkli kart;
          artış yeşil, azalış kırmızı yüzde rozetiyle (iki
          basamaklı) gösterilir. Gizle açıkken bütün tutarlar
          ***** olur, rozet griye döner; artış/azalış yönü de
@@ -7068,35 +7410,64 @@
           });
         }
         if (comp.flags.salaryMissing) {
-          noteCard("overtime", "Ek mesai toplamı (tamamlanmış görevler)",
+          noteCard("overtime",
+            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
             "Net maaş girilince hesaplanır", "");
         } else {
-          moneyCard("overtime", "Ek mesai toplamı (tamamlanmış görevler)",
+          moneyCard("overtime",
+            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
             comp.overtime.amount, comp.overtime.valThen,
             comp.overtime.valEnd, comp.overtime.pct, comp.overtime.diff);
         }
         if (comp.fixed.amount > 0) {
-          moneyCard("fixed", "Sabit ödemeler toplamı",
+          moneyCard("fixed", "Sabit ödemeler toplamı — aylık",
             comp.fixed.amount, comp.fixed.valThen,
             comp.fixed.valEnd, comp.fixed.pct, comp.fixed.diff);
         }
-        moneyCard("total", "Tamamlanmış görevler toplamı",
+        moneyCard("total", "Tamamlanmış görevler toplamı — aylık",
           comp.totalAmount, comp.totalThen, comp.totalEnd,
           comp.totalPct, comp.totalDiff);
         var sal = comp.salary;
         if (!sal) {
-          noteCard("salary", "Net maaş", "Net maaş girilmedi", "");
-        } else if (sal.future) {
-          noteCard("salary", "Net maaş", "Ay başlayınca hesaplanır",
+          noteCard("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
+          noteCard("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
+        } else if (sal.yearFuture) {
+          noteCard("salary", "Net maaş — yıllık",
+            "Yıl başlayınca hesaplanır",
             hide ? "*****" : fmtMoney(sal.value));
-        } else if (sal.unavailable) {
-          noteCard("salary", "Net maaş", "Ay başı kuru alınamadı",
+          noteCard("salary", "Net maaş — aylık",
+            "Ay başlayınca hesaplanır",
             hide ? "*****" : fmtMoney(sal.value));
         } else {
-          moneyCard("salary", "Net maaş (ay başı → " +
-            (comp.monthEnded ? "ay sonu" : "bugün") + ")",
-            sal.value, sal.valStart, sal.valEnd, sal.pct, sal.diff);
-          if (comp.paidCount > 0) {
+          /* Yıllık: yıl başı → ay sonu/bugün */
+          if (sal.yearly) {
+            moneyCard("salary", "Net maaş — yıllık (yıl başı → " +
+              (comp.monthEnded ? "ay sonu" : "bugün") + ")",
+              sal.value, sal.yearly.valStart, sal.yearly.valEnd,
+              sal.yearly.pct, sal.yearly.diff);
+          } else {
+            noteCard("salary", "Net maaş — yıllık",
+              "Yıl başı kuru alınamadı",
+              hide ? "*****" : fmtMoney(sal.value));
+          }
+          /* Aylık: ay başı → ay sonu/bugün (ayın kaçıncı
+             günündeysek bugüne kadar) */
+          if (sal.future) {
+            noteCard("salary", "Net maaş — aylık",
+              "Ay başlayınca hesaplanır",
+              hide ? "*****" : fmtMoney(sal.value));
+          } else if (sal.monthly) {
+            moneyCard("salary", "Net maaş — aylık (ay başı → " +
+              fxSalaryMonthlyEndShort(comp) + ")",
+              sal.value, sal.monthly.valStart, sal.monthly.valEnd,
+              sal.monthly.pct, sal.monthly.diff);
+          } else {
+            noteCard("salary", "Net maaş — aylık",
+              "Ay başı kuru alınamadı",
+              hide ? "*****" : fmtMoney(sal.value));
+          }
+          if (comp.paidCount > 0 &&
+              typeof sal.valEnd === "number") {
             cards.push({
               kind: "grand", hide: !!hide,
               label: "Maaş + tamamlanmış görev alacakları (" +
@@ -7141,19 +7512,35 @@
           });
         }
         if (salaryMissing) {
-          note("overtime", "Ek mesai toplamı (tamamlanmış görevler)",
+          note("overtime",
+            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
             "Net maaş girilince hesaplanır", "");
         } else {
-          masked("overtime", "Ek mesai toplamı (tamamlanmış görevler)");
+          masked("overtime",
+            "Ek mesai toplamı — aylık (tamamlanmış görevler)");
         }
-        if (hasFixed) masked("fixed", "Sabit ödemeler toplamı");
-        masked("total", "Tamamlanmış görevler toplamı");
+        if (hasFixed) masked("fixed", "Sabit ödemeler toplamı — aylık");
+        masked("total", "Tamamlanmış görevler toplamı — aylık");
         if (!earnings || !(earnings.salary > 0)) {
-          note("salary", "Net maaş", "Net maaş girilmedi", "");
-        } else if (dateStr(ym.y, ym.m, 1) > fxTodayKey()) {
-          note("salary", "Net maaş", "Ay başlayınca hesaplanır", "*****");
+          note("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
+          note("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
+        } else if (dateStr(ym.y, 1, 1) > fxTodayKey()) {
+          note("salary", "Net maaş — yıllık",
+            "Yıl başlayınca hesaplanır", "*****");
+          note("salary", "Net maaş — aylık",
+            "Ay başlayınca hesaplanır", "*****");
         } else {
-          masked("salary", "Net maaş (ay başı → " + endWord + ")");
+          masked("salary", "Net maaş — yıllık (yıl başı → " +
+            endWord + ")");
+          if (dateStr(ym.y, ym.m, 1) > fxTodayKey()) {
+            note("salary", "Net maaş — aylık",
+              "Ay başlayınca hesaplanır", "*****");
+          } else {
+            var monthlyEnd = monthEnded ? "ay sonu"
+              : "bugün (ayın " + new Date().getDate() + ". günü)";
+            masked("salary", "Net maaş — aylık (ay başı → " +
+              monthlyEnd + ")");
+          }
           if (paid.length > 0) {
             cards.push({
               kind: "grand", hide: true,
@@ -7273,12 +7660,22 @@
         }
 
         var endLabel = comp.monthEnded ? "Ay sonu" : "Bugün";
-        note.textContent = scopeNote + " Ücretler görev gününün " +
-          "(çok günlü görevde her günün) kuruyla, " +
+        note.textContent = scopeNote +
+          " Ek mesai ve görevler aylık karşılaştırılır: ücretler " +
+          "görev gününün (çok günlü görevde her günün) kuruyla, " +
           (comp.monthEnded
             ? "ay sonundaki (" + fxDayMonthText(comp.endKey) + ")"
             : "bugünkü") +
           " kurla karşılaştırılır." +
+          (comp.salary
+            ? " Net maaş hem yıllık (yıl başı → " +
+              (comp.monthEnded ? "ay sonu" : "bugün") +
+              ") hem aylık (ay başı → " +
+              (comp.salary.future
+                ? "ayın kaçıncı günündeysek o gün"
+                : fxSalaryMonthlyEndText(comp)) +
+              ") karşılaştırılır."
+            : "") +
           (comp.endRate > 0
             ? " Karşılaştırma kuru: 1 " + comp.cur.sign + " = " +
               fmtMoneyNumber(comp.endRate) + " TL (" +
@@ -7644,12 +8041,10 @@
       function finishSalaryUnlock(message) {
         salaryState.hide = false;
         clearSalaryUnlockFallback();
-        /* Kilit açıldı: ek mesai kazancı ve diğer ücretler görünür
-           ama net maaş tutarı görünmez; kutuda yalnızca
-           "✓ Net maaş girildi" yazar. Tutar, ancak kutuya
-           dokunulup ekran kilidi yeniden doğrulanınca düzenleme
-           için görünür. */
-        salaryAmountRevealed = false;
+        /* Kilit açıldı: net maaş kutusu, ek mesai, döviz
+           kartları, yıllık tablolar, PDF ve analizler dahil
+           tüm tutarlar her yerde görünür. */
+        salaryAmountRevealed = true;
         saveSalaryState();
         refreshSalaryUi(true);
         render();
@@ -7747,7 +8142,7 @@
             clearSalaryUnlockFallback();
             refreshSalaryUi(true);
             render();
-            showSalaryMessage("Ekran kilidi doğrulandı; net maaşını düzenleyebilirsin. Kaydet'e basınca tutar yine gizlenir.", true);
+            showSalaryMessage("Ekran kilidi doğrulandı; net maaşını düzenleyebilirsin.", true);
             var inp = document.getElementById("salaryInput");
             if (inp) { inp.focus(); inp.select(); }
             return;
@@ -7819,19 +8214,17 @@
           clearSalaryUnlockFallback();
           refreshSalaryUi(true);
           render();
-          showSalaryMessage("Kayıtlı net maaş doğrulandı; tutarı düzenleyebilirsin. Kaydet'e basınca tutar yine gizlenir.", true);
+          showSalaryMessage("Kayıtlı net maaş doğrulandı; tutarı düzenleyebilirsin.", true);
           var inp = document.getElementById("salaryInput");
           if (inp) { inp.focus(); inp.select(); }
         }
       }
       /* Maaş kutusunun görünümü: başlık açılan ayı gösterir.
-         O ayda geçerli maaş (kendi maaşı ya da en yakın önceki
-         ayın maaşı) kayıtlıysa kutuda tutar yerine
-         "✓ Net maaş girildi" yazar; tutar yalnızca kilit
-         doğrulamasıyla açılırsa düzenleme için görünür. Maaş hiç
-         girilmemişse kutu giriş alanıdır. Ay değişince tutar
-         yeniden gizlenir; o ayın maaşı kayıtlıysa "girildi",
-         değilse giriş alanı görünür. Gizliyken kutuya dokununca
+         Kilit kapalıyken kayıtlı maaşın tutarı görünmez, kutuda
+         "✓ Net maaş girildi" yazar; kilit açılınca tutar
+         kutuda da görünür ve ay değişse de görünmeye devam
+         eder. Maaş hiç girilmemişse kutu giriş alanıdır.
+         Gizliyken kutuya dokununca
          eski tutar gösterilmeden yeni maaş yazılabilir; yazılan
          taslak Kaydet ile kaydedilir, ücretler gizli kalır.
          Aynı ayda yeniden çizim, kullanıcının yazmakta olduğu
@@ -8404,7 +8797,8 @@
           salaryHiddenDraft = null;
           salaryHiddenDraftEditing = false;
           salaryHiddenDraftTouched = false;
-          salaryAmountRevealed = false;
+          /* Kilit açıkken ay değişse de tutarlar görünür;
+             kilit kapalıyken zaten her yerde gizlidir. */
           clearSalaryUnlockFallback();
         }
         updateSalaryHideButton();
@@ -8532,9 +8926,8 @@
           }
           /* Maaş yalnızca açılan aya kaydedilir; aynı ayda arka
              arkaya kaydedilirse en son kaydedilen geçerli olur.
-             Kaydedince kutuda tutar yerine "✓ Net maaş girildi"
-             yazar. Ek mesai kazancı kendiliğinden gizlenmez;
-             gizliyse gizli, açıksa açık kalır. */
+             Kilit gizliyse kutuda "✓ Net maaş girildi" yazar;
+             kilit açıksa tutar görünür kalır. */
           var wasHidden = salaryState.hide;
           salaryState.salaries[key] = v;
           delete salaryState.cleared[key];
@@ -8543,7 +8936,9 @@
           salaryHiddenDraftEditing = false;
           salaryHiddenDraftTouched = false;
           clearSalaryUnlockFallback();
-          salaryAmountRevealed = false;
+          /* Kilit açıkken kaydedilen tutar kutuda görünür kalır;
+             gizliyken kutuda "✓ Net maaş girildi" yazar. */
+          salaryAmountRevealed = !wasHidden;
           saveSalaryState();
           refreshSalaryUi(true);
           render();
@@ -10149,27 +10544,71 @@
         });
         buildMonthlyChart(data);
 
-        /* Yıllık ay ay tablo (grafiğin altında): seçili yılın
-           Ocak–Aralık ayları; net maaş o aya kaydedilmiş maaş,
-           ek mesai ana ekranla aynı hesap, döviz değişimi ay
-           başı–ay sonu (içinde bulunulan ayda bugüne kadar).
-           Gizle açıkken maaş ve ek mesai ***** olur; saatler ve
-           döviz oranları görünür kalır. */
+        /* Yıllık ay ay tablolar (grafiğin altında): seçili
+           yılın Ocak–Aralık ayları; üstte mesai ve ek mesai
+           tablosu, altta her ay için dolar/euro/sterlinin ay
+           başı ve ay sonu (içinde bulunulan ayda bugün)
+           alış-satış TL değerleri ile yüzde değişimi. Gizle
+           açıkken maaş ve ek mesai ***** olur; saatler ve
+           döviz değerleri görünür kalır. */
         ensureYearlyFx(ym.y);
-        function fxCell(year, month, cur) {
-          var pct = yearlyFxChange(year, month, cur.code);
-          if (pct === null) {
-            return "<td class='num fx-flat'>—</td>";
-          }
-          /* Renkler kazanan gözüyle: döviz yükselirse maaşın
-             döviz karşılığı azalır (kırmızı), döviz düşerse
-             artar (yeşil). Görev grafiğiyle aynı anlamdadır. */
-          var cls = pct > 0.000001 ? "fx-loss" : pct < -0.000001 ? "fx-gain" : "fx-flat";
-          var sign = pct >= 0.005 ? "+" : pct <= -0.005 ? "-" : "";
-          var text = sign + "%" + fmtPct(Math.abs(pct));
-          return "<td class='num " + cls + "'>" + text + "</td>";
+        function fxVals(pair) {
+          if (!pair) return "—<span class='year-fx-slash'>/</span>—";
+          return yearlyFxRateText(pair.buy) +
+            "<span class='year-fx-slash'>/</span>" +
+            yearlyFxRateText(pair.sell);
         }
-        var mesaiRows = "", fxRows = "";
+        function fxMonthBlock(year, month, isCurrent) {
+          var blocks = FX_CURRENCIES.map(function (cur) {
+            var data = yearlyFxMonth(year, month, cur);
+            /* Renkler kazanan gözüyle: döviz yükselirse
+               maaşın döviz karşılığı azalır (kırmızı), döviz
+               düşerse artar (yeşil). Görev grafiğiyle aynı
+               anlamdadır. */
+            var pct = data.pct;
+            var cls = pct === null ? "fx-flat"
+              : pct > 0.000001 ? "fx-loss"
+              : pct < -0.000001 ? "fx-gain" : "fx-flat";
+            var pctText = pct === null ? "—"
+              : (pct >= 0.005 ? "+" : pct <= -0.005 ? "-" : "") +
+                "%" + fmtPct(Math.abs(pct));
+            var aria = cur.name + ": ay başı alış " +
+              (data.start ? yearlyFxRateText(data.start.buy) : "yok") +
+              ", satış " +
+              (data.start ? yearlyFxRateText(data.start.sell) : "yok") +
+              "; " + data.endLabel.toLocaleLowerCase("tr-TR") +
+              " alış " +
+              (data.end ? yearlyFxRateText(data.end.buy) : "yok") +
+              ", satış " +
+              (data.end ? yearlyFxRateText(data.end.sell) : "yok") +
+              " TL; ay içi değişim " + pctText + ".";
+            return "<div class='year-fx-row' role='img' aria-label='" +
+              esc(aria) + "'>" +
+              "<span><span class='year-fx-cur-name'>" +
+              esc(cur.sign + " " + cur.name) + "</span>" +
+              "<span class='year-fx-pct " + cls + "'>" +
+              esc(pctText) + "</span></span>" +
+              "<span class='year-fx-vals'>" + fxVals(data.start) + "</span>" +
+              "<span class='year-fx-vals'>" + fxVals(data.end) + "</span>" +
+              "</div>";
+          }).join("");
+          var endLabel = yearlyFxMonth(year, month,
+            FX_CURRENCIES[0]).endLabel;
+          return "<section class='year-fx-month" +
+            (isCurrent ? " year-current" : "") + "'>" +
+            "<div class='year-fx-month-head'>" +
+            "<span class='year-fx-month-name'>" +
+            esc(MONTH_NAMES[month - 1]) + "</span>" +
+            "<span class='year-fx-range'>Ay başı → " +
+            esc(endLabel) + " · Alış / Satış (TL)</span></div>" +
+            "<div class='year-fx-row year-fx-cols' aria-hidden='true'>" +
+            "<span class='year-fx-col-label' style='text-align:left'>Döviz · ±%</span>" +
+            "<span class='year-fx-col-label'>Ay başı<br />alış / satış</span>" +
+            "<span class='year-fx-col-label'>" + esc(endLabel) +
+            "<br />alış / satış</span></div>" +
+            blocks + "</section>";
+        }
+        var mesaiRows = "", fxBlocks = "";
         for (var m = 1; m <= 12; m++) {
           var key = ym.y + "-" + pad(m);
           var total = monthMesai(ym.y, m);
@@ -10193,34 +10632,35 @@
             "<td class='num'>" +
               (earnings.salary ? moneyText(earnings.total) : "—") + "</td>" +
             "</tr>";
-          fxRows += "<tr" + rowCls + ">" +
-            "<td class='year-month'>" + MONTH_NAMES[m - 1] + "</td>" +
-            FX_CURRENCIES.map(function (cur) { return fxCell(ym.y, m, cur); }).join("") +
-            "</tr>";
+          fxBlocks += fxMonthBlock(ym.y, m, m === ym.m);
         }
         box.innerHTML =
-          "<h3 class='year-table-title'>" + ym.y + " Yılı Ay Ay</h3>" +
+          "<h3 class='year-table-title'>" + ym.y +
+          " Yılı Ay Ay Mesai ve Ek Mesai Tablosu</h3>" +
+          "<p class='year-table-desc'>Her ayın net maaşı, normal " +
+          "mesaisi, %25,00 Mesai saati, çalışılan ve fazla saati " +
+          "ile ek mesai tutarı ay ay yan yana gösterilir.</p>" +
           "<div class='year-table-wrap'><table class='year-table year-mesai-table'><thead><tr>" +
           "<th>Ay</th><th class='num'>Net<br />Maaş</th>" +
           "<th class='num'>Normal<br />Mesai</th><th class='num'>%25,00<br />Mesai</th>" +
           "<th class='num'>Çalışılan</th><th class='num'>Fazla</th>" +
           "<th class='num'>Ek<br />Mesai</th>" +
           "</tr></thead><tbody>" + mesaiRows + "</tbody></table></div>" +
-          "<h3 class='year-fx-title'>Döviz Değişimi (Ay Başı – Ay Sonu)</h3>" +
-          "<div class='year-table-wrap'><table class='year-table year-fx-table'><thead><tr>" +
-          "<th>Ay</th>" +
-          "<th class='num' title='Doların ay başı–ay sonu değişimi'>$ Dolar<br />±%</th>" +
-          "<th class='num' title='Euronun ay başı–ay sonu değişimi'>€ Euro<br />±%</th>" +
-          "<th class='num' title='Sterlinin ay başı–ay sonu değişimi'>£ Sterlin<br />±%</th>" +
-          "</tr></thead><tbody>" + fxRows + "</tbody></table></div>" +
+          "<h3 class='year-fx-title'>Döviz Kurları Ay Ay: Ay Başı " +
+          "ve Ay Sonu Alış-Satış</h3>" +
+          "<p class='year-table-desc'>Her ay için dolar, euro ve " +
+          "sterlinin ay başı ile ay sonundaki (içinde bulunulan " +
+          "ayda bugünkü) alış-satış TL değerleri ve ay içindeki " +
+          "yüzde değişimi gösterilir.</p>" +
+          "<div class='year-fx-grid'>" + fxBlocks + "</div>" +
           "<p class='year-fx-updated' role='status' aria-live='polite'>" +
           yearlyFxUpdatedText() + "</p>" +
           "<p class='hint year-table-note'>Net maaş sütununda o aya kaydedilmiş maaş görünür; maaş girilmemiş ayda — yazar. " +
           "Normal mesai: hafta içi perşembe 9 saat, diğer hafta içi günler 7,5 saat; hafta sonu ve resmî tatiller hariç. " +
           "Fazla, çalışılan saatin %25,00 Mesai saatini aştığı miktardır. " +
-          "Döviz değişimi, ayın ilk günü ile son günü arasındaki orandır; içinde bulunulan ayda ay başından bugüne kadar gösterilir. " +
-          "Geçmiş kurlar günlük referans kurlarıdır; hafta sonu ve tatilde en yakın önceki iş gününün kuru kullanılır, kur alınamazsa — görünür. " +
-          "Bu tabloda döviz artışı kırmızı, düşüşü yeşil gösterilir; çünkü döviz yükselince maaşının döviz karşılığı azalır.</p>";
+          "Döviz değerleri günlük resmî alış-satış kurlarıdır; ay başı ve ay sonu hafta sonuna ya da tatile denk gelirse en yakın önceki iş gününün kuru kullanılır, " +
+          "içinde bulunulan ayda ay başından bugüne kadar gösterilir, kur alınamazsa — görünür. " +
+          "Yüzde değişim ay başından ay sonuna (bugüne) orandır; döviz artışı kırmızı, düşüşü yeşil gösterilir, çünkü döviz yükselince maaşının döviz karşılığı azalır.</p>";
       }
 
       function renderSuggestions() {
@@ -10239,6 +10679,101 @@
           });
       }
 
+      /* Ek boyutu: 850 B, 240 KB, 1,5 MB biçiminde yazılır */
+      function formatNoteFileSize(bytes) {
+        var n = typeof bytes === "number" && isFinite(bytes) && bytes > 0 ? bytes : 0;
+        if (n < 1024) return Math.round(n) + " B";
+        if (n < 1024 * 1024) return Math.round(n / 1024) + " KB";
+        return (n / (1024 * 1024)).toLocaleString("tr-TR",
+          { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
+      }
+      function noteAttSize(a) {
+        if (a && typeof a.size === "number" && a.size > 0) return a.size;
+        /* Eski kayıtlarda boyut yoksa data URL uzunluğundan bulunur */
+        var len = a && typeof a.dataUrl === "string" ? a.dataUrl.length : 0;
+        var comma = a && typeof a.dataUrl === "string" ? a.dataUrl.indexOf(",") : -1;
+        return Math.max(0, Math.floor((len - comma - 1) * 3 / 4));
+      }
+      /* Silme onayı uygulamanın genel düzenindedir: ilk dokunuş
+         düğmeyi "Sil?" yapar, ikinci dokunuş siler; 5 saniye
+         içinde dokunulmazsa düğme eski hâline döner. */
+      function armNoteDeleteConfirm(btn, label, onConfirm) {
+        btn.addEventListener("click", function () {
+          if (!btn.dataset.confirming) {
+            btn.dataset.confirming = "1";
+            btn.textContent = "Sil?";
+            btn.classList.add("confirming");
+            btn.title = "Silmek için tekrar dokun";
+            btn._confirmTimer = setTimeout(function () {
+              delete btn.dataset.confirming;
+              if (btn.isConnected) {
+                btn.textContent = label;
+                btn.classList.remove("confirming");
+                btn.title = label === "Sil" ? "Notu sil" : "Eki sil";
+              }
+            }, 5000);
+            return;
+          }
+          if (btn._confirmTimer) clearTimeout(btn._confirmTimer);
+          onConfirm();
+        });
+      }
+      function noteAttItemEl(a, onRemove) {
+        var row = document.createElement("div");
+        row.className = "note-att-item";
+        var isImg = a.type && a.type.indexOf("image/") === 0;
+        if (isImg) {
+          var img = document.createElement("img");
+          img.className = "note-att-thumb note-img";
+          img.src = a.dataUrl; img.alt = a.name;
+          img.loading = "lazy"; img.decoding = "async";
+          img.title = "Büyütmek için dokun";
+          img.addEventListener("click", function () {
+            var open = row.classList.toggle("expanded");
+            img.classList.toggle("expanded", open);
+            img.title = open ? "Küçültmek için dokun" : "Büyütmek için dokun";
+          });
+          row.appendChild(img);
+        } else {
+          var icon = document.createElement("div");
+          icon.className = "note-att-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9z"/><path d="M13 3v6h6"/></svg>';
+          row.appendChild(icon);
+        }
+        var meta = document.createElement("div");
+        meta.className = "note-att-meta";
+        var nameEl;
+        if (isImg) {
+          nameEl = document.createElement("div");
+          nameEl.className = "note-att-name";
+          nameEl.textContent = a.name;
+        } else {
+          nameEl = document.createElement("a");
+          nameEl.className = "note-att-name note-file";
+          nameEl.href = a.dataUrl;
+          nameEl.setAttribute("download", a.name);
+          nameEl.textContent = a.name;
+          nameEl.title = "Dosyayı indir";
+        }
+        var sizeEl = document.createElement("div");
+        sizeEl.className = "note-att-size";
+        sizeEl.textContent = (isImg ? "Resim · " : "Dosya · ") +
+          formatNoteFileSize(noteAttSize(a));
+        meta.appendChild(nameEl);
+        meta.appendChild(sizeEl);
+        row.appendChild(meta);
+        if (onRemove) {
+          var rm = document.createElement("button");
+          rm.className = "note-att-remove"; rm.type = "button";
+          rm.textContent = "Sil"; rm.title = "Eki sil";
+          rm.setAttribute("aria-label", "Eki sil: " + a.name);
+          onRemove(rm);
+          row.appendChild(rm);
+        }
+        return row;
+      }
+
       function renderNotes() {
         var list = document.getElementById("noteList");
         list.innerHTML = "";
@@ -10249,29 +10784,31 @@
           var del = document.createElement("button");
           del.className = "del"; del.type = "button"; del.textContent = "Sil"; del.title = "Notu sil";
           del.setAttribute("aria-label", "Notu sil");
-          del.addEventListener("click", function () {
+          armNoteDeleteConfirm(del, "Sil", function () {
             state.notes = state.notes.filter(function (x) { return x.id !== n.id; });
             renderNotes();
+            if (saveNotes()) noteMsg("Not silindi.", false);
+            else noteMsg("Not silindi ancak saklama alanına yazılamadı.", true);
           });
           item.appendChild(del);
           var when = document.createElement("div"); when.className = "when"; when.textContent = n.when;
-          var txt = document.createElement("div"); txt.className = "txt"; txt.textContent = n.text;
-          item.appendChild(when); item.appendChild(txt);
+          item.appendChild(when);
+          if (n.text) {
+            var txt = document.createElement("div"); txt.className = "txt"; txt.textContent = n.text;
+            item.appendChild(txt);
+          }
           if (n.attachments && n.attachments.length) {
             var attWrap = document.createElement("div");
             attWrap.className = "note-attachments";
-            n.attachments.forEach(function (a) {
-              if (a.type.indexOf("image/") === 0) {
-                var img = document.createElement("img");
-                img.className = "note-img"; img.src = a.dataUrl; img.alt = a.name;
-                img.loading = "lazy"; img.decoding = "async";
-                attWrap.appendChild(img);
-              } else {
-                var link = document.createElement("a");
-                link.className = "note-file"; link.href = a.dataUrl; link.setAttribute("download", a.name);
-                link.textContent = "Dosya: " + a.name;
-                attWrap.appendChild(link);
-              }
+            n.attachments.forEach(function (a, ai) {
+              attWrap.appendChild(noteAttItemEl(a, function (rmBtn) {
+                armNoteDeleteConfirm(rmBtn, "Sil", function () {
+                  n.attachments.splice(ai, 1);
+                  renderNotes();
+                  if (saveNotes()) noteMsg("Ek silindi: " + a.name, false);
+                  else noteMsg("Ek silindi ancak saklama alanına yazılamadı.", true);
+                });
+              }));
             });
             item.appendChild(attWrap);
           }
@@ -12557,7 +13094,7 @@
          (örn. Cem, Ahmet); yoksa en doğal/en tok Türkçe ses
          seçilir, hata çıkmaz. Doğal (neural/natural/enhanced)
          sesler robotik/monoton okumayı önlediği için yeğlenir.
-         Hız orta, normal konuşma temposundadır; perde tok
+         Tüm sesler sabit 1,25 hızındadır; perde tok
          olması için hafif düşüktür ama doğallığı bozacak kadar
          indirilmez. Cümle vurgusu ve nefes duraklamaları
          cümle türüne göre ayarlanır (soru, başlık, uzun cümle). */
@@ -12635,33 +13172,29 @@
         return { voice: best, male: bestMale };
       }
       /* Spiker ayarlarını bir okumaya uygular. opts: heading
-         (başlık: biraz yavaş ve tok), question (soru vurgusu),
-         exclaim (ünlem vurgusu), long (uzun cümle: nefes için
-         hafif yavaş), index (cümle sırası; monotonluğu kırmak
-         için perde/hız cümleden cümleye çok hafif değişir). */
+         (başlık: biraz tok), question (soru vurgusu),
+         exclaim (ünlem vurgusu), long (uzun cümle),
+         index (cümle sırası; monotonluğu kırmak için perde
+         cümleden cümleye çok hafif değişir). Tüm sesler
+         sabit 1,25 hızındadır; hız düğmesi yoktur. */
       function applyAnnouncerVoice(utter, opts) {
         opts = opts || {};
         var picked = pickAnnouncerVoice();
         utter.lang = "tr-TR";
         if (picked.voice) utter.voice = picked.voice;
-        /* Orta hız: normal konuşma temposu, rahat anlaşılır */
-        var rate = 0.98;
+        /* Tüm sesler sabit 1,25 hızında okunur */
+        var rate = 1.25;
         /* Tok perde: erkek seste hafif, kadın/bilinmeyen seste
            biraz daha düşük; doğallık bozulmayacak ölçüde */
         var pitch = picked.male ? 0.95 : 0.88;
-        if (opts.heading) { rate = 0.94; pitch -= 0.02; }
-        if (opts.question) { rate = 0.97; pitch += 0.05; }
+        if (opts.heading) { pitch -= 0.02; }
+        if (opts.question) { pitch += 0.05; }
         if (opts.exclaim) { pitch += 0.03; }
-        if (opts.long) { rate -= 0.02; }
         if (typeof opts.index === "number") {
           var pitchSteps = [0, 0.015, -0.01, 0.01, -0.005];
-          var rateSteps = [0, -0.01, 0.01, -0.005, 0.005];
           pitch += pitchSteps[opts.index % pitchSteps.length];
-          rate += rateSteps[opts.index % rateSteps.length];
         }
-        /* Kullanıcının hız seçimi (0,75x-1,5x) orta hızı çarpar */
-        if (opts.speed) rate *= opts.speed;
-        utter.rate = Math.max(0.65, Math.min(1.55, rate));
+        utter.rate = rate;
         utter.pitch = Math.max(0.8, Math.min(1.05, pitch));
         utter.volume = 1;
         return utter;
@@ -12714,52 +13247,14 @@
          tempoyla açılır; sesin kelime sınırları daha hızlı
          gelirse yazı sese yetişir, cümle bitince yazı cümlenin
          tamamına ulaşır. */
-      /* Orta hızdaki spiker okumasına (rate ~0,98) uygun tempo */
+      /* Daktilo temposu 1x karşılığıdır; yazı sabit 1,25
+         hızıyla çarpılarak sesle aynı hızda ilerler. */
       var ROBOT_VOICE_MS_PER_CHAR = 72;
-      /* Okuma hızı: varsayılan 1x orta hız; okuma sırasında
-         hız düğmesiyle 0,75x, 1x, 1,25x, 1,5x seçilir. Hız
-         değişince cümle kaldığı kelimeden yeni hızla sürer,
-         daktilo yazısı da aynı hızda ilerler. */
-      var ROBOT_VOICE_SPEEDS = [0.75, 1, 1.25, 1.5];
-      var robotVoiceSpeedIdx = 1;
+      /* Tüm sesli okumalar sabit 1,25 hızındadır;
+         hız değiştirme düğmesi yoktur. */
+      var ROBOT_VOICE_SPEED = 1.25;
       function robotVoiceSpeed() {
-        return ROBOT_VOICE_SPEEDS[robotVoiceSpeedIdx];
-      }
-      function robotVoiceSpeedLabel() {
-        return String(robotVoiceSpeed()).replace(".", ",") + "x";
-      }
-      function robotVoiceSpeedUi() {
-        var label = document.getElementById("robotSpeedLabel");
-        if (label) label.textContent = robotVoiceSpeedLabel();
-        var btn = document.getElementById("robotSpeedBtn");
-        if (btn) {
-          btn.setAttribute("aria-label", "Okuma hızı: " +
-            robotVoiceSpeedLabel() + ". Değiştirmek için dokun");
-        }
-      }
-      function cycleRobotVoiceSpeed() {
-        robotVoiceSpeedIdx =
-          (robotVoiceSpeedIdx + 1) % ROBOT_VOICE_SPEEDS.length;
-        robotVoiceSpeedUi();
-        var st = robotVoiceState;
-        if (!st || st.inPause || !st.sentSpoken) return;
-        /* Cümlenin okunan kısmını kestirip kalanını yeni hızla
-           okumaya devam eder; cümle baştan tekrarlanmaz. */
-        var spoken = st.sentSpoken;
-        var elapsed = Date.now() - (st.utterStartAt || Date.now());
-        var est = (st.sentOffset || 0) +
-          elapsed * (st.speedUsed || 1) / ROBOT_VOICE_MS_PER_CHAR;
-        var at = Math.max(st.boundaryAt || 0, Math.floor(est));
-        while (at < spoken.length && !/\s/.test(spoken[at])) at++;
-        while (at < spoken.length && /\s/.test(spoken[at])) at++;
-        if (spoken.length - at < 12) return; /* cümle bitmek üzere */
-        st.generation = (st.generation || 0) + 1;
-        if (st.revealTimer) {
-          clearInterval(st.revealTimer);
-          st.revealTimer = null;
-        }
-        try { window.speechSynthesis.cancel(); } catch (e) { /* yoksay */ }
-        robotVoiceSpeakNext(st, at);
+        return ROBOT_VOICE_SPEED;
       }
       function robotVoiceSupported() {
         return !!("speechSynthesis" in window &&
@@ -12798,12 +13293,6 @@
         btn.setAttribute("aria-label", reading
           ? "Okumayı durdur" : btn.dataset.voiceLabel);
         btn.title = reading ? "Okumayı durdur" : "Sesli oku";
-        /* Hız düğmesi yalnızca okuma sürerken görünür */
-        var speedBtn = document.getElementById("robotSpeedBtn");
-        if (speedBtn) {
-          speedBtn.hidden = !reading;
-          if (reading) robotVoiceSpeedUi();
-        }
       }
       /* Metni cümlelere böler; sayı içindeki nokta/virgül
          (24.405,40, 07.00) cümleyi bölmez. Paragraf sonu da
@@ -13030,7 +13519,6 @@
         var sent = st.sentences[st.idx];
         if (st.mode === "blocks") robotVoiceHighlight(st, sent.block);
         var spokenFull = robotVoiceSpeechText(sent.text);
-        /* Hız değişiminde cümle kaldığı kelimeden sürer */
         var offset = resumeOffset || 0;
         var spoken = spokenFull.slice(offset);
         if (!spoken.trim()) {
@@ -13055,14 +13543,13 @@
             "Yazıyı ekrandan okuyabilirsin.");
           return;
         }
-        /* Erkek spiker: doğal tok ses, orta hız, cümle vurgusu */
+        /* Erkek spiker: doğal tok ses, sabit 1,25 hızı, cümle vurgusu */
         applyAnnouncerVoice(utter, {
           heading: !!sent.heading,
           question: /\?\s*["'”)]?$/.test(sent.text),
           exclaim: /!\s*["'”)]?$/.test(sent.text),
           long: spokenFull.length > 110,
-          index: st.idx,
-          speed: speed
+          index: st.idx
         });
         st.utter = utter;
         var t0 = Date.now();
@@ -13118,7 +13605,7 @@
               generation !== (st.generation || 0)) return;
           var elapsed = Date.now() - t0;
           if (st.mode === "type") {
-            /* Yazı seçilen hızla aynı tempoda açılır */
+            /* Yazı 1,25 hızındaki sesle aynı tempoda açılır */
             var startChars = spokenFull.length
               ? offset / spokenFull.length * (sent.end - sent.start) : 0;
             var est = startChars +
@@ -13262,13 +13749,6 @@
          tetiklemez (yazımı tamamlama, detaylı analizi açıp
          kapatma çalışmaz); yalnızca okuma başlar/durur. */
       document.addEventListener("click", function (e) {
-        if (e.target && e.target.closest &&
-            e.target.closest("#robotSpeedBtn")) {
-          e.preventDefault();
-          e.stopPropagation();
-          cycleRobotVoiceSpeed();
-          return;
-        }
         var btn = e.target && e.target.closest
           ? e.target.closest("[data-robot-voice]") : null;
         if (!btn) return;
@@ -16898,18 +17378,236 @@
         el.textContent = text;
       }
 
+      /* Nota eklenecek resim/dosyalar: "Notu ekle"ye basılana
+         kadar burada bekler, önizlemede görünür, tek tek
+         çıkarılabilir. Ekler notla birlikte bu telefonda
+         (tarayıcı saklama alanında) saklanır; sayfa yenilense
+         de kaybolmaz. Saklama alanı sınırlı olduğu için dosya
+         en fazla 2 MB olur, resimler küçültülerek saklanır. */
+      var pendingNoteAtts = [];
+      var NOTE_FILE_MAX_BYTES = 2 * 1024 * 1024;
+      var NOTE_IMAGE_MAX_BYTES = 15 * 1024 * 1024;
+
+      function renderPendingNoteAtts() {
+        var wrap = document.getElementById("notePendingAtts");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        pendingNoteAtts.forEach(function (a, ai) {
+          wrap.appendChild(noteAttItemEl(a, function (rmBtn) {
+            rmBtn.textContent = "Çıkar";
+            rmBtn.title = "Eki çıkar";
+            rmBtn.setAttribute("aria-label", "Eki çıkar: " + a.name);
+            rmBtn.addEventListener("click", function () {
+              pendingNoteAtts.splice(ai, 1);
+              renderPendingNoteAtts();
+              noteMsg("Ek çıkarıldı: " + a.name, false);
+            });
+          }));
+        });
+      }
+      function readFileAsDataUrl(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || "")); };
+          reader.onerror = function () { reject(new Error("read")); };
+          reader.readAsDataURL(file);
+        });
+      }
+      function dataUrlBytes(dataUrl) {
+        var comma = dataUrl.indexOf(",");
+        return Math.max(0, Math.floor((dataUrl.length - comma - 1) * 3 / 4));
+      }
+      /* Resmi en uzun kenarı sınırlı JPEG'e çevirir; telefonda
+         saklama alanını doldurmaz, küçük resimde net görünür. */
+      function shrinkNoteImage(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var steps = [
+                { max: 1600, q: 0.82 },
+                { max: 1200, q: 0.74 },
+                { max: 900, q: 0.66 }
+              ];
+              var out = "";
+              for (var i = 0; i < steps.length; i++) {
+                var scale = Math.min(1, steps[i].max /
+                  Math.max(img.naturalWidth, img.naturalHeight));
+                var w = Math.max(1, Math.round(img.naturalWidth * scale));
+                var h = Math.max(1, Math.round(img.naturalHeight * scale));
+                var canvas = document.createElement("canvas");
+                canvas.width = w; canvas.height = h;
+                var ctx = canvas.getContext("2d");
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                out = canvas.toDataURL("image/jpeg", steps[i].q);
+                if (out.length < 1400000) break;
+              }
+              URL.revokeObjectURL(url);
+              if (!isSafeDataUrl(out)) { reject(new Error("image")); return; }
+              resolve(out);
+            } catch (e) {
+              URL.revokeObjectURL(url);
+              reject(e);
+            }
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            reject(new Error("image"));
+          };
+          img.src = url;
+        });
+      }
+      function addPendingNoteAtt(att, note) {
+        pendingNoteAtts.push(att);
+        renderPendingNoteAtts();
+        noteMsg(note, false);
+      }
+      function handleNoteImageFiles(files) {
+        var list = Array.prototype.slice.call(files || []);
+        if (!list.length) return;
+        var chain = Promise.resolve();
+        list.forEach(function (file) {
+          chain = chain.then(function () {
+            if (!file.type || file.type.indexOf("image/") !== 0) {
+              noteMsg("Seçilen dosya resim değil: " + file.name, true);
+              return null;
+            }
+            if (file.size > NOTE_IMAGE_MAX_BYTES) {
+              noteMsg("Resim çok büyük (" + formatNoteFileSize(file.size) +
+                "). En fazla 15 MB resim ekleyebilirsin; resim eklenmedi: " +
+                file.name, true);
+              return null;
+            }
+            var keepOriginal = (file.type === "image/gif" ||
+              file.type === "image/svg+xml") &&
+              file.size <= NOTE_FILE_MAX_BYTES;
+            var job = keepOriginal
+              ? readFileAsDataUrl(file).then(function (dataUrl) {
+                  return { dataUrl: dataUrl, type: file.type };
+                })
+              : shrinkNoteImage(file).then(function (dataUrl) {
+                  return { dataUrl: dataUrl, type: "image/jpeg" };
+                }).catch(function () {
+                  /* Tarayıcı resmi açamazsa (örn. bazı HEIC
+                     dosyaları) küçükse olduğu gibi saklanır */
+                  if (file.size > NOTE_FILE_MAX_BYTES) throw new Error("big");
+                  return readFileAsDataUrl(file).then(function (dataUrl) {
+                    return { dataUrl: dataUrl, type: file.type };
+                  });
+                });
+            return job.then(function (r) {
+              if (!isSafeDataUrl(r.dataUrl)) {
+                noteMsg("Resim okunamadı, eklenmedi: " + file.name, true);
+                return;
+              }
+              var att = {
+                name: String(file.name || "resim").slice(0, 200),
+                type: r.type, dataUrl: r.dataUrl,
+                size: dataUrlBytes(r.dataUrl)
+              };
+              addPendingNoteAtt(att, file.size > NOTE_FILE_MAX_BYTES
+                ? "Resim büyük olduğu için küçültülerek eklendi: " + att.name +
+                  " (" + formatNoteFileSize(att.size) + "). Notu ekle'ye basınca kaydedilir."
+                : "Resim eklendi: " + att.name +
+                  ". Notu ekle'ye basınca kaydedilir.");
+            }).catch(function () {
+              noteMsg("Resim eklenemedi; dosya çok büyük ya da biçimi açılamıyor: " +
+                file.name, true);
+            });
+          });
+        });
+      }
+      function handleNoteFiles(files) {
+        var list = Array.prototype.slice.call(files || []);
+        if (!list.length) return;
+        var chain = Promise.resolve();
+        list.forEach(function (file) {
+          chain = chain.then(function () {
+            if (file.size > NOTE_FILE_MAX_BYTES) {
+              noteMsg("Dosya çok büyük (" + formatNoteFileSize(file.size) +
+                "). En fazla 2 MB dosya ekleyebilirsin; dosya eklenmedi: " +
+                file.name, true);
+              return null;
+            }
+            return readFileAsDataUrl(file).then(function (dataUrl) {
+              var type = file.type && /^[\w.+-]+\/[\w.+-]+$/.test(file.type)
+                ? file.type : "application/octet-stream";
+              /* Türü bilinmeyen dosyada data URL başlığı
+                 düzgün biçime getirilir */
+              var comma = dataUrl.indexOf(",");
+              if (comma > -1) {
+                dataUrl = "data:" + type + ";base64," +
+                  dataUrl.slice(comma + 1);
+              }
+              if (!isSafeDataUrl(dataUrl)) {
+                noteMsg("Dosya okunamadı, eklenmedi: " + file.name, true);
+                return;
+              }
+              var att = {
+                name: String(file.name || "dosya").slice(0, 200),
+                type: type, dataUrl: dataUrl, size: file.size
+              };
+              addPendingNoteAtt(att, "Dosya eklendi: " + att.name +
+                " (" + formatNoteFileSize(att.size) +
+                "). Notu ekle'ye basınca kaydedilir.");
+            }).catch(function () {
+              noteMsg("Dosya okunamadı, eklenmedi: " + file.name, true);
+            });
+          });
+        });
+      }
+      (function wireNoteAttach() {
+        var imgBtn = document.getElementById("noteImageBtn");
+        var fileBtn = document.getElementById("noteFileBtn");
+        var imgInput = document.getElementById("noteImageInput");
+        var fileInput = document.getElementById("noteFileInput");
+        if (imgBtn && imgInput) {
+          imgBtn.addEventListener("click", function () { imgInput.click(); });
+          imgInput.addEventListener("change", function () {
+            handleNoteImageFiles(imgInput.files);
+            imgInput.value = "";
+          });
+        }
+        if (fileBtn && fileInput) {
+          fileBtn.addEventListener("click", function () { fileInput.click(); });
+          fileInput.addEventListener("change", function () {
+            handleNoteFiles(fileInput.files);
+            fileInput.value = "";
+          });
+        }
+      })();
+
       document.getElementById("addNoteBtn").addEventListener("click", function () {
         var ta = document.getElementById("noteText");
         var text = ta.value.trim();
-        if (!text) { noteMsg("Önce notunu yaz.", true); return; }
+        if (!text && !pendingNoteAtts.length) {
+          noteMsg("Önce notunu yaz veya resim/dosya ekle.", true);
+          return;
+        }
         var now = new Date();
         var when = now.toLocaleDateString("tr-TR", { day: "2-digit", month: "long", year: "numeric", weekday: "long" }) +
                    " · " + now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-        state.notes.push({ id: state.nextId++, text: text, when: when, attachments: [] });
+        var atts = pendingNoteAtts.slice();
+        state.notes.push({ id: state.nextId++, text: text, when: when, attachments: atts });
+        if (!saveNotes()) {
+          /* Saklama alanı doluysa not kaybolmuş gibi görünmesin:
+             kayıt geri alınır, yazı ve ekler yerinde kalır */
+          state.notes.pop();
+          renderNotes();
+          noteMsg("Telefonun saklama alanı doldu; not kaydedilemedi. " +
+            "Büyük ekleri veya eski notları silip tekrar dene.", true);
+          return;
+        }
+        pendingNoteAtts = [];
+        renderPendingNoteAtts();
         ta.value = "";
         renderNotes();
-        if (saveState()) noteMsg("Not eklendi ve kaydedildi.", false);
-        else noteMsg("Not eklendi ancak kalıcı kaydedilemedi; sayfayı yenilemeden tekrar dener misin?", true);
+        noteMsg(atts.length
+          ? "Not ve " + atts.length + " ek kaydedildi."
+          : "Not eklendi ve kaydedildi.", false);
       });
 
       /* ---------- PDF raporu ---------- */
