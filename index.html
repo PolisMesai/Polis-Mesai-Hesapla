@@ -244,13 +244,41 @@
          durur. Kilit açılınca tutar kutuda görünür. */
       .salary-field input.salary-entered {
         color: var(--good); cursor: pointer; letter-spacing: 0;
-        font-size: clamp(.88rem, 4vw, 1.08rem); white-space: nowrap;
+        font-size: clamp(.78rem, 3.4vw, .98rem); white-space: nowrap;
       }
       .salary-money-box .salary-save {
         flex: 0 0 auto; min-width: 5.6rem; height: 2.5rem; min-height: 2.5rem;
         padding: 6px 11px; border-radius: 10px; font-size: .95rem; font-weight: 900;
       }
       .salary-save[disabled] { opacity: .65; cursor: wait; }
+      /* Net maaş görünürlüğü (göz simgesi): ek mesai kilidinden
+         ayrıdır. Maaş gizliyken üstü çizili göz, görünürken açık
+         göz durur. Gizliyken dokununca ekran kilidi istenir;
+         doğrulama geçince net maaş her yerde görünür. Ek mesai
+         açıkken bile maaş bu düğmeyle açılmadan görünmez. */
+      .salary-head-row { display: flex; gap: 8px; align-items: stretch; }
+      .salary-head-row .salary-toggle { flex: 1 1 auto; width: auto; min-width: 0; }
+      .salary-head-row .salary-heading {
+        font-size: clamp(.76rem, 3.7vw, 1rem); white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      .salary-reveal-btn {
+        flex: 0 0 auto; align-self: stretch;
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 54px; min-width: 48px; min-height: 44px;
+        padding: 0; font: inherit; color: var(--primary-dark);
+        background: var(--good-soft); border: 2px solid #000000;
+        border-radius: 11px;
+        box-shadow: 0 2px 0 #000000, 0 3px 8px rgba(0, 0, 0, .18);
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .salary-reveal-btn:active { background: rgba(2, 136, 209, .16); }
+      .salary-reveal-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+      .salary-reveal-btn[disabled] { opacity: .65; cursor: wait; }
+      .salary-reveal-btn svg { flex: 0 0 auto; width: 28px; height: 28px; display: block; }
+      .salary-reveal-btn .eye-open { display: none; }
+      .salary-reveal-btn[aria-pressed="true"] .eye-open { display: block; }
+      .salary-reveal-btn[aria-pressed="true"] .eye-closed { display: none; }
       /* Sıfırla: Kaydet'in yanında belirgin küçük; yalnızca
          seçili ayın net maaşını, onaydan sonra siler. */
       .salary-money-box .salary-reset {
@@ -762,14 +790,15 @@
         cursor: pointer;
       }
       .robot-voice-toast[hidden] { display: none !important; }
-      /* Bölümün en altındaki Kapat düğmesi: tam genişlikte,
-         belirgin; bölüm kapalıyken gövdeyle birlikte gizlenir. */
-      .fx-close-btn {
+      /* Her açılan kategori bölümünün en altındaki Kapat düğmesi:
+         tam genişlikte, belirgin; bölüm kapalıyken gövdeyle
+         birlikte gizlenir. Döviz bölümündekiyle aynı görünümdedir. */
+      .fx-close-btn, .collapse-close-btn {
         width: 100%; margin-top: 14px; min-height: 2.9rem;
         font-weight: 800; font-size: 1rem;
         -webkit-tap-highlight-color: transparent;
       }
-      .fx-close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .fx-close-btn:focus-visible, .collapse-close-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       @media (max-width: 380px) {
         .fx-boxes { gap: 6px; }
         .fx-cur { font-size: .76rem; }
@@ -3174,15 +3203,19 @@
         </div>
 
         <div class="salary-box app-only" aria-label="Net maaş ve ek mesai kazancı">
+          <div class="salary-head-row">
           <button class="collapse-toggle salary-toggle" id="salaryToggle" type="button" aria-expanded="true" aria-controls="salaryBody">
             <span class="salary-heading" id="salaryLabel">Net Maaşı</span>
             <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
           </button>
+          <button class="salary-reveal-btn" id="salaryRevealBtn" type="button" aria-pressed="false" aria-label="Net maaşı göster; ekran kilidi istenecek" title="Net maaşı göster"><svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.8 9.8 0 0 1 12 5c5 0 8.7 4.6 9.7 7a12.6 12.6 0 0 1-2.9 3.7M6.6 6.9A12.4 12.4 0 0 0 2.3 12c1 2.4 4.7 7 9.7 7 1.5 0 2.9-.4 4.1-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.3 12C3.3 9.6 7 5 12 5s8.7 4.6 9.7 7c-1 2.4-4.7 7-9.7 7S3.3 14.4 2.3 12z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+          </div>
           <div class="collapse-body" id="salaryBody">
           <div class="salary-money-box salary-input-box" id="salaryInputBox">
             <div class="salary-field">
               <input type="text" id="salaryInput" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Net maaşını ekle" />
             </div>
+
             <button class="salary-reset" id="salaryResetBtn" type="button">Sıfırla</button>
             <button class="btn salary-save" id="salarySaveBtn" type="button">Kaydet</button>
           </div>
@@ -3240,6 +3273,7 @@
               <button class="salary-cal-remove" id="salaryCalRemoveBtn" type="button" hidden>Kalibrasyonu kaldır</button>
             </div>
           </div>
+          <button class="btn collapse-close-btn" type="button" data-collapse-close="salaryBody" aria-controls="salaryBody">Kapat <span aria-hidden="true">▴</span></button>
           </div>
           <div class="salary-total" id="salaryTotalWrap" hidden>
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
@@ -3582,6 +3616,7 @@
           <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan görevde köşesi <strong>paylaş işaretli büyük WhatsApp</strong> simgesi görevi paylaşır.</p>
           <div id="enteredRules"></div>
           <div class="entered-total" id="enteredTotalWrap"><span>TOPLAM</span><span class="total-earn" id="enteredTotalEarn" hidden></span><span class="total-value" id="enteredTotal">0 saat</span></div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="enteredBody" aria-controls="enteredBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3596,6 +3631,7 @@
             <div class="plan-body" id="planBody"></div>
             <button class="robot-voice-btn" type="button" data-robot-voice="plan" aria-pressed="false" aria-label="Kalan saat önerisini sesli oku" title="Sesli oku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="voice-wave" d="M16 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="voice-wave voice-wave-2" d="M18.5 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           </div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="planBodyWrap" aria-controls="planBodyWrap">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3645,6 +3681,7 @@
             </div>
           </div>
           <p class="hint donut-note" id="donutNote"></p>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="donutBody" aria-controls="donutBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3657,6 +3694,7 @@
           <p class="hint">Her ay için iki ayrı çubuk vardır: mavi çubuk hedefe kadar olan normal çalışma, açık kırmızı çubuk hedefi aşan fazla çalışmadır; ince çizgi %25,00 Mesai çizgisidir.</p>
           <div id="monthlyChart" class="monthly-chart"></div>
           <div id="monthlyBreakdown"></div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="monthlyBody" aria-controls="monthlyBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3673,6 +3711,7 @@
             <button class="robot-voice-btn" type="button" data-robot-voice="ai" aria-pressed="false" aria-label="Yapay zekâ analiz özetini sesli oku" title="Sesli oku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="voice-wave" d="M16 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="voice-wave voice-wave-2" d="M18.5 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           </div>
           <div class="ai-body" id="aiBody"></div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="aiBodyWrap" aria-controls="aiBodyWrap">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3693,6 +3732,7 @@
             <li><strong>Denetleme, Huzur Operasyonu ve Alarm görevleri</strong> mesai olarak hesaplanmaz, ödenekleri yoktur; takvime kaydedilir ve görev listesinde görünür ama çalışılan saate, kazanca ve saat grafiklerine eklenmez.</li>
             <li><strong>24 saatten uzun görevler</strong> bitiş tarihi seçilerek tek kayıt girilir. Her günün saati, denk geldiği günün hafta içi, hafta sonu veya resmî tatil durumuna göre ayrı ayrı hesaplanır ve kendi ayına yazılır; ay sınırı aşılırsa her ayın kısmı o ayda görünür. Gece yarısını geçen görevde de her günün kısmı kendi gününün kuralıyla çarpılır.</li>
           </ul>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="rulesBody" aria-controls="rulesBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3723,6 +3763,7 @@
           </div>
           <div id="noteList"></div>
           <div class="empty-note" id="noteEmpty">Henüz not yok.</div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="notesBody" aria-controls="notesBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3746,6 +3787,7 @@
           </section>
           <div class="approval-stamp" id="approvalStamp" hidden>Okudum ve onaylıyorum — <span class="approval-when" id="approvalWhen"></span></div>
           <div class="approval-pending" id="approvalPending" hidden>Bu bilgilendirme henüz onaylanmadı. Uygulama ilk açıldığında onay vermen gerekir; onay bir kez verilir ve bu cihazda saklanır.</div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="infoBody" aria-controls="infoBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3776,6 +3818,7 @@
           <p class="hint">Uygulama, verilerin değiştikçe kendiliğinden yedek alır ve son yedekleri burada saklar. Geri dönmek istediğin yedeğin yanındaki düğmeye basman yeter.</p>
           <div id="snapshotList"></div>
           <div class="empty-note" id="snapshotEmpty">Henüz otomatik yedek yok; ilk görevini veya notunu eklediğinde kendiliğinden oluşur.</div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="backupBody" aria-controls="backupBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -3795,6 +3838,7 @@
             <button class="btn secondary" id="shareCopyLinkBtn" type="button">Linki Kopyala</button>
           </div>
           <div class="msg" id="shareMsg" role="status"></div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="shareBody" aria-controls="shareBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
 
@@ -5508,16 +5552,24 @@
       var salaryAuthBusy = false;
       var salaryLockSupport = null; /* null: bilinmiyor, true/false: destek var/yok */
       var salaryFallbackOpen = false;
-      var salaryFallbackForReveal = false; /* yedek açma, tutarı göstermek için mi */
+      var salaryFallbackForReveal = false; /* yedek açma, net maaşı göstermek için mi */
+      var salaryFallbackRevealEdit = false; /* net maaş, düzenlemek için mi açılıyor */
       var salaryFallbackForCalibration = false; /* yedek açma, kalibrasyon paneli için mi */
       var salaryFallbackReason = "unsupported";
       function clearSalaryUnlockFallback() {
         salaryFallbackOpen = false;
         salaryFallbackForReveal = false;
+        salaryFallbackRevealEdit = false;
         salaryFallbackForCalibration = false;
       }
-      /* Tutar yalnızca kilit doğrulaması sonrası, bu oturumda ve
-         açılan ayda düzenleme için görünür; kalıcı saklanmaz. */
+      /* Net maaş görünürlüğü ek mesaiden ayrıdır: ek mesai
+         tutarları görünürken bile net maaş gizli kalır. Maaş
+         yalnızca net maaş başlığındaki göz simgesine dokunulup ekran
+         kilidi doğrulaması geçince, bu oturumda her yerde
+         (maaş kutusu, döviz kartları, yıllık tablo, grafikler,
+         PDF ve analizler) görünür; kalıcı saklanmaz, uygulama
+         yeniden açılınca yine gizli başlar. Ek mesai kilidini
+         açmak maaşı açmaz; ek mesaiyi gizlemek maaşı da gizler. */
       var salaryAmountRevealed = false;
       var SALARY_ENTERED_TEXT = "✓ Net maaş girildi";
       var salarySavedToastTimer = null;
@@ -5616,6 +5668,15 @@
       }
       function moneyText(amount) {
         return salaryState.hide ? "*****" : fmtMoney(amount);
+      }
+      /* Net maaşın kendi görünürlüğü: göz simgesiyle ekran kilidi
+         açılmadan maaş tutarı her yerde ***** olur; ek mesai
+         tutarları kendi kilidi açıkken görünmeye devam eder. */
+      function netSalaryHidden() {
+        return !salaryAmountRevealed;
+      }
+      function netSalaryText(amount) {
+        return netSalaryHidden() ? "*****" : fmtMoney(amount);
       }
       /* Görev listesindeki tutarlar yalnızca ₺ amblemiyle yazılır:
          tutarın başında ₺ işareti olur, sonunda TL yazısı ve
@@ -6693,10 +6754,13 @@
       function yearlyFxChange(year, month, code) {
         return yearlyFxMonth(year, month, fxCurrency(code)).pct;
       }
+      /* Döviz kurları her yerde virgülden sonra iki basamakla
+         gösterilir (örn. 50,72 / 50,81); iç hesap yuvarlamasız
+         sürer, yalnızca gösterim iki basamağa yuvarlanır. */
       function yearlyFxRateText(v) {
         if (typeof v !== "number" || !isFinite(v)) return "—";
         return v.toLocaleString("tr-TR", {
-          minimumFractionDigits: 4, maximumFractionDigits: 4
+          minimumFractionDigits: 2, maximumFractionDigits: 2
         });
       }
       /* Yılın resmî orta kurlarını çeker (para birimi başına
@@ -6948,7 +7012,7 @@
           : " Bu ay için ayrıca maaş kaydedilmediği için önceki " +
             "ayın net maaşı kullanıldı.";
         if (sal.yearFuture) {
-          return "Net maaşın " + fmtMoney(sal.value) +
+          return "Net maaşın " + netSalaryText(sal.value) +
             "; bu yıl henüz başlamadığı için yıl başı ve ay başı " +
             "kuru yok, maaşın döviz karşılığı yıl başlayınca " +
             "hesaplanır." + ownNote;
@@ -6958,11 +7022,14 @@
           var s = label + " (" + startWord + " " +
             fxFullDateText(range.start) + " → " + endWord + " " +
             endDateText + "): " + startWord + " kurla " +
-            fmtMoneyNumber(range.valStart) + " " + comp.cur.sign +
+            (netSalaryHidden() ? "*****"
+              : fmtMoneyNumber(range.valStart) + " " + comp.cur.sign) +
             ", " + when + " kurla " +
-            fmtMoneyNumber(range.valEnd) + " " + comp.cur.sign +
-            " (" + fxSignedPct(range.pct) + ").";
-          if (Math.abs(range.pct) >= 0.05) {
+            (netSalaryHidden() ? "*****"
+              : fmtMoneyNumber(range.valEnd) + " " + comp.cur.sign) +
+            " (" + (netSalaryHidden() ? "*****"
+              : fxSignedPct(range.pct)) + ").";
+          if (!netSalaryHidden() && Math.abs(range.pct) >= 0.05) {
             s += range.diff > 0
               ? " Maaşının döviz karşılığı yaklaşık " +
                 fmtMoney(Math.abs(range.tlDiff)) + " arttı."
@@ -6971,7 +7038,7 @@
           }
           return s;
         };
-        var parts = ["Net maaşın " + fmtMoney(sal.value) +
+        var parts = ["Net maaşın " + netSalaryText(sal.value) +
           "; döviz karşısında yıllık ve aylık karşılaştırdım."];
         if (sal.yearly) {
           parts.push(rangeSentence("Yıllık karşılaştırma",
@@ -6997,8 +7064,9 @@
         if (comp.paidCount > 0 && typeof sal.valEnd === "number") {
           parts.push("Net maaşın ve tamamlanmış görev " +
             "alacakların birlikte " + when + " yaklaşık " +
-            fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " +
-            comp.cur.sign + " ediyor.");
+            ((netSalaryHidden() || salaryState.hide) ? "*****"
+              : fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " +
+                comp.cur.sign) + " ediyor.");
         }
         return parts.join(" ");
       }
@@ -7108,9 +7176,15 @@
         }
         var comp = fxChartCompute(ym, items, earnings);
         if (salaryState.hide) {
+          /* Ek mesai gizliyken görev/ek mesai yorumu yazılmaz;
+             net maaş göz simgesiyle açılmışsa maaş kartları ve
+             maaş cümlesi görünür, açılmamışsa ***** olur. */
           return {
-            totalText: "Ücretler gizli; kilit açılınca döviz yorumu görünür.",
-            detailLines: [],
+            totalText: netSalaryHidden()
+              ? "Ücretler gizli; kilit açılınca döviz yorumu görünür."
+              : "Ek mesai gizli; net maaşın döviz durumu aşağıdadır.",
+            detailLines: (!netSalaryHidden() && comp && comp.salary)
+              ? [fxSalaryText(comp)] : [],
             summaryCards: comp
               ? fxSummaryCardData(comp, true)
               : fxMaskedSummaryCards(ym, items, earnings)
@@ -7140,11 +7214,19 @@
          söylenir. */
       function fxRobotHtml(comp) {
         if (salaryState.hide) {
-          /* Yorum tamamen kapalı: metin hiç görünmez, robotun
-             yanında yalnızca kısa kilit notu durur. */
-          return "<p class='fx-robot-locked'>" +
+          /* Ek mesai gizliyken görev/ek mesai yorumu kapalıdır.
+             Net maaş göz simgesiyle açılmışsa yalnızca maaş
+             cümlesi görünür; açılmamışsa kısa kilit notu durur. */
+          var lockedNote = "<p class='fx-robot-locked'>" +
             "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='11' width='14' height='9' rx='2'/><path d='M8 11V8a4 4 0 0 1 8 0v3'/></svg>" +
-            "<span>Ücretler gizli; kilit açılınca yorum görünür.</span></p>";
+            "<span>" + (netSalaryHidden()
+              ? "Ücretler gizli; kilit açılınca yorum görünür."
+              : "Ek mesai gizli; kilit açılınca görev yorumu görünür.") +
+            "</span></p>";
+          if (!netSalaryHidden() && comp && comp.salary) {
+            return lockedNote + "<p>" + esc(fxSalaryText(comp)) + "</p>";
+          }
+          return lockedNote;
         }
         var html = "<p>Merhaba! Yalnızca mavi tikli ve bitişi " +
           "geçmiş tamamlanmış görevleri inceledim; tamamlanmayan " +
@@ -7208,9 +7290,10 @@
       }
       function startFxTypewriter() {
         stopFxTypewriter(true);
-        /* Ücretler gizliyken yorum kapalıdır; kilit notu daktilo
-           gibi yazılmaz, olduğu gibi durur. */
-        if (salaryState.hide) return;
+        /* Ek mesai ve net maaş gizliyken yorum kapalıdır; kilit
+           notu daktilo gibi yazılmaz, olduğu gibi durur. Maaş
+           açılmışsa maaş cümlesi daktilo gibi yazılır. */
+        if (salaryState.hide && netSalaryHidden()) return;
         var row = document.getElementById("fxRobotRow");
         var body = document.getElementById("fxRobotBody");
         if (!row || !body || row.hidden || !fxSectionOpen()) return;
@@ -7264,6 +7347,7 @@
       function fxChartSig(ym, items, comp, earnings) {
         return ymKeyOf(ym) + "|" + fxChartState.cur + "|" +
           (salaryState.hide ? 1 : 0) + "|" +
+          (netSalaryHidden() ? 1 : 0) + "|" +
           (earnings && earnings.salary ? earnings.salary : 0) + "|" +
           items.map(function (it) {
             return it.duty.id + ":" + it.status + ":" + it.amount + ":" +
@@ -7388,23 +7472,30 @@
         if (hide || Math.abs(pct) < 0.05) return "flat";
         return diff > 0 ? "gain" : "loss";
       }
+      /* hide: ek mesai kilidi. Net maaş kartları kendi göz
+         simgesi kilidine bağlıdır: ek mesai açıkken bile maaş
+         açılmadan ***** olur; maaş + alacaklar kartı iki
+         kilitten biri kapalıyken ***** olur. */
       function fxSummaryCardData(comp, hide) {
         var sign = comp.cur.sign;
         var endLabel = comp.monthEnded ? "Ay sonu" : "Bugün";
         var cards = [];
-        function moneyCard(kind, label, amount, valThen, valEnd, pct, diff) {
+        var salaryMask = netSalaryHidden();
+        function moneyCard(kind, label, amount, valThen, valEnd, pct, diff, mask) {
+          var m = mask === undefined ? !!hide : !!mask;
           cards.push({
-            kind: kind, label: label, hide: !!hide,
-            amountText: hide ? "*****" : fmtMoney(amount),
-            fxThenText: hide ? "*****" : fmtMoneyNumber(valThen) + " " + sign,
-            fxEndText: hide ? "*****" : fmtMoneyNumber(valEnd) + " " + sign,
-            pctText: hide ? "*****" : fxSignedPct(pct),
-            tone: fxSummaryTone(pct, diff, hide), noteText: ""
+            kind: kind, label: label, hide: m,
+            amountText: m ? "*****" : fmtMoney(amount),
+            fxThenText: m ? "*****" : fmtMoneyNumber(valThen) + " " + sign,
+            fxEndText: m ? "*****" : fmtMoneyNumber(valEnd) + " " + sign,
+            pctText: m ? "*****" : fxSignedPct(pct),
+            tone: fxSummaryTone(pct, diff, m), noteText: ""
           });
         }
-        function noteCard(kind, label, noteText, amountText) {
+        function noteCard(kind, label, noteText, amountText, mask) {
           cards.push({
-            kind: kind, label: label, hide: !!hide,
+            kind: kind, label: label,
+            hide: mask === undefined ? !!hide : !!mask,
             amountText: amountText || "", fxThenText: "", fxEndText: "",
             pctText: "", tone: "flat", noteText: noteText
           });
@@ -7434,45 +7525,45 @@
         } else if (sal.yearFuture) {
           noteCard("salary", "Net maaş — yıllık",
             "Yıl başlayınca hesaplanır",
-            hide ? "*****" : fmtMoney(sal.value));
+            netSalaryText(sal.value), salaryMask);
           noteCard("salary", "Net maaş — aylık",
             "Ay başlayınca hesaplanır",
-            hide ? "*****" : fmtMoney(sal.value));
+            netSalaryText(sal.value), salaryMask);
         } else {
           /* Yıllık: yıl başı → ay sonu/bugün */
           if (sal.yearly) {
             moneyCard("salary", "Net maaş — yıllık (yıl başı → " +
               (comp.monthEnded ? "ay sonu" : "bugün") + ")",
               sal.value, sal.yearly.valStart, sal.yearly.valEnd,
-              sal.yearly.pct, sal.yearly.diff);
+              sal.yearly.pct, sal.yearly.diff, salaryMask);
           } else {
             noteCard("salary", "Net maaş — yıllık",
               "Yıl başı kuru alınamadı",
-              hide ? "*****" : fmtMoney(sal.value));
+              netSalaryText(sal.value), salaryMask);
           }
           /* Aylık: ay başı → ay sonu/bugün (ayın kaçıncı
              günündeysek bugüne kadar) */
           if (sal.future) {
             noteCard("salary", "Net maaş — aylık",
               "Ay başlayınca hesaplanır",
-              hide ? "*****" : fmtMoney(sal.value));
+              netSalaryText(sal.value), salaryMask);
           } else if (sal.monthly) {
             moneyCard("salary", "Net maaş — aylık (ay başı → " +
               fxSalaryMonthlyEndShort(comp) + ")",
               sal.value, sal.monthly.valStart, sal.monthly.valEnd,
-              sal.monthly.pct, sal.monthly.diff);
+              sal.monthly.pct, sal.monthly.diff, salaryMask);
           } else {
             noteCard("salary", "Net maaş — aylık",
               "Ay başı kuru alınamadı",
-              hide ? "*****" : fmtMoney(sal.value));
+              netSalaryText(sal.value), salaryMask);
           }
           if (comp.paidCount > 0 &&
               typeof sal.valEnd === "number") {
             cards.push({
-              kind: "grand", hide: !!hide,
+              kind: "grand", hide: !!hide || salaryMask,
               label: "Maaş + tamamlanmış görev alacakları (" +
                 endLabel.toLocaleLowerCase("tr-TR") + ")",
-              amountText: hide ? "*****"
+              amountText: (hide || salaryMask) ? "*****"
                 : fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " + sign,
               fxThenText: "", fxEndText: "", pctText: "",
               tone: "flat", noteText: ""
@@ -7497,13 +7588,19 @@
         var monthEnded = fxMonthEndKey(ym) < fxTodayKey();
         var endWord = monthEnded ? "ay sonu" : "bugün";
         var cards = [];
-        function masked(kind, label) {
+        function masked(kind, label, amountText) {
           cards.push({
             kind: kind, label: label, hide: true,
-            amountText: "*****", fxThenText: "*****", fxEndText: "*****",
+            amountText: amountText || "*****",
+            fxThenText: "*****", fxEndText: "*****",
             pctText: "*****", tone: "flat", noteText: ""
           });
         }
+        /* Net maaş göz simgesiyle açılmışsa kurlar olmasa bile
+           maaş tutarı kartta görünür; döviz karşılığı ***** kalır. */
+        var salaryAmountText = (!netSalaryHidden() &&
+          earnings && earnings.salary > 0)
+          ? fmtMoney(earnings.salary) : "*****";
         function note(kind, label, noteText, amountText) {
           cards.push({
             kind: kind, label: label, hide: true,
@@ -7526,20 +7623,20 @@
           note("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
         } else if (dateStr(ym.y, 1, 1) > fxTodayKey()) {
           note("salary", "Net maaş — yıllık",
-            "Yıl başlayınca hesaplanır", "*****");
+            "Yıl başlayınca hesaplanır", salaryAmountText);
           note("salary", "Net maaş — aylık",
-            "Ay başlayınca hesaplanır", "*****");
+            "Ay başlayınca hesaplanır", salaryAmountText);
         } else {
           masked("salary", "Net maaş — yıllık (yıl başı → " +
-            endWord + ")");
+            endWord + ")", salaryAmountText);
           if (dateStr(ym.y, ym.m, 1) > fxTodayKey()) {
             note("salary", "Net maaş — aylık",
-              "Ay başlayınca hesaplanır", "*****");
+              "Ay başlayınca hesaplanır", salaryAmountText);
           } else {
             var monthlyEnd = monthEnded ? "ay sonu"
               : "bugün (ayın " + new Date().getDate() + ". günü)";
             masked("salary", "Net maaş — aylık (ay başı → " +
-              monthlyEnd + ")");
+              monthlyEnd + ")", salaryAmountText);
           }
           if (paid.length > 0) {
             cards.push({
@@ -7777,9 +7874,9 @@
         var toast = document.getElementById("salarySavedToast");
         if (!toast) return;
         var sub = document.getElementById("salarySavedToastSub");
-        if (sub) sub.textContent = salaryState.hide
-          ? "Ücretler gizli · Kapatmak için dokun"
-          : "Tutar kutuda görünmez · Kapatmak için dokun";
+        if (sub) sub.textContent = netSalaryHidden()
+          ? "Net maaş gizli · Kapatmak için dokun"
+          : "Kapatmak için dokun";
         if (salarySavedToastTimer) clearTimeout(salarySavedToastTimer);
         toast.hidden = false;
         void toast.offsetWidth;
@@ -7948,7 +8045,23 @@
           btn.disabled = salaryAuthBusy;
           btn.setAttribute("aria-busy", salaryAuthBusy ? "true" : "false");
           btn.setAttribute("aria-label", salaryAuthBusy ? "Ekran kilidi bekleniyor" :
-            salaryState.hide ? "Ücretleri göster" : "Ücretleri gizle");
+            salaryState.hide ? "Ek mesai tutarlarını göster" : "Ek mesai tutarlarını gizle");
+          btn.title = salaryState.hide
+            ? "Ek mesai tutarlarını göster" : "Ek mesai tutarlarını gizle";
+        }
+        var revealBtn = document.getElementById("salaryRevealBtn");
+        if (revealBtn) {
+          revealBtn.setAttribute("aria-pressed",
+            salaryAmountRevealed ? "true" : "false");
+          revealBtn.disabled = salaryAuthBusy;
+          revealBtn.setAttribute("aria-busy", salaryAuthBusy ? "true" : "false");
+          revealBtn.setAttribute("aria-label", salaryAuthBusy
+            ? "Ekran kilidi bekleniyor"
+            : salaryAmountRevealed
+              ? "Net maaşı gizle"
+              : "Net maaşı göster; ekran kilidi istenecek");
+          revealBtn.title = salaryAmountRevealed
+            ? "Net maaşı gizle" : "Net maaşı göster";
         }
         var saveBtn = document.getElementById("salarySaveBtn");
         if (saveBtn) saveBtn.disabled = salaryAuthBusy;
@@ -7965,18 +8078,25 @@
       function updateSalaryLockNote() {
         var note = document.getElementById("salaryLockNote");
         if (!note) return;
-        if (!salaryState.hide) {
+        if (!salaryState.hide && salaryAmountRevealed) {
           note.hidden = true;
           note.textContent = "";
           return;
         }
         note.hidden = false;
+        var what = salaryState.hide && !salaryAmountRevealed
+          ? "Ek mesai ve net maaş gizli. Ek mesai için kilit işaretine, net maaş için net maaş başlığındaki göz simgesine bas"
+          : salaryState.hide
+            ? "Ek mesai gizli. Açmak için kilit işaretine bas"
+            : "Net maaş gizli. Görmek için net maaş başlığındaki göz simgesine bas";
         if (hasSalaryDeviceLock()) {
-          note.textContent = "Ücretler gizli. Açmak için kilit işaretine bas; telefonun ekran kilidi istenecek.";
+          note.textContent = what + "; telefonun ekran kilidi istenecek.";
         } else if (salaryLockSupport === false) {
-          note.textContent = "Ücretler gizli. Bu telefonda ekran kilidi doğrulaması kullanılamıyor; açmak için kilit işaretine basıp kayıtlı net maaşını yeniden yazman gerekecek.";
+          note.textContent = what +
+            "; bu telefonda ekran kilidi doğrulaması kullanılamıyor, kayıtlı net maaşını yeniden yazman gerekecek.";
         } else {
-          note.textContent = "Ücretler gizli. Açmak için kilit işaretine bas; telefonun ekran kilidiyle kilit kaydı oluşturulacak.";
+          note.textContent = what +
+            "; telefonun ekran kilidiyle kilit kaydı oluşturulacak.";
         }
       }
       /* Ekran kilidi yoksa yedek açma yolu: kayıtlı net maaşı doğru
@@ -8006,10 +8126,10 @@
             : "Ekran kilidi kullanılamıyor";
         }
         if (text) {
-          var revealOnly = salaryFallbackForReveal && !salaryState.hide;
           var purpose = salaryFallbackForCalibration
             ? "Kalibrasyon panelini açmak"
-            : (revealOnly ? "Net maaş tutarını görmek" : "Ücretleri açmak");
+            : (salaryFallbackForReveal
+              ? "Net maaş tutarını görmek" : "Ek mesai tutarlarını açmak");
           text.textContent = salaryFallbackReason === "invalid"
             ? "Bu telefondaki ekran kilidi kaydı artık kullanılamıyor. " +
               purpose +
@@ -8023,13 +8143,15 @@
         }
         if (input) input.disabled = expected === null;
         if (btn) btn.textContent = expected === null
-          ? (salaryFallbackForCalibration ? "Kalibrasyonu Aç" : "Ücretleri Aç")
+          ? (salaryFallbackForCalibration ? "Kalibrasyonu Aç"
+            : salaryFallbackForReveal ? "Net Maaşı Aç" : "Ek Mesaiyi Aç")
           : "Maaş ile Aç";
       }
-      function openSalaryUnlockFallback(reason, purpose) {
+      function openSalaryUnlockFallback(reason, purpose, forEdit) {
         salaryFallbackReason = reason || "unsupported";
         salaryFallbackOpen = true;
         salaryFallbackForReveal = purpose === true;
+        salaryFallbackRevealEdit = !!forEdit;
         salaryFallbackForCalibration = purpose === "calibration";
         syncSalaryUnlockFallback();
         var input = document.getElementById("salaryUnlockInput");
@@ -8041,10 +8163,9 @@
       function finishSalaryUnlock(message) {
         salaryState.hide = false;
         clearSalaryUnlockFallback();
-        /* Kilit açıldı: net maaş kutusu, ek mesai, döviz
-           kartları, yıllık tablolar, PDF ve analizler dahil
-           tüm tutarlar her yerde görünür. */
-        salaryAmountRevealed = true;
+        /* Ek mesai kilidi açıldı: ek mesai tutarları her yerde
+           görünür. Net maaş bundan ayrıdır; göz simgesiyle
+           ekran kilidi açılmadan maaş her yerde gizli kalır. */
         saveSalaryState();
         refreshSalaryUi(true);
         render();
@@ -8057,7 +8178,7 @@
           return;
         }
         if (salaryLockSupport === false) {
-          showSalaryMessage("Ücretler gizlendi. Bu telefonda ekran kilidi doğrulaması kullanılamıyor; açarken kayıtlı net maaşını yeniden yazman istenecek.", false);
+          showSalaryMessage("Ek mesai ve net maaş gizlendi. Bu telefonda ekran kilidi doğrulaması kullanılamıyor; açarken kayıtlı net maaşını yeniden yazman istenecek.", false);
           refreshSalaryUi();
           if (afterDone) afterDone({ ok: false, unsupported: true });
           return;
@@ -8066,11 +8187,11 @@
         registerSalaryDeviceLock().then(function (result) {
           setSalaryAuthBusy(false);
           if (result.ok) {
-            showSalaryMessage("Ücretler gizlendi. Açmak için telefonun ekran kilidi istenecek.", true);
+            showSalaryMessage("Ek mesai ve net maaş gizlendi. Açmak için telefonun ekran kilidi istenecek.", true);
           } else if (result.unsupported) {
-            showSalaryMessage("Ücretler gizlendi. Bu telefonda ekran kilidi doğrulaması kullanılamıyor; açarken kayıtlı net maaşını yeniden yazman istenecek.", false);
+            showSalaryMessage("Ek mesai ve net maaş gizlendi. Bu telefonda ekran kilidi doğrulaması kullanılamıyor; açarken kayıtlı net maaşını yeniden yazman istenecek.", false);
           } else {
-            showSalaryMessage("Ücretler gizlendi. Ekran kilidi kaydı tamamlanmadı; açarken yeniden istenecek.", false);
+            showSalaryMessage("Ek mesai ve net maaş gizlendi. Ekran kilidi kaydı tamamlanmadı; açarken yeniden istenecek.", false);
           }
           refreshSalaryUi();
           if (afterDone) afterDone(result);
@@ -8090,7 +8211,7 @@
         saveSalaryState();
         refreshSalaryUi(true);
         render();
-        showSalaryMessage("Tüm ücretler gizlendi.", true);
+        showSalaryMessage("Ek mesai ve net maaş gizlendi.", true);
         showSalaryHideTip("Gizlendi");
         ensureSalaryDeviceLockAfterHide(afterDone);
       }
@@ -8101,7 +8222,9 @@
         verifySalaryDeviceLock().then(function (result) {
           setSalaryAuthBusy(false);
           if (result.ok) {
-            finishSalaryUnlock("Ekran kilidi doğrulandı; ücretler açıldı.");
+            finishSalaryUnlock(salaryAmountRevealed
+              ? "Ekran kilidi doğrulandı; ek mesai tutarları açıldı."
+              : "Ekran kilidi doğrulandı; ek mesai tutarları açıldı. Net maaş gizli; görmek için göz simgesine bas.");
             return;
           }
           salaryState.hide = true;
@@ -8111,26 +8234,46 @@
               salaryState.lockRpId = "";
               saveSalaryState();
             }
-            showSalaryMessage("Ekran kilidi kullanılamıyor; ücretler gizli kaldı. Kayıtlı net maaşını yazarak açabilirsin.", false);
+            showSalaryMessage("Ekran kilidi kullanılamıyor; ek mesai gizli kaldı. Kayıtlı net maaşını yazarak açabilirsin.", false);
             refreshSalaryUi();
             render();
             showSalaryHideTip("Kilit açılmadı");
             openSalaryUnlockFallback(result.invalidCredential ? "invalid" : "unsupported");
           } else {
-            showSalaryMessage("Ekran kilidi doğrulanamadı; ücretler gizli kaldı. Kilit işaretine basıp tekrar deneyebilirsin.", false);
+            showSalaryMessage("Ekran kilidi doğrulanamadı; ek mesai gizli kaldı. Kilit işaretine basıp tekrar deneyebilirsin.", false);
             refreshSalaryUi();
             render();
             showSalaryHideTip("Kilit açılmadı");
           }
         });
       }
-      /* Kutuda "✓ Net maaş girildi" yazarken kutuya dokunulursa
-         ekran kilidi doğrulaması istenir; doğrulama geçerse tutar
-         düzenleme için görünür. Ek mesai kazancı bu sırada
-         görünmeye devam eder, gizlenmez. */
-      function revealSalaryAmount() {
-        if (salaryAuthBusy || salaryState.hide || salaryAmountRevealed) return;
-        if (!salaryForMonth(ymKeyOf(monthOf()))) return;
+      /* Net maaş görünürlüğü: net maaş başlığındaki göz simgesine
+         (veya ek mesai açıkken "✓ Net maaş girildi" kutusuna)
+         dokunulunca ekran kilidi doğrulaması istenir; doğrulama
+         geçerse net maaş maaş kutusu, döviz kartları, yıllık
+         tablo, grafikler, PDF ve analizler dahil her yerde
+         görünür. Ek mesai kilidi bu sırada değişmez: ek mesai
+         açıkken maaş yalnızca bu yolla açılır, ek mesai
+         gizliyken de maaş tek başına açılabilir. Göz simgesine
+         maaş görünürken dokunulursa maaş yine gizlenir. */
+      function toggleNetSalaryVisibility() {
+        if (salaryAuthBusy) return;
+        if (salaryAmountRevealed) {
+          salaryAmountRevealed = false;
+          clearSalaryUnlockFallback();
+          refreshSalaryUi(true);
+          render();
+          showSalaryMessage("Net maaş gizlendi.", true);
+          return;
+        }
+        revealSalaryAmount(false);
+      }
+      function revealSalaryAmount(forEdit) {
+        if (salaryAuthBusy || salaryAmountRevealed) return;
+        if (!Object.keys(salaryState.salaries).length) {
+          showSalaryMessage("Önce net maaşını kaydet; sonra göz simgesiyle gösterip gizleyebilirsin.", false);
+          return;
+        }
         var input = document.getElementById("salaryInput");
         if (input) input.blur();
         setSalaryAuthBusy(true);
@@ -8142,9 +8285,13 @@
             clearSalaryUnlockFallback();
             refreshSalaryUi(true);
             render();
-            showSalaryMessage("Ekran kilidi doğrulandı; net maaşını düzenleyebilirsin.", true);
-            var inp = document.getElementById("salaryInput");
-            if (inp) { inp.focus(); inp.select(); }
+            showSalaryMessage(forEdit
+              ? "Ekran kilidi doğrulandı; net maaşını düzenleyebilirsin."
+              : "Ekran kilidi doğrulandı; net maaşın görünüyor.", true);
+            if (forEdit) {
+              var inp = document.getElementById("salaryInput");
+              if (inp) { inp.focus(); inp.select(); }
+            }
             return;
           }
           if (result.unsupported) {
@@ -8156,9 +8303,9 @@
             showSalaryMessage("Ekran kilidi kullanılamıyor; kayıtlı net maaşını yazarak tutarı açabilirsin.", false);
             refreshSalaryUi();
             render();
-            openSalaryUnlockFallback(result.invalidCredential ? "invalid" : "unsupported", true);
+            openSalaryUnlockFallback(result.invalidCredential ? "invalid" : "unsupported", true, forEdit);
           } else {
-            showSalaryMessage("Ekran kilidi doğrulanamadı; net maaş tutarı gizli kaldı. Kutuya dokunup tekrar deneyebilirsin.", false);
+            showSalaryMessage("Ekran kilidi doğrulanamadı; net maaş gizli kaldı. Göz simgesine basıp tekrar deneyebilirsin.", false);
             refreshSalaryUi();
             render();
           }
@@ -8179,7 +8326,10 @@
                aynen korunur. */
             clearSalaryUnlockFallback();
             openCalibrationPanel("Kalibrasyon paneli açıldı.");
-          } else if (salaryState.hide) finishSalaryUnlock("Ücretler açıldı.");
+          } else if (salaryFallbackForReveal) {
+            clearSalaryUnlockFallback();
+            refreshSalaryUi();
+          } else if (salaryState.hide) finishSalaryUnlock("Ek mesai tutarları açıldı.");
           else {
             clearSalaryUnlockFallback();
             refreshSalaryUi();
@@ -8192,7 +8342,7 @@
             msg.className = "salary-unlock-msg err";
             msg.textContent = salaryFallbackForCalibration
               ? "Yazdığın maaş kayıtlı net maaşla aynı değil; kalibrasyon paneli açılmadı. Tekrar deneyebilirsin."
-              : "Yazdığın maaş kayıtlı net maaşla aynı değil; ücretler gizli kaldı. Tekrar deneyebilirsin.";
+              : "Yazdığın maaş kayıtlı net maaşla aynı değil; tutarlar gizli kaldı. Tekrar deneyebilirsin.";
           }
           if (salaryState.hide) showSalaryHideTip("Kilit açılmadı");
           if (input) { input.focus(); input.select(); }
@@ -8205,18 +8355,33 @@
              gizliyken panelde tutarlar ***** kalır. */
           clearSalaryUnlockFallback();
           openCalibrationPanel(salaryState.hide
-            ? "Kayıtlı net maaş doğrulandı; kalibrasyon paneli açıldı. Ücretler gizli kaldığı için tutarlar ***** görünür."
-            : "Kayıtlı net maaş doğrulandı; kalibrasyon paneli açıldı.");
-        } else if (salaryState.hide) {
-          finishSalaryUnlock("Kayıtlı net maaş doğrulandı; ücretler açıldı.");
-        } else {
+            ? "Kayıtlı net maaş doğrulandı; kalibrasyon paneli açıldı. Ek mesai gizli kaldığı için ek mesai tutarı ***** görünür."
+            : netSalaryHidden()
+              ? "Kayıtlı net maaş doğrulandı; kalibrasyon paneli açıldı. Net maaş gizli olduğu için maaş alanı ***** görünür."
+              : "Kayıtlı net maaş doğrulandı; kalibrasyon paneli açıldı.");
+        } else if (salaryFallbackForReveal) {
+          /* Yedek yol da yalnızca net maaşı açar; ek mesai
+             kilidi olduğu gibi kalır. */
+          var forEdit = salaryFallbackRevealEdit;
           salaryAmountRevealed = true;
           clearSalaryUnlockFallback();
           refreshSalaryUi(true);
           render();
-          showSalaryMessage("Kayıtlı net maaş doğrulandı; tutarı düzenleyebilirsin.", true);
-          var inp = document.getElementById("salaryInput");
-          if (inp) { inp.focus(); inp.select(); }
+          showSalaryMessage(forEdit
+            ? "Kayıtlı net maaş doğrulandı; tutarı düzenleyebilirsin."
+            : "Kayıtlı net maaş doğrulandı; net maaşın görünüyor.", true);
+          if (forEdit) {
+            var inp = document.getElementById("salaryInput");
+            if (inp) { inp.focus(); inp.select(); }
+          }
+        } else if (salaryState.hide) {
+          finishSalaryUnlock(salaryAmountRevealed
+            ? "Kayıtlı net maaş doğrulandı; ek mesai tutarları açıldı."
+            : "Kayıtlı net maaş doğrulandı; ek mesai tutarları açıldı. Net maaş gizli; görmek için göz simgesine bas.");
+        } else {
+          clearSalaryUnlockFallback();
+          refreshSalaryUi(true);
+          render();
         }
       }
       /* Maaş kutusunun görünümü: başlık açılan ayı gösterir.
@@ -8349,14 +8514,17 @@
         }
         return list;
       }
-      function setCalMoneyInput(el, value) {
+      /* mask: alanın kendi kilidi. Net maaş alanı maaş göz
+         simgesine, yatan ek mesai alanı ek mesai kilidine
+         bağlıdır; biri açıkken diğeri ***** kalabilir. */
+      function setCalMoneyInput(el, value, mask) {
         if (!el) return;
         if (value === null || value === undefined || !(value > 0)) {
           el.value = "";
           delete el.dataset.realValue;
           return;
         }
-        if (salaryState.hide) {
+        if (mask === undefined ? salaryState.hide : mask) {
           el.dataset.realValue = String(value);
           el.value = "*****";
         } else {
@@ -8460,7 +8628,8 @@
               : viewYear + " yılı için yapıldı";
             status.textContent = "✓ Kalibre edildi — hesabın kesin. " +
               "Kalibrasyon: " + calWhen + ", bölen " +
-              (salaryState.hide ? "*****" : fmtDivisor(cal.divisor));
+              ((salaryState.hide || netSalaryHidden())
+                ? "*****" : fmtDivisor(cal.divisor));
           } else {
             status.textContent = "";
           }
@@ -8491,7 +8660,8 @@
            kullanıcının düzeltmesi aynı değerlerle ezilmez. */
         var prefillFor = salaryState.era + "#" + calSelectedKey + "#" +
           calibrationSig() + "#" +
-          (salaryState.hide ? 1 : 0) + "#" + (chosen.netSalary || "") +
+          (salaryState.hide ? 1 : 0) + "#" +
+          (netSalaryHidden() ? 1 : 0) + "#" + (chosen.netSalary || "") +
           "#" + chosen.paidHours;
         if (prefillFor !== calPrefilledFor) {
           calPrefilledFor = prefillFor;
@@ -8499,7 +8669,7 @@
           var netEl = document.getElementById("salaryCalNet");
           var hoursEl = document.getElementById("salaryCalHours");
           var amountEl = document.getElementById("salaryCalAmount");
-          setCalMoneyInput(netEl, chosen.netSalary);
+          setCalMoneyInput(netEl, chosen.netSalary, netSalaryHidden());
           if (hoursEl) {
             hoursEl.value = chosen.paidHours > 0 ? fmt(chosen.paidHours) : "";
           }
@@ -8507,7 +8677,7 @@
             calSelectedKey.slice(0, 4));
           setCalMoneyInput(amountEl,
             chosenCal && chosenCal.monthKey === calSelectedKey
-              ? chosenCal.paidAmount : null);
+              ? chosenCal.paidAmount : null, salaryState.hide);
         }
       }
       function openCalibrationPanel(message) {
@@ -8544,8 +8714,10 @@
           if (result.ok) {
             clearSalaryUnlockFallback();
             openCalibrationPanel(salaryState.hide
-              ? "Ekran kilidi doğrulandı; kalibrasyon paneli açıldı. Ücretler gizli kaldığı için tutarlar ***** görünür."
-              : "Ekran kilidi doğrulandı; kalibrasyon paneli açıldı.");
+              ? "Ekran kilidi doğrulandı; kalibrasyon paneli açıldı. Ek mesai gizli kaldığı için ek mesai tutarı ***** görünür."
+              : netSalaryHidden()
+                ? "Ekran kilidi doğrulandı; kalibrasyon paneli açıldı. Net maaş gizli olduğu için maaş alanı ***** görünür."
+                : "Ekran kilidi doğrulandı; kalibrasyon paneli açıldı.");
             return;
           }
           calPanelOpen = false;
@@ -8603,7 +8775,7 @@
         [netEl, amountEl].forEach(function (el) {
           if (!el) return;
           el.addEventListener("focus", function () {
-            if (salaryState.hide && el.value === "*****") {
+            if (el.value === "*****") {
               el.value = "";
               el.placeholder = "Yeni tutarı yaz (TL)";
             }
@@ -8615,11 +8787,14 @@
           el.addEventListener("blur", function () {
             var raw = el.value.trim();
             if (!raw) {
-              if (salaryState.hide && el.dataset.realValue) el.value = "*****";
+              if (el.dataset.realValue) el.value = "*****";
               return;
             }
             var v = parseSalaryInput(raw);
-            if (v !== null) setCalMoneyInput(el, v);
+            if (v !== null) {
+              setCalMoneyInput(el, v, el.id === "salaryCalNet"
+                ? netSalaryHidden() : salaryState.hide);
+            }
           });
           el.addEventListener("keydown", function (ev) {
             if (ev.key !== "Enter") return;
@@ -8658,7 +8833,7 @@
           /* Kalibrasyon iki dönemiyle birlikte otomatik yedeğe
              hemen girsin diye yedek zorlanır. */
           maybeAutoSnapshot(true);
-          calMsg(salaryState.hide
+          calMsg((salaryState.hide || netSalaryHidden())
             ? "✓ Kalibrasyon yapıldı — " + year + " hesabın kesin."
             : "✓ Kalibrasyon yapıldı — " + year +
               " hesabın kesin. Bölen: " + fmtDivisor(values.divisor), true);
@@ -8808,25 +8983,28 @@
         syncSalaryUnlockFallback();
         var draftHere = salaryHiddenDraft && salaryHiddenDraft.monthKey === key
           ? salaryHiddenDraft : null;
-        /* Kayıtlı maaş, kilit açılmadıkça tutarıyla görünmez. */
+        /* Kayıtlı maaş, göz simgesiyle ekran kilidi açılmadıkça
+           tutarıyla görünmez; ek mesai açık olsa bile kutuda
+           "✓ Net maaş girildi" yazar. */
         var entered = !!sal && !salaryHiddenDraftEditing &&
-          (!salaryAmountRevealed || salaryState.hide);
+          !salaryAmountRevealed;
         /* Maaş yokken gizlenip taslak bırakıldıysa taslak da
            tutarıyla görünmez. */
-        var maskedDraft = salaryState.hide && !sal && !salaryHiddenDraftEditing &&
+        var maskedDraft = !salaryAmountRevealed && !sal &&
+          !salaryHiddenDraftEditing &&
           !!(salaryInputBackup || draftHere);
         input.readOnly = entered || maskedDraft;
         input.classList.toggle("salary-entered", entered);
         input.title = entered
           ? (salaryState.hide
-              ? "Yeni net maaş yazmak için dokun"
+              ? "Yeni net maaş yazmak için dokun; maaşı görmek için göz simgesine bas"
               : "Tutarı görmek ve düzenlemek için dokun; ekran kilidi istenecek")
           : "";
         if (entered) {
           input.placeholder = "";
           input.value = SALARY_ENTERED_TEXT;
           input.setAttribute("aria-label", salaryState.hide
-            ? monthLabel + " net maaşı girildi. Yeni net maaş yazmak için dokun."
+            ? monthLabel + " net maaşı girildi. Yeni net maaş yazmak için dokun; maaşı görmek için göz simgesine bas, ekran kilidi istenecek."
             : monthLabel + " net maaşı girildi. Tutarı görmek ve düzenlemek için dokun; ekran kilidi istenecek.");
           return;
         }
@@ -8836,7 +9014,7 @@
           input.value = "*****";
           return;
         }
-        if (salaryState.hide && salaryHiddenDraftEditing) {
+        if (!salaryAmountRevealed && salaryHiddenDraftEditing) {
           /* Kullanıcı gizliyken yeni maaşı yazıyor; değere dokunma */
           input.placeholder = "Yeni net maaşı yaz (TL)";
           if (document.activeElement !== input &&
@@ -8846,9 +9024,10 @@
           return;
         }
         input.placeholder = "Net maaşını ekle";
-        if (salaryAmountRevealed && sal && !salaryState.hide) {
-          /* Kilit açık: tutar düzenleme için görünür. Yazmakta
-             olunan değere yeniden çizimde dokunulmaz. */
+        if (salaryAmountRevealed && sal) {
+          /* Maaş göz simgesiyle açıldı: tutar kutuda görünür ve
+             düzenlenebilir. Yazmakta olunan değere yeniden
+             çizimde dokunulmaz. */
           if (monthChanged || force || input.value === "*****" ||
               input.value === SALARY_ENTERED_TEXT) {
             input.value = draftHere ? draftHere.value
@@ -8866,7 +9045,7 @@
               input.value === SALARY_ENTERED_TEXT) {
             input.value = draftHere ? draftHere.value
               : (salaryInputBackup ? salaryInputBackup : "");
-            if (!salaryState.hide) {
+            if (salaryAmountRevealed) {
               salaryHiddenDraft = null;
               salaryHiddenDraftEditing = false;
               salaryHiddenDraftTouched = false;
@@ -8891,6 +9070,7 @@
         var resetDeleteBtn = document.getElementById("salaryResetDeleteBtn");
         var resetCancelBtn = document.getElementById("salaryResetCancelBtn");
         var hideBtn = document.getElementById("salaryHideBtn");
+        var revealBtn = document.getElementById("salaryRevealBtn");
         var unlockInput = document.getElementById("salaryUnlockInput");
         var unlockBtn = document.getElementById("salaryUnlockBtn");
         var savedToast = document.getElementById("salarySavedToast");
@@ -8909,12 +9089,12 @@
           }
           if (raw === SALARY_ENTERED_TEXT) {
             showSalaryMessage(salaryState.hide
-              ? "Net maaş zaten girildi. Yeni net maaş yazmak için kutuya dokun; ücretleri açmak için kilit işaretine bas."
+              ? "Net maaş zaten girildi. Yeni net maaş yazmak için kutuya dokun; maaşı görmek için göz simgesine bas."
               : "Net maaş zaten girildi. Tutarı görmek veya düzenlemek için kutuya dokun; ekran kilidi istenecek.", false);
             return;
           }
           if (raw === "*****") {
-            showSalaryMessage("Ücretler zaten gizli. Yeni net maaş yazmak için maaş kutusuna dokun.", false);
+            showSalaryMessage("Net maaş gizli. Yeni net maaş yazmak için maaş kutusuna dokun.", false);
             input.focus();
             return;
           }
@@ -8928,7 +9108,6 @@
              arkaya kaydedilirse en son kaydedilen geçerli olur.
              Kilit gizliyse kutuda "✓ Net maaş girildi" yazar;
              kilit açıksa tutar görünür kalır. */
-          var wasHidden = salaryState.hide;
           salaryState.salaries[key] = v;
           delete salaryState.cleared[key];
           salaryInputBackup = null;
@@ -8936,14 +9115,15 @@
           salaryHiddenDraftEditing = false;
           salaryHiddenDraftTouched = false;
           clearSalaryUnlockFallback();
-          /* Kilit açıkken kaydedilen tutar kutuda görünür kalır;
-             gizliyken kutuda "✓ Net maaş girildi" yazar. */
-          salaryAmountRevealed = !wasHidden;
+          /* Kaydetmek maaş görünürlüğünü değiştirmez: maaş
+             göz simgesiyle açılmışsa tutar görünür kalır,
+             açılmamışsa kutuda "✓ Net maaş girildi" yazar ve
+             maaş her yerde gizli kalır. */
           saveSalaryState();
           refreshSalaryUi(true);
           render();
-          showSalaryMessage(wasHidden
-            ? monthLabel + " net maaşın kaydedildi; ücretler gizli kaldı."
+          showSalaryMessage(netSalaryHidden()
+            ? monthLabel + " net maaşın kaydedildi; net maaş gizli kaldı. Görmek için göz simgesine bas."
             : monthLabel + " net maaşın kaydedildi.", true);
           showSalarySavedToast();
         }
@@ -8966,7 +9146,7 @@
         });
         input.addEventListener("click", function () {
           if (!salaryState.hide && input.value === SALARY_ENTERED_TEXT) {
-            revealSalaryAmount();
+            revealSalaryAmount(true);
           }
         });
         input.addEventListener("input", function () {
@@ -9062,7 +9242,7 @@
           if (ev.key !== "Enter") return;
           ev.preventDefault();
           if (!salaryState.hide && input.value === SALARY_ENTERED_TEXT) {
-            revealSalaryAmount();
+            revealSalaryAmount(true);
           } else {
             doSave();
           }
@@ -9071,6 +9251,8 @@
           if (salaryState.hide) unlockSalaryAmounts();
           else hideSalaryAmounts();
         });
+        if (revealBtn) revealBtn.addEventListener("click",
+          toggleNetSalaryVisibility);
         /* Dönem seçimi değişince seçim kalıcı saklanır ve tüm
            tutarlar (görev kazançları, toplamlar, grafikler,
            analiz, PDF) yeni formülle anında yeniden hesaplanır. */
@@ -9340,7 +9522,7 @@
         renderPlan(remaining, ym, monthDuties, target, worked);
         if (sigChanged("donuts", mSig)) renderDonuts(ym, monthDuties);
         if (sigChanged("entered", mSig + "#" + (earnings.salary || "") + "#" + (salaryState.hide ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderEntered(ym, monthDuties, earnings);
-        if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
+        if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + (netSalaryHidden() ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
         wizardProfilesCache = null;
         updateAnalysis(ym, monthDuties, earnings, worked, target, remaining);
         if (sigChanged("suggest", state.duties.map(function (d) { return d.title; }).join(";"))) renderSuggestions();
@@ -10623,7 +10805,7 @@
           mesaiRows += "<tr" + rowCls + ">" +
             "<td class='year-month'>" + MONTH_NAMES[m - 1] + "</td>" +
             "<td class='num'>" +
-              (ownSalary === null ? "—" : moneyText(ownSalary)) + "</td>" +
+              (ownSalary === null ? "—" : netSalaryText(ownSalary)) + "</td>" +
             "<td class='num'>" + fmt(total) + " saat</td>" +
             "<td class='num'>" + fmt(target) + " saat</td>" +
             "<td class='num'>" + fmt(worked) + " saat</td>" +
@@ -11622,6 +11804,21 @@
         toggle.addEventListener("click", function () {
           var isOpen = toggle.getAttribute("aria-expanded") === "true";
           setCollapsible(toggle, !isOpen);
+        });
+      });
+      /* Her açılan kategorinin en altındaki Kapat düğmesi:
+         başlığa dokunmakla aynı yoldan kapatır (maaş tercihi
+         hatırlanır, daktilo/sesli okuma durur); kapanınca
+         görünüm başlığa döner ve odak başlığa geçer. */
+      document.querySelectorAll("[data-collapse-close]").forEach(function (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          var bodyId = closeBtn.getAttribute("data-collapse-close");
+          var toggle = document.querySelector(
+            '.collapse-toggle[aria-controls="' + bodyId + '"]');
+          if (!toggle || toggle.getAttribute("aria-expanded") !== "true") return;
+          toggle.click();
+          toggle.focus({ preventScroll: true });
+          toggle.scrollIntoView({ block: "nearest" });
         });
       });
 
@@ -16500,6 +16697,7 @@
         var ym = aiLast ? aiLast.ym : monthOf();
         var sig = ymKeyOf(ym) + "#" + dutiesSig(state.duties) + "#" +
           JSON.stringify(salaryState.salaries) + "#" + (salaryState.hide ? 1 : 0) +
+          "#" + (netSalaryHidden() ? 1 : 0) +
           "#" + salaryState.era + "#" + calibrationSig() +
           "#" + fxChartState.sig;
         if (!force && sig === aiRenderedSig && body.innerHTML) return;
@@ -16776,7 +16974,7 @@
         }
         if (bestDuty) {
           var earnPhrase = "";
-          if (hourly && !hide) {
+          if (hourly && !hide && !netSalaryHidden()) {
             earnPhrase = bestDuty.isMatch
               ? "; saat başına yaklaşık " + fmtMoney(hourly) + " kazandırıyor"
               : "; saat başına hafta içi yaklaşık " +
@@ -16828,7 +17026,8 @@
               ? ", sabit ödemelerle birlikte toplam <strong>" +
                 esc(moneyText(cur.earnings.grandTotal)) + "</strong>"
               : "") +
-            ". Saat ücretin " + esc(moneyText(hourly)) +
+            ". Saat ücretin " + esc(hide ? moneyText(hourly)
+              : netSalaryText(hourly)) +
             "; kota tam dolarsa bu ay yaklaşık <strong>" +
             esc(moneyText(cur.target * hourly)) + "</strong> ek mesai alırsın. " +
             "Ödeme genelde 3 ay geriden gelir, 3 ay veya daha fazla gecikebilir.</p>";
@@ -17021,7 +17220,12 @@
               ? fxSummaryCardData(fxComp, true)
               : fxMaskedSummaryCards(ym, fxItems, cur.earnings));
           }
-          html += "<p>Ücretler gizli; kilit açılınca döviz yorumu görünür.</p>";
+          if (!netSalaryHidden() && fxComp && fxComp.salary) {
+            html += "<p>" + esc(fxSalaryText(fxComp)) + "</p>";
+            html += "<p>Ek mesai gizli; kilit açılınca görevlerin döviz yorumu görünür.</p>";
+          } else {
+            html += "<p>Ücretler gizli; kilit açılınca döviz yorumu görünür.</p>";
+          }
         } else {
           if (fxComp && (fxComp.paidCount > 0 || fxComp.salary)) {
             html += fxSummaryCardsHtml(fxSummaryCardData(fxComp, false));
@@ -17055,12 +17259,14 @@
           var changePct = prevVal > 0 ? (lastVal - prevVal) / prevVal * 100 : 0;
           html += "<p>Net maaşın " + MONTH_NAMES[+pp[1] - 1] + " " + pp[0] +
             " ayından " + MONTH_NAMES[+lp[1] - 1] + " " + lp[0] + " ayına " +
-            (hide ? "*****" : "%" + fmtPct(Math.abs(changePct)) + " " +
+            ((hide || netSalaryHidden()) ? "*****" : "%" + fmtPct(Math.abs(changePct)) + " " +
               (changePct >= 0 ? "arttı" : "azaldı")) +
             ". Saat ücretin " +
-            esc(moneyText(effectiveHourlyRate(prevVal, +pp[0], cur.target, +pp[1]))) +
+            esc(hide ? moneyText(effectiveHourlyRate(prevVal, +pp[0], cur.target, +pp[1]))
+              : netSalaryText(effectiveHourlyRate(prevVal, +pp[0], cur.target, +pp[1]))) +
             " yerine " +
-            esc(moneyText(effectiveHourlyRate(lastVal, +lp[0], cur.target, +lp[1]))) +
+            esc(hide ? moneyText(effectiveHourlyRate(lastVal, +lp[0], cur.target, +lp[1]))
+              : netSalaryText(effectiveHourlyRate(lastVal, +lp[0], cur.target, +lp[1]))) +
             " oldu; bu ayın kotası tam dolarsa ek mesai farkı yaklaşık " +
             esc(moneyText(Math.abs(
               netOvertimeFor(lastVal, cur.target, +lp[0], +lp[1]) -
