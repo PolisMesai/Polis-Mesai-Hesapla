@@ -2029,6 +2029,26 @@
       .share-actions .btn { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
       .share-actions .share-wa-btn { background: #1faa55; color: #ffffff; border-color: #1faa55; }
       .share-actions .share-wa-btn:active { background: #178a44; }
+      /* Mesajın son sorusunu seçen iki düğme; seçili olan mavi dolar,
+         tekrar dokununca varsayılan soruya dönülür */
+      .share-question-row { display: flex; gap: 8px; margin-top: 10px; }
+      .share-q-btn {
+        flex: 1 1 0; min-width: 0; font: inherit; font-size: .92rem; font-weight: 700;
+        line-height: 1.25; min-height: 3rem; padding: 8px 6px;
+        color: var(--primary-dark); background: var(--primary-soft);
+        border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .share-q-btn.selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+      .share-q-btn:active { filter: brightness(.96); }
+      .share-q-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      /* Ad soyad kutusu ve "Yazıya ekle" düğmesi */
+      .share-name-row { display: flex; gap: 8px; margin-top: 10px; }
+      .share-name-row input {
+        flex: 1 1 auto; width: auto; min-width: 0; box-sizing: border-box;
+        font-size: .95rem; min-height: 3rem; border-radius: 12px; padding: 10px 12px;
+      }
+      .share-name-row .share-name-add { flex: 0 0 auto; min-height: 3rem; white-space: nowrap; }
 
       /* Görev Ekle sayfası: alttan açılan panel */
       .sheet-overlay {
@@ -3194,7 +3214,7 @@
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
       .row-actions .entered-del { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
-      /* WhatsApp simgesinin sol yanında küçük yazı: "Yerine birini
+      /* WhatsApp simgesinin sol yanında küçük yazı: "Yerime birini
          Bul / Değiştir". Yazı ve simge tek düğmedir; yazıya
          dokununca da aynı görev paylaşımı açılır. Düğme İŞLEM
          sütunundan geniştir, sağa hizalanır ve yazı sütunun
@@ -4215,7 +4235,15 @@
           <button class="sheet-close" id="dutyShareClose" type="button" aria-label="Kapat">×</button>
         </div>
         <p class="hint">Mesaj hazır. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın.</p>
-        <textarea id="dutyShareText" rows="8" readonly aria-label="Paylaşılacak mesaj"></textarea>
+        <textarea id="dutyShareText" rows="7" readonly aria-label="Paylaşılacak mesaj"></textarea>
+        <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
+          <button class="share-q-btn" id="dutyShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
+          <button class="share-q-btn" id="dutyShareQYerime" type="button" data-question="Yerime gitmek isteyen var mı?" aria-pressed="false">Yerime gitmek isteyen var mı?</button>
+        </div>
+        <div class="share-name-row">
+          <input id="dutyShareName" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınız soyadınız" autocomplete="name" maxlength="60">
+          <button class="btn secondary share-name-add" id="dutyShareNameAddBtn" type="button">Yazıya ekle</button>
+        </div>
         <div class="share-actions">
           <button class="btn share-wa-btn" id="dutyShareWaBtn" type="button"><svg width="20" height="20" viewBox="0 0 100 100" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true"><path d="M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z"/></svg>WhatsApp'ta Paylaş</button>
           <button class="btn secondary" id="dutyShareCopyBtn" type="button">Kopyala</button>
@@ -5435,8 +5463,13 @@
           "<path d='M5 5l14 14M19 5L5 19' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/></svg>";
       }
       /* Görev değişimi mesajı: adı, tarihi, günü, hafta içi/sonu
-         olduğu ve saatleri hazır yazılır */
-      function dutyShareMessage(d) {
+         olduğu ve saatleri hazır yazılır. Son soru düğmelerden
+         seçilebilir; seçilmezse varsayılan soru yazılır. Ad soyad
+         "Yazıya ekle" ile eklenirse mesajın sonuna ayrı satır olur;
+         ücret yazılmaz. */
+      var DUTY_SHARE_NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
+      var dutyShareState = { duty: null, question: null, name: "" };
+      function dutyShareMessage(d, question, name) {
         function dayText(k) {
           return dutyLongDateText(k) + " (" + (isWeekend(k) ? "Hafta sonu" : "Hafta içi") +
             (holidayName(k) ? " · Resmî tatil" : "") + ")";
@@ -5460,15 +5493,40 @@
           if (typeof d.hours === "number") saat += " (" + fmt(d.hours) + " saat)";
           lines.push(saat);
         }
-        lines.push("", "Değiştirmek veya yerine gitmek isteyen var mı?");
+        lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
+        if (name) lines.push("", name);
         return lines.join("\n");
+      }
+      /* Önizlemeyi ve soru düğmelerinin seçili görünümünü günceller;
+         WhatsApp'ta Paylaş ve Kopyala bu güncel metni kullanır */
+      function refreshDutyShareText() {
+        var text = document.getElementById("dutyShareText");
+        if (!text || !dutyShareState.duty) return;
+        text.value = dutyShareMessage(dutyShareState.duty,
+          dutyShareState.question, dutyShareState.name);
+        ["dutyShareQDegistir", "dutyShareQYerime"].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (!btn) return;
+          var on = dutyShareState.question === btn.getAttribute("data-question");
+          btn.classList.toggle("selected", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
       }
       function openDutyShare(d) {
         var overlay = document.getElementById("dutyShareOverlay");
         var text = document.getElementById("dutyShareText");
         var msg = document.getElementById("dutyShareMsg");
         if (!overlay || !text) return;
-        text.value = dutyShareMessage(d);
+        dutyShareState.duty = d;
+        dutyShareState.question = null;
+        dutyShareState.name = "";
+        var nameInput = document.getElementById("dutyShareName");
+        if (nameInput) {
+          var savedName = "";
+          try { savedName = localStorage.getItem(DUTY_SHARE_NAME_KEY) || ""; } catch (e) {}
+          nameInput.value = savedName;
+        }
+        refreshDutyShareText();
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
         var waBtn = document.getElementById("dutyShareWaBtn");
@@ -5481,6 +5539,53 @@
       (function wireDutyShare() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (!overlay) return;
+        /* Soru düğmeleri: dokununca mesajın son sorusu o olur ve
+           düğme seçili görünür; seçili düğmeye tekrar dokununca
+           varsayılan soruya dönülür */
+        ["dutyShareQDegistir", "dutyShareQYerime"].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            var q = btn.getAttribute("data-question");
+            dutyShareState.question = dutyShareState.question === q ? null : q;
+            refreshDutyShareText();
+          });
+        });
+        /* Ad soyad: kutuya yazılan telefonda saklanır, sonraki
+           açılışta kutuda hazır görünür; yazıya yalnızca "Yazıya
+           ekle" düğmesine basınca eklenir, tekrar basınca eski ad
+           satırı yenisiyle değişir, çift yazılmaz. Kutu boşken
+           ad eklenmez. */
+        var nameInput = document.getElementById("dutyShareName");
+        var nameAddBtn = document.getElementById("dutyShareNameAddBtn");
+        function addDutyShareName() {
+          var msg = document.getElementById("dutyShareMsg");
+          var name = nameInput ? nameInput.value.trim().replace(/\s+/g, " ") : "";
+          if (!name) {
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = "Önce adınızı soyadınızı yazın.";
+            }
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          dutyShareState.name = name;
+          try { localStorage.setItem(DUTY_SHARE_NAME_KEY, name); } catch (e) {}
+          refreshDutyShareText();
+          if (msg) {
+            msg.className = "msg ok";
+            msg.textContent = "Adınız soyadınız yazıya eklendi.";
+          }
+        }
+        if (nameAddBtn) nameAddBtn.addEventListener("click", addDutyShareName);
+        if (nameInput) {
+          nameInput.addEventListener("input", function () {
+            try { localStorage.setItem(DUTY_SHARE_NAME_KEY, nameInput.value); } catch (e) {}
+          });
+          nameInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); addDutyShareName(); }
+          });
+        }
         document.getElementById("dutyShareClose").addEventListener("click", closeDutyShare);
         document.getElementById("dutyShareCloseBtn").addEventListener("click", closeDutyShare);
         overlay.addEventListener("click", function (ev) {
@@ -11385,7 +11490,7 @@
              tarihli, ileri saatli ve "Bitiş bekleniyor"
              durumundakiler dahil) büyük WhatsApp simgesi,
              köşesinde paylaş işaretli rozet ve simgenin sol
-             yanında küçük "Yerine birini Bul / Değiştir" yazısı
+             yanında küçük "Yerime birini Bul / Değiştir" yazısı
              görünür; yazı ve simge tek düğmedir, ikisine de
              dokununca aynı paylaşım açılır. Görev mavi
              tiklenince yazı ve simge birlikte kaybolur.
@@ -11395,7 +11500,7 @@
             (shareable
               ? "<button type='button' class='share-duty entered-share' data-id='" + d.id +
                 "' title='Görevi Paylaş' aria-label='" + esc(d.title) + " görevini WhatsApp grubunda paylaş'>" +
-                "<span class='share-duty-label'>Yerine birini<br>Bul / Değiştir</span>" +
+                "<span class='share-duty-label'>Yerime birini<br>Bul / Değiştir</span>" +
                 "<span class='share-duty-icon'>" + waIconSvg(31) +
                 "<span class='share-badge' aria-hidden='true'>" + shareIconSvg(11) + "</span></span></button>"
               : "") +
