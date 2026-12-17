@@ -40,6 +40,9 @@
         --good: #1b7a43;
         --worked-color: #f7ddb6;
         --worked-num: #84530b;
+        --leave-bg: #ffe0b2;
+        --leave-ink: #bf360c;
+        --leave-frame: #9c4a00;
         --good-soft: #e2f4e8;
         --warn: #9a6206;
         --warn-soft: #fdf0d5;
@@ -85,6 +88,9 @@
           --accent: #4fc3f7;
           --good: #7fd79b;
           --good-soft: #123f2a;
+          --leave-bg: #5c3608;
+          --leave-ink: #ffb74d;
+          --leave-frame: #ffcc80;
           --warn: #f2c879;
           --warn-soft: #453311;
           --pending-bg: #0e3552;
@@ -1396,16 +1402,19 @@
 
 
       /* Takvim bilgi işaretleri (yalnızca bilgi amaçlı; hiçbir
-         hesaba katılmaz): hücrenin tamamı hiç boyanmaz, hücre
-         arka planı, boyutu ve yerleşimi değişmez. Çalışılan
-         günde yalnızca gün sayısının hemen arkası, kullanıcının
-         seçtiği rengin çok açık (pastel) tonunda küçük bir daire
-         olur; sayı dairenin üstünde aynı rengin koyu tonuyla
-         görünür, böylece açık dairede de okunur. Yıllık izin turuncu, doğum günü
-         pembe, hatırlatma seçilen renkte yalnızca rakam rengiyle
-         görünür. Rakamın yazı tipi, boyutu ve kalınlığı değişmez.
-         Hafta sonu açık mavi hücreler ve bugün sarı vurgusu aynen
-         kalır. */
+         hesaba katılmaz): çalışılan günde hücrenin tamamı
+         boyanmaz; yalnızca gün sayısının hemen arkası,
+         kullanıcının seçtiği rengin çok açık (pastel) tonunda
+         küçük bir daire olur, sayı dairenin üstünde aynı rengin
+         koyu tonuyla görünür, böylece açık dairede de okunur.
+         Yıllık izin gününde hücrenin arka planı açık turuncu
+         tonla dolar ve "Yıllık izin" yazısı hücrenin ortasında,
+         ortalanmış görünür; gün sayısı üstte koyu turuncu
+         tonuyla kalır. Doğum günü pembe, hatırlatma seçilen
+         renkte rakam rengiyle ve yazısıyla görünür. Rakamın
+         yazı tipi, boyutu ve kalınlığı değişmez; hücre boyutu
+         ve yerleşimi de değişmez. Bugün vurgusunun çerçevesi
+         izin gününde de kalır. */
       .cal-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .cal-title-row h2 { margin-bottom: 0; }
       .cal-settings-btn {
@@ -1427,13 +1436,16 @@
       .cal-mark-banner .btn { flex: 0 0 auto; }
       .cal-grid.mark-mode .cal-day:not(.empty) { outline: 1.5px dashed var(--accent); outline-offset: -2px; }
       /* Rakamın yazı tipi, boyutu ve kalınlığı eski hâliyle aynı
-         kalır. Çalışılan günde sayı hücrenin ortasında, arkasında
-         seçilen renkte küçük bir daireyle görünür; daire mutlak
-         konumlu olduğu için hücre boyutu ve yerleşimi değişmez,
-         hücrenin tamamı boyanmaz. Aynı güne yıllık izin, doğum
-         günü veya hatırlatma da denk gelirse o işaret dairenin
-         çevresindeki halkayla ve alttaki renkli yazısıyla görünür;
-         hiçbiri diğerini ezmez. */
+         kalır. Çalışılan günde sayı hücrenin üstünde ortada,
+         arkasında seçilen renkte küçük bir daireyle görünür;
+         daire mutlak konumlu olduğu için hücre boyutu ve
+         yerleşimi değişmez. Aynı güne yıllık izin denk gelirse
+         hücre açık turuncu dolar, "Yıllık izin" yazısı hücrenin
+         ortasında durur, daire sayının arkasında ince koyu
+         çerçeveyle görünmeye devam eder; doğum günü veya
+         hatırlatma da varsa yazıları izin yazısının altında
+         sıralanır, görev bloğu da altında görünür. Hiçbiri
+         diğerini ezmez, çakışmaz. */
       .cal-day .dnum.worked {
         display: block; text-align: center;
         position: relative; z-index: 0;
@@ -1467,6 +1479,39 @@
       @media (prefers-color-scheme: dark) {
         .cal-day .tag.info-leave { color: #ffb74d; }
         .cal-day .tag.info-bday { color: #f48fb1; }
+      }
+      /* Yıllık izin günü: hücrenin arka planı açık turuncu
+         tonla dolar (hafta sonu ve bugün arka planının yerine
+         geçer; bugünün çerçevesi ve resmî tatil çerçevesi
+         kalır). Hücre dikey sıralanır: gün sayısı üstte,
+         "Yıllık izin" yazısı (varsa açıklamasıyla) hücrenin
+         ortasında ortalanmış, doğum günü / hatırlatma yazıları
+         ve görev blokları onun altında. Yazının üstündeki ve
+         altındaki boşluk kendiliğinden eşit bölüşülür, böylece
+         yazı ortada durur ve hiçbir şeyle çakışmaz; içerik
+         hücreye sığmazsa hücre her zamanki gibi uzar. */
+      .cal-day.leave-day {
+        display: flex; flex-direction: column;
+        background: var(--leave-bg);
+      }
+      .cal-day.leave-day .dnum:not(.worked) { color: var(--leave-ink); }
+      /* Çalışılan gün dairesi sayı satırından aşağı taşar; izin
+         yazısı dairenin altına binmesin diye sayı satırının
+         altında dairenin taşan kısmı kadar boşluk bırakılır. */
+      .cal-day.leave-day .dnum.worked { margin-bottom: 11px; }
+      .cal-day.leave-day .tag.info-leave {
+        margin-top: auto; margin-bottom: auto;
+        padding: 3px 1px;
+        text-align: center;
+        color: var(--leave-ink);
+      }
+      /* Çalışılan gün dairesi izin gününde de sayının arkasında
+         görünür; açık turuncu arka planla karışmaması için
+         ince koyu çerçevesi olur, işaret halkası çerçevenin
+         dışında kalır. */
+      .cal-day.leave-day .dnum.worked::before {
+        box-shadow: 0 0 0 1.5px var(--leave-frame),
+          0 0 0 3.5px var(--worked-ring, transparent);
       }
       /* Renk açıklamasında örnek sayı yok: her işaret kendi
          renginde küçük dolu nokta (daire) ile gösterilir.
@@ -1557,6 +1602,9 @@
       #workedColors .calset-color:not(.selected) { border-color: rgba(20, 40, 60, .22); }
       .calset-color:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .calset-toggle.selected { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+      /* Çalışma düzeni düğmeleri: Vardiya 1/2/3 ve Mesai (Hafta İçi) */
+      .calset-patterns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+      .calset-patterns .btn { width: 100%; min-height: 2.9rem; }
 
       /* Doğum günü / hatırlatma penceresi: amblem + robot ve
          motive edici doğum günü mesajı, en altta Polis Mesai */
@@ -4255,7 +4303,6 @@
           <h2 id="calTitle">TAKVİM</h2>
           <button class="cal-settings-btn" id="calSettingsBtn" type="button" aria-haspopup="dialog" aria-label="Takvim ayarları" title="Takvim ayarları"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
         </div>
-        <p class="hint">Bu uygulamaya eklediğin görevler, kapsadıkları her günün hücresinde isimleriyle ve o güne ait saat aralığıyla görünür; ertesi güne sarkan görev iki günde de kendi saat kısmıyla yer alır. Takvim yalnızca bu uygulamada eklediğin görevleri gösterir; telefonunun takvim uygulamasından veri alınmaz. <strong>Boş bir güne dokunursan Görev Ekle sayfası o tarih hazır açılır. Görev olan güne dokunursan Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir.</strong> Sağ üstteki dişli simgesinden çalıştığın günleri, yıllık izinlerini, doğum günlerini ve hatırlatmalarını işaretleyebilirsin; bu işaretler yalnızca bilgi amaçlıdır, mesai hesabına katılmaz.</p>
         <div class="cal-mark-banner" id="calMarkBanner" hidden>
           <span>Gün işaretleme açık: güne dokun, çalışılan gün işareti değişsin.</span>
           <button class="btn secondary small" id="calMarkDoneBtn" type="button">Bitir</button>
@@ -4545,7 +4592,15 @@
         <p class="sheet-hint">Buradaki işaretler yalnızca bilgi amaçlıdır; normal mesai saatinden ve hiçbir hesaptan düşülmez.</p>
 
         <h3>Çalışılan Günler</h3>
-        <p class="hint">Normal çalışma günleri (hafta içi, resmî tatil hariç) kendiliğinden işaretlidir; gün sayısının arkası seçtiğin rengin çok açık tonunda küçük bir daire olur, sayı aynı rengin koyu tonuyla yazılır; hücrenin tamamı boyanmaz. Özel renkte de daire kendiliğinden açık, sayı koyu tona çevrilir. İşareti değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun.</p>
+        <p class="hint">Çalışma düzenini seçersen seçili ayın günleri kendiliğinden işaretlenir: Vardiya 1'de ayın 1, 4, 7, 10... günleri, Vardiya 2'de 2, 5, 8, 11..., Vardiya 3'te 3, 6, 9, 12... (üç günde bir); Mesai (Hafta İçi) düzeninde hafta içi günler resmî tatiller hariç işaretlenir. Düzen yalnızca seçili ayı etkiler, diğer ayların işaretleri değişmez. Gün sayısının arkası seçtiğin rengin çok açık tonunda küçük bir daire olur, sayı aynı rengin koyu tonuyla yazılır; bu işaret tek başına hücrenin tamamını boyamaz. Özel renkte de daire kendiliğinden açık, sayı koyu tona çevrilir. İşareti sonradan değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun.</p>
+        <label>Çalışma düzeni (seçili ay)</label>
+        <div class="calset-patterns" id="workedPatterns" role="group" aria-label="Çalışma düzeni">
+          <button class="btn secondary calset-toggle" type="button" data-worked-pattern="v1" aria-pressed="false">Vardiya 1</button>
+          <button class="btn secondary calset-toggle" type="button" data-worked-pattern="v2" aria-pressed="false">Vardiya 2</button>
+          <button class="btn secondary calset-toggle" type="button" data-worked-pattern="v3" aria-pressed="false">Vardiya 3</button>
+          <button class="btn secondary calset-toggle" type="button" data-worked-pattern="mesai" aria-pressed="false">Mesai (Hafta İçi)</button>
+        </div>
+        <p class="hint" id="workedPatternState"></p>
         <label>Çalışılan gün rengi</label>
         <div class="calset-colors" id="workedColors" role="group" aria-label="Çalışılan gün rengi">
           <button class="calset-color" type="button" data-worked-color="#a5d6a7" style="background:#a5d6a7" aria-label="Açık yeşil" aria-pressed="false"></button>
@@ -4565,6 +4620,7 @@
         </div>
 
         <h3>Yıllık İzinler</h3>
+        <p class="hint">İzin günlerinde takvimin o günü açık turuncu olur, "Yıllık izin" yazısı hücrenin ortasında görünür.</p>
         <div class="calset-grid2">
           <div><label for="leaveStart">Başlangıç tarihi</label><input type="date" id="leaveStart" /></div>
           <div><label for="leaveEnd">Bitiş tarihi</label><input type="date" id="leaveEnd" /></div>
@@ -4962,7 +5018,7 @@
          hatırlatma penceresinin o gün kendiliğinden gösterildiğini
          işaretler ki aynı gün tekrar çıkmasın. */
       var CAL_MARKS_KEY = "mesai-hesabi-takvim-v1";
-      var calMarks = { workedOverrides: {}, workedColor: "#ffcc80", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedColor: "#ffcc80", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       var calMarkMode = false; /* Gün işaretleme modu (yalnızca bu oturum) */
       var calInfoDateKey = ""; /* bilgi penceresi hangi gün için açıldı */
       var editingId = null;
@@ -5100,7 +5156,7 @@
 
       /* ---------- Takvim bilgi işaretleri: saklama ---------- */
       function emptyCalMarks() {
-        return { workedOverrides: {}, workedColor: "#ffcc80", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+        return { workedOverrides: {}, workedPatterns: {}, workedColor: "#ffcc80", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       }
       function validDateKey(s) {
         if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -5111,8 +5167,9 @@
       var CAL_REM_COLORS = ["#0277bd", "#1b7a43", "#7b1fa2", "#e65100", "#c62828", "#c2185b"];
       /* Çalışılan gün dairesinin rengi: hazır palet çok açık
          (pastel) tonlardadır; varsayılan açık turuncudur
-         (yıllık izin turuncu yazıyla, çalışılan gün açık turuncu
-         daireyle ayrışır). Özel
+         (yıllık izin açık turuncu hücre ve ortada yazıyla,
+         çalışılan gün sayının arkasındaki daireyle ayrışır).
+         Özel
          renkte kullanıcı hangi rengi seçerse seçsin daire o
          rengin açık tonu, sayı koyu tonu olur (workedTones);
          önceden koyu renk seçmiş kullanıcıda da kayıtlı renk
@@ -5180,6 +5237,18 @@
           Object.keys(raw.workedOverrides).slice(0, 5000).forEach(function (k) {
             if (validDateKey(k) && typeof raw.workedOverrides[k] === "boolean") {
               out.workedOverrides[k] = raw.workedOverrides[k];
+            }
+          });
+        }
+        /* Ay başına seçilen çalışma düzeni: "2026-12" -> "v1" /
+           "v2" / "v3" / "mesai". Elle gün değiştirilirse o ayın
+           düzeni silinir (nötr durum). */
+        if (raw.workedPatterns && typeof raw.workedPatterns === "object") {
+          Object.keys(raw.workedPatterns).slice(0, 600).forEach(function (k) {
+            var v = raw.workedPatterns[k];
+            if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k) &&
+                (v === "v1" || v === "v2" || v === "v3" || v === "mesai")) {
+              out.workedPatterns[k] = v;
             }
           });
         }
@@ -5262,6 +5331,7 @@
       function calMarksHasContent() {
         return workedColorOf() !== CAL_WORKED_DEFAULT ||
           Object.keys(calMarks.workedOverrides).length > 0 ||
+          Object.keys(calMarks.workedPatterns || {}).length > 0 ||
           calMarks.leaves.length > 0 || calMarks.birthdays.length > 0 ||
           calMarks.reminders.length > 0;
       }
@@ -5269,7 +5339,8 @@
          yedeği yenilemez, işaret değişikliği yeniler. */
       function calMarksSig() {
         return hashStr(JSON.stringify({
-          w: calMarks.workedOverrides, c: workedColorOf(),
+          w: calMarks.workedOverrides, p: calMarks.workedPatterns || {},
+          c: workedColorOf(),
           l: calMarks.leaves, b: calMarks.birthdays, r: calMarks.reminders
         }));
       }
@@ -11873,20 +11944,21 @@
         for (var d = 1; d <= days; d++) {
           var s = dateStr(ym.y, ym.m, d);
           cell = document.createElement("div");
-          /* Bilgi işaretleri: hücrenin tamamı boyanmaz. Çalışılan
-             günde sayı, seçilen rengin açık tonundaki küçük
-             dairenin üstünde aynı rengin koyu tonuyla görünür;
-             aynı güne doğum günü / yıllık izin /
-             hatırlatma da denk gelirse öncelik sırasındaki işaret
-             (doğum günü pembe, yıllık izin turuncu, hatırlatma
-             seçilen renk) dairenin çevresindeki halkayla ve alttaki
-             renkli yazısıyla görünür. Çalışılan gün değilse işaret
-             yalnızca rakam rengiyle görünür. Hiçbiri hesaba katılmaz. */
+          /* Bilgi işaretleri: çalışılan günde sayı, seçilen
+             rengin açık tonundaki küçük dairenin üstünde aynı
+             rengin koyu tonuyla görünür. Yıllık izin gününde
+             hücrenin arka planı açık turuncu dolar, "Yıllık
+             izin" yazısı hücrenin ortasında durur; aynı güne
+             doğum günü / hatırlatma / görev de denk gelirse
+             yazıları ve görev bloğu izin yazısının altında
+             sıralanır, hiçbiri kaybolmaz. Çalışılan gün dairesi
+             izin gününde de sayının arkasında, ince koyu
+             çerçeveyle görünür. Hiçbiri hesaba katılmaz. */
           var workedDay = isWorkedDay(s);
           var leave = leaveOnDate(s);
           var bdays = birthdaysOnDate(s);
           var rems = remindersOnDate(s);
-          cell.className = "cal-day" + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "");
+          cell.className = "cal-day" + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "") + (leave ? " leave-day" : "");
           cell.setAttribute("data-date", s);
           var ringColor = bdays.length ? "#c2185b" : leave ? "#e65100" :
             rems.length ? rems[0].color : "";
@@ -12043,10 +12115,12 @@
       /* ---------- Takvim bilgi işaretleri ----------
          Çalışılan günler, yıllık izinler, doğum günleri ve
          hatırlatmalar yalnızca bilgi amaçlıdır; normal mesai
-         toplamına, %25 kotaya ve hiçbir hesaba katılmaz. Hücrenin
-         tamamı boyanmaz; çalışılan günde yalnızca sayının arkası
-         seçilen renkte küçük bir daire olur, diğer işaretler
-         yalnızca rakam rengiyle görünür. */
+         toplamına, %25 kotaya ve hiçbir hesaba katılmaz.
+         Çalışılan günde yalnızca sayının arkası seçilen renkte
+         küçük bir daire olur; yıllık izin gününde hücrenin arka
+         planı açık turuncu dolar ve "Yıllık izin" yazısı
+         hücrenin ortasında durur; doğum günü ve hatırlatma
+         rakam rengiyle ve yazısıyla görünür. */
       function defaultWorkedDay(s) {
         return !isWeekend(s) && !holidayName(s);
       }
@@ -12060,9 +12134,68 @@
         var next = !isWorkedDay(s);
         if (next === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
         else calMarks.workedOverrides[s] = next;
+        /* Elle değişiklik o ayın düzen seçimini nötr duruma
+           döndürür; düzen düğmesi artık seçili görünmez */
+        if (calMarks.workedPatterns) delete calMarks.workedPatterns[s.slice(0, 7)];
         saveCalMarks();
+        renderWorkedPattern();
         render();
         maybeAutoSnapshot(false);
+      }
+      /* Çalışma düzeni: vardiya üç günde bir (Vardiya 1: ayın
+         1, 4, 7, 10...; Vardiya 2: 2, 5, 8, 11...; Vardiya 3:
+         3, 6, 9, 12...), Mesai (Hafta İçi) hafta içi günler
+         resmî tatiller hariç (normal mesai hesabındaki tatil
+         tanımıyla aynı; 25 Aralık tatil sayılmaz). Düzen
+         yalnızca dokunulan ayı yeniden kurar, diğer ayların
+         işaretleri değişmez; işaretler bilgi amaçlıdır,
+         mesai hesabı ve kota değişmez. */
+      var WORKED_PATTERN_NAMES = {
+        v1: "Vardiya 1", v2: "Vardiya 2", v3: "Vardiya 3",
+        mesai: "Mesai (Hafta İçi)"
+      };
+      function workedPatternDay(pattern, s, day) {
+        if (pattern === "mesai") return defaultWorkedDay(s);
+        var start = pattern === "v1" ? 1 : pattern === "v2" ? 2 : 3;
+        return day >= start && (day - start) % 3 === 0;
+      }
+      function applyWorkedPattern(pattern) {
+        if (!WORKED_PATTERN_NAMES[pattern]) return;
+        var ym = monthOf();
+        var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
+        var count = 0;
+        for (var d = 1; d <= daysInMonth; d++) {
+          var s = dateStr(ym.y, ym.m, d);
+          var want = workedPatternDay(pattern, s, d);
+          if (want) count++;
+          if (want === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
+          else calMarks.workedOverrides[s] = want;
+        }
+        if (!calMarks.workedPatterns) calMarks.workedPatterns = {};
+        calMarks.workedPatterns[ymKeyOf(ym)] = pattern;
+        calMarksChanged();
+        calSetMsg(WORKED_PATTERN_NAMES[pattern] + " uygulandı (" +
+          MONTH_NAMES[ym.m - 1] + " " + ym.y + "): " + count +
+          " gün işaretlendi.", true);
+      }
+      /* Seçili ayın düzeni düğmelerde seçili görünür; düzen
+         seçilmemişse ya da günler elle değiştirilmişse hiçbir
+         düğme seçili görünmez (nötr durum) */
+      function renderWorkedPattern() {
+        var ym = monthOf();
+        var current = (calMarks.workedPatterns || {})[ymKeyOf(ym)] || "";
+        document.querySelectorAll("#workedPatterns [data-worked-pattern]").forEach(function (btn) {
+          var selected = btn.getAttribute("data-worked-pattern") === current;
+          btn.classList.toggle("selected", selected);
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        var state = document.getElementById("workedPatternState");
+        if (state) {
+          state.textContent = MONTH_NAMES[ym.m - 1] + " " + ym.y + ": " +
+            (current
+              ? WORKED_PATTERN_NAMES[current] + " düzeni uygulanıyor."
+              : "düzen seçilmedi; günler varsayılan ya da elle işaretli.");
+        }
       }
       function leaveOnDate(s) {
         var found = null;
@@ -12449,6 +12582,7 @@
         saveCalMarks();
         applyWorkedColor();
         renderWorkedColorPicker();
+        renderWorkedPattern();
         renderCalSettingsLists();
         render();
         maybeAutoSnapshot(false);
@@ -12539,6 +12673,7 @@
         });
         calSetMsg("", true);
         renderWorkedColorPicker();
+        renderWorkedPattern();
         renderCalSettingsLists();
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
@@ -12578,6 +12713,7 @@
           Object.keys(calMarks.workedOverrides).forEach(function (k) {
             if (k.indexOf(prefix) === 0) delete calMarks.workedOverrides[k];
           });
+          if (calMarks.workedPatterns) delete calMarks.workedPatterns[ymKeyOf(ym)];
           calMarksChanged();
           calSetMsg(MONTH_NAMES[ym.m - 1] + " " + ym.y +
             " çalışılan gün işaretleri varsayılana döndü.", true);
@@ -12595,7 +12731,7 @@
           calMarks.leaves.push({ id: calMarks.nextId++, start: start, end: end, note: note });
           document.getElementById("leaveNote").value = "";
           calMarksChanged();
-          calSetMsg("Yıllık izin eklendi; izin günlerinde rakam turuncu görünür. Mesai hesabı değişmez.", true);
+          calSetMsg("Yıllık izin eklendi; izin günleri açık turuncu olur, yazı hücrenin ortasında görünür. Mesai hesabı değişmez.", true);
         }
         document.getElementById("leaveAddBtn").addEventListener("click", addLeave);
         function addBirthday() {
@@ -12624,6 +12760,11 @@
           calSetMsg(name + " doğum günü eklendi; o gün rakam pembe görünür.", true);
         }
         document.getElementById("bdayAddBtn").addEventListener("click", addBirthday);
+        document.querySelectorAll("#workedPatterns [data-worked-pattern]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            applyWorkedPattern(btn.getAttribute("data-worked-pattern"));
+          });
+        });
         document.querySelectorAll("#workedColors [data-worked-color]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             setWorkedColor(btn.getAttribute("data-worked-color"), true);
