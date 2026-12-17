@@ -2259,6 +2259,28 @@
       .mic-btn:active { filter: brightness(.93); }
       .mic-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .mic-btn[hidden] { display: none !important; }
+      /* Kırmızı X kapat simgesi: Kaydet düğmesinin hemen üst
+         tarafında, Kaydet'in üst kenarına yakın ve sağa
+         hizalı durur (sağ kenarı Kaydet'in sağ kenarıyla aynı
+         hizadadır); ekranın başka köşesinde değildir.
+         Kaydet'e yanlışlıkla basılmayacak kadar ayrıdır
+         (altında belirgin boşluk vardır) ama Kaydet'in
+         üstünde olduğu bellidir; mikrofonla çakışmaz, alt
+         çubuk düzenini değiştirmez. Dokununca Görev Ekle
+         sayfası kayıt yapılmadan kapanır */
+      .wizard-close-x {
+        position: absolute; bottom: 0; right: 0; z-index: 3;
+        width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0; cursor: pointer;
+        border: 2px solid #c62828; border-radius: 12px;
+        background: var(--card); color: #c62828;
+        box-shadow: 0 2px 8px rgba(198, 40, 40, .22);
+        -webkit-tap-highlight-color: transparent;
+      }
+      .wizard-close-x svg { display: block; }
+      .wizard-close-x:active { background: #ffebee; }
+      .wizard-close-x:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
       /* Dinlerken kırmızı ve halkası atan düğme: "Dinliyorum…"
          durumu bir bakışta anlaşılır */
       .mic-btn.listening { background: #c62828; border-color: #8e1414; color: #ffffff; }
@@ -3172,6 +3194,40 @@
       .row-actions .icon-btn.confirming { width: auto; padding: 0 8px; }
       .row-actions .entered-edit { background: var(--primary-soft); border: 1.5px solid var(--line); color: var(--primary-dark); }
       .row-actions .entered-del { background: transparent; border: 1.5px solid var(--danger); color: var(--danger); }
+      /* WhatsApp simgesinin sol yanında küçük yazı: "Yerine birini
+         Bul / Değiştir". Yazı ve simge tek düğmedir; yazıya
+         dokununca da aynı görev paylaşımı açılır. Düğme İŞLEM
+         sütunundan geniştir, sağa hizalanır ve yazı sütunun
+         solundaki boş alana taşar; satır düzeni ve sütun
+         genişlikleri değişmez, taşma olmaz. Simge kutusu eski
+         boyutunda (masaüstünde 3.25rem, telefonda 48px) ve
+         köşedeki paylaş rozeti aynen korunur. */
+      table.entered .row-actions { justify-content: flex-end; }
+      .row-actions .share-duty.entered-share {
+        position: relative; z-index: 2;
+        background: transparent; border: none; padding: 0;
+        min-height: 48px; gap: 6px; white-space: normal;
+      }
+      .share-duty-label {
+        font-size: .72rem; line-height: 1.25; font-weight: 700;
+        color: #0b7a0a; text-align: right;
+      }
+      .share-duty-icon {
+        position: relative; flex: 0 0 auto;
+        width: 3.25rem; height: 3.25rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: #ffffff; color: #12a50f;
+        border: 2px solid #63c95e; border-radius: 13px;
+      }
+      .row-actions .share-duty.entered-share:active { background: transparent; }
+      .row-actions .share-duty.entered-share:active .share-duty-icon { background: #e8f7e6; }
+      @media (prefers-color-scheme: dark) {
+        .share-duty-label { color: #57d977; }
+      }
+      @media (max-width: 560px) {
+        .share-duty-label { font-size: 11.5px; }
+        .share-duty-icon { width: 48px; height: 48px; border-radius: 12px; }
+      }
       .cal-day .tag { cursor: pointer; }
       input[readonly] { background: var(--primary-soft); color: var(--ink-soft); }
 
@@ -3779,7 +3835,7 @@
         <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25,00 Mesai saatini, çalışılan ve kalan saatini anında gör. %25,00 Mesaiyi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
-            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: hangi görev düğmesine dokunursan o görevin özeti açılır; saatler tekrarlanan düzenden, yoksa en son kullanılan saatlerden, yoksa bilinen varsayılan saatlerden alınır ve kartın altında görünür. Tarih veya saati değiştirmek istersen özetteki Düzenle düğmesine dokunup değişiklikten sonra Kaydet'e basarsın; değiştirmezsen Kaydet görevi hazır saatlerle ekler. Saati bilinmeyen özel görevde dokununca tarih ve saat adımı açılır. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen mikrofonu basılı tutup görevi kendi cümlenle söyleyebilirsin; gün, saatler ve görev adı cümleden çıkarılır, özet açılır; Kaydet'e basarsın ya da “kaydet” dersin. Bir alan eksikse kırmızı işaretlenir; tekrar söyleyebilir ya da alana dokunabilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
+            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: seçimde ve görev adı yazarken açılan öneri penceresinde yalnızca seçili ayda kayıtlı görevler görünür, o ayda kayıtlı olmayan görev görünmez; elle yeni görev adı yazmak serbesttir, kaydedince o ayda kayıtlı olacağından önerilerde de görünür; hangi görev düğmesine dokunursan o görevin özeti açılır, hazır saatler bu aydaki en son kayıttan alınır ve kartın altında görünür. Bu ayda kayıtlı görev yoksa Yeni görev yaz veya sesle söyle. Kaydet'in hemen üst tarafındaki, sağa hizalı kırmızı X sayfayı kayıt yapılmadan kapatır. Görev başarıyla kaydedilince sesli “Görev Kaydedildi.” onayı verilir. Tarih veya saati değiştirmek istersen özetteki Düzenle düğmesine dokunup değişiklikten sonra Kaydet'e basarsın; değiştirmezsen Kaydet görevi hazır saatlerle ekler. Saati bilinmeyen özel görevde dokununca tarih ve saat adımı açılır. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen mikrofonu basılı tutup görevi kendi cümlenle söyleyebilirsin; gün, saatler ve görev adı cümleden çıkarılır, özet açılır; Kaydet'e basarsın ya da “kaydet” dersin. Bir alan eksikse kırmızı işaretlenir; tekrar söyleyebilir ya da alana dokunabilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
             <li><strong>Maç görevleri sabittir:</strong> hafta içi 3 saat, hafta sonu 4,5 saat; maçın başlangıç saati girilir, bitiş saati sabit süre eklenerek kendiliğinden hesaplanır. Gündüz Maçı / Gece Maçı başlangıç saatinden önerilir, istenirse değiştirilir. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
@@ -4195,7 +4251,7 @@
               <label for="dutyTitle">Görevin Adı</label>
               <div class="title-wrap">
                 <input type="text" id="dutyTitle" placeholder="Görevin adını yaz" autocomplete="off" enterkeyhint="next" role="combobox" aria-expanded="false" aria-controls="titleDropdown" aria-autocomplete="list" />
-                <div class="title-dropdown" id="titleDropdown" role="listbox" aria-label="Önceden gittiğin görevler" hidden></div>
+                <div class="title-dropdown" id="titleDropdown" role="listbox" aria-label="Bu ayda kayıtlı görevler" hidden></div>
               </div>
             </div>
             <div class="match-note" id="matchNote" hidden>
@@ -4205,7 +4261,7 @@
               </div>
             </div>
             <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Görev seçimi; yukarı-aşağı kaydır, dokunduğun görevin özeti açılır"></div></div>
-            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Henüz görevin yok; ilk görevini yukarıdaki Yeni görev yaz düğmesiyle yaz. Sonraki sefer düğme olarak burada çıkar.</p>
+            <p class="wizard-hint" id="dutyChipsEmpty" hidden>Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle söyle.</p>
           </div>
 
           <div class="wizard-pane" id="wizardStep2" hidden>
@@ -4302,6 +4358,7 @@
             </div>
             <div class="mic-row">
               <button class="mic-btn" id="voiceBtn" type="button" aria-label="Basılı tut, konuş" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="mic-hint">Basılı tut, konuş</span></button>
+              <button class="wizard-close-x" id="wizardCloseBtn" type="button" aria-label="Kapat" title="Kapat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
             </div>
             <div class="wizard-nav">
               <button class="btn secondary" id="wizardBackBtn" type="button" hidden>Geri</button>
@@ -10319,7 +10376,7 @@
         if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + dutyTimeSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + (netSalaryHidden() ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
         wizardProfilesCache = null;
         updateAnalysis(ym, monthDuties, earnings, worked, target, remaining);
-        if (sigChanged("suggest", state.duties.map(function (d) { return d.title; }).join(";"))) renderSuggestions();
+        if (sigChanged("suggest", ym.y + "-" + ym.m + "#" + state.duties.map(function (d) { return d.date + "|" + d.title; }).join(";"))) renderSuggestions();
         scheduleSave("duties");
         updateBackupInfo();
       }
@@ -11326,17 +11383,21 @@
             (d.selected ? "✓" : "") + "</button></td>";
           /* Görevi Paylaş: mavi tiki olmayan her görevde (ileri
              tarihli, ileri saatli ve "Bitiş bekleniyor"
-             durumundakiler dahil) büyük WhatsApp simgesi ve
-             köşesinde paylaş işaretli rozet görünür, yazı yoktur;
-             görev mavi tiklenince simge kaybolur.
+             durumundakiler dahil) büyük WhatsApp simgesi,
+             köşesinde paylaş işaretli rozet ve simgenin sol
+             yanında küçük "Yerine birini Bul / Değiştir" yazısı
+             görünür; yazı ve simge tek düğmedir, ikisine de
+             dokununca aynı paylaşım açılır. Görev mavi
+             tiklenince yazı ve simge birlikte kaybolur.
              Düzenle kalem, sil kırmızı çarpı simgesidir. */
           var shareable = !d.selected;
           var actions = "<td><div class='row-actions'>" +
             (shareable
-              ? "<button type='button' class='share-duty icon-only entered-share' data-id='" + d.id +
+              ? "<button type='button' class='share-duty entered-share' data-id='" + d.id +
                 "' title='Görevi Paylaş' aria-label='" + esc(d.title) + " görevini WhatsApp grubunda paylaş'>" +
-                waIconSvg(31) +
-                "<span class='share-badge' aria-hidden='true'>" + shareIconSvg(11) + "</span></button>"
+                "<span class='share-duty-label'>Yerine birini<br>Bul / Değiştir</span>" +
+                "<span class='share-duty-icon'>" + waIconSvg(31) +
+                "<span class='share-badge' aria-hidden='true'>" + shareIconSvg(11) + "</span></span></button>"
               : "") +
             "<button type='button' class='icon-btn entered-edit' data-id='" + d.id +
             "' title='Düzenle' aria-label='" + esc(d.title) + " görevini düzenle'>" + pencilIconSvg(22) + "</button>" +
@@ -11747,9 +11808,17 @@
           "Yüzde değişim ay başından ay sonuna (bugüne) orandır; döviz artışı kırmızı, düşüşü yeşil gösterilir, çünkü döviz yükselince maaşının döviz karşılığı azalır.</p>";
       }
 
+      /* Görev adı açılır penceresi önerileri yalnızca seçili
+         ayın takviminde / kayıtlı görev listesinde olan
+         görevlerdir (Görev Ekle seçimindeki aynı küme, aynı
+         görev tek kez). Başka aylarda kayıtlı görevler ve
+         hazır/varsayılan adlar öneride çıkmaz; elle yeni ad
+         yazmak serbesttir, kaydedilince o ayda kayıtlı
+         olacağından önerilerde de görünür. Ay değişince
+         öneri kümesi o ayın kayıtlarına göre değişir. */
       function renderSuggestions() {
         var map = {}, order = [];
-        state.duties.forEach(function (d) {
+        dutiesInMonth(monthOf()).forEach(function (d) {
           var k = norm(d.title).trim();
           if (!k) return;
           if (!map[k]) { map[k] = { title: d.title, count: 0, last: "" }; order.push(k); }
@@ -12080,14 +12149,18 @@
         wizardSync();
       }
 
-      /* Görevin adı açılır listesi: önceden gidilen görevler,
-         en sık gidilenden başlayarak. Yazıldıkça süzülür. */
+      /* Görevin adı açılır listesi: yalnızca seçili ayda
+         kayıtlı görevler, bu ayda en sık gidilenden
+         başlayarak. Yazıldıkça süzülür; her açılışta küme
+         o ayın kayıtlarından tazelenir (ay değişimi, yeni
+         kayıt ve düzenleme ekranında da aynı kural). */
       function hideTitleDropdown() {
         var box = document.getElementById("titleDropdown");
         if (box) box.hidden = true;
         document.getElementById("dutyTitle").setAttribute("aria-expanded", "false");
       }
       function showTitleDropdown() {
+        renderSuggestions();
         var box = document.getElementById("titleDropdown");
         var titleEl = document.getElementById("dutyTitle");
         var filter = norm(titleEl.value.trim());
@@ -12350,6 +12423,9 @@
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
+      /* Kaydet'in üstündeki kırmızı X de sayfayı kayıt
+         yapılmadan kapatır; kayıtlı görevler etkilenmez */
+      document.getElementById("wizardCloseBtn").addEventListener("click", closeTemplateSheet);
       /* Yukarıda Tamam düğmesi yoktur; kapatma X ile, kayıt
          alt çubuktaki Kaydet ile yapılır */
       document.getElementById("templateSheet").addEventListener("click", function (ev) {
@@ -13282,6 +13358,7 @@
         var displayTitle = dutyDisplayTitle(title, savePeriod);
         var wasEditing = editingId !== null;
         var addedIds = [];
+        var dutySaved = false;
         if (wasEditing) {
           var target = null;
           state.duties.forEach(function (x) { if (x.id === editingId) target = x; });
@@ -13294,11 +13371,13 @@
                tiki kalkar; bitişi geçip kullanıcı tikleyince
                yeniden aylık toplama katılır */
             if (!isDutyCompleted(target)) target.selected = false;
+            dutySaved = true;
           }
           cancelEdit();
         } else {
           addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay);
           addedIds.push(state.duties[state.duties.length - 1].id);
+          dutySaved = true;
           clearDutyForm();
         }
         /* Kaydedilen görevin ayına geç */
@@ -13319,23 +13398,31 @@
         } else hideUndo();
         refreshHoursField();
         wizardAfterSubmit();
+        /* Sesli onay yalnızca kayıt gerçekten yapıldıysa ve
+           bir kez çalınır; "Eklendi" kartı çoktan görünür,
+           onay kartı engellemez */
+        if (dutySaved) speakDutySaved();
         return true;
       }
       document.getElementById("addDutyBtn").addEventListener("click", wizardPrimaryAction);
 
       /* ---------- Adım adım görev ekleme ----------
-         1) Görevi seç: önceden eklenen görevler sıklığa göre,
-         en fazla 3'ü görünen tekerlekte çıkar; karta dokununca
-         görev hemen eklenmez, hazır tarih ve saatlerle özet
-         açılır. Saatler tekrarlanan düzenden,
-         yoksa en son kullanılan saatlerden, yoksa bilinen
-         varsayılan saatlerden alınır; saati bilinmeyen özel
-         görevde dokununca tarih ve saat adımı açılır. Özette
-         Düzenle tarih ve saat adımını açar; Kaydet görevi
-         ekler, ekran kapanır ve "Eklendi" kartı çıkar. Hiç
-         dokunmadan İleri'ye basılırsa ortadaki görev özet
-         adımında kontrol edilerek eklenir. Klavye açılmaz.
-         Sabit ödemeli görevde son tutar kullanılır. "Yeni
+         1) Görevi seç: yalnızca seçili ayın listesinde/
+         takviminde kayıtlı görevler, bu aydaki sıklığa göre,
+         en fazla 3'ü görünen tekerlekte çıkar; o ayda kayıtlı
+         olmayan görev görünmez, aynı görev tek kez çıkar.
+         Karta dokununca görev hemen eklenmez, hazır tarih ve
+         bu aydaki en son kayıttan alınan saatlerle özet
+         açılır; en son kayıtta saat yoksa tarih ve saat adımı
+         açılır. Bu ayda hiç kayıt yoksa seçim boş kalır,
+         "Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle
+         söyle." yazar. Özette Düzenle tarih ve saat adımını
+         açar; Kaydet görevi ekler, ekran kapanır ve "Eklendi"
+         kartı çıkar. Kaydet'in üstündeki kırmızı X sayfayı
+         kayıt yapılmadan kapatır. Hiç dokunmadan İleri'ye
+         basılırsa ortadaki görev özet adımında kontrol
+         edilerek eklenir. Klavye açılmaz. Sabit ödemeli
+         görevde bu aydaki son tutar kullanılır. "Yeni
          görev yaz" seçilirse klavye yalnızca
          o zaman açılır ve normal adım akışı izlenir.
          2) Tarih ve saatler: tarih hazır gelir; bitiş tarihi
@@ -13353,6 +13440,9 @@
       var wizardConfirmedSig = "";
       var wizardNewDutyOpen = false;
       var wizardProfilesCache = null;
+      /* Görev Ekle seçimi yalnızca seçili ayın kayıtlarından
+         çıkar; sesle tahmin tüm kayıtlardan çalışmaya devam eder */
+      var wizardMonthProfilesCache = null;
       /* Sesle kısa yol durumu: hangi alanların cümlede
          açıkça söylendiği (bitiş tarihi çıkarımı için) */
       var voiceSeqActive = false;
@@ -13612,16 +13702,19 @@
          süre (ortanca) yalnızca süre uyarısı içindir, saat
          doldurmaz. Son sabit ödeme ayrıca saklanır. Yalnızca
          kullanıcının kendi eklediği görevlerden çıkar; hazır
-         görev adı yoktur. */
-      function dutyProfiles() {
+         görev adı yoktur. Kaynak verilmezse tüm kayıtlar
+         kullanılır (sesle tahmin gibi); Görev Ekle seçimi için
+         yalnızca seçili ayın kayıtları verilir, o ayda kayıtlı
+         olmayan görev seçimde görünmez. */
+      function dutyProfiles(sourceDuties) {
         var map = {}, order = [];
-        state.duties.forEach(function (d) {
+        (sourceDuties || state.duties).forEach(function (d) {
           var k = norm(d.title).trim();
           if (!k) return;
           if (!map[k]) {
             map[k] = { key: k, title: d.title, count: 0, last: "",
               patterns: {}, startPatterns: {}, hoursList: [],
-              lastTimes: null,
+              lastTimes: null, lastRecord: null,
               fixedPay: null, fixedPayDate: "", fixedPayId: 0 };
             order.push(k);
           }
@@ -13630,6 +13723,14 @@
           if (d.date >= p.last) { p.last = d.date; p.title = d.title; }
           var off = dutyEndOffset(d);
           var per = matchPeriodOf(d);
+          /* En son kayıt: seçimden hazır saatler bu kayıttan
+             alınır (aynı günde en son eklenen) */
+          if (!p.lastRecord || d.date > p.lastRecord.date ||
+              (d.date === p.lastRecord.date && (d.id || 0) >= p.lastRecord.id)) {
+            p.lastRecord = { date: d.date, id: d.id || 0,
+              start: d.start || "", end: d.end || "", offset: off,
+              period: per || "" };
+          }
           /* En son kullanılan saatler: dokununca eklemede
              tekrarlanan düzen yoksa bunlar kullanılır. Maçta
              başlangıç saati yeterlidir; diğer görevlerde
@@ -13751,8 +13852,31 @@
         }
         return null;
       }
-      /* Dokununca özet açılır; saatler şu sırayla
-         bulunur: 1) aynı görev aynı saatlerle en az iki kez
+      /* Seçili ayın (liste/takvimde gösterilen ayın) görev
+         profilleri: aynı görev tek kez görünür, sıralama bu
+         aydaki kullanım sıklığına ve son kayda göredir. Ay
+         değişince seçim o ayın kayıtlarına göre değişir */
+      function dutyProfilesForSelectedMonth() {
+        var list = dutyProfiles(dutiesInMonth(monthOf()));
+        list.forEach(function (p) { p.monthScoped = true; });
+        wizardMonthProfilesCache = list;
+        return list;
+      }
+      function monthProfileForTitle(title) {
+        var k = norm(title || "").trim();
+        if (!k) return null;
+        var list = dutyProfilesForSelectedMonth();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].key === k) return list[i];
+        }
+        return null;
+      }
+      /* Dokununca özet açılır. Seçim kartında (seçili ay
+         profili) hazır saatler o görev için bu aydaki en son
+         kayıttan alınır; en son kayıtta saat yoksa saatler
+         boş kalır, kullanıcı kendisi seçer. Diğer yollarda
+         (sesle seçim gibi) saatler şu sırayla bulunur:
+         1) aynı görev aynı saatlerle en az iki kez
          tekrarlanmışsa o düzen, 2) görev daha önce en az bir
          kez eklenmişse en son kullanılan saatleri, 3) bilinen
          görevin varsayılan saatleri. Hiçbiri yoksa (saati
@@ -13760,6 +13884,13 @@
          adımı açılır */
       function resolvedTapTimes(p, date) {
         if (!p) return null;
+        if (p.monthScoped) {
+          if (p.lastRecord && p.lastRecord.start) {
+            return { start: p.lastRecord.start, end: p.lastRecord.end,
+              offset: p.lastRecord.offset };
+          }
+          return null;
+        }
         if (p.hasPattern && p.start) {
           return { start: p.start, end: p.end, offset: p.offset };
         }
@@ -13810,18 +13941,18 @@
       }
       /* Seçilen görev, bugünün tarihiyle (takvimden boş güne
          dokunulduysa ya da tarih adımında gün seçildiyse o
-         günle) hazırlanır. Saatler resolvedTapTimes sırasıyla
-         dolar: tekrarlanan düzen, yoksa en son kullanılan
-         saatler, yoksa bilinen görevin varsayılan saatleri.
-         Karta dokunulursa da İleri ile seçilirse de özet
-         adımı açılır; kullanıcı isterse Düzenle ile
-         tarih/saati değiştirip sonra Kaydet'e basar, isterse
-         hazır saatlerle Kaydet'e basar. Saati bilinmeyen özel
-         görevde saatler dolmaz, tarih ve saat adımı açılır.
-         Maçta Gündüz/Gece başlangıç saatinden önerilir.
-         Seçim/İhraç gibi sabit ödemeli görevde ödeme alanı
-         son tutarla dolar. İleri tarihli görev, eklenirken
-         mavi tik kuralına uyar. */
+         günle) hazırlanır. Seçim kartında hazır saatler bu
+         aydaki en son kayıttan dolar; sesle seçimde
+         resolvedTapTimes sırası geçerlidir. Karta dokunulursa
+         da İleri ile seçilirse de özet adımı açılır; kullanıcı
+         isterse Düzenle ile tarih/saati değiştirip sonra
+         Kaydet'e basar, isterse hazır saatlerle Kaydet'e
+         basar. En son kayıtta saat yoksa saatler dolmaz, tarih
+         ve saat adımı açılır. Maçta Gündüz/Gece bu aydaki en
+         son Maç kaydından gelir. Seçim/İhraç gibi sabit
+         ödemeli görevde ödeme alanı bu aydaki son tutarla
+         dolar. İleri tarihli görev, eklenirken mavi tik
+         kuralına uyar. */
       function selectedDutyTargetDate() {
         return document.getElementById("dutyDate").value || dateOffsetStr(0);
       }
@@ -13832,12 +13963,14 @@
         var dateEl = document.getElementById("dutyDate");
         dateEl.value = target;
         /* Önceki seçimden saat/ödeme taşınmaz: form hedef tarih
-           korunarak temizlenir, sonra tekrarlanan düzenin
-           saatleri ve (sabit ödemeliyse) son ödeme tutarı
-           dolar; düzen yoksa en son kullanılan saatler, o da
-           yoksa bilinen görevin varsayılan saatleri dolar */
+           korunarak temizlenir. Seçim kartından gelindiyse
+           hazır saatler ve (sabit ödemeliyse) ödeme tutarı bu
+           aydaki en son kayıttan dolar; sesle seçimde
+           tekrarlanan düzen, yoksa en son kullanılan saatler,
+           o da yoksa bilinen görevin varsayılan saatleri dolar */
         clearDutyForm();
-        applyDutyProfile(profile.title);
+        applyDutyProfile(profile.title,
+          profile.monthScoped ? profile : null);
         var start = document.getElementById("dutyStart").value;
         var end = document.getElementById("dutyEnd").value;
         var endDateEl = document.getElementById("dutyEndDate");
@@ -13860,7 +13993,12 @@
         }
         if (isMatchDuty(profile.title)) {
           var nt = norm(profile.title);
-          if (start && nt.indexOf("gunduz") === -1 && nt.indexOf("gece") === -1) {
+          if (profile.monthScoped && profile.lastRecord &&
+              profile.lastRecord.period &&
+              nt.indexOf("gunduz") === -1 && nt.indexOf("gece") === -1) {
+            /* Gündüz/Gece bu aydaki en son Maç kaydından gelir */
+            formMatchPeriod = profile.lastRecord.period;
+          } else if (start && nt.indexOf("gunduz") === -1 && nt.indexOf("gece") === -1) {
             formMatchPeriod = suggestMatchPeriod(start);
           }
           wizardEndLater = false;
@@ -13999,7 +14137,8 @@
       }
       function dutyWheelCenterProfile() {
         dutyWheelUpdate();
-        return dutyWheelCenterTitle ? profileForTitle(dutyWheelCenterTitle) : null;
+        return dutyWheelCenterTitle
+          ? monthProfileForTitle(dutyWheelCenterTitle) : null;
       }
       (function wireDutyWheel() {
         var box = document.getElementById("dutyChips");
@@ -14016,15 +14155,22 @@
         var box = document.getElementById("dutyChips");
         var empty = document.getElementById("dutyChipsEmpty");
         if (!box) return;
-        /* Çipler kullanım sıklığına göre sıralıdır: en çok gidilen
-           en başta, eşitlikte son kullanılan önce (dutyProfiles).
-           "Yeni görev yaz" düğmesi listenin üstünde, her zaman görünür durur. */
+        /* Çipler yalnızca seçili ayın listesinde/takviminde
+           kayıtlı görevlerdir; o ayda kayıtlı olmayan görev
+           görünmez, aynı görev tek kez çıkar. Sıralama bu
+           aydaki kullanım sıklığına göre: en çok gidilen en
+           başta, eşitlikte son kayıt önce. Bu ayda hiç kayıt
+           yoksa seçim boş kalır ve kısa yazı çıkar; "Yeni
+           görev yaz" ve mikrofon çalışmaya devam eder, yeni
+           görev kaydedilince seçimde görünür olur. Sesle
+           tahmin için tüm kayıtların profilleri ayrıca tazelenir. */
         wizardProfilesCache = dutyProfiles();
+        var monthProfiles = dutyProfilesForSelectedMonth();
         box.innerHTML = "";
-        if (empty) empty.hidden = wizardProfilesCache.length > 0;
+        if (empty) empty.hidden = monthProfiles.length > 0;
         var wheelWrap = document.getElementById("dutyWheelWrap");
-        if (wheelWrap) wheelWrap.hidden = wizardProfilesCache.length === 0;
-        wizardProfilesCache.slice(0, 24).forEach(function (p) {
+        if (wheelWrap) wheelWrap.hidden = monthProfiles.length === 0;
+        monthProfiles.slice(0, 24).forEach(function (p) {
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "duty-chip";
@@ -14038,7 +14184,7 @@
           btn.setAttribute("aria-label", p.title + (tapReady
             ? " görevine dokunursan " +
               profileSubText(p) + " ile özeti açılır; istersen Düzenle ile tarih ve saati değiştirip sonra Kaydet'e basarsın" +
-              (isFixedChip ? ", son ödeme tutarı kullanılır" : "")
+              (isFixedChip ? ", bu aydaki son ödeme tutarı kullanılır" : "")
             : " görevine dokunursan tarih ve saat adımına gidersin, saatleri kendin seçersin"));
           btn.title = tapReady
             ? "Dokun: özeti aç"
@@ -14050,9 +14196,8 @@
           btn.appendChild(t); btn.appendChild(sub);
           btn.addEventListener("click", function () {
             /* Karta dokununca görev hemen eklenmez; önce özet
-               açılır: saatler tekrarlanan düzenden, yoksa en
-               son kullanılan saatlerden, yoksa bilinen
-               varsayılan saatlerden alınır. Kullanıcı isterse
+               açılır: hazır saatler bu aydaki en son kayıttan
+               alınır. Kullanıcı isterse
                özetteki Düzenle ile tarih/saati değiştirir,
                sonra Kaydet'e basar; Kaydet ekranı kapatır,
                "Eklendi" kartı (Geri al/Tamam) çıkar. Saati
@@ -14096,11 +14241,14 @@
           else { box.scrollTop = 0; dutyWheelUpdate(); }
         });
       }
-      /* Seçilen görev forma işlenirken yalnızca tekrarlanan
-         düzenin saatleri dolar; düzen yoksa saat alanlarına
-         dokunulmaz. Forma işlenen görev tekerlekte açık mavi
-         (seçili) görünür; bekleyen dokunma seçimi kalmaz */
-      function applyDutyProfile(title) {
+      /* Seçilen görev forma işlenirken, seçim kartından
+         gelindiyse (ay profili verildiyse) hazır saatler bu
+         aydaki en son kayıttan dolar; diğer yollarda yalnızca
+         tekrarlanan düzenin saatleri dolar, düzen yoksa saat
+         alanlarına dokunulmaz. Forma işlenen görev tekerlekte
+         açık mavi (seçili) görünür; bekleyen dokunma seçimi
+         kalmaz */
+      function applyDutyProfile(title, profileOverride) {
         dutyWheelSelectedTitle = title;
         dutyWheelPending = false;
         wizardNewDutyOpen = false;
@@ -14108,26 +14256,41 @@
         var titleEl = document.getElementById("dutyTitle");
         titleEl.value = title;
         titleEl.classList.remove("invalid");
-        var p = profileForTitle(title);
+        var p = profileOverride || profileForTitle(title);
+        var monthScoped = !!(profileOverride && profileOverride.monthScoped);
         if (isMatchDuty(title)) {
-          /* Aynı başlangıç saati en az iki kez tekrarlanmışsa
-             o saat dolar; bitiş sabit süreyle kendiliğinden
-             hesaplanır (refreshHoursField) */
-          if (p && p.start) document.getElementById("dutyStart").value = p.start;
-          if (p && p.period) formMatchPeriod = p.period;
-          else if (p && p.start) formMatchPeriod = suggestMatchPeriod(p.start);
+          /* Seçim kartında başlangıç ve Gündüz/Gece bu aydaki
+             en son Maç kaydından gelir; diğer yollarda aynı
+             başlangıç saati en az iki kez tekrarlanmışsa o saat
+             dolar. Bitiş sabit süreyle kendiliğinden hesaplanır
+             (refreshHoursField) */
+          var matchStart = monthScoped
+            ? (p && p.lastRecord ? p.lastRecord.start : "")
+            : (p ? p.start : "");
+          var matchPeriod = monthScoped
+            ? (p && p.lastRecord ? p.lastRecord.period : "")
+            : (p ? p.period : "");
+          if (matchStart) document.getElementById("dutyStart").value = matchStart;
+          if (matchPeriod) formMatchPeriod = matchPeriod;
+          else if (matchStart) formMatchPeriod = suggestMatchPeriod(matchStart);
           var nt = norm(title);
           if (nt.indexOf("gunduz") !== -1) formMatchPeriod = "gunduz";
           else if (nt.indexOf("gece") !== -1) formMatchPeriod = "gece";
         } else if (p) {
-          if (p.start) document.getElementById("dutyStart").value = p.start;
-          if (p.end) {
-            document.getElementById("dutyEnd").value = p.end;
+          var readyStart = monthScoped
+            ? (p.lastRecord ? p.lastRecord.start : "") : p.start;
+          var readyEnd = monthScoped
+            ? (p.lastRecord ? p.lastRecord.end : "") : p.end;
+          var readyOffset = monthScoped
+            ? (p.lastRecord ? p.lastRecord.offset : 0) : p.offset;
+          if (readyStart) document.getElementById("dutyStart").value = readyStart;
+          if (readyEnd) {
+            document.getElementById("dutyEnd").value = readyEnd;
             voiceEndExplicit = false;
             wizardEndLater = false;
             formPreservedHours = null;
             if (dateEl.value) {
-              document.getElementById("dutyEndDate").value = addDaysStr(dateEl.value, p.offset);
+              document.getElementById("dutyEndDate").value = addDaysStr(dateEl.value, readyOffset);
             }
           }
           if (dutyKind(title) === "fixed" && p.fixedPay !== null && editingId === null) {
@@ -14536,11 +14699,17 @@
          düzenlemeleri silmeden ilerler */
       function dutyWheelConsumeSelection() {
         if (!dutyWheelPending || !dutyWheelSelectedTitle) return false;
-        var profile = profileForTitle(dutyWheelSelectedTitle);
+        /* Seçim kartındaki görev bu ayın kaydından hazırlanır;
+           sesle söylenen görev bu ayda kayıtlı değilse de
+           seçilebilsin diye tüm kayıtlara bakılır (görev yeri
+           herhangi bir kelime olabilir) */
+        var profile = monthProfileForTitle(dutyWheelSelectedTitle) ||
+          profileForTitle(dutyWheelSelectedTitle);
         dutyWheelPending = false;
         if (!profile) return false;
         if (editingId !== null) {
-          applyDutyProfile(profile.title);
+          applyDutyProfile(profile.title,
+            profile.monthScoped ? profile : null);
           wizardGoStep(2);
           return true;
         }
@@ -14781,7 +14950,7 @@
       }
       /* ---------- Erkek spiker sesi (tüm sesli okumalar) ----------
          Robot yorumları, detaylı analiz, "Bunu mu söylemek
-         istediniz?" sorusu ve "Göreviniz kaydedildi" bildirimi
+         istediniz?" sorusu ve "Görev Kaydedildi." onayı
          aynı sesle okunur: doğal, tok, diksiyonu düzgün erkek
          haber spikeri. Cihazda Türkçe erkek sesi varsa o seçilir
          (örn. Cem, Ahmet); yoksa en doğal/en tok Türkçe ses
@@ -14891,6 +15060,38 @@
         utter.pitch = Math.max(0.8, Math.min(1.05, pitch));
         utter.volume = 1;
         return utter;
+      }
+      /* Görev başarıyla kaydedilince sesli onay: Türkçe sesle
+         tam olarak "Görev Kaydedildi." denir; diğer sesli
+         okumalar gibi sabit 1,25 hızındadır. Yalnızca kayıt
+         gerçekten yapıldığında çağrılır (Kaydet düğmesiyle de
+         sesli "kaydet" ile de aynı yoldan geçer); eksik alan
+         varken ya da kayıt yapılamazsa söylenmez. "Eklendi"
+         kartını engellemez, kart yine görünür. Seslendirme
+         kullanılamayan cihazda sessizce geçilir; kayıt ve kart
+         yine olur, hata çıkmaz. */
+      function speakDutySaved() {
+        try {
+          if (!("speechSynthesis" in window) ||
+              !window.SpeechSynthesisUtterance) return;
+          var synth = window.speechSynthesis;
+          if (!synth || typeof synth.speak !== "function") return;
+          /* Robot okuması sürüyorsa onay beklemeden duyulsun */
+          if (typeof stopRobotVoice === "function" && robotVoiceState) {
+            stopRobotVoice(true);
+          } else if (typeof synth.cancel === "function" &&
+              (synth.speaking || synth.pending)) {
+            synth.cancel();
+          }
+          var utter = new window.SpeechSynthesisUtterance(
+            "Görev Kaydedildi.");
+          applyAnnouncerVoice(utter, {});
+          utter.onerror = function () { /* ses çıkmasa da kayıt geçerli */ };
+          if (synth.paused && typeof synth.resume === "function") {
+            synth.resume();
+          }
+          synth.speak(utter);
+        } catch (e) { /* seslendirme yoksa kayıt ve kart etkilenmez */ }
       }
       /* ---------- Robot analizlerinde sesli okuma ----------
          Döviz robotu, kalan saat önerisi, yapay zekâ özeti ve
@@ -15863,7 +16064,8 @@
             girilecek: 1, yazilacak: 1, baslayip: 1,
             baslasin: 1, baslayacak: 1, basliyor: 1,
             baslama: 1, bitsin: 1, biter: 1, bitip: 1,
-            bitecek: 1, bitiyor: 1, bitme: 1, var: 1,
+            bitecek: 1, bitiyor: 1, bitme: 1, biten: 1,
+            baslayan: 1, var: 1,
             gidiyorum: 1, gidecegim: 1, gidilecek: 1,
             gidecek: 1, olacak: 1, yapacagim: 1,
             calisacagim: 1, calisiyorum: 1, basliyorum: 1,
@@ -15936,12 +16138,28 @@
               drop[i] = true;
             }
             if (tok === "aksam" && prev === "aksam") drop[i] = true;
+            /* Tarih sözü tüketildikten sonra başta kalan
+               "akşam/sabah" günün bölümüdür, görev adı değildir:
+               "Cuma akşamı Pile beşten..." -> "Pile" */
+            if ((tok === "aksam" || tok === "sabah") &&
+                prev === "" && next &&
+                voiceNumberTR(next) === null) {
+              drop[i] = true;
+            }
             if (tok === "ogleden" && next === "sonra") {
               drop[i] = true; drop[i + 1] = true;
             }
             if (tok === "sonra" && prev === "ogleden") drop[i] = true;
             if (tok === "gun" &&
                 ["ertesi", "obur", "sonraki"].indexOf(prev) !== -1) {
+              drop[i] = true;
+            }
+            /* "Cuma günü Trafik operasyonu": gün adından sonraki
+               "günü" tarih sözüdür, görev adının parçası değildir */
+            if ((tok === "gunu" || tok === "gununde" ||
+                 tok === "gununden") &&
+                (VOICE_DAYS.indexOf(prev) !== -1 || prev === "" ||
+                 prev === "sonu" || prev === "sonunda")) {
               drop[i] = true;
             }
             if (tok === "bir" && next === "sonraki") drop[i] = true;
@@ -16792,6 +17010,18 @@
               ["kadar", "ye", "ya", "e", "a"].indexOf(trailing) !== -1) {
             role = "end";
           }
+          /* Ek saate bitişikse rol ekten okunur: "sekizden"
+             başlangıç, "dörde" bitiştir. Böylece düzeltmede
+             ("sekizden dörde değil dokuzdan beşe") son söylenen
+             aralık ilk aralığı bütünüyle değiştirir; ilk
+             başlangıç formda kalmaz. */
+          if (!role && core.suffix &&
+              RANGE_OPENERS[core.suffix]) {
+            role = "start"; trailing = core.suffix;
+          } else if (!role && core.suffix &&
+              ["ye", "ya", "e", "a"].indexOf(core.suffix) !== -1) {
+            role = "end";
+          }
           for (var k = from; k < end; k++) consumed[k] = true;
           if (core.guessed) out.guessed = true;
           mentions.push({
@@ -17073,6 +17303,20 @@
         if (out.period === "gunduz" && out.start &&
             !out.startModifier &&
             out.startRawH >= 1 && out.startRawH <= 7) {
+          out.start = pad(out.startRawH + 12) + ":" +
+            out.start.split(":")[1];
+        }
+        /* "Cuma akşamı Pile beşten sabah yedi buçuğa": akşam
+           tarihin niteleyicisidir ama başlangıç saatini de
+           akşam yapar (17.00); bitiş gündüz aralığıysa
+           ("akşamı Pile 8'den 17'ye") dokunulmaz */
+        if (out.start && out.startRawH >= 1 && out.startRawH <= 11 &&
+            !out.startModifier &&
+            (/^\s*aksam\b/.test(restBeforeTimes) ||
+             new RegExp("\\b(" + VOICE_DAYS.join("|") +
+               ") aksam\\b").test(restBeforeTimes)) &&
+            !(out.end && out.endRawH >= 13 &&
+              out.end > pad(out.startRawH) + ":00")) {
           out.start = pad(out.startRawH + 12) + ":" +
             out.start.split(":")[1];
         }
