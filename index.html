@@ -153,10 +153,11 @@
       /* Net maaş + ek mesai kazancı: başlık kartının alt kısmı,
          kompakt durur. İki ana kutu da tam genişlikte ve birebir
          aynı yüksekliktedir; Kaydet düğmesi maaş kutusunun içinde
-         durur, kutunun boyutunu değiştirmez. Uygulama tutarlar
-         gizli başlar; kilit kapalıyken kutuda tutar yerine
-         "✓ Net maaş girildi" yazar, kilit açılınca tutar
-         kutuda da görünür. Kazanç
+         durur, kutunun boyutunu değiştirmez. Ek mesai ücret
+         kutusu kullanıcı kilitlemediyse her zaman açık
+         (tutar görünür) kalır; kilitlenmişse kilitli açılır.
+         Net maaş ayrıdır: göz simgesiyle açılmadan kutuda
+         tutar yerine "✓ Net maaş girildi" yazar. Kazanç
          tutarları dijital yeşil, tek parça yazılır. */
       .salary-box { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
       /* Net maaş başlığı diğer kategoriler gibi açılır kapanırdır:
@@ -865,6 +866,9 @@
          dijital yeşil; sayı bölünmez, tablo telefona tam sığar. */
       table.entered tr.has-earn td { border-bottom: none; padding-bottom: 2px; }
       table.entered tr.earn-row td { background: var(--primary-soft); padding-top: 0; padding-bottom: 8px; }
+      /* Bitişi gelmemiş görevde beklenen kazanç satırı, görevin
+         kendi (beyaz/sade) zemininde durur; mavi tikli sanılmaz */
+      table.entered tr.earn-row.pending-earn-row td { background: var(--pending-bg); }
       table.entered td.earn-cell { text-align: right; }
       /* Para tutarları telefonda taşmaz: yazı ekran genişliğine göre
          kendiliğinden küçülür, sayı tek parça kalır (bölünmez). */
@@ -3798,7 +3802,7 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
-          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan görevde köşesi <strong>paylaş işaretli büyük WhatsApp</strong> simgesi görevi paylaşır.</p>
+          <p class="hint">Göreve tıklayarak seç veya seçimi kaldır. Sadece mavi tikli (seçili) görevler çalışılan saate katılır. Bitişi gelmemiş görevin beklenen kazancı satırında görünür ama aylık toplama katılmaz; saati gelmeden tiklenirse sayfa yenilendiğinde tik düşer, yalnızca bitişi tamamlanmış görevler mavi tikli kalır. <strong>Seçim/İhraç</strong> görevleri mesai hesabına katılmaz, sabit ödemesi ekstra gösterilir; <strong>Denetleme, Huzur Operasyonu ve Alarm</strong> görevleri de mesai hesabına katılmaz. <strong>Kalem</strong> simgesi görevi panelde açar; <strong>kırmızı çarpı</strong> siler. Mavi tiki olmayan görevde köşesi <strong>paylaş işaretli büyük WhatsApp</strong> simgesi görevi paylaşır.</p>
           <div id="enteredRules"></div>
           <div class="entered-total" id="enteredTotalWrap"><span>TOPLAM</span><span class="total-earn" id="enteredTotalEarn" hidden></span><span class="total-value" id="enteredTotal">0 saat</span></div>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="enteredBody" aria-controls="enteredBody">Kapat <span aria-hidden="true">▴</span></button>
@@ -4875,6 +4879,9 @@
         if (!pendingRestore) return;
         maybeAutoSnapshot(true); /* şimdiki hâlin yedeği: vazgeçilirse geri dönülebilir */
         state.duties = pendingRestore.duties;
+        /* Geri yüklemede de yalnızca bitişi tamamlanmış
+           görevler mavi tikli gelir */
+        untickIncompleteDuties(state.duties);
         state.notes = pendingRestore.notes;
         state.nextId = pendingRestore.nextId;
         if (pendingRestore.salaries || pendingRestore.hasCleared ||
@@ -4889,9 +4896,15 @@
           if (pendingRestore.hasCleared) {
             salaryState.cleared = pendingRestore.clearedSalaries || {};
           }
-          /* Geri yüklemede de tutarlar gizli başlar; kilit
-             açılmadan maaş tutarı hiçbir yerde görünmez. */
-          salaryState.hide = true;
+          /* Geri yüklemede ek mesai kilidi yedekteki son
+             durumuyla gelir: kilitlenmemişse açık, kilitlenmişse
+             kilitli. Eski yedekte kilit alanı yoksa bu
+             telefondaki son durum korunur. Net maaş her
+             durumda gizli başlar; yalnızca göz simgesiyle
+             ekran kilidi açılınca görünür. */
+          if (pendingRestore.hasHide) {
+            salaryState.hide = !!pendingRestore.hideSalary;
+          }
           if (pendingRestore.salaryEra) salaryState.era = pendingRestore.salaryEra;
           if (pendingRestore.hasCalibration) {
             salaryState.calibrations = pendingRestore.salaryCalibrations;
@@ -5194,8 +5207,11 @@
 
       /* ---------- İleri tarihli görevler ----------
          Şimdiki zamandan ileri saat/tarihteki görev takvimde gri
-         görünür, mavi tiksiz başlar ve hesaba katılmaz; "Bitiş
-         bekleniyor" yazar. Mavi tik yapılınca hesaba katılır.
+         görünür, mavi tiksiz başlar ve aylık toplama katılmaz;
+         "Bitiş bekleniyor" yazar. Beklenen kazancı görev
+         satırında diğer görevler gibi görünür ama görev
+         tamamlanmadan aylık ödenecek toplama girmez. Bitişi
+         gelmeden tiklenirse sayfa yenilenince tik düşer.
          Mavi tiki olmayan her görevde Görevi Paylaş düğmesi
          görünür (takvimde görünmez); görev mavi tiklenince veya
          silinince düğme de görünmez. */
@@ -5237,6 +5253,37 @@
         var now = Date.now();
         if (dutyEndMs(d) <= now) return false;
         return isFutureDuty(d, now) || !!d.start;
+      }
+      /* Tamamlanmış görev: saati belli ve bitiş tarih/saati
+         geçmiş görev. Saati yazılmamış (bitişi beklenen) görev
+         tamamlanmış sayılmaz. Saati olmayan eski görevde
+         başlangıç kuralına bakılır (günü geçmişse tamamlanmış,
+         ileri günse ya da maçın gündüz/gece vakti gelmemişse
+         tamamlanmamış). Yalnızca tamamlanmış görev mavi tikli
+         kalır: bitişi gelmemiş görev saati gelmeden tiklenirse
+         tik o oturumda durur ama sayfa yenilenince düşer;
+         görevin saati gelince tik kendiliğinden gelmez,
+         kullanıcı tikleyince mavi tik olur ve öyle kalır.
+         Bitişi geçmiş görevde kullanıcı tiki kaldırırsa
+         tiksiz kalır; bu kural yalnızca bitişi gelmemiş
+         görevlerin erken tikini düşürür. */
+      function isDutyCompleted(d, nowMs) {
+        if (!d || typeof d.hours !== "number") return false;
+        var now = typeof nowMs === "number" ? nowMs : Date.now();
+        if (d.start || d.end) return dutyEndMs(d) <= now;
+        return !isFutureDuty(d, now);
+      }
+      /* Bitişi gelmemiş görevlerin mavi tikini düşürür; bir şey
+         değiştiyse true döner (çağıran kaydeder). */
+      function untickIncompleteDuties(list) {
+        var changed = false;
+        (list || []).forEach(function (d) {
+          if (d.selected && !isDutyCompleted(d)) {
+            d.selected = false;
+            changed = true;
+          }
+        });
+        return changed;
       }
       /* WhatsApp simgesi: gönderilen resimdeki gibi konuşma balonu
          içinde telefon; rengi düğmenin yazı renginden alır */
@@ -5593,28 +5640,36 @@
          ve toplama da kazanca da girmez; kota dolduktan
          sonraki görevde kazanç ₺0,00 ve yanında
          "(Kota doldu)" yazılır.
-         Kazanç yalnızca mavi tikli, zamanı gelmiş (ileri tarih/
-         saatli olmayan) ve bitişi girilmiş görevlerde yazılır;
-         ileri tarih/saatli mavi tikli görevler toplama da katılmaz.
+         Kazanç, mavi tikli ve bitişi geçmiş görevlerde aylık
+         toplama katılır. Bitişi gelmemiş (ileri tarih/saatli ya
+         da başlamış ama bitmemiş) görevde de beklenen kazanç
+         görev satırında diğer görevler gibi yazılır; kota
+         kısmen doluysa ödenecek saat + tutar ve yalnızca
+         rakamı kırmızı aşan saat görünür, kota dolmuşsa
+         ₺0,00 (Kota doldu) yazar. Bu beklenen tutar görev
+         tamamlanmadan aylık ödenecek toplama katılmaz.
          Hesap yuvarlamasız yapılır, tutarlar kuruşuyla gösterilir;
          toplam, yuvarlanmamış değerlerin toplamından çıkar.
          WhatsApp görev paylaşımına ücret eklenmez.
-         Uygulama her açılışta tutarlar gizli başlar: net maaş
-         her yerde (maaş kutusu, ek mesai, döviz kartları,
-         yıllık tablolar, PDF ve analizler) kilit açılmadan
-         görünmez; maaş kutusunda "✓ Net maaş girildi", diğer
-         tutarlarda ***** yazar. Kilit işaretine basılıp ekran
-         kilidi doğrulaması geçince tüm tutarlar her yerde
-         görünür; maaş kutusunda da tutar yazar. Gizle'ye
-         basılınca ek mesai ve tüm ücretler ***** görünür, maaş
-         kutusu "✓ Net maaş girildi" hâline döner. Ekran kilidi
+         Ek mesai ücret kutusu kullanıcı kilitlemediyse her
+         zaman açık kalır: sayfa yenilense de uygulama kapatılıp
+         açılsa da ek mesai tutarı görünür; kilit yalnızca
+         kullanıcı kilit işaretine basıp gizlerse kapanır ve o
+         durumda uygulama kilitli açılır, açmak için ekran
+         kilidi doğrulaması istenir. Net maaş bundan ayrıdır:
+         her açılışta gizli başlar, maaş kutusunda
+         "✓ Net maaş girildi" yazar ve yalnızca net maaş
+         başlığındaki göz simgesine basılıp ekran kilidi
+         doğrulaması geçince her yerde (maaş kutusu, döviz
+         kartları, yıllık tablolar, PDF ve analizler) görünür.
+         Gizle'ye basılınca ek mesai ve tüm ücretler *****
+         görünür, net maaş da gizlenir. Ekran kilidi
          (parmak izi / yüz / PIN / desen) WebAuthn platform
          doğrulamasıyla istenir; ilk gizlemede cihaz kilidi kaydı
          oluşturulur. Cihaz bunu desteklemiyorsa kullanıcı kilitli
          kalmaz: kayıtlı net maaşını doğru yeniden yazarak açar ve
-         bu durum açıkça söylenir. Kilit kaydı kalıcı saklanır;
-         sayfa kapatılıp açılınca tutarlar yine gizli başlar,
-         kendiliğinden açılmaz. */
+         bu durum açıkça söylenir. Kilit durumu ve kilit kaydı
+         kalıcı saklanır; son durum neyse uygulama öyle açılır. */
       var SALARY_KEY = "mesai-hesabi-maas-v1";
       var HOURLY_DIVISOR_BEFORE = 166.17667357162485;
       /* Kalibrasyon kaydı dönem + yıl başına ayrıdır:
@@ -5735,9 +5790,11 @@
          lockCredentialId/lockRpId/lockUserId: bu telefonun ekran
          kilidi (WebAuthn) kaydı; yalnızca bu telefonda geçerlidir,
          yedek dosyasına girmez. */
-      /* hide her açılışta true başlar: tutarlar kilit açılmadan
-         hiçbir yerde görünmez; kilit açılınca her yerde görünür. */
-      var salaryState = { salaries: {}, cleared: {}, hide: true, era: "before", open: true,
+      /* hide: ek mesai kilidi. Kullanıcı kilitlemediyse false
+         (açık) kalır ve uygulama öyle açılır; kilitlediyse true
+         saklanır, uygulama kilitli açılır ve açmak için ekran
+         kilidi istenir. Hiç kilitlenmemişse varsayılan açıktır. */
+      var salaryState = { salaries: {}, cleared: {}, hide: false, era: "before", open: true,
         calibrations: { before: {}, after: {} },
         lockCredentialId: "", lockRpId: "", lockUserId: "" };
       var salaryInputBackup = null;
@@ -5796,10 +5853,12 @@
               }
             });
           }
-          /* Kayıtlı Gizle durumu açılışta uygulanmaz: uygulama
-             her açılışta tutarlar gizli başlar, kilit açılınca
-             (ekran kilidi doğrulaması) her yerde görünür. */
-          salaryState.hide = true;
+          /* Kayıtlı kilit durumu açılışta aynen uygulanır:
+             kullanıcı kilitlemediyse ek mesai açık kalır,
+             kilitlediyse kilitli açılır ve açmak için ekran
+             kilidi doğrulaması istenir. Kayıtta kilit alanı
+             yoksa açık sayılır. */
+          salaryState.hide = !!(d && d.hide === true);
           salaryState.era = (d && d.era === "after") ? "after" : "before";
           /* Maaş bölümü varsayılan açık; kapatma tercihi hatırlanır. */
           salaryState.open = !(d && d.open === false);
@@ -6210,24 +6269,43 @@
          kısmen ödenen görevde ödenecek saat ve kırmızı
          hesaba katılmayacak saat gösterilir, yalnızca tutar yazılmaz.
          Seçim/İhraç sabit ödemeleri maaş ve %25,00 kuralından
-         bağımsızdır: görev seçili, zamanı gelmiş ve bitişi
-         girilmişse, başlangıç ayına elle girilen tutarıyla
+         bağımsızdır: görev seçili, bitişi geçmiş ve saati
+         belliyse, başlangıç ayına elle girilen tutarıyla
          ekstra eklenir (kotayı tüketmez). Tutar girilmemişse
          fixedById içinde null durur, listede "Sabit ödeme
-         girilmedi" yazılır. İleri tarihli/tiksiz görevde ödeme
-         görünmez, toplama da katılmaz. */
+         girilmedi" yazılır. Bitişi gelmemiş görevde sabit
+         ödeme de görev satırında görünür (futureFixedById)
+         ama toplama katılmaz.
+         Bitişi gelmemiş normal görevlerin beklenen kazancı
+         futureById içinde ayrıca hesaplanır: tamamlanmış
+         seçili görevlerden sonra kotadan kalan saat, bitişi
+         gelmemiş görevlere tarih sırasıyla dağıtılır; kısmen
+         ödenecek görevde ödenecek saat + tutar, aşan saat
+         yalnızca kırmızı rakamla gösterilir. Beklenen tutar
+         aylık toplama, ödenecek saate ve kırmızı saat
+         toplamına katılmaz; yalnızca görev satırında durur. */
       function monthEarnings(ym, monthDuties) {
         var byId = {}, total = 0;
         var paidHoursById = {}, portionHoursById = {}, unpaidHoursById = {};
         var fixedById = {}, fixedTotal = 0;
+        var futureById = {}, futureFixedById = {};
+        var futurePaidHoursById = {}, futurePortionHoursById = {},
+          futureUnpaidHoursById = {};
         var ymKey = ymKeyOf(ym);
         var nowMs = Date.now();
         (monthDuties || []).forEach(function (d) {
           if (!isFixedPayDuty(d)) return;
           if (d.date.slice(0, 7) !== ymKey) return;
-          if (!d.selected || d.hours === null || isFutureDuty(d, nowMs)) return;
+          if (d.hours === null) return;
           var amt = (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0)
             ? d.fixedPay : null;
+          if (!isDutyCompleted(d, nowMs)) {
+            /* Bitişi gelmemiş sabit ödemeli görev: tutar satırda
+               görünür, aylık toplama katılmaz */
+            futureFixedById[d.id] = amt;
+            return;
+          }
+          if (!d.selected) return;
           fixedById[d.id] = amt;
           if (amt !== null) fixedTotal += amt;
         });
@@ -6244,6 +6322,11 @@
             paidHoursById: paidHoursById,
             portionHoursById: portionHoursById,
             unpaidHoursById: unpaidHoursById,
+            futureById: futureById,
+            futurePaidHoursById: futurePaidHoursById,
+            futurePortionHoursById: futurePortionHoursById,
+            futureUnpaidHoursById: futureUnpaidHoursById,
+            futureFixedById: futureFixedById,
             fixedById: fixedById, fixedTotal: fixedTotal,
             grandTotal: total + fixedTotal };
         }
@@ -6252,7 +6335,7 @@
         var now = Date.now();
         var eligible = (monthDuties || []).filter(function (d) {
           return dutyKind(d.title) === "normal" &&
-            d.selected && d.hours !== null && !isFutureDuty(d, now) &&
+            d.selected && isDutyCompleted(d, now) &&
             dutyMonthPortion(d, ymKey).computed > 0.000001;
         }).sort(function (a, b) {
           if (a.date !== b.date) return a.date < b.date ? -1 : 1;
@@ -6289,6 +6372,43 @@
           if (paid > 0) shares.push({ id: d.id, paid: paid });
           else if (sal) byId[d.id] = 0;
         });
+        /* Bitişi gelmemiş görevlerin beklenen kazancı: kotadan
+           tamamlanmış seçili görevlerden sonra kalan saat, bu
+           görevlere tarih sırasıyla dağıtılır. Tutar, ödenecek
+           saatin aylık hesaba eklenmesiyle doğacak farktır
+           (vergi dilimi etkisini de doğru verir). Maaş
+           girilmemişse tutar yazılmaz ama kısmen ödenecek
+           görevde ödenecek saat ve kırmızı rakam yine görünür.
+           Beklenen tutar total/grandTotal içine girmez. */
+        var futureRemaining = Math.max(0, quota - paidHoursTotal);
+        var futureCumulative = paidHoursTotal;
+        (monthDuties || []).filter(function (d) {
+          return dutyKind(d.title) === "normal" &&
+            d.hours !== null && !isDutyCompleted(d, now) &&
+            dutyMonthPortion(d, ymKey).computed > 0.000001;
+        }).sort(function (a, b) {
+          if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+          var sa = a.start || "", sb = b.start || "";
+          if (sa !== sb) return sa < sb ? -1 : 1;
+          return a.id - b.id;
+        }).forEach(function (d) {
+          var portionComputed = dutyMonthPortion(d, ymKey).computed;
+          futurePortionHoursById[d.id] = portionComputed;
+          var paid = Math.min(portionComputed, futureRemaining);
+          if (paid <= 0.000000001) paid = 0;
+          var unpaid = Math.max(0, portionComputed - paid);
+          if (unpaid <= 0.000000001) unpaid = 0;
+          futurePaidHoursById[d.id] = paid;
+          futureUnpaidHoursById[d.id] = unpaid;
+          futureRemaining -= paid;
+          if (sal) {
+            futureById[d.id] = paid > 0
+              ? netOvertimeFor(sal.value, futureCumulative + paid, ym.y, ym.m) -
+                netOvertimeFor(sal.value, futureCumulative, ym.y, ym.m)
+              : 0;
+          }
+          futureCumulative += paid;
+        });
         if (!sal) return result(null);
         total = netOvertimeFor(sal.value, paidHoursTotal, ym.y, ym.m);
         shares.forEach(function (sh) {
@@ -6308,6 +6428,21 @@
         return { paid: paid, unpaid: unpaid,
           portion: earnings.portionHoursById
             ? earnings.portionHoursById[d.id] : paid + unpaid,
+          partial: paid > 0.000001 && unpaid > 0.000001,
+          quotaFull: paid <= 0.000001 && unpaid > 0.000001 };
+      }
+      /* Bitişi gelmemiş görevin beklenen ödenecek / kırmızı
+         saat ayrımı; liste bunu dutyQuotaSplit ile aynı biçimde
+         gösterir ama tutar aylık toplama katılmaz. */
+      function futureDutyQuotaSplit(d, earnings) {
+        if (!d || !earnings || !earnings.futurePaidHoursById) return null;
+        var paid = earnings.futurePaidHoursById[d.id];
+        var unpaid = earnings.futureUnpaidHoursById
+          ? earnings.futureUnpaidHoursById[d.id] : null;
+        if (typeof paid !== "number" || typeof unpaid !== "number") return null;
+        return { paid: paid, unpaid: unpaid,
+          portion: earnings.futurePortionHoursById
+            ? earnings.futurePortionHoursById[d.id] : paid + unpaid,
           partial: paid > 0.000001 && unpaid > 0.000001,
           quotaFull: paid <= 0.000001 && unpaid > 0.000001 };
       }
@@ -6627,8 +6762,7 @@
          belli) ve bitiş zamanı geçmiş görev. Tamamlanmayan ve
          mavi tiksiz görevler döviz analizine hiç katılmaz. */
       function fxIsCompletedDuty(d, nowMs) {
-        return !!d && d.selected && typeof d.hours === "number" &&
-          dutyEndMs(d) <= nowMs;
+        return !!d && d.selected && isDutyCompleted(d, nowMs);
       }
       /* Analize girecek görevler: seçili ayda mavi tikli ve
          tamamlanmış görevlerin tamamı, tarih sırasıyla. Ödenen
@@ -8829,7 +8963,7 @@
         var now = Date.now(), worked = 0;
         dutiesInMonth(ym).forEach(function (d) {
           if (dutyKind(d.title) !== "normal" || !d.selected ||
-              d.hours === null || isFutureDuty(d, now)) return;
+              !isDutyCompleted(d, now)) return;
           worked += dutyMonthPortion(d, key).computed;
         });
         return Math.min(worked, quota);
@@ -10686,7 +10820,11 @@
          Aynı ayda ve önceki aylarda gidilen görevlerin adı ve saatleri
          baz alınır; ilerideki planlı görevler de hesaba katılır.
          Öneri, kalanı en az fazla ve en az görevle kapatacak şekilde,
-         kullanıcının kendi görevlerinden seçilir. */
+         kullanıcının kendi görevlerinden seçilir. Öneri ve
+         alternatif en az saatten en çok saate sıralanır; önerilen
+         görevler toplamı çalışılması gereken saatin üzerine
+         çıkarsa aşan saatin yalnızca rakamı kırmızı ayrıca
+         belirtilir (yanında açıklama kelimesi yazılmaz). */
       /* KALAN SAATLERİMİ NASIL TAMAMLAYABİLİRİM? açılınca robot
          resmi yanında yazılar daktilo gibi harf harf okuma hızında
          yazılır; cümle sonlarında kısa duraklama olur, yazıya
@@ -10843,7 +10981,12 @@
         /* İleride olup seçili olmayan görevler: önce onları seçmek en kolayı */
         var futureUnselected = (monthDuties || []).filter(function (d) {
           return !d.selected && d.date >= todayStr && dutyMonthPortion(d, ymKeyOf(ym)).computed > 0.001;
-        }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
+        }).sort(function (a, b) {
+          var ha = dutyMonthPortion(a, ymKeyOf(ym)).computed;
+          var hb = dutyMonthPortion(b, ymKeyOf(ym)).computed;
+          if (Math.abs(ha - hb) > 0.001) return ha - hb;
+          return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id;
+        });
         if (futureUnselected.length) {
           var fuH = futureUnselected.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
           var fuNames = futureUnselected.slice(0, 3).map(function (d) {
@@ -10851,8 +10994,13 @@
           }).join(", ");
           if (futureUnselected.length > 3) fuNames += " ve " + (futureUnselected.length - 3) + " görev daha";
           if (fuH >= need - 0.001) {
+            var fuExcess = fuH - need;
             body.innerHTML = html + "<p><strong>Öneri:</strong> ilerideki " + fuNames +
-              " görevini/görevlerini seçersen kalan kapanır, yeni göreve gerek kalmaz.</p>";
+              " görevini/görevlerini seçersen kalan kapanır" +
+              (fuExcess > 0.001
+                ? " · <span class='unpaid-hours'>" + fmt(fuExcess) + "</span> saat"
+                : "") +
+              ", yeni göreve gerek kalmaz.</p>";
             return;
           }
           html += "<p>İleride seçili olmayan görevin var: " + fuNames + ". Seçersen kalan <strong>" +
@@ -10965,6 +11113,11 @@
         for (var ti = 1; ti < top.length; ti++) {
           if (top[ti].sig !== top[0].sig) { picks.push(top[ti]); break; }
         }
+        /* Öneri ve alternatif en az saatten en çok saate sıralanır */
+        picks.sort(function (a, b) {
+          if (Math.abs(a.total - b.total) > 0.001) return a.total - b.total;
+          return a.items.length - b.items.length || a.score - b.score;
+        });
 
         function comboText(c) {
           var groups = [], gmap = {};
@@ -10973,6 +11126,11 @@
             if (!gmap[k]) { gmap[k] = { v: v, n: 0 }; groups.push(gmap[k]); }
             gmap[k].n++;
           });
+          groups.sort(function (a, b) {
+            var ha = a.v.per * a.n, hb = b.v.per * b.n;
+            if (Math.abs(ha - hb) > 0.001) return ha - hb;
+            return a.v.title < b.v.title ? -1 : a.v.title > b.v.title ? 1 : 0;
+          });
           var parts = groups.map(function (g) {
             var label = g.v.isMatch
               ? g.v.when + " maça git"
@@ -10980,7 +11138,12 @@
             return (g.n > 1 ? g.n + " kez " : "") + label +
               " (" + fmt(g.v.per * g.n) + " saat)";
           });
-          return parts.join(" + ") + " = <strong>" + fmt(c.total) + " saat</strong>, kalan kapanır.";
+          var excess = c.total - need;
+          return parts.join(" + ") + " = <strong>" + fmt(c.total) + " saat</strong>" +
+            (excess > 0.001
+              ? " · <span class='unpaid-hours'>" + fmt(excess) + "</span> saat"
+              : "") +
+            ", kalan kapanır.";
         }
 
         html += "<ul>" +
@@ -10994,8 +11157,10 @@
          tik) buradan yapılır; yalnızca mavi tikli görevler
          çalışılan saate ve toplam saate katılır. İleri tarihli
          tiksiz görevde "Bitiş bekleniyor" yazar, sonuç 0 sa görünür
-         ve WhatsApp simgesiyle paylaşılabilir; mavi tik yapılınca
-         hesaba katılır; WhatsApp paylaş simgesi mavi tiki olmayan
+         ve WhatsApp simgesiyle paylaşılabilir; beklenen kazancı
+         satırında görünür ama aylık toplama katılmaz. Bitişi
+         geçip mavi tiklenince toplama katılır; WhatsApp paylaş
+         simgesi mavi tiki olmayan
          her görevde görünür, tiklenince kaybolur. Satıra ya da tik
          kutusuna dokunmak seçimi değiştirir; kalem düzenler,
          kırmızı çarpı onay isteyip siler. */
@@ -11117,9 +11282,11 @@
             : (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
           var carpanCell = kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym));
           /* Kazanç, SAAT / ÇARPAN / SONUÇ kısmının altında dijital
-             yeşil yazılır. İleri tarih/saatli, tiksiz ve bitişi
-             beklenen görevlerde yazılmaz; mavi tikli ve zamanı
-             gelmiş görevde her zaman yazılır. Görev kısmen
+             yeşil yazılır. Mavi tikli ve bitişi geçmiş görevde
+             her zaman yazılır. Bitişi gelmemiş (ileri tarih/
+             saatli ya da başlamış ama bitmemiş) görevde de
+             beklenen kazanç aynı biçimde yazılır; bu tutar
+             görev tamamlanmadan aylık toplama katılmaz. Görev kısmen
              ödeniyorsa (kotadan kalan saat görev saatinden azsa)
              "Ödenecek: 3 saat · ₺…" yazılır, geriye kalan saat
              kırmızı "6 saat" diye gösterilir; yanında başka
@@ -11132,28 +11299,42 @@
              "Sabit ödeme girilmedi" yazılır. Mesai dışı görevlerde
              kazanç satırı yoktur. */
           var earn = earnings.byId[d.id];
-          var hasEarn = typeof earn === "number";
+          var hasEarnAmount = typeof earn === "number";
           var split = kind === "normal" ? dutyQuotaSplit(d, earnings) : null;
-          var earnRow = "";
-          if (split && split.partial) {
-            hasEarn = true;
-            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td colspan='3'></td>" +
-              "<td colspan='3' class='earn-cell'><span class='duty-earn partial-earn'>Ödenecek: " +
-              fmt(split.paid) + " saat" +
-              (hasEarn ? " · <span class='earn-amount'>" + listMoneyText(earn) + "</span>" : "") +
-              " · <span class='earn-unpaid'>" + fmt(split.unpaid) + "</span><span class='earn-note'> saat</span>" +
-              "</span></td><td></td></tr>";
-          } else if (hasEarn) {
-            var quotaFull = !!(split && split.quotaFull);
-            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td colspan='3'></td>" +
-              "<td colspan='3' class='earn-cell'><span class='duty-earn'>" + listMoneyText(earn) +
-              (quotaFull ? " <span class='earn-note'>(Kota doldu)</span>" : "") +
-              "</span></td><td></td></tr>";
-          } else if (kind === "fixed" &&
-                     Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id)) {
-            var fixedAmt = earnings.fixedById[d.id];
-            hasEarn = true;
-            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td></td>" +
+          var futureEarn = earnings.futureById ? earnings.futureById[d.id] : undefined;
+          var hasFutureAmount = typeof futureEarn === "number";
+          var futureSplit = kind === "normal"
+            ? futureDutyQuotaSplit(d, earnings) : null;
+          var earnRowClass = d.selected
+            ? "earn-row selected-row" : "earn-row pending-earn-row";
+          function normalEarnRow(sp, amount, hasAmount) {
+            if (sp && sp.partial) {
+              return "<tr data-id='" + d.id + "' class='" + earnRowClass + "'><td colspan='3'></td>" +
+                "<td colspan='3' class='earn-cell'><span class='duty-earn partial-earn'>Ödenecek: " +
+                fmt(sp.paid) + " saat" +
+                (hasAmount ? " · <span class='earn-amount'>" + listMoneyText(amount) + "</span>" : "") +
+                " · <span class='earn-unpaid'>" + fmt(sp.unpaid) + "</span><span class='earn-note'> saat</span>" +
+                "</span></td><td></td></tr>";
+            }
+            if (hasAmount) {
+              return "<tr data-id='" + d.id + "' class='" + earnRowClass + "'><td colspan='3'></td>" +
+                "<td colspan='3' class='earn-cell'><span class='duty-earn'>" + listMoneyText(amount) +
+                (sp && sp.quotaFull ? " <span class='earn-note'>(Kota doldu)</span>" : "") +
+                "</span></td><td></td></tr>";
+            }
+            return "";
+          }
+          var earnRow = normalEarnRow(split, earn, hasEarnAmount);
+          if (!earnRow) {
+            earnRow = normalEarnRow(futureSplit, futureEarn, hasFutureAmount);
+          }
+          if (!earnRow && kind === "fixed" &&
+              (Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id) ||
+               (earnings.futureFixedById &&
+                Object.prototype.hasOwnProperty.call(earnings.futureFixedById, d.id)))) {
+            var fixedAmt = Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id)
+              ? earnings.fixedById[d.id] : earnings.futureFixedById[d.id];
+            earnRow = "<tr data-id='" + d.id + "' class='" + earnRowClass + "'><td></td>" +
               "<td colspan='5' class='earn-cell'>" +
               (fixedAmt === null
                 ? "<span class='duty-earn fixed-missing'>Sabit ödeme girilmedi</span>"
@@ -11161,6 +11342,7 @@
                   esc(listFixedPayText(fixedAmt)) + "</span> (Sabit Ödeme)</span>") +
               "</td><td></td></tr>";
           }
+          var hasEarn = !!earnRow;
           return "<tr data-id='" + d.id + "' class='" + (d.selected ? "selected-row" : "") + (pending ? " pending-row" : "") + (hasEarn ? " has-earn" : "") + "'>" +
             checkCell + dateCell + "<td>" + titleCell + "</td>" +
             "<td class='num'>" + saatCell + "</td><td class='num'>" + carpanCell + "</td>" +
@@ -11657,9 +11839,10 @@
              veride korunur; formda ve listede gösterilmez. */
           place: ""
         };
-        /* İleri saat/tarihli görev mavi tiksiz başlar, hesaba
-           katılmaz; mavi tik yapılınca katılır */
-        if (isFutureDuty(duty)) duty.selected = false;
+        /* Bitişi gelmemiş görev mavi tiksiz başlar, aylık
+           toplama katılmaz; beklenen kazancı satırında görünür.
+           Bitişi geçip kullanıcı tikleyince toplama katılır. */
+        if (!isDutyCompleted(duty)) duty.selected = false;
         state.duties.push(duty);
       }
       /* Başlangıç tarih+saati ile bitiş tarih+saati arasındaki saat.
@@ -12884,14 +13067,14 @@
           var target = null;
           state.duties.forEach(function (x) { if (x.id === editingId) target = x; });
           if (target) {
-            var wasFuture = isFutureDuty(target);
             target.date = date; target.title = title; target.hours = hours;
             target.start = saveStart; target.end = saveEnd;
             target.endDate = saveEndDate; target.matchPeriod = savePeriod;
             target.fixedPay = fixedPay;
-            /* Görev ileri saat/tarihe taşındıysa mavi tiki kalkar,
-               bitişi beklenir; tik yapılınca yeniden hesaba katılır */
-            if (!wasFuture && isFutureDuty(target)) target.selected = false;
+            /* Düzenlenen görevin bitişi henüz gelmemişse mavi
+               tiki kalkar; bitişi geçip kullanıcı tikleyince
+               yeniden aylık toplama katılır */
+            if (!isDutyCompleted(target)) target.selected = false;
           }
           cancelEdit();
         } else {
@@ -13946,13 +14129,13 @@
             html += row("Sonuç", fmt(computedHours(tmp)) + " saat (" +
               multiplierLabel(tmp) + " çarpanıyla)");
           }
-          /* İleri tarihli görev mavi tiksiz başlar; özette açıkça yazar */
+          /* Bitişi gelmemiş görev mavi tiksiz başlar; özette açıkça yazar */
           if (v.title && v.date && editingId === null) {
             var futureTmp = { title: v.title, date: v.date, hours: c.hours,
               start: v.start, end: v.end, endDate: c.offset ? v.endDate : "",
               matchPeriod: c.isMatch ? formMatchPeriod : "", selected: false };
-            if (isFutureDuty(futureTmp)) {
-              html += row("Durum", "İleri tarihli — mavi tik yapılana kadar hesaba katılmaz");
+            if (!isDutyCompleted(futureTmp)) {
+              html += row("Durum", "Bitişi henüz gelmedi — beklenen kazanç görev satırında görünür, aylık toplama katılmaz");
             }
           }
           summary.innerHTML = html;
@@ -19306,7 +19489,8 @@
           if (dn) { dayH += dn.day; nightH += dn.night; }
         });
         var pendingFuture = cur.duties.filter(function (d) {
-          return !d.selected && isFutureDuty(d);
+          return !d.selected && typeof d.hours === "number" &&
+            !isDutyCompleted(d);
         });
         var missingEnd = state.duties.filter(function (d) {
           return d.hours === null && !isMatchDuty(d.title);
@@ -19514,8 +19698,9 @@
             "kuruşu kuruşuna burada gösteririm.</p>";
         }
         if (pendingFuture.length) {
-          html += "<p>İleride <strong>" + pendingFuture.length +
-            " görevin</strong> mavi tiksiz duruyor; zamanı gelip tiklenince " +
+          html += "<p>Bitişi gelmemiş <strong>" + pendingFuture.length +
+            " görevin</strong> mavi tiksiz duruyor; beklenen kazancı " +
+            "görev satırında görünür, bitişi geçip tiklenince " +
             "hesaba katılır.</p>";
         }
         if (missingEnd.length) {
@@ -19629,12 +19814,20 @@
               var k = o.title + "|" + o.when;
               if (!seenOpt[k] && picks.length < 2) { seenOpt[k] = 1; picks.push(o); }
             });
+            /* En pratik yol ve alternatif en az saatten en çok
+               saate sıralanır */
+            picks.sort(function (a, b) {
+              if (Math.abs(a.total - b.total) > 0.001) return a.total - b.total;
+              return a.n - b.n || a.excess - b.excess;
+            });
             html += picks.map(function (o, i) {
               return (i === 0 ? "En pratik yol: " : "Alternatif: ") +
                 "<strong>" + (o.n > 1 ? o.n + " kez " : "") + esc(o.when) +
                 " " + esc(o.title) + "</strong> (" + fmt(o.total) +
                 " saat, kalan kapanır" +
-                (o.excess > 0.001 ? ", " + fmt(o.excess) + " saat fazla olur" : "") +
+                (o.excess > 0.001
+                  ? ", <span class='unpaid-hours'>" + fmt(o.excess) + "</span> saat"
+                  : "") +
                 ")";
             }).join(". ") + ".</p>";
           } else {
@@ -19944,8 +20137,8 @@
             "oranını artırmak kotayı aynı sürede daha çabuk doldurur.");
         }
         if (pendingFuture.length) {
-          aiAdvice.push(pendingFuture.length + " ileri tarihli görevin " +
-            "mavi tiksiz duruyor; zamanı gelince tiklersen hesaba katılır, " +
+          aiAdvice.push(pendingFuture.length + " bitişi gelmemiş görevin " +
+            "mavi tiksiz duruyor; bitişi geçince tiklersen hesaba katılır, " +
             "gitmeyeceksen WhatsApp simgesiyle paylaşabilirsin.");
         }
         if (missingEnd.length) {
@@ -21437,19 +21630,14 @@
       /* ---------- Başlangıç ---------- */
       (function init() {
         loadState();
-        /* Önceden girilmiş ileri tarihli görevler de bir kez mavi
-           tiksiz hâle getirilir; sonrasında kullanıcının yaptığı
-           mavi tik aynen korunur */
-        try {
-          if (!localStorage.getItem("mesai-hesabi-ileri-gorev-v1")) {
-            var unticked = false;
-            state.duties.forEach(function (d) {
-              if (d.selected && isFutureDuty(d)) { d.selected = false; unticked = true; }
-            });
-            localStorage.setItem("mesai-hesabi-ileri-gorev-v1", "1");
-            if (unticked) saveDuties();
-          }
-        } catch (e) { /* saklama kullanılamıyorsa sayfa açıkken çalışmaya devam eder */ }
+        /* Sayfa her yenilendiğinde/açıldığında yalnızca bitiş
+           tarih ve saati tamamlanmış görevler mavi tikli kalır.
+           Bitişi gelmeden tiklenmiş görevlerin tiki düşer ve bu
+           hâliyle kaydedilir; görevin saati gelince tik
+           kendiliğinden gelmez, kullanıcı tikleyince mavi tik
+           olur. Bitişi geçmiş görevde kullanıcının kaldırdığı
+           tik de aynen korunur. */
+        if (untickIncompleteDuties(state.duties)) saveDuties();
         var n = new Date();
         document.getElementById("monthInput").value = n.getFullYear() + "-" + pad(n.getMonth() + 1);
         document.getElementById("dutyDate").value = dateStr(n.getFullYear(), n.getMonth() + 1, n.getDate());
