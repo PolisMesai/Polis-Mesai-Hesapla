@@ -1824,6 +1824,62 @@
         color: #0e8a09;
       }
 
+      /* Başa Dön düğmesi: DÖVİZ KURLARI, Aylık Mesai Dergisi
+         (detaylı analiz), YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ, MESAİ
+         NASIL HESAPLANIR veya diğer açılır bölümlerden biri
+         açıkken, ayrıca sayfa aşağı kaydırılınca sağ kenarın
+         ortasında belirir; bütün bölümlerde aynı şekilde durur,
+         kaydırırken yerinde kalır. Sayfa en üstteyken ve açık
+         bölüm yokken görünmez. Alt köşelerdeki Görev Ekle ve Grup
+         düğmelerinden uzaktadır. Geniş ekranda içeriğin sağındaki
+         boşlukta durur; telefonda içeriğin sağında düğme
+         genişliğinde bir şerit ayrılır, böylece yazıların ve
+         Kapat düğmelerinin üzerine binmez. Dokunma alanı
+         52×64px'dir. */
+      .back-to-top {
+        position: fixed; z-index: 810;
+        right: max(calc(8px + env(safe-area-inset-right, 0px)), calc(50vw - 488px));
+        top: 50%; transform: translateY(-50%);
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        width: 52px; min-width: 48px; min-height: 64px; padding: 6px 4px;
+        border: 1.5px solid rgba(17, 17, 17, .5); border-radius: 18px; cursor: pointer;
+        background: linear-gradient(180deg, #039be5 0%, #0277bd 55%, #01579b 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(2, 71, 110, .28);
+        font: inherit; font-size: .74rem; font-weight: 900; line-height: 1.15; text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity .22s ease, visibility .22s ease;
+      }
+      .back-to-top[hidden] { display: none !important; }
+      .back-to-top:not([hidden]) { animation: back-to-top-in .22s ease; }
+      @keyframes back-to-top-in {
+        from { opacity: 0; transform: translateY(-50%) translateX(10px); }
+        to { opacity: 1; transform: translateY(-50%) translateX(0); }
+      }
+      .back-to-top:active { filter: brightness(.93); }
+      .back-to-top:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .back-to-top svg { flex: 0 0 auto; display: block; }
+      /* Kalibrasyon paneli, görev sayfası veya onay penceresi
+         açıkken yüzen düğmeler gibi gizlenir */
+      body.cal-panel-open .back-to-top,
+      body.sheet-open .back-to-top,
+      body.gate-open .back-to-top {
+        opacity: 0; visibility: hidden; pointer-events: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .back-to-top { transition: none; }
+        .back-to-top:not([hidden]) { animation: none; }
+      }
+      @media (max-width: 1023px) {
+        /* Düğme görünürken bütün içeriğin sağında şerit ayrılır:
+           Döviz Kurları dahil her bölümde yazılar, tablolar ve
+           Kapat düğmeleri düğmenin altında kalmaz. Maaş kutusu
+           kart içinde olmadığından ona ayrıca küçük pay verilir. */
+        body.back-to-top-visible .wrap { padding-right: 54px; }
+        body.back-to-top-visible .salary-box { padding-right: 8px; }
+      }
+      @media print { .back-to-top { display: none !important; } }
+
       /* İleri tarihli (bitişi beklenen) görev takvimde gri görünür */
       .cal-day .tag.future { background: #8b98a3; color: #ffffff; opacity: 1; }
 
@@ -4059,6 +4115,15 @@
       <svg width="34" height="34" viewBox="0 0 100 100" fill="#15a80e" stroke="#15a80e" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true"><path d="M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z"/></svg>
       <span>Grup</span>
     </a>
+    <!-- Başa Dön düğmesi: sağ kenarın ortasında durur; DÖVİZ
+         KURLARI dahil bütün açılır bölümlerden biri açıkken veya
+         sayfa aşağı kaydırılınca aynı şekilde görünür, dokununca
+         sayfayı yumuşakça en üste kaydırır. En üstte ve açık
+         bölüm yokken kaybolur. -->
+    <button class="back-to-top app-only" id="backToTopBtn" type="button" hidden aria-label="Başa Dön">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      <span>Başa Dön</span>
+    </button>
     <!-- Görev eklendiğinde alttan çıkan kart: yeşil tik, görevin
          kısa özeti, büyük Geri al ve Tamam düğmeleri; 5 saniye
          sonra kendiliğinden kapanır -->
@@ -5636,7 +5701,7 @@
          Maç'ta sabit 3 veya 4,5) × Saat Ücreti. Ödeme kotada
          durur: görevler tarih sırasıyla ödenir, kotayı aşan
          görevde "Ödenecek: … saat · ₺…" yazılır, aşan saatin
-         yalnızca rakamı kırmızı görünür (yanında kelime yok)
+         rakamı kırmızı, yanında "ödenmez" yazar
          ve toplama da kazanca da girmez; kota dolduktan
          sonraki görevde kazanç ₺0,00 ve yanında
          "(Kota doldu)" yazılır.
@@ -5644,8 +5709,8 @@
          toplama katılır. Bitişi gelmemiş (ileri tarih/saatli ya
          da başlamış ama bitmemiş) görevde de beklenen kazanç
          görev satırında diğer görevler gibi yazılır; kota
-         kısmen doluysa ödenecek saat + tutar ve yalnızca
-         rakamı kırmızı aşan saat görünür, kota dolmuşsa
+         kısmen doluysa ödenecek saat + tutar ve rakamı
+         kırmızı aşan saat yanında "ödenmez" ile görünür, kota dolmuşsa
          ₺0,00 (Kota doldu) yazar. Bu beklenen tutar görev
          tamamlanmadan aylık ödenecek toplama katılmaz.
          Hesap yuvarlamasız yapılır, tutarlar kuruşuyla gösterilir;
@@ -7577,7 +7642,7 @@
         if (r.partial) {
           text += " Ödenecek: " + fmt(r.paidHours) + " saat · " +
             fmt(Math.max(0, r.portionHours - r.paidHours)) +
-            " saat hesaba katılmadı; ücret ödenecek kısım içindir.";
+            " saat ödenmez, hesaba katılmadı; ücret ödenecek kısım içindir.";
         }
         if (r.multiDay) {
           text += " Ücret gün gün kurla hesaplandı.";
@@ -7596,8 +7661,8 @@
          ileri tarihli/tiksiz görevlerde "—" durur. Sabit ödemeler
          +₺ biçiminde gösterilir. Ücretler gizliyken tutarlar
          ***** olur. Kısmen ödenen görevde liste ile aynı yazılır:
-         "Ödenecek: 3 saat · ₺… · 6 saat"; aşan saatin yalnızca
-         rakamı kırmızıdır, yanında kelime yazılmaz ve toplama
+         "Ödenecek: 3 saat · ₺… · 6 saat ödenmez"; aşan saatin
+         rakamı kırmızıdır, yanında "ödenmez" yazar ve toplama
          da kazanca da girmez. Kota tamamen dolmuşsa
          "₺0,00 (Kota doldu)" yazılır. */
       function reportDutyEarningText(d, earnings) {
@@ -7610,7 +7675,7 @@
         if (split && split.partial) {
           return "Ödenecek: " + fmt(split.paid) + " saat" +
             (hasAmt ? " · " + listMoneyText(earnings.byId[d.id]) : "") +
-            " · " + fmt(split.unpaid) + " saat";
+            " · " + fmt(split.unpaid) + " saat ödenmez";
         }
         if (hasAmt) {
           return listMoneyText(earnings.byId[d.id]) +
@@ -7629,7 +7694,7 @@
             dutyKind(d.title) === "normal") {
           return "Ödenecek: " + fmt(split.paid) + " saat" +
             (hasAmt ? " · " + esc(listMoneyText(earnings.byId[d.id])) : "") +
-            " · <span class='r-unpaid'>" + fmt(split.unpaid) + "</span> saat";
+            " · <span class='r-unpaid'>" + fmt(split.unpaid) + "</span> saat ödenmez";
         }
         return esc(reportDutyEarningText(d, earnings));
       }
@@ -7927,7 +7992,7 @@
             esc(fmt(r.paidHours)) + " saat · " +
             "<span class='unpaid-hours'>" +
             esc(fmt(Math.max(0, r.portionHours - r.paidHours))) +
-            "</span> saat");
+            "</span> saat ödenmez");
         }
         if (r.multiDay) {
           metaParts.push("Gün gün kur kullanıldı; ortalama kur 1 " +
@@ -10167,12 +10232,12 @@
         document.getElementById("statWorked").textContent = fmt(worked) + " saat";
         /* Kota aşılmışsa çalışılanın altında ödenecek saat ve
            kırmızı rakamla aşan saat görünür; kırmızı rakam
-           toplama ve kazanca girmez, yanında kelime yazılmaz. */
+           toplama ve kazanca girmez, yanında "ödenmez" yazar. */
         var summaryExcess = Math.max(0, worked - target);
         var workedSubEl = document.getElementById("statWorkedSub");
         if (summaryExcess > 0.001) {
           workedSubEl.innerHTML = "ödenecek " + fmt(target) + " saat · " +
-            "<span class='unpaid-hours'>" + fmt(summaryExcess) + "</span> saat";
+            "<span class='unpaid-hours'>" + fmt(summaryExcess) + "</span> saat ödenmez";
         } else {
           workedSubEl.textContent = "seçili görevler";
         }
@@ -10205,7 +10270,7 @@
         if (subEl) {
           if (remaining < -0.001) {
             subEl.innerHTML = "Ödenecek " + fmt(target) + " saat tamamlandı · " +
-              "<span class='unpaid-hours'>" + fmt(Math.max(0, worked - target)) + "</span> saat";
+              "<span class='unpaid-hours'>" + fmt(Math.max(0, worked - target)) + "</span> saat ödenmez";
           } else {
             subEl.textContent = fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
           }
@@ -10228,10 +10293,10 @@
             excessWrap.hidden = false;
             if (excessFill) excessFill.style.width = excessPct + "%";
             if (excessHours) excessHours.innerHTML =
-              "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat fazla";
+              "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat fazla, ödenmez";
             if (excessTrack) {
               excessTrack.setAttribute("aria-valuenow", String(Math.round(excessPct * 100) / 100));
-              excessTrack.setAttribute("aria-valuetext", fmt(excess) + " saat fazla");
+              excessTrack.setAttribute("aria-valuetext", fmt(excess) + " saat fazla, ödenmez");
             }
           } else {
             excessWrap.hidden = true;
@@ -10823,8 +10888,10 @@
          kullanıcının kendi görevlerinden seçilir. Öneri ve
          alternatif en az saatten en çok saate sıralanır; önerilen
          görevler toplamı çalışılması gereken saatin üzerine
-         çıkarsa aşan saatin yalnızca rakamı kırmızı ayrıca
-         belirtilir (yanında açıklama kelimesi yazılmaz). */
+         çıkarsa aşan saatin rakamı kırmızı ayrıca belirtilir
+         ve yanında "ödenmez" yazılır. Fazla saatler her yerde
+         kırmızı rakamla ve yanında "ödenmez" yazısıyla
+         gösterilir; görev listesi satırlarında da öyledir. */
       /* KALAN SAATLERİMİ NASIL TAMAMLAYABİLİRİM? açılınca robot
          resmi yanında yazılar daktilo gibi harf harf okuma hızında
          yazılır; cümle sonlarında kısa duraklama olur, yazıya
@@ -10949,8 +11016,9 @@
           : "";
 
         if (remaining < -0.001) {
-          body.innerHTML = "<p><strong>" + monthLabel + ": hedef tamamlandı, " + fmt(-remaining) +
-            " saat fazla var.</strong>" + plannedNote + "</p>";
+          body.innerHTML = "<p><strong>" + monthLabel + ": hedef tamamlandı, " +
+            "<span class='unpaid-hours'>" + fmt(-remaining) + "</span>" +
+            " saat fazla var, ödenmez.</strong>" + plannedNote + "</p>";
           return;
         }
         if (remaining <= 0.001) {
@@ -10998,7 +11066,7 @@
             body.innerHTML = html + "<p><strong>Öneri:</strong> ilerideki " + fuNames +
               " görevini/görevlerini seçersen kalan kapanır" +
               (fuExcess > 0.001
-                ? " · <span class='unpaid-hours'>" + fmt(fuExcess) + "</span> saat"
+                ? " · <span class='unpaid-hours'>" + fmt(fuExcess) + "</span> saat ödenmez"
                 : "") +
               ", yeni göreve gerek kalmaz.</p>";
             return;
@@ -11141,7 +11209,7 @@
           var excess = c.total - need;
           return parts.join(" + ") + " = <strong>" + fmt(c.total) + " saat</strong>" +
             (excess > 0.001
-              ? " · <span class='unpaid-hours'>" + fmt(excess) + "</span> saat"
+              ? " · <span class='unpaid-hours'>" + fmt(excess) + "</span> saat ödenmez"
               : "") +
             ", kalan kapanır.";
         }
@@ -11289,8 +11357,8 @@
              görev tamamlanmadan aylık toplama katılmaz. Görev kısmen
              ödeniyorsa (kotadan kalan saat görev saatinden azsa)
              "Ödenecek: 3 saat · ₺…" yazılır, geriye kalan saat
-             kırmızı "6 saat" diye gösterilir; yanında başka
-             kelime yazılmaz, kırmızı saat toplama ve kazanca girmez. Maaş girilmemişse
+             kırmızı "6 saat ödenmez" diye gösterilir; kırmızı
+             saat toplama ve kazanca girmez. Maaş girilmemişse
              tutar yerine yalnızca ödenecek saat yazılır. Kota
              tamamen dolduğu için ödenecek saati kalmayan görevde
              tutar ₺0,00 olur ve yanında "(Kota doldu)" görünür.
@@ -11313,7 +11381,7 @@
                 "<td colspan='3' class='earn-cell'><span class='duty-earn partial-earn'>Ödenecek: " +
                 fmt(sp.paid) + " saat" +
                 (hasAmount ? " · <span class='earn-amount'>" + listMoneyText(amount) + "</span>" : "") +
-                " · <span class='earn-unpaid'>" + fmt(sp.unpaid) + "</span><span class='earn-note'> saat</span>" +
+                " · <span class='earn-unpaid'>" + fmt(sp.unpaid) + "</span><span class='earn-note'> saat ödenmez</span>" +
                 "</span></td><td></td></tr>";
             }
             if (hasAmount) {
@@ -11356,7 +11424,7 @@
         /* Toplam saate yalnızca mavi tikli görevler katılır.
            Kotayı aşan kırmızı saatler toplama girmez: toplam,
            ödenecek saatte (kotada) durur, kırmızı saat yanında
-           yalnızca kırmızı renkle ayrıca görünür. */
+           "ödenmez" yazısıyla ayrıca görünür. */
         var total = manual.reduce(function (sum, d) {
           return sum + (d.selected ? dutyMonthPortion(d, ymKeyOf(ym)).computed : 0);
         }, 0);
@@ -11364,7 +11432,7 @@
         if (totalEl) {
           totalEl.innerHTML = fmt(Math.max(0, total - unpaidTotal)) + " saat" +
             (unpaidTotal > 0.001
-              ? " <span class='earn-unpaid total-unpaid'>" + fmt(unpaidTotal) + "</span> saat"
+              ? " <span class='earn-unpaid total-unpaid'>" + fmt(unpaidTotal) + "</span><span class='earn-note'> saat ödenmez</span>"
               : "");
         }
         showTotalEarn();
@@ -11498,7 +11566,8 @@
           var normalPart = Math.min(d.worked, d.target);
           var excessPart = Math.max(0, d.worked - d.target);
           var tip = esc(d.label) + ": normal çalışma " + fmt(normalPart) + " saat, fazla çalışma " +
-            fmt(excessPart) + " saat, toplam " + fmt(d.worked) + " saat, hedef " + fmt(d.target) + " saat";
+            fmt(excessPart) + " saat" + (excessPart > 0.001 ? " ödenmez" : "") +
+            ", toplam " + fmt(d.worked) + " saat, hedef " + fmt(d.target) + " saat";
           s += "<div class='mchart-group' title='" + tip + "' role='img' aria-label='" + tip + "'>";
           s += "<span class='mchart-month'>" + MONTH_SHORT[d.m - 1] + " " + d.y + "</span>";
           s += "<span class='mchart-bars'>";
@@ -11518,8 +11587,8 @@
           if (excessPart > 0.001) s += "<span class='mchart-fill seg-excess' style='width:" + pct(excessPart) + "%'></span>";
           s += "</span>";
           s += "<span class='mchart-value'>" + (excessPart > 0.001
-            ? "<span class='unpaid-hours'>" + fmt(excessPart) + "</span>"
-            : fmt(excessPart)) + " saat</span>";
+            ? "<span class='unpaid-hours'>" + fmt(excessPart) + "</span> saat<br>ödenmez"
+            : fmt(excessPart) + " saat") + "</span>";
           s += "</span>";
           s += "</span></div>";
         });
@@ -11637,9 +11706,10 @@
             "<td class='num" + (excess > 0.001 ? " year-excess" : "") +
               "'><span class='ym-label'>Fazla</span>" +
               (excess > 0.001
-                ? "<span class='unpaid-hours'>" + fmt(excess) + "</span>"
-                : fmt(excess)) +
-              "<span class='yr-unit'> saat</span></td>" +
+                ? "<span class='unpaid-hours'>" + fmt(excess) + "</span>" +
+                  "<span class='yr-unit'> saat ödenmez</span>"
+                : fmt(excess) + "<span class='yr-unit'> saat</span>") +
+              "</td>" +
             "<td class='num ym-earn'><span class='ym-label'>Ek Mesai</span>" +
               (earnings.salary ? moneyText(earnings.total) : "—") + "</td>" +
             "</tr>";
@@ -12622,6 +12692,34 @@
         wizardGoStep(1);
       });
       /* ---------- Açılır kapanır bölümler ---------- */
+      /* Başa Dön düğmesi, DÖVİZ KURLARI dahil açılır bölümlerden
+         biri açıkken hemen görünür; açık bölüm yokken sayfa
+         aşağı kaydırılınca belirir, en üstteyken görünmez.
+         Böylece Aylık Mesai Dergisi (detaylı analiz), YILLIK
+         ÇALIŞMA SAATLERİ GRAFİĞİ, MESAİ NASIL HESAPLANIR ve
+         diğer bütün açılır bölümlerde (görev listesi, kalan saat
+         önerisi, aylık grafikler, yapay zekâ analizi, notlar,
+         yedekleme, paylaşım, bilgilendirme) aynı şekilde
+         çalışır. Net Maaşı başlığı varsayılan açık olduğundan
+         tek başına düğmeyi göstermez. Kaydırma eşiği iki yönde
+         farklıdır; sınırda gidip gelip titremez. */
+      var backToTopShown = false;
+      function updateBackToTopBtn() {
+        var btn = document.getElementById("backToTopBtn");
+        if (!btn) return;
+        var anyOpen = false;
+        document.querySelectorAll(
+          '.collapse-toggle[aria-expanded="true"]').forEach(function (t) {
+          if (t.id !== "salaryToggle") anyOpen = true;
+        });
+        var dergi = document.querySelector("#aiBody details.ai-details");
+        if (dergi && dergi.open) anyOpen = true;
+        var y = window.scrollY || document.documentElement.scrollTop || 0;
+        var show = anyOpen || (backToTopShown ? y > 120 : y > 180);
+        backToTopShown = show;
+        btn.hidden = !show;
+        document.body.classList.toggle("back-to-top-visible", show);
+      }
       function setCollapsible(toggle, open) {
         if (!toggle) return;
         var bodyId = toggle.getAttribute("aria-controls");
@@ -12649,6 +12747,7 @@
           yearlyFxState.failedKey = "";
           renderMonthlyBreakdown();
         }
+        updateBackToTopBtn();
       }
       function openCollapsibleById(sectionId) {
         var section = document.getElementById(sectionId);
@@ -12662,6 +12761,36 @@
           setCollapsible(toggle, !isOpen);
         });
       });
+      /* Başa Dön: sayfayı yumuşakça en üste kaydırır (hareket
+         azaltma tercihi açıksa anında gider). Kaydırma ve ekran
+         boyutu değişimi düğme durumunu yeniler; bölüm açılıp
+         kapanınca da (setCollapsible içinden) yenilenir. Dergi
+         başlığı (details) her açılıp kapandığında da yenilenir;
+         toggle olayı kabarcıklanmadığı için yakalama aşamasında
+         dinlenir. */
+      var backToTopTicking = false;
+      function queueBackToTopUpdate() {
+        if (backToTopTicking) return;
+        backToTopTicking = true;
+        window.requestAnimationFrame(function () {
+          backToTopTicking = false;
+          updateBackToTopBtn();
+        });
+      }
+      window.addEventListener("scroll", queueBackToTopUpdate, { passive: true });
+      window.addEventListener("resize", queueBackToTopUpdate);
+      document.getElementById("backToTopBtn").addEventListener("click", function () {
+        var reduceMotion = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+      document.addEventListener("toggle", function (event) {
+        var el = event.target;
+        if (el && el.classList && el.classList.contains("ai-details")) {
+          updateBackToTopBtn();
+        }
+      }, true);
+      updateBackToTopBtn();
       /* Her açılan kategorinin en altındaki Kapat düğmesi:
          başlığa dokunmakla aynı yoldan kapatır (maaş tercihi
          hatırlanır, daktilo/sesli okuma durur); kapanınca
@@ -19205,11 +19334,11 @@
           worked: worked, target: target, remaining: remaining };
         if (aiSectionOpen()) renderAnalysis(false);
       }
-      function aiBar(label, value, max, valueText, cls) {
+      function aiBar(label, value, max, valueText, cls, valueHtml) {
         var pct = max > 0 ? Math.max(2, Math.min(100, value / max * 100)) : 0;
         return "<div class='ai-bar-row'><div class='ai-bar-head'>" +
           "<span class='ai-bar-name'>" + esc(label) + "</span>" +
-          "<span class='ai-bar-val'>" + esc(valueText) + "</span></div>" +
+          "<span class='ai-bar-val'>" + (valueHtml || esc(valueText)) + "</span></div>" +
           "<div class='ai-bar-track' role='img' aria-label='" +
           esc(label + ": " + valueText) + "'>" +
           "<div class='ai-bar-fill" + (cls ? " " + cls : "") +
@@ -19626,8 +19755,9 @@
           fmt(cur.worked) + " saat çalıştın, %25,00 Mesai " + fmt(cur.target) +
           " saat; kotanın %" + fmtPct(pctDone) + "'i doldu.");
         if (excess > 0.001) {
-          robot.push(fmt(excess) + " saat fazla çalışman var; bu kısım " +
-            "hesaba katılmaz, manevi değeri paha biçilemez.");
+          robot.push({ html: "<span class='unpaid-hours'>" + fmt(excess) +
+            "</span> saat fazla çalışman var; bu kısım ödenmez, " +
+            "hesaba katılmaz, manevi değeri paha biçilemez." });
         } else if (cur.remaining > 0.001) {
           robot.push("Kotayı tamamlamak için " + fmt(cur.remaining) +
             " saat daha gerekiyor.");
@@ -19662,7 +19792,7 @@
                 (diffPrev > 0 ? "daha çok" : "daha az") + " çalıştın."));
         }
         robotBody.innerHTML = robot.map(function (t) {
-          return "<p>" + esc(t) + "</p>";
+          return "<p>" + (t && t.html ? t.html : esc(t)) + "</p>";
         }).join("");
 
         var html = "";
@@ -19679,7 +19809,8 @@
         html += aiBar("%25,00 Mesai", cur.target, monthMax, fmt(cur.target) + " saat", "alt");
         if (excess > 0.001) {
           html += aiBar("Fazla", excess, monthMax,
-            fmt(excess) + " saat", "excess");
+            fmt(excess) + " saat ödenmez", "excess",
+            "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat ödenmez");
         }
         if (cur.earnings.salary) {
           html += "<p>Tahmini ek mesai kazancın <strong>" +
@@ -19778,9 +19909,10 @@
         /* 4) Kota tamamlama / fazla çalışma */
         if (excess > 0.001) {
           html += "<h3>Fazla Çalışma Uyarısı</h3>";
-          html += "<p>Kotayı <strong>" + fmt(excess) + " saat</strong> aştın. " +
+          html += "<p>Kotayı <strong><span class='unpaid-hours'>" +
+            fmt(excess) + "</span> saat</strong> aştın. " +
             "Ödeme yalnızca %25,00 Mesai saati (" + fmt(cur.target) +
-            " saat) üzerinden yapılır; aşan kısım hesaba katılmaz" +
+            " saat) üzerinden yapılır; aşan kısım ödenmez, hesaba katılmaz" +
             (hourly
               ? " (karşılığı yaklaşık " + esc(moneyText(excess * hourly)) +
                 " olurdu)"
@@ -19826,7 +19958,7 @@
                 " " + esc(o.title) + "</strong> (" + fmt(o.total) +
                 " saat, kalan kapanır" +
                 (o.excess > 0.001
-                  ? ", <span class='unpaid-hours'>" + fmt(o.excess) + "</span> saat"
+                  ? ", <span class='unpaid-hours'>" + fmt(o.excess) + "</span> saat ödenmez"
                   : "") +
                 ")";
             }).join(". ") + ".</p>";
@@ -19840,7 +19972,8 @@
             "NASIL TAMAMLAYABİLİRİM? bölümüne de bak.</p>";
         } else {
           html += "<h3>Kota Durumu</h3><p>Kota tam tamamlandı; bu ay " +
-            "ekleyeceğin her görev fazla çalışmaya girer, hesaba katılmaz.</p>";
+            "ekleyeceğin her görev fazla çalışmaya girer, ödenmez, " +
+            "hesaba katılmaz.</p>";
         }
 
         /* 5) Dağılım yorumu */
@@ -20055,7 +20188,8 @@
             yearQuotaFilled + " ayda kota doldu" +
             (yearExcessMonths
               ? ", " + yearExcessMonths + " ayda kota aşıldı (toplam " +
-                fmt(yearExcessTotal) + " saat fazla)"
+                "<span class='unpaid-hours'>" + fmt(yearExcessTotal) +
+                "</span> saat fazla, ödenmez)"
               : "") +
             ". Ay ortalaman " + fmt(avgWorked) + " saat" +
             (bestMonth && bestMonth.worked > 0.001
@@ -20075,8 +20209,10 @@
           fmtPct(pctDone) + "'i doldu (" + fmt(payable) + " / " +
           fmt(cur.target) + " ödenecek saat)" +
           (excess > 0.001
-            ? "; ilerleme çubuğu %100,00'de durur, " + fmt(excess) +
-              " saat fazla kırmızı çubukta ayrıca görünür, hesaba katılmaz."
+            ? "; ilerleme çubuğu %100,00'de durur, " +
+              "<span class='unpaid-hours'>" + fmt(excess) + "</span>" +
+              " saat fazla ödenmez, kırmızı çubukta ayrıca görünür, " +
+              "hesaba katılmaz."
             : cur.remaining > 0.001
               ? "; kalan " + fmt(cur.remaining) + " saat, hafta sonu " +
                 "görevleriyle ×1,5 çarpan sayesinde " +
@@ -20096,9 +20232,10 @@
         /* 10) Öneriler: tüm bölümlerden çıkan somut adımlar */
         var aiAdvice = [];
         if (excess > 0.001) {
-          aiAdvice.push("Bu ay kotayı " + fmt(excess) + " saat aştın; " +
-            "yeni görevi gelecek aya bırakırsan aynı çalışma ödenecek " +
-            "saate yazılır.");
+          aiAdvice.push({ html: "Bu ay kotayı " +
+            "<span class='unpaid-hours'>" + fmt(excess) + "</span>" +
+            " saat aştın; bu saat ödenmez, yeni görevi gelecek aya " +
+            "bırakırsan aynı çalışma ödenecek saate yazılır." });
         } else if (cur.remaining > 0.001) {
           aiAdvice.push("Kalan " + fmt(cur.remaining) + " saat için " +
             (calUpcomingEmptyWeekends.length
@@ -20109,7 +20246,7 @@
                 "çalışmayla kapatır."));
         } else {
           aiAdvice.push("Kota tam doldu; bu ay ek görev alırsan tamamı " +
-            "fazlaya girer, hesaba katılmaz.");
+            "fazlaya girer, ödenmez, hesaba katılmaz.");
         }
         if (bestDuty) {
           aiAdvice.push("Saat başına en verimli görevin " + bestDuty.title +
@@ -20147,14 +20284,15 @@
             "kazançları hesaba katılır.");
         }
         if (yearExcessMonths >= 2) {
-          aiAdvice.push("Kayıtlı aylardan " + yearExcessMonths +
-            "'inde kota aşıldı (toplam " + fmt(yearExcessTotal) +
-            " saat fazla); ay ortasında Mesaide İlerleme " +
-            "çubuğuna bakıp görevleri aylara yaymak bu kaybı azaltır.");
+          aiAdvice.push({ html: "Kayıtlı aylardan " + yearExcessMonths +
+            "'inde kota aşıldı (toplam <span class='unpaid-hours'>" +
+            fmt(yearExcessTotal) + "</span> saat fazla, ödenmez); " +
+            "ay ortasında Mesaide İlerleme çubuğuna bakıp görevleri " +
+            "aylara yaymak bu kaybı azaltır." });
         }
         if (aiAdvice.length) {
           html += "<h3>Öneriler</h3><ul>" + aiAdvice.map(function (t) {
-            return "<li>" + esc(t) + "</li>";
+            return "<li>" + (t && t.html ? t.html : esc(t)) + "</li>";
           }).join("") + "</ul>";
         }
 
@@ -20593,12 +20731,12 @@
         var pct = target > 0 ? (Math.min(worked, target) / target * 100) : 0;
         var progressSub = remaining < -0.001
           ? "Ödenecek " + fmt(target) + " saat tamamlandı · " +
-            fmt(Math.max(0, worked - target)) + " saat"
+            fmt(Math.max(0, worked - target)) + " saat ödenmez"
           : fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
         var progressSubHtml = remaining < -0.001
           ? "Ödenecek " + fmt(target) + " saat tamamlandı · " +
             "<span class='r-unpaid'>" + fmt(Math.max(0, worked - target)) +
-            "</span> saat"
+            "</span> saat ödenmez"
           : esc(progressSub);
         /* Ek mesai tutarları raporda görev görev yazılır; maaş
            girilmişse özetin altında tutarın tahmini/kesin olduğu
@@ -20664,7 +20802,7 @@
               ? " &nbsp;·&nbsp; <strong>Ödenecek:</strong> " +
                 fmt(reportEarnings.paidHours) + " saat &nbsp;·&nbsp; " +
                 "<span class='r-unpaid'>" + fmt(reportEarnings.unpaidHours) +
-                "</span> saat"
+                "</span> saat ödenmez"
               : "") + "</p>" +
             reportEarningSummaryLines(reportEarnings).map(function (line) {
               return "<p class='r-month-earning'>" + esc(line) + "</p>";
@@ -20999,7 +21137,7 @@
           ? { parts: [
               { t: "Ödenecek " + fmt(target) + " saat tamamlandı · " },
               { t: fmt(Math.max(0, worked - target)), color: "#b3261e" },
-              { t: " saat" } ] }
+              { t: " saat ödenmez" } ] }
           : fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
         var notes = state.notes.slice().reverse();
 
@@ -21051,7 +21189,7 @@
                     }
                     lines.push({ parts: [
                       { t: fmt(split.unpaid), color: "#b3261e" },
-                      { t: " saat" } ] });
+                      { t: " saat ödenmez" } ] });
                     return lines;
                   }
                   return wrapReportText(mctx,
@@ -21071,7 +21209,7 @@
               totalsLines.push({ parts: [
                 { t: "Ödenecek: " + fmt(reportEarnings.paidHours) + " saat  ·  " },
                 { t: fmt(reportEarnings.unpaidHours), color: "#b3261e" },
-                { t: " saat" } ] });
+                { t: " saat ödenmez" } ] });
             }
             var earningLines = [];
             reportEarningSummaryLines(reportEarnings).forEach(function (line) {
