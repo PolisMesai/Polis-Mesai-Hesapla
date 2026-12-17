@@ -1827,9 +1827,11 @@
       /* Başa Dön düğmesi: yalnızca DÖVİZ KURLARI, Aylık Mesai
          Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
          GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
-         açıkken ve o bölüm ekrandayken sağ kenarın ortasında
-         belirir; takvimde ve diğer bölümlerde görünmez, yalnızca
-         sayfa kaydırıldığı için de çıkmaz. Düğme sayfaların
+         açıkken, o bölüm ekrandayken ve başlıktan aşağı
+         uzaklaşılmışken sağ kenarın ortasında belirir; başlık
+         düğmeyle aynı hizaya gelince kaybolur, sayfa aşağı
+         kaydırılınca tekrar görünür. Takvimde ve diğer
+         bölümlerde görünmez. Düğme sayfaların
          boyutunu etkilemez: sağda şerit ayrılmaz, içerik
          daralmaz, düğme görünürken de gizliyken de sayfa
          genişliği ve yerleşimi aynı kalır. Düğme yalnızca sağ
@@ -4114,9 +4116,12 @@
          katman olarak durur; yalnızca DÖVİZ KURLARI, Aylık Mesai
          Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
          GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
-         açıkken ve o bölüm ekrandayken görünür, dokununca
-         sayfayı yumuşakça en üste kaydırır. Sayfa boyutunu ve
-         içerik yerleşimini etkilemez. -->
+         açıkken, o bölüm ekrandayken ve başlıktan aşağı
+         uzaklaşılmışken görünür. Dokununca açık başlığın olduğu
+         kısım düğmeyle aynı hizaya gelecek şekilde kayar ve
+         düğme orada kaybolur; sayfa aşağı kaydırılınca tekrar
+         görünür. Sayfa boyutunu ve içerik yerleşimini
+         etkilemez. -->
     <button class="back-to-top app-only" id="backToTopBtn" type="button" hidden aria-label="Başa Dön">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       <span>Başa Dön</span>
@@ -12694,48 +12699,105 @@
          analiz (#aiBody içindeki details.ai-details), YILLIK
          ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody) ve MESAİ NASIL
          HESAPLANIR (rulesBody). Düğme, bu başlıklardan biri
-         açıkken ve o bölümün kendisi ekrandayken görünür;
-         takvimde, diğer bölümlerde ve yalnızca sayfa
-         kaydırıldığı için görünmez. Bölüm açık olsa bile
-         ekrandan çıkınca düğme kaybolur, bölüme dönülünce
-         yeniden belirir. Düğme görünürken de gizliyken de
-         sayfa genişliği ve içerik yerleşimi değişmez; gövdeye
-         boyut değiştiren sınıf eklenmez. */
-      function backToTopSectionOnScreen(el) {
-        if (!el) return false;
-        var rect = el.getBoundingClientRect();
-        if (!rect.height) return false;
+         açıkken, o bölümün kendisi ekrandayken ve başlıktan
+         aşağı uzaklaşılmışken görünür; takvimde ve diğer
+         bölümlerde görünmez. Düğmeye basılınca sayfa, açık
+         başlığın ortası düğmenin orta hizasıyla aynı hizaya
+         gelecek şekilde kayar; başlık hizasına gelince düğme
+         kaybolur, sayfa aşağı kaydırılınca tekrar görünür.
+         Sayfanın en üstü veya en altı tam hizayı engellerse
+         ulaşılabilen en yakın konum başlık hizası sayılır;
+         düğme orada da kaybolur ve aşağı kaydırınca yeniden
+         çıkar. Birden çok başlık açıkken düğme, orta hizasının
+         içinde bulunduğu bölüme aittir. Düğme görünürken de
+         gizliyken de sayfa genişliği ve içerik yerleşimi
+         değişmez; gövdeye boyut değiştiren sınıf eklenmez. */
+      var BACK_TO_TOP_SHOW_AWAY_PX = 28;
+      var BACK_TO_TOP_HIDE_AWAY_PX = 8;
+      function backToTopCandidate(key, heading, section) {
+        if (!heading || !section) return null;
+        var headingRect = heading.getBoundingClientRect();
+        var sectionRect = section.getBoundingClientRect();
+        if (!headingRect.height || !sectionRect.height) return null;
         var vh = window.innerHeight ||
           document.documentElement.clientHeight || 0;
-        return rect.bottom > 40 && rect.top < vh - 40;
+        if (!vh) return null;
+        var scrollY = window.pageYOffset ||
+          document.documentElement.scrollTop || 0;
+        var buttonCenterY = vh / 2;
+        var headingCenterY = scrollY + headingRect.top +
+          headingRect.height / 2;
+        var docHeight = Math.max(
+          document.documentElement.scrollHeight || 0,
+          document.body ? document.body.scrollHeight || 0 : 0);
+        var maxScrollY = Math.max(0, docHeight - vh);
+        var targetY = Math.min(maxScrollY,
+          Math.max(0, headingCenterY - buttonCenterY));
+        return {
+          key: key,
+          heading: heading,
+          section: section,
+          targetY: targetY,
+          awayY: scrollY - targetY,
+          sectionBottom: sectionRect.bottom,
+          onScreen: sectionRect.bottom > 40 &&
+            sectionRect.top < vh - 40,
+          containsButtonLine: sectionRect.top <= buttonCenterY &&
+            sectionRect.bottom >= buttonCenterY
+        };
+      }
+      function backToTopCandidates() {
+        var candidates = [];
+        [["fx", "fxBody", "fxSection"],
+         ["monthly", "monthlyBody", "monthlyCard"],
+         ["rules", "rulesBody", "rulesCard"]].forEach(function (item) {
+          var toggle = document.querySelector(
+            '.collapse-toggle[aria-controls="' + item[1] + '"]');
+          if (!toggle ||
+              toggle.getAttribute("aria-expanded") !== "true") return;
+          var candidate = backToTopCandidate(item[0], toggle,
+            document.getElementById(item[2]));
+          if (candidate) candidates.push(candidate);
+        });
+        var aiToggle = document.querySelector(
+          '.collapse-toggle[aria-controls="aiBodyWrap"]');
+        var dergi = document.querySelector("#aiBody details.ai-details");
+        if (aiToggle &&
+            aiToggle.getAttribute("aria-expanded") === "true" &&
+            dergi && dergi.open) {
+          var dergiCandidate = backToTopCandidate("dergi",
+            dergi.querySelector("summary"), dergi);
+          if (dergiCandidate) candidates.push(dergiCandidate);
+        }
+        return candidates;
+      }
+      function backToTopActiveCandidate(awayThreshold) {
+        var eligible = backToTopCandidates().filter(function (candidate) {
+          return candidate.onScreen &&
+            candidate.awayY > awayThreshold;
+        });
+        if (!eligible.length) return null;
+        var containing = eligible.filter(function (candidate) {
+          return candidate.containsButtonLine;
+        });
+        var pool = containing.length ? containing : eligible;
+        var active = pool[0];
+        pool.forEach(function (candidate) {
+          if (candidate.sectionBottom > active.sectionBottom) {
+            active = candidate;
+          }
+        });
+        return active;
       }
       function updateBackToTopBtn() {
         var btn = document.getElementById("backToTopBtn");
         if (!btn) return;
-        var show = false;
-        [["fxBody", "fxSection"],
-         ["monthlyBody", "monthlyCard"],
-         ["rulesBody", "rulesCard"]].forEach(function (pair) {
-          if (show) return;
-          var toggle = document.querySelector(
-            '.collapse-toggle[aria-controls="' + pair[0] + '"]');
-          if (!toggle ||
-              toggle.getAttribute("aria-expanded") !== "true") return;
-          if (backToTopSectionOnScreen(
-                document.getElementById(pair[1]))) show = true;
-        });
-        if (!show) {
-          var aiToggle = document.querySelector(
-            '.collapse-toggle[aria-controls="aiBodyWrap"]');
-          var dergi = document.querySelector("#aiBody details.ai-details");
-          if (aiToggle &&
-              aiToggle.getAttribute("aria-expanded") === "true" &&
-              dergi && dergi.open &&
-              backToTopSectionOnScreen(dergi)) {
-            show = true;
-          }
-        }
-        btn.hidden = !show;
+        /* Küçük bir aralık bırakılır: düğme başlık hizasına
+           varınca kaybolur, aşağı kaydırılınca yeniden çıkar;
+           sınırda yanıp sönmez. */
+        var awayThreshold = btn.hidden ?
+          BACK_TO_TOP_SHOW_AWAY_PX : BACK_TO_TOP_HIDE_AWAY_PX;
+        btn.hidden = !backToTopActiveCandidate(awayThreshold);
       }
       function setCollapsible(toggle, open) {
         if (!toggle) return;
@@ -12778,12 +12840,15 @@
           setCollapsible(toggle, !isOpen);
         });
       });
-      /* Başa Dön: sayfayı yumuşakça en üste kaydırır (hareket
-         azaltma tercihi açıksa anında gider). Kaydırma ve ekran
-         boyutu değişimi düğme durumunu yeniler; bölüm açılıp
-         kapanınca da (setCollapsible içinden) yenilenir. Dergi
-         başlığı (details) her açılıp kapandığında da yenilenir;
-         toggle olayı kabarcıklanmadığı için yakalama aşamasında
+      /* Başa Dön: sayfayı yumuşakça, düğmenin ait olduğu açık
+         başlığın düğmeyle aynı hizaya geleceği konuma kaydırır
+         (hareket azaltma tercihi açıksa anında gider); başlık
+         hizasına varınca düğme kaybolur, aşağı kaydırılınca
+         tekrar görünür. Kaydırma ve ekran boyutu değişimi
+         düğme durumunu yeniler; bölüm açılıp kapanınca da
+         (setCollapsible içinden) yenilenir. Dergi başlığı
+         (details) her açılıp kapandığında da yenilenir; toggle
+         olayı kabarcıklanmadığı için yakalama aşamasında
          dinlenir. */
       var backToTopTicking = false;
       function queueBackToTopUpdate() {
@@ -12797,9 +12862,17 @@
       window.addEventListener("scroll", queueBackToTopUpdate, { passive: true });
       window.addEventListener("resize", queueBackToTopUpdate);
       document.getElementById("backToTopBtn").addEventListener("click", function () {
+        var candidate = backToTopActiveCandidate(
+          BACK_TO_TOP_HIDE_AWAY_PX);
+        if (!candidate) {
+          updateBackToTopBtn();
+          return;
+        }
         var reduceMotion = window.matchMedia &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        window.scrollTo({ top: candidate.targetY,
+          behavior: reduceMotion ? "auto" : "smooth" });
+        queueBackToTopUpdate();
       });
       document.addEventListener("toggle", function (event) {
         var el = event.target;
