@@ -422,6 +422,22 @@
         font-size: .92rem; line-height: 1.4; font-weight: 800;
         overflow-wrap: break-word;
       }
+      /* Somut örnek ve görev ayını bulma notu: hangi ayın
+         parasının hangi ayın maaşıyla eşleşeceğini gösterir. */
+      .salary-cal-example {
+        margin: 9px 0 2px; padding: 8px 10px;
+        border: 1.5px solid var(--good); border-radius: 12px;
+        background: var(--good-soft); color: var(--ink);
+        font-size: .92rem; line-height: 1.45; font-weight: 800;
+        overflow-wrap: break-word;
+      }
+      .salary-cal-month-note {
+        margin: 6px 0 2px; padding: 8px 10px;
+        border: 1.5px solid var(--primary); border-radius: 12px;
+        background: var(--primary-soft, var(--card)); color: var(--ink);
+        font-size: .92rem; line-height: 1.45; font-weight: 800;
+        overflow-wrap: break-word;
+      }
       .salary-cal-panel label { display: block; margin: 8px 0 4px; font-size: .88rem; font-weight: 800; color: var(--primary-dark); }
       .salary-cal-panel label:first-of-type { margin-top: 0; }
       .salary-cal-panel select, .salary-cal-panel input { width: 100%; font-weight: 800; }
@@ -3385,26 +3401,28 @@
             <div class="salary-cal-panel" id="salaryCalPanel" hidden>
               <p class="salary-cal-era" id="salaryCalEra">2011 Öncesi için kalibrasyon yapıyorsun.</p>
               <ol class="salary-cal-steps">
-                <li>Ek mesainin bankaya yattığı ayı seç (hazır gelir).</li>
-                <li>Bankaya yatan tutarı yaz. İki seferde geldiyse toplamını yaz.</li>
-                <li>Saat ve tutardan net maaşın kendiliğinden bulunur; istersen <strong>Maaşı Bul</strong> ile maaş alanına yazdır.</li>
+                <li><strong>Görev ayını seç:</strong> kalibrasyon ayı, görevi yaptığın aydır; paranın bankaya yattığı ay değildir. Ek mesai parası görev ayından 2-3 ay sonra bankaya yatar; bankada gördüğün ödeme, 2-3 ay önceki görev ayının parasıdır.</li>
+                <li><strong>Net maaş</strong> alanına görev ayının net maaşını yaz (bordrodaki net maaş; panel hazır getirir, yanlışsa düzelt). Saat ve tutardan net maaşın kendiliğinden de bulunur; istersen <strong>Maaşı Bul</strong> ile maaş alanına yazdır.</li>
+                <li><strong>Bankaya yatan ek mesai</strong> alanına o görev ayı için bankaya yatan tutarı yaz. İki seferde geldiyse toplamını yaz.</li>
                 <li>Kaydet'e bas. Hepsi bu; hesabın kesin olur.</li>
               </ol>
+              <p class="salary-cal-example">Örnek: Mart görevlerinin ek mesaisi Mayıs'ta 30.000 TL yattıysa kalibrasyon ayı Mart, net maaş Mart maaşı, tutar 30.000 TL'dir.</p>
               <p class="salary-cal-status" id="salaryCalStatus" hidden></p>
-              <label for="salaryCalMonth">Kalibrasyon ayı</label>
+              <label for="salaryCalMonth">Görev ayı (kalibrasyon ayı)</label>
               <select id="salaryCalMonth"></select>
+              <p class="salary-cal-month-note">Paranın yattığı ayı değil, görevi yaptığın ayı seç. Emin değilsen ödemenin geldiği aydan 2-3 ay geriye bak.</p>
               <p class="salary-cal-debt-note">Bankaya borç kesintisiyle düşük yatıyorsa bordrodaki net maaşını gir.</p>
               <div class="salary-cal-grid">
                 <div>
-                  <label for="salaryCalNet">O ayın net maaşı (TL)</label>
+                  <label for="salaryCalNet">Görev ayının net maaşı (TL)</label>
                   <input type="text" id="salaryCalNet" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 100.000" />
                 </div>
                 <div>
-                  <label for="salaryCalHours">Ödenecek saat</label>
+                  <label for="salaryCalHours">Görev ayının ödenecek saati</label>
                   <input type="text" id="salaryCalHours" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 40,875" />
                 </div>
               </div>
-              <label for="salaryCalAmount">Bankaya yatan ek mesai (TL)</label>
+              <label for="salaryCalAmount">O görev ayı için bankaya yatan ek mesai (TL)</label>
               <div class="salary-cal-row">
                 <div class="salary-cal-amount-wrap">
                   <input type="text" id="salaryCalAmount" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Örn. 25.000" />
@@ -3879,7 +3897,7 @@
             <li>Normal mesai: hafta içi perşembe hariç <strong>7,5 saat</strong>, perşembe <strong>9 saat</strong>. Hafta sonları ve resmî tatillerde mesai yoktur.</li>
             <li>Resmî tatil olarak sadece <strong>KKTC ve Türkiye</strong> tatilleri sayılır.</li>
             <li>Toplam mesainin <strong>%25,00</strong>'i kadar saatin ücreti ödenir; ödenecek saat budur.</li>
-            <li>Ek mesai hesabı göreve başlama dönemine göre yapılır. <strong>2011 Öncesi</strong> göreve başlayanlarda kalibrasyon yoksa net maaş <strong>166,1767</strong>'ye bölünerek saat ücreti bulunur. <strong>2011 Sonrası</strong> göreve başlayanlarda net maaştan brüt maaş geri çözülür (Sosyal Sigorta <strong>%7,50</strong>, İhtiyat Sandığı <strong>%4,00</strong> ve gelir vergisi tarifesiyle yaklaşık); brüt maaş <strong>160</strong>'a bölünüp ödenecek saatle çarpılır, ek mesaiden yalnızca gelir vergisi farkı düşülür. Kesintiler kişiye göre değiştiği için tutar, gerçek ödemeyle doğrulanana kadar tahminidir; tahminde vergi, girilmiş aylık maaşlardan biriken kümülatif matraha ve ek mesainin 3 ay sonraki ödeme ayındaki dilim konumuna göre hesaplanır. Kesin sonuç istenirse iki dönemde de <strong>Kalibrasyon Yap</strong> düğmesine basılır; düğme ekran kilidiyle korunur, panel kilit doğrulaması geçince açılır ve bir ayın bankaya yatan ek mesaisi girilir; kişisel bölen çıkarılır ve o yılın hesabı o bölenle yapılır. Kalibrasyon dönem ve yıl başına ayrı saklanır; bir yılın kalibrasyonu başka yılı, bir dönemin kalibrasyonu diğer dönemi etkilemez. Kalibrasyon yılın herhangi bir ayında yapılabilir; ödeme hangi yıla aitse o yıl kalibre edilir. Panelde ödenecek saat ve bankaya yatan tutar girilince net maaş geriye doğru bulunur ve kesin etiketiyle gösterilir: <strong>2011 Öncesi</strong>'nde net maaş = yatan ek mesai × 166,1767 ÷ ödenecek saat; <strong>2011 Sonrası</strong>'nda bordro yapısıyla (ödenekler maaşın %21,00'i, brüt maaşın 1,21 katı; Sosyal Sigorta maaşın %8,25'i, İhtiyat Sandığı maaşın %4,60'ı; vergi kümülatif dilimlerle) sayısal olarak çözülür. <strong>Maaşı Bul</strong> bulunan maaşı maaş alanına yazar. Girilen net maaş saat ve tutardan bulunandan farklıysa uygulama kaydetmeden önce "Net Maaşınız budur:" uyarısını çıkarır; bulunan miktar kırmızı yazıyla görünür ve altında "Sizin yazdığınız kesintili maaş olabilir. (Bankaya yatan maaş + kesintiler = net maaşınızdır.) Bordrodaki net maaşınızı girin. Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz." açıklaması yazar. <strong>Maaşı bulunanla değiştir</strong>, <strong>Devam Et ve Kaydet</strong> ve <strong>Vazgeç</strong> seçenekleri çıkar; doğru maaşta uyarı çıkmaz. Dönemini maaş kutusunun altındaki <strong>2011 Öncesi</strong> / <strong>2011 Sonrası</strong> düğmelerinden seç; seçili dönem mavi görünür ve tüm kazançlar seçilen hesapla güncellenir.</li>
+            <li>Ek mesai hesabı göreve başlama dönemine göre yapılır. <strong>2011 Öncesi</strong> göreve başlayanlarda kalibrasyon yoksa net maaş <strong>166,1767</strong>'ye bölünerek saat ücreti bulunur. <strong>2011 Sonrası</strong> göreve başlayanlarda net maaştan brüt maaş geri çözülür (Sosyal Sigorta <strong>%7,50</strong>, İhtiyat Sandığı <strong>%4,00</strong> ve gelir vergisi tarifesiyle yaklaşık); brüt maaş <strong>160</strong>'a bölünüp ödenecek saatle çarpılır, ek mesaiden yalnızca gelir vergisi farkı düşülür. Kesintiler kişiye göre değiştiği için tutar, gerçek ödemeyle doğrulanana kadar tahminidir; tahminde vergi, girilmiş aylık maaşlardan biriken kümülatif matraha ve ek mesainin 3 ay sonraki ödeme ayındaki dilim konumuna göre hesaplanır. Kesin sonuç istenirse iki dönemde de <strong>Kalibrasyon Yap</strong> düğmesine basılır; düğme ekran kilidiyle korunur, panel kilit doğrulaması geçince açılır ve görev ayı seçilir; o görev ayının net maaşı ile o ay için bankaya sonradan yatan ek mesai girilir (para görev ayından 2-3 ay sonra yatar, paranın yattığı ay seçilmez); kişisel bölen çıkarılır ve o yılın hesabı o bölenle yapılır. Kalibrasyon dönem ve yıl başına ayrı saklanır; bir yılın kalibrasyonu başka yılı, bir dönemin kalibrasyonu diğer dönemi etkilemez. Kalibrasyon yılın herhangi bir ayında yapılabilir; ödeme hangi yıla aitse o yıl kalibre edilir. Panelde ödenecek saat ve bankaya yatan tutar girilince net maaş geriye doğru bulunur ve kesin etiketiyle gösterilir: <strong>2011 Öncesi</strong>'nde net maaş = yatan ek mesai × 166,1767 ÷ ödenecek saat; <strong>2011 Sonrası</strong>'nda bordro yapısıyla (ödenekler maaşın %21,00'i, brüt maaşın 1,21 katı; Sosyal Sigorta maaşın %8,25'i, İhtiyat Sandığı maaşın %4,60'ı; vergi kümülatif dilimlerle) sayısal olarak çözülür. <strong>Maaşı Bul</strong> bulunan maaşı maaş alanına yazar. Girilen net maaş saat ve tutardan bulunandan farklıysa uygulama kaydetmeden önce "Net Maaşınız budur:" uyarısını çıkarır; bulunan miktar kırmızı yazıyla görünür ve altında "Sizin yazdığınız kesintili maaş olabilir. (Bankaya yatan maaş + kesintiler = net maaşınızdır.) Bordrodaki net maaşınızı girin. Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz." açıklaması yazar. <strong>Maaşı bulunanla değiştir</strong>, <strong>Devam Et ve Kaydet</strong> ve <strong>Vazgeç</strong> seçenekleri çıkar; doğru maaşta uyarı çıkmaz. Dönemini maaş kutusunun altındaki <strong>2011 Öncesi</strong> / <strong>2011 Sonrası</strong> düğmelerinden seç; seçili dönem mavi görünür ve tüm kazançlar seçilen hesapla güncellenir.</li>
             <li>Görevler (maç hariç) hafta içi <strong>×1,1</strong>, hafta sonu ve resmî tatilde <strong>×1,5</strong> ile çarpılır.</li>
             <li><strong>Maç görevleri sabittir, değişmez:</strong> hafta içi oynanan maçlar <strong>3 saat</strong>, hafta sonu oynanan maçlar <strong>4,5 saat</strong> olarak hesaplanır. Maç eklerken başlangıç saati girilir; bitiş saati sabit süre eklenerek kendiliğinden hesaplanır, maç ertesi güne sarkarsa bitiş tarihi ertesi gün olur. <strong>Gündüz Maçı</strong> / <strong>Gece Maçı</strong> başlangıç saatinden kendiliğinden önerilir (18.00 sonrası Gece), istenirse değiştirilir; bu seçim saati değiştirmez.</li>
             <li><strong>Seçim ve İhraç görevleri</strong> %25,00 kuralından bağımsızdır: saatleri mesai hesabına katılmaz, kotayı tüketmez; görev eklerken elle yazılan <strong>sabit ödemesi</strong> ekstra (+ ödeme) olarak gösterilir.</li>
@@ -5869,7 +5887,7 @@
       function fmtSalaryInput(v) {
         return fmtMoneyNumber(v);
       }
-      /* Net maaş kutusunda tutar TL ile görünür (örn. 192.334,00 TL);
+      /* Net maaş kutusunda tutar TL ile görünür (örn. 100.000,00 TL);
          "✓ Net maaş girildi" yazısı sade kalır, TL içermez. */
       function fmtSalaryInputTL(v) {
         return fmtSalaryInput(v) + " TL";
@@ -6070,9 +6088,8 @@
          (kümülatif)). Girilen saat ve tutar için M, modelin
          ürettiği net ek mesai girilen tutara eşitlenerek
          ikiye bölmeyle çözülür; sonuç kesin etiketiyle
-         gösterilir. Doğrulama: Ağustos, 40,875 saat,
-         30.590,81 TL için bulunan net maaş 132.774,40 TL'dir
-         (bordrodaki net 132.774,05 TL; sapma 0,35 TL).
+         gösterilir. Doğrulama gerçek bordro örneğiyle
+         yapılmıştır (sapma kuruş düzeyindedir).
          Kümülatif konum dilim sınırını aşarken model aynı tutarı
          iki yakın maaşla da üretebilir; tarama bütün kökleri
          bulur, girilen/kayıtlı maaşa en yakın kök seçilir,
@@ -8970,7 +8987,7 @@
             var calWhen = (calParts.length === 2 &&
               +calParts[1] >= 1 && +calParts[1] <= 12)
               ? MONTH_NAMES[+calParts[1] - 1] + " " + calParts[0] +
-                " ödemesiyle yapıldı"
+                " görev ayıyla yapıldı"
               : viewYear + " yılı için yapıldı";
             status.textContent = "✓ Kalibre edildi — hesabın kesin. " +
               "Kalibrasyon: " + calWhen + ", bölen " +
@@ -9266,7 +9283,7 @@
               return;
             }
             if (net === null) {
-              calMsg("O ayın net maaşını TL olarak yaz ya da saat ve tutarı yazıp Maaşı Bul'a bas. Örn. 100.000", false);
+              calMsg("Görev ayının net maaşını TL olarak yaz ya da saat ve tutarı yazıp Maaşı Bul'a bas. Örn. 100.000", false);
               if (netEl) netEl.focus();
               return;
             }
@@ -9276,7 +9293,7 @@
               return;
             }
             if (amount === null) {
-              calMsg("O ay bankaya yatan ek mesaiyi TL olarak yaz; kuruşuyla yazarsan kalibrasyon kuruşu kuruşuna olur. Örn. 25.000,00", false);
+              calMsg("O görev ayı için bankaya yatan ek mesaiyi TL olarak yaz; kuruşuyla yazarsan kalibrasyon kuruşu kuruşuna olur. Örn. 25.000,00", false);
               if (amountEl) amountEl.focus();
               return;
             }
@@ -9621,7 +9638,7 @@
           salaryHiddenDraft = { monthKey: ymKeyOf(monthOf()), value: input.value };
         });
         /* Yazarken girişe dokunulmaz; alandan çıkınca maaş
-           bankacılık biçiminde TL ile gösterilir (örn. 192.334,00 TL). */
+           bankacılık biçiminde TL ile gösterilir (örn. 100.000,00 TL). */
         input.addEventListener("blur", function () {
           if (salaryState.hide) {
             if (!salaryHiddenDraftEditing &&
