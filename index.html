@@ -2065,9 +2065,9 @@
       #addMsg:not(:empty), #undoAddBtn:not([hidden]) { margin-top: 10px; }
       .undo-row .msg { flex: 1 1 auto; }
       #undoAddBtn[hidden] { display: none !important; }
-      /* Düzelt: son form değişikliğini geri alır; alt çubukta
-         Temizle, İleri, Kaydet ve mikrofonla aynı sırada ve
-         aynı yükseklikte durur, diğerleriyle aynı belirginliktedir.
+      /* Düzelt: son form değişikliğini geri alır; alt sırada
+         Temizle, İleri ve Kaydet ile eşit boyda durur,
+         diğerleriyle aynı belirginliktedir.
          Geçmiş yoksa soluk görünür ama yeri değişmez */
       #undoDutyFormBtn { font-weight: 900; }
       #undoDutyFormBtn:disabled { opacity: .45; cursor: default; }
@@ -2130,9 +2130,12 @@
       .wizard-pane[hidden], #newDutyWrap[hidden] { display: none !important; }
       .wizard-pane h3 { margin: 14px 0 4px; font-size: 1.05rem; color: var(--primary-dark); }
       .wizard-hint { margin: 0; font-size: .9rem; color: var(--ink-soft); line-height: 1.5; }
-      /* Alt çubuk: Geri/İleri ve mikrofon panelin altında yapışkan
-         durur; içerik kaydırılırken de sağ başparmağın altında
-         kalır, tek elle rahat dokunulur */
+      /* Alt çubuk panelin altında yapışkan durur: sıranın tam
+         ortasının üstünde, alt düğmelere değmeden ve üst üste
+         gelmeden duran yuvarlak mikrofon, altta eşit boylu
+         düğme sırası.
+         İçerik kaydırılırken de hep görünür, tek elle rahat
+         dokunulur */
       .wizard-bottom {
         position: sticky; bottom: 0; z-index: 6;
         margin: 12px -16px calc(-16px - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -2140,26 +2143,37 @@
         background: var(--card); border-top: 1.5px solid var(--line);
         box-shadow: 0 -6px 18px rgba(2, 71, 110, .14);
       }
-      /* Mikrofon: sağ altta büyük yuvarlak düğme; açık mavi
-         zemin, koyu mavi çerçeve ve mikrofon simgesiyle yeşil
-         köşeli Kaydet düğmesinden bir bakışta ayrılır.
-         Telefonu sağ eliyle tutan kişinin başparmağı ekranı
-         kavramadan ulaşır */
+      /* Mikrofon: alt düğme sırasının tam ortasının üstünde
+         duran tam daire düğme (üst orta). Alt düğmelere
+         değmez, üst üste gelmez: alt kenarıyla alt sıranın
+         üst kenarı arasında belirgin boşluk vardır (16px;
+         çevresindeki 5px beyaz halkayla bile en az 10px
+         boşluk kalır). Genişliği yüksekliğine eşit ve
+         köşeleri tam yuvarlaktır; koyu mavi dolgusu ve beyaz
+         mikrofon simgesiyle alttaki düğmelerden bir bakışta
+         ayrılır, yazılarını kapatmaz */
+      .mic-row {
+        display: flex; justify-content: center;
+        position: relative; z-index: 2;
+        margin: 0 0 16px;
+      }
       .mic-btn {
-        flex: 1.35 1 0; align-self: stretch; min-width: 0;
-        width: auto; height: 4.5rem; min-height: 4.5rem; padding: 4px 2px;
+        flex: 0 0 auto; align-self: center;
+        width: 4.25rem; height: 4.25rem; min-height: 4.25rem;
+        aspect-ratio: 1 / 1; padding: 2px;
         display: inline-flex; flex-direction: column; gap: 1px;
         align-items: center; justify-content: center;
         cursor: pointer;
-        border: 2px solid #1565c0; border-radius: 999px;
-        background: linear-gradient(180deg, #e3f2fd 0%, #bbdefb 55%, #90caf9 100%);
-        color: #0d47a1;
+        border: 2px solid #08306b; border-radius: 50%;
+        background: #0d47a1;
+        color: #ffffff;
+        box-shadow: 0 0 0 5px var(--card), 0 6px 14px rgba(8, 48, 107, .35);
         -webkit-tap-highlight-color: transparent;
         touch-action: none; user-select: none; -webkit-user-select: none;
         -webkit-touch-callout: none;
       }
-      .mic-btn svg { flex: 0 0 auto; display: block; width: 28px; height: 28px; }
-      .mic-hint { font-size: clamp(.5rem, 2.5vw, .62rem); letter-spacing: -.2px; font-weight: 900; line-height: 1.05; text-align: center; }
+      .mic-btn svg { flex: 0 0 auto; display: block; width: 24px; height: 24px; color: #ffffff; }
+      .mic-hint { max-width: 3.4rem; font-size: .56rem; letter-spacing: -.2px; font-weight: 900; line-height: 1.1; text-align: center; color: #ffffff; }
       .mic-btn:active { filter: brightness(.93); }
       .mic-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .mic-btn[hidden] { display: none !important; }
@@ -2172,7 +2186,7 @@
         @keyframes mic-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
         @keyframes mic-ring {
           0% { box-shadow: 0 0 0 0 rgba(198, 40, 40, .45); }
-          70% { box-shadow: 0 0 0 14px rgba(198, 40, 40, 0); }
+          70% { box-shadow: 0 0 0 8px rgba(198, 40, 40, 0); }
           100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, 0); }
         }
       }
@@ -2350,30 +2364,35 @@
       }
       .wizard-warn[hidden] { display: none !important; }
       .wizard-warn .btn { margin-top: 10px; width: 100%; }
-      /* Alt düğmeler tek sırada: Düzelt, Temizle, İleri,
-         Kaydet ve Basılı tut konuş aynı yükseklikte, taşmadan.
-         2. adımda Geri de aynı sıraya dar olarak katılır */
+      /* Alt düğmeler tek sırada ve eşit boyda: Düzelt,
+         Temizle, İleri ve Kaydet aynı genişlik ve
+         yüksekliktedir; 2. adımda Geri de aynı sıraya aynı
+         boyda katılır. Mikrofon bu sırada değildir, çubuğun
+         üstünde ortada durur */
       .wizard-nav { display: flex; gap: 6px; flex-wrap: nowrap; align-items: stretch; }
       .wizard-nav .btn {
-        flex: 1 1 0; min-width: 0; height: 4.5rem; min-height: 4.5rem;
-        font-size: clamp(.78rem, 3.7vw, .96rem); font-weight: 800;
+        flex: 1 1 0; min-width: 0; height: 4rem; min-height: 4rem;
+        font-size: clamp(.8rem, 3.8vw, 1rem); font-weight: 800;
         padding: 6px 2px; white-space: nowrap; border-radius: 16px;
       }
-      .wizard-nav #wizardBackBtn { flex: .72 1 0; }
-      .wizard-nav #undoDutyFormBtn { flex: 1 1 0; }
-      .wizard-nav #clearDutyBtn { flex: 1.08 1 0; }
-      .wizard-nav #addDutyBtn { flex: .82 1 0; }
-      /* Kaydet: alt çubukta belirgin yeşil ve köşeli; basınca
-         görev kaydedilir ve ekran kapanır. Yanındaki yuvarlak
-         mavi mikrofon düğmesiyle karışmaması için aralarına
-         sıradaki olağan boşluktan belirgin biçimde daha geniş
-         bir boşluk bırakılır */
+      /* Geri de sıraya girince beş düğme olur; yazılar dar
+         ekranda kesilmesin diye bir boy küçülür, boylar
+         yine eşit kalır */
+      .wizard-nav:has(#wizardBackBtn:not([hidden])) .btn {
+        font-size: clamp(.72rem, 3.4vw, .92rem); padding: 6px 1px;
+      }
+      /* Kaydet: alt sırada belirgin yeşil ve köşeli (diğer
+         düğmelerden daha az yuvarlak köşe); basınca görev
+         kaydedilir ve ekran kapanır. Üstte ortada duran tam
+         daire, koyu mavi mikrofon düğmesiyle karışmaz */
       .wizard-nav #saveDutyBtn {
-        flex: 1.08 1 0; background: #2e7d32; color: #ffffff;
-        border: 1.5px solid #1b5e20; border-radius: 10px;
+        background: #2e7d32; color: #ffffff;
+        border: 1.5px solid #1b5e20; border-radius: 8px;
       }
       .wizard-nav #saveDutyBtn:active { background: #1b5e20; }
-      .wizard-nav #voiceBtn { margin-left: 12px; }
+      /* İleri'ye de diğerleriyle aynı kalınlıkta çerçeve:
+         alt sıradaki düğmeler milimi milimine eşit boyda olur */
+      .wizard-nav #addDutyBtn { border: 1.5px solid var(--primary); }
       .wizard-nav .btn[hidden] { display: none !important; }
       /* Klavye açılınca panel klavyenin üstünde kalır */
       .sheet-overlay, .time-picker-overlay, .share-overlay { top: var(--vv-top, 0px); height: var(--vv-height, 100dvh); }
@@ -4160,11 +4179,15 @@
             </div>
           </div>
 
-          <!-- Alt çubuk yapışkandır: Düzelt, Temizle, İleri,
-               Kaydet ve Basılı tut konuş düğmeleri aynı sırada
-               ve aynı yükseklikte, içerik kaydırılırken de hep
-               altta görünür. Yukarıda Tamam düğmesi yoktur;
-               Kaydet görevi kaydedip ekranı kapatır -->
+          <!-- Alt çubuk yapışkandır: Basılı tut konuş düğmesi
+               alt sıranın tam ortasının üstünde, alt düğmelere
+               değmeden ve üst üste gelmeden, arada belirgin
+               boşlukla duran yuvarlak mavi düğmedir; Düzelt,
+               Temizle, İleri, Kaydet (ve varsa
+               Geri) altta tek sırada eşit boyda dizilir.
+               İçerik kaydırılırken de hep altta görünür.
+               Yukarıda Tamam düğmesi yoktur; Kaydet görevi
+               kaydedip ekranı kapatır -->
           <div class="wizard-bottom">
             <div class="voice-status" id="voiceStatus" role="status" aria-live="polite"></div>
             <div class="voice-suggest" id="voiceSuggest" role="alertdialog" aria-label="Sesli tahmin onayı" hidden>
@@ -4174,6 +4197,9 @@
                 <button class="btn secondary" id="voiceSuggestNoBtn" type="button">Hayır</button>
               </div>
             </div>
+            <div class="mic-row">
+              <button class="mic-btn" id="voiceBtn" type="button" aria-label="Basılı tut, konuş" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="mic-hint">Basılı tut, konuş</span></button>
+            </div>
             <div class="wizard-nav">
               <button class="btn secondary" id="wizardBackBtn" type="button" hidden>Geri</button>
               <button class="btn secondary" id="undoDutyFormBtn" type="button" aria-label="Düzelt, son değişikliği geri al" disabled>Düzelt</button>
@@ -4181,7 +4207,6 @@
               <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none">Vazgeç</button>
               <button class="btn" id="addDutyBtn" type="button">İleri</button>
               <button class="btn save-duty-btn" id="saveDutyBtn" type="button">Kaydet</button>
-              <button class="mic-btn" id="voiceBtn" type="button" aria-label="Basılı tut, konuş" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="mic-hint">Basılı tut, konuş</span></button>
             </div>
             <div class="voice-unsupported" id="voiceUnsupported" role="status" hidden></div>
             <div class="undo-row">
@@ -14174,7 +14199,7 @@
 
       /* ---------- Sesli görev ekleme (bas-konuş) ----------
          Mikrofon düğmesi yalnızca Görev Ekle ekranının içinde,
-         sağ altta Geri/İleri'nin yanında durur; üzerinde
+         alt sıranın tam ortasının üstünde durur; üzerinde
          "Basılı tut, konuş" yazar. Düğmeye basılı tutulduğu
          sürece kayıt yapılır, parmak çekilince kayıt durur ve
          söylenen işlenir; sürekli dinleme yoktur, böylece
