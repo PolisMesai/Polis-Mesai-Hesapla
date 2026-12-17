@@ -16306,8 +16306,12 @@
         }
         return out;
       }
-      function applyVoiceResult(rawText) {
+      function applyVoiceResult(rawText, opts) {
+        opts = opts || {};
         var parsed = parseTaskVoice(rawText).parsed;
+        /* Kayıtlı olmayan, açıkça söylenmemiş görev adı forma
+           yazılmaz (voiceApplyFields kapısı): yanlış duyulan
+           sözler kendiliğinden görev adı olamaz */
         var dateEl = document.getElementById("dutyDate");
         var titleEl = document.getElementById("dutyTitle");
         var startEl = document.getElementById("dutyStart");
@@ -16327,7 +16331,7 @@
            bitiş "kendiliğinden dolmuş" sayılır; başlangıç sesle
            değişirse bitiş bilinen süreyle kayar */
         var endFromProfile = false;
-        if (parsed.title) {
+        if (parsed.title && !opts.skipTitle) {
           var known = profileForTitle(parsed.title);
           if (known) {
             var endBeforeProfile = endEl.value;
@@ -16780,10 +16784,9 @@
         voiceEndDateExplicit = true;
         refreshHoursField();
       }
-      var VOICE_KNOWN_DUTIES = ["Kapalı Maraş", "Maraş", "Pile Akşam",
-        "Pile Gece", "Pile Gündüz", "Liman Sabah", "Liman Gece", "Maç",
-        "Gündüz Maçı", "Gece Maçı", "Seçim", "İhraç", "Denetleme",
-        "Huzur Operasyonu", "Alarm"];
+      /* Hazır görev adı listesi yoktur: görev adı yalnızca
+         kullanıcının kaydettiği, "görevin adı ..." diye açıkça
+         söylediği ya da görev adı sorusuna cevap verdiği addır */
       function voiceRawTokens(raw) {
         return String(raw || "").trim().split(/\s+/).filter(function (t) { return !!t; });
       }
@@ -16920,7 +16923,6 @@
         (wizardProfilesCache || dutyProfiles()).forEach(function (p) {
           phrases.push(norm(p.title).trim());
         });
-        VOICE_KNOWN_DUTIES.forEach(function (t) { phrases.push(norm(t)); });
         phrases.sort(function (a, b) { return b.length - a.length; });
         phrases.forEach(function (phrase) {
           var pt = phrase.split(" ");
@@ -17217,7 +17219,7 @@
       function voiceHelp(raw) {
         voiceFeedback(raw, "Uygulama sırayla sorar: görev adı, başlangıç tarihi, " +
           "başlangıç saati, aynı gün mü ertesi gün mü, bitiş tarihi, bitiş saati. " +
-          "Tek cümlede de söyleyebilirsin: “Pile Gece 17 Aralık saat 17.30 ertesi gün " +
+          "Tek cümlede de söyleyebilirsin: “görevin adı Pile Gece, 17 Aralık saat 17.30 ertesi gün " +
           "bitiş saati 7.30”. Anlaşılamayan alan tekrar sorulur. “Düzelt”, “temizle”, " +
           "“bitiş sonra girilecek” ve “kaydet” her adımda çalışır.");
       }
@@ -17397,11 +17399,6 @@
             return { title: profiles[i].title, profile: profiles[i] };
           }
         }
-        for (var k = 0; k < VOICE_KNOWN_DUTIES.length; k++) {
-          if (norm(VOICE_KNOWN_DUTIES[k]) === joined) {
-            return { title: VOICE_KNOWN_DUTIES[k], profile: null };
-          }
-        }
         return null;
       }
       function voiceFormSummaryText() {
@@ -17418,42 +17415,6 @@
                 : " (aynı gün)") : ""));
         }
         return parts.join("; ");
-      }
-      function voiceFillKnownDuty(label, raw) {
-        voiceSeqActivate();
-        var isPeriodLabel = /maçı$/i.test(label) && label !== "Maç";
-        var title = isPeriodLabel ? "Maç" : label;
-        var dateEl = document.getElementById("dutyDate");
-        if (!dateEl.value) dateEl.value = dateOffsetStr(0);
-        document.getElementById("dutyTitle").value = title;
-        dutyWheelSelectedTitle = "";
-        dutyWheelPending = false;
-        wizardNewDutyOpen = true;
-        var wrap = document.getElementById("newDutyWrap");
-        if (wrap) wrap.hidden = false;
-        if (isPeriodLabel) {
-          formMatchPeriod = norm(label).indexOf("gece") !== -1 ? "gece" : "gunduz";
-        }
-        var defaults = knownDutyDefaultTimes(title, dateEl.value);
-        if (defaults && defaults.start) {
-          document.getElementById("dutyStart").value = defaults.start;
-          if (defaults.end) {
-            document.getElementById("dutyEnd").value = defaults.end;
-            voiceEndExplicit = false;
-            document.getElementById("dutyEndDate").value =
-              addDaysStr(dateEl.value, defaults.offset || 0);
-          }
-          wizardEndLater = false;
-          formPreservedHours = null;
-          if (isMatchDuty(title) && !formMatchPeriod) {
-            formMatchPeriod = suggestMatchPeriod(defaults.start);
-          }
-        }
-        voiceSeqMark("title");
-        refreshHoursField();
-        voiceSeqSanitize();
-        wizardGoStep(2);
-        voiceFeedback(raw, "Görev adı " + title + " yazıldı.");
       }
       function voiceSelectProfile(profile, raw) {
         voiceSeqActivate();
@@ -17489,8 +17450,11 @@
         wizardGoStep(2);
         voiceFeedback(raw, "Görev adı " + profile.title + " yazıldı.");
       }
-      /* Tahmin adayları: sayfadaki tüm düğmeler/alanlar, kayıtlı
-         görevler ve bilinen görev adları */
+      /* Tahmin adayları: sayfadaki düğmeler/alanlar ve yalnızca
+         adı, tarih düzeni (aynı gün/ertesi gün) ve saatleri
+         aynen en az iki kayıtlı görevde tekrarlamış görevler
+         (hasPattern). Tek kayıtlı görevde ve kayıtlı olmayan
+         hazır adlarda tahmin/öneri yapılmaz, forma yazılmaz */
       function voiceCandidates() {
         var list = [];
         function cmd(label, phrases, run) {
@@ -17541,22 +17505,13 @@
         cmd("Sabit Ödeme", ["sabit odeme"],
           function (raw) { voiceExpectField("fixedPay", raw); });
         cmd("Yardım", ["yardim"], function (raw) { voiceHelp(raw); });
-        var seen = {};
         (wizardProfilesCache || dutyProfiles()).forEach(function (p) {
-          seen[norm(p.title).trim()] = true;
+          if (!p.hasPattern) return;
           (function (profile) {
             cmd(profile.title, [norm(profile.title).trim()], function (raw) {
               voiceSelectProfile(profile, raw);
             });
           })(p);
-        });
-        VOICE_KNOWN_DUTIES.forEach(function (label) {
-          if (seen[norm(label)]) return;
-          (function (knownLabel) {
-            cmd(knownLabel, [norm(knownLabel)], function (raw) {
-              voiceFillKnownDuty(knownLabel, raw);
-            });
-          })(label);
         });
         return list;
       }
@@ -17727,9 +17682,11 @@
             voiceExpect = "";
             var strippedTitle = voiceStripTitleLabel(fieldRaw);
             if (strippedTitle) {
+              /* Görev adı sorusunun cevabı: ad kullanıcının
+                 söylediği addır, kayıtlı olmasa da yazılır */
               return voiceApplyFields(strippedTitle, raw, {
                 actionId: opts.actionId, guessNote: opts.guessNote,
-                endLater: endLaterHere
+                endLater: endLaterHere, titleAnswer: true
               });
             }
           }
@@ -17950,34 +17907,25 @@
           }
           return { applied: true, pure: true };
         }
-        if (pure && !pure.profile) {
-          voiceFillKnownDuty(pure.title, raw);
-          if (endLaterHere || voiceEndLaterSpoken) {
-            voiceMarkEndLater();
-            var kv = wizardFormValues();
-            if (kv.title && kv.date && kv.start) wizardGoStep(3);
-            voiceAppendStatus(" Bitiş sonra girilecek.");
-          }
-          return { applied: true, pure: true };
-        }
         var endDateExtract = voiceExtractEndDate(fieldRaw);
         var workRaw = endDateExtract ? endDateExtract.rest : fieldRaw;
         var payExtract = voiceExtractFixedPay(workRaw);
         if (payExtract) workRaw = payExtract.rest;
         var parsed = parseTaskVoice(workRaw).parsed;
-        /* Görev adı tam anlaşılamazsa daha önce girilen
-           görevlerden en yakın tahmin seçilir ve özette
-           "tahmin edildi" bilgisiyle görünür ("kapalı mar" ->
-           Kapalı Maraş). Yalnızca tam sözcükle söylenen kısa ad
-           ("Pile") daha uzun bilinen göreve genişletilmez;
-           geçmişte tek Pile görevi varsa o tahmin edilir,
-           birden çoksa söylenen ad aynen kalır. */
+        /* Görev adı tam anlaşılamazsa yalnızca adı, tarih
+           düzeni ve saatleri en az iki kayıtlı görevde aynen
+           tekrarlamış görevlerden en yakın tahmin sorulur
+           ("kapalı mar" -> düzen tekrarlıyorsa Kapalı Maraş).
+           Tek kayıtlı görevde tahmin yapılmaz.
+           Kayıtlı olmayan hiçbir ad tahminle üretilmez;
+           tahmin yoksa ya da kabul edilmezse görev adı
+           yazılmaz, boş kalıp tekrar sorulur. Yalnızca tam
+           sözcükle söylenen kısa ad ("Pile") daha uzun göreve
+           genişletilmez; geçmişte tek Pile görevi varsa o
+           tahmin edilir, birden çoksa ad sorulur. */
         if (!opts.confirmed && parsed.title && !profileForTitle(parsed.title)) {
           var titleNorm = norm(parsed.title).trim();
-          var isKnownExact = VOICE_KNOWN_DUTIES.some(function (t) {
-            return norm(t) === titleNorm;
-          });
-          if (!isKnownExact) {
+          {
             var titleToks = titleNorm.split(" ");
             function wholeWordPrefix(label) {
               var lt = norm(label).trim().split(" ");
@@ -17989,11 +17937,8 @@
             }
             var dutyFound = voiceFuzzyCandidates(titleNorm).filter(function (item) {
               if (item.score < 0.62 || item.score >= 1) return false;
-              var isProfile = !!profileForTitle(item.cand.label);
-              var isKnown = VOICE_KNOWN_DUTIES.indexOf(item.cand.label) !== -1;
-              if (!isProfile && !isKnown) return false;
-              if (!isProfile && wholeWordPrefix(item.cand.label)) return false;
-              return true;
+              var prof = profileForTitle(item.cand.label);
+              return !!(prof && prof.hasPattern);
             });
             var ambiguousPrefix = dutyFound.length > 1 &&
               dutyFound[0].score - dutyFound[1].score < 0.03 &&
@@ -18003,12 +17948,13 @@
               var restToks = voiceNormTokens(workRaw).filter(function (t) {
                 return titleToks.indexOf(t) === -1;
               });
-              /* Görev tam anlaşılamadı: tahmin önce sesli
-                 sorulur ("Bunu mu söylemek istediniz: ...?");
-                 evet denirse cümle tahminle işlenir ve varsa
-                 komut (kaydet vb.) o zaman çalışır. Hayır
-                 denirse sıradaki tahmin sorulur; hiçbiri
-                 değilse söylenen ad aynen yazılır. */
+              /* Görev tam anlaşılamadı: kayıtlı görev tahmini
+                 önce sesli sorulur ("Bunu mu söylemek
+                 istediniz: ...?"); evet denirse cümle tahminle
+                 işlenir ve varsa komut (kaydet vb.) o zaman
+                 çalışır. Hayır denirse sıradaki tahmin sorulur;
+                 hiçbiri değilse görev adı yazılmaz, diğer
+                 alanlar işlenir ve görev adı tekrar sorulur. */
               var guessActionId = opts.actionId;
               var guessEndLater = endLaterHere;
               var guessWorkRaw = workRaw;
@@ -18018,7 +17964,7 @@
                   raw, {
                     confirmed: true, actionId: guessActionId,
                     guessNote: "tahmin edildi: " + label,
-                    endLater: guessEndLater
+                    endLater: guessEndLater, titleConfirmed: true
                   });
                 if (guessActionId &&
                     !(appliedGuess && appliedGuess.suggested)) {
@@ -18070,7 +18016,9 @@
           showVoiceSuggestion(guessedParts.join(", "), function () {
             var appliedTime = voiceApplyFields(timeGuessFieldRaw, raw, {
               confirmed: true, actionId: timeGuessActionId,
-              endLater: timeGuessEndLater
+              endLater: timeGuessEndLater,
+              /* Öneride görev adı da okundu; evet adı da onaylar */
+              titleConfirmed: !!parsed.title
             });
             if (timeGuessActionId &&
                 !(appliedTime && appliedTime.suggested)) {
@@ -18083,10 +18031,30 @@
           });
           return { applied: false, suggested: true };
         }
+        /* Görev adı kapısı: cümlede kalan sözler kendiliğinden
+           görev adı sayılmaz. Ad yalnızca şu hâllerde yazılır:
+           kullanıcının kayıtlı görevi, "görevin adı ..." diye
+           açıkça söylenen ad, görev adı sorusunun cevabı ya da
+           kullanıcının onayladığı kayıtlı görev tahmini. Bunların dışında kalan sözler
+           (örn. yanlış duyulan "trafik operasyonu") forma
+           yazılmaz; görev adı boş kalır ve tekrar sorulur.
+           Tarih/saat gibi diğer alanlar yine işlenir. */
+        var titleAuthorized = !parsed.title || !!opts.titleAnswer ||
+          !!opts.titleConfirmed || voiceExpect === "title" ||
+          !!profileForTitle(parsed.title) ||
+          /\b(?:(?:gorevin|gorev) (?:adi|ismi|yeri|konusu)|adi|gorevim|gorevimiz)\b/
+            .test(voiceNormText(workRaw));
+        var titleRejected = !!parsed.title && !titleAuthorized;
+        if (titleRejected) parsed.title = "";
         var titleMentioned = !!parsed.title;
         var preVoiceValues = wizardFormValues();
-        if (voiceNormText(workRaw)) applyVoiceResult(workRaw);
+        if (voiceNormText(workRaw)) {
+          applyVoiceResult(workRaw, { skipTitle: titleRejected });
+        }
         var extraParts = [];
+        if (titleRejected) {
+          extraParts.push("görev adını anlayamadım, yazmadım");
+        }
         if (opts.guessNote) extraParts.push(opts.guessNote);
         else if (parsed.guessed) extraParts.push("tahmin edildi");
         if (endDateExtract) {
@@ -18447,10 +18415,10 @@
         }
         /* Tek başına söylenen düğme/alan adları */
         if (voicePureDirective(normText, raw)) return;
-        /* Yarım anlaşılan kısa söz: görev adıysa geçmiş
-           görevlerden en yakın tahmin seçilir ve özette
-           "tahmin edildi" bilgisiyle görünür; komutsa
-           ("kayd" gibi) tahmin sorulur */
+        /* Yarım anlaşılan kısa söz: görev adıysa yalnızca
+           kullanıcının kayıtlı görevlerinden en yakın tahmin
+           sorulur; kayıtlı olmayan ad tahminle çıkmaz.
+           Komutsa ("kayd" gibi) tahmin sorulur */
         var parsedCheck = parseTaskVoice(raw).parsed;
         if (!opts.confirmed && !voiceExpect &&
             normTokens.filter(function (t) { return !!t; }).length <= 4 &&
@@ -18458,9 +18426,8 @@
             !voicePureDuty(raw)) {
           var fuzzyFound = voiceFuzzyCandidates(normText);
           var fuzzyDuty = fuzzyFound.filter(function (item) {
-            return item.score >= 0.62 &&
-              (!!profileForTitle(item.cand.label) ||
-               VOICE_KNOWN_DUTIES.indexOf(item.cand.label) !== -1);
+            var prof = profileForTitle(item.cand.label);
+            return item.score >= 0.62 && !!(prof && prof.hasPattern);
           });
           var spokenToks = normText.split(" ");
           function fuzzyWholePrefix(label) {
@@ -18471,17 +18438,13 @@
             }
             return true;
           }
-          /* "Pile" gibi tam sözcük, birden çok Pile görevi
-             varsa genişletilmez; söylenen ad aynen yazılır */
+          /* "Pile" gibi tam sözcük, birden çok kayıtlı Pile
+             görevi varsa genişletilmez; görev adı sorulur */
           var fuzzyAmbiguous = fuzzyDuty.length > 1 &&
             fuzzyDuty[0].score - fuzzyDuty[1].score < 0.03 &&
             fuzzyWholePrefix(fuzzyDuty[0].cand.label) &&
             fuzzyWholePrefix(fuzzyDuty[1].cand.label);
-          var fuzzyKnownOnlyPrefix = fuzzyDuty.length &&
-            !profileForTitle(fuzzyDuty[0].cand.label) &&
-            fuzzyWholePrefix(fuzzyDuty[0].cand.label);
           if (fuzzyDuty.length && !fuzzyAmbiguous &&
-              !fuzzyKnownOnlyPrefix &&
               (!fuzzyFound.length ||
                fuzzyDuty[0].score >= fuzzyFound[0].score - 0.03)) {
             /* Görev tam anlaşılamadı: tahmin sesli sorulur,
@@ -18496,7 +18459,7 @@
             }, fuzzyAlternatives, raw, null);
             return;
           }
-          if (!fuzzyAmbiguous && !fuzzyKnownOnlyPrefix &&
+          if (!fuzzyAmbiguous &&
               voiceShowFuzzy(normText, raw)) return;
         }
         var result = voiceApplyFields(raw, raw, { confirmed: opts.confirmed });
