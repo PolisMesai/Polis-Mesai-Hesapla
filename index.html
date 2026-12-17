@@ -1824,18 +1824,19 @@
         color: #0e8a09;
       }
 
-      /* Başa Dön düğmesi: DÖVİZ KURLARI, Aylık Mesai Dergisi
-         (detaylı analiz), YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ, MESAİ
-         NASIL HESAPLANIR veya diğer açılır bölümlerden biri
-         açıkken, ayrıca sayfa aşağı kaydırılınca sağ kenarın
-         ortasında belirir; bütün bölümlerde aynı şekilde durur,
-         kaydırırken yerinde kalır. Sayfa en üstteyken ve açık
-         bölüm yokken görünmez. Alt köşelerdeki Görev Ekle ve Grup
-         düğmelerinden uzaktadır. Geniş ekranda içeriğin sağındaki
-         boşlukta durur; telefonda içeriğin sağında düğme
-         genişliğinde bir şerit ayrılır, böylece yazıların ve
-         Kapat düğmelerinin üzerine binmez. Dokunma alanı
-         52×64px'dir. */
+      /* Başa Dön düğmesi: yalnızca DÖVİZ KURLARI, Aylık Mesai
+         Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
+         GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
+         açıkken ve o bölüm ekrandayken sağ kenarın ortasında
+         belirir; takvimde ve diğer bölümlerde görünmez, yalnızca
+         sayfa kaydırıldığı için de çıkmaz. Düğme sayfaların
+         boyutunu etkilemez: sağda şerit ayrılmaz, içerik
+         daralmaz, düğme görünürken de gizliyken de sayfa
+         genişliği ve yerleşimi aynı kalır. Düğme yalnızca sağ
+         kenarda küçük, sabit bir üst katmandır; içeriği itmez,
+         sayfayı küçültmez, yatay taşma oluşturmaz. Alt
+         köşelerdeki Görev Ekle ve Grup düğmelerinden uzaktadır.
+         Dokunma alanı 52×64px'dir. */
       .back-to-top {
         position: fixed; z-index: 810;
         right: max(calc(8px + env(safe-area-inset-right, 0px)), calc(50vw - 488px));
@@ -1853,8 +1854,8 @@
       .back-to-top[hidden] { display: none !important; }
       .back-to-top:not([hidden]) { animation: back-to-top-in .22s ease; }
       @keyframes back-to-top-in {
-        from { opacity: 0; transform: translateY(-50%) translateX(10px); }
-        to { opacity: 1; transform: translateY(-50%) translateX(0); }
+        from { opacity: 0; transform: translateY(-50%) scale(.96); }
+        to { opacity: 1; transform: translateY(-50%) scale(1); }
       }
       .back-to-top:active { filter: brightness(.93); }
       .back-to-top:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
@@ -1870,14 +1871,8 @@
         .back-to-top { transition: none; }
         .back-to-top:not([hidden]) { animation: none; }
       }
-      @media (max-width: 1023px) {
-        /* Düğme görünürken bütün içeriğin sağında şerit ayrılır:
-           Döviz Kurları dahil her bölümde yazılar, tablolar ve
-           Kapat düğmeleri düğmenin altında kalmaz. Maaş kutusu
-           kart içinde olmadığından ona ayrıca küçük pay verilir. */
-        body.back-to-top-visible .wrap { padding-right: 54px; }
-        body.back-to-top-visible .salary-box { padding-right: 8px; }
-      }
+      /* Düğme görünürken içerikte şerit ayrılmaz ve hiçbir
+         padding/margin değişmez; sayfa boyutu aynı kalır. */
       @media print { .back-to-top { display: none !important; } }
 
       /* İleri tarihli (bitişi beklenen) görev takvimde gri görünür */
@@ -4115,11 +4110,13 @@
       <svg width="34" height="34" viewBox="0 0 100 100" fill="#15a80e" stroke="#15a80e" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true"><path d="M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z"/></svg>
       <span>Grup</span>
     </a>
-    <!-- Başa Dön düğmesi: sağ kenarın ortasında durur; DÖVİZ
-         KURLARI dahil bütün açılır bölümlerden biri açıkken veya
-         sayfa aşağı kaydırılınca aynı şekilde görünür, dokununca
-         sayfayı yumuşakça en üste kaydırır. En üstte ve açık
-         bölüm yokken kaybolur. -->
+    <!-- Başa Dön düğmesi: sağ kenarın ortasında küçük bir üst
+         katman olarak durur; yalnızca DÖVİZ KURLARI, Aylık Mesai
+         Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
+         GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
+         açıkken ve o bölüm ekrandayken görünür, dokununca
+         sayfayı yumuşakça en üste kaydırır. Sayfa boyutunu ve
+         içerik yerleşimini etkilemez. -->
     <button class="back-to-top app-only" id="backToTopBtn" type="button" hidden aria-label="Başa Dön">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       <span>Başa Dön</span>
@@ -12692,33 +12689,53 @@
         wizardGoStep(1);
       });
       /* ---------- Açılır kapanır bölümler ---------- */
-      /* Başa Dön düğmesi, DÖVİZ KURLARI dahil açılır bölümlerden
-         biri açıkken hemen görünür; açık bölüm yokken sayfa
-         aşağı kaydırılınca belirir, en üstteyken görünmez.
-         Böylece Aylık Mesai Dergisi (detaylı analiz), YILLIK
-         ÇALIŞMA SAATLERİ GRAFİĞİ, MESAİ NASIL HESAPLANIR ve
-         diğer bütün açılır bölümlerde (görev listesi, kalan saat
-         önerisi, aylık grafikler, yapay zekâ analizi, notlar,
-         yedekleme, paylaşım, bilgilendirme) aynı şekilde
-         çalışır. Net Maaşı başlığı varsayılan açık olduğundan
-         tek başına düğmeyi göstermez. Kaydırma eşiği iki yönde
-         farklıdır; sınırda gidip gelip titremez. */
-      var backToTopShown = false;
+      /* Başa Dön düğmesi yalnızca şu dört başlıkta olur:
+         DÖVİZ KURLARI (fxBody), Aylık Mesai Dergisi / Detaylı
+         analiz (#aiBody içindeki details.ai-details), YILLIK
+         ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody) ve MESAİ NASIL
+         HESAPLANIR (rulesBody). Düğme, bu başlıklardan biri
+         açıkken ve o bölümün kendisi ekrandayken görünür;
+         takvimde, diğer bölümlerde ve yalnızca sayfa
+         kaydırıldığı için görünmez. Bölüm açık olsa bile
+         ekrandan çıkınca düğme kaybolur, bölüme dönülünce
+         yeniden belirir. Düğme görünürken de gizliyken de
+         sayfa genişliği ve içerik yerleşimi değişmez; gövdeye
+         boyut değiştiren sınıf eklenmez. */
+      function backToTopSectionOnScreen(el) {
+        if (!el) return false;
+        var rect = el.getBoundingClientRect();
+        if (!rect.height) return false;
+        var vh = window.innerHeight ||
+          document.documentElement.clientHeight || 0;
+        return rect.bottom > 40 && rect.top < vh - 40;
+      }
       function updateBackToTopBtn() {
         var btn = document.getElementById("backToTopBtn");
         if (!btn) return;
-        var anyOpen = false;
-        document.querySelectorAll(
-          '.collapse-toggle[aria-expanded="true"]').forEach(function (t) {
-          if (t.id !== "salaryToggle") anyOpen = true;
+        var show = false;
+        [["fxBody", "fxSection"],
+         ["monthlyBody", "monthlyCard"],
+         ["rulesBody", "rulesCard"]].forEach(function (pair) {
+          if (show) return;
+          var toggle = document.querySelector(
+            '.collapse-toggle[aria-controls="' + pair[0] + '"]');
+          if (!toggle ||
+              toggle.getAttribute("aria-expanded") !== "true") return;
+          if (backToTopSectionOnScreen(
+                document.getElementById(pair[1]))) show = true;
         });
-        var dergi = document.querySelector("#aiBody details.ai-details");
-        if (dergi && dergi.open) anyOpen = true;
-        var y = window.scrollY || document.documentElement.scrollTop || 0;
-        var show = anyOpen || (backToTopShown ? y > 120 : y > 180);
-        backToTopShown = show;
+        if (!show) {
+          var aiToggle = document.querySelector(
+            '.collapse-toggle[aria-controls="aiBodyWrap"]');
+          var dergi = document.querySelector("#aiBody details.ai-details");
+          if (aiToggle &&
+              aiToggle.getAttribute("aria-expanded") === "true" &&
+              dergi && dergi.open &&
+              backToTopSectionOnScreen(dergi)) {
+            show = true;
+          }
+        }
         btn.hidden = !show;
-        document.body.classList.toggle("back-to-top-visible", show);
       }
       function setCollapsible(toggle, open) {
         if (!toggle) return;
