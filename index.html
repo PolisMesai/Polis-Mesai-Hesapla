@@ -3249,6 +3249,100 @@
       .btn.whatsapp { background: #8fe3ae; color: #14532d; }
       .btn.whatsapp:active { background: #6fd598; }
 
+      /* Müzik: MP3 ekleme, çalar çubuğu ve şarkı listesi */
+      .music-add-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .music-add-row .btn { flex: 1 1 160px; }
+      .music-player {
+        margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+        background: var(--primary-soft); border: 1.5px solid var(--line);
+      }
+      .music-player[hidden] { display: none !important; }
+      .music-now {
+        font-weight: 800; color: var(--primary-dark); line-height: 1.35;
+        overflow-wrap: anywhere; text-align: center;
+      }
+      .music-progress-row {
+        display: flex; align-items: center; gap: 9px; margin-top: 8px;
+      }
+      .music-time {
+        flex: 0 0 auto; font-size: .85rem; font-weight: 700;
+        color: var(--ink-soft); font-variant-numeric: tabular-nums;
+        min-width: 2.6em; text-align: center;
+      }
+      .music-progress {
+        flex: 1 1 auto; min-width: 0; height: 2rem; margin: 0; padding: 0;
+        accent-color: var(--primary); cursor: pointer; background: transparent;
+        border: none;
+      }
+      .music-controls {
+        display: flex; align-items: center; justify-content: center;
+        gap: 10px; margin-top: 2px;
+      }
+      .music-ctl {
+        flex: 0 0 auto; width: 3rem; height: 3rem; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--card); color: var(--primary-dark);
+        border: 1.5px solid var(--line); cursor: pointer; font: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .music-ctl:active { background: var(--primary-soft); }
+      .music-ctl-spacer { flex: 0 0 auto; width: 3rem; height: 3rem; }
+      .music-ctl.music-play {
+        width: 3.6rem; height: 3.6rem;
+        background: var(--primary); color: #fff; border-color: var(--primary);
+      }
+      .music-ctl.music-play:active { background: var(--primary-dark); }
+      .music-ctl[aria-pressed="true"] {
+        background: var(--primary); color: #fff; border-color: var(--primary);
+      }
+      .music-item {
+        display: flex; align-items: center; gap: 10px; min-width: 0;
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 8px 10px; margin-top: 8px; background: var(--card);
+      }
+      .music-item.playing {
+        background: var(--duty-selected-bg); color: var(--duty-selected-ink);
+        border-color: var(--primary);
+      }
+      .music-item-main {
+        flex: 1 1 auto; min-width: 0; display: flex; align-items: center;
+        gap: 10px; background: transparent; border: none; cursor: pointer;
+        font: inherit; color: inherit; text-align: left; padding: 4px 0;
+        min-height: 2.75rem; -webkit-tap-highlight-color: transparent;
+      }
+      .music-item-icon {
+        flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--primary-soft); color: var(--primary-dark);
+      }
+      .music-item.playing .music-item-icon {
+        background: var(--primary); color: #fff;
+      }
+      .music-item-name {
+        flex: 1 1 auto; min-width: 0; font-weight: 700; line-height: 1.3;
+        overflow-wrap: anywhere;
+      }
+      .music-item-dur {
+        flex: 0 0 auto; font-size: .85rem; font-weight: 700;
+        color: var(--ink-soft); font-variant-numeric: tabular-nums;
+      }
+      .music-item.playing .music-item-dur { color: var(--duty-selected-sub); }
+      .music-item-del {
+        flex: 0 0 auto; background: transparent;
+        border: 1.5px solid var(--danger); color: var(--danger);
+        cursor: pointer; font: inherit; font-size: .82rem; font-weight: 700;
+        border-radius: 8px; padding: 6px 12px; min-height: 2.5rem;
+      }
+      .music-item-del.confirming { background: var(--danger); color: #fff; }
+      /* Çalan satır açık mavi zeminlidir; Sil her iki görünümde de okunur */
+      .music-item.playing .music-item-del { color: #b3261e; border-color: #b3261e; }
+      .music-item.playing .music-item-del.confirming { background: #b3261e; color: #fff; }
+      .music-storage {
+        margin: 10px 0 0; font-size: .85rem; font-weight: 600;
+        color: var(--ink-soft); line-height: 1.45;
+      }
+      .music-backup-hint { margin-top: 8px; }
+
       /* Yedekleme: otomatik yedek durumu, düğmeler ve geri yükleme onayı */
       .backup-status {
         background: var(--primary-soft); border: 1px solid var(--line); border-radius: 12px;
@@ -4439,13 +4533,48 @@
         </div>
       </section>
 
+      <section class="card collapsible app-only" aria-label="Müzik" id="musicCard">
+        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="musicBody">
+          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="var(--primary-soft)"/><circle cx="6" cy="18" r="3" fill="var(--primary-soft)"/><circle cx="18" cy="16" r="3" fill="var(--primary-soft)"/></svg></span>MÜZİK</span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
+        </button>
+        <div class="collapse-body" id="musicBody" hidden>
+          <p class="hint">Telefondan MP3 (veya m4a, ogg, wav) ekle, şarkıya dokununca çalsın. Şarkılar bu telefonda saklanır; uygulama kapatılıp açılsa bile silinmez. Müzik kendiliğinden başlamaz, yalnızca sen dokununca çalar. Bölümü kapatsan bile çalan müzik sürer.</p>
+          <div class="music-add-row">
+            <button class="btn" id="musicAddBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>MP3 Ekle</button>
+          </div>
+          <input id="musicFileInput" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.wav,.aac,.flac,.opus" multiple hidden>
+          <div class="music-player" id="musicPlayer" hidden>
+            <div class="music-now" id="musicNowName">Şarkı seç</div>
+            <div class="music-progress-row">
+              <span class="music-time" id="musicTimeNow">0:00</span>
+              <input class="music-progress" id="musicProgress" type="range" min="0" max="1000" value="0" step="1" aria-label="Şarkı ilerlemesi">
+              <span class="music-time" id="musicTimeTotal">0:00</span>
+            </div>
+            <div class="music-controls">
+              <button class="music-ctl" id="musicShuffleBtn" type="button" aria-pressed="false" aria-label="Karıştır" title="Karıştır"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+              <button class="music-ctl" id="musicPrevBtn" type="button" aria-label="Önceki şarkı" title="Önceki şarkı"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+              <button class="music-ctl music-play" id="musicPlayBtn" type="button" aria-label="Oynat" title="Oynat"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+              <button class="music-ctl" id="musicNextBtn" type="button" aria-label="Sonraki şarkı" title="Sonraki şarkı"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+              <span class="music-ctl-spacer" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="msg" id="musicMsg" role="status"></div>
+          <div id="musicList"></div>
+          <div class="empty-note" id="musicEmpty">Henüz şarkı yok. MP3 Ekle düğmesiyle telefondan şarkı seçebilirsin.</div>
+          <p class="music-storage" id="musicStorage" hidden></p>
+          <p class="hint music-backup-hint">Şarkılar yedek dosyasına da girer: YEDEKLEME bölümünden indirdiğin yedek dosyası şarkılarla birlikte büyür; yeni telefonda geri yükleyince şarkılar da geri gelir. Otomatik yedeklerde yalnızca şarkı adları durur.</p>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="musicBody" aria-controls="musicBody">Kapat <span aria-hidden="true">▴</span></button>
+        </div>
+      </section>
+
       <section class="card collapsible app-only" aria-label="Yedekleme" id="backupCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="backupBody">
           <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(0 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(45 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(90 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(135 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(180 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(225 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(270 12 12)"/><rect x="10.7" y="1.8" width="2.6" height="5" rx=".8" transform="rotate(315 12 12)"/><circle cx="12" cy="12" r="6.4"/><circle cx="12" cy="12" r="2.7" fill="var(--card)"/></svg></span>YEDEKLEME</span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="backupBody" hidden>
-          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini, notlarını, maaşlarını ve takvim işaretlerini bu telefonda kendiliğinden yedekler; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin.</p>
+          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini, notlarını, maaşlarını, takvim işaretlerini ve şarkı adlarını bu telefonda kendiliğinden yedekler; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin. Şarkıların kendisi yalnızca indirdiğin yedek dosyasına girer; dosya şarkılarla birlikte büyür.</p>
           <p class="hint"><strong>Yedek yeni telefona kendiliğinden geçmez.</strong> Telefon değişince yedek dosyası indirilip yeni telefonda geri yüklenmelidir. Uygulama, yedek dosyan eskidiğinde sana kendiliğinden hatırlatır.</p>
           <div class="backup-status" id="backupStatus" role="status"></div>
           <div class="backup-actions">
@@ -5354,6 +5483,760 @@
         return dateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
       }
 
+      /* ---------- Müzik ----------
+         Kullanıcı telefondan MP3 (veya m4a/ogg/wav gibi ses
+         dosyası) ekler; şarkılar IndexedDB'de bu telefonda
+         kalıcı saklanır, uygulama kapatılıp açılsa bile durur.
+         Müzik kendiliğinden başlamaz; yalnızca şarkıya veya
+         Oynat düğmesine dokununca çalar. Bölüm kapatılsa bile
+         çalan müzik sürer. Şarkı bitince sıradakine geçilir,
+         liste bitince başa dönülür; Karıştır açıkken sıradaki
+         şarkı rastgele seçilir. Robot sesli okuması veya
+         "Görev Kaydedildi." onayı başlayınca müzik duraklar,
+         okuma bitince kaldığı yerden sürer. Şarkılar yedek
+         dosyasına ses verisiyle girer; otomatik yedeklerde
+         yalnızca şarkı adları durur, ses verisi otomatik
+         yedeği şişirmez. */
+      var MUSIC_DB_NAME = "polis-mesai-muzik-v1";
+      var MUSIC_STORE = "songs";
+      var musicSongs = [];        /* {id,name,type,size,duration,addedAt,blob} */
+      var musicLoaded = false;
+      var musicCurrentId = null;
+      var musicShuffle = false;
+      var musicHistory = [];      /* karıştırda önceki şarkıya dönüş için */
+      var musicAudio = null;
+      var musicObjectUrl = "";
+      var musicSeeking = false;
+      var musicVoiceHold = false; /* sesli okuma yüzünden duraklatıldı mı */
+      var musicMsgTimer = null;
+      var musicDbCache = null;
+      var musicDbWaiters = null;
+
+      function musicMsg(text, ok) {
+        var el = document.getElementById("musicMsg");
+        if (!el) return;
+        el.className = "msg" + (ok ? " ok" : " err");
+        el.textContent = text;
+        if (musicMsgTimer) clearTimeout(musicMsgTimer);
+        musicMsgTimer = setTimeout(function () {
+          el.textContent = "";
+          musicMsgTimer = null;
+        }, 15000);
+      }
+      function musicDisplayName(name) {
+        return String(name || "").replace(/\.[A-Za-z0-9]{2,5}$/, "") || String(name || "");
+      }
+      function musicFmtTime(sec) {
+        if (typeof sec !== "number" || !isFinite(sec) || sec < 0) return "0:00";
+        var s = Math.floor(sec);
+        var h = Math.floor(s / 3600);
+        var m = Math.floor((s % 3600) / 60);
+        var r = s % 60;
+        if (h > 0) return h + ":" + pad(m) + ":" + pad(r);
+        return m + ":" + pad(r);
+      }
+      function musicFmtSize(bytes) {
+        if (typeof bytes !== "number" || !isFinite(bytes) || bytes < 0) return "";
+        if (bytes < 1024 * 1024) {
+          return Math.max(1, Math.round(bytes / 1024)).toLocaleString("tr-TR") + " KB";
+        }
+        return (bytes / (1024 * 1024)).toLocaleString("tr-TR",
+          { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " MB";
+      }
+      function musicTotalSize() {
+        var t = 0;
+        musicSongs.forEach(function (s) { t += s.size || 0; });
+        return t;
+      }
+      /* Otomatik yedek imzası ve yedek durumu için şarkı özeti:
+         ad + boyut; ses verisi imzaya da yedeğe de girmez */
+      function musicSig() {
+        return hashStr(musicSongs.map(function (s) {
+          return s.name + ":" + (s.size || 0);
+        }).join(";")) + "-" + musicSongs.length;
+      }
+      function musicNamesMeta() {
+        return musicSongs.map(function (s) {
+          return { name: s.name, duration: s.duration || null, size: s.size || 0 };
+        });
+      }
+      function musicById(id) {
+        for (var i = 0; i < musicSongs.length; i++) {
+          if (musicSongs[i].id === id) return musicSongs[i];
+        }
+        return null;
+      }
+      function musicIndexOf(id) {
+        for (var i = 0; i < musicSongs.length; i++) {
+          if (musicSongs[i].id === id) return i;
+        }
+        return -1;
+      }
+
+      /* ---------- IndexedDB: şarkılar telefonda kalıcı ---------- */
+      function musicDbOpen(cb) {
+        if (musicDbCache) { cb(musicDbCache); return; }
+        if (musicDbWaiters) { musicDbWaiters.push(cb); return; }
+        musicDbWaiters = [cb];
+        function done(db) {
+          var waiters = musicDbWaiters || [];
+          musicDbWaiters = null;
+          if (db) musicDbCache = db;
+          waiters.forEach(function (w) { w(db); });
+        }
+        if (!window.indexedDB) { done(null); return; }
+        var req;
+        try { req = window.indexedDB.open(MUSIC_DB_NAME, 1); }
+        catch (e) { done(null); return; }
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(MUSIC_STORE)) {
+            db.createObjectStore(MUSIC_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { done(req.result); };
+        req.onerror = function () { done(null); };
+        req.onblocked = function () { done(null); };
+      }
+      function musicLoadAll(cb) {
+        musicDbOpen(function (db) {
+          if (!db) { cb(null); return; }
+          var out = [];
+          var tx;
+          try { tx = db.transaction(MUSIC_STORE, "readonly"); }
+          catch (e) { cb(null); return; }
+          var req = tx.objectStore(MUSIC_STORE).getAll();
+          req.onsuccess = function () {
+            (req.result || []).forEach(function (r) {
+              if (r && typeof r.id === "string" && typeof r.name === "string" && r.blob) {
+                out.push({
+                  id: r.id, name: r.name, type: r.type || "",
+                  size: typeof r.size === "number" ? r.size : (r.blob.size || 0),
+                  duration: (typeof r.duration === "number" && isFinite(r.duration))
+                    ? r.duration : null,
+                  addedAt: typeof r.addedAt === "number" ? r.addedAt : 0,
+                  blob: r.blob
+                });
+              }
+            });
+            out.sort(function (a, b) {
+              return (a.addedAt - b.addedAt) || a.name.localeCompare(b.name, "tr-TR");
+            });
+            cb(out);
+          };
+          req.onerror = function () { cb(null); };
+        });
+      }
+      function musicStorePut(record, cb) {
+        musicDbOpen(function (db) {
+          if (!db) { cb(false, null); return; }
+          var tx;
+          try { tx = db.transaction(MUSIC_STORE, "readwrite"); }
+          catch (e) { cb(false, e); return; }
+          var req = tx.objectStore(MUSIC_STORE).put(record);
+          var failed = null;
+          req.onerror = function () { failed = req.error; };
+          tx.oncomplete = function () { cb(true, null); };
+          tx.onerror = function () { cb(false, failed || tx.error); };
+          tx.onabort = function () { cb(false, failed || tx.error); };
+        });
+      }
+      function musicStoreDelete(id, cb) {
+        musicDbOpen(function (db) {
+          if (!db) { cb(false); return; }
+          var tx;
+          try { tx = db.transaction(MUSIC_STORE, "readwrite"); }
+          catch (e) { cb(false); return; }
+          tx.objectStore(MUSIC_STORE).delete(id);
+          tx.oncomplete = function () { cb(true); };
+          tx.onerror = function () { cb(false); };
+          tx.onabort = function () { cb(false); };
+        });
+      }
+      function musicIsQuotaError(err) {
+        return !!err && (err.name === "QuotaExceededError" ||
+          err.code === 22 || err.code === 1014);
+      }
+      function musicQuotaMsg() {
+        musicMsg("Telefonun saklama alanı doldu; şarkı eklenemedi. " +
+          "Bazı şarkıları veya dosyaları silip tekrar dener misin?", false);
+      }
+
+      /* Dosyanın süresini eklemeden önce öğrenir; öğrenilemezse
+         süre listede boş kalır, şarkı yine eklenir */
+      function musicProbeDuration(file, cb) {
+        var url = "";
+        var done = false;
+        var probe = document.createElement("audio");
+        function finish(dur) {
+          if (done) return;
+          done = true;
+          try { probe.removeAttribute("src"); probe.load(); } catch (e) {}
+          if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+          cb(dur);
+        }
+        var timer = setTimeout(function () { finish(null); }, 6000);
+        probe.preload = "metadata";
+        probe.addEventListener("loadedmetadata", function () {
+          clearTimeout(timer);
+          finish(isFinite(probe.duration) ? probe.duration : null);
+        });
+        probe.addEventListener("error", function () {
+          clearTimeout(timer);
+          finish(null);
+        });
+        try {
+          url = URL.createObjectURL(file);
+          probe.src = url;
+        } catch (e) {
+          clearTimeout(timer);
+          finish(null);
+        }
+      }
+      function musicIsAudioFile(file) {
+        if (!file) return false;
+        if (file.type && file.type.indexOf("audio/") === 0) return true;
+        return /\.(mp3|m4a|ogg|oga|wav|aac|flac|opus|weba)$/i.test(file.name || "");
+      }
+      function musicAddFiles(fileList) {
+        var files = [];
+        for (var i = 0; i < (fileList ? fileList.length : 0); i++) files.push(fileList[i]);
+        if (!files.length) return;
+        var audioFiles = files.filter(musicIsAudioFile);
+        var skipped = files.length - audioFiles.length;
+        if (!audioFiles.length) {
+          musicMsg("Seçtiğin dosya ses dosyası değil. MP3, m4a, ogg veya wav seçebilirsin.", false);
+          return;
+        }
+        musicMsg("Şarkılar ekleniyor…", true);
+        var added = 0, quotaHit = false, failed = 0;
+        var idx = 0;
+        function next() {
+          if (idx >= audioFiles.length) {
+            musicSongs.sort(function (a, b) {
+              return (a.addedAt - b.addedAt) || a.name.localeCompare(b.name, "tr-TR");
+            });
+            renderMusic();
+            updateBackupInfo();
+            maybeAutoSnapshot(false);
+            if (quotaHit) { musicQuotaMsg(); return; }
+            if (added && !failed) {
+              musicMsg(added === 1 ? "Şarkı eklendi. Dinlemek için adına dokun."
+                : added + " şarkı eklendi. Dinlemek için adına dokun.", true);
+            } else if (added) {
+              musicMsg(added + " şarkı eklendi, " + failed + " şarkı eklenemedi.", false);
+            } else {
+              musicMsg("Şarkı eklenemedi; tekrar dener misin?", false);
+            }
+            if (skipped && added) {
+              musicMsg(added + " şarkı eklendi; ses dosyası olmayan " +
+                skipped + " dosya atlandı.", true);
+            }
+            return;
+          }
+          var file = audioFiles[idx++];
+          musicProbeDuration(file, function (duration) {
+            var record = {
+              id: "s" + Date.now().toString(36) + "-" +
+                Math.random().toString(36).slice(2, 9),
+              name: file.name || "Şarkı",
+              type: file.type || "",
+              size: file.size || 0,
+              duration: duration,
+              addedAt: Date.now() + idx,
+              blob: file
+            };
+            musicStorePut(record, function (ok, err) {
+              if (ok) { added++; musicSongs.push(record); }
+              else if (musicIsQuotaError(err)) { quotaHit = true; failed++; }
+              else failed++;
+              next();
+            });
+          });
+        }
+        next();
+      }
+
+      /* ---------- Çalar ---------- */
+      function musicEnsureAudio() {
+        if (musicAudio) return musicAudio;
+        var audio = document.createElement("audio");
+        audio.preload = "metadata";
+        audio.addEventListener("timeupdate", musicSyncProgress);
+        audio.addEventListener("loadedmetadata", function () {
+          musicSyncProgress();
+          var song = musicById(musicCurrentId);
+          if (song && isFinite(audio.duration) && audio.duration > 0 &&
+              (!song.duration || Math.abs(song.duration - audio.duration) > 1)) {
+            song.duration = audio.duration;
+            musicStorePut({
+              id: song.id, name: song.name, type: song.type, size: song.size,
+              duration: song.duration, addedAt: song.addedAt, blob: song.blob
+            }, function () { renderMusicList(); });
+          }
+        });
+        audio.addEventListener("durationchange", musicSyncProgress);
+        audio.addEventListener("play", function () { musicSyncPlayer(); });
+        audio.addEventListener("pause", function () { musicSyncPlayer(); });
+        audio.addEventListener("ended", function () { musicPlayNext(true); });
+        audio.addEventListener("error", function () {
+          if (!musicCurrentId) return;
+          musicMsg("Bu şarkı çalınamadı; dosya bozuk veya bu telefonda " +
+            "desteklenmeyen bir biçimde olabilir.", false);
+          musicSyncPlayer();
+        });
+        musicAudio = audio;
+        return audio;
+      }
+      function musicPlaySong(id, fromAuto) {
+        var song = musicById(id);
+        if (!song) return;
+        var audio = musicEnsureAudio();
+        if (musicCurrentId === id && audio.src) {
+          musicVoiceHold = false;
+          if (audio.paused) {
+            var p = audio.play();
+            if (p && p.catch) p.catch(function () {});
+          } else if (!fromAuto) {
+            audio.pause();
+          }
+          musicSyncPlayer();
+          return;
+        }
+        if (musicCurrentId && musicCurrentId !== id) {
+          musicHistory.push(musicCurrentId);
+          if (musicHistory.length > 50) musicHistory.shift();
+        }
+        musicCurrentId = id;
+        musicVoiceHold = false;
+        if (musicObjectUrl) {
+          try { URL.revokeObjectURL(musicObjectUrl); } catch (e) {}
+          musicObjectUrl = "";
+        }
+        try {
+          musicObjectUrl = URL.createObjectURL(song.blob);
+        } catch (e) {
+          musicMsg("Şarkı açılamadı; tekrar dener misin?", false);
+          return;
+        }
+        audio.src = musicObjectUrl;
+        var playPromise = audio.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(function () {
+            musicMsg("Şarkı başlatılamadı; Oynat düğmesine dokunur musun?", false);
+            musicSyncPlayer();
+          });
+        }
+        musicSyncPlayer();
+        renderMusicList();
+        musicSetMediaSession(song);
+      }
+      function musicTogglePlay() {
+        var audio = musicEnsureAudio();
+        if (!musicCurrentId || !audio.src) {
+          if (!musicSongs.length) return;
+          var first = musicShuffle
+            ? musicSongs[Math.floor(Math.random() * musicSongs.length)]
+            : musicSongs[0];
+          musicPlaySong(first.id, false);
+          return;
+        }
+        musicVoiceHold = false;
+        if (audio.paused) {
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          audio.pause();
+        }
+        musicSyncPlayer();
+      }
+      function musicPickNextIndex() {
+        var cur = musicIndexOf(musicCurrentId);
+        if (musicShuffle && musicSongs.length > 1) {
+          var pick = cur;
+          while (pick === cur) {
+            pick = Math.floor(Math.random() * musicSongs.length);
+          }
+          return pick;
+        }
+        return cur < 0 ? 0 : (cur + 1) % musicSongs.length;
+      }
+      function musicPlayNext(fromEnded) {
+        if (!musicSongs.length) return;
+        var nextSong = musicSongs[musicPickNextIndex()];
+        if (nextSong.id === musicCurrentId) {
+          /* Tek şarkı varsa başa dönüp yeniden çalar (tekrar) */
+          var audio = musicEnsureAudio();
+          try { audio.currentTime = 0; } catch (e) {}
+          var p = audio.play();
+          if (p && p.catch) p.catch(function () {});
+          musicSyncPlayer();
+          return;
+        }
+        musicPlaySong(nextSong.id, !!fromEnded);
+      }
+      function musicPlayPrev() {
+        if (!musicSongs.length) return;
+        var audio = musicEnsureAudio();
+        /* Şarkının başındayken önceki şarkıya, ortasındayken
+           bu şarkının başına dönülür */
+        if (musicCurrentId && audio.currentTime > 3) {
+          try { audio.currentTime = 0; } catch (e) {}
+          musicSyncProgress();
+          return;
+        }
+        if (musicShuffle && musicHistory.length) {
+          var prevId = musicHistory.pop();
+          var prevSong = musicById(prevId);
+          if (prevSong) {
+            var keepHistory = musicHistory.slice();
+            musicPlaySong(prevSong.id, false);
+            musicHistory = keepHistory;
+            return;
+          }
+        }
+        var cur = musicIndexOf(musicCurrentId);
+        var prev = cur <= 0 ? musicSongs.length - 1 : cur - 1;
+        musicPlaySong(musicSongs[prev].id, false);
+      }
+      function musicStopPlayback() {
+        if (musicAudio) {
+          try { musicAudio.pause(); } catch (e) {}
+          musicAudio.removeAttribute("src");
+          try { musicAudio.load(); } catch (e) {}
+        }
+        if (musicObjectUrl) {
+          try { URL.revokeObjectURL(musicObjectUrl); } catch (e) {}
+          musicObjectUrl = "";
+        }
+        musicCurrentId = null;
+        musicVoiceHold = false;
+        musicSyncPlayer();
+      }
+      /* Sesli okuma (robot / "Görev Kaydedildi.") başlayınca
+         müzik duraklar; okuma bitince kaldığı yerden sürer.
+         Kullanıcı arada kendisi oynatırsa okuma bitiminde
+         müziğe dokunulmaz. */
+      function pauseMusicForVoice() {
+        if (musicAudio && musicCurrentId && !musicAudio.paused) {
+          musicVoiceHold = true;
+          try { musicAudio.pause(); } catch (e) {}
+          musicSyncPlayer();
+        }
+      }
+      function resumeMusicAfterVoice() {
+        if (!musicVoiceHold) return;
+        musicVoiceHold = false;
+        if (musicAudio && musicCurrentId && musicAudio.paused) {
+          var p = musicAudio.play();
+          if (p && p.catch) p.catch(function () {});
+          musicSyncPlayer();
+        }
+      }
+      function musicSetMediaSession(song) {
+        try {
+          if (!("mediaSession" in navigator) || !window.MediaMetadata) return;
+          navigator.mediaSession.metadata = new window.MediaMetadata({
+            title: musicDisplayName(song.name),
+            artist: "Polis Mesai Hesapla"
+          });
+          navigator.mediaSession.setActionHandler("play", function () {
+            musicVoiceHold = false;
+            if (musicAudio) musicAudio.play();
+          });
+          navigator.mediaSession.setActionHandler("pause", function () {
+            if (musicAudio) musicAudio.pause();
+          });
+          navigator.mediaSession.setActionHandler("previoustrack", musicPlayPrev);
+          navigator.mediaSession.setActionHandler("nexttrack", function () {
+            musicPlayNext(false);
+          });
+        } catch (e) { /* kilit ekranı denetimi yoksa çalar yine çalışır */ }
+      }
+      function musicSyncProgress() {
+        var bar = document.getElementById("musicProgress");
+        var now = document.getElementById("musicTimeNow");
+        var total = document.getElementById("musicTimeTotal");
+        if (!bar || !now || !total) return;
+        var audio = musicAudio;
+        var dur = audio && isFinite(audio.duration) && audio.duration > 0
+          ? audio.duration
+          : (musicById(musicCurrentId) || {}).duration;
+        var cur = audio ? (audio.currentTime || 0) : 0;
+        if (!musicSeeking) {
+          bar.value = dur ? String(Math.round(cur / dur * 1000)) : "0";
+        }
+        now.textContent = musicFmtTime(cur);
+        total.textContent = musicFmtTime(dur || 0);
+      }
+      function musicSyncPlayer() {
+        var player = document.getElementById("musicPlayer");
+        var nowName = document.getElementById("musicNowName");
+        var playBtn = document.getElementById("musicPlayBtn");
+        var shuffleBtn = document.getElementById("musicShuffleBtn");
+        if (!player || !nowName || !playBtn) return;
+        player.hidden = !musicSongs.length;
+        var song = musicById(musicCurrentId);
+        nowName.textContent = song ? musicDisplayName(song.name) : "Şarkı seç";
+        var playing = !!(musicAudio && musicCurrentId && !musicAudio.paused);
+        playBtn.innerHTML = playing
+          ? "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 5h4v14H7zM13 5h4v14h-4z\"/></svg>"
+          : "<svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg>";
+        playBtn.setAttribute("aria-label", playing ? "Duraklat" : "Oynat");
+        playBtn.title = playing ? "Duraklat" : "Oynat";
+        if (shuffleBtn) {
+          shuffleBtn.setAttribute("aria-pressed", musicShuffle ? "true" : "false");
+        }
+        musicSyncProgress();
+        renderMusicList();
+      }
+      function renderMusicList() {
+        var list = document.getElementById("musicList");
+        var empty = document.getElementById("musicEmpty");
+        var storage = document.getElementById("musicStorage");
+        if (!list) return;
+        list.innerHTML = "";
+        var playing = !!(musicAudio && musicCurrentId && !musicAudio.paused);
+        musicSongs.forEach(function (song) {
+          var isCurrent = song.id === musicCurrentId;
+          var item = document.createElement("div");
+          item.className = "music-item" + (isCurrent ? " playing" : "");
+          var main = document.createElement("button");
+          main.className = "music-item-main";
+          main.type = "button";
+          main.setAttribute("aria-label",
+            (isCurrent && playing ? "Duraklat: " : "Çal: ") +
+            musicDisplayName(song.name));
+          var icon = document.createElement("span");
+          icon.className = "music-item-icon";
+          icon.setAttribute("aria-hidden", "true");
+          icon.innerHTML = isCurrent && playing
+            ? "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7 5h4v14H7zM13 5h4v14h-4z\"/></svg>"
+            : "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>";
+          var name = document.createElement("span");
+          name.className = "music-item-name";
+          name.textContent = musicDisplayName(song.name);
+          name.title = song.name;
+          var dur = document.createElement("span");
+          dur.className = "music-item-dur";
+          dur.textContent = song.duration ? musicFmtTime(song.duration) : "";
+          main.appendChild(icon);
+          main.appendChild(name);
+          main.appendChild(dur);
+          main.addEventListener("click", function () {
+            musicPlaySong(song.id, false);
+          });
+          var del = document.createElement("button");
+          del.className = "music-item-del";
+          del.type = "button";
+          del.textContent = "Sil";
+          del.setAttribute("aria-label", "Şarkıyı sil: " + musicDisplayName(song.name));
+          var confirmTimer = null;
+          del.addEventListener("click", function () {
+            if (!del.classList.contains("confirming")) {
+              del.classList.add("confirming");
+              del.textContent = "Sil?";
+              confirmTimer = setTimeout(function () {
+                del.classList.remove("confirming");
+                del.textContent = "Sil";
+              }, 4000);
+              return;
+            }
+            if (confirmTimer) clearTimeout(confirmTimer);
+            del.disabled = true;
+            musicStoreDelete(song.id, function (ok) {
+              if (!ok) {
+                del.disabled = false;
+                del.classList.remove("confirming");
+                del.textContent = "Sil";
+                musicMsg("Şarkı silinemedi; tekrar dener misin?", false);
+                return;
+              }
+              var wasCurrent = musicCurrentId === song.id;
+              musicSongs = musicSongs.filter(function (s) { return s.id !== song.id; });
+              musicHistory = musicHistory.filter(function (h) { return h !== song.id; });
+              if (wasCurrent) musicStopPlayback();
+              renderMusic();
+              updateBackupInfo();
+              maybeAutoSnapshot(false);
+              musicMsg("Şarkı silindi.", true);
+            });
+          });
+          item.appendChild(main);
+          item.appendChild(del);
+          list.appendChild(item);
+        });
+        if (empty) empty.style.display = musicSongs.length ? "none" : "block";
+        if (storage) {
+          if (musicSongs.length) {
+            storage.hidden = false;
+            storage.textContent = musicSongs.length + " şarkı · toplam " +
+              musicFmtSize(musicTotalSize()) + " bu telefonda saklanıyor.";
+          } else {
+            storage.hidden = true;
+            storage.textContent = "";
+          }
+        }
+      }
+      function renderMusic() {
+        musicSyncPlayer();
+      }
+
+      /* ---------- Yedek: şarkılar ses verisiyle ----------
+         Yedek dosyasında her şarkı base64 data URL olarak durur;
+         dosya şarkılar kadar büyür, indirme mesajında boyutu
+         söylenir. Geri yüklemede şarkılar IndexedDB'ye geri
+         yazılır. Otomatik yedeklere ses verisi girmez. */
+      function musicExportData(cb) {
+        var out = [];
+        var idx = 0;
+        function next() {
+          if (idx >= musicSongs.length) { cb(out); return; }
+          var song = musicSongs[idx++];
+          var reader = new FileReader();
+          reader.onload = function () {
+            out.push({
+              name: song.name, type: song.type || "audio/mpeg",
+              size: song.size || 0, duration: song.duration || null,
+              dataUrl: String(reader.result || "")
+            });
+            next();
+          };
+          reader.onerror = function () { next(); };
+          try { reader.readAsDataURL(song.blob); }
+          catch (e) { next(); }
+        }
+        next();
+      }
+      function musicDataUrlToBlob(dataUrl, type) {
+        var comma = dataUrl.indexOf(",");
+        if (comma < 0) return null;
+        var b64 = dataUrl.slice(comma + 1);
+        var binary;
+        try { binary = atob(b64); } catch (e) { return null; }
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        try { return new Blob([bytes], { type: type || "audio/mpeg" }); }
+        catch (e) { return null; }
+      }
+      /* Geri yüklenen yedekteki şarkılar bu telefondakilerin
+         yerine geçer (görevler/notlar gibi). Alan yedekte yoksa
+         bu fonksiyon çağrılmaz, şarkılar aynen kalır. */
+      function musicRestoreData(list, cb) {
+        musicDbOpen(function (db) {
+          if (!db) { cb(false, null); return; }
+          var records = [];
+          (list || []).forEach(function (entry, i) {
+            var blob = musicDataUrlToBlob(entry.dataUrl, entry.type);
+            if (!blob) return;
+            records.push({
+              id: "s" + Date.now().toString(36) + "-" + i + "-" +
+                Math.random().toString(36).slice(2, 9),
+              name: entry.name, type: entry.type || "",
+              size: blob.size, duration: entry.duration || null,
+              addedAt: Date.now() + i, blob: blob
+            });
+          });
+          var tx;
+          try { tx = db.transaction(MUSIC_STORE, "readwrite"); }
+          catch (e) { cb(false, e); return; }
+          var store = tx.objectStore(MUSIC_STORE);
+          var failed = null;
+          store.clear();
+          records.forEach(function (r) {
+            var req = store.put(r);
+            req.onerror = function () { failed = req.error; };
+          });
+          tx.oncomplete = function () {
+            musicStopPlayback();
+            musicHistory = [];
+            musicSongs = records;
+            renderMusic();
+            cb(true, null);
+          };
+          tx.onerror = function () { cb(false, failed || tx.error); };
+          tx.onabort = function () { cb(false, failed || tx.error); };
+        });
+      }
+      function sanitizeMusic(list) {
+        var out = [];
+        if (Object.prototype.toString.call(list) !== "[object Array]") return out;
+        list.forEach(function (entry) {
+          if (!entry || typeof entry.name !== "string" || !entry.name.trim()) return;
+          if (!isSafeDataUrl(entry.dataUrl)) return;
+          if (entry.dataUrl.indexOf("data:audio/") !== 0 &&
+              entry.dataUrl.indexOf("data:application/octet-stream") !== 0) return;
+          out.push({
+            name: entry.name.trim().slice(0, 300),
+            type: (typeof entry.type === "string" &&
+              entry.type.indexOf("audio/") === 0) ? entry.type : "audio/mpeg",
+            size: typeof entry.size === "number" ? entry.size : 0,
+            duration: (typeof entry.duration === "number" &&
+              isFinite(entry.duration) && entry.duration > 0)
+              ? entry.duration : null,
+            dataUrl: entry.dataUrl
+          });
+        });
+        return out;
+      }
+
+      (function wireMusic() {
+        var addBtn = document.getElementById("musicAddBtn");
+        var input = document.getElementById("musicFileInput");
+        var playBtn = document.getElementById("musicPlayBtn");
+        var prevBtn = document.getElementById("musicPrevBtn");
+        var nextBtn = document.getElementById("musicNextBtn");
+        var shuffleBtn = document.getElementById("musicShuffleBtn");
+        var progress = document.getElementById("musicProgress");
+        if (!addBtn || !input) return;
+        addBtn.addEventListener("click", function () { input.click(); });
+        input.addEventListener("change", function () {
+          /* Dosya listesi canlıdır; alanı temizlemeden önce kopyalanır */
+          var files = Array.prototype.slice.call(input.files || []);
+          input.value = "";
+          musicAddFiles(files);
+        });
+        if (playBtn) playBtn.addEventListener("click", musicTogglePlay);
+        if (prevBtn) prevBtn.addEventListener("click", musicPlayPrev);
+        if (nextBtn) nextBtn.addEventListener("click", function () {
+          musicPlayNext(false);
+        });
+        if (shuffleBtn) shuffleBtn.addEventListener("click", function () {
+          musicShuffle = !musicShuffle;
+          musicSyncPlayer();
+          musicMsg(musicShuffle
+            ? "Karıştır açık: şarkılar karışık sırayla çalacak."
+            : "Karıştır kapalı: şarkılar sırayla çalacak.", true);
+        });
+        if (progress) {
+          progress.addEventListener("input", function () {
+            musicSeeking = true;
+            var audio = musicEnsureAudio();
+            var dur = isFinite(audio.duration) && audio.duration > 0
+              ? audio.duration
+              : (musicById(musicCurrentId) || {}).duration;
+            if (dur && musicCurrentId) {
+              var target = Number(progress.value) / 1000 * dur;
+              try { audio.currentTime = target; } catch (e) {}
+              var now = document.getElementById("musicTimeNow");
+              if (now) now.textContent = musicFmtTime(target);
+            }
+          });
+          progress.addEventListener("change", function () {
+            musicSeeking = false;
+            musicSyncProgress();
+          });
+        }
+        /* Şarkılar telefondan yüklenir; müzik kendiliğinden
+           başlamaz, liste ve çalar çubuğu hazır bekler */
+        musicLoadAll(function (songs) {
+          musicLoaded = true;
+          if (songs) musicSongs = songs;
+          renderMusic();
+          updateBackupInfo();
+        });
+      })();
+
       /* ---------- Otomatik yedekleme ----------
          Yedek telefonda otomatik yenilenir: veriler değiştikçe uygulama
          kendiliğinden yedek alır (son 5 yedek saklanır), yanlışlıkla
@@ -5442,9 +6325,10 @@
          değişikliklerde en az 30 dakika arayla yenile ki yanlışlıkla
          silinen bir kayıt hemen yedeğin üstüne yazılmasın. */
       function maybeAutoSnapshot(force) {
-        if (!state.duties.length && !state.notes.length && !calMarksHasContent()) return;
+        if (!state.duties.length && !state.notes.length && !calMarksHasContent() &&
+            !musicSongs.length) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
-          "#" + calibrationSig();
+          "#" + calibrationSig() + "#" + musicSig();
         var snaps = loadSnapshots();
         if (snaps.length && snaps[0].sig === sig) return;
         if (!force && snaps.length) {
@@ -5455,6 +6339,10 @@
           savedAt: new Date().toISOString(), sig: sig,
           duties: deepCopy(state.duties), notes: deepCopy(state.notes), nextId: state.nextId,
           calMarks: deepCopy(calMarks),
+          /* Otomatik yedekte şarkı adları durur, ses verisi
+             girmez: yedek şişmez, hangi şarkıların olduğu
+             yine de kayıtlı kalır */
+          musicNames: musicNamesMeta(),
           salaryEra: salaryState.era,
           salaryCalibrations: copyCalibrations(),
           salaryCalibration: legacyAfterCalibration()
@@ -5480,8 +6368,9 @@
         if (!status) return;
         var meta = loadBackupMeta();
         var snaps = loadSnapshots();
-        var html = "Bu telefonda <strong>" + state.duties.length + " görev</strong> ve <strong>" +
-          state.notes.length + " not</strong> var.<br>" +
+        var html = "Bu telefonda <strong>" + state.duties.length + " görev</strong>, <strong>" +
+          state.notes.length + " not</strong> ve <strong>" +
+          musicSongs.length + " şarkı</strong> var.<br>" +
           "Son otomatik yedek: <strong>" + (snaps.length ? esc(formatBackupWhen(snaps[0].savedAt)) : "henüz yok") + "</strong><br>" +
           "Son yedek dosyası: <strong>" + (meta.lastExportAt ? esc(formatBackupWhen(meta.lastExportAt)) : "henüz indirilmedi") + "</strong>";
         if (autoBackupFailed) html += "<br>Otomatik yedek bu telefonda saklanamadı; yedek dosyasını indirip saklaman iyi olur.";
@@ -5499,7 +6388,9 @@
             when.className = "when"; when.textContent = formatBackupWhen(s.savedAt);
             var what = document.createElement("div");
             what.className = "what";
-            what.textContent = s.duties.length + " görev · " + s.notes.length + " not";
+            what.textContent = s.duties.length + " görev · " + s.notes.length + " not" +
+              (s.musicNames && s.musicNames.length
+                ? " · " + s.musicNames.length + " şarkı" : "");
             info.appendChild(when); info.appendChild(what);
             var btn = document.createElement("button");
             btn.className = "btn secondary small"; btn.type = "button";
@@ -5508,6 +6399,9 @@
               askRestore(
                 { duties: s.duties, notes: s.notes, nextId: s.nextId,
                   calMarks: s.calMarks,
+                  /* Otomatik yedekte ses verisi yoktur; şarkılar
+                     bu geri yüklemeden etkilenmez, aynen kalır */
+                  musicNamesOnly: s.musicNames || [],
                   salaryEra: s.salaryEra, salaryCalibrations: s.salaryCalibrations,
                   salaryCalibration: s.salaryCalibration },
                 formatBackupWhen(s.savedAt) + " tarihli otomatik yedekte " +
@@ -5525,7 +6419,7 @@
            dosya 7 günü geçtiğinde kendiliğinden belirir. */
         var reminder = document.getElementById("backupReminder");
         if (reminder) {
-          var hasData = state.duties.length || state.notes.length;
+          var hasData = state.duties.length || state.notes.length || musicSongs.length;
           var snoozed = meta.snoozeUntil && Date.now() < meta.snoozeUntil;
           var due = false;
           if (hasData && !snoozed) {
@@ -5535,7 +6429,7 @@
             } else {
               var exported = new Date(meta.lastExportAt).getTime();
               due = !isNaN(exported) && Date.now() - exported > 7 * 24 * 60 * 60 * 1000 &&
-                meta.exportSig !== dataSignature(state.duties, state.notes);
+                meta.exportSig !== dataSignature(state.duties, state.notes) + "#" + musicSig();
             }
           }
           reminder.hidden = !due;
@@ -5576,6 +6470,23 @@
           nextId: state.nextId
         };
       }
+      /* Yedek dosyası şarkıları ses verisiyle içerir: dosya
+         şarkılar kadar büyür. Ses verisi IndexedDB'den okunduğu
+         için yedek hazırlama asenkrondur; şarkı yoksa music
+         boş liste olur, geri yüklemede şarkılar da temizlenir.
+         Eski yedeklerde music alanı yoktur; o durumda bu
+         telefondaki şarkılar aynen kalır. */
+      function buildBackupDataAsync(cb) {
+        var data = buildBackupData();
+        musicExportData(function (music) {
+          data.music = music;
+          cb(data);
+        });
+      }
+      function backupHasContent() {
+        return !!(state.duties.length || state.notes.length ||
+          calMarksHasContent() || musicSongs.length);
+      }
       function backupFileName() {
         var n = new Date();
         return "polis-mesai-yedek-" + n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate()) + ".json";
@@ -5583,55 +6494,74 @@
       function markExported() {
         var meta = loadBackupMeta();
         meta.lastExportAt = new Date().toISOString();
-        meta.exportSig = dataSignature(state.duties, state.notes);
+        meta.exportSig = dataSignature(state.duties, state.notes) + "#" + musicSig();
         meta.snoozeUntil = 0;
         saveBackupMeta();
         updateBackupInfo();
       }
       function downloadBackup() {
-        if (!state.duties.length && !state.notes.length && !calMarksHasContent()) {
-          backupMsg("Yedeklenecek görev veya not yok; önce görev veya not ekle.", false);
+        if (!backupHasContent()) {
+          backupMsg("Yedeklenecek görev, not veya şarkı yok; önce görev, not veya şarkı ekle.", false);
           openCollapsibleById("backupCard");
           return;
         }
-        var blob = new Blob([JSON.stringify(buildBackupData(), null, 2)], { type: "application/json" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href = url;
-        a.download = backupFileName();
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        markExported();
-        backupMsg("Yedek dosyası indirildi (" + backupFileName() + "). Bu dosyayı sakla; telefon değişince yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
+        if (musicSongs.length) {
+          backupMsg("Yedek hazırlanıyor; şarkılar da dosyaya giriyor…", true);
+        }
+        buildBackupDataAsync(function (data) {
+          var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = backupFileName();
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          markExported();
+          backupMsg("Yedek dosyası indirildi (" + backupFileName() + ", " +
+            musicFmtSize(blob.size) + ")." +
+            (musicSongs.length
+              ? " " + musicSongs.length + " şarkı da yedeğin içinde; dosya bu yüzden büyük."
+              : "") +
+            " Bu dosyayı sakla; telefon değişince yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
+        });
       }
       function shareBackup() {
-        if (!state.duties.length && !state.notes.length && !calMarksHasContent()) {
-          backupMsg("Yedeklenecek görev veya not yok; önce görev veya not ekle.", false);
+        if (!backupHasContent()) {
+          backupMsg("Yedeklenecek görev, not veya şarkı yok; önce görev, not veya şarkı ekle.", false);
           return;
         }
-        var file;
-        try {
-          file = new File([JSON.stringify(buildBackupData(), null, 2)], backupFileName(), { type: "application/json" });
-        } catch (e) {
-          backupMsg("Paylaşma bu telefonda açılamadı; Yedek Dosyasını İndir düğmesini kullan.", false);
-          return;
+        if (musicSongs.length) {
+          backupMsg("Yedek hazırlanıyor; şarkılar da dosyaya giriyor…", true);
         }
-        if (!navigator.canShare || !navigator.canShare({ files: [file] })) {
-          backupMsg("Paylaşma bu telefonda açılamadı; Yedek Dosyasını İndir düğmesini kullan.", false);
-          return;
-        }
-        navigator.share({
-          files: [file],
-          title: "Polis Mesai Hesapla yedeği",
-          text: "Polis Mesai Hesapla yedek dosyası"
-        }).then(function () {
-          markExported();
-          backupMsg("Yedek paylaşıldı. Dosyayı kendine gönderip sakla; yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
-        }).catch(function (err) {
-          if (err && err.name === "AbortError") return;
-          backupMsg("Paylaşma olmadı; Yedek Dosyasını İndir düğmesini kullan.", false);
+        buildBackupDataAsync(function (data) {
+          var file;
+          try {
+            file = new File([JSON.stringify(data, null, 2)], backupFileName(), { type: "application/json" });
+          } catch (e) {
+            backupMsg("Paylaşma bu telefonda açılamadı; Yedek Dosyasını İndir düğmesini kullan.", false);
+            return;
+          }
+          if (!navigator.canShare || !navigator.canShare({ files: [file] })) {
+            backupMsg("Paylaşma bu telefonda açılamadı; Yedek Dosyasını İndir düğmesini kullan.", false);
+            return;
+          }
+          navigator.share({
+            files: [file],
+            title: "Polis Mesai Hesapla yedeği",
+            text: "Polis Mesai Hesapla yedek dosyası"
+          }).then(function () {
+            markExported();
+            backupMsg("Yedek paylaşıldı (" + musicFmtSize(file.size) + ")." +
+              (musicSongs.length
+                ? " " + musicSongs.length + " şarkı da yedeğin içinde."
+                : "") +
+              " Dosyayı kendine gönderip sakla; yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
+          }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            backupMsg("Paylaşma olmadı; Yedek Dosyasını İndir düğmesini kullan.", false);
+          });
         });
       }
       function sanitizeDuties(list) {
@@ -5744,10 +6674,23 @@
             Object.prototype.hasOwnProperty.call(raw, "salaryCalibration"),
           salaryCalibrations: sanitizeCalibrations(raw.salaryCalibrations,
             raw.salaryCalibration,
-            Object.prototype.hasOwnProperty.call(raw, "salaryCalibrations")) };
+            Object.prototype.hasOwnProperty.call(raw, "salaryCalibrations")),
+          /* Şarkılar yedek dosyasında ses verisiyle varsa o da
+             geri yüklenir; eski yedeklerde ve otomatik
+             yedeklerde ses verisi yoktur, bu telefondaki
+             şarkılar aynen kalır */
+          hasMusic: Object.prototype.hasOwnProperty.call(raw, "music"),
+          music: sanitizeMusic(raw.music),
+          musicNamesOnly: Object.prototype.toString.call(raw.musicNamesOnly) ===
+            "[object Array]" ? raw.musicNamesOnly : null };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
+          (pendingRestore.hasMusic
+            ? "Bu telefondaki " + musicSongs.length + " şarkı da silinip yerine yedekteki " +
+              pendingRestore.music.length + " şarkı gelecek. "
+            : (musicSongs.length
+              ? "Şarkıların bu geri yüklemeden etkilenmez, aynen kalır. " : "")) +
           "Geri yüklemeden önce bu telefondaki hâlin de otomatik yedeği alınır.";
         var panel = document.getElementById("restoreConfirm");
         panel.hidden = false;
@@ -5807,6 +6750,7 @@
           applyWorkedColor();
           renderWorkedColorPicker();
         }
+        var restoreMusic = pendingRestore.hasMusic ? pendingRestore.music : null;
         pendingRestore = null;
         document.getElementById("restoreConfirm").hidden = true;
         editingId = null;
@@ -5816,12 +6760,31 @@
         renderNotes();
         maybeAutoSnapshot(true);
         updateBackupInfo();
-        if (saved) backupMsg("Yedek geri yüklendi: " + state.duties.length + " görev ve " + state.notes.length + " not bu telefona geldi.", true);
+        var baseMsg = "Yedek geri yüklendi: " + state.duties.length + " görev ve " +
+          state.notes.length + " not bu telefona geldi.";
+        if (restoreMusic) {
+          backupMsg(baseMsg + " Şarkılar geri yükleniyor…", true);
+          musicRestoreData(restoreMusic, function (ok, err) {
+            maybeAutoSnapshot(true);
+            updateBackupInfo();
+            if (ok) {
+              backupMsg(baseMsg + " " + restoreMusic.length +
+                " şarkı da geri geldi; MÜZİK bölümünden dinleyebilirsin.", true);
+            } else if (musicIsQuotaError(err)) {
+              backupMsg(baseMsg + " Ancak telefonun saklama alanı dolduğu için " +
+                "şarkılar geri yüklenemedi. Bazı dosyaları silip yedeği tekrar geri yükler misin?", false);
+            } else {
+              backupMsg(baseMsg + " Ancak şarkılar geri yüklenemedi; yedeği tekrar geri yüklemeyi dener misin?", false);
+            }
+          });
+        } else if (saved) backupMsg(baseMsg, true);
         else backupMsg("Yedek geri yüklendi ancak kalıcı kaydedilemedi; sayfayı yenilemeden tekrar dener misin?", false);
       }
       function handleBackupFile(file) {
         if (!file) return;
-        if (file.size > 15 * 1024 * 1024) {
+        /* Şarkılı yedek dosyası büyük olur; sınır şarkıları
+           alacak kadar yüksektir */
+        if (file.size > 300 * 1024 * 1024) {
           backupMsg("Bu dosya çok büyük, yedek dosyası olamaz. İndirdiğin polis-mesai-yedek dosyasını seç.", false);
           return;
         }
@@ -5831,12 +6794,14 @@
           var hasDuties = data && Object.prototype.toString.call(data.duties) === "[object Array]";
           var hasNotes = data && Object.prototype.toString.call(data.notes) === "[object Array]";
           var hasCal = data && data.calMarks && typeof data.calMarks === "object";
-          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal)) {
+          var hasMusic = data && Object.prototype.toString.call(data.music) === "[object Array]";
+          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal && !hasMusic)) {
             backupMsg("Bu dosya Polis Mesai Hesapla yedeği değil. İndirdiğin polis-mesai-yedek dosyasını seç.", false);
             return;
           }
           var label = "Seçtiğin yedek dosyasında " + (hasDuties ? data.duties.length : 0) +
-            " görev ve " + (hasNotes ? data.notes.length : 0) + " not var" +
+            " görev, " + (hasNotes ? data.notes.length : 0) + " not" +
+            (hasMusic ? " ve " + sanitizeMusic(data.music).length + " şarkı" : "") + " var" +
             (typeof data.exportedAt === "string" && formatBackupWhen(data.exportedAt)
               ? " (" + formatBackupWhen(data.exportedAt) + " tarihinde alınmış)." : ".");
           askRestore(data, label);
@@ -16852,11 +17817,17 @@
       var voiceStartedAt = 0;
       var voiceSilentRestarts = 0;
       var voiceGotFinal = false; /* bu basışta sonuç geldi mi */
-      /* Ara metin yedeği: final boş/kısa gelirse ekranda
-         gösterilen ara metin kullanılır. Bırakıldıktan sonra
-         final ile yedek zamanlayıcısı yarışsa bile metin
-         yalnızca bir kez işlenir. */
-      var voiceInterimText = "";
+      /* Birikimli metin: yavaş konuşurken kelimeler arasında
+         duraklanınca telefonun ses tanıması kısa sessizlikte
+         dinlemeyi bitirir. Düğme hâlâ basılıysa tanıma hemen
+         yeniden başlar ve duyulan her parça önceki metnin
+         üstüne eklenir; cümle ancak parmak kalkınca tek
+         seferde işlenir. Ara metin yedeği: final boş/kısa
+         gelirse ekranda gösterilen ara metin kullanılır.
+         Bırakıldıktan sonra final ile yedek zamanlayıcısı
+         yarışsa bile metin yalnızca bir kez işlenir. */
+      var voiceCommittedText = ""; /* biten parçaların toplamı */
+      var voiceInterimText = ""; /* süren parçanın ara metni */
       var voiceInterimScore = -1;
       var voiceFallbackTimer = null;
       var voiceReleaseHandled = false;
@@ -17009,7 +17980,16 @@
           var utter = new window.SpeechSynthesisUtterance(
             "Görev Kaydedildi.");
           applyAnnouncerVoice(utter, {});
-          utter.onerror = function () { /* ses çıkmasa da kayıt geçerli */ };
+          /* Onay sesi müzikle çakışmaz: müzik duraklar,
+             onay bitince kaldığı yerden sürer */
+          pauseMusicForVoice();
+          var musicResumeTimer = setTimeout(resumeMusicAfterVoice, 6000);
+          function resumeMusic() {
+            clearTimeout(musicResumeTimer);
+            resumeMusicAfterVoice();
+          }
+          utter.onend = resumeMusic;
+          utter.onerror = resumeMusic; /* ses çıkmasa da kayıt geçerli */
           if (synth.paused && typeof synth.resume === "function") {
             synth.resume();
           }
@@ -17293,6 +18273,8 @@
           st.highlighted = null;
         }
         robotVoiceBtnState(st.btn, false);
+        /* Okuma bitti: duraklatılan müzik kaldığı yerden sürer */
+        resumeMusicAfterVoice();
       }
       function stopRobotVoiceKey(key) {
         if (robotVoiceState && robotVoiceState.key === key) {
@@ -17444,6 +18426,9 @@
         body.setAttribute("aria-busy", "true");
         robotVoiceReveal(st, 0);
         robotVoiceBtnState(btn, true);
+        /* Robot okuması müzikle çakışmaz: müzik duraklar,
+           okuma bitince kaldığı yerden sürer */
+        pauseMusicForVoice();
         robotVoiceSpeakNext(st);
       }
       function startRobotVoiceBlocks(key, btn, wrap) {
@@ -17482,6 +18467,7 @@
         };
         robotVoiceState = st;
         robotVoiceBtnState(btn, true);
+        pauseMusicForVoice();
         robotVoiceSpeakNext(st);
       }
       function toggleRobotVoice(key, btn) {
@@ -17601,6 +18587,7 @@
         voiceWanted = false;
         voiceHeld = false;
         voiceReleaseHandled = true;
+        voiceCommittedText = "";
         voiceInterimText = "";
         voiceInterimScore = -1;
         hideVoiceSuggestion();
@@ -21430,9 +22417,12 @@
         }
         /* Bas-konuş: düğmeye basılı tutulduğu sürece kayıt
            yapılır, parmak çekilince kayıt durur ve söylenen
-           işlenir. Sürekli dinleme yoktur. Tarayıcı sessizlikte
-           tanımayı kapatırsa yalnızca parmak hâlâ basılıyken
-           yeniden başlar. */
+           cümlenin tamamı tek seferde işlenir. Sürekli dinleme
+           yoktur. Yavaş konuşurken duraklanınca tarayıcı
+           sessizlikte tanımayı kapatırsa parmak hâlâ basılıyken
+           tanıma hemen yeniden başlar ve duyulan parçalar
+           birikimli metinde üst üste eklenir; duraklama cümleyi
+           yarıda kesmez. */
         var activePointerId = null;
         var pressStartedAt = 0;
         var pressError = "";
@@ -21443,20 +22433,69 @@
             voiceFallbackTimer = null;
           }
         }
+        /* İki metin parçasını birleştirir. Tanıma duraklamada
+           bitip yeniden başlayınca son kelimeler bazen tekrar
+           duyulur; yeni parçanın başı önceki metnin sonuyla
+           aynıysa yinelenen kısım bir kez yazılır. */
+        function voiceJoinSegments(base, segment) {
+          var baseText = String(base || "").trim();
+          var segText = String(segment || "").trim();
+          if (!baseText) return segText;
+          if (!segText) return baseText;
+          var baseWords = baseText.split(/\s+/);
+          var segWords = segText.split(/\s+/);
+          var baseNorm = baseWords.map(function (w) {
+            return voiceNormPhrase(w);
+          });
+          var segNorm = segWords.map(function (w) {
+            return voiceNormPhrase(w);
+          });
+          var maxOverlap = Math.min(baseWords.length, segWords.length);
+          for (var k = maxOverlap; k >= 1; k--) {
+            var same = true;
+            for (var i = 0; i < k; i++) {
+              if (!segNorm[i] ||
+                  baseNorm[baseWords.length - k + i] !== segNorm[i]) {
+                same = false;
+                break;
+              }
+            }
+            if (same) {
+              var rest = segWords.slice(k).join(" ");
+              return rest ? baseText + " " + rest : baseText;
+            }
+          }
+          return baseText + " " + segText;
+        }
+        function voiceCombinedText() {
+          return voiceJoinSegments(voiceCommittedText, voiceInterimText);
+        }
+        function showVoiceCombined() {
+          if (!voiceHeld) return;
+          var combined = voiceCombinedText();
+          voiceStatus(combined
+            ? "Dinliyorum: “" + combined + "”"
+            : "Dinliyorum — görevi kendi cümlenle söyle.");
+        }
         function rememberVoiceInterim(text) {
           var cleaned = String(text || "").trim();
           if (!cleaned) return;
-          var score = voiceAlternativeScore(cleaned);
-          if (!voiceInterimText ||
-              score > voiceInterimScore ||
-              (score === voiceInterimScore &&
-               cleaned.length >= voiceInterimText.length)) {
-            voiceInterimText = cleaned;
-            voiceInterimScore = score;
+          voiceInterimText = cleaned;
+          voiceInterimScore = voiceAlternativeScore(cleaned);
+          showVoiceCombined();
+        }
+        /* Biten parça birikimli metne eklenir; cümle parmak
+           kalkmadan işlenmez, duraklama kaydı kesmez. */
+        function commitVoiceSegment(segment) {
+          var cleaned = String(segment || "").trim();
+          if (cleaned) {
+            voiceCommittedText =
+              voiceJoinSegments(voiceCommittedText, cleaned);
+            voiceGotFinal = true;
           }
-          if (voiceHeld) {
-            voiceStatus("Dinliyorum: “" + voiceInterimText + "”");
-          }
+          voiceInterimText = "";
+          voiceInterimScore = -1;
+          showVoiceCombined();
         }
         function chooseVoiceTranscript(finalText, finalScore) {
           var cleanedFinal = String(finalText || "").trim();
@@ -21483,6 +22522,7 @@
             clearVoiceFallback();
           }
           voiceGotFinal = true;
+          voiceCommittedText = "";
           voiceInterimText = "";
           voiceInterimScore = -1;
           handleVoiceUtterance(cleaned);
@@ -21492,8 +22532,9 @@
           if (pressSeq !== voicePressSeq || voiceHeld ||
               voiceReleaseHandled) return;
           clearVoiceFallback();
-          if (voiceInterimText) {
-            processVoiceTranscript(voiceInterimText, true);
+          var combined = voiceCombinedText();
+          if (combined) {
+            processVoiceTranscript(combined, true);
             return;
           }
           voiceReleaseHandled = true;
@@ -21513,14 +22554,21 @@
             var sheet = document.getElementById("templateSheet");
             if (!sheet || sheet.hidden) { stopVoice(); return; }
             if (Date.now() - voiceStartedAt > 120000) {
+              /* İki dakika dolarsa duyulan cümle kaybolmaz:
+                 birikimli metin parmak kalkmış gibi işlenir. */
               voiceHeld = false;
               voiceWanted = false;
               voiceUi();
-              voiceStatus("Kayıt durdu — mikrofonu basılı tutup tekrar söyle.");
+              var combined = voiceCombinedText();
+              if (combined) {
+                processVoiceTranscript(combined, true);
+              } else {
+                voiceStatus("Kayıt durdu — mikrofonu basılı tutup tekrar söyle.");
+              }
               return;
             }
             startVoiceRec();
-          }, 250);
+          }, 120);
         }
         function startVoiceRec() {
           if (!voiceHeld || voiceListening) return;
@@ -21547,12 +22595,16 @@
                 continue;
               }
               var chosen = chooseVoiceTranscript(best, bestScore);
-              if (chosen.trim()) {
-                processVoiceTranscript(chosen, !voiceHeld);
-              } else if (!voiceHeld) {
-                processVoiceInterimFallback(voicePressSeq);
+              if (voiceHeld) {
+                /* Duraklamada tanıma bitse bile cümle yarıda
+                   işlenmez: parça birikimli metne eklenir,
+                   dinleme parmak kalkana kadar sürer. */
+                commitVoiceSegment(chosen);
+              } else if (chosen.trim()) {
+                commitVoiceSegment(chosen);
+                processVoiceTranscript(voiceCommittedText, true);
               } else {
-                voiceStatus("Anlaşılmadı — tekrar söyle veya dokunarak ekle.");
+                processVoiceInterimFallback(voicePressSeq);
               }
             }
           };
@@ -21576,14 +22628,25 @@
             if (rec !== voiceRec) return;
             voiceListening = false;
             if (voiceHeld) {
+              /* Final gelmeden biten parçanın ara metni de
+                 birikimli metne katılır, sonra dinleme hemen
+                 yeniden başlar; uzun sessizlikte bile düğme
+                 basılı kaldıkça bu sürer. */
+              if (voiceInterimText) commitVoiceSegment(voiceInterimText);
               scheduleVoiceRestart();
             } else {
               voiceWanted = false;
               voiceUi();
-              /* Final gelmediyse ara metin yedeği işlenir;
-                 zamanlayıcı da aynı işi denese bile tek
-                 işleme garantisi çift kaydı önler. */
-              processVoiceInterimFallback(voicePressSeq);
+              /* Parmak kalktıktan sonra son parçanın finali
+                 gecikerek gelebilir (örn. sonda söylenen
+                 "kaydet"); kısa süre beklenir, final gelmezse
+                 birikimli metin ara hâliyle işlenir. Tek işleme
+                 garantisi çift kaydı önler. */
+              var endSeq = voicePressSeq;
+              clearVoiceFallback();
+              voiceFallbackTimer = setTimeout(function () {
+                processVoiceInterimFallback(endSeq);
+              }, 300);
             }
           };
           try {
@@ -21600,6 +22663,7 @@
           clearVoiceFallback();
           voicePressSeq++;
           voiceReleaseHandled = false;
+          voiceCommittedText = "";
           voiceInterimText = "";
           voiceInterimScore = -1;
           releaseHeldMs = 0;
@@ -21635,9 +22699,9 @@
           clearVoiceFallback();
           voiceFallbackTimer = setTimeout(function () {
             processVoiceInterimFallback(pressSeq);
-          }, 350);
+          }, 700);
           if (releaseHeldMs < 350 && !voiceGotFinal &&
-              !voiceInterimText) {
+              !voiceCombinedText()) {
             voiceStatus("Mikrofonu basılı tutup görevi kendi cümlenle söyle.");
           }
         }
