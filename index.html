@@ -874,6 +874,15 @@
       .duty-earn.fixed-earn { white-space: normal; }
       .earn-amount { white-space: nowrap; }
       .duty-earn.fixed-missing { color: var(--ink-soft); font-family: inherit; font-weight: 700; white-space: normal; }
+      /* Kota dolduğu için ₺0,00 yazan kazancın yanındaki açıklama */
+      .earn-note { color: var(--ink-soft); font-family: inherit; font-weight: 700; white-space: normal; }
+      /* Kısmen ödenen görev: ödenecek saat ve tutar yeşil, kotayı
+         aşan ve hesaba katılmayacak saat kırmızı yazılır; kırmızı saat
+         toplama ve kazanca girmez. Satır telefonda alt satıra
+         geçebilir, tutar tek parça kalır. */
+      .duty-earn.partial-earn { white-space: normal; }
+      .earn-unpaid { color: var(--danger); font-family: inherit; font-weight: 900; white-space: nowrap; }
+      .unpaid-hours { color: var(--danger); font-weight: 800; }
       /* Mesaiye dahil olmayan görevde SONUÇ sütunu: yazı kelime
          kelime alt alta dizilir, dar sütunda taşmaz. */
       table.entered td.num .sonuc-excluded {
@@ -1322,7 +1331,7 @@
       .excess-bar-label {
         position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
         padding: 1px 10px; border-radius: 999px; white-space: nowrap;
-        background: rgba(255, 255, 255, .94); color: #b3261e;
+        background: rgba(255, 255, 255, .94); color: var(--ink);
         box-shadow: 0 0 0 1px rgba(179, 38, 30, .3);
         font-size: .82rem; font-weight: 800; line-height: 1.4; pointer-events: none;
       }
@@ -2703,6 +2712,7 @@
         font-weight: 700; color: var(--primary-dark);
       }
       .entered-total .total-value { font-size: 1.15rem; font-weight: 800; }
+      .entered-total .total-unpaid { font-size: .82rem; }
       /* Telefonda yazılar ve düğmeler sayfaya göre ayarlanır: kart
          iç boşluğu biraz daralır, tablo sütunları hiçbir kelime
          bölünmeyecek ve taşma olmayacak genişliktedir. Çarpan
@@ -2947,6 +2957,9 @@
       #reportPrintArea .r-progress-sub { font-size: 11px; color: #3d6076; margin-top: 3px; }
       #reportPrintArea .r-estimate-note { font-size: 10.5px; font-weight: 600; color: #3d6076; margin-top: 3px; }
       #reportPrintArea .r-total-row td { background: #e1f2fc; font-weight: 800; color: #01579b; }
+      /* Kısmen ödenen görevde hesaba katılmayacak saat PDF'de de kırmızıdır */
+      #reportPrintArea .r-unpaid { color: #b3261e; font-weight: 800; }
+      #reportPrintArea td.num.r-earn-cell { white-space: normal; }
       #reportPrintArea .r-month-earning { font-size: 12.5px; font-weight: 800; color: #01579b; margin-top: 5px; }
       #reportPrintArea .r-fx-list { margin: 3px 0 0 16px; padding: 0; font-size: 11px; line-height: 1.4; }
       #reportPrintArea .r-fx-list li { margin: 2px 0; }
@@ -5575,8 +5588,11 @@
          Görev Kazancı = görevin sonuç saati (çarpan uygulanmış;
          Maç'ta sabit 3 veya 4,5) × Saat Ücreti. Ödeme kotada
          durur: görevler tarih sırasıyla ödenir, kotayı aşan
-         görevde yalnızca ödenen kısmın kazancı yazılır, kota
-         dolduktan sonraki görevlerde kazanç yazılmaz.
+         görevde "Ödenecek: … saat · ₺…" yazılır, aşan saatin
+         yalnızca rakamı kırmızı görünür (yanında kelime yok)
+         ve toplama da kazanca da girmez; kota dolduktan
+         sonraki görevde kazanç ₺0,00 ve yanında
+         "(Kota doldu)" yazılır.
          Kazanç yalnızca mavi tikli, zamanı gelmiş (ileri tarih/
          saatli olmayan) ve bitişi girilmiş görevlerde yazılır;
          ileri tarih/saatli mavi tikli görevler toplama da katılmaz.
@@ -6189,7 +6205,10 @@
 
       /* Açılan ayın kazançları: görev kimliğine göre tutar + toplam.
          O ayda geçerli maaş yoksa ek mesai kazancı hesaplanmaz;
-         kutuda tutar yerine "— TL" durur.
+         kutuda tutar yerine "— TL" durur. Ödenecek / hesaba katılmayacak
+         saat ayrımı maaştan bağımsızdır: maaş girilmemişken de
+         kısmen ödenen görevde ödenecek saat ve kırmızı
+         hesaba katılmayacak saat gösterilir, yalnızca tutar yazılmaz.
          Seçim/İhraç sabit ödemeleri maaş ve %25,00 kuralından
          bağımsızdır: görev seçili, zamanı gelmiş ve bitişi
          girilmişse, başlangıç ayına elle girilen tutarıyla
@@ -6199,7 +6218,7 @@
          görünmez, toplama da katılmaz. */
       function monthEarnings(ym, monthDuties) {
         var byId = {}, total = 0;
-        var paidHoursById = {}, portionHoursById = {};
+        var paidHoursById = {}, portionHoursById = {}, unpaidHoursById = {};
         var fixedById = {}, fixedTotal = 0;
         var ymKey = ymKeyOf(ym);
         var nowMs = Date.now();
@@ -6212,24 +6231,26 @@
           fixedById[d.id] = amt;
           if (amt !== null) fixedTotal += amt;
         });
-        var paidHoursTotal = 0;
+        var paidHoursTotal = 0, unpaidHoursTotal = 0;
+        var quota = monthMesai(ym.y, ym.m) * 0.25;
         var sal = salaryForMonth(ymKey);
         function result(salary) {
           return { byId: byId, total: total, salary: salary,
             salaryKey: sal ? sal.key : null,
             salaryOwn: sal ? sal.own : false,
+            quota: quota,
             paidHours: paidHoursTotal,
+            unpaidHours: unpaidHoursTotal,
             paidHoursById: paidHoursById,
             portionHoursById: portionHoursById,
+            unpaidHoursById: unpaidHoursById,
             fixedById: fixedById, fixedTotal: fixedTotal,
             grandTotal: total + fixedTotal };
         }
-        if (!sal) return result(null);
-        var monthTotal = monthMesai(ym.y, ym.m);
-        if (!(monthTotal > 0)) return result(sal.value);
-        var remaining = monthTotal * 0.25;
+        if (!(quota > 0)) return result(sal ? sal.value : null);
+        var remaining = quota;
         var now = Date.now();
-        var eligible = monthDuties.filter(function (d) {
+        var eligible = (monthDuties || []).filter(function (d) {
           return dutyKind(d.title) === "normal" &&
             d.selected && d.hours !== null && !isFutureDuty(d, now) &&
             dutyMonthPortion(d, ymKey).computed > 0.000001;
@@ -6241,24 +6262,54 @@
         });
         /* Görevler tarih sırasıyla kotayı doldurur; ayın net ek
            mesaisi (döneme/kalibrasyona göre tek tutar) görevlere
-           ödenecek saat paylarıyla orantılı dağıtılır. Kota
-           dolduktan sonraki görevlerde kazanç yazılmaz. */
+           ödenecek saat paylarıyla orantılı dağıtılır. Kotadan
+           kalan saat görev saatinden azsa görev kısmen ödenir:
+           ödenecek saat ve tutarı yazılır, geriye kalan saat
+           kırmızı saat olarak gösterilir ve toplama da
+           kazanca da girmez (örn. son 3 saat kalmışken 9 saatlik
+           görevde ödenecek 3 saat, kırmızı 6 saat; toplam
+           ödenecek saat kotada durur). Kota tamamen dolduktan
+           sonraki görevde de kazanç satırı yazılır: tutar
+           ₺0,00 olur ve yanında "(Kota doldu)" görünür; mavi
+           tikli, zamanı gelmiş görevde kazanç satırı sessizce
+           kaybolmaz. */
         var shares = [];
         eligible.forEach(function (d) {
           var portionComputed = dutyMonthPortion(d, ymKey).computed;
           portionHoursById[d.id] = portionComputed;
-          if (remaining <= 0.000000001) { paidHoursById[d.id] = 0; return; }
-          var paid = Math.min(portionComputed, remaining);
+          var paid = Math.min(portionComputed, Math.max(0, remaining));
+          if (paid <= 0.000000001) paid = 0;
+          var unpaid = Math.max(0, portionComputed - paid);
+          if (unpaid <= 0.000000001) unpaid = 0;
           remaining -= paid;
           paidHoursTotal += paid;
+          unpaidHoursTotal += unpaid;
           paidHoursById[d.id] = paid;
-          shares.push({ id: d.id, paid: paid });
+          unpaidHoursById[d.id] = unpaid;
+          if (paid > 0) shares.push({ id: d.id, paid: paid });
+          else if (sal) byId[d.id] = 0;
         });
+        if (!sal) return result(null);
         total = netOvertimeFor(sal.value, paidHoursTotal, ym.y, ym.m);
         shares.forEach(function (sh) {
           byId[sh.id] = paidHoursTotal > 0 ? total * sh.paid / paidHoursTotal : 0;
         });
         return result(sal.value);
+      }
+      /* Kısmen ödenen görev mi: ödenecek saati de kırmızı
+         hesaba katılmayacak saati de var. Liste, özet ve PDF aynı
+         ayrımı bu tek yerden okur. */
+      function dutyQuotaSplit(d, earnings) {
+        if (!d || !earnings || !earnings.paidHoursById) return null;
+        var paid = earnings.paidHoursById[d.id];
+        var unpaid = earnings.unpaidHoursById
+          ? earnings.unpaidHoursById[d.id] : null;
+        if (typeof paid !== "number" || typeof unpaid !== "number") return null;
+        return { paid: paid, unpaid: unpaid,
+          portion: earnings.portionHoursById
+            ? earnings.portionHoursById[d.id] : paid + unpaid,
+          partial: paid > 0.000001 && unpaid > 0.000001,
+          quotaFull: paid <= 0.000001 && unpaid > 0.000001 };
       }
       /* ---------- Döviz kurları ----------
          Ek mesai kutusunun altında açılır kapanır bölüm; başlangıçta
@@ -7354,7 +7405,7 @@
       }
       /* Tek görevin robot/PDF cümlesi (aylık karşılaştırma:
          görev günü → ay sonu/bugün): ödenen görevde ücret ve
-         değişim, ödenmeyende sebebi açıkça yazılır. */
+         değişim, ödemesizde sebebi açıkça yazılır. */
       function fxRowDetailText(comp, r) {
         var when = fxWhenText(comp);
         var head = fxDayMonthText(r.duty.date) +
@@ -7390,9 +7441,9 @@
           fmtMoneyNumber(r.valEnd) + " " + comp.cur.sign +
           " (" + fxSignedPct(r.pct) + ").";
         if (r.partial) {
-          text += " Kota dolduğu için bu görevin yalnızca " +
-            fmt(r.portionHours) + " saatinin " + fmt(r.paidHours) +
-            " saati ödendi; ücret bu kısım içindir.";
+          text += " Ödenecek: " + fmt(r.paidHours) + " saat · " +
+            fmt(Math.max(0, r.portionHours - r.paidHours)) +
+            " saat hesaba katılmadı; ücret ödenecek kısım içindir.";
         }
         if (r.multiDay) {
           text += " Ücret gün gün kurla hesaplandı.";
@@ -7410,16 +7461,43 @@
          zamanı gelmiş, bitişi girilmiş) görevlerde tutar olur;
          ileri tarihli/tiksiz görevlerde "—" durur. Sabit ödemeler
          +₺ biçiminde gösterilir. Ücretler gizliyken tutarlar
-         ***** olur. */
+         ***** olur. Kısmen ödenen görevde liste ile aynı yazılır:
+         "Ödenecek: 3 saat · ₺… · 6 saat"; aşan saatin yalnızca
+         rakamı kırmızıdır, yanında kelime yazılmaz ve toplama
+         da kazanca da girmez. Kota tamamen dolmuşsa
+         "₺0,00 (Kota doldu)" yazılır. */
       function reportDutyEarningText(d, earnings) {
         if (earnings && Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id)) {
           var fAmt = earnings.fixedById[d.id];
           return fAmt === null ? "—" : listFixedPayText(fAmt);
         }
-        if (earnings && typeof earnings.byId[d.id] === "number") {
-          return listMoneyText(earnings.byId[d.id]);
+        var split = dutyQuotaSplit(d, earnings);
+        var hasAmt = earnings && typeof earnings.byId[d.id] === "number";
+        if (split && split.partial) {
+          return "Ödenecek: " + fmt(split.paid) + " saat" +
+            (hasAmt ? " · " + listMoneyText(earnings.byId[d.id]) : "") +
+            " · " + fmt(split.unpaid) + " saat";
+        }
+        if (hasAmt) {
+          return listMoneyText(earnings.byId[d.id]) +
+            (split && split.quotaFull ? " (Kota doldu)" : "");
         }
         return "—";
+      }
+      /* Aynı kazanç yazısı HTML raporunda: aşan saatin yalnızca
+         rakamı kırmızı span içindedir. */
+      function reportDutyEarningHtml(d, earnings) {
+        var split = dutyQuotaSplit(d, earnings);
+        var hasAmt = earnings && typeof earnings.byId[d.id] === "number" &&
+          !(earnings.fixedById &&
+            Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id));
+        if (split && split.partial && hasAmt !== null &&
+            dutyKind(d.title) === "normal") {
+          return "Ödenecek: " + fmt(split.paid) + " saat" +
+            (hasAmt ? " · " + esc(listMoneyText(earnings.byId[d.id])) : "") +
+            " · <span class='r-unpaid'>" + fmt(split.unpaid) + "</span> saat";
+        }
+        return esc(reportDutyEarningText(d, earnings));
       }
       function reportGrandTotalText(earnings) {
         if (salaryState.hide) return "*****";
@@ -7659,7 +7737,7 @@
             : "yok");
       }
       /* Tek görevin satırı: ödenende çubuklar, kullanılan kur ve
-         tarihi; ödenmeyende sebebi açıkça yazılır. */
+         tarihi; ödemesizde sebebi açıkça yazılır. */
       function fxRowHtml(comp, r, hide, endLabel) {
         var dateText = fmtDateShort(r.duty.date) +
           (dutyEndOffset(r.duty) > 0
@@ -7711,9 +7789,11 @@
         }
         if (r.kind === "fixed") metaParts.push("Sabit ödeme");
         if (r.partial) {
-          metaParts.push("<strong>Kısmen ödendi:</strong> " +
-            esc(fmt(r.portionHours)) + " saatin " +
-            esc(fmt(r.paidHours)) + " saati kotaya girdi");
+          metaParts.push("<strong>Ödenecek:</strong> " +
+            esc(fmt(r.paidHours)) + " saat · " +
+            "<span class='unpaid-hours'>" +
+            esc(fmt(Math.max(0, r.portionHours - r.paidHours))) +
+            "</span> saat");
         }
         if (r.multiDay) {
           metaParts.push("Gün gün kur kullanıldı; ortalama kur 1 " +
@@ -9775,6 +9855,19 @@
             ":" + (typeof d.fixedPay === "number" ? d.fixedPay : "");
         }).join(";");
       }
+      /* Görevlerin zamana bağlı durumu: başlangıcı ileri mi,
+         bitişi geçti mi. Bu imza bölüm imzalarına girer; yoksa
+         ileri saatli görev eklenip mavi tiklendikten sonra saati
+         gelse bile liste eski hâliyle kalır, kazanç satırı
+         görünmezdi. İmza değişince bölüm yeniden çizilir. */
+      function dutyTimeSig(list, nowMs) {
+        var now = typeof nowMs === "number" ? nowMs : Date.now();
+        return (list || []).map(function (d) {
+          return d.id + ":" + (isFutureDuty(d, now) ? 1 : 0) +
+            (dutyEndMs(d) <= now ? 1 : 0);
+        }).join(";");
+      }
+      var lastDutyTimeSig = null;
 
       /* Fazla mesai 10 saati aşarsa ilerleme çubuğunun altında yeşil
          mesaj 15 saniye görünür, sonra silinir. Aynı ayda koşul sürerken
@@ -9938,7 +10031,17 @@
         document.getElementById("statTotal").textContent = fmt(total);
         document.getElementById("statTarget").textContent = fmt(target);
         document.getElementById("statWorked").textContent = fmt(worked) + " saat";
-        document.getElementById("statWorkedSub").textContent = "seçili görevler";
+        /* Kota aşılmışsa çalışılanın altında ödenecek saat ve
+           kırmızı rakamla aşan saat görünür; kırmızı rakam
+           toplama ve kazanca girmez, yanında kelime yazılmaz. */
+        var summaryExcess = Math.max(0, worked - target);
+        var workedSubEl = document.getElementById("statWorkedSub");
+        if (summaryExcess > 0.001) {
+          workedSubEl.innerHTML = "ödenecek " + fmt(target) + " saat · " +
+            "<span class='unpaid-hours'>" + fmt(summaryExcess) + "</span> saat";
+        } else {
+          workedSubEl.textContent = "seçili görevler";
+        }
 
         var rCard = document.getElementById("statRemainCard");
         if (remaining < -0.001) {
@@ -9966,8 +10069,12 @@
         if (pctEl) pctEl.textContent = "%" + fmtPct(pct);
         if (trackEl) trackEl.setAttribute("aria-valuenow", String(Math.round(pct * 100) / 100));
         if (subEl) {
-          if (remaining < -0.001) subEl.textContent = "Ödenecek " + fmt(target) + " saat tamamlandı.";
-          else subEl.textContent = fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
+          if (remaining < -0.001) {
+            subEl.innerHTML = "Ödenecek " + fmt(target) + " saat tamamlandı · " +
+              "<span class='unpaid-hours'>" + fmt(Math.max(0, worked - target)) + "</span> saat";
+          } else {
+            subEl.textContent = fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
+          }
         }
 
         /* Fazla çalışılan saat, ilerleme çubuğunun altında kırmızı
@@ -9986,7 +10093,8 @@
             var excessPct = target > 0 ? Math.min(100, excess / target * 100) : 100;
             excessWrap.hidden = false;
             if (excessFill) excessFill.style.width = excessPct + "%";
-            if (excessHours) excessHours.textContent = fmt(excess) + " saat fazla";
+            if (excessHours) excessHours.innerHTML =
+              "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat fazla";
             if (excessTrack) {
               excessTrack.setAttribute("aria-valuenow", String(Math.round(excessPct * 100) / 100));
               excessTrack.setAttribute("aria-valuetext", fmt(excess) + " saat fazla");
@@ -9999,18 +10107,37 @@
         }
         updateExcessPraise(ym, remaining);
 
-        var mSig = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties);
+        lastDutyTimeSig = dutyTimeSig(state.duties);
+        var mSig = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties) +
+          "#" + dutyTimeSig(monthDuties);
         if (sigChanged("calendar", mSig)) renderCalendar(ym, monthDuties);
         renderPlan(remaining, ym, monthDuties, target, worked);
         if (sigChanged("donuts", mSig)) renderDonuts(ym, monthDuties);
         if (sigChanged("entered", mSig + "#" + (earnings.salary || "") + "#" + (salaryState.hide ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderEntered(ym, monthDuties, earnings);
-        if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + (netSalaryHidden() ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
+        if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + dutyTimeSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + (netSalaryHidden() ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
         wizardProfilesCache = null;
         updateAnalysis(ym, monthDuties, earnings, worked, target, remaining);
         if (sigChanged("suggest", state.duties.map(function (d) { return d.title; }).join(";"))) renderSuggestions();
         scheduleSave("duties");
         updateBackupInfo();
       }
+
+      /* Görev saati gelince / bitişi geçince ekran kendiliğinden
+         yenilenir: uygulama açıkken ya da arka plandan öne
+         gelince, mavi tikli görevin kazancı saati gelince
+         listede belirir; kapatıp açmak gerekmez. Yalnızca bir
+         görevin zamana bağlı durumu değiştiyse yeniden çizilir. */
+      function checkDutyTimeState() {
+        var sig = dutyTimeSig(state.duties);
+        if (lastDutyTimeSig === null) { lastDutyTimeSig = sig; return; }
+        if (sig !== lastDutyTimeSig) render();
+      }
+      setInterval(checkDutyTimeState, 20000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) checkDutyTimeState();
+      });
+      window.addEventListener("focus", checkDutyTimeState);
+      window.addEventListener("pageshow", checkDutyTimeState);
 
 
       /* ---------- Yuvarlak grafikler ----------
@@ -10990,18 +11117,38 @@
             : (d.selected && d.hours !== null) ? fmt(portion.computed) + " sa" : "0 sa";
           var carpanCell = kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym));
           /* Kazanç, SAAT / ÇARPAN / SONUÇ kısmının altında dijital
-             yeşil yazılır. İleri tarih/saatli, tiksiz, bitişi
-             beklenen ve kota dolduktan sonraki görevlerde yazılmaz.
+             yeşil yazılır. İleri tarih/saatli, tiksiz ve bitişi
+             beklenen görevlerde yazılmaz; mavi tikli ve zamanı
+             gelmiş görevde her zaman yazılır. Görev kısmen
+             ödeniyorsa (kotadan kalan saat görev saatinden azsa)
+             "Ödenecek: 3 saat · ₺…" yazılır, geriye kalan saat
+             kırmızı "6 saat" diye gösterilir; yanında başka
+             kelime yazılmaz, kırmızı saat toplama ve kazanca girmez. Maaş girilmemişse
+             tutar yerine yalnızca ödenecek saat yazılır. Kota
+             tamamen dolduğu için ödenecek saati kalmayan görevde
+             tutar ₺0,00 olur ve yanında "(Kota doldu)" görünür.
              Seçim/İhraç görevinde aynı yerde sabit ödeme ekstra
              gösterilir: "+₺… (Sabit Ödeme)"; tutar girilmemişse
              "Sabit ödeme girilmedi" yazılır. Mesai dışı görevlerde
              kazanç satırı yoktur. */
           var earn = earnings.byId[d.id];
           var hasEarn = typeof earn === "number";
+          var split = kind === "normal" ? dutyQuotaSplit(d, earnings) : null;
           var earnRow = "";
-          if (hasEarn) {
+          if (split && split.partial) {
+            hasEarn = true;
             earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td colspan='3'></td>" +
-              "<td colspan='3' class='earn-cell'><span class='duty-earn'>" + listMoneyText(earn) + "</span></td><td></td></tr>";
+              "<td colspan='3' class='earn-cell'><span class='duty-earn partial-earn'>Ödenecek: " +
+              fmt(split.paid) + " saat" +
+              (hasEarn ? " · <span class='earn-amount'>" + listMoneyText(earn) + "</span>" : "") +
+              " · <span class='earn-unpaid'>" + fmt(split.unpaid) + "</span><span class='earn-note'> saat</span>" +
+              "</span></td><td></td></tr>";
+          } else if (hasEarn) {
+            var quotaFull = !!(split && split.quotaFull);
+            earnRow = "<tr data-id='" + d.id + "' class='earn-row selected-row'><td colspan='3'></td>" +
+              "<td colspan='3' class='earn-cell'><span class='duty-earn'>" + listMoneyText(earn) +
+              (quotaFull ? " <span class='earn-note'>(Kota doldu)</span>" : "") +
+              "</span></td><td></td></tr>";
           } else if (kind === "fixed" &&
                      Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id)) {
             var fixedAmt = earnings.fixedById[d.id];
@@ -11024,11 +11171,20 @@
           "<th class='date-head'>Tarih / Saat / Gün</th><th>Görev</th>" +
           "<th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th>İşlem</th>" +
           "</tr></thead><tbody>" + rows + "</tbody></table>";
-        /* Toplam saate yalnızca mavi tikli görevler katılır */
+        /* Toplam saate yalnızca mavi tikli görevler katılır.
+           Kotayı aşan kırmızı saatler toplama girmez: toplam,
+           ödenecek saatte (kotada) durur, kırmızı saat yanında
+           yalnızca kırmızı renkle ayrıca görünür. */
         var total = manual.reduce(function (sum, d) {
           return sum + (d.selected ? dutyMonthPortion(d, ymKeyOf(ym)).computed : 0);
         }, 0);
-        if (totalEl) totalEl.textContent = fmt(total) + " saat";
+        var unpaidTotal = earnings.unpaidHours || 0;
+        if (totalEl) {
+          totalEl.innerHTML = fmt(Math.max(0, total - unpaidTotal)) + " saat" +
+            (unpaidTotal > 0.001
+              ? " <span class='earn-unpaid total-unpaid'>" + fmt(unpaidTotal) + "</span> saat"
+              : "");
+        }
         showTotalEarn();
         /* Liste tıklamaları tek delegasyonla dinlenir (wireEnteredList):
            tablo yeniden çizilse de düzenle/sil/paylaş/seçim çalışır. */
@@ -11179,7 +11335,9 @@
           s += "<span class='mchart-track'>";
           if (excessPart > 0.001) s += "<span class='mchart-fill seg-excess' style='width:" + pct(excessPart) + "%'></span>";
           s += "</span>";
-          s += "<span class='mchart-value" + (excessPart > 0.001 ? " excess" : "") + "'>" + fmt(excessPart) + " saat</span>";
+          s += "<span class='mchart-value'>" + (excessPart > 0.001
+            ? "<span class='unpaid-hours'>" + fmt(excessPart) + "</span>"
+            : fmt(excessPart)) + " saat</span>";
           s += "</span>";
           s += "</span></div>";
         });
@@ -11296,7 +11454,10 @@
               fmt(worked) + "<span class='yr-unit'> saat</span></td>" +
             "<td class='num" + (excess > 0.001 ? " year-excess" : "") +
               "'><span class='ym-label'>Fazla</span>" +
-              fmt(excess) + "<span class='yr-unit'> saat</span></td>" +
+              (excess > 0.001
+                ? "<span class='unpaid-hours'>" + fmt(excess) + "</span>"
+                : fmt(excess)) +
+              "<span class='yr-unit'> saat</span></td>" +
             "<td class='num ym-earn'><span class='ym-label'>Ek Mesai</span>" +
               (earnings.salary ? moneyText(earnings.total) : "—") + "</td>" +
             "</tr>";
@@ -19282,7 +19443,7 @@
           " saat; kotanın %" + fmtPct(pctDone) + "'i doldu.");
         if (excess > 0.001) {
           robot.push(fmt(excess) + " saat fazla çalışman var; bu kısım " +
-            "ödenmez, manevi değeri paha biçilemez.");
+            "hesaba katılmaz, manevi değeri paha biçilemez.");
         } else if (cur.remaining > 0.001) {
           robot.push("Kotayı tamamlamak için " + fmt(cur.remaining) +
             " saat daha gerekiyor.");
@@ -19333,7 +19494,7 @@
         html += aiBar("Çalışılan", cur.worked, monthMax, fmt(cur.worked) + " saat");
         html += aiBar("%25,00 Mesai", cur.target, monthMax, fmt(cur.target) + " saat", "alt");
         if (excess > 0.001) {
-          html += aiBar("Fazla (ödenmeyen)", excess, monthMax,
+          html += aiBar("Fazla", excess, monthMax,
             fmt(excess) + " saat", "excess");
         }
         if (cur.earnings.salary) {
@@ -19434,7 +19595,7 @@
           html += "<h3>Fazla Çalışma Uyarısı</h3>";
           html += "<p>Kotayı <strong>" + fmt(excess) + " saat</strong> aştın. " +
             "Ödeme yalnızca %25,00 Mesai saati (" + fmt(cur.target) +
-            " saat) üzerinden yapılır; aşan kısım ödenmez" +
+            " saat) üzerinden yapılır; aşan kısım hesaba katılmaz" +
             (hourly
               ? " (karşılığı yaklaşık " + esc(moneyText(excess * hourly)) +
                 " olurdu)"
@@ -19486,7 +19647,7 @@
             "NASIL TAMAMLAYABİLİRİM? bölümüne de bak.</p>";
         } else {
           html += "<h3>Kota Durumu</h3><p>Kota tam tamamlandı; bu ay " +
-            "ekleyeceğin her görev fazla çalışmaya girer ve ödenmez.</p>";
+            "ekleyeceğin her görev fazla çalışmaya girer, hesaba katılmaz.</p>";
         }
 
         /* 5) Dağılım yorumu */
@@ -19701,7 +19862,7 @@
             yearQuotaFilled + " ayda kota doldu" +
             (yearExcessMonths
               ? ", " + yearExcessMonths + " ayda kota aşıldı (toplam " +
-                fmt(yearExcessTotal) + " saat ödenmeyen fazla)"
+                fmt(yearExcessTotal) + " saat fazla)"
               : "") +
             ". Ay ortalaman " + fmt(avgWorked) + " saat" +
             (bestMonth && bestMonth.worked > 0.001
@@ -19722,7 +19883,7 @@
           fmt(cur.target) + " ödenecek saat)" +
           (excess > 0.001
             ? "; ilerleme çubuğu %100,00'de durur, " + fmt(excess) +
-              " saat fazla kırmızı çubukta ayrıca görünür ve ödenmez."
+              " saat fazla kırmızı çubukta ayrıca görünür, hesaba katılmaz."
             : cur.remaining > 0.001
               ? "; kalan " + fmt(cur.remaining) + " saat, hafta sonu " +
                 "görevleriyle ×1,5 çarpan sayesinde " +
@@ -19755,7 +19916,7 @@
                 "çalışmayla kapatır."));
         } else {
           aiAdvice.push("Kota tam doldu; bu ay ek görev alırsan tamamı " +
-            "ödenmeyen fazlaya girer.");
+            "fazlaya girer, hesaba katılmaz.");
         }
         if (bestDuty) {
           aiAdvice.push("Saat başına en verimli görevin " + bestDuty.title +
@@ -19795,7 +19956,7 @@
         if (yearExcessMonths >= 2) {
           aiAdvice.push("Kayıtlı aylardan " + yearExcessMonths +
             "'inde kota aşıldı (toplam " + fmt(yearExcessTotal) +
-            " saat ödenmeyen fazla); ay ortasında Mesaide İlerleme " +
+            " saat fazla); ay ortasında Mesaide İlerleme " +
             "çubuğuna bakıp görevleri aylara yaymak bu kaybı azaltır.");
         }
         if (aiAdvice.length) {
@@ -20238,8 +20399,14 @@
                       now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
         var pct = target > 0 ? (Math.min(worked, target) / target * 100) : 0;
         var progressSub = remaining < -0.001
-          ? "Ödenecek " + fmt(target) + " saat tamamlandı."
+          ? "Ödenecek " + fmt(target) + " saat tamamlandı · " +
+            fmt(Math.max(0, worked - target)) + " saat"
           : fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
+        var progressSubHtml = remaining < -0.001
+          ? "Ödenecek " + fmt(target) + " saat tamamlandı · " +
+            "<span class='r-unpaid'>" + fmt(Math.max(0, worked - target)) +
+            "</span> saat"
+          : esc(progressSub);
         /* Ek mesai tutarları raporda görev görev yazılır; maaş
            girilmişse özetin altında tutarın tahmini/kesin olduğu
            küçük notla belirtilir. Ücretler gizliyken tutarlar
@@ -20260,7 +20427,7 @@
           "<div class='r-progress'>" +
             "<div class='r-progress-head'><span class='l'>Mesaide İlerleme</span><span class='r'>%" + fmtPct(pct) + "</span></div>" +
             "<div class='r-progress-track'><div class='r-progress-fill' style='width:" + pct + "%;background:" + (pct >= 99.999 ? "#1b7a43" : "#0277bd") + "'></div></div>" +
-            "<div class='r-progress-sub'>" + esc(progressSub) + "</div>" +
+            "<div class='r-progress-sub'>" + progressSubHtml + "</div>" +
             (summaryEarnings.salary
               ? "<p class='r-estimate-note'>" + esc(estimateNoteText()) + "</p>"
               : "") +
@@ -20292,14 +20459,20 @@
             return "<tr><td>" + dayInfo + "</td><td>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d))) + "</td><td>" + timeCell + "</td>" +
               "<td class='num'>" + hoursCell + "</td><td class='num'>" + (kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym))) + "</td>" +
               "<td class='num'><strong>" + sonucCell + "</strong></td>" +
-              "<td class='num'><strong>" + esc(reportDutyEarningText(d, reportEarnings)) + "</strong></td>" +
+              "<td class='num r-earn-cell'><strong>" + reportDutyEarningHtml(d, reportEarnings) + "</strong></td>" +
               "<td>" + esc(statusCell) + "</td></tr>";
           }).join("");
           var grandTotal = monthDuties.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
           html += "<table><thead><tr><th>Tarih</th><th>Görev</th><th>Saat aralığı</th><th class='num'>Saat</th><th class='num'>Çarpan</th><th class='num'>Sonuç</th><th class='num'>Kazanç</th><th>Durum</th></tr></thead><tbody>" + rows +
             "<tr class='r-total-row'><td colspan='6'>TOPLAM</td><td class='num'>" +
             esc(reportGrandTotalText(reportEarnings)) + "</td><td></td></tr></tbody></table>" +
-            "<p><strong>Mesaiye katılan görevlerin toplamı:</strong> " + fmt(grandTotal) + " saat &nbsp;·&nbsp; <strong>Seçili görevlerle çalışılan:</strong> " + fmt(worked) + " saat</p>" +
+            "<p><strong>Mesaiye katılan görevlerin toplamı:</strong> " + fmt(grandTotal) + " saat &nbsp;·&nbsp; <strong>Seçili görevlerle çalışılan:</strong> " + fmt(worked) + " saat" +
+            (reportEarnings.unpaidHours > 0.001
+              ? " &nbsp;·&nbsp; <strong>Ödenecek:</strong> " +
+                fmt(reportEarnings.paidHours) + " saat &nbsp;·&nbsp; " +
+                "<span class='r-unpaid'>" + fmt(reportEarnings.unpaidHours) +
+                "</span> saat"
+              : "") + "</p>" +
             reportEarningSummaryLines(reportEarnings).map(function (line) {
               return "<p class='r-month-earning'>" + esc(line) + "</p>";
             }).join("");
@@ -20431,6 +20604,8 @@
           ".sheet .r-progress-sub{font-size:11px;color:#3d6076;margin-top:3px}" +
           ".sheet .r-estimate-note{font-size:10.5px;font-weight:600;color:#3d6076;margin-top:3px}" +
           ".sheet .r-total-row td{background:#e1f2fc;font-weight:800;color:#01579b}" +
+          ".sheet .r-unpaid{color:#b3261e;font-weight:800}" +
+          ".sheet td.num.r-earn-cell{white-space:normal}" +
           ".sheet .r-month-earning{font-size:12.5px;font-weight:800;color:#01579b;margin-top:5px}" +
           ".sheet .r-fx-list{margin:3px 0 0 16px;padding:0;font-size:11px;line-height:1.4}" +
           ".sheet .r-fx-list li{margin:2px 0}" +
@@ -20628,7 +20803,10 @@
                       now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
         var pct = target > 0 ? (Math.min(worked, target) / target * 100) : 0;
         var progressSub = remaining < -0.001
-          ? "Ödenecek " + fmt(target) + " saat tamamlandı."
+          ? { parts: [
+              { t: "Ödenecek " + fmt(target) + " saat tamamlandı · " },
+              { t: fmt(Math.max(0, worked - target)), color: "#b3261e" },
+              { t: " saat" } ] }
           : fmt(worked) + " saat / " + fmt(target) + " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.";
         var notes = state.notes.slice().reverse();
 
@@ -20671,7 +20849,21 @@
                 wrapReportText(mctx, kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym)), colW[4] - 10),
                 wrapReportText(mctx, kind !== "normal" ? "Mesaiye dahil değil"
                   : fmt(dutyMonthPortion(d, ymKeyOf(ym)).computed) + " sa", colW[5] - 10),
-                wrapReportText(mctx, reportDutyEarningText(d, reportEarnings), colW[6] - 10),
+                (function () {
+                  var split = dutyQuotaSplit(d, reportEarnings);
+                  if (split && split.partial && kind === "normal") {
+                    var lines = ["Ödenecek: " + fmt(split.paid) + " saat"];
+                    if (typeof reportEarnings.byId[d.id] === "number") {
+                      lines.push(listMoneyText(reportEarnings.byId[d.id]));
+                    }
+                    lines.push({ parts: [
+                      { t: fmt(split.unpaid), color: "#b3261e" },
+                      { t: " saat" } ] });
+                    return lines;
+                  }
+                  return wrapReportText(mctx,
+                    reportDutyEarningText(d, reportEarnings), colW[6] - 10);
+                })(),
                 wrapReportText(mctx, statusText, colW[7] - 10)
               ];
               var maxLines = Math.max.apply(null, cells.map(function (c) { return c.length; }));
@@ -20682,6 +20874,12 @@
             var totalsLines = monthDuties.length
               ? wrapReportText(mctx, "Mesaiye katılan görevlerin toplamı: " + fmt(grandTotal) + " saat  ·  Seçili görevlerle çalışılan: " + fmt(worked) + " saat", CW)
               : [];
+            if (monthDuties.length && reportEarnings.unpaidHours > 0.001) {
+              totalsLines.push({ parts: [
+                { t: "Ödenecek: " + fmt(reportEarnings.paidHours) + " saat  ·  " },
+                { t: fmt(reportEarnings.unpaidHours), color: "#b3261e" },
+                { t: " saat" } ] });
+            }
             var earningLines = [];
             reportEarningSummaryLines(reportEarnings).forEach(function (line) {
               wrapReportText(mctx, line, CW).forEach(function (l) { earningLines.push(l); });
@@ -20807,8 +21005,21 @@
               y += 6;
             }
             function para(lines, font, color, lh) {
-              ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "left";
-              lines.forEach(function (line) { ctx.fillText(line, MX, y + lh - 3); y += lh; });
+              ctx.font = font; ctx.textAlign = "left";
+              lines.forEach(function (line) {
+                if (line && line.parts) {
+                  var px = MX;
+                  line.parts.forEach(function (part) {
+                    ctx.fillStyle = part.color || color;
+                    ctx.fillText(part.t, px, y + lh - 3);
+                    px += ctx.measureText(part.t).width;
+                  });
+                } else {
+                  ctx.fillStyle = color;
+                  ctx.fillText(line, MX, y + lh - 3);
+                }
+                y += lh;
+              });
             }
 
             if (logo) {
@@ -20892,7 +21103,22 @@
                   ctx.font = reportFont(i === 5 || i === 6 ? 700 : 400, 11);
                   ctx.textAlign = i >= 3 && i <= 6 ? "right" : "left";
                   lines.forEach(function (line, li) {
-                    ctx.fillText(line, i >= 3 && i <= 6 ? cx + colW[i] - 5 : cx + 5, y + 15 + li * 14);
+                    if (line && line.parts) {
+                      var totalW = line.parts.reduce(function (sum, part) {
+                        return sum + ctx.measureText(part.t).width;
+                      }, 0);
+                      var px = cx + colW[i] - 5 - totalW;
+                      ctx.textAlign = "left";
+                      line.parts.forEach(function (part) {
+                        ctx.fillStyle = part.color || "#10222f";
+                        ctx.fillText(part.t, px, y + 15 + li * 14);
+                        px += ctx.measureText(part.t).width;
+                      });
+                      ctx.fillStyle = "#10222f";
+                      ctx.textAlign = i >= 3 && i <= 6 ? "right" : "left";
+                    } else {
+                      ctx.fillText(line, i >= 3 && i <= 6 ? cx + colW[i] - 5 : cx + 5, y + 15 + li * 14);
+                    }
                   });
                   cx += colW[i];
                 });
