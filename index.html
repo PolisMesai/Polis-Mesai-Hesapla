@@ -2286,48 +2286,108 @@
         #addedToast.show .added-check { animation: none; }
       }
 
-      /* Görevi Paylaş penceresi: hazır mesaj, kopyala ve WhatsApp düğmeleri */
+      /* Görevi Paylaş penceresi: hazır mesaj, kopyala ve WhatsApp düğmeleri.
+         Paylaşım sayfaları WhatsApp renk ve tonlarındadır (abartısız):
+         zemin sohbet beji, başlık koyu yeşil, düğmeler beyaz,
+         birincil düğme WhatsApp yeşili. */
       .share-overlay {
         position: fixed; inset: 0; z-index: 980;
-        background: rgba(8, 35, 56, .55);
+        background: rgba(11, 20, 26, .55);
         display: flex; align-items: flex-end; justify-content: center;
       }
       .share-overlay[hidden] { display: none !important; }
       .share-panel {
         width: min(100%, 560px); max-height: 92dvh; overflow-y: auto;
-        background: var(--card); color: var(--ink);
+        background: #ece5dd; color: #111b21;
         border-radius: 20px 20px 0 0;
         padding: 16px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        box-shadow: 0 -10px 36px rgba(2, 71, 110, .3);
+        box-shadow: 0 -10px 36px rgba(11, 20, 26, .3);
       }
+      /* Başlık WhatsApp koyu yeşili zemin üzerinde beyaz yazı */
+      .share-panel .sheet-head {
+        background: #075e54; color: #ffffff;
+        margin: -16px -16px 12px; padding: 10px 10px 10px 14px;
+        border-radius: 20px 20px 0 0;
+      }
+      .share-panel .sheet-head h2 { color: #ffffff; }
+      .share-panel .sheet-close {
+        background: transparent; border: 0; color: #ffffff;
+      }
+      .share-panel .sheet-close:focus-visible { outline: 3px solid #25d366; outline-offset: 2px; }
+      .share-panel .hint { color: #3b4a54; }
+      .share-panel .hint strong { color: #075e54; }
       .share-panel textarea:focus {
-        outline: 3px solid var(--primary); outline-offset: 1px;
-        border-color: var(--primary);
+        outline: 3px solid #128c7e; outline-offset: 1px;
+        border-color: #128c7e;
       }
       .share-panel textarea {
         width: 100%; box-sizing: border-box;
         font: inherit; font-size: .95rem; line-height: 1.5;
-        color: var(--ink); background: var(--bg-soft);
-        border: 1.5px solid var(--line); border-radius: 12px;
+        color: #111b21; background: #ffffff;
+        border: 1.5px solid #d1d7db; border-radius: 12px;
         padding: 10px 12px; resize: vertical;
+      }
+      /* Penceredeki genel düğmeler: birincil WhatsApp yeşili,
+         ikincil beyaz zemin ince çerçeve koyu yazı */
+      .share-panel .btn { background: #128c7e; border-color: #128c7e; color: #ffffff; }
+      .share-panel .btn:active { background: #075e54; }
+      .share-panel .btn.secondary {
+        background: #ffffff; color: #075e54; border: 1.5px solid #d1d7db;
+      }
+      .share-panel .btn.secondary:active { background: #f0f2f5; }
+      .share-panel .btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .share-panel input[type="text"] {
+        background: #ffffff; color: #111b21; border: 1.5px solid #d1d7db;
+      }
+      .share-panel input[type="text"]::placeholder { color: #8696a0; }
+      .share-panel input[type="text"]:focus {
+        outline: 2px solid #128c7e; outline-offset: 1px; border-color: #128c7e;
+      }
+      /* Mesaj kutusu WhatsApp görünümünde: çevresi sohbet beji,
+         mesaj açık yeşil balonda. Kutu yüksekliği mesaj ne
+         kadarsa o kadar olur (JS içeriğe göre ayarlar); mesajın
+         tamamı kutu içinde kaydırma olmadan görünür, altta boş
+         alan kalmaz. Uzun mesajda paylaşım penceresi kayar. */
+      .share-text-wrap {
+        background: #ece5dd; border-radius: 14px;
+        padding: 10px;
+      }
+      .share-panel #dutyShareText {
+        display: block; resize: none; overflow: hidden;
+        /* Genel textarea alt sınırı (74px) bu kutuda geçerli
+           değil; alt sınır, dişlinin balona sığacağı kadardır */
+        min-height: 56px;
+        background: #dcf8c6; color: #111b21;
+        border: 1px solid rgba(11, 20, 26, .08);
+        border-radius: 12px 12px 12px 12px;
+        box-shadow: 0 1px 1px rgba(11, 20, 26, .16);
+        padding: 10px 12px;
+      }
+      .share-panel #dutyShareText:focus {
+        outline: 3px solid #128c7e; outline-offset: 1px;
+        border-color: #128c7e;
+      }
+      @media (prefers-color-scheme: dark) {
+        .share-text-wrap { background: #0b141a; }
+        .share-panel #dutyShareText { background: #005c4b; color: #e9edef; }
       }
       .share-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
       .share-actions .btn { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
-      .share-actions .share-wa-btn { background: #1faa55; color: #ffffff; border-color: #1faa55; }
-      .share-actions .share-wa-btn:active { background: #178a44; }
-      /* Mesajın son sorusunu seçen iki düğme; seçili olan mavi dolar,
-         tekrar dokununca varsayılan soruya dönülür */
+      .share-actions .share-wa-btn { background: #25d366; color: #ffffff; border-color: #1faa55; }
+      .share-actions .share-wa-btn:active { background: #1faa55; }
+      /* Mesajın son sorusunu seçen iki düğme; seçili olan açık
+         yeşil dolar, tekrar dokununca varsayılan soruya dönülür */
       .share-question-row { display: flex; gap: 8px; margin-top: 10px; }
       .share-q-btn {
         flex: 1 1 0; min-width: 0; font: inherit; font-size: .92rem; font-weight: 700;
         line-height: 1.25; min-height: 3rem; padding: 8px 6px;
-        color: var(--primary-dark); background: var(--primary-soft);
-        border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer;
+        color: #075e54; background: #ffffff;
+        border: 1.5px solid #d1d7db; border-radius: 12px; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
-      .share-q-btn.selected { background: var(--primary); border-color: var(--primary); color: #ffffff; }
-      .share-q-btn:active { filter: brightness(.96); }
-      .share-q-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .share-q-btn.selected { background: #dcf8c6; border-color: #25d366; color: #075e54; }
+      .share-q-btn:active { filter: brightness(.97); }
+      .share-q-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
       /* Ad soyad kutusu ve "Yazıya ekle" düğmesi */
       .share-name-row { display: flex; gap: 8px; margin-top: 10px; }
       .share-name-row input {
@@ -2348,8 +2408,8 @@
       .share-swap-tag {
         display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
         font-size: .88rem; font-weight: 700; line-height: 1.25;
-        color: var(--primary-dark); background: var(--primary-soft);
-        border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 6px 5px 11px;
+        color: #075e54; background: #ffffff;
+        border: 1.5px solid #d1d7db; border-radius: 999px; padding: 5px 6px 5px 11px;
       }
       .share-swap-tag span { overflow-wrap: anywhere; }
       .share-swap-tag button {
@@ -2359,7 +2419,7 @@
         -webkit-tap-highlight-color: transparent;
       }
       .share-swap-tag button:active { background: rgba(198, 40, 40, .14); }
-      .share-swap-tag button:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+      .share-swap-tag button:focus-visible { outline: 3px solid #128c7e; outline-offset: 1px; }
       /* Resim/Dosya ekleme: düğmeler mesaj kutusunun üstünde,
          seçilen ekler düğmelerin altında önizleme olarak durur.
          Hatırlatma açıkken ekler hatırlatma bitene kadar
@@ -2371,17 +2431,17 @@
         flex: 1 1 0; min-width: 0; font: inherit; font-size: .95rem; font-weight: 700;
         line-height: 1.25; min-height: 3rem; padding: 8px 6px;
         display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-        color: var(--primary-dark); background: var(--primary-soft);
-        border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer;
+        color: #075e54; background: #ffffff;
+        border: 1.5px solid #d1d7db; border-radius: 12px; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
-      .share-attach-btn:active { filter: brightness(.96); }
-      .share-attach-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .share-attach-btn:active { background: #f0f2f5; }
+      .share-attach-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
       .share-attach-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
       .share-attach-list:empty { display: none; }
       .share-attach-item {
         display: flex; align-items: center; gap: 10px; min-width: 0;
-        background: var(--bg-soft); border: 1.5px solid var(--line);
+        background: #ffffff; border: 1.5px solid #d1d7db;
         border-radius: 12px; padding: 6px 8px 6px 6px;
       }
       .share-attach-thumb {
@@ -2391,14 +2451,14 @@
       .share-attach-fileicon {
         flex: 0 0 auto; width: 3.25rem; height: 3.25rem;
         display: flex; align-items: center; justify-content: center;
-        color: var(--primary-dark); background: var(--primary-soft); border-radius: 9px;
+        color: #075e54; background: #f0f2f5; border-radius: 9px;
       }
       .share-attach-meta { flex: 1 1 auto; min-width: 0; }
       .share-attach-name {
         font-size: .9rem; font-weight: 700; line-height: 1.3;
         overflow-wrap: anywhere;
       }
-      .share-attach-size { font-size: .82rem; color: var(--ink-soft); line-height: 1.3; }
+      .share-attach-size { font-size: .82rem; color: #54656f; line-height: 1.3; }
       .share-attach-remove {
         flex: 0 0 auto; width: 2.4rem; height: 2.4rem; padding: 0;
         font: inherit; font-size: 1.35rem; font-weight: 900; line-height: 1;
@@ -2406,12 +2466,12 @@
         -webkit-tap-highlight-color: transparent;
       }
       .share-attach-remove:active { background: rgba(198, 40, 40, .14); }
-      .share-attach-remove:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
-      .share-attach-total { font-size: .85rem; color: var(--ink-soft); margin: 0 0 10px; }
+      .share-attach-remove:focus-visible { outline: 3px solid #128c7e; outline-offset: 1px; }
+      .share-attach-total { font-size: .85rem; color: #54656f; margin: 0 0 10px; }
       .share-attach-total[hidden] { display: none !important; }
-      .share-attach-warn { color: var(--danger); font-weight: 700; }
+      .share-attach-warn { color: #c62828; font-weight: 700; }
       .share-official-note {
-        font-size: .8rem; line-height: 1.45; color: var(--ink-soft);
+        font-size: .8rem; line-height: 1.45; color: #54656f;
         margin: 0 0 10px;
       }
 
@@ -2422,12 +2482,14 @@
          koyu yeşil başlık, sohbet beji zemin, yeşil düğmeler). */
       .share-text-wrap { position: relative; }
       .share-panel .share-text-wrap textarea { padding-right: 56px; }
+      /* Dişli gizliyken (birleşik mesaj) sağdaki boşluk kalkar */
+      .share-text-wrap:has(.remind-gear-btn[hidden]) textarea { padding-right: 12px; }
       .remind-gear-btn {
-        position: absolute; top: 6px; right: 6px; z-index: 2;
+        position: absolute; top: 16px; right: 16px; z-index: 2;
         width: 2.7rem; height: 2.7rem; padding: 0;
         display: inline-flex; align-items: center; justify-content: center;
         font: inherit; color: #54656f; background: #ffffff;
-        border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
+        border: 1.5px solid #d1d7db; border-radius: 999px; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
       .remind-gear-btn[hidden] { display: none !important; }
@@ -2470,7 +2532,7 @@
         -webkit-tap-highlight-color: transparent;
       }
       .remind-onoff.on { background: #25d366; border-color: #1faa55; color: #ffffff; }
-      .remind-onoff:focus-visible, .remind-chip:focus-visible, .remind-group-add-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .remind-onoff:focus-visible, .remind-chip:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
       .remind-chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
       .remind-chip {
         font: inherit; font-weight: 700; font-size: .92rem; min-height: 2.6rem;
@@ -2484,34 +2546,6 @@
         font: inherit; font-size: 1rem; font-weight: 700; min-height: 2.8rem;
         border: 1.5px solid #aebac1; border-radius: 10px; padding: 6px 10px;
         background: #ffffff; color: #111b21; box-sizing: border-box;
-      }
-      .remind-groups { display: flex; flex-direction: column; gap: 6px; }
-      .remind-group-item {
-        display: flex; align-items: center; gap: 9px; min-height: 2.7rem;
-        background: #ffffff; border: 1.5px solid #d1d7db; border-radius: 10px;
-        padding: 6px 10px; font-weight: 700; font-size: .95rem;
-      }
-      .remind-group-item input { width: 1.3rem; height: 1.3rem; accent-color: #128c7e; flex: 0 0 auto; }
-      .remind-group-item span { min-width: 0; overflow-wrap: anywhere; }
-      .remind-group-check { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
-      .remind-group-del {
-        flex: 0 0 auto; width: 2.4rem; height: 2.4rem; min-height: 2.4rem;
-        font: inherit; font-size: 1.35rem; font-weight: 900; line-height: 1;
-        color: #c62828; background: #ffffff; border: 1.5px solid #ef9a9a;
-        border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-      }
-      .remind-group-del:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
-      .remind-group-add-row { display: flex; gap: 8px; margin-top: 8px; }
-      .remind-group-add-row input {
-        flex: 1 1 auto; min-width: 0; font: inherit; font-size: .95rem; min-height: 2.8rem;
-        border: 1.5px solid #aebac1; border-radius: 10px; padding: 6px 10px;
-        background: #ffffff; color: #111b21; box-sizing: border-box;
-      }
-      .remind-group-add-btn {
-        flex: 0 0 auto; font: inherit; font-weight: 800; font-size: .92rem; min-height: 2.8rem;
-        padding: 6px 12px; border-radius: 10px; cursor: pointer;
-        background: #ffffff; color: #128c7e; border: 1.5px solid #128c7e;
-        -webkit-tap-highlight-color: transparent;
       }
       .remind-next {
         margin: 12px 0 0; background: #dcf8c6; border-radius: 10px;
@@ -2602,6 +2636,90 @@
       .remind-manage-stop:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
       .remind-manage-chev { flex: 0 0 auto; font-weight: 900; color: #54656f; font-size: 1.15rem; }
       .remind-empty { font-size: .93rem; line-height: 1.5; color: #54656f; background: #ffffff; border: 1.5px solid #d1d7db; border-radius: 12px; padding: 10px 12px; }
+      /* Yönetim bölümünün gövdesi WhatsApp sohbet beji zemin;
+         satırlar beyaz kartlar hâlinde durur. Bölüm başlığı
+         siteyle uyumlu hâliyle aynen kalır. */
+      #shareRemBody {
+        background: #ece5dd; border-radius: 12px; padding: 10px;
+      }
+      #shareRemBody .collapse-close-btn {
+        background: #ffffff; color: #075e54; border: 1.5px solid #d1d7db;
+      }
+      #shareRemBody .collapse-close-btn:active { background: #f0f2f5; }
+      #shareRemBody .collapse-close-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+
+      /* Paylaşım sayfalarında karanlık kip: WhatsApp koyu tonları
+         (koyu zemin, koyu başlık/kartlar, açık yazılar) */
+      @media (prefers-color-scheme: dark) {
+        .share-panel { background: #0b141a; color: #e9edef; }
+        .share-panel .sheet-head { background: #1f2c34; }
+        .share-panel .sheet-close:focus-visible { outline-color: #00a884; }
+        .share-panel .hint { color: #aebac1; }
+        .share-panel .hint strong { color: #00a884; }
+        .share-panel textarea { background: #2a3942; color: #e9edef; border-color: #2a3942; }
+        .share-panel textarea:focus { outline-color: #00a884; border-color: #00a884; }
+        .share-panel .btn { background: #005c4b; border-color: #00a884; color: #e9edef; }
+        .share-panel .btn:active { background: #00473a; }
+        .share-panel .btn.secondary { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .share-panel .btn.secondary:active { background: #2a3942; }
+        .share-panel .btn:focus-visible { outline-color: #00a884; }
+        .share-panel input[type="text"] { background: #2a3942; color: #e9edef; border-color: #2a3942; }
+        .share-panel input[type="text"]:focus { outline-color: #00a884; border-color: #00a884; }
+        .share-actions .share-wa-btn { background: #00a884; border-color: #00a884; color: #0b141a; }
+        .share-actions .share-wa-btn:active { background: #008f72; }
+        .share-q-btn { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .share-q-btn.selected { background: #005c4b; border-color: #00a884; color: #e9edef; }
+        .share-q-btn:focus-visible { outline-color: #00a884; }
+        .share-swap-tag { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .share-swap-tag button { color: #ef5350; }
+        .share-swap-tag button:focus-visible { outline-color: #00a884; }
+        .share-attach-btn { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .share-attach-btn:active { background: #2a3942; }
+        .share-attach-btn:focus-visible { outline-color: #00a884; }
+        .share-attach-item { background: #1f2c34; border-color: #2a3942; }
+        .share-attach-fileicon { background: #2a3942; color: #00a884; }
+        .share-attach-size, .share-attach-total, .share-official-note { color: #8696a0; }
+        .share-attach-warn { color: #ef5350; }
+        .share-attach-remove { color: #ef5350; }
+        .share-attach-remove:focus-visible { outline-color: #00a884; }
+        .remind-gear-btn { background: #1f2c34; color: #aebac1; border-color: #2a3942; }
+        .remind-gear-dot { border-color: #0b141a; }
+        .remind-form-panel { background: #0b141a; color: #e9edef; }
+        .remind-form-head { background: #1f2c34; }
+        .remind-form-close:focus-visible { outline-color: #00a884; }
+        .remind-label { color: #00a884; }
+        .remind-onoff { background: #1f2c34; color: #aebac1; border-color: #2a3942; }
+        .remind-onoff.on { background: #00a884; border-color: #00a884; color: #0b141a; }
+        .remind-onoff:focus-visible, .remind-chip:focus-visible { outline-color: #00a884; }
+        .remind-chip { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .remind-chip.selected { background: #005c4b; border-color: #00a884; color: #e9edef; }
+        .remind-time-row input[type="time"] { background: #2a3942; color: #e9edef; border-color: #2a3942; }
+        .remind-next { background: #005c4b; color: #e9edef; }
+        .remind-due-panel { background: #0b141a; }
+        .remind-due-head { background: #1f2c34; }
+        .remind-due-head p { color: #8696a0; }
+        .remind-due-close:focus-visible { outline-color: #00a884; }
+        .remind-card { background: #1f2c34; color: #e9edef; }
+        .remind-card-sub { color: #8696a0; }
+        .remind-send-btn { background: #00a884; border-color: #00a884; color: #0b141a; }
+        .remind-combined-btn { background: #005c4b; border-color: #00a884; color: #e9edef; }
+        .remind-later-btn { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .remind-stop-btn { background: #1f2c34; color: #ef5350; border-color: #ef5350; }
+        .remind-send-btn:focus-visible, .remind-combined-btn:focus-visible,
+        .remind-later-btn:focus-visible, .remind-stop-btn:focus-visible { outline-color: #00a884; }
+        .entered-remind { color: #00a884; }
+        .entered-remind:focus-visible { outline-color: #00a884; }
+        #shareRemBody { background: #0b141a; }
+        #shareRemBody .collapse-close-btn { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        #shareRemBody .collapse-close-btn:active { background: #2a3942; }
+        #shareRemBody .collapse-close-btn:focus-visible { outline-color: #00a884; }
+        .remind-manage-row { background: #1f2c34; color: #e9edef; border-color: #2a3942; }
+        .remind-manage-row:focus-visible { outline-color: #00a884; }
+        .remind-manage-sub { color: #00a884; }
+        .remind-manage-stop { background: #1f2c34; color: #ef5350; border-color: #ef5350; }
+        .remind-manage-chev { color: #8696a0; }
+        .remind-empty { background: #1f2c34; color: #aebac1; border-color: #2a3942; }
+      }
 
       /* Görev Ekle sayfası: alttan açılan panel */
       .sheet-overlay {
@@ -5120,7 +5238,7 @@
         <p class="share-attach-total" id="dutyShareAttachTotal" role="status" hidden></p>
         <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
         <div class="share-text-wrap">
-          <textarea id="dutyShareText" rows="8" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
+          <textarea id="dutyShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
           <button class="remind-gear-btn" id="shareRemindGear" type="button" title="Otomatik hatırlatma ayarını aç" aria-label="Otomatik hatırlatma ayarını aç" aria-haspopup="dialog">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
             <span class="remind-gear-dot" id="shareRemindGearDot" aria-hidden="true" hidden></span>
@@ -5179,12 +5297,6 @@
           <button class="remind-chip" type="button" data-repeat="4">4 kez</button>
           <button class="remind-chip" type="button" data-repeat="6">6 kez</button>
           <button class="remind-chip" type="button" data-repeat="0">Sınırsız</button>
-        </div>
-        <div class="remind-label">Gruplar</div>
-        <div class="remind-groups" id="shareRemindGroups"></div>
-        <div class="remind-group-add-row">
-          <input id="shareRemindGroupName" type="text" placeholder="Yeni grup adı" aria-label="Yeni grup adı" autocomplete="off" maxlength="60">
-          <button class="remind-group-add-btn" id="shareRemindGroupAddBtn" type="button">+ Grup ekle</button>
         </div>
         <p class="remind-next" id="shareRemindNext" hidden></p>
         <div class="msg" id="shareRemindFormMsg" role="status"></div>
@@ -6804,7 +6916,7 @@
           /* Takvim bilgi işaretleri de yedeğe girer: çalışılan
              günler, yıllık izinler, doğum günleri, hatırlatmalar */
           calMarks: deepCopy(calMarks),
-          /* Paylaşım hatırlatmaları ve gruplar da yedeğe girer */
+          /* Paylaşım hatırlatmaları da yedeğe girer */
           shareReminders: deepCopy(shareRemState),
           /* Ay ay net maaşlar ve Gizle durumu da yedeğe girer:
              telefon değişince kazanç hesabı kaybolmasın */
@@ -8756,6 +8868,26 @@
         lines.push(name);
         return lines;
       }
+      /* Mesaj kutusunun yüksekliği mesaj ne kadarsa o kadar
+         olur: yükseklik içeriğe göre ayarlanır, mesajın tamamı
+         kutu içinde kaydırma olmadan görünür, altta boş alan
+         kalmaz. Elle düzenlerken ve soru/görev/ad ekleme mesajı
+         değiştirince yeniden ayarlanır. Uzun mesajda kutu mesajı
+         tam gösterir, paylaşım penceresi kayar. */
+      function fitDutyShareTextHeight() {
+        var text = document.getElementById("dutyShareText");
+        if (!text) return;
+        var overlay = document.getElementById("dutyShareOverlay");
+        if (overlay && overlay.hidden) return;
+        text.style.height = "auto";
+        var border = 0;
+        try {
+          var cs = window.getComputedStyle(text);
+          border = (parseFloat(cs.borderTopWidth) || 0) +
+            (parseFloat(cs.borderBottomWidth) || 0);
+        } catch (e) {}
+        text.style.height = (text.scrollHeight + border) + "px";
+      }
       /* Önizlemeyi ve soru düğmelerinin seçili görünümünü günceller;
          WhatsApp'ta Paylaş ve Kopyala bu güncel metni kullanır.
          changed verilmezse mesaj baştan yazılır (pencere açılışı);
@@ -8763,8 +8895,6 @@
       function refreshDutyShareText(changed, prevName) {
         var text = document.getElementById("dutyShareText");
         if (!text || !dutyShareState.duty) return;
-        /* Birleşik mesaj uzun olduğu için yazı kutusu büyür */
-        text.rows = dutyShareState.combined ? 12 : 7;
         if (!changed) {
           text.value = dutyShareState.combined
             ? dutyShareCombinedMessage(dutyShareState.duties,
@@ -8809,6 +8939,8 @@
             tags.appendChild(tag);
           });
         }
+        /* Mesaj değişince kutu yüksekliği yeni mesaja uysun */
+        fitDutyShareTextHeight();
       }
       function openDutyShare(d, opts) {
         opts = opts || {};
@@ -8824,7 +8956,7 @@
         dutyShareState.name = "";
         dutyShareState.swaps = [];
         setShareRemindSectionOpen(!!opts.remindOpen, false);
-        resetShareRemGroupForm();
+        resetShareRemFormMsg();
         renderShareRemindSection();
         var swapInput = document.getElementById("dutyShareSwap");
         if (swapInput) swapInput.value = "";
@@ -8837,6 +8969,12 @@
         refreshDutyShareText();
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
+        /* Pencere görünür olunca kutu yüksekliği mesaja göre
+           ayarlanır (gizliyken ölçü alınamaz) */
+        fitDutyShareTextHeight();
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(fitDutyShareTextHeight);
+        }
         /* Saklanan ekler pencere görünür olduktan sonra
            getirilir */
         shareAttachLoadIntoDialog();
@@ -8853,6 +8991,9 @@
         dutyShareState.combined = true;
         refreshDutyShareText();
         renderShareRemindSection();
+        /* Dişli gizlenince sağ boşluk değişir; yükseklik
+           birleşik mesaja göre yeniden ayarlanır */
+        fitDutyShareTextHeight();
         shareAttachLoadIntoDialog();
       }
       function closeDutyShare() {
@@ -8874,6 +9015,15 @@
       (function wireDutyShare() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (!overlay) return;
+        /* Mesaj elle düzenlenirken kutu yazıya göre büyüyüp
+           küçülür; ekran genişliği değişince de yeniden uysun */
+        var shareTextEl = document.getElementById("dutyShareText");
+        if (shareTextEl) {
+          shareTextEl.addEventListener("input", fitDutyShareTextHeight);
+        }
+        window.addEventListener("resize", function () {
+          if (!overlay.hidden) fitDutyShareTextHeight();
+        });
         /* Soru düğmeleri: dokununca mesajın son sorusu o olur ve
            düğme seçili görünür; seçili düğmeye tekrar dokununca
            varsayılan soruya dönülür */
@@ -9145,9 +9295,7 @@
          girer. */
       var SHARE_REM_KEY = "mesai-hesabi-paylasim-hatirlatma-v1";
       var shareRemState = {
-        groups: [],
-        byDuty: {},
-        nextGroupId: 1
+        byDuty: {}
       };
       var shareRemDueIds = [];
       var remindImagesReady = false;
@@ -9159,7 +9307,7 @@
       }
       function remDefaultEntry() {
         return { on: false, intervalH: 3, winStart: "08:00", winEnd: "22:00",
-          maxRepeat: 4, remaining: 4, nextAt: 0, groupIds: [], groupIdx: 0 };
+          maxRepeat: 4, remaining: 4, nextAt: 0 };
       }
       function remValidTime(v) {
         if (typeof v !== "string") return false;
@@ -9171,18 +9319,10 @@
         return (+p[0] || 0) * 60 + (+p[1] || 0);
       }
       function sanitizeShareReminders(raw) {
-        var out = { groups: [], byDuty: {}, nextGroupId: 1 };
-        var seen = {};
-        if (raw && Object.prototype.toString.call(raw.groups) === "[object Array]") {
-          raw.groups.slice(0, 30).forEach(function (g) {
-            if (!g || typeof g.id !== "number" || !(g.id > 0) || seen[g.id]) return;
-            var name = typeof g.name === "string" ? g.name.trim().replace(/\s+/g, " ").slice(0, 60) : "";
-            if (!name || name.toLocaleLowerCase("tr-TR") === "görev değişimi grubu") return;
-            seen[g.id] = 1;
-            out.groups.push({ id: g.id, name: name });
-            if (g.id >= out.nextGroupId) out.nextGroupId = g.id + 1;
-          });
-        }
+        /* Eski kayıtlardaki grup alanları (groups, groupIds,
+           groupIdx) yok sayılır; temizlenmiş durumda grup
+           alanı kalmaz */
+        var out = { byDuty: {} };
         if (raw && raw.byDuty && typeof raw.byDuty === "object") {
           Object.keys(raw.byDuty).forEach(function (k) {
             if (!/^\d+$/.test(k)) return;
@@ -9197,15 +9337,6 @@
               remaining = (typeof e.remaining === "number" && isFinite(e.remaining))
                 ? Math.max(0, Math.min(maxRepeat, Math.floor(e.remaining))) : maxRepeat;
             }
-            var groupIds = [];
-            if (Object.prototype.toString.call(e.groupIds) === "[object Array]") {
-              e.groupIds.forEach(function (gid) {
-                if (seen[gid] && groupIds.indexOf(gid) === -1) groupIds.push(gid);
-              });
-            }
-            var groupIdx = (typeof e.groupIdx === "number" && isFinite(e.groupIdx))
-              ? Math.max(0, Math.floor(e.groupIdx)) : 0;
-            if (groupIdx >= groupIds.length) groupIdx = 0;
             out.byDuty[k] = {
               on: !!e.on,
               intervalH: [1, 2, 3, 6].indexOf(e.intervalH) !== -1 ? e.intervalH : 3,
@@ -9213,9 +9344,7 @@
               winEnd: remValidTime(e.winEnd) ? e.winEnd : "22:00",
               maxRepeat: maxRepeat,
               remaining: remaining,
-              nextAt: (typeof e.nextAt === "number" && isFinite(e.nextAt) && e.nextAt > 0) ? e.nextAt : 0,
-              groupIds: groupIds,
-              groupIdx: groupIdx
+              nextAt: (typeof e.nextAt === "number" && isFinite(e.nextAt) && e.nextAt > 0) ? e.nextAt : 0
             };
           });
         }
@@ -9224,7 +9353,12 @@
       function loadShareReminders() {
         try {
           var raw = localStorage.getItem(SHARE_REM_KEY);
-          if (raw) shareRemState = sanitizeShareReminders(JSON.parse(raw));
+          if (raw) {
+            shareRemState = sanitizeShareReminders(JSON.parse(raw));
+            /* Temizlenmiş hâl geri yazılır; eski grup alanları
+               saklanan veride kalmaz */
+            saveShareReminders();
+          }
         } catch (e) { /* saklanan hatırlatma okunamazsa varsayılanla sürer */ }
       }
       function saveShareReminders() {
@@ -9235,7 +9369,6 @@
         var e = shareRemState.byDuty[key] || null;
         if (!e && create) {
           e = remDefaultEntry();
-          e.groupIds = [];
           shareRemState.byDuty[key] = e;
         }
         return e;
@@ -9288,16 +9421,6 @@
       function remNextAtFrom(e, fromMs) {
         return remWindowAdjust(fromMs + e.intervalH * 3600000, e);
       }
-      function remGroupsOf(e) {
-        return shareRemState.groups.filter(function (g) {
-          return e.groupIds.indexOf(g.id) !== -1;
-        });
-      }
-      function remCurrentGroup(e) {
-        var groups = remGroupsOf(e);
-        if (!groups.length) return null;
-        return groups[Math.min(e.groupIdx, groups.length - 1)];
-      }
       function remTimeText(ms) {
         var dt = new Date(ms);
         return pad(dt.getHours()) + "." + pad(dt.getMinutes());
@@ -9345,7 +9468,7 @@
         return parts.join(" · ");
       }
       function shareRemSig() {
-        try { return JSON.stringify(shareRemState.byDuty) + "#" + shareRemState.groups.length; }
+        try { return JSON.stringify(shareRemState.byDuty); }
         catch (e) { return ""; }
       }
       function remActiveList() {
@@ -9373,7 +9496,6 @@
         var e = remEntry(dutyId, true);
         e.on = true;
         e.remaining = e.maxRepeat;
-        e.groupIdx = 0;
         e.nextAt = remNextAtFrom(e, Date.now());
         saveShareReminders();
         /* Hatırlatma sonradan açılırsa o an penceredeki ekler
@@ -9438,9 +9560,7 @@
           }
         }
       }
-      function resetShareRemGroupForm() {
-        var nameInput = document.getElementById("shareRemindGroupName");
-        if (nameInput) nameInput.value = "";
+      function resetShareRemFormMsg() {
         var msg = document.getElementById("shareRemindFormMsg");
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
       }
@@ -9480,20 +9600,6 @@
         var winEnd = document.getElementById("shareRemindWinEnd");
         if (winStart && winStart.value !== e.winStart) winStart.value = e.winStart;
         if (winEnd && winEnd.value !== e.winEnd) winEnd.value = e.winEnd;
-        var groupsBox = document.getElementById("shareRemindGroups");
-        if (groupsBox) {
-          groupsBox.innerHTML = shareRemState.groups.length
-            ? shareRemState.groups.map(function (g) {
-                return "<div class='remind-group-item'>" +
-                  "<label class='remind-group-check'>" +
-                  "<input type='checkbox' data-remind-group='" + g.id + "'" +
-                  (e.groupIds.indexOf(g.id) !== -1 ? " checked" : "") + ">" +
-                  "<span>" + esc(g.name) + "</span></label>" +
-                  "<button class='remind-group-del' type='button' data-remind-group-del='" + g.id +
-                  "' aria-label='" + esc(g.name) + " grubunu sil'>×</button></div>";
-              }).join("")
-            : "";
-        }
         var next = document.getElementById("shareRemindNext");
         if (next) {
           next.hidden = !e.on;
@@ -9543,26 +9649,17 @@
         shareRemDueIds = due.map(function (x) { return x.duty.id; });
         var sub = document.getElementById("shareRemindDueSub");
         if (sub) {
-          var names = [];
-          due.forEach(function (x) {
-            var g = remCurrentGroup(x.entry);
-            if (g && names.indexOf(g.name) === -1) names.push(g.name);
-          });
-          sub.textContent = due.length + " görevin hatırlatma saati geldi" +
-            (names.length ? " · " + names.join(", ") : "");
+          sub.textContent = due.length + " görevin hatırlatma saati geldi";
         }
         var cards = document.getElementById("shareRemindDueCards");
         if (cards) {
           cards.innerHTML = due.map(function (x) {
-            var d = x.duty, e = x.entry;
-            var groups = remGroupsOf(e);
-            var g = remCurrentGroup(e);
-            var label = (groups.length > 1 && g ? "Gönder · " + g.name : "Gönder");
+            var d = x.duty;
             return "<div class='remind-card'><div class='remind-card-main'>" +
               "<div class='remind-card-title'>" + esc(remCardTitle(d)) + "</div>" +
               "<div class='remind-card-sub'>" + esc(remCardSub(d)) + "</div></div>" +
               "<button class='remind-send-btn' type='button' data-remind-send='" + d.id +
-              "' aria-label='" + esc(d.title) + " görevini paylaş'>" + esc(label) +
+              "' aria-label='" + esc(d.title) + " görevini paylaş'>Gönder" +
               "</button></div>";
           }).join("");
         }
@@ -9584,7 +9681,6 @@
           var e = remEntry(id, false);
           if (e && e.on) {
             e.nextAt = remNextAtFrom(e, Date.now());
-            e.groupIdx = 0;
           }
         });
         saveShareReminders();
@@ -9602,19 +9698,11 @@
         closeShareRemindDue();
         render();
       }
-      /* Paylaşım tamamlanınca: birden çok grup varsa sıradaki
-         gruba geçilir; tüm gruplar bitince tekrar hakkı bir
-         azalır, hak kaldıysa sonraki hatırlatma kurulur */
+      /* Paylaşım tamamlanınca tekrar hakkı bir azalır; hak
+         kaldıysa sonraki hatırlatma kurulur */
       function remAdvanceAfterSend(dutyId, countRound) {
         var e = remEntry(dutyId, false);
         if (!e || !e.on) return;
-        var groups = remGroupsOf(e);
-        if (!countRound && groups.length > 1 &&
-            e.groupIdx < groups.length - 1) {
-          e.groupIdx++;
-          return;
-        }
-        e.groupIdx = 0;
         if (e.remaining !== null) {
           e.remaining--;
           if (e.remaining <= 0) {
@@ -9666,7 +9754,7 @@
           var d = x.duty, e = x.entry;
           return "<div class='remind-manage-row' role='button' tabindex='0' " +
             "data-remind-open='" + d.id + "' aria-label='" + esc(d.title) +
-            " hatırlatma ayarını aç'>" +
+            " görevini paylaş'>" +
             "<div class='remind-manage-main'>" +
             "<div class='remind-manage-title'>" + esc(remCardTitle(d)) + "</div>" +
             "<div class='remind-manage-sub'>" + esc(remManageSub(e)) + "</div></div>" +
@@ -9766,76 +9854,6 @@
             render();
           });
         });
-        var groupsBox = document.getElementById("shareRemindGroups");
-        if (groupsBox) {
-          groupsBox.addEventListener("change", function () {
-            var d = dutyShareState.duty;
-            if (!d) return;
-            var e = remEntry(d.id, true);
-            var ids = [];
-            groupsBox.querySelectorAll("[data-remind-group]").forEach(function (cb) {
-              if (cb.checked) ids.push(Number(cb.getAttribute("data-remind-group")));
-            });
-            e.groupIds = ids;
-            e.groupIdx = 0;
-            saveShareReminders();
-            renderShareRemindSection();
-          });
-        }
-        if (groupsBox) {
-          groupsBox.addEventListener("click", function (ev) {
-            if (!ev.target.closest) return;
-            var del = ev.target.closest("[data-remind-group-del]");
-            if (!del) return;
-            var gid = Number(del.getAttribute("data-remind-group-del"));
-            shareRemState.groups = shareRemState.groups.filter(function (g) {
-              return g.id !== gid;
-            });
-            Object.keys(shareRemState.byDuty).forEach(function (k) {
-              var entry = shareRemState.byDuty[k];
-              entry.groupIds = entry.groupIds.filter(function (id) { return id !== gid; });
-              if (entry.groupIdx >= entry.groupIds.length) entry.groupIdx = 0;
-            });
-            saveShareReminders();
-            renderShareRemindSection();
-            render();
-          });
-        }
-        var groupAddBtn = document.getElementById("shareRemindGroupAddBtn");
-        var groupNameInput = document.getElementById("shareRemindGroupName");
-        function groupFormMsg(text, ok) {
-          var msg = document.getElementById("shareRemindFormMsg");
-          if (!msg) return;
-          msg.className = "msg " + (ok ? "ok" : "err");
-          msg.textContent = text;
-        }
-        function addShareRemindGroup() {
-          var d = dutyShareState.duty;
-          if (!d || !groupNameInput) return;
-          var name = groupNameInput.value.trim().replace(/\s+/g, " ");
-          if (!name) { groupFormMsg("Grup adını yaz.", false); return; }
-          var key = name.toLocaleLowerCase("tr-TR");
-          var e = remEntry(d.id, true);
-          var existing = null;
-          shareRemState.groups.forEach(function (g) {
-            if (g.name.toLocaleLowerCase("tr-TR") === key) existing = g;
-          });
-          if (!existing) {
-            existing = { id: shareRemState.nextGroupId++, name: name };
-            shareRemState.groups.push(existing);
-          }
-          if (e.groupIds.indexOf(existing.id) === -1) e.groupIds.push(existing.id);
-          resetShareRemGroupForm();
-          saveShareReminders();
-          renderShareRemindSection();
-          render();
-        }
-        if (groupAddBtn) groupAddBtn.addEventListener("click", addShareRemindGroup);
-        if (groupNameInput) {
-          groupNameInput.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter") { ev.preventDefault(); addShareRemindGroup(); }
-          });
-        }
         var dueOverlay = document.getElementById("shareRemindOverlay");
         if (dueOverlay) {
           dueOverlay.addEventListener("click", function (ev) {
@@ -9881,7 +9899,7 @@
               ? ev.target.closest("[data-remind-open]") : null;
             if (row) {
               var duty = remDutyById(row.getAttribute("data-remind-open"));
-              if (duty) openDutyShare(duty, { remindOpen: true });
+              if (duty) openDutyShare(duty);
             }
           });
           manageList.addEventListener("keydown", function (ev) {
@@ -9891,7 +9909,7 @@
             if (!row || ev.target.closest("[data-remind-stop]")) return;
             ev.preventDefault();
             var duty = remDutyById(row.getAttribute("data-remind-open"));
-            if (duty) openDutyShare(duty, { remindOpen: true });
+            if (duty) openDutyShare(duty);
           });
         }
       })();
@@ -16618,12 +16636,12 @@
           var shareable = !d.selected;
           /* Hatırlatma açık görevde WhatsApp simgesinin yanında
              yeşil saat işareti ve sonraki hatırlatma saati
-             görünür; dokununca paylaşım penceresi hatırlatma
-             bölümü açık hâlde açılır */
+             görünür; dokununca paylaşım penceresi açılır
+             (ayarlar oradaki dişliden açılır) */
           var remE = shareable ? remEntry(d.id, false) : null;
           var remClock = (remE && remE.on && remDutyValid(d))
             ? "<button type='button' class='entered-remind' data-id='" + d.id +
-              "' title='Hatırlatma ayarını aç' aria-label='" + esc(d.title) + " hatırlatma ayarını aç'>" +
+              "' title='Görevi Paylaş' aria-label='" + esc(d.title) + " görevini paylaş'>" +
               remClockSvg(12) + "<span>" + remIntervalText(remE) +
               " · sonraki " + remFmtWhenShort(remE.nextAt) + "</span></button>"
             : "";
@@ -16785,7 +16803,7 @@
             ev.preventDefault();
             ev.stopPropagation();
             var remindTarget = dutyByIdAttr(remindBtn);
-            if (remindTarget) openDutyShare(remindTarget, { remindOpen: true });
+            if (remindTarget) openDutyShare(remindTarget);
             return;
           }
           var shareBtn = t.closest(".entered-share");
