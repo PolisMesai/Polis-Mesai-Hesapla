@@ -2362,8 +2362,10 @@
       .share-swap-tag button:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
       /* Resim/Dosya ekleme: düğmeler mesaj kutusunun üstünde,
          seçilen ekler düğmelerin altında önizleme olarak durur.
-         Ekler yalnızca o paylaşım için bellekte tutulur;
-         gönderilince ya da pencere kapanınca silinir. */
+         Hatırlatma açıkken ekler hatırlatma bitene kadar
+         telefonda saklanır; kapalıyken yalnızca o paylaşım
+         için bellekte tutulur, gönderilince ya da pencere
+         kapanınca silinir. */
       .share-attach-row { display: flex; gap: 8px; margin: 4px 0 10px; }
       .share-attach-btn {
         flex: 1 1 0; min-width: 0; font: inherit; font-size: .95rem; font-weight: 700;
@@ -2413,44 +2415,51 @@
         margin: 0 0 10px;
       }
 
-      /* Otomatik paylaşım hatırlatıcısı: WhatsApp renk ve teması
-         (koyu yeşil başlık, sohbet beji zemin, beyaz/ açık yeşil
-         balonlar, yeşil düğmeler). Bölüm paylaşım penceresinde
-         mesajın altında kapalı başlar; başlıkta WhatsApp simgesi
-         ve durum yazısı durur. */
-      .remind-box { margin-top: 12px; border: 1.5px solid #128c7e; border-radius: 14px; overflow: hidden; background: #ece5dd; }
-      .remind-head {
-        width: 100%; display: flex; align-items: center; gap: 8px;
-        font: inherit; text-align: left; cursor: pointer;
-        background: #075e54; color: #ffffff; border: 0;
-        padding: 10px 12px; min-height: 3rem;
+      /* Otomatik paylaşım hatırlatıcısı: mesaj kutusunun sağ üst
+         köşesinde dişli işareti; hatırlatma açıkken köşesinde
+         küçük yeşil nokta görünür. Dişliye dokununca ayar formu
+         paylaşım penceresinin üstünde açılır (WhatsApp teması:
+         koyu yeşil başlık, sohbet beji zemin, yeşil düğmeler). */
+      .share-text-wrap { position: relative; }
+      .share-panel .share-text-wrap textarea { padding-right: 56px; }
+      .remind-gear-btn {
+        position: absolute; top: 6px; right: 6px; z-index: 2;
+        width: 2.7rem; height: 2.7rem; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font: inherit; color: #54656f; background: #ffffff;
+        border: 1.5px solid var(--line); border-radius: 999px; cursor: pointer;
         -webkit-tap-highlight-color: transparent;
       }
-      .remind-head:focus-visible { outline: 3px solid #25d366; outline-offset: -3px; }
+      .remind-gear-btn[hidden] { display: none !important; }
+      .remind-gear-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .remind-gear-dot {
+        position: absolute; top: 1px; right: 1px;
+        width: 12px; height: 12px; border-radius: 999px;
+        background: #25d366; border: 2px solid #ffffff;
+      }
+      .remind-gear-dot[hidden] { display: none !important; }
+      .remind-form-overlay { z-index: 990; }
+      .remind-form-panel { background: #ece5dd; color: #111b21; }
+      .remind-form-head {
+        display: flex; align-items: center; gap: 8px;
+        background: #075e54; color: #ffffff;
+        margin: -16px -16px 12px; padding: 10px 10px 10px 14px;
+        border-radius: 20px 20px 0 0;
+      }
+      .remind-form-title { flex: 1 1 auto; min-width: 0; font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+      .remind-form-close {
+        flex: 0 0 auto; width: 2.6rem; height: 2.6rem;
+        font: inherit; font-size: 1.4rem; font-weight: 900; line-height: 1;
+        color: #ffffff; background: transparent; border: 0; border-radius: 999px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .remind-form-close:focus-visible { outline: 3px solid #25d366; outline-offset: 2px; }
       .remind-wa-icon {
         flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px;
         background: #25d366; color: #ffffff;
         display: inline-flex; align-items: center; justify-content: center;
       }
       .remind-wa-icon svg { display: block; }
-      .remind-head-title { flex: 0 1 auto; white-space: nowrap; font-weight: 800; font-size: 1rem; line-height: 1.25; }
-      .remind-head-status { flex: 1 1 auto; min-width: 0; font-size: .85rem; font-weight: 700; line-height: 1.25; text-align: right; color: #c8f7dc; }
-      .remind-head-status.on { color: #25d366; }
-      .remind-head-arrow { flex: 0 0 auto; font-weight: 900; transition: transform .18s ease; }
-      .remind-head[aria-expanded="true"] .remind-head-arrow { transform: rotate(180deg); }
-      .remind-body { padding: 12px; background: #ece5dd; color: #111b21; }
-      .remind-body[hidden] { display: none !important; }
-      .remind-hero { text-align: center; margin-bottom: 10px; }
-      .remind-emblem { width: 64px; height: 64px; object-fit: cover; border-radius: 999px; border: 3px solid #25d366; background: #ffffff; display: inline-block; }
-      .remind-hero-title { display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 800; font-size: 1.02rem; color: #075e54; margin-top: 6px; }
-      .remind-explain {
-        display: flex; align-items: flex-start; gap: 9px;
-        background: #dcf8c6; border-radius: 12px; padding: 10px;
-        box-shadow: 0 1px 2px rgba(11, 20, 26, .18); margin-bottom: 12px;
-      }
-      .remind-robot { flex: 0 0 auto; width: 44px; height: 44px; object-fit: cover; border-radius: 10px; display: block; }
-      .remind-explain-text { flex: 1 1 auto; min-width: 0; font-size: .98rem; line-height: 1.5; overflow-wrap: break-word; }
-      .remind-explain .robot-voice-btn { flex: 0 0 auto; background: #25d366; color: #ffffff; border-color: #1faa55; }
       .remind-label { font-weight: 800; font-size: .92rem; color: #075e54; margin: 12px 0 6px; }
       .remind-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
       .remind-toggle-row .remind-label { margin: 0; }
@@ -2480,10 +2489,18 @@
       .remind-group-item {
         display: flex; align-items: center; gap: 9px; min-height: 2.7rem;
         background: #ffffff; border: 1.5px solid #d1d7db; border-radius: 10px;
-        padding: 6px 10px; cursor: pointer; font-weight: 700; font-size: .95rem;
+        padding: 6px 10px; font-weight: 700; font-size: .95rem;
       }
       .remind-group-item input { width: 1.3rem; height: 1.3rem; accent-color: #128c7e; flex: 0 0 auto; }
       .remind-group-item span { min-width: 0; overflow-wrap: anywhere; }
+      .remind-group-check { display: flex; align-items: center; gap: 9px; flex: 1 1 auto; min-width: 0; cursor: pointer; }
+      .remind-group-del {
+        flex: 0 0 auto; width: 2.4rem; height: 2.4rem; min-height: 2.4rem;
+        font: inherit; font-size: 1.35rem; font-weight: 900; line-height: 1;
+        color: #c62828; background: #ffffff; border: 1.5px solid #ef9a9a;
+        border-radius: 999px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .remind-group-del:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
       .remind-group-add-row { display: flex; gap: 8px; margin-top: 8px; }
       .remind-group-add-row input {
         flex: 1 1 auto; min-width: 0; font: inherit; font-size: .95rem; min-height: 2.8rem;
@@ -2537,12 +2554,15 @@
       .remind-combined-btn[hidden] { display: none !important; }
       .remind-later-btn { background: #ffffff; color: #075e54; border: 1.5px solid #128c7e; }
       .remind-stop-btn { background: #ffffff; color: #c62828; border: 1.5px solid #c62828; }
-      /* Görev satırında hatırlatma saat işareti */
+      /* Görev satırında hatırlatma göstergesi: düğme/hap değil,
+         yalnızca küçük yeşil yazı (arka plan ve çerçeve yok).
+         Dokunma alanı yazının çevresindeki görünmez dolguyla
+         yeterli yükseklikte kalır. */
       .entered-remind {
-        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-        font: inherit; font-size: .72rem; font-weight: 800; line-height: 1.2;
-        color: #128c7e; background: #dcf8c6; border: 1.5px solid #25d366;
-        border-radius: 999px; padding: 4px 8px; min-height: 2.2rem; cursor: pointer;
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+        font: inherit; font-size: .68rem; font-weight: 700; line-height: 1.2;
+        color: #128c7e; background: none; border: none;
+        padding: 10px 2px; min-height: 2.2rem; cursor: pointer;
         white-space: normal; text-align: left;
         -webkit-tap-highlight-color: transparent;
       }
@@ -2551,13 +2571,17 @@
       table.entered td.remind-cell { text-align: right; }
       .entered-remind:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
       /* PAYLAŞIM HATIRLATMALARI kategorisi */
-      #shareRemCard .collapse-toggle {
-        border: 1.5px solid #128c7e; border-radius: 11px; padding: 5px 9px;
-        background: #075e54; color: #ffffff;
+      /* PAYLAŞIM HATIRLATMALARI başlığı diğer kategori
+         başlıklarıyla aynı görünür (site renkleri, koyu yazı);
+         aktif sayısı okun yanında küçük kırmızı rozetle gösterilir,
+         sayı yokken rozet görünmez. */
+      .remind-cat-badge {
+        flex: 0 0 auto; min-width: 1.45rem; height: 1.45rem; padding: 0 5px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 999px; background: #c62828; color: #ffffff;
+        font-size: .8rem; font-weight: 800; line-height: 1;
       }
-      #shareRemCard .collapse-icon { background: #ffffff; border-color: #128c7e; color: #075e54; }
-      .remind-cat-status { flex: 0 1 auto; min-width: 0; font-size: .85rem; font-weight: 800; color: #25d366; text-align: right; line-height: 1.25; }
-      .remind-cat-status.none { color: #c8f7dc; font-weight: 700; }
+      .remind-cat-badge[hidden] { display: none !important; }
       .remind-manage-row {
         display: flex; align-items: center; gap: 9px; width: 100%;
         font: inherit; text-align: left; cursor: pointer;
@@ -2577,7 +2601,6 @@
       }
       .remind-manage-stop:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
       .remind-manage-chev { flex: 0 0 auto; font-weight: 900; color: #54656f; font-size: 1.15rem; }
-      .remind-note { font-size: .85rem; line-height: 1.45; color: var(--ink-soft); text-align: center; margin: 10px 0 0; }
       .remind-empty { font-size: .93rem; line-height: 1.5; color: #54656f; background: #ffffff; border: 1.5px solid #d1d7db; border-radius: 12px; padding: 10px 12px; }
 
       /* Görev Ekle sayfası: alttan açılan panel */
@@ -4599,20 +4622,11 @@
       <section class="card collapsible app-only" aria-label="Paylaşım Hatırlatmaları" id="shareRemCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="shareRemBody">
           <span class="collapse-title"><span class="remind-wa-icon" id="shareRemCatIcon" aria-hidden="true"></span>PAYLAŞIM HATIRLATMALARI</span>
-          <span class="remind-cat-status none" id="shareRemCatStatus">Aktif hatırlatma yok</span>
+          <span class="remind-cat-badge" id="shareRemCatBadge" hidden></span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="shareRemBody" hidden>
-          <div class="remind-hero">
-            <img class="remind-emblem" id="shareRemManageEmblem" alt="Polis Mesai amblemi">
-          </div>
-          <div class="remind-explain">
-            <img class="remind-robot" id="shareRemManageRobot" alt="Polis yapay zekâ robotu">
-            <div class="remind-explain-text" id="shareRemManageExplain">Aktif hatırlatmaların burada. Satıra dokunursan ayarı açılır, Durdur'a basarsan hatırlatma biter.</div>
-            <span id="shareRemManageVoiceSlot"></span>
-          </div>
           <div id="shareRemList"></div>
-          <p class="remind-note">Hatırlatma görev tiklenince, silinince ya da saati geçince kendiliğinden durur.</p>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="shareRemBody" aria-controls="shareRemBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
@@ -5095,7 +5109,7 @@
           <h2 id="dutyShareTitle">Görevi Paylaş</h2>
           <button class="sheet-close" id="dutyShareClose" type="button" aria-label="Kapat">×</button>
         </div>
-        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir; gönderince ekler uygulamadan silinir.</p>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Hatırlatma açıkken ekler, hatırlatma bitene kadar bu telefonda saklanır; hatırlatma kapanınca, görev tiklenince, silinince ya da saati geçince ekler silinir. Hatırlatma kapalıyken ekler gönderince silinir.</p>
         <div class="share-attach-row">
           <button class="share-attach-btn" id="dutyShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
           <button class="share-attach-btn" id="dutyShareFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 12.5-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4L12.6 5a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a1.75 1.75 0 0 1-2.5-2.5l7.3-7.3"/></svg>Dosya Ekle</button>
@@ -5105,56 +5119,12 @@
         <div class="share-attach-list" id="dutyShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
         <p class="share-attach-total" id="dutyShareAttachTotal" role="status" hidden></p>
         <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
-        <textarea id="dutyShareText" rows="8" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
-        <div class="remind-box" id="shareRemindBox">
-          <button class="remind-head" id="shareRemindHead" type="button" aria-expanded="false" aria-controls="shareRemindBody">
-            <span class="remind-wa-icon" id="shareRemindHeadIcon" aria-hidden="true"></span>
-            <span class="remind-head-title">Otomatik hatırlatma</span>
-            <span class="remind-head-status" id="shareRemindStatus">Kapalı</span>
-            <span class="remind-head-arrow" aria-hidden="true">▾</span>
+        <div class="share-text-wrap">
+          <textarea id="dutyShareText" rows="8" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
+          <button class="remind-gear-btn" id="shareRemindGear" type="button" title="Otomatik hatırlatma ayarını aç" aria-label="Otomatik hatırlatma ayarını aç" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+            <span class="remind-gear-dot" id="shareRemindGearDot" aria-hidden="true" hidden></span>
           </button>
-          <div class="remind-body" id="shareRemindBody" hidden>
-            <div class="remind-hero">
-              <img class="remind-emblem" id="shareRemindEmblem" alt="Polis Mesai amblemi">
-              <div class="remind-hero-title"><span class="remind-wa-icon" id="shareRemindHeroIcon" aria-hidden="true"></span>Otomatik hatırlatma</div>
-            </div>
-            <div class="remind-explain">
-              <img class="remind-robot" id="shareRemindRobot" alt="Polis yapay zekâ robotu">
-              <div class="remind-explain-text" id="shareRemindExplainText">Hatırlatma açıkken uygulama, seçtiğin aralıkta hazır mesajı önüne çıkarır. Göndermek yine sende olur.</div>
-              <span id="shareRemindVoiceSlot"></span>
-            </div>
-            <div class="remind-toggle-row">
-              <span class="remind-label">Hatırlatma</span>
-              <button class="remind-onoff" id="shareRemindOnOff" type="button" aria-pressed="false">KAPALI</button>
-            </div>
-            <div class="remind-label">Aralık</div>
-            <div class="remind-chip-row" id="shareRemindIntervalRow" role="group" aria-label="Hatırlatma aralığı">
-              <button class="remind-chip" type="button" data-interval="1">1 saat</button>
-              <button class="remind-chip" type="button" data-interval="2">2 saat</button>
-              <button class="remind-chip" type="button" data-interval="3">3 saat</button>
-              <button class="remind-chip" type="button" data-interval="6">6 saat</button>
-            </div>
-            <div class="remind-label">Saat aralığı</div>
-            <div class="remind-time-row">
-              <input type="time" id="shareRemindWinStart" value="08:00" aria-label="Hatırlatma saat aralığı başlangıcı">
-              <span aria-hidden="true">–</span>
-              <input type="time" id="shareRemindWinEnd" value="22:00" aria-label="Hatırlatma saat aralığı bitişi">
-            </div>
-            <div class="remind-label">En fazla tekrar</div>
-            <div class="remind-chip-row" id="shareRemindRepeatRow" role="group" aria-label="En fazla tekrar sayısı">
-              <button class="remind-chip" type="button" data-repeat="2">2 kez</button>
-              <button class="remind-chip" type="button" data-repeat="4">4 kez</button>
-              <button class="remind-chip" type="button" data-repeat="6">6 kez</button>
-              <button class="remind-chip" type="button" data-repeat="0">Sınırsız</button>
-            </div>
-            <div class="remind-label">Gruplar</div>
-            <div class="remind-groups" id="shareRemindGroups"></div>
-            <div class="remind-group-add-row">
-              <input id="shareRemindGroupName" type="text" placeholder="Yeni grup adı" aria-label="Yeni grup adı" autocomplete="off" maxlength="60">
-              <button class="remind-group-add-btn" id="shareRemindGroupAddBtn" type="button">+ Grup ekle</button>
-            </div>
-            <p class="remind-next" id="shareRemindNext" hidden></p>
-          </div>
         </div>
         <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
           <button class="share-q-btn" id="dutyShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
@@ -5177,20 +5147,58 @@
         <div class="msg" id="dutyShareMsg" role="status"></div>
       </div>
     </div>
+    <!-- Otomatik hatırlatma ayar formu: mesaj kutusundaki dişliye
+         dokununca paylaşım penceresinin üstünde açılır -->
+    <div class="share-overlay remind-form-overlay app-only" id="shareRemindFormOverlay" hidden>
+      <div class="share-panel remind-form-panel" role="dialog" aria-modal="true" aria-labelledby="shareRemindFormTitle">
+        <div class="remind-form-head">
+          <span class="remind-wa-icon" id="shareRemindFormIcon" aria-hidden="true"></span>
+          <span class="remind-form-title" id="shareRemindFormTitle">Otomatik hatırlatma</span>
+          <button class="remind-form-close" id="shareRemindFormClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="remind-toggle-row">
+          <span class="remind-label">Hatırlatma</span>
+          <button class="remind-onoff" id="shareRemindOnOff" type="button" aria-pressed="false">KAPALI</button>
+        </div>
+        <div class="remind-label">Aralık</div>
+        <div class="remind-chip-row" id="shareRemindIntervalRow" role="group" aria-label="Hatırlatma aralığı">
+          <button class="remind-chip" type="button" data-interval="1">1 saat</button>
+          <button class="remind-chip" type="button" data-interval="2">2 saat</button>
+          <button class="remind-chip" type="button" data-interval="3">3 saat</button>
+          <button class="remind-chip" type="button" data-interval="6">6 saat</button>
+        </div>
+        <div class="remind-label">Saat aralığı</div>
+        <div class="remind-time-row">
+          <input type="time" id="shareRemindWinStart" value="08:00" aria-label="Hatırlatma saat aralığı başlangıcı">
+          <span aria-hidden="true">–</span>
+          <input type="time" id="shareRemindWinEnd" value="22:00" aria-label="Hatırlatma saat aralığı bitişi">
+        </div>
+        <div class="remind-label">En fazla tekrar</div>
+        <div class="remind-chip-row" id="shareRemindRepeatRow" role="group" aria-label="En fazla tekrar sayısı">
+          <button class="remind-chip" type="button" data-repeat="2">2 kez</button>
+          <button class="remind-chip" type="button" data-repeat="4">4 kez</button>
+          <button class="remind-chip" type="button" data-repeat="6">6 kez</button>
+          <button class="remind-chip" type="button" data-repeat="0">Sınırsız</button>
+        </div>
+        <div class="remind-label">Gruplar</div>
+        <div class="remind-groups" id="shareRemindGroups"></div>
+        <div class="remind-group-add-row">
+          <input id="shareRemindGroupName" type="text" placeholder="Yeni grup adı" aria-label="Yeni grup adı" autocomplete="off" maxlength="60">
+          <button class="remind-group-add-btn" id="shareRemindGroupAddBtn" type="button">+ Grup ekle</button>
+        </div>
+        <p class="remind-next" id="shareRemindNext" hidden></p>
+        <div class="msg" id="shareRemindFormMsg" role="status"></div>
+      </div>
+    </div>
     <div class="share-overlay remind-due-overlay app-only" id="shareRemindOverlay" hidden>
       <div class="share-panel remind-due-panel" role="dialog" aria-modal="true" aria-labelledby="shareRemindDueTitle">
         <div class="remind-due-head">
-          <img class="remind-emblem" id="shareRemindDueEmblem" alt="Polis Mesai amblemi">
           <h2 id="shareRemindDueTitle">Paylaşım zamanı geldi</h2>
           <p id="shareRemindDueSub"></p>
           <button class="remind-due-close" id="shareRemindDueClose" type="button" aria-label="Kapat, sonra hatırlat">×</button>
         </div>
-        <div class="remind-explain">
-          <img class="remind-robot" id="shareRemindDueRobot" alt="Polis yapay zekâ robotu">
-          <div class="remind-explain-text" id="shareRemindDueExplain">Paylaşım zamanı geldi. Gönder'e bas, WhatsApp açılınca grubunu seçip gönder. İstersen görevleri tek mesajda gönderebilirsin.</div>
-          <span id="shareRemindDueVoiceSlot"></span>
-        </div>
         <div id="shareRemindDueCards"></div>
+        <div class="msg" id="shareRemindDueMsg" role="status"></div>
         <button class="remind-combined-btn" id="shareRemindCombinedBtn" type="button" hidden>Tek mesajda gönder</button>
         <button class="remind-later-btn" id="shareRemindLaterBtn" type="button">Sonra hatırlat</button>
         <button class="remind-stop-btn" id="shareRemindStopBtn" type="button">Kabul eden oldu, durdur</button>
@@ -6657,7 +6665,8 @@
         if (!state.duties.length && !state.notes.length && !calMarksHasContent() &&
             !musicSongs.length) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
-          "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig();
+          "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig() +
+          "#" + shareAttachSig();
         var snaps = loadSnapshots();
         if (snaps.length && snaps[0].sig === sig) return;
         if (!force && snaps.length) {
@@ -6673,6 +6682,9 @@
              girmez: yedek şişmez, hangi şarkıların olduğu
              yine de kayıtlı kalır */
           musicNames: musicNamesMeta(),
+          /* Otomatik yedekte paylaşım eklerinin yalnızca
+             adları durur, ek verisi girmez */
+          shareAttachNames: shareAttachNamesMeta(),
           salaryEra: salaryState.era,
           salaryCalibrations: copyCalibrations(),
           salaryCalibration: legacyAfterCalibration()
@@ -6700,7 +6712,10 @@
         var snaps = loadSnapshots();
         var html = "Bu telefonda <strong>" + state.duties.length + " görev</strong>, <strong>" +
           state.notes.length + " not</strong> ve <strong>" +
-          musicSongs.length + " şarkı</strong> var.<br>" +
+          musicSongs.length + " şarkı</strong> var" +
+          (shareAttachCount()
+            ? ", <strong>" + shareAttachCount() + " paylaşım eki</strong> saklanıyor"
+            : "") + ".<br>" +
           "Son otomatik yedek: <strong>" + (snaps.length ? esc(formatBackupWhen(snaps[0].savedAt)) : "henüz yok") + "</strong><br>" +
           "Son yedek dosyası: <strong>" + (meta.lastExportAt ? esc(formatBackupWhen(meta.lastExportAt)) : "henüz indirilmedi") + "</strong>";
         if (autoBackupFailed) html += "<br>Otomatik yedek bu telefonda saklanamadı; yedek dosyasını indirip saklaman iyi olur.";
@@ -6720,7 +6735,9 @@
             what.className = "what";
             what.textContent = s.duties.length + " görev · " + s.notes.length + " not" +
               (s.musicNames && s.musicNames.length
-                ? " · " + s.musicNames.length + " şarkı" : "");
+                ? " · " + s.musicNames.length + " şarkı" : "") +
+              (s.shareAttachNames && s.shareAttachNames.length
+                ? " · " + s.shareAttachNames.length + " paylaşım eki" : "");
             info.appendChild(when); info.appendChild(what);
             var btn = document.createElement("button");
             btn.className = "btn secondary small"; btn.type = "button";
@@ -6732,6 +6749,9 @@
                   /* Otomatik yedekte ses verisi yoktur; şarkılar
                      bu geri yüklemeden etkilenmez, aynen kalır */
                   musicNamesOnly: s.musicNames || [],
+                  /* Otomatik yedekte ek verisi yoktur; saklanan
+                     ekler geri yükleme sonrası temizlikten geçer */
+                  shareAttachNamesOnly: s.shareAttachNames || [],
                   salaryEra: s.salaryEra, salaryCalibrations: s.salaryCalibrations,
                   salaryCalibration: s.salaryCalibration },
                 formatBackupWhen(s.savedAt) + " tarihli otomatik yedekte " +
@@ -6759,7 +6779,8 @@
             } else {
               var exported = new Date(meta.lastExportAt).getTime();
               due = !isNaN(exported) && Date.now() - exported > 7 * 24 * 60 * 60 * 1000 &&
-                meta.exportSig !== dataSignature(state.duties, state.notes) + "#" + musicSig();
+                meta.exportSig !== dataSignature(state.duties, state.notes) + "#" + musicSig() +
+              "#" + shareAttachSig();
             }
           }
           reminder.hidden = !due;
@@ -6812,7 +6833,13 @@
         var data = buildBackupData();
         musicExportData(function (music) {
           data.music = music;
-          cb(data);
+          /* Yedek dosyası paylaşım eklerini de verisiyle
+             içerir; geri yüklemede ekler geri gelir, süresi
+             geçmiş görevin ekleri elenir */
+          shareAttachExportData(function (shareAttachments) {
+            data.shareAttachments = shareAttachments;
+            cb(data);
+          });
         });
       }
       function backupHasContent() {
@@ -6826,7 +6853,8 @@
       function markExported() {
         var meta = loadBackupMeta();
         meta.lastExportAt = new Date().toISOString();
-        meta.exportSig = dataSignature(state.duties, state.notes) + "#" + musicSig();
+        meta.exportSig = dataSignature(state.duties, state.notes) + "#" + musicSig() +
+          "#" + shareAttachSig();
         meta.snoozeUntil = 0;
         saveBackupMeta();
         updateBackupInfo();
@@ -6837,8 +6865,8 @@
           openCollapsibleById("backupCard");
           return;
         }
-        if (musicSongs.length) {
-          backupMsg("Yedek hazırlanıyor; şarkılar da dosyaya giriyor…", true);
+        if (musicSongs.length || shareAttachCount()) {
+          backupMsg("Yedek hazırlanıyor; şarkılar ve paylaşım ekleri de dosyaya giriyor…", true);
         }
         buildBackupDataAsync(function (data) {
           var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -6856,6 +6884,9 @@
             (musicSongs.length
               ? " " + musicSongs.length + " şarkı da yedeğin içinde; dosya bu yüzden büyük."
               : "") +
+            (shareAttachCount()
+              ? " " + shareAttachCount() + " paylaşım eki de yedeğin içinde."
+              : "") +
             " Bu dosyayı sakla; telefon değişince yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
         });
       }
@@ -6864,8 +6895,8 @@
           backupMsg("Yedeklenecek görev, not veya şarkı yok; önce görev, not veya şarkı ekle.", false);
           return;
         }
-        if (musicSongs.length) {
-          backupMsg("Yedek hazırlanıyor; şarkılar da dosyaya giriyor…", true);
+        if (musicSongs.length || shareAttachCount()) {
+          backupMsg("Yedek hazırlanıyor; şarkılar ve paylaşım ekleri de dosyaya giriyor…", true);
         }
         buildBackupDataAsync(function (data) {
           var file;
@@ -6888,6 +6919,9 @@
             backupMsg("Yedek paylaşıldı (" + musicFmtSize(file.size) + ")." +
               (musicSongs.length
                 ? " " + musicSongs.length + " şarkı da yedeğin içinde."
+                : "") +
+              (shareAttachCount()
+                ? " " + shareAttachCount() + " paylaşım eki de yedeğin içinde."
                 : "") +
               " Dosyayı kendine gönderip sakla; yeni telefonda Yedek Dosyasından Geri Yükle ile açarsın.", true);
           }).catch(function (err) {
@@ -7020,7 +7054,15 @@
           hasMusic: Object.prototype.hasOwnProperty.call(raw, "music"),
           music: sanitizeMusic(raw.music),
           musicNamesOnly: Object.prototype.toString.call(raw.musicNamesOnly) ===
-            "[object Array]" ? raw.musicNamesOnly : null };
+            "[object Array]" ? raw.musicNamesOnly : null,
+          /* Paylaşım ekleri yedek dosyasında verisiyle varsa o
+             da geri yüklenir; eski yedeklerde ve otomatik
+             yedeklerde ek verisi yoktur, bu telefondaki ekler
+             geri yükleme sonrası temizlikten geçer */
+          hasShareAttachments: Object.prototype.hasOwnProperty.call(raw, "shareAttachments"),
+          shareAttachments: sanitizeShareAttachments(raw.shareAttachments),
+          shareAttachNamesOnly: Object.prototype.toString.call(raw.shareAttachNamesOnly) ===
+            "[object Array]" ? raw.shareAttachNamesOnly : null };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
@@ -7029,6 +7071,12 @@
               pendingRestore.music.length + " şarkı gelecek. "
             : (musicSongs.length
               ? "Şarkıların bu geri yüklemeden etkilenmez, aynen kalır. " : "")) +
+          (pendingRestore.hasShareAttachments
+            ? "Saklanan paylaşım ekleri de yedekteki " +
+              pendingRestore.shareAttachments.length +
+              " ekle değişecek; süresi geçmiş görevlerin ekleri elenir. "
+            : (shareAttachCount()
+              ? "Saklanan paylaşım ekleri, görevlerin yeni hâline göre temizlenir. " : "")) +
           "Geri yüklemeden önce bu telefondaki hâlin de otomatik yedeği alınır.";
         var panel = document.getElementById("restoreConfirm");
         panel.hidden = false;
@@ -7093,6 +7141,8 @@
           saveShareReminders();
         }
         var restoreMusic = pendingRestore.hasMusic ? pendingRestore.music : null;
+        var restoreAttach = pendingRestore.hasShareAttachments
+          ? pendingRestore.shareAttachments : null;
         pendingRestore = null;
         document.getElementById("restoreConfirm").hidden = true;
         editingId = null;
@@ -7104,21 +7154,55 @@
         updateBackupInfo();
         var baseMsg = "Yedek geri yüklendi: " + state.duties.length + " görev ve " +
           state.notes.length + " not bu telefona geldi.";
-        if (restoreMusic) {
-          backupMsg(baseMsg + " Şarkılar geri yükleniyor…", true);
-          musicRestoreData(restoreMusic, function (ok, err) {
-            maybeAutoSnapshot(true);
-            updateBackupInfo();
-            if (ok) {
-              backupMsg(baseMsg + " " + restoreMusic.length +
-                " şarkı da geri geldi; MÜZİK bölümünden dinleyebilirsin.", true);
-            } else if (musicIsQuotaError(err)) {
-              backupMsg(baseMsg + " Ancak telefonun saklama alanı dolduğu için " +
-                "şarkılar geri yüklenemedi. Bazı dosyaları silip yedeği tekrar geri yükler misin?", false);
-            } else {
-              backupMsg(baseMsg + " Ancak şarkılar geri yüklenemedi; yedeği tekrar geri yüklemeyi dener misin?", false);
-            }
+        /* Paylaşım ekleri: yedekte verisiyle varsa yerine
+           geçer (süresi geçmiş görevin eki elenir); yoksa bu
+           telefondakiler yeni görev hâline göre temizlenir */
+        clearDutyShareAttachments();
+        var attachJobs = [];
+        if (restoreAttach) {
+          attachJobs.push(function (done) {
+            shareAttachRestoreData(restoreAttach, function (ok, count) {
+              done(ok
+                ? " " + count + " paylaşım eki de geri geldi."
+                : " Ancak paylaşım ekleri geri yüklenemedi.", ok);
+            });
           });
+        } else {
+          shareAttachCleanup(true);
+        }
+        if (restoreMusic) {
+          attachJobs.push(function (done) {
+            musicRestoreData(restoreMusic, function (ok, err) {
+              if (ok) {
+                done(" " + restoreMusic.length +
+                  " şarkı da geri geldi; MÜZİK bölümünden dinleyebilirsin.", true);
+              } else if (musicIsQuotaError(err)) {
+                done(" Ancak telefonun saklama alanı dolduğu için " +
+                  "şarkılar geri yüklenemedi. Bazı dosyaları silip yedeği tekrar geri yükler misin?", false);
+              } else {
+                done(" Ancak şarkılar geri yüklenemedi; yedeği tekrar geri yüklemeyi dener misin?", false);
+              }
+            });
+          });
+        }
+        if (attachJobs.length) {
+          backupMsg(baseMsg + " Ekler geri yükleniyor…", true);
+          var extraText = "";
+          var allOk = true;
+          var jobIdx = 0;
+          (function nextJob() {
+            if (jobIdx >= attachJobs.length) {
+              maybeAutoSnapshot(true);
+              updateBackupInfo();
+              backupMsg(baseMsg + extraText, allOk);
+              return;
+            }
+            attachJobs[jobIdx++](function (text, ok) {
+              extraText += text;
+              if (!ok) allOk = false;
+              nextJob();
+            });
+          })();
         } else if (saved) backupMsg(baseMsg, true);
         else backupMsg("Yedek geri yüklendi ancak kalıcı kaydedilemedi; sayfayı yenilemeden tekrar dener misin?", false);
       }
@@ -7137,13 +7221,15 @@
           var hasNotes = data && Object.prototype.toString.call(data.notes) === "[object Array]";
           var hasCal = data && data.calMarks && typeof data.calMarks === "object";
           var hasMusic = data && Object.prototype.toString.call(data.music) === "[object Array]";
-          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal && !hasMusic)) {
+          var hasAttach = data && Object.prototype.toString.call(data.shareAttachments) === "[object Array]";
+          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal && !hasMusic && !hasAttach)) {
             backupMsg("Bu dosya Polis Mesai Hesapla yedeği değil. İndirdiğin polis-mesai-yedek dosyasını seç.", false);
             return;
           }
           var label = "Seçtiğin yedek dosyasında " + (hasDuties ? data.duties.length : 0) +
             " görev, " + (hasNotes ? data.notes.length : 0) + " not" +
-            (hasMusic ? " ve " + sanitizeMusic(data.music).length + " şarkı" : "") + " var" +
+            (hasMusic ? " ve " + sanitizeMusic(data.music).length + " şarkı" : "") +
+            (hasAttach ? " ve " + sanitizeShareAttachments(data.shareAttachments).length + " paylaşım eki" : "") + " var" +
             (typeof data.exportedAt === "string" && formatBackupWhen(data.exportedAt)
               ? " (" + formatBackupWhen(data.exportedAt) + " tarihinde alınmış)." : ".");
           askRestore(data, label);
@@ -7987,11 +8073,16 @@
          seçiliyken bu satır yazılmaz). Ad soyad "Yazıya ekle" ile
          eklenirse mesajın sonuna ayrı satır olur; ücret yazılmaz. */
       var DUTY_SHARE_NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
-      var dutyShareState = { duty: null, duties: [], combined: false, fromReminder: false, question: null, name: "", swaps: [] };
-      /* Paylaşıma eklenen resim/dosyalar: yalnızca bu paylaşım
-         için bellekte durur, telefonda saklanmaz (localStorage'a
-         yazılmaz). Gönderim tamamlanınca ya da pencere kapanınca
-         silinir; önizleme adresleri de geri bırakılır. */
+      var dutyShareState = { duty: null, duties: [], combined: false, fromReminder: false, question: null, name: "", swaps: [], attachToken: 0 };
+      /* Paylaşıma eklenen resim/dosyalar: görevin hatırlatması
+         açıkken ekler IndexedDB'de göreve bağlı saklanır ve
+         pencere yeniden açılınca geri gelir; hatırlatma
+         kapanınca, görev tiklenince, silinince, bitiş saati
+         geçince ya da tekrar hakkı bitince saklanan kopya
+         silinir (galerideki asıl dosya silinmez). Hatırlatma
+         kapalıyken ekler yalnızca bu paylaşım için bellekte
+         durur; gönderim tamamlanınca ya da pencere kapanınca
+         silinir. Önizleme adresleri her durumda geri bırakılır. */
       var dutyShareAttachments = [];
       var dutyShareSending = false;
       var DUTY_SHARE_WARN_BYTES = 25 * 1024 * 1024;
@@ -8018,6 +8109,17 @@
             img.className = "share-attach-thumb";
             img.src = item.url;
             img.alt = item.file.name;
+            /* Önizleme adresi resim yüklenmeden geri bırakılırsa
+               tarayıcı yükleme hatası yazar; geri bırakma
+               yükleme bitene ertelenir */
+            img.addEventListener("load", function () {
+              item.urlLoaded = true;
+              if (item.urlRevokePending) dutyShareRevokeNow(item);
+            });
+            img.addEventListener("error", function () {
+              item.urlLoaded = true;
+              if (item.urlRevokePending) dutyShareRevokeNow(item);
+            });
             row.appendChild(img);
           } else {
             var icon = document.createElement("span");
@@ -8054,7 +8156,9 @@
             var bytes = dutyShareAttachTotalBytes();
             total.hidden = false;
             total.textContent = dutyShareAttachments.length + " ek · toplam " +
-              dutyShareFormatBytes(bytes) + ". Ekler gönderince silinir.";
+              dutyShareFormatBytes(bytes) + (shareAttachPersistActive()
+                ? ". Ekler hatırlatma bitene kadar bu telefonda saklanır."
+                : ". Ekler gönderince silinir.");
             if (bytes > DUTY_SHARE_WARN_BYTES) {
               var warn = document.createElement("span");
               warn.className = "share-attach-warn";
@@ -8064,30 +8168,445 @@
           }
         }
       }
+      function dutyShareAttachUrl(file) {
+        if (file.type && file.type.indexOf("image/") === 0 &&
+            window.URL && URL.createObjectURL) {
+          try { return URL.createObjectURL(file); } catch (e) { return null; }
+        }
+        return null;
+      }
       function addDutyShareAttachments(fileList) {
         if (!fileList || !fileList.length) return;
+        var persistIds = shareAttachPersistDutyIds();
         Array.prototype.forEach.call(fileList, function (file) {
-          var url = null;
-          if (file.type && file.type.indexOf("image/") === 0 &&
-              window.URL && URL.createObjectURL) {
-            try { url = URL.createObjectURL(file); } catch (e) { url = null; }
-          }
-          dutyShareAttachments.push({ file: file, url: url });
+          var item = { file: file, url: dutyShareAttachUrl(file),
+            storedIds: [], hadStored: false };
+          dutyShareAttachments.push(item);
+          if (persistIds.length) shareAttachPersistItem(item, persistIds);
         });
         renderDutyShareAttachments();
       }
+      /* Yalnızca penceredeki önizlemeyi temizler; telefonda
+         saklanan ekler hatırlatma sürerken yerinde kalır */
       function clearDutyShareAttachments() {
-        dutyShareAttachments.forEach(function (item) {
-          if (item.url && window.URL && URL.revokeObjectURL) {
-            try { URL.revokeObjectURL(item.url); } catch (e) {}
-          }
-        });
+        /* Önce önizleme kaldırılır, sonra adresler geri
+           bırakılır: resim yüklenirken adres geri bırakılırsa
+           tarayıcı yükleme hatası yazar */
+        var oldItems = dutyShareAttachments;
         dutyShareAttachments = [];
         ["dutyShareImageInput", "dutyShareFileInput"].forEach(function (id) {
           var input = document.getElementById(id);
           if (input) input.value = "";
         });
         renderDutyShareAttachments();
+        oldItems.forEach(dutyShareReleaseUrl);
+      }
+      function dutyShareRevokeNow(item) {
+        if (item.url && window.URL && URL.revokeObjectURL) {
+          try { URL.revokeObjectURL(item.url); } catch (e) {}
+        }
+        item.url = null;
+        item.urlRevokePending = false;
+      }
+      function dutyShareReleaseUrl(item) {
+        if (!item.url) return;
+        if (item.urlLoaded) dutyShareRevokeNow(item);
+        else item.urlRevokePending = true;
+      }
+
+      /* ---------- Paylaşım ekleri: telefonda kalıcı ----------
+         Hatırlatması açık görevin ekleri IndexedDB'de göreve
+         bağlı saklanır (şarkılardaki desen). Ek, hatırlatma
+         sürdükçe ve görev geçerli kaldıkça durur; hatırlatma
+         kapanınca/durdurulunca, görev tiklenince, silinince,
+         bitiş saati geçince ya da tekrar hakkı bitince
+         silinir. Silinen yalnızca uygulamadaki kopyadır. */
+      var SHARE_ATTACH_DB_NAME = "polis-mesai-paylasim-ekleri-v1";
+      var SHARE_ATTACH_STORE = "attachments";
+      var shareAttachCache = {};   /* dutyId -> [{id,name,type,size,addedAt,blob}] */
+      var shareAttachLoaded = false;
+      var shareAttachDbCache = null;
+      var shareAttachDbWaiters = null;
+      var shareAttachKeepSig = null;
+
+      function shareAttachDbOpen(cb) {
+        if (shareAttachDbCache) { cb(shareAttachDbCache); return; }
+        if (shareAttachDbWaiters) { shareAttachDbWaiters.push(cb); return; }
+        shareAttachDbWaiters = [cb];
+        function done(db) {
+          var waiters = shareAttachDbWaiters || [];
+          shareAttachDbWaiters = null;
+          if (db) shareAttachDbCache = db;
+          waiters.forEach(function (w) { w(db); });
+        }
+        if (!window.indexedDB) { done(null); return; }
+        var req;
+        try { req = window.indexedDB.open(SHARE_ATTACH_DB_NAME, 1); }
+        catch (e) { done(null); return; }
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(SHARE_ATTACH_STORE)) {
+            db.createObjectStore(SHARE_ATTACH_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { done(req.result); };
+        req.onerror = function () { done(null); };
+        req.onblocked = function () { done(null); };
+      }
+      function shareAttachLoadAll(cb) {
+        shareAttachDbOpen(function (db) {
+          if (!db) { cb(null); return; }
+          var tx;
+          try { tx = db.transaction(SHARE_ATTACH_STORE, "readonly"); }
+          catch (e) { cb(null); return; }
+          var req = tx.objectStore(SHARE_ATTACH_STORE).getAll();
+          req.onsuccess = function () {
+            var cache = {};
+            (req.result || []).forEach(function (r) {
+              if (r && typeof r.id === "string" && typeof r.name === "string" &&
+                  r.blob && typeof r.dutyId === "number" && r.dutyId > 0) {
+                var rec = {
+                  id: r.id, dutyId: r.dutyId, name: r.name, type: r.type || "",
+                  size: typeof r.size === "number" ? r.size : (r.blob.size || 0),
+                  addedAt: typeof r.addedAt === "number" ? r.addedAt : 0,
+                  blob: r.blob
+                };
+                (cache[rec.dutyId] = cache[rec.dutyId] || []).push(rec);
+              }
+            });
+            Object.keys(cache).forEach(function (k) {
+              cache[k].sort(function (a, b) {
+                return (a.addedAt - b.addedAt) || a.name.localeCompare(b.name, "tr-TR");
+              });
+            });
+            cb(cache);
+          };
+          req.onerror = function () { cb(null); };
+        });
+      }
+      function shareAttachEnsureLoaded(cb) {
+        if (shareAttachLoaded) { cb(); return; }
+        shareAttachLoadAll(function (cache) {
+          if (cache) shareAttachCache = cache;
+          shareAttachLoaded = true;
+          shareAttachKeepSig = null;
+          cb();
+        });
+      }
+      function shareAttachPut(record, cb) {
+        shareAttachDbOpen(function (db) {
+          if (!db) { cb(false); return; }
+          var tx;
+          try { tx = db.transaction(SHARE_ATTACH_STORE, "readwrite"); }
+          catch (e) { cb(false); return; }
+          tx.objectStore(SHARE_ATTACH_STORE).put(record);
+          tx.oncomplete = function () { cb(true); };
+          tx.onerror = function () { cb(false); };
+          tx.onabort = function () { cb(false); };
+        });
+      }
+      function shareAttachDeleteIds(ids, cb) {
+        if (!ids.length) { cb(true); return; }
+        shareAttachDbOpen(function (db) {
+          if (!db) { cb(false); return; }
+          var tx;
+          try { tx = db.transaction(SHARE_ATTACH_STORE, "readwrite"); }
+          catch (e) { cb(false); return; }
+          var store = tx.objectStore(SHARE_ATTACH_STORE);
+          ids.forEach(function (id) { store.delete(id); });
+          tx.oncomplete = function () { cb(true); };
+          tx.onerror = function () { cb(false); };
+          tx.onabort = function () { cb(false); };
+        });
+      }
+      function shareAttachReplaceAll(records, cb) {
+        shareAttachDbOpen(function (db) {
+          if (!db) { cb(false); return; }
+          var tx;
+          try { tx = db.transaction(SHARE_ATTACH_STORE, "readwrite"); }
+          catch (e) { cb(false); return; }
+          var store = tx.objectStore(SHARE_ATTACH_STORE);
+          store.clear();
+          records.forEach(function (r) { store.put(r); });
+          tx.oncomplete = function () { cb(true); };
+          tx.onerror = function () { cb(false); };
+          tx.onabort = function () { cb(false); };
+        });
+      }
+      function shareAttachNewId() {
+        return "a" + Date.now().toString(36) + "-" +
+          Math.random().toString(36).slice(2, 10);
+      }
+      function shareAttachFileOf(rec) {
+        try {
+          return new File([rec.blob], rec.name,
+            { type: rec.type || rec.blob.type || "" });
+        } catch (e) {
+          var blob = rec.blob;
+          try { blob.name = rec.name; } catch (e2) {}
+          return blob;
+        }
+      }
+      /* Eki saklanabilecek görevler: hatırlatması açık ve
+         geçerli (tiksiz, saati geçmemiş) görevler */
+      function shareAttachKeepSet() {
+        var keep = {};
+        state.duties.forEach(function (d) {
+          var e = remEntry(d.id, false);
+          if (e && e.on && remDutyValid(d)) keep[d.id] = true;
+        });
+        return keep;
+      }
+      function shareAttachPersistDutyIds() {
+        var keep = shareAttachKeepSet();
+        var duties = dutyShareState.combined
+          ? dutyShareState.duties
+          : (dutyShareState.duty ? [dutyShareState.duty] : []);
+        return duties.filter(function (d) { return keep[d.id]; })
+          .map(function (d) { return d.id; });
+      }
+      function shareAttachPersistActive() {
+        return shareAttachPersistDutyIds().length > 0;
+      }
+      function shareAttachPersistItem(item, dutyIds) {
+        item.hadStored = true;
+        item.storedIds = item.storedIds || [];
+        var addedAt = Date.now();
+        dutyIds.forEach(function (dutyId) {
+          var rec = {
+            id: shareAttachNewId(), dutyId: dutyId,
+            name: item.file.name, type: item.file.type || "",
+            size: item.file.size || 0, addedAt: addedAt, blob: item.file
+          };
+          (shareAttachCache[dutyId] = shareAttachCache[dutyId] || []).push(rec);
+          item.storedIds.push({ dutyId: dutyId, id: rec.id });
+          shareAttachPut(rec, function (ok) {
+            if (ok) return;
+            /* Saklanamadıysa ek bu paylaşımda bellekte kalır;
+               saklanan kopya varmış gibi gösterilmez */
+            var list = shareAttachCache[dutyId] || [];
+            shareAttachCache[dutyId] = list.filter(function (r) { return r.id !== rec.id; });
+            item.storedIds = (item.storedIds || []).filter(function (s) { return s.id !== rec.id; });
+            if (!item.storedIds.length) item.hadStored = false;
+            var msg = document.getElementById("dutyShareMsg");
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = "Ek telefonda saklanamadı; saklama alanı dolmuş olabilir. Ek bu paylaşımda yine gönderilebilir.";
+            }
+            renderDutyShareAttachments();
+            updateBackupInfo();
+          });
+        });
+        updateBackupInfo();
+      }
+      function shareAttachDeleteForDuty(dutyId) {
+        var list = shareAttachCache[dutyId] || [];
+        if (!list.length) return;
+        var ids = list.map(function (r) { return r.id; });
+        delete shareAttachCache[dutyId];
+        shareAttachDeleteIds(ids, function () {});
+        updateBackupInfo();
+      }
+      /* Saklanan eklerden hatırlatması sürmeyen ya da görevi
+         geçerli kalmayanları siler; açık penceredeki
+         önizlemeyi de buna göre günceller */
+      function shareAttachCleanup(force) {
+        if (!shareAttachLoaded) return;
+        var keep = shareAttachKeepSet();
+        var sig = Object.keys(keep).sort().join(",");
+        if (!force && sig === shareAttachKeepSig) return;
+        shareAttachKeepSig = sig;
+        var deleteIds = [];
+        Object.keys(shareAttachCache).forEach(function (k) {
+          if (!keep[k]) {
+            shareAttachCache[k].forEach(function (r) { deleteIds.push(r.id); });
+            delete shareAttachCache[k];
+          }
+        });
+        if (deleteIds.length) {
+          shareAttachDeleteIds(deleteIds, function () {});
+          updateBackupInfo();
+        }
+        var overlay = document.getElementById("dutyShareOverlay");
+        if (overlay && !overlay.hidden && dutyShareAttachments.length) {
+          var changed = false;
+          var revokeItems = [];
+          dutyShareAttachments = dutyShareAttachments.filter(function (item) {
+            if (!item.hadStored) return true;
+            var before = (item.storedIds || []).length;
+            item.storedIds = (item.storedIds || []).filter(function (s) {
+              return !!keep[s.dutyId];
+            });
+            if (item.storedIds.length !== before) changed = true;
+            if (!item.storedIds.length) {
+              changed = true;
+              if (item.url) revokeItems.push(item);
+              return false;
+            }
+            return true;
+          });
+          if (changed) {
+            renderDutyShareAttachments();
+            revokeItems.forEach(dutyShareReleaseUrl);
+          }
+        }
+      }
+      /* Saklanan ekleri açık paylaşım penceresine getirir;
+         birleşik mesajda görevlerin ekleri birlikte görünür
+         (aynı ek iki görevdeyse tek önizleme olur) */
+      function shareAttachLoadIntoDialog() {
+        var token = ++dutyShareState.attachToken;
+        clearDutyShareAttachments();
+        var duties = dutyShareState.combined
+          ? dutyShareState.duties
+          : (dutyShareState.duty ? [dutyShareState.duty] : []);
+        if (!duties.length) return;
+        shareAttachEnsureLoaded(function () {
+          if (token !== dutyShareState.attachToken) return;
+          var overlay = document.getElementById("dutyShareOverlay");
+          if (!overlay || overlay.hidden) return;
+          shareAttachCleanup();
+          var keep = shareAttachKeepSet();
+          var byKey = {};
+          var loaded = [];
+          duties.forEach(function (d) {
+            if (!keep[d.id]) return;
+            (shareAttachCache[d.id] || []).forEach(function (rec) {
+              var key = rec.name + "|" + rec.size + "|" + rec.addedAt;
+              if (byKey[key]) {
+                byKey[key].storedIds.push({ dutyId: d.id, id: rec.id });
+                return;
+              }
+              var file = shareAttachFileOf(rec);
+              var item = { file: file, url: dutyShareAttachUrl(file),
+                storedIds: [{ dutyId: d.id, id: rec.id }], hadStored: true };
+              byKey[key] = item;
+              loaded.push(item);
+            });
+          });
+          if (!loaded.length) return;
+          var present = {};
+          dutyShareAttachments.forEach(function (item) {
+            (item.storedIds || []).forEach(function (s) { present[s.id] = 1; });
+          });
+          var fresh = loaded.filter(function (item) {
+            return !item.storedIds.some(function (s) { return present[s.id]; });
+          });
+          dutyShareAttachments = fresh.concat(dutyShareAttachments);
+          renderDutyShareAttachments();
+        });
+      }
+      function shareAttachCount() {
+        var n = 0;
+        Object.keys(shareAttachCache).forEach(function (k) {
+          n += shareAttachCache[k].length;
+        });
+        return n;
+      }
+      /* Otomatik yedek imzası ve yedek durumu için ek özeti:
+         görev + ad + boyut; ek verisi imzaya da otomatik
+         yedeğe de girmez */
+      function shareAttachSig() {
+        var parts = [];
+        Object.keys(shareAttachCache).sort().forEach(function (k) {
+          shareAttachCache[k].forEach(function (r) {
+            parts.push(k + ":" + r.name + ":" + (r.size || 0));
+          });
+        });
+        return hashStr(parts.join(";")) + "-" + parts.length;
+      }
+      function shareAttachNamesMeta() {
+        var out = [];
+        Object.keys(shareAttachCache).sort().forEach(function (k) {
+          shareAttachCache[k].forEach(function (r) {
+            out.push({ dutyId: r.dutyId, name: r.name, size: r.size || 0 });
+          });
+        });
+        return out;
+      }
+      /* Yedek dosyası ekleri verisiyle içerir: her ek base64
+         data URL olarak durur (şarkılardaki desen) */
+      function shareAttachExportData(cb) {
+        shareAttachEnsureLoaded(function () {
+          shareAttachCleanup();
+          var records = [];
+          Object.keys(shareAttachCache).sort().forEach(function (k) {
+            shareAttachCache[k].forEach(function (r) { records.push(r); });
+          });
+          var out = [];
+          var idx = 0;
+          function next() {
+            if (idx >= records.length) { cb(out); return; }
+            var rec = records[idx++];
+            var reader = new FileReader();
+            reader.onload = function () {
+              out.push({
+                dutyId: rec.dutyId, name: rec.name,
+                type: rec.type || "", size: rec.size || 0,
+                addedAt: rec.addedAt || 0,
+                dataUrl: String(reader.result || "")
+              });
+              next();
+            };
+            reader.onerror = function () { next(); };
+            try { reader.readAsDataURL(rec.blob); }
+            catch (e) { next(); }
+          }
+          next();
+        });
+      }
+      function sanitizeShareAttachments(list) {
+        var out = [];
+        if (Object.prototype.toString.call(list) !== "[object Array]") return out;
+        list.slice(0, 200).forEach(function (entry) {
+          if (!entry || typeof entry.name !== "string" || !entry.name.trim()) return;
+          var dutyId = typeof entry.dutyId === "number" ? entry.dutyId
+            : (/^\d+$/.test(String(entry.dutyId || "")) ? Number(entry.dutyId) : 0);
+          if (!(dutyId > 0)) return;
+          if (!isSafeDataUrl(entry.dataUrl)) return;
+          if (entry.dataUrl.length > 36000000) return;
+          out.push({
+            dutyId: dutyId,
+            name: entry.name.trim().slice(0, 300),
+            type: typeof entry.type === "string" ? entry.type.slice(0, 100) : "",
+            size: typeof entry.size === "number" ? entry.size : 0,
+            addedAt: (typeof entry.addedAt === "number" && isFinite(entry.addedAt))
+              ? entry.addedAt : 0,
+            dataUrl: entry.dataUrl
+          });
+        });
+        return out;
+      }
+      /* Geri yüklenen ekler bu telefondakilerin yerine geçer;
+         yalnızca hatırlatması açık ve geçerli görevlerin
+         ekleri kalır, süresi geçmiş görevin eki elenir */
+      function shareAttachRestoreData(list, cb) {
+        var keep = shareAttachKeepSet();
+        var records = [];
+        var cache = {};
+        (list || []).forEach(function (entry, i) {
+          if (!keep[entry.dutyId]) return;
+          var blob = musicDataUrlToBlob(entry.dataUrl,
+            entry.type || "application/octet-stream");
+          if (!blob) return;
+          var rec = {
+            id: shareAttachNewId() + "-" + i, dutyId: entry.dutyId,
+            name: entry.name, type: entry.type || "",
+            size: blob.size, addedAt: entry.addedAt || (Date.now() + i),
+            blob: blob
+          };
+          records.push(rec);
+          (cache[rec.dutyId] = cache[rec.dutyId] || []).push(rec);
+        });
+        shareAttachReplaceAll(records, function (ok) {
+          if (ok) {
+            shareAttachCache = cache;
+            shareAttachLoaded = true;
+            shareAttachKeepSig = null;
+            shareAttachCleanup(true);
+          }
+          cb(ok, records.length);
+        });
       }
       /* Tek görevin mesaj bloğu (Görev/Tarih/Saat/Yer satırları);
          birleşik mesajda bloklar alt alta yazılır */
@@ -8305,8 +8824,8 @@
         dutyShareState.name = "";
         dutyShareState.swaps = [];
         setShareRemindSectionOpen(!!opts.remindOpen, false);
+        resetShareRemGroupForm();
         renderShareRemindSection();
-        clearDutyShareAttachments();
         var swapInput = document.getElementById("dutyShareSwap");
         if (swapInput) swapInput.value = "";
         var nameInput = document.getElementById("dutyShareName");
@@ -8318,6 +8837,9 @@
         refreshDutyShareText();
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
+        /* Saklanan ekler pencere görünür olduktan sonra
+           getirilir */
+        shareAttachLoadIntoDialog();
         var waBtn = document.getElementById("dutyShareWaBtn");
         if (waBtn) waBtn.focus({ preventScroll: true });
       }
@@ -8331,14 +8853,18 @@
         dutyShareState.combined = true;
         refreshDutyShareText();
         renderShareRemindSection();
+        shareAttachLoadIntoDialog();
       }
       function closeDutyShare() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (overlay) overlay.hidden = true;
-        /* Pencere kapanınca ekler silinir; saklanmaz */
+        var formOverlay = document.getElementById("shareRemindFormOverlay");
+        if (formOverlay) formOverlay.hidden = true;
+        /* Pencere kapanınca önizleme temizlenir; hatırlatma
+           sürüyorsa saklanan ekler telefonda kalır, pencere
+           yeniden açılınca geri gelir */
+        dutyShareState.attachToken++;
         clearDutyShareAttachments();
-        stopRemindTypewriter("remindShare", true);
-        stopRobotVoiceKey("remindShare");
         /* Hatırlatma ekranından açıldıysa o ekran altta durur;
            değilse saati gelmiş hatırlatma varsa şimdi çıkar */
         if (!dutyShareState.fromReminder) {
@@ -8475,8 +9001,23 @@
             var idx = Number(btn.getAttribute("data-attach-index"));
             if (idx >= 0 && idx < dutyShareAttachments.length) {
               var removed = dutyShareAttachments.splice(idx, 1)[0];
-              if (removed.url && window.URL && URL.revokeObjectURL) {
-                try { URL.revokeObjectURL(removed.url); } catch (e) {}
+              renderDutyShareAttachments();
+              dutyShareReleaseUrl(removed);
+              /* × ile kaldırılan ekin saklanan kopyası da silinir */
+              if (removed.storedIds && removed.storedIds.length) {
+                var delIds = [];
+                removed.storedIds.forEach(function (s) {
+                  delIds.push(s.id);
+                  var list = shareAttachCache[s.dutyId] || [];
+                  shareAttachCache[s.dutyId] = list.filter(function (r) {
+                    return r.id !== s.id;
+                  });
+                  if (!shareAttachCache[s.dutyId].length) {
+                    delete shareAttachCache[s.dutyId];
+                  }
+                });
+                shareAttachDeleteIds(delIds, function () {});
+                updateBackupInfo();
               }
               renderDutyShareAttachments();
             }
@@ -8493,12 +9034,13 @@
         /* Ek yoksa WhatsApp, mesajı hazır yazılmış şekilde açılır;
            grup seçilip gönder düğmesine basılır, mesaj
            kendiliğinden gitmez. Ek varsa telefonun paylaşım
-           penceresiyle mesaj + resim/dosyalar birlikte gönderilir;
-           gönderim tamamlanınca ekler silinir, iptal edilirse
-           ekler kalır. Telefon dosya paylaşımını desteklemiyorsa
-           mesaj wa.me ile gider, ekler silinmez; kullanıcı dosyayı
-           WhatsApp'ta ayrıca ekler, pencere kapanınca ekler
-           temizlenir. */
+           penceresiyle mesaj + resim/dosyalar birlikte gönderilir.
+           Gönderim tamamlanınca hatırlatma sürüyorsa ekler
+           saklanır (sonraki hatırlatmada yine gönderilir),
+           hatırlatma bittiyse ya da kapalıysa ekler silinir.
+           İptal edilirse ekler kalır. Telefon dosya paylaşımını
+           desteklemiyorsa mesaj wa.me ile gider; kullanıcı
+           dosyayı WhatsApp'ta ayrıca ekler. */
         document.getElementById("dutyShareWaBtn").addEventListener("click", function () {
           var text = document.getElementById("dutyShareText").value;
           var msg = document.getElementById("dutyShareMsg");
@@ -8529,12 +9071,26 @@
           dutyShareSending = true;
           navigator.share(data).then(function () {
             dutyShareSending = false;
-            clearDutyShareAttachments();
-            if (msg) {
-              msg.className = "msg ok";
-              msg.textContent = "Gönderildi, ekler silindi.";
-            }
+            var wasFromReminder = dutyShareState.fromReminder;
+            /* Önce hatırlatma ilerletilir: tekrar hakkı biterse
+               hatırlatma kapanır ve ekler silinir; sürüyorsa
+               saklanan ekler kalır */
             onReminderShareSent();
+            if (!wasFromReminder) {
+              if (shareAttachPersistActive()) {
+                if (msg) {
+                  msg.className = "msg ok";
+                  msg.textContent = "Gönderildi, ekler hatırlatma için saklandı.";
+                }
+                renderDutyShareAttachments();
+              } else {
+                clearDutyShareAttachments();
+                if (msg) {
+                  msg.className = "msg ok";
+                  msg.textContent = "Gönderildi, ekler silindi.";
+                }
+              }
+            }
           }, function (err) {
             dutyShareSending = false;
             if (msg) {
@@ -8589,11 +9145,10 @@
          girer. */
       var SHARE_REM_KEY = "mesai-hesabi-paylasim-hatirlatma-v1";
       var shareRemState = {
-        groups: [{ id: 1, name: "Görev Değişimi Grubu" }],
+        groups: [],
         byDuty: {},
-        nextGroupId: 2
+        nextGroupId: 1
       };
-      var remindTypeStates = {};
       var shareRemDueIds = [];
       var remindImagesReady = false;
 
@@ -8604,7 +9159,7 @@
       }
       function remDefaultEntry() {
         return { on: false, intervalH: 3, winStart: "08:00", winEnd: "22:00",
-          maxRepeat: 4, remaining: 4, nextAt: 0, groupIds: [1], groupIdx: 0 };
+          maxRepeat: 4, remaining: 4, nextAt: 0, groupIds: [], groupIdx: 0 };
       }
       function remValidTime(v) {
         if (typeof v !== "string") return false;
@@ -8622,15 +9177,11 @@
           raw.groups.slice(0, 30).forEach(function (g) {
             if (!g || typeof g.id !== "number" || !(g.id > 0) || seen[g.id]) return;
             var name = typeof g.name === "string" ? g.name.trim().replace(/\s+/g, " ").slice(0, 60) : "";
-            if (!name) return;
+            if (!name || name.toLocaleLowerCase("tr-TR") === "görev değişimi grubu") return;
             seen[g.id] = 1;
             out.groups.push({ id: g.id, name: name });
             if (g.id >= out.nextGroupId) out.nextGroupId = g.id + 1;
           });
-        }
-        if (!out.groups.length) {
-          out.groups = [{ id: 1, name: "Görev Değişimi Grubu" }];
-          out.nextGroupId = 2;
         }
         if (raw && raw.byDuty && typeof raw.byDuty === "object") {
           Object.keys(raw.byDuty).forEach(function (k) {
@@ -8652,7 +9203,6 @@
                 if (seen[gid] && groupIds.indexOf(gid) === -1) groupIds.push(gid);
               });
             }
-            if (!groupIds.length) groupIds = [out.groups[0].id];
             var groupIdx = (typeof e.groupIdx === "number" && isFinite(e.groupIdx))
               ? Math.max(0, Math.floor(e.groupIdx)) : 0;
             if (groupIdx >= groupIds.length) groupIdx = 0;
@@ -8685,7 +9235,7 @@
         var e = shareRemState.byDuty[key] || null;
         if (!e && create) {
           e = remDefaultEntry();
-          e.groupIds = [shareRemState.groups[0].id];
+          e.groupIds = [];
           shareRemState.byDuty[key] = e;
         }
         return e;
@@ -8711,6 +9261,8 @@
           if (e.on && e.remaining !== null && e.remaining <= 0) { e.on = false; changed = true; }
         });
         if (changed) saveShareReminders();
+        /* Hatırlatması duran görevin saklanan ekleri silinir */
+        shareAttachCleanup();
         return changed;
       }
       /* Saat aralığı: başlangıç bitişten küçükse gün içi aralık,
@@ -8768,10 +9320,6 @@
       function remIntervalText(e) {
         return e.intervalH + " saatte bir";
       }
-      function remStatusText(e) {
-        if (!e || !e.on) return "Kapalı";
-        return "Açık · " + remIntervalText(e) + " · sonraki " + remFmtWhenShort(e.nextAt);
-      }
       function remManageSub(e) {
         return remIntervalText(e) + " · sonraki " + remFmtWhenShort(e.nextAt) +
           (e.remaining !== null ? " · kalan tekrar " + e.remaining : " · sınırsız tekrar");
@@ -8828,6 +9376,18 @@
         e.groupIdx = 0;
         e.nextAt = remNextAtFrom(e, Date.now());
         saveShareReminders();
+        /* Hatırlatma sonradan açılırsa o an penceredeki ekler
+           saklanmaya başlar */
+        var overlay = document.getElementById("dutyShareOverlay");
+        if (overlay && !overlay.hidden && !dutyShareState.combined &&
+            dutyShareState.duty && String(dutyShareState.duty.id) === String(dutyId)) {
+          dutyShareAttachments.forEach(function (item) {
+            if (!item.storedIds || !item.storedIds.length) {
+              shareAttachPersistItem(item, [Number(dutyId)]);
+            }
+          });
+          renderDutyShareAttachments();
+        }
         renderShareRemindSection();
         render();
       }
@@ -8836,130 +9396,68 @@
         if (!e) return;
         e.on = false;
         saveShareReminders();
+        /* Hatırlatma kapanınca ekler silinir; penceredeki
+           önizleme de kalkar */
+        shareAttachDeleteForDuty(dutyId);
+        var overlay = document.getElementById("dutyShareOverlay");
+        if (overlay && !overlay.hidden && !dutyShareState.combined &&
+            dutyShareState.duty && String(dutyShareState.duty.id) === String(dutyId)) {
+          clearDutyShareAttachments();
+        }
         renderShareRemindSection();
         render();
       }
-      /* Amblem ve robot resimleri uygulamadaki mevcut
-         resimlerden alınır; yeniden çizilmez, küçültülür */
+      /* Başlıklardaki WhatsApp simgeleri */
       function setupRemindImages() {
         if (remindImagesReady) return;
         remindImagesReady = true;
-        var emblem = document.querySelector("img.emblem") ||
-          document.querySelector(".calinfo-logo");
-        var robot = document.querySelector(".plan-robot-img") ||
-          document.querySelector(".calinfo-robot");
-        ["shareRemindEmblem", "shareRemindDueEmblem", "shareRemManageEmblem"]
-          .forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el && emblem) el.src = emblem.src;
-          });
-        ["shareRemindRobot", "shareRemindDueRobot", "shareRemManageRobot"]
-          .forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el && robot) el.src = robot.src;
-          });
-        ["shareRemindHeadIcon", "shareRemindHeroIcon", "shareRemCatIcon"]
+        ["shareRemindFormIcon", "shareRemCatIcon"]
           .forEach(function (id) {
             var el = document.getElementById(id);
             if (el) el.innerHTML = waIconSvg(17);
           });
-        var slots = [
-          ["shareRemindVoiceSlot", "remindShare"],
-          ["shareRemindDueVoiceSlot", "remindDue"],
-          ["shareRemManageVoiceSlot", "remindManage"]
-        ];
-        slots.forEach(function (pair) {
-          var el = document.getElementById(pair[0]);
-          if (el) el.innerHTML = robotVoiceBtnHtml(pair[1],
-            "Açıklamayı sesli oku");
-        });
       }
-      function remindExplainEl(key) {
-        return document.getElementById(
-          key === "remindShare" ? "shareRemindExplainText" :
-          key === "remindDue" ? "shareRemindDueExplain" : "shareRemManageExplain");
-      }
-      /* Daktilo yazısı: bölüm/ekran açılınca harf harf açılır;
-         yazıya dokununca tamamı görünür. Hoparlöre basınca
-         sesli okuma aynı yazıyı 1,25 hızında okur, yazı sesle
-         aynı hızda ilerler (mevcut robot okuması altyapısı). */
-      function startRemindTypewriter(key, bodyEl) {
-        stopRemindTypewriter(key, true);
-        if (!bodyEl) return;
-        var full = bodyEl.getAttribute("data-full-text") || bodyEl.textContent;
-        bodyEl.setAttribute("data-full-text", full);
-        if (window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          bodyEl.textContent = full;
-          return;
-        }
-        var chars = Array.from(full);
-        var shown = 0;
-        var cursor = document.createElement("span");
-        cursor.className = "plan-type-cursor";
-        cursor.setAttribute("aria-hidden", "true");
-        cursor.textContent = "▌";
-        bodyEl.textContent = "";
-        bodyEl.appendChild(cursor);
-        var st = { timer: null };
-        remindTypeStates[key] = st;
-        function tick() {
-          if (remindTypeStates[key] !== st) return;
-          shown++;
-          bodyEl.textContent = chars.slice(0, shown).join("");
-          bodyEl.appendChild(cursor);
-          if (shown >= chars.length) {
-            stopRemindTypewriter(key, true);
-            return;
-          }
-          var ch = chars[shown - 1];
-          var wait = 58;
-          if (ch === "." || ch === "!" || ch === "?") wait = 360;
-          else if (ch === "," || ch === ";") wait = 160;
-          st.timer = setTimeout(tick, wait);
-        }
-        st.timer = setTimeout(tick, 120);
-      }
-      function stopRemindTypewriter(key, restore) {
-        var st = remindTypeStates[key];
-        if (!st) return;
-        delete remindTypeStates[key];
-        if (st.timer) clearTimeout(st.timer);
-        if (restore) {
-          var el = remindExplainEl(key);
-          if (el) {
-            var full = el.getAttribute("data-full-text");
-            if (full) el.textContent = full;
-          }
-        }
-      }
-      /* Paylaşım penceresindeki hatırlatma bölümü */
+      /* Hatırlatma ayar formu: mesaj kutusundaki dişliye
+         dokununca paylaşım penceresinin üstünde açılır;
+         kapanınca paylaşım penceresi kaldığı yerden sürer
+         (mesaj düzenlemesi korunur) */
       function setShareRemindSectionOpen(open) {
-        var head = document.getElementById("shareRemindHead");
-        var body = document.getElementById("shareRemindBody");
-        if (!head || !body) return;
-        head.setAttribute("aria-expanded", open ? "true" : "false");
-        body.hidden = !open;
+        var overlay = document.getElementById("shareRemindFormOverlay");
+        if (!overlay) return;
+        if (open && (dutyShareState.combined || !dutyShareState.duty)) return;
+        overlay.hidden = !open;
         if (open) {
           renderShareRemindSection();
-          startRemindTypewriter("remindShare", remindExplainEl("remindShare"));
+          var closeBtn = document.getElementById("shareRemindFormClose");
+          if (closeBtn) closeBtn.focus({ preventScroll: true });
         } else {
-          stopRemindTypewriter("remindShare", true);
-          stopRobotVoiceKey("remindShare");
+          var gear = document.getElementById("shareRemindGear");
+          var shareOverlay = document.getElementById("dutyShareOverlay");
+          if (gear && shareOverlay && !shareOverlay.hidden) {
+            gear.focus({ preventScroll: true });
+          }
         }
+      }
+      function resetShareRemGroupForm() {
+        var nameInput = document.getElementById("shareRemindGroupName");
+        if (nameInput) nameInput.value = "";
+        var msg = document.getElementById("shareRemindFormMsg");
+        if (msg) { msg.className = "msg"; msg.textContent = ""; }
       }
       function renderShareRemindSection() {
         setupRemindImages();
-        var box = document.getElementById("shareRemindBox");
-        if (!box) return;
+        var gear = document.getElementById("shareRemindGear");
         var d = dutyShareState.duty;
-        box.hidden = dutyShareState.combined || !d;
-        if (box.hidden) return;
+        var gearHidden = dutyShareState.combined || !d;
+        if (gear) gear.hidden = gearHidden;
+        if (gearHidden) return;
         var e = remEntry(d.id, false) || remDefaultEntry();
-        var status = document.getElementById("shareRemindStatus");
-        if (status) {
-          status.textContent = remStatusText(e);
-          status.classList.toggle("on", !!e.on);
+        var dot = document.getElementById("shareRemindGearDot");
+        if (dot) dot.hidden = !e.on;
+        if (gear) {
+          gear.setAttribute("aria-label", e.on
+            ? "Otomatik hatırlatma açık; ayarını aç"
+            : "Otomatik hatırlatma ayarını aç");
         }
         var onoff = document.getElementById("shareRemindOnOff");
         if (onoff) {
@@ -8984,12 +9482,17 @@
         if (winEnd && winEnd.value !== e.winEnd) winEnd.value = e.winEnd;
         var groupsBox = document.getElementById("shareRemindGroups");
         if (groupsBox) {
-          groupsBox.innerHTML = shareRemState.groups.map(function (g) {
-            return "<label class='remind-group-item'>" +
-              "<input type='checkbox' data-remind-group='" + g.id + "'" +
-              (e.groupIds.indexOf(g.id) !== -1 ? " checked" : "") + ">" +
-              "<span>" + esc(g.name) + "</span></label>";
-          }).join("");
+          groupsBox.innerHTML = shareRemState.groups.length
+            ? shareRemState.groups.map(function (g) {
+                return "<div class='remind-group-item'>" +
+                  "<label class='remind-group-check'>" +
+                  "<input type='checkbox' data-remind-group='" + g.id + "'" +
+                  (e.groupIds.indexOf(g.id) !== -1 ? " checked" : "") + ">" +
+                  "<span>" + esc(g.name) + "</span></label>" +
+                  "<button class='remind-group-del' type='button' data-remind-group-del='" + g.id +
+                  "' aria-label='" + esc(g.name) + " grubunu sil'>×</button></div>";
+              }).join("")
+            : "";
         }
         var next = document.getElementById("shareRemindNext");
         if (next) {
@@ -9004,7 +9507,7 @@
       function remDueBlocked() {
         if (!document.documentElement.classList.contains("standalone-app")) return true;
         var ids = ["dutyAlertOverlay", "calInfoOverlay", "dutyShareOverlay",
-          "templateSheet", "timePicker", "calSettingsOverlay"];
+          "shareRemindFormOverlay", "templateSheet", "timePicker", "calSettingsOverlay"];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && !el.hidden) return true;
@@ -9032,7 +9535,6 @@
         if (!overlay) return;
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
-        startRemindTypewriter("remindDue", remindExplainEl("remindDue"));
         var firstSend = overlay.querySelector(".remind-send-btn");
         if (firstSend) firstSend.focus({ preventScroll: true });
       }
@@ -9055,7 +9557,7 @@
             var d = x.duty, e = x.entry;
             var groups = remGroupsOf(e);
             var g = remCurrentGroup(e);
-            var label = groups.length > 1 && g ? "Gönder · " + g.name : "Gönder";
+            var label = (groups.length > 1 && g ? "Gönder · " + g.name : "Gönder");
             return "<div class='remind-card'><div class='remind-card-main'>" +
               "<div class='remind-card-title'>" + esc(remCardTitle(d)) + "</div>" +
               "<div class='remind-card-sub'>" + esc(remCardSub(d)) + "</div></div>" +
@@ -9074,8 +9576,6 @@
       function closeShareRemindDue() {
         var overlay = document.getElementById("shareRemindOverlay");
         if (overlay) overlay.hidden = true;
-        stopRemindTypewriter("remindDue", true);
-        stopRobotVoiceKey("remindDue");
         shareRemDueIds = [];
         if (!dutyAlertBlocked()) document.body.classList.remove("sheet-open");
       }
@@ -9095,6 +9595,8 @@
         shareRemDueIds.forEach(function (id) {
           var e = remEntry(id, false);
           if (e) e.on = false;
+          /* "Kabul eden oldu, durdur" ile durdurulunca ekler silinir */
+          shareAttachDeleteForDuty(id);
         });
         saveShareReminders();
         closeShareRemindDue();
@@ -9103,24 +9605,31 @@
       /* Paylaşım tamamlanınca: birden çok grup varsa sıradaki
          gruba geçilir; tüm gruplar bitince tekrar hakkı bir
          azalır, hak kaldıysa sonraki hatırlatma kurulur */
-      function onReminderShareSent() {
-        if (!dutyShareState.fromReminder) return;
-        var now = Date.now();
-        function advanceOne(dutyId, countRound) {
-          var e = remEntry(dutyId, false);
-          if (!e || !e.on) return;
-          var groups = remGroupsOf(e);
-          if (!countRound && groups.length > 1 &&
-              e.groupIdx < groups.length - 1) {
-            e.groupIdx++;
+      function remAdvanceAfterSend(dutyId, countRound) {
+        var e = remEntry(dutyId, false);
+        if (!e || !e.on) return;
+        var groups = remGroupsOf(e);
+        if (!countRound && groups.length > 1 &&
+            e.groupIdx < groups.length - 1) {
+          e.groupIdx++;
+          return;
+        }
+        e.groupIdx = 0;
+        if (e.remaining !== null) {
+          e.remaining--;
+          if (e.remaining <= 0) {
+            e.on = false;
+            /* Tekrar hakkı bitince ekler silinir */
+            shareAttachDeleteForDuty(dutyId);
             return;
           }
-          e.groupIdx = 0;
-          if (e.remaining !== null) {
-            e.remaining--;
-            if (e.remaining <= 0) { e.on = false; return; }
-          }
-          e.nextAt = remNextAtFrom(e, now);
+        }
+        e.nextAt = remNextAtFrom(e, Date.now());
+      }
+      function onReminderShareSent() {
+        if (!dutyShareState.fromReminder) return;
+        function advanceOne(dutyId, countRound) {
+          remAdvanceAfterSend(dutyId, countRound);
         }
         if (dutyShareState.combined) {
           dutyShareState.duties.forEach(function (d) { advanceOne(d.id, true); });
@@ -9140,17 +9649,17 @@
       function renderShareReminders() {
         setupRemindImages();
         var list = remActiveList();
-        var status = document.getElementById("shareRemCatStatus");
-        if (status) {
-          status.textContent = list.length
-            ? list.length + " aktif hatırlatma" : "Aktif hatırlatma yok";
-          status.classList.toggle("none", !list.length);
+        var badge = document.getElementById("shareRemCatBadge");
+        if (badge) {
+          badge.hidden = !list.length;
+          badge.textContent = list.length ? String(list.length) : "";
+          badge.setAttribute("aria-label",
+            list.length ? list.length + " aktif hatırlatma" : "");
         }
         var box = document.getElementById("shareRemList");
         if (!box) return;
         if (!list.length) {
-          box.innerHTML = "<div class='remind-empty'>Aktif hatırlatma yok. " +
-            "Bir görevin paylaşım penceresinden Otomatik hatırlatmayı açabilirsin.</div>";
+          box.innerHTML = "<div class='remind-empty'>Aktif hatırlatma yok.</div>";
           return;
         }
         box.innerHTML = list.map(function (x) {
@@ -9167,11 +9676,27 @@
         }).join("");
       }
       (function wireShareReminders() {
-        var head = document.getElementById("shareRemindHead");
-        if (head) {
-          head.addEventListener("click", function () {
-            setShareRemindSectionOpen(
-              head.getAttribute("aria-expanded") !== "true");
+        var gear = document.getElementById("shareRemindGear");
+        if (gear) {
+          gear.addEventListener("click", function () {
+            setShareRemindSectionOpen(true);
+          });
+        }
+        var formOverlay = document.getElementById("shareRemindFormOverlay");
+        var formClose = document.getElementById("shareRemindFormClose");
+        if (formClose) {
+          formClose.addEventListener("click", function () {
+            setShareRemindSectionOpen(false);
+          });
+        }
+        if (formOverlay) {
+          formOverlay.addEventListener("click", function (ev) {
+            if (ev.target === formOverlay) setShareRemindSectionOpen(false);
+          });
+          document.addEventListener("keydown", function (ev) {
+            if (ev.key === "Escape" && !formOverlay.hidden) {
+              setShareRemindSectionOpen(false);
+            }
           });
         }
         var onoff = document.getElementById("shareRemindOnOff");
@@ -9182,7 +9707,7 @@
             var e = remEntry(d.id, false);
             if (e && e.on) { remDisable(d.id); return; }
             if (!remDutyValid(d)) {
-              var msg = document.getElementById("dutyShareMsg");
+              var msg = document.getElementById("shareRemindFormMsg");
               if (msg) {
                 msg.className = "msg err";
                 msg.textContent = "Bu görevin saati geçtiği için hatırlatma açılamaz.";
@@ -9251,20 +9776,46 @@
             groupsBox.querySelectorAll("[data-remind-group]").forEach(function (cb) {
               if (cb.checked) ids.push(Number(cb.getAttribute("data-remind-group")));
             });
-            e.groupIds = ids.length ? ids : [shareRemState.groups[0].id];
+            e.groupIds = ids;
             e.groupIdx = 0;
             saveShareReminders();
             renderShareRemindSection();
           });
         }
+        if (groupsBox) {
+          groupsBox.addEventListener("click", function (ev) {
+            if (!ev.target.closest) return;
+            var del = ev.target.closest("[data-remind-group-del]");
+            if (!del) return;
+            var gid = Number(del.getAttribute("data-remind-group-del"));
+            shareRemState.groups = shareRemState.groups.filter(function (g) {
+              return g.id !== gid;
+            });
+            Object.keys(shareRemState.byDuty).forEach(function (k) {
+              var entry = shareRemState.byDuty[k];
+              entry.groupIds = entry.groupIds.filter(function (id) { return id !== gid; });
+              if (entry.groupIdx >= entry.groupIds.length) entry.groupIdx = 0;
+            });
+            saveShareReminders();
+            renderShareRemindSection();
+            render();
+          });
+        }
         var groupAddBtn = document.getElementById("shareRemindGroupAddBtn");
         var groupNameInput = document.getElementById("shareRemindGroupName");
+        function groupFormMsg(text, ok) {
+          var msg = document.getElementById("shareRemindFormMsg");
+          if (!msg) return;
+          msg.className = "msg " + (ok ? "ok" : "err");
+          msg.textContent = text;
+        }
         function addShareRemindGroup() {
           var d = dutyShareState.duty;
           if (!d || !groupNameInput) return;
           var name = groupNameInput.value.trim().replace(/\s+/g, " ");
-          if (!name) return;
+          if (!name) { groupFormMsg("Grup adını yaz.", false); return; }
           var key = name.toLocaleLowerCase("tr-TR");
+          var e = remEntry(d.id, true);
           var existing = null;
           shareRemState.groups.forEach(function (g) {
             if (g.name.toLocaleLowerCase("tr-TR") === key) existing = g;
@@ -9273,11 +9824,11 @@
             existing = { id: shareRemState.nextGroupId++, name: name };
             shareRemState.groups.push(existing);
           }
-          var e = remEntry(d.id, true);
           if (e.groupIds.indexOf(existing.id) === -1) e.groupIds.push(existing.id);
-          groupNameInput.value = "";
+          resetShareRemGroupForm();
           saveShareReminders();
           renderShareRemindSection();
+          render();
         }
         if (groupAddBtn) groupAddBtn.addEventListener("click", addShareRemindGroup);
         if (groupNameInput) {
@@ -9285,17 +9836,6 @@
             if (ev.key === "Enter") { ev.preventDefault(); addShareRemindGroup(); }
           });
         }
-        /* Açıklama yazısına dokununca daktilo tamamlanır */
-        [["remindShare", "shareRemindExplainText"],
-         ["remindDue", "shareRemindDueExplain"],
-         ["remindManage", "shareRemManageExplain"]].forEach(function (pair) {
-          var el = document.getElementById(pair[1]);
-          if (el) {
-            el.addEventListener("click", function () {
-              stopRemindTypewriter(pair[0], true);
-            });
-          }
-        });
         var dueOverlay = document.getElementById("shareRemindOverlay");
         if (dueOverlay) {
           dueOverlay.addEventListener("click", function (ev) {
@@ -14249,6 +14789,9 @@
            sorulmaz) */
         checkTodayCalInfo();
         checkOverdueDuties();
+        /* Süresi geçmiş görevin saklanan ekleri denetim
+           döngüsünde temizlenir */
+        shareAttachCleanup();
         /* Paylaşım hatırlatması en sonda: doğum günü penceresi
            ve süresi geçmiş görev uyarısı açıkken bekler */
         checkShareReminders();
@@ -16081,7 +16624,7 @@
           var remClock = (remE && remE.on && remDutyValid(d))
             ? "<button type='button' class='entered-remind' data-id='" + d.id +
               "' title='Hatırlatma ayarını aç' aria-label='" + esc(d.title) + " hatırlatma ayarını aç'>" +
-              remClockSvg(14) + "<span>" + remIntervalText(remE) +
+              remClockSvg(12) + "<span>" + remIntervalText(remE) +
               " · sonraki " + remFmtWhenShort(remE.nextAt) + "</span></button>"
             : "";
           var actions = "<td><div class='row-actions'>" +
@@ -17611,14 +18154,8 @@
             stopRobotVoiceKey("aiDetails");
           }
         }
-        if (bodyId === "shareRemBody") {
-          if (open) {
-            renderShareReminders();
-            startRemindTypewriter("remindManage", remindExplainEl("remindManage"));
-          } else {
-            stopRemindTypewriter("remindManage", true);
-            stopRobotVoiceKey("remindManage");
-          }
+        if (bodyId === "shareRemBody" && open) {
+          renderShareReminders();
         }
         if (bodyId === "monthlyBody" && open) {
           yearlyFxState.failedKey = "";
@@ -20366,15 +20903,6 @@
             return;
           }
           startRobotVoiceType(key, btn, aiBody);
-        } else if (key === "remindShare" || key === "remindDue" ||
-                   key === "remindManage") {
-          stopRemindTypewriter(key, true);
-          var remindBody = remindExplainEl(key);
-          if (!remindBody || !remindBody.textContent.trim()) {
-            robotVoiceToast("Okunacak açıklama yok.");
-            return;
-          }
-          startRobotVoiceType(key, btn, remindBody);
         } else if (key === "aiDetails") {
           var details = document.querySelector("#aiBody details.ai-details");
           if (!details) {
@@ -27134,6 +27662,13 @@
         loadState();
         loadCalMarks();
         loadShareReminders();
+        /* Saklanan paylaşım ekleri yüklenir; süresi geçmiş
+           görevin ekleri açılışta temizlenir */
+        shareAttachEnsureLoaded(function () {
+          shareAttachCleanup(true);
+          updateBackupInfo();
+          maybeAutoSnapshot(false);
+        });
         /* Sayfa her yenilendiğinde/açıldığında yalnızca bitiş
            tarih ve saati tamamlanmış görevler mavi tikli kalır.
            Bitişi gelmeden tiklenmiş görevlerin tiki düşer ve bu
