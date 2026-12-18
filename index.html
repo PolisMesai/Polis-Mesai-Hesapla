@@ -22,7 +22,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://polismesai.github.io/">
+        <meta property="og:url" content="https://polismesai.github.io/">
     <meta property="og:title" content="Polis Mesai Hesaplama" />
     <meta property="og:description" content="Aylık polis mesai ve ek mesai hesabı" />
     <meta property="og:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
@@ -30,11 +30,11 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="1080" />
-    <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Polis Mesai Hesaplama" />
     <meta name="twitter:description" content="Aylık polis mesai ve ek mesai hesabı" />
     <meta name="twitter:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
-    <meta name="theme-color" content="#0288d1" />
+        <meta name="theme-color" content="#0288d1" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -7708,13 +7708,15 @@
           "<path d='M5 5l14 14M19 5L5 19' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/></svg>";
       }
       /* Görev değişimi mesajı: adı, tarihi, günü, hafta içi/sonu
-         olduğu ve saatleri hazır yazılır. Son soru düğmelerden
-         seçilebilir; seçilmezse varsayılan soru yazılır. "Ekle"
-         ile yazılan görev adları sorunun altında "Değiştirmek
-         istediğim görevler:" satırına virgülle eklenir ("Yerime
-         gitmek isteyen var mı?" seçiliyken bu satır yazılmaz).
-         Ad soyad "Yazıya ekle" ile eklenirse mesajın sonuna ayrı
-         satır olur; ücret yazılmaz. */
+         olduğu ve saatleri hazır yazılır. Maçta Görev satırı sade
+         "Görev: Maç" olur, Gündüz/Gece etiketi yalnızca Saat
+         satırında bir kez yazılır, saha Saat'in altında "Yer:"
+         satırı olur. Son soru düğmelerden seçilebilir; seçilmezse
+         varsayılan soru yazılır. "Ekle" ile yazılan görev adları
+         sorunun altında "Değiştirmek istediği görevler:" satırına
+         virgülle eklenir ("Yerime gitmek isteyen var mı?"
+         seçiliyken bu satır yazılmaz). Ad soyad "Yazıya ekle" ile
+         eklenirse mesajın sonuna ayrı satır olur; ücret yazılmaz. */
       var DUTY_SHARE_NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
       var dutyShareState = { duty: null, question: null, name: "", swaps: [] };
       /* Paylaşıma eklenen resim/dosyalar: yalnızca bu paylaşım
@@ -7823,9 +7825,22 @@
           return dutyLongDateText(k) + " (" + (isWeekend(k) ? "Hafta sonu" : "Hafta içi") +
             (holidayName(k) ? " · Resmî tatil" : "") + ")";
         }
+        /* Maçta Görev satırı sade "Görev: Maç" olur: Gündüz/Gece
+           etiketi yalnızca Saat satırında bir kez yazılır, saha
+           bu satıra eklenmez (Saat'in altında "Yer:" satırı olur).
+           Başlığa elle yazılmış "(Gündüz Maçı)" / baştaki
+           "Gündüz Maçı" da ayıklanır ki etiket iki kez çıkmasın;
+           başlıktaki geri kalan yazı (örn. takım adları) kalır. */
+        function shareMatchTitle(title) {
+          var t = String(title || "")
+            .replace(/\(\s*(Gündüz|Gece)\s+Maçı\s*\)/gi, " ")
+            .replace(/^\s*(Gündüz|Gece)\s+Maçı(?=\s|$)\s*/i, "")
+            .replace(/\s+/g, " ").trim()
+            .replace(/^[-·:]\s*/, "").trim();
+          return t || "Maç";
+        }
         var lines = [
-          "Görev: " + dutyDisplayTitle(d.title, matchPeriodOf(d)) +
-            (dutySaha(d) ? " · " + dutySaha(d) : ""),
+          "Görev: " + (isMatchDuty(d.title) ? shareMatchTitle(d.title) : d.title),
           "Tarih: " + (dutyEndOffset(d) > 0
             ? dayText(d.date) + " - " + dayText(dutyEndKey(d))
             : dayText(d.date))
@@ -7847,10 +7862,13 @@
           if (typeof d.hours === "number") saat += " (" + fmt(d.hours) + " saat)";
           lines.push(saat);
         }
+        /* Saha doluysa Saat satırının altında ayrı "Yer:" satırı;
+           saha yoksa satır hiç çıkmaz */
+        if (dutySaha(d)) lines.push("Yer: " + dutySaha(d));
         lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
         if (swaps && swaps.length &&
             question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("Değiştirmek istediğim görevler: " + swaps.join(", "));
+          lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
         }
         if (name) lines.push("", name);
         return lines.join("\n");
@@ -7876,7 +7894,10 @@
       }
       function shareSwapLineIndex(lines) {
         for (var i = 0; i < lines.length; i++) {
-          if (lines[i].indexOf("Değiştirmek istediğim görevler:") === 0) return i;
+          /* Eski etiket elle yazılmışsa da kendi satırı sayılır,
+             güncellenirken yeni etikete çevrilir */
+          if (lines[i].indexOf("Değiştirmek istediği görevler:") === 0 ||
+              lines[i].indexOf("Değiştirmek istediğim görevler:") === 0) return i;
         }
         return -1;
       }
@@ -7900,7 +7921,7 @@
       function patchShareSwapLine(lines) {
         var desired = (dutyShareState.swaps.length &&
             dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Değiştirmek istediğim görevler: " + dutyShareState.swaps.join(", ")
+          ? "Değiştirmek istediği görevler: " + dutyShareState.swaps.join(", ")
           : null;
         var idx = shareSwapLineIndex(lines);
         if (!desired) {
