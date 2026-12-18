@@ -1,5 +1,5 @@
 // Polis Mesai Hesapla - service worker
-const CACHE = 'polis-mesai-v20261218-8';
+const CACHE = 'polis-mesai-v20261218-9';
 const CORE = [
   './',
   'index.html',
