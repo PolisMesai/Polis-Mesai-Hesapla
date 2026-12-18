@@ -2284,6 +2284,10 @@
         padding: 16px 16px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         box-shadow: 0 -10px 36px rgba(2, 71, 110, .3);
       }
+      .share-panel textarea:focus {
+        outline: 3px solid var(--primary); outline-offset: 1px;
+        border-color: var(--primary);
+      }
       .share-panel textarea {
         width: 100%; box-sizing: border-box;
         font: inherit; font-size: .95rem; line-height: 1.5;
@@ -4293,7 +4297,7 @@
         <div class="about-more" id="aboutMore" hidden>
           <ul>
             <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: seçimde ve görev adı yazarken açılan öneri penceresinde yalnızca seçili ayda kayıtlı görevler görünür, o ayda kayıtlı olmayan görev görünmez; elle yeni görev adı yazmak serbesttir, kaydedince o ayda kayıtlı olacağından önerilerde de görünür; hangi görev düğmesine dokunursan o görevin özeti açılır, hazır saatler bu aydaki en son kayıttan alınır ve kartın altında görünür. Bu ayda kayıtlı görev yoksa Yeni görev yaz veya sesle söyle. Kaydet'in hemen üst tarafındaki, sağa hizalı kırmızı X sayfayı kayıt yapılmadan kapatır. Görev başarıyla kaydedilince sesli “Görev Kaydedildi.” onayı verilir. Tarih veya saati değiştirmek istersen özetteki Düzenle düğmesine dokunup değişiklikten sonra Kaydet'e basarsın; değiştirmezsen Kaydet görevi hazır saatlerle ekler. Saati bilinmeyen özel görevde dokununca tarih ve saat adımı açılır. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen mikrofonu basılı tutup görevi kendi cümlenle söyleyebilirsin; gün, saatler ve görev adı cümleden çıkarılır, özet açılır; Kaydet'e basarsın ya da “kaydet” dersin. Bir alan eksikse kırmızı işaretlenir; tekrar söyleyebilir ya da alana dokunabilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
-            <li><strong>Maç görevleri sabittir:</strong> hafta içi 3 saat, hafta sonu 4,5 saat; maçın başlangıç saati girilir, bitiş saati sabit süre eklenerek kendiliğinden hesaplanır. Gündüz Maçı / Gece Maçı başlangıç saatinden önerilir, istenirse değiştirilir. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
+            <li><strong>Maç görevleri:</strong> kayıt aralığı her zaman 2 saattir; maçın başlangıç saati girilir, bitiş saati başlangıcın 2 saat sonrası kendiliğinden yazılır (örn. 14.00-16.00). Ek mesai ücreti hafta içi 3 saat, hafta sonu ve resmî tatilde 4,5 saat üzerinden hesaplanır. Gündüz Maçı / Gece Maçı başlangıç saatinden önerilir, istenirse değiştirilir. Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
             <li><strong>Yapay zekâ analizi</strong> aylarını ve görevlerini karşılaştırır; hangi görevin daha kazançlı olduğunu, kotayı nasıl tamamlayacağını ve fazla çalışma durumunu telefonda, sunucusuz anlatır.</li>
@@ -4493,7 +4497,7 @@
             <li>Toplam mesainin <strong>%25,00</strong>'i kadar saatin ücreti ödenir; ödenecek saat budur.</li>
             <li>Ek mesai hesabı göreve başlama dönemine göre yapılır. <strong>2011 Öncesi</strong> göreve başlayanlarda kalibrasyon yoksa net maaş <strong>166,1767</strong>'ye bölünerek saat ücreti bulunur. <strong>2011 Sonrası</strong> göreve başlayanlarda net maaştan brüt maaş geri çözülür (Sosyal Sigorta <strong>%7,50</strong>, İhtiyat Sandığı <strong>%4,00</strong> ve gelir vergisi tarifesiyle yaklaşık); brüt maaş <strong>160</strong>'a bölünüp ödenecek saatle çarpılır, ek mesaiden yalnızca gelir vergisi farkı düşülür. Kesintiler kişiye göre değiştiği için tutar, gerçek ödemeyle doğrulanana kadar tahminidir; tahminde vergi, girilmiş aylık maaşlardan biriken kümülatif matraha ve ek mesainin 3 ay sonraki ödeme ayındaki dilim konumuna göre hesaplanır. Kesin sonuç istenirse iki dönemde de <strong>Kalibrasyon Yap</strong> düğmesine basılır; düğme ekran kilidiyle korunur, panel kilit doğrulaması geçince açılır ve görev ayı seçilir; o görev ayının net maaşı ile o ay için bankaya sonradan yatan ek mesai girilir (para görev ayından 2-3 ay sonra yatar, paranın yattığı ay seçilmez); kişisel bölen çıkarılır ve o yılın hesabı o bölenle yapılır. Kalibrasyon dönem ve yıl başına ayrı saklanır; bir yılın kalibrasyonu başka yılı, bir dönemin kalibrasyonu diğer dönemi etkilemez. Kalibrasyon yılın herhangi bir ayında yapılabilir; ödeme hangi yıla aitse o yıl kalibre edilir. Panelde ödenecek saat ve bankaya yatan tutar girilince net maaş geriye doğru bulunur ve kesin etiketiyle gösterilir: <strong>2011 Öncesi</strong>'nde net maaş = yatan ek mesai × 166,1767 ÷ ödenecek saat; <strong>2011 Sonrası</strong>'nda bordro yapısıyla (ödenekler maaşın %21,00'i, brüt maaşın 1,21 katı; Sosyal Sigorta maaşın %8,25'i, İhtiyat Sandığı maaşın %4,60'ı; vergi kümülatif dilimlerle) sayısal olarak çözülür. <strong>Maaşı Bul</strong> bulunan maaşı maaş alanına yazar. Girilen net maaş saat ve tutardan bulunandan farklıysa uygulama kaydetmeden önce "Net Maaşınız budur:" uyarısını çıkarır; bulunan miktar kırmızı yazıyla görünür ve altında "Sizin yazdığınız kesintili maaş olabilir. (Bankaya yatan maaş + kesintiler = net maaşınızdır.) Bordrodaki net maaşınızı girin. Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz." açıklaması yazar. <strong>Maaşı bulunanla değiştir</strong>, <strong>Devam Et ve Kaydet</strong> ve <strong>Vazgeç</strong> seçenekleri çıkar; doğru maaşta uyarı çıkmaz. Dönemini maaş kutusunun altındaki <strong>2011 Öncesi</strong> / <strong>2011 Sonrası</strong> düğmelerinden seç; seçili dönem mavi görünür ve tüm kazançlar seçilen hesapla güncellenir.</li>
             <li>Görevler (maç hariç) hafta içi <strong>×1,1</strong>, hafta sonu ve resmî tatilde <strong>×1,5</strong> ile çarpılır.</li>
-            <li><strong>Maç görevleri sabittir, değişmez:</strong> hafta içi oynanan maçlar <strong>3 saat</strong>, hafta sonu oynanan maçlar <strong>4,5 saat</strong> olarak hesaplanır. Maç eklerken başlangıç saati girilir; bitiş saati sabit süre eklenerek kendiliğinden hesaplanır, maç ertesi güne sarkarsa bitiş tarihi ertesi gün olur. <strong>Gündüz Maçı</strong> / <strong>Gece Maçı</strong> başlangıç saatinden kendiliğinden önerilir (18.00 sonrası Gece), istenirse değiştirilir; bu seçim saati değiştirmez.</li>
+            <li><strong>Maç görevleri:</strong> kayıt aralığı her zaman <strong>2 saat</strong>tir; maç eklerken başlangıç saati girilir, bitiş saati başlangıcın 2 saat sonrası kendiliğinden yazılır (örn. 14.00-16.00), maç ertesi güne sarkarsa bitiş tarihi ertesi gün olur. Ek mesai ücreti hafta içi <strong>3 saat</strong>, hafta sonu ve resmî tatilde <strong>4,5 saat</strong> üzerinden hesaplanır. <strong>Gündüz Maçı</strong> / <strong>Gece Maçı</strong> başlangıç saatinden kendiliğinden önerilir (18.00 sonrası Gece), istenirse değiştirilir; bu seçim saati değiştirmez.</li>
             <li><strong>Seçim ve İhraç görevleri</strong> %25,00 kuralından bağımsızdır: saatleri mesai hesabına katılmaz, kotayı tüketmez; görev eklerken elle yazılan <strong>sabit ödemesi</strong> ekstra (+ ödeme) olarak gösterilir.</li>
             <li><strong>Denetleme, Huzur Operasyonu ve Alarm görevleri</strong> mesai olarak hesaplanmaz, ödenekleri yoktur; takvime kaydedilir ve görev listesinde görünür ama çalışılan saate, kazanca ve saat grafiklerine eklenmez.</li>
             <li><strong>24 saatten uzun görevler</strong> bitiş tarihi seçilerek tek kayıt girilir. Her günün saati, denk geldiği günün hafta içi, hafta sonu veya resmî tatil durumuna göre ayrı ayrı hesaplanır ve kendi ayına yazılır; ay sınırı aşılırsa her ayın kısmı o ayda görünür. Gece yarısını geçen görevde de her günün kısmı kendi gününün kuralıyla çarpılır.</li>
@@ -4854,7 +4858,7 @@
           <h2 id="dutyShareTitle">Görevi Paylaş</h2>
           <button class="sheet-close" id="dutyShareClose" type="button" aria-label="Kapat">×</button>
         </div>
-        <p class="hint">Mesaj hazır. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir; gönderince ekler uygulamadan silinir.</p>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir; gönderince ekler uygulamadan silinir.</p>
         <div class="share-attach-row">
           <button class="share-attach-btn" id="dutyShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
           <button class="share-attach-btn" id="dutyShareFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 12.5-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4L12.6 5a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a1.75 1.75 0 0 1-2.5-2.5l7.3-7.3"/></svg>Dosya Ekle</button>
@@ -4864,7 +4868,7 @@
         <div class="share-attach-list" id="dutyShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
         <p class="share-attach-total" id="dutyShareAttachTotal" role="status" hidden></p>
         <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
-        <textarea id="dutyShareText" rows="8" readonly aria-label="Paylaşılacak mesaj"></textarea>
+        <textarea id="dutyShareText" rows="8" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
         <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
           <button class="share-q-btn" id="dutyShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
           <button class="share-q-btn" id="dutyShareQYerime" type="button" data-question="Yerime gitmek isteyen var mı?" aria-pressed="false">Yerime gitmek isteyen var mı?</button>
@@ -6905,15 +6909,24 @@
         return "normal";
       }
       function isFixedPayDuty(d) { return !!d && dutyKind(d.title) === "fixed"; }
-      /* Maç saatleri sabittir: hafta içi 3, hafta sonu 4,5 saat */
-      function matchHours(s) { return isWeekend(s) ? 4.5 : 3; }
-      /* Maçta başlangıç saati girilir; bitiş, başlangıca sabit süre
-         eklenerek kendiliğinden çıkar. Maç gece yarısını geçerse
-         bitiş tarihi ertesi gün olur ve açıkça görünür. */
+      /* Maç ücreti: hafta içi 3 saat, hafta sonu ve resmî tatilde
+         4,5 saat üzerinden hesaplanır; karar maçın başlangıç
+         gününe göre verilir. Kayıt aralığı ise her zaman
+         2 saattir: başlangıç 14.00 ise bitiş 16.00 yazılır,
+         hafta içi/sonu fark etmez. */
+      function matchHours(s) {
+        return (isWeekend(s) || holidayName(s)) ? 4.5 : 3;
+      }
+      var MATCH_RECORD_HOURS = 2;
+      /* Maçta başlangıç saati girilir; bitiş, başlangıcın her
+         zaman 2 saat sonrası kendiliğinden yazılır. Maç gece
+         yarısını geçerse bitiş tarihi ertesi gün olur ve
+         açıkça görünür. Ücret saati (3 / 4,5) bu aralıktan
+         bağımsızdır. */
       function matchEndFromStart(date, start) {
         var startMin = timeToMinutes(start);
         if (!date || startMin === null) return null;
-        var total = startMin + Math.round(matchHours(date) * 60);
+        var total = startMin + MATCH_RECORD_HOURS * 60;
         var offset = Math.floor(total / 1440);
         var endMin = total - offset * 1440;
         return {
@@ -6937,7 +6950,7 @@
          Liman Gece 22.00–05.00 (7 sa), Maraş/Kapalı Maraş
          08.00–17.00 (9 sa), Pile Gündüz 08.00–17.00 (9 sa),
          Pile Gece/Akşam 17.00–07.30 (14,5 sa), Maç 19.00
-         başlangıç (hafta içi 3, hafta sonu 4,5 sa). Saati
+         başlangıç, bitiş 21.00 (kayıt aralığı 2 saat). Saati
          bilinmeyen özel görevde null döner; dokununca saat
          adımı açılır. */
       function knownDutyDefaultTimes(title, date) {
@@ -7283,12 +7296,16 @@
             : dayText(d.date))
         ];
         if (isMatchDuty(d.title)) {
+          /* Maçta kayıt aralığı (örn. 14.00 - 16.00) ve ücret
+             saati yazılır: hafta içi 3 saat, hafta sonu ve
+             resmî tatilde 4,5 saat */
           var periodLabel = matchPeriodLabel(matchPeriodOf(d));
           lines.push("Saat: " + (d.start
-            ? d.start + (d.end ? " – " + d.end : "") +
+            ? d.start.replace(":", ".") +
+              (d.end ? " - " + d.end.replace(":", ".") : "") +
               (periodLabel ? " (" + periodLabel + ")" : "")
             : (periodLabel || "Maç")) +
-            (typeof d.hours === "number" ? " · " + fmt(d.hours) + " saat" : ""));
+            " · " + fmt(matchHours(d.date)) + " saat");
         } else if (d.start) {
           var saat = "Saat: " + d.start;
           if (d.end) saat += " – " + d.end;
@@ -7303,13 +7320,98 @@
         if (name) lines.push("", name);
         return lines.join("\n");
       }
+      /* Mesaj metni dokununca klavyeyle düzenlenebilir. Soru
+         düğmeleri, değiştirilecek görevler ve ad ekleme yalnızca
+         kendi satırlarını günceller; kullanıcının elle yazdığı
+         diğer kısımlar korunur. Kopyala ve WhatsApp'ta Paylaş
+         metnin o anki (düzenlenmiş) hâlini aynen kullanır. */
+      var DUTY_SHARE_QUESTIONS = [
+        "Değiştirmek veya yerime gitmek isteyen var mı?",
+        "Değiştirmek isteyen var mı?",
+        "Yerime gitmek isteyen var mı?"
+      ];
+      function shareQuestionLineIndex(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          if (DUTY_SHARE_QUESTIONS.indexOf(lines[i].trim()) !== -1) return i;
+        }
+        for (var j = 0; j < lines.length; j++) {
+          if (lines[j].indexOf("isteyen var mı?") !== -1) return j;
+        }
+        return -1;
+      }
+      function shareSwapLineIndex(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].indexOf("Değiştirmek istediğim görevler:") === 0) return i;
+        }
+        return -1;
+      }
+      function patchShareQuestionLine(lines) {
+        var q = dutyShareState.question || DUTY_SHARE_QUESTIONS[0];
+        var idx = shareQuestionLineIndex(lines);
+        if (idx !== -1) { lines[idx] = q; return lines; }
+        var swapIdx = shareSwapLineIndex(lines);
+        if (swapIdx !== -1) { lines.splice(swapIdx, 0, q); return lines; }
+        if (dutyShareState.name) {
+          var nameIdx = lines.lastIndexOf(dutyShareState.name);
+          if (nameIdx !== -1) {
+            lines.splice(nameIdx, 0, q, "");
+            return lines;
+          }
+        }
+        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
+        lines.push(q);
+        return lines;
+      }
+      function patchShareSwapLine(lines) {
+        var desired = (dutyShareState.swaps.length &&
+            dutyShareState.question !== "Yerime gitmek isteyen var mı?")
+          ? "Değiştirmek istediğim görevler: " + dutyShareState.swaps.join(", ")
+          : null;
+        var idx = shareSwapLineIndex(lines);
+        if (!desired) {
+          if (idx !== -1) lines.splice(idx, 1);
+          return lines;
+        }
+        if (idx !== -1) { lines[idx] = desired; return lines; }
+        var qIdx = shareQuestionLineIndex(lines);
+        if (qIdx !== -1) { lines.splice(qIdx + 1, 0, desired); return lines; }
+        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
+        lines.push(desired);
+        return lines;
+      }
+      function patchShareNameLine(lines, prevName) {
+        var name = dutyShareState.name;
+        if (!name) return lines;
+        if (prevName && prevName !== name) {
+          var prevIdx = lines.lastIndexOf(prevName);
+          if (prevIdx !== -1) { lines[prevIdx] = name; return lines; }
+        }
+        if (lines.lastIndexOf(name) !== -1) return lines;
+        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
+        lines.push(name);
+        return lines;
+      }
       /* Önizlemeyi ve soru düğmelerinin seçili görünümünü günceller;
-         WhatsApp'ta Paylaş ve Kopyala bu güncel metni kullanır */
-      function refreshDutyShareText() {
+         WhatsApp'ta Paylaş ve Kopyala bu güncel metni kullanır.
+         changed verilmezse mesaj baştan yazılır (pencere açılışı);
+         "question" / "swaps" / "name" yalnızca o satırı değiştirir */
+      function refreshDutyShareText(changed, prevName) {
         var text = document.getElementById("dutyShareText");
         if (!text || !dutyShareState.duty) return;
-        text.value = dutyShareMessage(dutyShareState.duty,
-          dutyShareState.question, dutyShareState.name, dutyShareState.swaps);
+        if (!changed) {
+          text.value = dutyShareMessage(dutyShareState.duty,
+            dutyShareState.question, dutyShareState.name, dutyShareState.swaps);
+        } else {
+          var lines = text.value.split("\n");
+          if (changed === "question") {
+            lines = patchShareSwapLine(patchShareQuestionLine(lines));
+          } else if (changed === "swaps") {
+            lines = patchShareSwapLine(lines);
+          } else if (changed === "name") {
+            lines = patchShareNameLine(lines, prevName);
+          }
+          text.value = lines.join("\n");
+        }
         ["dutyShareQDegistir", "dutyShareQYerime"].forEach(function (id) {
           var btn = document.getElementById(id);
           if (!btn) return;
@@ -7380,7 +7482,7 @@
           btn.addEventListener("click", function () {
             var q = btn.getAttribute("data-question");
             dutyShareState.question = dutyShareState.question === q ? null : q;
-            refreshDutyShareText();
+            refreshDutyShareText("question");
           });
         });
         /* Değiştirmek istediği görevler: ad yazılıp "Ekle"ye
@@ -7411,7 +7513,7 @@
           dutyShareState.swaps.push(swapName);
           var okMsg = document.getElementById("dutyShareMsg");
           if (okMsg) { okMsg.className = "msg"; okMsg.textContent = ""; }
-          refreshDutyShareText();
+          refreshDutyShareText("swaps");
           if (swapInput) swapInput.focus();
         }
         if (swapAddBtn) swapAddBtn.addEventListener("click", addDutyShareSwap);
@@ -7429,7 +7531,7 @@
               dutyShareState.swaps.splice(idx, 1);
               var rmMsg = document.getElementById("dutyShareMsg");
               if (rmMsg) { rmMsg.className = "msg"; rmMsg.textContent = ""; }
-              refreshDutyShareText();
+              refreshDutyShareText("swaps");
             }
           });
         }
@@ -7451,9 +7553,10 @@
             if (nameInput) nameInput.focus();
             return;
           }
+          var prevShareName = dutyShareState.name;
           dutyShareState.name = name;
           try { localStorage.setItem(DUTY_SHARE_NAME_KEY, name); } catch (e) {}
-          refreshDutyShareText();
+          refreshDutyShareText("name", prevShareName);
           if (msg) {
             msg.className = "msg ok";
             msg.textContent = "Adınız soyadınız yazıya eklendi.";
@@ -7649,10 +7752,21 @@
          tamamı başlangıç gününün kuralıyla hesaplanır. Maç sabittir. */
       function dutySegmentsRaw(d) {
         if (!d || d.hours === null || d.hours === undefined || !(d.hours > 0)) return [];
-        /* Saati girilmiş maç, ertesi güne sarkarsa gün gün bölünür
-           (çarpan yine 1); saati olmayan eski maç tek gün sayılır. */
-        if (isMatchDuty(d.title) && !(d.start && d.end)) {
-          return [{ date: d.date, raw: d.hours, mult: 1, computed: d.hours }];
+        /* Maç: ham saat kayıt aralığıdır (yeni kayıtta her zaman
+           2 saat; eski kaydın aralığı aynen korunur), sonuç
+           saati ücret saatidir (hafta içi 3, hafta sonu ve
+           resmî tatilde 4,5). Ücretin tamamı başlangıç gününe
+           ve ayına yazılır; maç ertesi güne sarksa da bölünmez.
+           Saati olmayan eski maçta ham saat ücret saatidir. */
+        if (isMatchDuty(d.title)) {
+          var feeHours = matchHours(d.date);
+          var rawHours = feeHours;
+          var mStart = timeToMinutes(d.start), mEnd = timeToMinutes(d.end);
+          if (mStart !== null && mEnd !== null) {
+            var durMin = dutyEndOffset(d) * 1440 + mEnd - mStart;
+            if (durMin > 0) rawHours = durMin / 60;
+          }
+          return [{ date: d.date, raw: rawHours, mult: 1, computed: feeHours }];
         }
         var startMin = timeToMinutes(d.start), endMin = timeToMinutes(d.end);
         if (startMin === null || endMin === null || !d.date) {
@@ -7696,6 +7810,11 @@
          gün parçalarından, bitişi henüz girilmemiş görevde
          başlangıç–bitiş tarihi aralığından anlaşılır. */
       function dutyCoversDate(d, dateKey) {
+        /* Kayıt aralığı ertesi güne sarkan görev (örn. 23.00-01.00
+           maçı) iki günde de görünür */
+        if (d && d.date && d.start && d.end) {
+          return d.date <= dateKey && dateKey <= dutyEndKey(d);
+        }
         var segs = dutySegments(d);
         if (segs.length) {
           return segs.some(function (seg) { return seg.date === dateKey; });
@@ -12540,7 +12659,7 @@
         if (dutyKind(d.title) !== "normal") return { day: 0, night: 0 };
         if (isMatchDuty(d.title) && matchPeriodOf(d) && !(d.start && d.end)) {
           if (ymKey && d.date.slice(0, 7) !== ymKey) return { day: 0, night: 0 };
-          var mh = (d.hours === null || d.hours === undefined) ? matchHours(d.date) : d.hours;
+          var mh = matchHours(d.date);
           return matchPeriodOf(d) === "gunduz" ? { day: mh, night: 0 } : { day: 0, night: mh };
         }
         var startMin = timeToMinutes(d.start), endMin = timeToMinutes(d.end);
@@ -12552,7 +12671,10 @@
         var endAbs = (baseDay + dutyEndOffset(d)) * 1440 + endMin;
         if (endAbs <= startAbs) endAbs += 1440;
         var durationMin = endAbs - startAbs;
-        var scale = durationMin > 0 ? d.hours / (durationMin / 60) : 1;
+        /* Maçta grafik, kayıt aralığına ücret saatini (3 / 4,5)
+           dağıtır; diğer görevlerde kayıtlı saat aralıktır */
+        var effHours = isMatchDuty(d.title) ? matchHours(d.date) : d.hours;
+        var scale = durationMin > 0 ? effHours / (durationMin / 60) : 1;
         var day = 0, night = 0;
         for (var dayIdx = baseDay; dayIdx * 1440 < endAbs; dayIdx++) {
           var segStart = Math.max(startAbs, dayIdx * 1440);
@@ -13450,7 +13572,7 @@
             (duty.end ? " - " + duty.end.replace(":", ".") : "") +
             (endOffsetLabel(offset) ? " (" + endOffsetLabel(offset) + ")" : "")
           : (matchPeriodLabel(matchPeriodOf(duty)) ||
-             (isMatchDuty(duty.title) ? "Sabit saat" : ""));
+             (isMatchDuty(duty.title) ? "Saat girilmedi" : ""));
         body.innerHTML = "<div class='calinfo-item'><div class='calinfo-name'>" +
           esc(dutyDisplayTitle(duty.title, matchPeriodOf(duty))) + "</div>" +
           "<div class='hint'>" + esc(dutyLongRangeText(duty)) + " · " + kind +
@@ -14061,12 +14183,12 @@
         }
 
         /* Her görev için hafta içi ve hafta sonu/resmî tatil seçenekleri.
-           Maç sabittir: hafta içi 3, hafta sonu 4,5 saat. */
+           Maç ücreti: hafta içi 3, hafta sonu ve resmî tatilde 4,5 saat. */
         var variants = [];
         profiles.slice(0, 6).forEach(function (p) {
           if (p.isMatch) {
             variants.push({ title: p.title, isMatch: true, when: "hafta içi", per: 3, cap: avail.weekday });
-            variants.push({ title: p.title, isMatch: true, when: "hafta sonu", per: 4.5, cap: avail.weekend });
+            variants.push({ title: p.title, isMatch: true, when: "hafta sonu/resmî tatil", per: 4.5, cap: avail.high });
           } else {
             variants.push({ title: p.title, isMatch: false, when: "hafta içi", per: p.raw * 1.1, cap: avail.weekday });
             variants.push({ title: p.title, isMatch: false, when: "hafta sonu/resmî tatil", per: p.raw * 1.5, cap: avail.high });
@@ -14222,7 +14344,9 @@
           var portion = dutyMonthPortion(d, ymKeyOf(ym));
           var pending = isPendingDuty(d);
           var subHtml = "";
-          if (d.hours !== null && Math.abs(portion.raw - d.hours) > 0.001) {
+          if (d.hours !== null && Math.abs(portion.raw - d.hours) > 0.001 &&
+              (d.date.slice(0, 7) !== ymKeyOf(ym) ||
+               dutyEndKey(d).slice(0, 7) !== ymKeyOf(ym))) {
             subHtml += "<span class='entered-sub'>Bu aya düşen kısmı gösteriliyor; görevin tamamı " + fmt(d.hours) + " sa</span>";
           }
           /* "Bitiş bekleniyor" yalnızca görev adının altında, bir kez
@@ -14238,7 +14362,7 @@
           var dt = parseDateStr(d.date);
           var timeLabel = d.start
             ? d.start.replace(":", ".") + (d.end ? " - " + d.end.replace(":", ".") : "")
-            : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Sabit saat" : "—"));
+            : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Saat girilmedi" : "—"));
           /* Çok günlü görevde iki günün adı da yazılır (örn.
              Paz - Pzt) ve her günün hafta içi/sonu bilgisi ayrı
              satırda görünür; resmî tatil rozeti günlerden biri
@@ -14893,7 +15017,7 @@
         var diff = (offset * 1440 + endMin - startMin) / 60;
         return diff > 0 ? diff : null;
       }
-      /* Çalıştığın Saat: maçta sabit saat, diğer görevlerde başlangıç–bitiş farkı;
+      /* Çalıştığın Saat: maçta ücret saati (3 / 4,5), diğer görevlerde başlangıç–bitiş farkı;
          bitiş yoksa henüz hesaplanamaz (null) */
       function hoursFromForm(date, title, start, end, endDate) {
         if (date && isMatchDuty(title)) return matchHours(date);
@@ -14924,8 +15048,10 @@
       /* Form her değiştiğinde görevin kaç saat olduğu kendiliğinden
          hesaplanır; saat alanı elle yazılamaz (readonly):
          - Maçta başlangıç saati girilir; bitiş saati ve tarihi,
-           sabit süre (hafta içi 3, hafta sonu 4,5 saat) eklenerek
-           kendiliğinden hesaplanır, elle değiştirilemez.
+           başlangıcın 2 saat sonrası olarak kendiliğinden
+           yazılır, elle değiştirilemez. Ücret hafta içi 3,
+           hafta sonu ve resmî tatilde 4,5 saat üzerinden
+           hesaplanır.
          - Diğer görevlerde saat, başlangıç–bitiş aralığıdır; bitiş
            henüz girilmediyse alan boş kalır, bitiş sonra eklenince dolar.
          - Bitişsiz saatle kaydedilmiş eski görevde kayıtlı saat
@@ -14949,9 +15075,9 @@
           if (nt.indexOf("gunduz") !== -1) formMatchPeriod = "gunduz";
           else if (nt.indexOf("gece") !== -1) formMatchPeriod = "gece";
         }
-        /* Maçta bitiş kendiliğinden çıkar: başlangıç + sabit süre.
-           Başlangıç yoksa bitiş boş durur; tarih ya da başlangıç
-           değişince (hafta içi/sonu süresi de değişebilir) yenilenir. */
+        /* Maçta bitiş kendiliğinden çıkar: başlangıcın her zaman
+           2 saat sonrası. Başlangıç yoksa bitiş boş durur; tarih
+           ya da başlangıç değişince yenilenir. */
         if (isMatch) {
           var me = matchEndFromStart(date, start);
           if (me) {
@@ -14990,7 +15116,7 @@
            kez tekrarlanmışsa o saatle özet açılır; tekrar yoksa
            tarih/saat adımında başlangıç kullanıcı tarafından
            seçilir. Geri ile tarih/saat adımına dönülebilir. Bitiş
-           saati/tarihi sabit süreyle kendiliğinden hesaplanır ve
+           saati/tarihi başlangıcın 2 saat sonrası olarak kendiliğinden yazılır ve
            elle değiştirilemez. Gündüz Maçı / Gece Maçı seçimi
            1. adımda da özet adımında da görünür. */
         document.getElementById("dutyFormWrap").classList.toggle("match-mode", isMatch);
@@ -15000,7 +15126,7 @@
         if (endLabel) endLabel.textContent = isMatch
           ? "Bitiş Saati (kendiliğinden)" : "Bitiş Saati";
         endEl.setAttribute("aria-label", isMatch
-          ? "Bitiş Saati, maçın sabit süresiyle kendiliğinden hesaplanır"
+          ? "Bitiş Saati, başlangıcın 2 saat sonrası kendiliğinden yazılır"
           : "Bitiş Saati, saat ve dakikayı yaz");
         if (isMatch) endEl.removeAttribute("aria-haspopup");
         else endEl.setAttribute("aria-haspopup", "dialog");
@@ -15011,7 +15137,7 @@
         if (laterBtnEl) laterBtnEl.hidden = isMatch;
         var barSub = document.getElementById("endDateBarSub");
         if (barSub) barSub.textContent = isMatch
-          ? "Maç süresi sabit: hafta içi 3, hafta sonu 4,5 saat. Bitiş kendiliğinden çıkar."
+          ? "Maç kaydı 2 saattir: bitiş, başlangıcın 2 saat sonrası kendiliğinden yazılır. Ücret hafta içi 3, hafta sonu ve resmî tatilde 4,5 saat üzerinden hesaplanır."
           : "Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.";
         var matchNote = document.getElementById("matchNote");
         matchNote.hidden = !isMatch;
@@ -16163,7 +16289,7 @@
         if (!title) { missing("dutyTitle", "Görevin adını yaz ya da açılır listeden önceden gittiğin bir görevi seç."); return false; }
         if (!date) { missing("dutyDate", "Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir."); return false; }
         if (isMatch && !start) {
-          missing("dutyStart", "Maçın başlangıç saatini yaz. Bitiş saati sabit süreyle kendiliğinden hesaplanır.");
+          missing("dutyStart", "Maçın başlangıç saatini yaz. Bitiş saati başlangıcın 2 saat sonrası kendiliğinden yazılır.");
           return false;
         }
         /* Gündüz/Gece seçilmemişse başlangıç saatinden önerilir */
@@ -16232,8 +16358,9 @@
           return false;
         }
         /* Maçta da başlangıç–bitiş saatleri saklanır; bitiş,
-           başlangıca sabit süre eklenerek kendiliğinden çıkar
+           başlangıcın 2 saat sonrası olarak kendiliğinden çıkar
            (ertesi güne sarkarsa bitiş tarihi de saklanır).
+           Saklanan saat ücret saatidir (3 / 4,5).
            Aynı gün bitişte bitiş tarihi boş saklanır. */
         if (isMatch) {
           var meSave = matchEndFromStart(date, start);
@@ -16795,10 +16922,12 @@
         var r = resolvedTapTimes(p, date);
         if (isMatchDuty(p.title)) {
           if (r && r.start) {
-            return r.start.replace(":", ".") + " başlangıç · " +
-              "sabit saat · hafta içi 3, hafta sonu 4,5 sa";
+            var meSub = matchEndFromStart(date, r.start);
+            return r.start.replace(":", ".") + " - " +
+              (meSub ? meSub.end.replace(":", ".") : "") +
+              " · ücret hafta içi 3, hafta sonu 4,5 sa";
           }
-          return "başlangıcı sen seç · hafta içi 3, hafta sonu 4,5 sa";
+          return "başlangıcı sen seç · kayıt 2 saat, ücret hafta içi 3, hafta sonu 4,5 sa";
         }
         var parts = [];
         if (r && r.start && r.end) {
@@ -17150,7 +17279,7 @@
           /* Seçim kartında başlangıç ve Gündüz/Gece bu aydaki
              en son Maç kaydından gelir; diğer yollarda aynı
              başlangıç saati en az iki kez tekrarlanmışsa o saat
-             dolar. Bitiş sabit süreyle kendiliğinden hesaplanır
+             dolar. Bitiş başlangıcın 2 saat sonrası olarak kendiliğinden yazılır
              (refreshHoursField) */
           var matchStart = monthScoped
             ? (p && p.lastRecord ? p.lastRecord.start : "")
@@ -17372,9 +17501,13 @@
                 (c.offset === 1 ? " (ertesi gün)" : c.offset > 1 ? " (+" + c.offset + " gün)" : "") +
                 " — kendiliğinden"
               : "Başlangıç saati girilince kendiliğinden hesaplanır");
-            html += row("Süre", "Sabit " + (v.date ? fmt(matchHours(v.date)) : "3 / 4,5") +
-              " saat (" + (v.date && isWeekend(v.date) ? "hafta sonu" : "hafta içi") +
-              "), çarpan uygulanmaz");
+            html += row("Süre", "Kayıt aralığı 2 saat" +
+              (v.start && v.end
+                ? " (" + v.start.replace(":", ".") + " - " +
+                  v.end.replace(":", ".") + ")"
+                : "") +
+              " · Ücret: " + (v.date ? fmt(matchHours(v.date)) : "3 / 4,5") +
+              " saat (" + (v.date ? dayTypeLabel(v.date) : "hafta içi / hafta sonu") + ")");
           } else if (v.end) {
             html += row("Bitiş", dutyLongDateText(v.endDate || v.date) +
               " · " + v.end.replace(":", ".") +
@@ -17415,7 +17548,7 @@
         }
         if (totalSub) {
           totalSub.textContent = c.hours !== null
-            ? (c.isMatch ? "Maç saati sabittir, çarpan uygulanmaz."
+            ? (c.isMatch ? "Maç kaydı 2 saat; toplam, ücret saatidir (hafta içi 3, hafta sonu ve resmî tatilde 4,5 saat)."
               : c.kind !== "normal" ? "Bu görev mesai hesabına katılmaz."
               : "Saat, başlangıç–bitiş aralığından hesaplandı.")
             : (wizardEndLater || voiceEndLaterSpoken)
@@ -17486,7 +17619,7 @@
          kendiliğinden çıkar, ayrıca sorulmaz. Bitişsiz kayıt
          yalnızca "bitişi sonra yazacağım" denirse ya da
          "Bitiş sonra girilecek" düğmesine dokunulursa olur.
-         Maçta bitiş sabit süreden çıkar. Kural hem Kaydet
+         Maçta bitiş başlangıcın 2 saat sonrasıdır. Kural hem Kaydet
          düğmesinde hem sesli "kaydet"te geçerlidir */
       var WIZARD_FIELD_LABELS = {
         title: "görev adı",
@@ -17552,7 +17685,7 @@
           }
           if (c.isMatch && !v.start) {
             wizardGoStep(2);
-            wizardShowMsg("Maçın başlangıç saatini yaz. Bitiş saati sabit süreyle kendiliğinden hesaplanır.");
+            wizardShowMsg("Maçın başlangıç saatini yaz. Bitiş saati başlangıcın 2 saat sonrası kendiliğinden yazılır.");
             openTimePicker(document.getElementById("dutyStart"));
             return false;
           }
@@ -20305,7 +20438,7 @@
         var isMatch = isMatchDuty(titleEl.value);
         var endAutoFilled = false;
         if (isMatch) {
-          /* Maçta söylenen başlangıçtır; bitiş sabit süreyle
+          /* Maçta söylenen başlangıçtır; bitiş başlangıcın 2 saat sonrası olarak
              kendiliğinden hesaplanır. Gündüz/Gece söylenmediyse
              başlangıç saatinden önerilir. */
           if (parsed.start) {
@@ -23048,15 +23181,15 @@
         var bestDuty = byEfficiency[0] || null;
         /* Oran her gün türü için kendi değeriyle yazılır; hafta içi ve
            hafta sonu karışık görevlerde tek ortalama oran (örn. 1,3)
-           yazılmaz, akıl karıştırabilir. Maç çarpansızdır. */
+           yazılmaz, akıl karıştırabilir. Maç ücreti 3 / 4,5 saattir. */
         function dutyRatePhrase(p) {
           return p.isMatch
-            ? "çarpansız, sabit saatle sayılıyor"
+            ? "kayıt aralığı 2 saat, ücreti hafta içi 3, hafta sonu ve resmî tatilde 4,5 saatle sayılıyor"
             : "hafta içi çalıştığın her 1 saat 1,1 saat, hafta sonu ve " +
               "resmî tatilde her 1 saat 1,5 saat sayılıyor";
         }
         function dutyRateShort(p) {
-          return p.isMatch ? "çarpansız, sabit saat"
+          return p.isMatch ? "hafta içi 3, hafta sonu/resmî tatil 4,5 saat"
             : "hafta içi ×1,1, hafta sonu/resmî tatil ×1,5";
         }
 
@@ -23707,7 +23840,7 @@
           aiAdvice.push("Saat başına en verimli görevin " + bestDuty.title +
             " (" + dutyRateShort(bestDuty) + "); " +
             (bestDuty.isMatch
-              ? "hafta sonu maçı sabit 4,5 saat olduğu için hafta içi " +
+              ? "hafta sonu ve resmî tatil maçı 4,5 saat üzerinden hesaplandığı için hafta içi " +
                 "maçtan (3 saat) daha çok kazandırır."
               : "seçme şansın olduğunda bu görevi hafta sonuna denk " +
                 "getirmek kazancı artırır."));
