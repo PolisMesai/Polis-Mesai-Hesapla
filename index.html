@@ -2432,10 +2432,10 @@
       .share-swap-tag button:focus-visible { outline: 3px solid #128c7e; outline-offset: 1px; }
       /* Resim/Dosya ekleme: düğmeler mesaj kutusunun üstünde,
          seçilen ekler düğmelerin altında önizleme olarak durur.
-         Hatırlatma açıkken ekler hatırlatma bitene kadar
-         telefonda saklanır; kapalıyken yalnızca o paylaşım
-         için bellekte tutulur, gönderilince ya da pencere
-         kapanınca silinir. */
+         Hatırlatma açıkken eklenen ekler görevin saati
+         geçene kadar telefonda saklanır; kapalıyken
+         eklenenler yalnızca o paylaşım için bellekte
+         tutulur, gönderilince silinir. */
       .share-attach-row { display: flex; gap: 8px; margin: 4px 0 10px; }
       .share-attach-btn {
         flex: 1 1 0; min-width: 0; font: inherit; font-size: .95rem; font-weight: 700;
@@ -2483,6 +2483,69 @@
       .share-official-note {
         font-size: .8rem; line-height: 1.45; color: #54656f;
         margin: 0 0 10px;
+      }
+      /* Resimden takım okuma: okuma durumu eklerin altında,
+         maç seçim kartları balonun üstünde, "Resimden okundu"
+         bilgisi balonun altında durur (WhatsApp teması) */
+      .share-team-status {
+        font-size: .88rem; font-weight: 700; color: #075e54;
+        margin: 0 0 10px;
+      }
+      .share-team-status[hidden] { display: none !important; }
+      .share-team-pick { margin: 0 0 10px; }
+      .share-team-pick[hidden] { display: none !important; }
+      .share-team-pick-title {
+        font-weight: 800; font-size: .95rem; color: #111b21; margin-bottom: 8px;
+      }
+      .share-team-card {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        font: inherit; font-size: .95rem; line-height: 1.35; text-align: left;
+        min-height: 3rem; padding: 10px 12px; margin-bottom: 8px;
+        color: #111b21; background: #ffffff;
+        border: 1.5px solid #d1d7db; border-radius: 12px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .share-team-card.selected {
+        border-color: #25d366; background: #e7f8ee;
+        box-shadow: 0 0 0 1px #25d366 inset;
+      }
+      .share-team-card .stc-mark {
+        flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 999px;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 1rem; color: #ffffff;
+        border: 2px solid #aebac1; background: transparent;
+      }
+      .share-team-card.selected .stc-mark {
+        background: #25d366; border-color: #1faa55;
+      }
+      .share-team-card .stc-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .share-team-card:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .share-team-info { margin-top: 10px; }
+      .share-team-info[hidden] { display: none !important; }
+      .share-team-info-row {
+        display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
+      }
+      .share-team-info-text {
+        flex: 1 1 auto; min-width: 0; font-size: .92rem; line-height: 1.4;
+        color: #54656f; overflow-wrap: anywhere;
+      }
+      .share-team-info-text strong { color: #111b21; }
+      .share-team-remove {
+        flex: 0 0 auto; font: inherit; font-weight: 800; font-size: .88rem;
+        min-height: 2.4rem; padding: 4px 16px; border-radius: 999px;
+        color: #111b21; background: #ffffff;
+        border: 1.5px solid #aebac1; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .share-team-remove:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) {
+        .share-team-status { color: #00a884; }
+        .share-team-pick-title { color: #e9edef; }
+        .share-team-card { background: #1f2c34; color: #e9edef; border-color: #374045; }
+        .share-team-card.selected { background: #0b3d2e; }
+        .share-team-info-text { color: #8696a0; }
+        .share-team-info-text strong { color: #e9edef; }
+        .share-team-remove { background: #1f2c34; color: #e9edef; border-color: #374045; }
       }
 
       /* Otomatik paylaşım hatırlatıcısı: balonun üstünde sağa
@@ -3186,6 +3249,66 @@
         -webkit-tap-highlight-color: transparent;
       }
       .new-duty-btn:active { background: #a5d6a7; }
+      /* Resimden Oku: Yeni görev yaz düğmesinin altında,
+         görev belgesi resmini okuyup formu doldurur */
+      .ocr-read-btn {
+        width: 100%; margin-top: 10px; font: inherit; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 2px solid #128c7e; background: #ffffff; color: #075e54;
+        border-radius: 14px; padding: 12px; min-height: 3.6rem;
+        font-weight: 900; font-size: 1.02rem;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ocr-read-btn:active { background: #e7f8ee; }
+      .ocr-read-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .ocr-status {
+        margin-top: 10px; font-size: .92rem; font-weight: 700;
+        line-height: 1.45; color: #075e54;
+      }
+      .ocr-status[hidden] { display: none !important; }
+      .ocr-status.err { color: #c62828; }
+      .ocr-name-box { margin-top: 12px; }
+      .ocr-name-box[hidden] { display: none !important; }
+      .ocr-name-row { display: flex; gap: 8px; }
+      .ocr-name-row input {
+        flex: 1 1 auto; min-width: 0; box-sizing: border-box;
+        font-size: .95rem; min-height: 3rem; border-radius: 12px; padding: 10px 12px;
+      }
+      .ocr-name-row .btn { flex: 0 0 auto; min-height: 3rem; white-space: nowrap; }
+      .ocr-pick { margin-top: 12px; }
+      .ocr-pick[hidden] { display: none !important; }
+      .ocr-pick-title { font-weight: 800; font-size: .95rem; margin-bottom: 8px; }
+      .ocr-pick-card {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        font: inherit; font-size: .95rem; line-height: 1.35; text-align: left;
+        min-height: 3rem; padding: 10px 12px; margin-bottom: 8px;
+        color: var(--ink); background: var(--card, #ffffff);
+        border: 1.5px solid #128c7e; border-radius: 12px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ocr-pick-card:active { background: #e7f8ee; }
+      .ocr-pick-card:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      .ocr-pick-card .opc-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .ocr-change-name {
+        font: inherit; font-size: .85rem; font-weight: 700;
+        color: #075e54; background: transparent; border: 0;
+        padding: 6px 2px; cursor: pointer; text-decoration: underline;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .ocr-change-name[hidden] { display: none !important; }
+      .duty-team-note {
+        display: flex; align-items: center; gap: 10px; margin-top: 10px;
+        font-size: .92rem; line-height: 1.4;
+      }
+      .duty-team-note[hidden] { display: none !important; }
+      .duty-team-note span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+      .duty-team-note button {
+        flex: 0 0 auto; font: inherit; font-weight: 800; font-size: .85rem;
+        min-height: 2.3rem; padding: 4px 14px; border-radius: 999px;
+        color: #111b21; background: #ffffff;
+        border: 1.5px solid #aebac1; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
       .quick-date-row, .end-offset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
       .end-offset-row[hidden], .end-later-btn[hidden] { display: none !important; }
       .quick-date-row .chip, .end-offset-row .chip { flex: 1 1 auto; text-align: center; }
@@ -5251,7 +5374,7 @@
           <h2 id="dutyShareTitle">Görevi Paylaş</h2>
           <button class="sheet-close" id="dutyShareClose" type="button" aria-label="Kapat">×</button>
         </div>
-        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Hatırlatma açıkken ekler, hatırlatma bitene kadar bu telefonda saklanır; hatırlatma kapanınca, görev tiklenince, silinince ya da saati geçince ekler silinir. Hatırlatma kapalıyken ekler gönderince silinir.</p>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Ekler görevin saati geçene kadar bu telefonda saklanır; saati geçince silinir. Hatırlatma kapalıyken eklenen ekler yalnızca o gönderimde kalır. Maç görevinde resim eklersen takım isimleri resimden okunup mesaja eklenir.</p>
         <div class="share-attach-row">
           <button class="share-attach-btn" id="dutyShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
           <button class="share-attach-btn" id="dutyShareFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 12.5-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4L12.6 5a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a1.75 1.75 0 0 1-2.5-2.5l7.3-7.3"/></svg>Dosya Ekle</button>
@@ -5260,7 +5383,9 @@
         <input id="dutyShareFileInput" type="file" multiple hidden aria-label="Dosya seç">
         <div class="share-attach-list" id="dutyShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
         <p class="share-attach-total" id="dutyShareAttachTotal" role="status" hidden></p>
+        <p class="share-team-status" id="dutyShareTeamStatus" role="status" hidden></p>
         <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
+        <div class="share-team-pick" id="dutyShareTeamPick" hidden></div>
         <div class="share-text-wrap">
           <div class="share-bubble">
             <div class="remind-bubble-row" id="shareRemindBubbleRow">
@@ -5270,6 +5395,7 @@
             <textarea id="dutyShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
           </div>
         </div>
+        <div class="share-team-info" id="dutyShareTeamInfo" hidden></div>
         <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
           <button class="share-q-btn" id="dutyShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
           <button class="share-q-btn" id="dutyShareQYerime" type="button" data-question="Yerime gitmek isteyen var mı?" aria-pressed="false">Yerime gitmek isteyen var mı?</button>
@@ -5367,6 +5493,21 @@
             <!-- Açık yeşil Yeni görev yaz düğmesi listenin üstünde,
                  kaydırma gerekmeden her zaman görünür -->
             <button class="new-duty-btn" id="newDutyBtn" type="button">+ Yeni görev yaz</button>
+            <button class="ocr-read-btn" id="dutyOcrBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resimden Oku</button>
+            <input id="dutyOcrInput" type="file" accept="image/*" hidden aria-label="Görev belgesi resmi seç">
+            <p class="ocr-status" id="dutyOcrStatus" role="status" hidden></p>
+            <div class="ocr-name-box" id="dutyOcrNameBox" hidden>
+              <label for="dutyOcrName">Adın belgede nasıl yazıyor?</label>
+              <div class="ocr-name-row">
+                <input type="text" id="dutyOcrName" placeholder="Adınızı soyadınızı yazın" autocomplete="name" maxlength="60">
+                <button class="btn" id="dutyOcrNameBtn" type="button">Adı Kaydet ve Ara</button>
+              </div>
+            </div>
+            <div class="ocr-pick" id="dutyOcrPick" hidden>
+              <div class="ocr-pick-title">Hangi görev? Dokunarak seç.</div>
+              <div id="dutyOcrPickList"></div>
+              <button class="ocr-change-name" id="dutyOcrChangeNameBtn" type="button" hidden>Adı değiştir</button>
+            </div>
             <div id="newDutyWrap" hidden>
               <label for="dutyTitle">Görevin Adı</label>
               <div class="title-wrap">
@@ -5397,6 +5538,10 @@
                 <p class="wizard-hint">Aynı kelime birden çok sahada geçerse uygulama kendiliğinden yazmaz; doğru sahayı sen seçersin.</p>
               </div>
               <p class="wizard-hint saha-hint" id="sahaHint">Yazdıkça ya da söyledikçe saha adının ilk, orta veya son kelimesinden eşleşen sahalar çıkar. Saha boş da bırakılabilir.</p>
+              <div class="duty-team-note" id="dutyTeamNote" hidden>
+                <span>Takımlar: <strong id="dutyTeamNoteText"></strong></span>
+                <button type="button" id="dutyTeamRemoveBtn">Kaldır</button>
+              </div>
             </div>
           </div>
 
@@ -5730,6 +5875,8 @@
               place: typeof d.place === "string" ? d.place : "",
               /* Maç sahası; eski kayıtlarda yoktur, boş kalır */
               saha: typeof d.saha === "string" ? d.saha : "",
+              /* Resimden okunan takımlar; eski kayıtlarda yoktur, boş kalır */
+              takimlar: typeof d.takimlar === "string" ? d.takimlar.slice(0, 120) : "",
               /* Seçim/İhraç sabit ödemesi (elle girilir); eski
                  kayıtlarda yoktur, girilmemiş sayılır */
               fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0) ? d.fixedPay : null
@@ -6806,7 +6953,7 @@
             !musicSongs.length) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
           "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig() +
-          "#" + shareAttachSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig();
         var snaps = loadSnapshots();
         if (snaps.length && snaps[0].sig === sig) return;
         if (!force && snaps.length) {
@@ -6818,6 +6965,7 @@
           duties: deepCopy(state.duties), notes: deepCopy(state.notes), nextId: state.nextId,
           calMarks: deepCopy(calMarks),
           shareReminders: deepCopy(shareRemState),
+          shareTeams: deepCopy(shareTeamState),
           /* Otomatik yedekte şarkı adları durur, ses verisi
              girmez: yedek şişmez, hangi şarkıların olduğu
              yine de kayıtlı kalır */
@@ -6886,6 +7034,7 @@
               askRestore(
                 { duties: s.duties, notes: s.notes, nextId: s.nextId,
                   calMarks: s.calMarks, shareReminders: s.shareReminders,
+                  shareTeams: s.shareTeams,
                   /* Otomatik yedekte ses verisi yoktur; şarkılar
                      bu geri yüklemeden etkilenmez, aynen kalır */
                   musicNamesOnly: s.musicNames || [],
@@ -6946,6 +7095,8 @@
           calMarks: deepCopy(calMarks),
           /* Paylaşım hatırlatmaları da yedeğe girer */
           shareReminders: deepCopy(shareRemState),
+          /* Resimden okunan takım seçimleri de yedeğe girer */
+          shareTeams: deepCopy(shareTeamState),
           /* Ay ay net maaşlar ve Gizle durumu da yedeğe girer:
              telefon değişince kazanç hesabı kaybolmasın */
           salaries: deepCopy(salaryState.salaries),
@@ -6994,7 +7145,7 @@
         var meta = loadBackupMeta();
         meta.lastExportAt = new Date().toISOString();
         meta.exportSig = dataSignature(state.duties, state.notes) + "#" + musicSig() +
-          "#" + shareAttachSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig();
         meta.snoozeUntil = 0;
         saveBackupMeta();
         updateBackupInfo();
@@ -7101,6 +7252,7 @@
             matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
             place: typeof d.place === "string" ? d.place.trim().slice(0, 200) : "",
             saha: typeof d.saha === "string" ? d.saha.trim().slice(0, 200) : "",
+            takimlar: typeof d.takimlar === "string" ? d.takimlar.trim().slice(0, 120) : "",
             fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) &&
               d.fixedPay >= 0 && d.fixedPay <= 100000000) ? d.fixedPay : null
           });
@@ -7199,6 +7351,8 @@
              da geri yüklenir; eski yedeklerde ve otomatik
              yedeklerde ek verisi yoktur, bu telefondaki ekler
              geri yükleme sonrası temizlikten geçer */
+          hasShareTeams: Object.prototype.hasOwnProperty.call(raw, "shareTeams"),
+          shareTeams: sanitizeShareTeams(raw.shareTeams),
           hasShareAttachments: Object.prototype.hasOwnProperty.call(raw, "shareAttachments"),
           shareAttachments: sanitizeShareAttachments(raw.shareAttachments),
           shareAttachNamesOnly: Object.prototype.toString.call(raw.shareAttachNamesOnly) ===
@@ -7279,6 +7433,10 @@
         if (pendingRestore.hasShareReminders) {
           shareRemState = pendingRestore.shareReminders;
           saveShareReminders();
+        }
+        if (pendingRestore.hasShareTeams) {
+          shareTeamState = pendingRestore.shareTeams;
+          saveShareTeams();
         }
         var restoreMusic = pendingRestore.hasMusic ? pendingRestore.music : null;
         var restoreAttach = pendingRestore.hasShareAttachments
@@ -8202,6 +8360,1065 @@
         return "<svg width='" + size + "' height='" + size + "' viewBox='0 0 24 24' fill='none' aria-hidden='true'>" +
           "<path d='M5 5l14 14M19 5L5 19' stroke='currentColor' stroke-width='2.6' stroke-linecap='round'/></svg>";
       }
+      /* ---------- Resimden okuma (OCR) ----------
+         Görev belgesi resminden takım isimleri ve görev
+         bölümleri telefonda okunur (Tesseract.js, Türkçe).
+         Motor ilk kullanımda CDN'den tembel yüklenir;
+         service worker motor dosyalarını çalışma zamanı
+         önbelleğine alır, sonraki okumalar internetsiz
+         çalışır. Okuma yalnızca kullanıcı resim ekleyince
+         olur; resim telefondan çıkmaz. */
+      var OCR_TESSERACT_SRC = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      var OCR_WORKER_PATH = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js";
+      var OCR_CORE_PATH = "https://cdn.jsdelivr.net/npm/tesseract.js-core@5";
+      var OCR_LANG_PATH = "https://tessdata.projectnaptha.com/4.0.0";
+      /* Önceden çekilenler: işçi + SIMD LSTM çekirdeği + Türkçe
+         veri (toplam yaklaşık 15 MB, bir kez). SIMD olmayan
+         telefonda düz LSTM çekirdeği ilk okumada alınır ve o
+         da önbelleğe girer */
+      var OCR_PREFETCH = [
+        OCR_WORKER_PATH,
+        OCR_CORE_PATH + "/tesseract-core-simd-lstm.wasm.js",
+        OCR_CORE_PATH + "/tesseract-core-simd-lstm.wasm",
+        OCR_LANG_PATH + "/tur.traineddata.gz"
+      ];
+      var ocrWorkerPromise = null;
+      var ocrProgressCb = null;
+      /* Motor dosyaları sayfadan da çekilir ki service worker
+         önbelleğine girsin; okuma işçisi aynı dosyaları
+         önbellekten alır, internetsiz okuma çalışır */
+      function ocrPrefetchAssets() {
+        if (!window.fetch) return;
+        OCR_PREFETCH.forEach(function (u) {
+          try {
+            fetch(u, { credentials: "omit" })
+              .then(function (r) { return r.arrayBuffer(); })
+              .catch(function () {});
+          } catch (e) {}
+        });
+      }
+      function ocrLoadScript() {
+        return new Promise(function (resolve, reject) {
+          if (window.Tesseract) { resolve(window.Tesseract); return; }
+          var s = document.createElement("script");
+          s.src = OCR_TESSERACT_SRC;
+          s.onload = function () {
+            if (window.Tesseract) resolve(window.Tesseract);
+            else reject(new Error("tesseract yok"));
+          };
+          s.onerror = function () { reject(new Error("tesseract yüklenemedi")); };
+          document.head.appendChild(s);
+        });
+      }
+      function ocrGetWorker() {
+        if (ocrWorkerPromise) return ocrWorkerPromise;
+        ocrPrefetchAssets();
+        ocrWorkerPromise = ocrLoadScript().then(function (T) {
+          return T.createWorker("tur", 1, {
+            workerPath: OCR_WORKER_PATH,
+            corePath: OCR_CORE_PATH,
+            langPath: OCR_LANG_PATH,
+            logger: function (m) {
+              if (ocrProgressCb && m && typeof m.progress === "number") {
+                try { ocrProgressCb(m.progress); } catch (e) {}
+              }
+            }
+          });
+        }).catch(function (err) {
+          ocrWorkerPromise = null;
+          throw err;
+        });
+        return ocrWorkerPromise;
+      }
+      /* Resim okumadan önce büyütülür, gri tona çevrilir ve
+         kontrastı hafif artırılır: basılı listelerde okuma
+         isabeti artar. Hazırlanamazsa resmin kendisi okunur */
+      function ocrPrepareImage(file) {
+        return new Promise(function (resolve) {
+          var url = null;
+          try { url = URL.createObjectURL(file); } catch (e) {}
+          if (!url) { resolve(file); return; }
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth || img.width;
+              var h = img.naturalHeight || img.height;
+              if (!w || !h) throw new Error("boyut yok");
+              var targetW = w;
+              if (w < 1800) targetW = Math.min(2600, w * 2);
+              if (w > 3000) targetW = 3000;
+              var scale = targetW / w;
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(w * scale);
+              canvas.height = Math.round(h * scale);
+              var ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              var data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              var px = data.data;
+              for (var i = 0; i < px.length; i += 4) {
+                var g = px[i] * 0.299 + px[i + 1] * 0.587 + px[i + 2] * 0.114;
+                g = (g - 128) * 1.18 + 128;
+                if (g < 0) g = 0;
+                if (g > 255) g = 255;
+                px[i] = px[i + 1] = px[i + 2] = g;
+              }
+              ctx.putImageData(data, 0, 0);
+              try { URL.revokeObjectURL(url); } catch (e2) {}
+              resolve(canvas);
+            } catch (e) {
+              try { URL.revokeObjectURL(url); } catch (e3) {}
+              resolve(file);
+            }
+          };
+          img.onerror = function () {
+            try { URL.revokeObjectURL(url); } catch (e) {}
+            resolve(file);
+          };
+          img.src = url;
+        });
+      }
+      function ocrReadImage(file, onProgress) {
+        ocrProgressCb = onProgress || null;
+        return ocrGetWorker().then(function (worker) {
+          return ocrPrepareImage(file).then(function (img) {
+            return worker.recognize(img);
+          });
+        }).then(function (res) {
+          ocrProgressCb = null;
+          return res && res.data && typeof res.data.text === "string"
+            ? res.data.text : "";
+        }).catch(function (err) {
+          ocrProgressCb = null;
+          throw err;
+        });
+      }
+
+      /* ---------- Belge bölümleri ----------
+         Desteklenen düzenler:
+         a) Maç belgesi: "5- AKDOĞAN - MORMENEKŞE (AKDOĞAN
+            SAHASI) SAAT: 14.00 1.LİG" başlığı + numaralı
+            personel listesi.
+         b) Tedbir belgesi: "17 KASIM 2026 SALI LİMAN
+            GÜVENLİK TEDBİRİ" başlığı + "08:00-16:00
+            SAATLERİ ARASI:3" vardiyaları + personel listesi.
+         c) Tarih başlığı + saat aralığı + numaralı isim
+            listesi içeren her belge aynı yolla bölümlenir. */
+      var OCR_MONTHS = { ocak: 1, subat: 2, mart: 3, nisan: 4, mayis: 5,
+        haziran: 6, temmuz: 7, agustos: 8, eylul: 9, ekim: 10, kasim: 11,
+        aralik: 12 };
+      function ocrTitleCaseWord(w) {
+        if (!w) return w;
+        var lower = w.toLocaleLowerCase("tr-TR");
+        return lower.charAt(0).toLocaleUpperCase("tr-TR") + lower.slice(1);
+      }
+      function ocrTitleCase(str) {
+        return String(str || "").split(/\s+/).filter(Boolean).map(function (w) {
+          if (/^\d/.test(w)) return w;
+          return w.split("-").map(ocrTitleCaseWord).join("-");
+        }).join(" ");
+      }
+      function ocrTimeNorm(h, m) {
+        h = +h; m = +m;
+        if (isNaN(h) || isNaN(m) || h > 23 || m > 59) return "";
+        return pad(h) + ":" + pad(m);
+      }
+      function ocrFindTimes(line) {
+        var out = [];
+        var re = /(\d{1,2})\s*[.:]\s*(\d{2})/g, m;
+        while ((m = re.exec(line)) !== null) {
+          var t = ocrTimeNorm(m[1], m[2]);
+          if (t) out.push({ time: t, index: m.index });
+        }
+        return out;
+      }
+      function ocrParseDateHeader(line) {
+        var n = norm(line);
+        var m = /(\d{1,2})\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
+        if (m) {
+          var rest = line.slice(m.index + m[0].length)
+            .replace(/^\s*(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)\b/i, "")
+            .replace(/\s+/g, " ").trim();
+          return { date: dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]), title: rest };
+        }
+        var m2 = /(\d{1,2})[./](\d{1,2})[./](\d{4})/.exec(line);
+        if (m2 && +m2[2] >= 1 && +m2[2] <= 12) {
+          var rest2 = line.slice(m2.index + m2[0].length)
+            .replace(/\s+/g, " ").trim();
+          return { date: dateStr(+m2[3], +m2[2], +m2[1]), title: rest2 };
+        }
+        return null;
+      }
+      function ocrParseMatchHeader(line) {
+        /* Saat aralığıyla başlayan satır vardiyadır, maç değildir */
+        if (/^\s*\d{1,2}[.:]\d{2}\s*[-–—]/.test(line)) return null;
+        /* Numaralı personel satırı başlık değildir */
+        if (/^\d+\s*[.)]\s*(PM|PÇ|İM|M\/Mv)/i.test(line.trim())) return null;
+        var times = ocrFindTimes(line);
+        if (!times.length) return null;
+        var n = norm(line);
+        if (times.length >= 2 && /saatler/.test(n)) return null;
+        var hasParen = line.indexOf("(") !== -1;
+        var looksMatch = hasParen || n.indexOf("saha") !== -1 ||
+          /\blig\b/.test(n) || n.indexOf("saat") !== -1;
+        if (!looksMatch) return null;
+        var saatIdx = n.indexOf("saat");
+        var chosen = times[times.length - 1];
+        if (saatIdx !== -1) {
+          for (var i = 0; i < times.length; i++) {
+            if (times[i].index >= saatIdx) { chosen = times[i]; break; }
+          }
+        }
+        var paren = /\(([^)]*)\)/.exec(line);
+        var saha = paren ? paren[1].replace(/\s+/g, " ").trim() : "";
+        var before = paren ? line.slice(0, paren.index)
+          : line.slice(0, chosen.index);
+        before = before.replace(/^\s*\d+\s*[-.)]?\s*/, "")
+          .replace(/\bSAAT\b.*$/i, "")
+          .replace(/\s+/g, " ").trim();
+        if (!before || before.length < 3) return null;
+        var parts = before.split(/\s*[-–—]\s*/)
+          .filter(function (p) { return p.trim().length >= 2; });
+        var teams = parts.length >= 2
+          ? ocrTitleCase(parts[0]) + " - " + ocrTitleCase(parts.slice(1).join("-"))
+          : ocrTitleCase(before);
+        return { kind: "match", teams: teams, saha: ocrTitleCase(saha),
+          time: chosen.time, start: chosen.time, end: "", date: "",
+          title: "Maç", personnel: [] };
+      }
+      function ocrParseShiftHeader(line) {
+        var times = ocrFindTimes(line);
+        if (times.length < 2) return null;
+        var between = line.slice(times[0].index, times[1].index + 5);
+        if (!/[-–—]/.test(between)) return null;
+        return { kind: "shift", start: times[0].time, end: times[1].time,
+          time: times[0].time, teams: "", saha: "", date: "", title: "",
+          personnel: [] };
+      }
+      function ocrParseSections(text) {
+        var rawLines = String(text || "").split(/\r?\n/);
+        /* Başlık iki satıra bölünmüşse birleştirilir: saat
+           içermeyen parantezli başlık satırının ardındaki
+           saatli satır başlığa eklenir */
+        var lines = [];
+        for (var li = 0; li < rawLines.length; li++) {
+          var cur0 = rawLines[li].replace(/\s+/g, " ").trim();
+          var nxt = li + 1 < rawLines.length
+            ? rawLines[li + 1].replace(/\s+/g, " ").trim() : "";
+          if (cur0 && cur0.indexOf("(") !== -1 &&
+              !ocrFindTimes(cur0).length && nxt &&
+              ocrFindTimes(nxt).length &&
+              (norm(nxt).indexOf("saat") !== -1 || /\blig\b/.test(norm(nxt)))) {
+            lines.push(cur0 + " " + nxt);
+            li++;
+          } else {
+            lines.push(rawLines[li]);
+          }
+        }
+        var sections = [];
+        var curDate = "", curTitle = "", cur = null;
+        lines.forEach(function (rawLine) {
+          var line = rawLine.replace(/\s+/g, " ").trim();
+          if (!line) return;
+          var dh = ocrParseDateHeader(line);
+          if (dh) {
+            curDate = dh.date;
+            if (dh.title) curTitle = ocrTitleCase(dh.title);
+            return;
+          }
+          var mh = ocrParseMatchHeader(line);
+          if (mh) {
+            mh.date = curDate;
+            sections.push(mh); cur = mh; return;
+          }
+          var sh = ocrParseShiftHeader(line);
+          if (sh) {
+            sh.date = curDate; sh.title = curTitle;
+            sections.push(sh); cur = sh; return;
+          }
+          if (cur && /^\d+\s*[.)]/.test(line)) cur.personnel.push(line);
+        });
+        var seen = {}, out = [];
+        sections.forEach(function (s) {
+          var key = s.kind + "|" + s.date + "|" + s.start + "|" +
+            s.end + "|" + s.teams;
+          if (seen[key]) {
+            seen[key].personnel = seen[key].personnel.concat(s.personnel);
+            return;
+          }
+          seen[key] = s; out.push(s);
+        });
+        return out;
+      }
+      /* Ad eşleştirme: Türkçe normalizasyon + yakın eşleşme
+         (OCR harf hatalarına dayanıklı). Soyadı uymalı; ad
+         da yakın eşleşmeli (tek kelimelik adda soyadı yeter) */
+      function ocrLev(a, b) {
+        var m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        var prev = [], cur = [], i, j;
+        for (j = 0; j <= n; j++) prev[j] = j;
+        for (i = 1; i <= m; i++) {
+          cur[0] = i;
+          for (j = 1; j <= n; j++) {
+            cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+              prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+          }
+          var t = prev; prev = cur; cur = t;
+        }
+        return prev[n];
+      }
+      function ocrTokenMatch(a, b) {
+        if (a === b) return true;
+        if (Math.abs(a.length - b.length) > 2) return false;
+        var d = ocrLev(a, b);
+        return d <= 1 || (Math.max(a.length, b.length) >= 7 && d <= 2);
+      }
+      function ocrNameInLine(line, userName) {
+        var userToks = norm(userName || "").split(/[^a-z0-9]+/)
+          .filter(function (t) { return !!t; });
+        if (!userToks.length) return false;
+        var lineToks = norm(line).split(/[^a-z0-9]+/)
+          .filter(function (t) { return !!t; });
+        var surname = userToks[userToks.length - 1];
+        var surnameOk = lineToks.some(function (t) {
+          return ocrTokenMatch(t, surname);
+        });
+        if (!surnameOk) return false;
+        if (userToks.length === 1) return true;
+        var first = userToks[0];
+        return lineToks.some(function (t) { return ocrTokenMatch(t, first); });
+      }
+      function ocrSectionsForName(sections, userName) {
+        return sections.filter(function (s) {
+          return s.personnel.some(function (line) {
+            return ocrNameInLine(line, userName);
+          });
+        });
+      }
+      function dutyTakimlar(d) {
+        return d && isMatchDuty(d.title) && typeof d.takimlar === "string"
+          ? d.takimlar.trim() : "";
+      }
+
+      /* ---------- Paylaşım penceresi: takım satırı ----------
+         Maç paylaşımına resim eklenince resim okunur; görev
+         saatine uyan maçın takımları mesaja "Maç: X - Y"
+         satırı olarak girer. Okunan takımlar görev kaydında
+         saklanır (takimlar alanı): resim/ek silinse de takım
+         satırı görevde durur. Bölüm seçimleri ve "Kaldır"
+         durumu göreve bağlı saklanır; görev silinince kalkar.
+         Ek dosyaları ayrı kurala uyar: görevin bitiş
+         tarih/saati geçene kadar kalır, saati geçince silinir
+         (mavi tik silmeyi etkilemez). */
+      var SHARE_TEAM_KEY = "mesai-hesabi-paylasim-takim-v1";
+      var shareTeamState = { byDuty: {} };
+      function sanitizeShareTeamSection(s) {
+        if (!s || typeof s !== "object") return null;
+        var teams = typeof s.teams === "string" ? s.teams.trim().slice(0, 120) : "";
+        if (!teams) return null;
+        return {
+          kind: "match", teams: teams,
+          saha: typeof s.saha === "string" ? s.saha.trim().slice(0, 200) : "",
+          time: remValidTime(s.time) ? s.time : "",
+          start: remValidTime(s.start) ? s.start : (remValidTime(s.time) ? s.time : ""),
+          end: "", date: typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
+          title: "Maç", personnel: []
+        };
+      }
+      function sanitizeShareTeams(raw) {
+        var out = { byDuty: {} };
+        if (raw && raw.byDuty && typeof raw.byDuty === "object") {
+          Object.keys(raw.byDuty).forEach(function (k) {
+            if (!/^\d+$/.test(k)) return;
+            var e = raw.byDuty[k];
+            if (!e || typeof e !== "object") return;
+            var sections = [];
+            if (Object.prototype.toString.call(e.sections) === "[object Array]") {
+              e.sections.slice(0, 12).forEach(function (s) {
+                var clean = sanitizeShareTeamSection(s);
+                if (clean) sections.push(clean);
+              });
+            }
+            var selected = (typeof e.selected === "number" && isFinite(e.selected))
+              ? Math.floor(e.selected) : -1;
+            if (selected >= sections.length) selected = sections.length - 1;
+            out.byDuty[k] = {
+              teams: typeof e.teams === "string" ? e.teams.trim().slice(0, 120) : "",
+              saha: typeof e.saha === "string" ? e.saha.trim().slice(0, 200) : "",
+              time: remValidTime(e.time) ? e.time : "",
+              sections: sections, selected: selected,
+              removed: !!e.removed,
+              attachKey: typeof e.attachKey === "string" ? e.attachKey.slice(0, 300) : "",
+              origin: e.origin === "duty" ? "duty" : "image"
+            };
+          });
+        }
+        return out;
+      }
+      function loadShareTeams() {
+        try {
+          var raw = localStorage.getItem(SHARE_TEAM_KEY);
+          if (raw) shareTeamState = sanitizeShareTeams(JSON.parse(raw));
+        } catch (e) { /* okunamazsa varsayılanla sürer */ }
+      }
+      function saveShareTeams() {
+        try { localStorage.setItem(SHARE_TEAM_KEY, JSON.stringify(shareTeamState)); } catch (e) {}
+      }
+      function shareTeamEntry(dutyId) {
+        return shareTeamState.byDuty[String(dutyId)] || null;
+      }
+      function shareTeamPersistEntry(dutyId, entry) {
+        shareTeamState.byDuty[String(dutyId)] = entry;
+        saveShareTeams();
+      }
+      function shareTeamDeleteForDuty(dutyId) {
+        if (shareTeamState.byDuty[String(dutyId)]) {
+          delete shareTeamState.byDuty[String(dutyId)];
+          saveShareTeams();
+        }
+        var st = dutyShareState.teamByDuty[String(dutyId)];
+        if (st) {
+          delete dutyShareState.teamByDuty[String(dutyId)];
+          var overlay = document.getElementById("dutyShareOverlay");
+          if (overlay && !overlay.hidden) {
+            renderShareTeamUi();
+            refreshDutyShareText("teams");
+          }
+        }
+      }
+      /* Saklı bölüm seçimlerinden görevi silinenler kalkar;
+         takım metni görev kaydında durur, burada silinmez */
+      function shareTeamCleanup() {
+        var changed = false;
+        Object.keys(shareTeamState.byDuty).forEach(function (k) {
+          if (!remDutyById(k)) {
+            delete shareTeamState.byDuty[k];
+            changed = true;
+          }
+        });
+        if (changed) saveShareTeams();
+      }
+      function shareTeamSig() {
+        var parts = [];
+        Object.keys(shareTeamState.byDuty).sort().forEach(function (k) {
+          var e = shareTeamState.byDuty[k];
+          parts.push(k + ":" + e.teams + ":" + e.selected + ":" +
+            (e.removed ? "1" : "0") + ":" + e.attachKey);
+        });
+        return hashStr(parts.join(";")) + "-" + parts.length;
+      }
+      function shareTeamDialogDuties() {
+        return dutyShareState.combined
+          ? dutyShareState.duties
+          : (dutyShareState.duty ? [dutyShareState.duty] : []);
+      }
+      function shareTeamImageItems() {
+        return dutyShareAttachments.filter(function (item) {
+          return item.file && item.file.type &&
+            item.file.type.indexOf("image/") === 0;
+        });
+      }
+      function shareTeamAttachKey() {
+        return shareTeamImageItems().map(function (item) {
+          return item.file.name + "|" + (item.file.size || 0);
+        }).join(";");
+      }
+      function shareTeamLineFor(d) {
+        if (!d || !isMatchDuty(d.title)) return "";
+        var st = dutyShareState.teamByDuty[String(d.id)];
+        if (st) {
+          if (st.removed) return "";
+          if (st.selected >= 0 && st.sections[st.selected]) {
+            return st.sections[st.selected].teams;
+          }
+          if (st.status === "ok" && st.sections.length) return "";
+        }
+        return dutyTakimlar(d);
+      }
+      /* Takım satırı yönetilen satırdır: "Görev:" satırının
+         hemen altında durur; seçim değişince güncellenir,
+         kullanıcının elle yazdığı diğer kısımlar korunur.
+         Okuma durumu yokken elle yazılmış "Maç:" satırına
+         dokunulmaz */
+      function patchShareTeamLines(lines) {
+        var duties = shareTeamDialogDuties();
+        var gorevIdx = [];
+        lines.forEach(function (ln, i) {
+          if (ln.indexOf("Görev: ") === 0) gorevIdx.push(i);
+        });
+        for (var k = duties.length - 1; k >= 0; k--) {
+          var d = duties[k];
+          var gi = gorevIdx[k];
+          if (gi === undefined) continue;
+          var desired = shareTeamLineFor(d);
+          var hasTeam = (lines[gi + 1] || "").indexOf("Maç: ") === 0;
+          if (desired) {
+            if (hasTeam) lines[gi + 1] = "Maç: " + desired;
+            else lines.splice(gi + 1, 0, "Maç: " + desired);
+          } else if (hasTeam) {
+            var st = dutyShareState.teamByDuty[String(d.id)];
+            if (st || dutyTakimlar(d)) lines.splice(gi + 1, 1);
+          }
+        }
+        return lines;
+      }
+      function shareTeamInitDialog() {
+        dutyShareState.teamByDuty = {};
+        shareTeamDialogDuties().forEach(function (d) {
+          if (!isMatchDuty(d.title)) return;
+          var entry = shareTeamEntry(d.id);
+          if (entry) {
+            dutyShareState.teamByDuty[String(d.id)] = {
+              status: "ok", sections: entry.sections || [],
+              selected: typeof entry.selected === "number" ? entry.selected : -1,
+              removed: !!entry.removed, attachKey: entry.attachKey || "",
+              origin: entry.origin || "image", persisted: true
+            };
+          } else if (dutyTakimlar(d)) {
+            dutyShareState.teamByDuty[String(d.id)] = {
+              status: "ok",
+              sections: [{ kind: "match", teams: dutyTakimlar(d),
+                saha: dutySaha(d), time: d.start || "", start: d.start || "",
+                end: "", date: d.date, title: "Maç", personnel: [] }],
+              selected: 0, removed: false, attachKey: "",
+              origin: "duty", persisted: false
+            };
+          }
+        });
+        renderShareTeamUi();
+      }
+      function shareTeamResetDialog() {
+        shareTeamReadToken++;
+        dutyShareState.teamByDuty = {};
+        renderShareTeamUi();
+      }
+      function shareTeamPickIndex(sections, d) {
+        if (sections.length === 1) return 0;
+        var start = d.start || "";
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].time && sections[i].time === start) return i;
+        }
+        return -1;
+      }
+      function shareTeamApplyToDuty(d, section) {
+        if (d.takimlar !== section.teams) {
+          d.takimlar = section.teams;
+          saveState();
+        }
+      }
+      function shareTeamPersistState(d) {
+        var st = dutyShareState.teamByDuty[String(d.id)];
+        if (!st) return;
+        shareTeamPersistEntry(d.id, {
+          teams: st.selected >= 0 && st.sections[st.selected]
+            ? st.sections[st.selected].teams : "",
+          saha: st.selected >= 0 && st.sections[st.selected]
+            ? st.sections[st.selected].saha : "",
+          time: st.selected >= 0 && st.sections[st.selected]
+            ? st.sections[st.selected].time : "",
+          sections: st.sections, selected: st.selected,
+          removed: !!st.removed, attachKey: st.attachKey || "",
+          origin: st.origin || "image"
+        });
+        st.persisted = true;
+      }
+      function shareTeamSelect(dutyId, idx) {
+        var d = remDutyById(dutyId);
+        if (!d) return;
+        var st = dutyShareState.teamByDuty[String(dutyId)];
+        if (!st || !st.sections[idx]) return;
+        st.selected = idx;
+        st.removed = false;
+        shareTeamApplyToDuty(d, st.sections[idx]);
+        shareTeamPersistState(d);
+        renderShareTeamUi();
+        refreshDutyShareText("teams");
+      }
+      function shareTeamRemove(dutyId) {
+        var d = remDutyById(dutyId);
+        if (!d) return;
+        var st = dutyShareState.teamByDuty[String(dutyId)];
+        if (!st) return;
+        st.removed = true;
+        if (d.takimlar) { d.takimlar = ""; saveState(); }
+        shareTeamPersistState(d);
+        renderShareTeamUi();
+        refreshDutyShareText("teams");
+      }
+      function shareTeamSetProgress(p) {
+        var statusEl = document.getElementById("dutyShareTeamStatus");
+        if (!statusEl || statusEl.hidden) return;
+        var pct = Math.round((p || 0) * 100);
+        statusEl.textContent = "Resim okunuyor…" +
+          (pct > 0 && pct < 100 ? " %" + pct : "");
+      }
+      var shareTeamReadToken = 0;
+      function shareTeamReadImages(images, key, duties) {
+        var token = ++shareTeamReadToken;
+        duties.forEach(function (d) {
+          var prev = dutyShareState.teamByDuty[String(d.id)];
+          dutyShareState.teamByDuty[String(d.id)] = {
+            status: "reading",
+            sections: prev ? prev.sections : [],
+            selected: prev ? prev.selected : -1,
+            removed: false,
+            attachKey: prev ? prev.attachKey : "",
+            origin: "image",
+            persisted: prev ? !!prev.persisted : false
+          };
+        });
+        renderShareTeamUi();
+        var sections = [];
+        var chain = Promise.resolve();
+        images.forEach(function (item) {
+          chain = chain.then(function () {
+            return ocrReadImage(item.file, shareTeamSetProgress)
+              .then(function (text) {
+                ocrParseSections(text).forEach(function (s) {
+                  if (s.kind === "match") sections.push(s);
+                });
+              });
+          });
+        });
+        chain.then(function () {
+          if (token !== shareTeamReadToken) return;
+          var seen = {}, uniq = [];
+          sections.forEach(function (s) {
+            var k = s.time + "|" + s.teams;
+            if (!seen[k]) { seen[k] = 1; uniq.push(s); }
+          });
+          duties.forEach(function (d) {
+            var st = dutyShareState.teamByDuty[String(d.id)];
+            st.attachKey = key;
+            if (!uniq.length) {
+              st.status = "fail"; st.sections = []; st.selected = -1;
+              return;
+            }
+            st.status = "ok"; st.sections = uniq;
+            st.selected = shareTeamPickIndex(uniq, d);
+            if (st.selected >= 0) shareTeamApplyToDuty(d, uniq[st.selected]);
+            shareTeamPersistState(d);
+          });
+          renderShareTeamUi();
+          refreshDutyShareText("teams");
+        }).catch(function () {
+          if (token !== shareTeamReadToken) return;
+          duties.forEach(function (d) {
+            var st = dutyShareState.teamByDuty[String(d.id)];
+            st.status = "fail"; st.attachKey = key;
+          });
+          renderShareTeamUi();
+        });
+      }
+      /* Ekler değişince: yeni resim varsa okunur; aynı
+         resimlerin okuması saklıysa yeniden okunmaz. Resim
+         kaldırılsa da takım metni görev kaydında durur */
+      function shareTeamOnAttachmentsChanged() {
+        var overlay = document.getElementById("dutyShareOverlay");
+        if (!overlay || overlay.hidden) return;
+        var duties = shareTeamDialogDuties().filter(function (d) {
+          return isMatchDuty(d.title);
+        });
+        if (!duties.length) { renderShareTeamUi(); return; }
+        var images = shareTeamImageItems();
+        if (!images.length) { renderShareTeamUi(); return; }
+        var key = shareTeamAttachKey();
+        var needsRead = duties.some(function (d) {
+          var st = dutyShareState.teamByDuty[String(d.id)];
+          return !st || st.attachKey !== key || st.status === "fail";
+        });
+        if (!needsRead) { renderShareTeamUi(); return; }
+        shareTeamReadImages(images, key, duties);
+      }
+      function renderShareTeamUi() {
+        var statusEl = document.getElementById("dutyShareTeamStatus");
+        var pickEl = document.getElementById("dutyShareTeamPick");
+        var infoEl = document.getElementById("dutyShareTeamInfo");
+        if (!statusEl || !pickEl || !infoEl) return;
+        var duties = shareTeamDialogDuties().filter(function (d) {
+          return isMatchDuty(d.title);
+        });
+        var anyReading = false, anyFail = false;
+        pickEl.innerHTML = "";
+        infoEl.innerHTML = "";
+        var pickShown = false, infoShown = false;
+        duties.forEach(function (d) {
+          var st = dutyShareState.teamByDuty[String(d.id)];
+          if (!st) return;
+          if (st.status === "reading") anyReading = true;
+          if (st.status === "fail") anyFail = true;
+          if (st.status === "ok" && st.sections.length > 1) {
+            pickShown = true;
+            var title = document.createElement("div");
+            title.className = "share-team-pick-title";
+            title.textContent = (duties.length > 1
+              ? dutyDisplayTitle(d.title, matchPeriodOf(d)) + " · " : "") +
+              "Hangi maç? Dokunarak seç.";
+            pickEl.appendChild(title);
+            st.sections.forEach(function (s, idx) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "share-team-card" +
+                (!st.removed && st.selected === idx ? " selected" : "");
+              btn.setAttribute("aria-pressed",
+                (!st.removed && st.selected === idx) ? "true" : "false");
+              btn.setAttribute("data-team-duty", String(d.id));
+              btn.setAttribute("data-team-index", String(idx));
+              var mark = document.createElement("span");
+              mark.className = "stc-mark";
+              mark.textContent = (!st.removed && st.selected === idx) ? "✓" : "";
+              var tx = document.createElement("span");
+              tx.className = "stc-text";
+              tx.textContent = (s.time ? s.time.replace(":", ".") + " · " : "") +
+                s.teams + (s.saha ? " (" + s.saha + ")" : "");
+              btn.appendChild(mark);
+              btn.appendChild(tx);
+              pickEl.appendChild(btn);
+            });
+          }
+          if (st.status === "ok" && st.selected >= 0 && !st.removed &&
+              st.sections[st.selected]) {
+            infoShown = true;
+            var row = document.createElement("div");
+            row.className = "share-team-info-row";
+            var tx2 = document.createElement("span");
+            tx2.className = "share-team-info-text";
+            tx2.appendChild(document.createTextNode("Resimden okundu: "));
+            var strong = document.createElement("strong");
+            strong.textContent = st.sections[st.selected].teams;
+            tx2.appendChild(strong);
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "share-team-remove";
+            rm.textContent = "Kaldır";
+            rm.setAttribute("data-team-remove", String(d.id));
+            rm.setAttribute("aria-label", "Takım satırını kaldır");
+            row.appendChild(tx2);
+            row.appendChild(rm);
+            infoEl.appendChild(row);
+          }
+        });
+        statusEl.hidden = !(anyReading || anyFail);
+        if (anyReading) statusEl.textContent = "Resim okunuyor…";
+        else if (anyFail) {
+          statusEl.textContent = "Resimden takım okunamadı; istersen " +
+            "mesaja elle yazabilirsin. (İlk okuma için internet gerekir.)";
+        }
+        pickEl.hidden = !pickShown;
+        infoEl.hidden = !infoShown;
+      }
+
+      /* ---------- Görev Ekle: resimden oku ----------
+         1. adımda "Resimden Oku" ile görev belgesi seçilir;
+         belge bölümlere ayrılır, kullanıcının adı listede
+         aranır. Tek aday formu doldurup özeti açar; birden
+         çok adayda seçim kartları çıkar; ad bulunamazsa
+         bölümlerden elle seçim yapılır. Kaynak resim
+         saklanmaz, yalnızca okunur. */
+      var formTakimlar = "";
+      var ocrFormSections = [];
+      var ocrFormReadToken = 0;
+      function ocrSavedName() {
+        try {
+          return localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || "";
+        } catch (e) { return ""; }
+      }
+      function ocrFormStatus(text, isErr) {
+        var el = document.getElementById("dutyOcrStatus");
+        if (!el) return;
+        el.hidden = !text;
+        el.textContent = text || "";
+        el.classList.toggle("err", !!isErr);
+      }
+      function ocrFormHideBoxes() {
+        ["dutyOcrPick", "dutyOcrNameBox"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.hidden = true;
+        });
+      }
+      function ocrFormReset() {
+        ocrFormReadToken++;
+        ocrFormSections = [];
+        ocrFormHideBoxes();
+        ocrFormStatus("");
+      }
+      function ocrFormSectionLabel(sec) {
+        var dateText = sec.date ? dutyLongDateText(sec.date) : "Tarih belgede yok";
+        if (sec.kind === "match") {
+          return dateText + " · " + (sec.time ? sec.time.replace(":", ".") : "") +
+            " · " + sec.teams + (sec.saha ? " (" + sec.saha + ")" : "");
+        }
+        return dateText + " · " + sec.start.replace(":", ".") + "-" +
+          sec.end.replace(":", ".") + " · " + (sec.title || "Görev");
+      }
+      function renderOcrPick(list, nameFound) {
+        var box = document.getElementById("dutyOcrPick");
+        var listEl = document.getElementById("dutyOcrPickList");
+        if (!box || !listEl) return;
+        listEl.innerHTML = "";
+        list.forEach(function (sec) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ocr-pick-card";
+          btn.setAttribute("data-ocr-index",
+            String(ocrFormSections.indexOf(sec)));
+          var tx = document.createElement("span");
+          tx.className = "opc-text";
+          tx.textContent = ocrFormSectionLabel(sec);
+          btn.appendChild(tx);
+          listEl.appendChild(btn);
+        });
+        box.hidden = false;
+        var nameBtn = document.getElementById("dutyOcrChangeNameBtn");
+        if (nameBtn) nameBtn.hidden = !ocrSavedName();
+      }
+      function ocrFormSearch(name) {
+        var found = ocrSectionsForName(ocrFormSections, name);
+        if (found.length === 1) {
+          ocrFormApplySection(found[0]);
+          return;
+        }
+        renderOcrPick(found.length ? found : ocrFormSections, found.length > 0);
+        ocrFormStatus(found.length
+          ? "Adın " + found.length + " görevde geçti."
+          : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.",
+          !found.length);
+      }
+      function ocrFormReadFile(file) {
+        var token = ++ocrFormReadToken;
+        ocrFormHideBoxes();
+        ocrFormStatus("Resim okunuyor…");
+        ocrReadImage(file, function (p) {
+          if (token !== ocrFormReadToken) return;
+          var pct = Math.round((p || 0) * 100);
+          ocrFormStatus("Resim okunuyor…" +
+            (pct > 0 && pct < 100 ? " %" + pct : ""));
+        }).then(function (text) {
+          if (token !== ocrFormReadToken) return;
+          ocrFormSections = ocrParseSections(text);
+          if (!ocrFormSections.length) {
+            ocrFormStatus("Belgede görev bölümü bulunamadı. " +
+              "Daha net bir resimle tekrar dene ya da görevi elle yaz.", true);
+            return;
+          }
+          var name = ocrSavedName();
+          if (!name) {
+            var nameBox = document.getElementById("dutyOcrNameBox");
+            if (nameBox) nameBox.hidden = false;
+            ocrFormStatus("Belgede " + ocrFormSections.length +
+              " görev bölümü bulundu. Adını yaz, görevini bulayım.");
+            var nameInput = document.getElementById("dutyOcrName");
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          ocrFormSearch(name);
+        }).catch(function () {
+          if (token !== ocrFormReadToken) return;
+          ocrFormStatus("Resim okunamadı; istersen görevi elle " +
+            "yazabilirsin. (İlk okuma için internet gerekir.)", true);
+        });
+      }
+      function ocrFormApplySaha(sahaText) {
+        var text = (sahaText || "").trim();
+        if (!text) { setFormSaha(""); return; }
+        var exact = sahaByName(text);
+        if (exact) { setFormSaha(exact.name); return; }
+        var choice = sahaChoiceForQuery(text);
+        if (choice) {
+          setFormSaha(text, text, choice.map(function (s) { return s.name; }));
+          return;
+        }
+        var matches = sahaSearch(text);
+        if (matches.length === 1) { setFormSaha(matches[0].name); return; }
+        if (matches.length > 1) {
+          setFormSaha(text, text, matches.slice(0, 6).map(function (s) {
+            return s.name;
+          }));
+          return;
+        }
+        setFormSaha(text);
+      }
+      function ocrPlus2h(start) {
+        var mins = timeToMinutes(start);
+        if (mins === null) return "";
+        var total = (mins + 120) % 1440;
+        return pad(Math.floor(total / 60)) + ":" + pad(total % 60);
+      }
+      function renderDutyTeamNote() {
+        var note = document.getElementById("dutyTeamNote");
+        var tx = document.getElementById("dutyTeamNoteText");
+        if (!note || !tx) return;
+        var show = !!formTakimlar &&
+          isMatchDuty(document.getElementById("dutyTitle").value);
+        note.hidden = !show;
+        if (show) tx.textContent = formTakimlar;
+      }
+      function ocrFormApplySection(sec) {
+        ocrFormHideBoxes();
+        var titleEl = document.getElementById("dutyTitle");
+        var dateEl = document.getElementById("dutyDate");
+        var startEl = document.getElementById("dutyStart");
+        var endEl = document.getElementById("dutyEnd");
+        var endDateEl = document.getElementById("dutyEndDate");
+        wizardNewDutyOpen = true;
+        var wrap = document.getElementById("newDutyWrap");
+        if (wrap) wrap.hidden = false;
+        dutyWheelSelectedTitle = "";
+        dutyWheelPending = false;
+        if (sec.kind === "match") {
+          titleEl.value = "Maç";
+          formTakimlar = sec.teams || "";
+          startEl.value = sec.start || "";
+          formMatchPeriod = sec.start ? suggestMatchPeriod(sec.start) : "";
+          dateEl.value = sec.date || "";
+          endDateEl.value = sec.date || "";
+          endEl.value = "";
+          ocrFormApplySaha(sec.saha);
+        } else {
+          var title = sec.title || "";
+          if (norm(title).indexOf("liman") !== -1) {
+            title = sec.start === "08:00" ? "Liman Sabah"
+              : sec.start === "16:00" ? "Liman Gece" : "Liman";
+          }
+          titleEl.value = title;
+          formTakimlar = "";
+          dateEl.value = sec.date || "";
+          startEl.value = sec.start || "";
+          endEl.value = sec.end || "";
+          endDateEl.value = sec.date
+            ? addDaysStr(sec.date,
+                (sec.end && sec.start && sec.end <= sec.start) ? 1 : 0)
+            : "";
+          formMatchPeriod = "";
+          setFormSaha("");
+        }
+        voiceEndExplicit = !!endEl.value;
+        wizardEndLater = false;
+        formPreservedHours = null;
+        refreshHoursField();
+        if (sec.kind === "match" && sec.start && !dateEl.value) {
+          /* Tarih yokken de bitiş saati +2 saat görünsün;
+             tarih seçilince bitiş tarihi kendiliğinden çıkar */
+          endEl.value = ocrPlus2h(sec.start);
+        }
+        renderDutyTeamNote();
+        wizardSync();
+        var missing = wizardMissingFields();
+        var msg = document.getElementById("addMsg");
+        if (!missing.length) {
+          wizardGoStep(3);
+          ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas.");
+          if (msg) { msg.className = "msg"; msg.textContent = ""; }
+        } else {
+          wizardGoStep(missing[0].key === "title" ? 1 : 2);
+          var idMap = { title: "dutyTitle", startDate: "dutyDate",
+            startTime: "dutyStart", endTime: "dutyEnd" };
+          missing.forEach(function (f) {
+            var el = document.getElementById(idMap[f.key]);
+            if (el) el.classList.add("invalid");
+          });
+          var missingText = "Resimden dolduruldu. Eksik: " +
+            missing.map(function (f) { return f.name; }).join(", ") +
+            " — tamamlayıp Kaydet'e bas.";
+          ocrFormStatus(missingText, true);
+          if (msg) { msg.className = "msg err"; msg.textContent = missingText; }
+          var firstEl = document.getElementById(idMap[missing[0].key]);
+          if (firstEl) {
+            setTimeout(function () {
+              firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 60);
+          }
+        }
+        noteDutyFormChanged();
+      }
+      (function wireOcrForm() {
+        var btn = document.getElementById("dutyOcrBtn");
+        var input = document.getElementById("dutyOcrInput");
+        if (btn && input) {
+          btn.addEventListener("click", function () { input.click(); });
+          input.addEventListener("change", function () {
+            if (input.files && input.files.length) {
+              ocrFormReadFile(input.files[0]);
+            }
+            input.value = "";
+          });
+        }
+        var nameBtn = document.getElementById("dutyOcrNameBtn");
+        var nameInput = document.getElementById("dutyOcrName");
+        function saveOcrName() {
+          var name = nameInput
+            ? nameInput.value.trim().replace(/\s+/g, " ") : "";
+          if (!name) {
+            ocrFormStatus("Önce adını soyadını yaz.", true);
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          try {
+            localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name);
+          } catch (e) {}
+          var shareNameInput = document.getElementById("dutyShareName");
+          if (shareNameInput) shareNameInput.value = name;
+          var nameBox = document.getElementById("dutyOcrNameBox");
+          if (nameBox) nameBox.hidden = true;
+          ocrFormSearch(name);
+        }
+        if (nameBtn) nameBtn.addEventListener("click", saveOcrName);
+        if (nameInput) {
+          nameInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); saveOcrName(); }
+          });
+        }
+        var changeNameBtn = document.getElementById("dutyOcrChangeNameBtn");
+        if (changeNameBtn) {
+          changeNameBtn.addEventListener("click", function () {
+            var nameBox = document.getElementById("dutyOcrNameBox");
+            if (nameBox) nameBox.hidden = false;
+            if (nameInput) {
+              nameInput.value = ocrSavedName();
+              nameInput.focus();
+            }
+          });
+        }
+        var pickList = document.getElementById("dutyOcrPickList");
+        if (pickList) {
+          pickList.addEventListener("click", function (ev) {
+            var card = ev.target.closest
+              ? ev.target.closest("button[data-ocr-index]") : null;
+            if (!card) return;
+            var idx = Number(card.getAttribute("data-ocr-index"));
+            if (ocrFormSections[idx]) ocrFormApplySection(ocrFormSections[idx]);
+          });
+        }
+        var teamRemoveBtn = document.getElementById("dutyTeamRemoveBtn");
+        if (teamRemoveBtn) {
+          teamRemoveBtn.addEventListener("click", function () {
+            formTakimlar = "";
+            renderDutyTeamNote();
+            wizardSync();
+            noteDutyFormChanged();
+          });
+        }
+        var pickEl = document.getElementById("dutyShareTeamPick");
+        if (pickEl) {
+          pickEl.addEventListener("click", function (ev) {
+            var card = ev.target.closest
+              ? ev.target.closest("button[data-team-duty]") : null;
+            if (!card) return;
+            shareTeamSelect(Number(card.getAttribute("data-team-duty")),
+              Number(card.getAttribute("data-team-index")));
+          });
+        }
+        var infoEl = document.getElementById("dutyShareTeamInfo");
+        if (infoEl) {
+          infoEl.addEventListener("click", function (ev) {
+            var rm = ev.target.closest
+              ? ev.target.closest("button[data-team-remove]") : null;
+            if (!rm) return;
+            shareTeamRemove(Number(rm.getAttribute("data-team-remove")));
+          });
+        }
+      })();
       /* Görev değişimi mesajı: adı, tarihi, günü, hafta içi/sonu
          olduğu ve saatleri hazır yazılır. Maçta Görev satırı sade
          "Görev: Maç" olur, Gündüz/Gece etiketi yalnızca Saat
@@ -8213,16 +9430,18 @@
          seçiliyken bu satır yazılmaz). Ad soyad "Yazıya ekle" ile
          eklenirse mesajın sonuna ayrı satır olur; ücret yazılmaz. */
       var DUTY_SHARE_NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
-      var dutyShareState = { duty: null, duties: [], combined: false, fromReminder: false, question: null, name: "", swaps: [], attachToken: 0 };
-      /* Paylaşıma eklenen resim/dosyalar: görevin hatırlatması
-         açıkken ekler IndexedDB'de göreve bağlı saklanır ve
-         pencere yeniden açılınca geri gelir; hatırlatma
-         kapanınca, görev tiklenince, silinince, bitiş saati
-         geçince ya da tekrar hakkı bitince saklanan kopya
-         silinir (galerideki asıl dosya silinmez). Hatırlatma
-         kapalıyken ekler yalnızca bu paylaşım için bellekte
-         durur; gönderim tamamlanınca ya da pencere kapanınca
-         silinir. Önizleme adresleri her durumda geri bırakılır. */
+      var dutyShareState = { duty: null, duties: [], combined: false, fromReminder: false, question: null, name: "", swaps: [], attachToken: 0, teamByDuty: {} };
+      /* Paylaşıma eklenen resim/dosyalar: hatırlatma açıkken
+         eklenenler IndexedDB'de göreve bağlı saklanır ve
+         görevin bitiş tarih/saati geçene kadar kalır; saati
+         geçince silinir (mavi tik silmeyi etkilemez, yalnızca
+         görevin tarih ve saatine bakılır). Hatırlatma
+         durdurulsa ya da kapatılsa da ekler bitişe kadar
+         kalır. Hatırlatma kapalıyken eklenenler yalnızca o
+         gönderim için bellekte durur. Görev silinince ve ×
+         ile kaldırılınca ek anında silinir (galerideki asıl
+         dosya silinmez). Önizleme adresleri her durumda geri
+         bırakılır. */
       var dutyShareAttachments = [];
       var dutyShareSending = false;
       var DUTY_SHARE_WARN_BYTES = 25 * 1024 * 1024;
@@ -8295,9 +9514,12 @@
           } else {
             var bytes = dutyShareAttachTotalBytes();
             total.hidden = false;
+            var anyStored = dutyShareAttachments.some(function (item) {
+              return item.hadStored;
+            });
             total.textContent = dutyShareAttachments.length + " ek · toplam " +
-              dutyShareFormatBytes(bytes) + (shareAttachPersistActive()
-                ? ". Ekler hatırlatma bitene kadar bu telefonda saklanır."
+              dutyShareFormatBytes(bytes) + (anyStored || shareAttachPersistActive()
+                ? ". Ekler görevin saati geçene kadar bu telefonda saklanır."
                 : ". Ekler gönderince silinir.");
             if (bytes > DUTY_SHARE_WARN_BYTES) {
               var warn = document.createElement("span");
@@ -8325,6 +9547,7 @@
           if (persistIds.length) shareAttachPersistItem(item, persistIds);
         });
         renderDutyShareAttachments();
+        shareTeamOnAttachmentsChanged();
       }
       /* Yalnızca penceredeki önizlemeyi temizler; telefonda
          saklanan ekler hatırlatma sürerken yerinde kalır */
@@ -8355,12 +9578,18 @@
       }
 
       /* ---------- Paylaşım ekleri: telefonda kalıcı ----------
-         Hatırlatması açık görevin ekleri IndexedDB'de göreve
-         bağlı saklanır (şarkılardaki desen). Ek, hatırlatma
-         sürdükçe ve görev geçerli kaldıkça durur; hatırlatma
-         kapanınca/durdurulunca, görev tiklenince, silinince,
-         bitiş saati geçince ya da tekrar hakkı bitince
-         silinir. Silinen yalnızca uygulamadaki kopyadır. */
+         Hatırlatma açıkken eklenen ekler IndexedDB'de göreve
+         bağlı saklanır (şarkılardaki desen) ve görevin bitiş
+         tarih/saati geçene kadar kalır: görev tiklense de
+         tik kaldırılsa da, hatırlatma durdurulsa ya da
+         kapatılsa da ekler silinmez; silme yalnızca bitiş
+         saatine bağlıdır. Bitiş saati geçince ekler kalıcı
+         silinir (uygulama kapalıyken geçmişse açılışta
+         temizlenir). Görev düzenlenip bitiş ileri alınırsa
+         ekler yeni bitişe kadar kalır. Hatırlatma
+         kapalıyken eklenen ekler saklanmaz, yalnızca o
+         gönderimde kalır. Silinen yalnızca uygulamadaki
+         kopyadır. */
       var SHARE_ATTACH_DB_NAME = "polis-mesai-paylasim-ekleri-v1";
       var SHARE_ATTACH_STORE = "attachments";
       var shareAttachCache = {};   /* dutyId -> [{id,name,type,size,addedAt,blob}] */
@@ -8487,23 +9716,28 @@
           return blob;
         }
       }
-      /* Eki saklanabilecek görevler: hatırlatması açık ve
-         geçerli (tiksiz, saati geçmemiş) görevler */
+      /* Saklanan eklerin kalabileceği görevler: görevi
+         duran ve bitiş tarih/saati geçmemiş görevler.
+         Hatırlatmanın açık/kapalı olması ve mavi tik
+         saklanan eklerin kalmasını etkilemez; silme yalnızca
+         bitiş saatine bağlıdır */
       function shareAttachKeepSet() {
         var keep = {};
         state.duties.forEach(function (d) {
-          var e = remEntry(d.id, false);
-          if (e && e.on && remDutyValid(d)) keep[d.id] = true;
+          if (!remDutyExpired(d)) keep[d.id] = true;
         });
         return keep;
       }
+      /* Yeni ek yalnızca hatırlatma açıkken saklanır;
+         hatırlatma kapalıyken eklenen ek o gönderimde kalır */
       function shareAttachPersistDutyIds() {
-        var keep = shareAttachKeepSet();
         var duties = dutyShareState.combined
           ? dutyShareState.duties
           : (dutyShareState.duty ? [dutyShareState.duty] : []);
-        return duties.filter(function (d) { return keep[d.id]; })
-          .map(function (d) { return d.id; });
+        return duties.filter(function (d) {
+          var e = remEntry(d.id, false);
+          return e && e.on && !remDutyExpired(d);
+        }).map(function (d) { return d.id; });
       }
       function shareAttachPersistActive() {
         return shareAttachPersistDutyIds().length > 0;
@@ -8540,6 +9774,7 @@
         updateBackupInfo();
       }
       function shareAttachDeleteForDuty(dutyId) {
+        shareTeamDeleteForDuty(dutyId);
         var list = shareAttachCache[dutyId] || [];
         if (!list.length) return;
         var ids = list.map(function (r) { return r.id; });
@@ -8588,8 +9823,10 @@
           if (changed) {
             renderDutyShareAttachments();
             revokeItems.forEach(dutyShareReleaseUrl);
+            shareTeamOnAttachmentsChanged();
           }
         }
+        shareTeamCleanup();
       }
       /* Saklanan ekleri açık paylaşım penceresine getirir;
          birleşik mesajda görevlerin ekleri birlikte görünür
@@ -8624,7 +9861,7 @@
               loaded.push(item);
             });
           });
-          if (!loaded.length) return;
+          if (!loaded.length) { shareTeamOnAttachmentsChanged(); return; }
           var present = {};
           dutyShareAttachments.forEach(function (item) {
             (item.storedIds || []).forEach(function (s) { present[s.id] = 1; });
@@ -8634,6 +9871,7 @@
           });
           dutyShareAttachments = fresh.concat(dutyShareAttachments);
           renderDutyShareAttachments();
+          shareTeamOnAttachmentsChanged();
         });
       }
       function shareAttachCount() {
@@ -8775,6 +10013,10 @@
             ? dayText(d.date) + " - " + dayText(dutyEndKey(d))
             : dayText(d.date))
         ];
+        /* Resimden okunan takımlar Görev satırının hemen
+           altında "Maç: X - Y" satırı olur */
+        var teamLine = shareTeamLineFor(d);
+        if (teamLine) lines.splice(1, 0, "Maç: " + teamLine);
         if (isMatchDuty(d.title)) {
           /* Maçta kayıt aralığı (örn. 14.00 - 16.00) ve ücret
              saati yazılır: hafta içi 3 saat, hafta sonu ve
@@ -8937,6 +10179,8 @@
             lines = patchShareSwapLine(lines);
           } else if (changed === "name") {
             lines = patchShareNameLine(lines, prevName);
+          } else if (changed === "teams") {
+            lines = patchShareTeamLines(lines);
           }
           text.value = lines.join("\n");
         }
@@ -8994,6 +10238,7 @@
           try { savedName = localStorage.getItem(DUTY_SHARE_NAME_KEY) || ""; } catch (e) {}
           nameInput.value = savedName;
         }
+        shareTeamInitDialog();
         refreshDutyShareText();
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
@@ -9017,6 +10262,7 @@
         openDutyShare(duties[0], { fromReminder: true });
         dutyShareState.duties = duties.slice();
         dutyShareState.combined = true;
+        shareTeamInitDialog();
         refreshDutyShareText();
         renderShareRemindSection();
         /* Hatırlatma satırı gizlenince balon kısalır; yükseklik
@@ -9035,6 +10281,7 @@
            yeniden açılınca geri gelir */
         dutyShareState.attachToken++;
         clearDutyShareAttachments();
+        shareTeamResetDialog();
         /* Hatırlatma ekranından açıldıysa o ekran altta durur;
            değilse saati gelmiş hatırlatma varsa şimdi çıkar */
         if (!dutyShareState.fromReminder) {
@@ -9199,6 +10446,7 @@
                 updateBackupInfo();
               }
               renderDutyShareAttachments();
+              shareTeamOnAttachmentsChanged();
             }
           });
         }
@@ -9214,10 +10462,11 @@
            grup seçilip gönder düğmesine basılır, mesaj
            kendiliğinden gitmez. Ek varsa telefonun paylaşım
            penceresiyle mesaj + resim/dosyalar birlikte gönderilir.
-           Gönderim tamamlanınca hatırlatma sürüyorsa ekler
-           saklanır (sonraki hatırlatmada yine gönderilir),
-           hatırlatma bittiyse ya da kapalıysa ekler silinir.
-           İptal edilirse ekler kalır. Telefon dosya paylaşımını
+           Gönderim tamamlanınca saklanan ekler görevin
+           saati geçene kadar kalır (sonraki hatırlatmada
+           yine gönderilir); hatırlatma kapalıyken eklenmiş
+           oturumluk ekler silinir. İptal edilirse ekler
+           kalır. Telefon dosya paylaşımını
            desteklemiyorsa mesaj wa.me ile gider; kullanıcı
            dosyayı WhatsApp'ta ayrıca ekler. */
         document.getElementById("dutyShareWaBtn").addEventListener("click", function () {
@@ -9251,23 +10500,29 @@
           navigator.share(data).then(function () {
             dutyShareSending = false;
             var wasFromReminder = dutyShareState.fromReminder;
-            /* Önce hatırlatma ilerletilir: tekrar hakkı biterse
-               hatırlatma kapanır ve ekler silinir; sürüyorsa
-               saklanan ekler kalır */
+            /* Önce hatırlatma ilerletilir: tekrar hakkı
+               biterse hatırlatma kapanır; saklanan ekler
+               görevin saati geçene kadar kalır */
             onReminderShareSent();
             if (!wasFromReminder) {
-              if (shareAttachPersistActive()) {
-                if (msg) {
-                  msg.className = "msg ok";
-                  msg.textContent = "Gönderildi, ekler hatırlatma için saklandı.";
-                }
-                renderDutyShareAttachments();
-              } else {
-                clearDutyShareAttachments();
-                if (msg) {
-                  msg.className = "msg ok";
-                  msg.textContent = "Gönderildi, ekler silindi.";
-                }
+              /* Saklanan ekler görevin saati geçene kadar
+                 kalır; hatırlatma kapalıyken eklenmiş
+                 oturumluk ekler gönderimle silinir */
+              var keptStored = dutyShareAttachments.filter(function (item) {
+                return item.hadStored;
+              });
+              var droppedSession = dutyShareAttachments.filter(function (item) {
+                return !item.hadStored;
+              });
+              dutyShareAttachments = keptStored;
+              renderDutyShareAttachments();
+              droppedSession.forEach(dutyShareReleaseUrl);
+              shareTeamOnAttachmentsChanged();
+              if (msg) {
+                msg.className = "msg ok";
+                msg.textContent = keptStored.length
+                  ? "Gönderildi, ekler görevin saati geçene kadar saklandı."
+                  : "Gönderildi, ekler silindi.";
               }
             }
           }, function (err) {
@@ -9316,9 +10571,11 @@
          açılır: seçilen aralıkta (1/2/3/6 saat), seçilen saat
          aralığında hazır mesajı önüne çıkarır; göndermek yine
          kullanıcıdadır (WhatsApp'a kendiliğinden mesaj gitmez).
-         Görev tiklenince, silinince, bitiş saati geçince, tekrar
-         hakkı bitince ya da kullanıcı durdurunca hatırlatma
-         durur. Uygulama kapalıyken/arka plandayken bildirim
+         Görev saati geçmeden tiklenirse hatırlatma ayarları
+         ve ekleriyle duraklar; tik kaldırılınca kendiliğinden
+         yeniden başlar. Görev silinince, bitiş saati geçince,
+         tekrar hakkı bitince ya da kullanıcı durdurunca
+         hatırlatma kalıcı durur. Uygulama kapalıyken/arka plandayken bildirim
          yoktur; geri dönünce saati geçmiş hatırlatmalar tek
          ekranda toplanır. Ayarlar telefonda saklanır, yedeklere
          girer. */
@@ -9340,7 +10597,7 @@
           "<path d='M12 7v5l3.5 2' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>";
       }
       function remDefaultEntry() {
-        return { on: false, intervalH: 3, winStart: "08:00", winEnd: "22:00",
+        return { on: false, paused: false, intervalH: 3, winStart: "08:00", winEnd: "22:00",
           maxRepeat: 4, remaining: 4, nextAt: 0 };
       }
       function remValidTime(v) {
@@ -9373,6 +10630,7 @@
             }
             out.byDuty[k] = {
               on: !!e.on,
+              paused: !!e.paused,
               intervalH: [1, 2, 3, 6].indexOf(e.intervalH) !== -1 ? e.intervalH : 3,
               winStart: remValidTime(e.winStart) ? e.winStart : "08:00",
               winEnd: remValidTime(e.winEnd) ? e.winEnd : "22:00",
@@ -9415,20 +10673,58 @@
       function remDutyValid(d) {
         return !!d && !d.selected && !isDutyCompleted(d);
       }
-      /* Silinmiş görevin kaydı kalkar; tiklenmiş ya da saati
-         geçmiş görevin hatırlatması durur (ayarları kalır,
-         kendiliğinden yeniden başlamaz) */
+      /* Görevin bitiş tarih/saati geçmiş mi: hatırlatma ve
+         ekler bu noktada kalıcı silinir; sonrasında tik
+         kaldırılsa bile geri gelmez */
+      function remDutyExpired(d) {
+        if (!d) return true;
+        if (isDutyCompleted(d)) return true;
+        return (d.start || d.end) ? dutyEndMs(d) <= Date.now() : false;
+      }
+      /* Tik aç/kapa sonrası hatırlatmayı görev durumuyla
+         eşler: görev saati geçmemişken tiklenirse hatırlatma
+         ayarları, kalan tekrarı ve ekleriyle duraklar (ekran
+         çıkmaz, aktif sayılmaz); tik kaldırılırsa kendiliğinden
+         yeniden başlar, sonraki hatırlatma kaldırma anından
+         aralık sonrasına kurulur. recompute false ise (sayfa
+         açılışında erken tikin düşmesi, düzenleme) sonraki
+         saat kaldığı yerden sürer */
+      function remSyncDutyTick(d, recompute) {
+        if (!d) return;
+        var e = remEntry(d.id, false);
+        if (!e || !e.on) return;
+        if (remDutyExpired(d)) { pruneShareReminders(); return; }
+        if (d.selected) {
+          if (!e.paused) { e.paused = true; saveShareReminders(); }
+        } else if (e.paused) {
+          e.paused = false;
+          if (recompute) e.nextAt = remNextAtFrom(e, Date.now());
+          saveShareReminders();
+        }
+      }
+      /* Silinmiş ya da saati geçmiş görevin hatırlatma kaydı
+         kalıcı kalkar (ekleri de silinir). Saati geçmeden
+         tiklenmiş görevin hatırlatması duraklar: ayarları,
+         kalan tekrarı ve ekleri korunur, tik kaldırılınca
+         kendiliğinden yeniden başlar. Kullanıcı açıkça
+         durdurmuşsa (on kapalı) tik aç/kapa geri getirmez */
       function pruneShareReminders() {
         var changed = false;
         Object.keys(shareRemState.byDuty).forEach(function (k) {
           var e = shareRemState.byDuty[k];
           var d = remDutyById(k);
-          if (!d) { delete shareRemState.byDuty[k]; changed = true; return; }
-          if (e.on && !remDutyValid(d)) { e.on = false; changed = true; }
-          if (e.on && e.remaining !== null && e.remaining <= 0) { e.on = false; changed = true; }
+          if (!d || remDutyExpired(d)) {
+            delete shareRemState.byDuty[k]; changed = true; return;
+          }
+          if (e.on && e.remaining !== null && e.remaining <= 0) {
+            e.on = false; e.paused = false; changed = true;
+          }
+          if (e.on && d.selected && !e.paused) { e.paused = true; changed = true; }
+          if (e.on && e.paused && !d.selected) { e.paused = false; changed = true; }
         });
         if (changed) saveShareReminders();
-        /* Hatırlatması duran görevin saklanan ekleri silinir */
+        /* Saklanan ekler yalnızca görevin bitiş saati
+           geçince ya da görev silinince kalkar */
         shareAttachCleanup();
         return changed;
       }
@@ -9510,7 +10806,7 @@
         var out = [];
         Object.keys(shareRemState.byDuty).forEach(function (k) {
           var e = shareRemState.byDuty[k];
-          if (!e.on) return;
+          if (!e.on || e.paused) return;
           var d = remDutyById(k);
           if (remDutyValid(d)) out.push({ duty: d, entry: e });
         });
@@ -9529,6 +10825,7 @@
       function remEnable(dutyId) {
         var e = remEntry(dutyId, true);
         e.on = true;
+        e.paused = false;
         e.remaining = e.maxRepeat;
         e.nextAt = remNextAtFrom(e, Date.now());
         saveShareReminders();
@@ -9542,6 +10839,9 @@
               shareAttachPersistItem(item, [Number(dutyId)]);
             }
           });
+          if (dutyShareState.teamByDuty[String(dutyId)]) {
+            shareTeamPersistState(dutyShareState.duty);
+          }
           renderDutyShareAttachments();
         }
         renderShareRemindSection();
@@ -9551,15 +10851,12 @@
         var e = remEntry(dutyId, false);
         if (!e) return;
         e.on = false;
+        e.paused = false;
         saveShareReminders();
-        /* Hatırlatma kapanınca ekler silinir; penceredeki
-           önizleme de kalkar */
-        shareAttachDeleteForDuty(dutyId);
-        var overlay = document.getElementById("dutyShareOverlay");
-        if (overlay && !overlay.hidden && !dutyShareState.combined &&
-            dutyShareState.duty && String(dutyShareState.duty.id) === String(dutyId)) {
-          clearDutyShareAttachments();
-        }
+        /* Hatırlatma kapanınca ekler silinmez; görevin saati
+           geçene kadar telefonda kalır ve pencerede
+           görünmeye devam eder */
+        renderDutyShareAttachments();
         renderShareRemindSection();
         render();
       }
@@ -9712,6 +11009,7 @@
         e.maxRepeat = shareRemDraft.maxRepeat;
         if (shareRemDraft.on) {
           e.on = true;
+          e.paused = false;
           if (!wasOn || e.remaining === null) {
             e.remaining = e.maxRepeat;
           } else if (e.maxRepeat !== null && e.remaining > e.maxRepeat) {
@@ -9730,20 +11028,18 @@
                 shareAttachPersistItem(item, [Number(d.id)]);
               }
             });
+            if (dutyShareState.teamByDuty[String(d.id)]) {
+              shareTeamPersistState(d);
+            }
             renderDutyShareAttachments();
           }
         } else {
           e.on = false;
+          e.paused = false;
           saveShareReminders();
-          /* Kapatılıp kaydedilirse ekler silinir; penceredeki
-             önizleme de kalkar */
-          shareAttachDeleteForDuty(d.id);
-          var shareOverlay2 = document.getElementById("dutyShareOverlay");
-          if (shareOverlay2 && !shareOverlay2.hidden &&
-              !dutyShareState.combined && dutyShareState.duty &&
-              String(dutyShareState.duty.id) === String(d.id)) {
-            clearDutyShareAttachments();
-          }
+          /* Kapatılıp kaydedilirse hatırlatma biter; ekler
+             görevin saati geçene kadar kalır */
+          renderDutyShareAttachments();
         }
         shareRemDraft = null;
         var formOverlay = document.getElementById("shareRemindFormOverlay");
@@ -9845,9 +11141,9 @@
       function remStopDue() {
         shareRemDueIds.forEach(function (id) {
           var e = remEntry(id, false);
-          if (e) e.on = false;
-          /* "Kabul eden oldu, durdur" ile durdurulunca ekler silinir */
-          shareAttachDeleteForDuty(id);
+          if (e) { e.on = false; e.paused = false; }
+          /* "Kabul eden oldu, durdur" hatırlatmayı bitirir;
+             ekler görevin saati geçene kadar kalır */
         });
         saveShareReminders();
         closeShareRemindDue();
@@ -9862,8 +11158,9 @@
           e.remaining--;
           if (e.remaining <= 0) {
             e.on = false;
-            /* Tekrar hakkı bitince ekler silinir */
-            shareAttachDeleteForDuty(dutyId);
+            e.paused = false;
+            /* Tekrar hakkı bitince hatırlatma biter; ekler
+               görevin saati geçene kadar kalır */
             return;
           }
         }
@@ -15976,6 +17273,7 @@
           var duty = overdueDutyById(overdueCurrentId);
           if (duty && !duty.selected) {
             duty.selected = true;
+            remSyncDutyTick(duty, true);
             saveDuties();
             render();
           }
@@ -16985,6 +18283,9 @@
             var toggleTarget = dutyByIdAttr(toggleEl);
             if (toggleTarget) {
               toggleTarget.selected = !toggleTarget.selected;
+              /* Tik aç/kapa: saati geçmemiş görevde hatırlatma
+                 duraklar / kendiliğinden yeniden başlar */
+              remSyncDutyTick(toggleTarget, true);
               render();
             }
           }
@@ -17374,7 +18675,7 @@
       }
 
       /* ---------- Görev ekleme ve düzenleme ---------- */
-      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay, saha) {
+      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay, saha, takimlar) {
         var duty = {
           id: state.nextId++, date: date, title: title, hours: hours, source: "manuel", selected: true,
           start: start || "", end: end || "", endDate: endDate || "", matchPeriod: matchPeriod || "",
@@ -17383,7 +18684,9 @@
              veride korunur; formda ve listede gösterilmez. */
           place: "",
           /* Maç sahası; Maç dışında boştur, hesaplara girmez */
-          saha: typeof saha === "string" ? saha : ""
+          saha: typeof saha === "string" ? saha : "",
+          /* Resimden okunan takımlar; Maç dışında boştur */
+          takimlar: typeof takimlar === "string" ? takimlar : ""
         };
         /* Bitişi gelmemiş görev mavi tiksiz başlar, aylık
            toplama katılmaz; beklenen kazancı satırında görünür.
@@ -17782,6 +19085,7 @@
         var sheet = document.getElementById("templateSheet");
         if (!sheet || (!sheet.hidden && !force)) return;
         lastFabFocus = document.activeElement;
+        ocrFormReset();
         renderSuggestions();
         renderDutyChips();
         refreshHoursField();
@@ -18130,6 +19434,9 @@
         dutyWheelPending = false;
         document.getElementById("dutyTitle").value = "";
         clearFormSaha();
+        formTakimlar = "";
+        renderDutyTeamNote();
+        ocrFormReset();
         var fixedPayEl = document.getElementById("dutyFixedPay");
         fixedPayEl.value = "";
         fixedPayEl.placeholder = "Örn. 5.000";
@@ -18585,6 +19892,8 @@
         fixedPayEl.classList.remove("invalid");
         formMatchPeriod = matchPeriodOf(d);
         setFormSaha(isMatchDuty(d.title) && typeof d.saha === "string" ? d.saha : "");
+        formTakimlar = dutyTakimlar(d);
+        renderDutyTeamNote();
         formPreservedHours = (!isMatchDuty(d.title) && !d.end &&
           typeof d.hours === "number" && isFinite(d.hours) &&
           d.hours > 0 && d.hours <= 24 * 31) ? d.hours : null;
@@ -18769,6 +20078,7 @@
         var saveEndDate = !endDate || endDate === date ? "" : endDate;
         var savePeriod = isMatch ? formMatchPeriod : "";
         var saveSaha = effectiveFormSaha(isMatch);
+        var saveTakimlar = isMatch ? (formTakimlar || "").slice(0, 120) : "";
         var displayTitle = dutyDisplayTitle(title, savePeriod);
         var wasEditing = editingId !== null;
         var addedIds = [];
@@ -18781,6 +20091,7 @@
             target.start = saveStart; target.end = saveEnd;
             target.endDate = saveEndDate; target.matchPeriod = savePeriod;
             target.fixedPay = fixedPay; target.saha = saveSaha;
+            target.takimlar = saveTakimlar;
             /* Düzenlenen görevin bitişi henüz gelmemişse mavi
                tiki kalkar; bitişi geçip kullanıcı tikleyince
                yeniden aylık toplama katılır */
@@ -18789,7 +20100,7 @@
           }
           cancelEdit();
         } else {
-          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha);
+          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha, saveTakimlar);
           addedIds.push(state.duties[state.duties.length - 1].id);
           dutySaved = true;
           clearDutyForm();
@@ -18798,6 +20109,9 @@
         document.getElementById("monthInput").value = date.slice(0, 7);
         msg.className = "msg"; msg.textContent = "";
         render();
+        /* Bitiş geçmişe alındıysa ekler silinir; ileri
+           alındıysa yeni bitişe kadar kalır */
+        shareAttachCleanup();
         /* Sayfa açık kalır: yanlış eklediysen Geri al burada görünür.
            Başlangıç tarihi aynı kalır, aynı güne bir görev daha
            ekleyebilirsin. */
@@ -18901,6 +20215,7 @@
           fixedPayMasked: !!(fixedPayEl && fixedPayEl.dataset.maskedFixedPay),
           formMatchPeriod: formMatchPeriod,
           saha: sahaInputEl() ? sahaInputEl().value : "",
+          formTakimlar: formTakimlar,
           sahaPendingPhrase: sahaPendingPhrase,
           sahaChoiceNames: sahaChoiceNames.slice(),
           formPreservedHours: formPreservedHours,
@@ -18933,7 +20248,7 @@
         snap.sig = JSON.stringify([
           snap.editingId, snap.date, snap.title, snap.start, snap.end,
           snap.endDate, snap.hours, snap.fixedPay, snap.fixedPayDraft,
-          snap.fixedPayMasked, snap.formMatchPeriod, snap.saha,
+          snap.fixedPayMasked, snap.formMatchPeriod, snap.saha, snap.formTakimlar,
           snap.sahaPendingPhrase, snap.sahaChoiceNames.join(","),
           snap.formPreservedHours, snap.autoEndSig, snap.autoEndHours,
           snap.wizardEndLater, snap.wizardConfirmedSig,
@@ -19047,6 +20362,8 @@
         formMatchPeriod = snap.formMatchPeriod;
         setFormSaha(snap.saha || "", snap.sahaPendingPhrase || "",
           snap.sahaChoiceNames || []);
+        formTakimlar = snap.formTakimlar || "";
+        renderDutyTeamNote();
         formPreservedHours = snap.formPreservedHours;
         autoEndSig = snap.autoEndSig;
         autoEndHours = snap.autoEndHours;
@@ -19744,7 +21061,7 @@
       }
       function wizardFormSig() {
         var v = wizardFormValues();
-        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod, v.saha].join("|");
+        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod, v.saha, formTakimlar].join("|");
       }
       /* Özet ve uyarılar için formun hesaplanan hâli */
       function wizardComputed() {
@@ -19904,6 +21221,7 @@
           else if (c.isMatch && sahaChoiceNames.length > 1) {
             html += row("Saha", "Seçilmedi — 1. adımda dokunarak seç");
           }
+          if (c.isMatch && formTakimlar) html += row("Takımlar", formTakimlar);
           html += row("Başlangıç", v.date
             ? dutyLongDateText(v.date) + (!v.start ? "" : " · " + v.start.replace(":", "."))
             : "—");
@@ -27815,6 +29133,7 @@
         loadState();
         loadCalMarks();
         loadShareReminders();
+        loadShareTeams();
         /* Saklanan paylaşım ekleri yüklenir; süresi geçmiş
            görevin ekleri açılışta temizlenir */
         shareAttachEnsureLoaded(function () {
