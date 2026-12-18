@@ -18,6 +18,22 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="application-name" content="Polis Mesai Hesapla" />
     <meta name="description" content="Aylık polis mesai ve ek mesai hesabı" />
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://polismesai.github.io/">
+    <meta property="og:title" content="Polis Mesai Hesaplama" />
+    <meta property="og:description" content="Aylık polis mesai ve ek mesai hesabı" />
+    <meta property="og:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
+    <meta property="og:image:secure_url" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Polis Mesai Hesaplama" />
+    <meta name="twitter:description" content="Aylık polis mesai ve ek mesai hesabı" />
+    <meta name="twitter:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
     <meta name="theme-color" content="#0288d1" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
@@ -2451,6 +2467,56 @@
         -webkit-tap-highlight-color: transparent;
       }
       .title-option:active, .title-option:focus-visible { background: var(--primary-soft); outline: none; }
+      /* Maç Saha / Stadyum kutusu: yalnızca görev Maç olunca
+         1. adımda görev seçiminin altında görünür. Yazarken
+         kelime başından eşleşen sahalar öneri listesinde çıkar;
+         birden çok aday kalırsa dokunulabilir seçim kartları
+         görünür, uygulama kendiliğinden yazmaz. */
+      .saha-wrap { margin-top: 14px; }
+      .saha-wrap[hidden], .saha-choice[hidden], .saha-dropdown[hidden] { display: none !important; }
+      .saha-wrap > label { margin-top: 0; font-weight: 800; color: var(--primary-dark); font-size: .95rem; }
+      .saha-input-wrap { position: relative; }
+      .saha-input-wrap input { padding-right: 46px; min-height: 3.1rem; font-size: 1.02rem; border-radius: 12px; }
+      .saha-chevron {
+        position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+        width: 2.6rem; height: 2.6rem; min-height: 2.6rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: none; background: transparent; cursor: pointer;
+        color: var(--primary-dark); font-size: 1rem; line-height: 1;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .saha-dropdown {
+        position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30;
+        max-height: min(300px, 44dvh); overflow-y: auto;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        box-shadow: 0 12px 28px rgba(2, 71, 110, .28); padding: 4px;
+      }
+      .saha-option {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        width: 100%; text-align: left; cursor: pointer; font: inherit;
+        border: none; border-radius: 9px; background: transparent; color: var(--ink);
+        padding: 11px 12px; min-height: 2.9rem; font-weight: 700;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .saha-option .so-name { overflow-wrap: anywhere; }
+      .saha-option .so-region { flex: 0 0 auto; font-size: .82rem; font-weight: 600; color: var(--ink-soft); }
+      .saha-option .so-check { flex: 0 0 auto; color: var(--primary-dark); font-weight: 900; }
+      .saha-option.selected { background: var(--duty-selected-bg); }
+      .saha-option:active, .saha-option:focus-visible { background: var(--primary-soft); outline: none; }
+      .saha-choice { margin-top: 12px; }
+      .saha-choice-title { font-weight: 900; color: var(--primary-dark); font-size: 1.02rem; margin-bottom: 8px; }
+      .saha-choice-card {
+        display: block; width: 100%; text-align: left; cursor: pointer; font: inherit;
+        border: 1.5px solid var(--primary); border-radius: 14px;
+        background: var(--primary-soft); color: var(--ink);
+        padding: 13px 15px; min-height: 3.4rem; margin-bottom: 10px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .saha-choice-card .sc-name { display: block; font-weight: 900; font-size: 1.02rem; color: var(--primary-dark); overflow-wrap: anywhere; }
+      .saha-choice-card .sc-region { display: block; font-size: .86rem; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
+      .saha-choice-card:active, .saha-choice-card:focus-visible { background: var(--duty-selected-bg); outline: none; }
+      .saha-hint { margin-top: 8px; }
+      .entered-sub.saha-sub { color: var(--primary-dark); font-weight: 700; }
       /* Başlangıç / bitiş: tarih ve saat yan yana */
       .datetime-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; }
       .datetime-grid label { margin-top: 12px; }
@@ -3902,24 +3968,7 @@
         window.__deferredInstallPrompt = e;
       });
     </script>
-    <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Polis Mesai Hesaplama">
-<meta property="og:description" content="Aylık polis mesai ve ek mesai hesabı">
-<meta name="description" content="Aylık polis mesai ve ek mesai hesabı">
-<meta property="og:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1080">
-<meta property="og:image:height" content="1080">
-<meta property="og:image:secure_url" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg">
-<meta property="og:url" content="https://polismesai.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Polis Mesai Hesaplama">
-<meta name="twitter:description" content="Aylık polis mesai ve ek mesai hesabı">
-<meta name="twitter:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg">
-</head>
+  </head>
   <body>
     <div class="gate" id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-card">
@@ -4928,6 +4977,22 @@
             </div>
             <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Görev seçimi; yukarı-aşağı kaydır, dokunduğun görevin özeti açılır"></div></div>
             <p class="wizard-hint" id="dutyChipsEmpty" hidden>Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle söyle.</p>
+            <!-- Saha / Stadyum kutusu yalnızca görev Maç olunca görünür;
+                 diğer görevlerde hiç çıkmaz. Saha boş bırakılabilir. -->
+            <div class="saha-wrap" id="sahaWrap" hidden>
+              <label for="dutySaha">Saha / Stadyum</label>
+              <div class="saha-input-wrap">
+                <input type="text" id="dutySaha" placeholder="Sahayı seç veya yaz" autocomplete="off" enterkeyhint="next" role="combobox" aria-expanded="false" aria-controls="sahaDropdown" aria-autocomplete="list" />
+                <button class="saha-chevron" id="sahaChevronBtn" type="button" aria-label="Saha listesini aç">▼</button>
+                <div class="saha-dropdown" id="sahaDropdown" role="listbox" aria-label="Sahalar" hidden></div>
+              </div>
+              <div class="saha-choice" id="sahaChoice" hidden>
+                <div class="saha-choice-title">Hangi saha? Dokunarak seç.</div>
+                <div id="sahaChoiceList"></div>
+                <p class="wizard-hint">Aynı kelime birden çok sahada geçerse uygulama kendiliğinden yazmaz; doğru sahayı sen seçersin.</p>
+              </div>
+              <p class="wizard-hint saha-hint" id="sahaHint">Yazdıkça ya da söyledikçe saha adının ilk, orta veya son kelimesinden eşleşen sahalar çıkar. Saha boş da bırakılabilir.</p>
+            </div>
           </div>
 
           <div class="wizard-pane" id="wizardStep2" hidden>
@@ -5258,6 +5323,8 @@
               matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
               /* Görev yeri (isteğe bağlı); eski kayıtlarda yoktur, boş kalır */
               place: typeof d.place === "string" ? d.place : "",
+              /* Maç sahası; eski kayıtlarda yoktur, boş kalır */
+              saha: typeof d.saha === "string" ? d.saha : "",
               /* Seçim/İhraç sabit ödemesi (elle girilir); eski
                  kayıtlarda yoktur, girilmemiş sayılır */
               fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0) ? d.fixedPay : null
@@ -6310,6 +6377,7 @@
         var d = duties.map(function (x) {
           return x.id + ":" + x.date + ":" + x.title + ":" + x.hours + ":" + (x.selected ? 1 : 0) + ":" + x.start + ":" + x.end +
             ":" + (x.endDate || "") + ":" + (x.matchPeriod || "") + ":" + (x.place || "") +
+            ":" + (x.saha || "") +
             ":" + (typeof x.fixedPay === "number" ? x.fixedPay : "");
         }).join(";");
         var n = notes.map(function (x) {
@@ -6598,6 +6666,7 @@
             endDate: endDate,
             matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
             place: typeof d.place === "string" ? d.place.trim().slice(0, 200) : "",
+            saha: typeof d.saha === "string" ? d.saha.trim().slice(0, 200) : "",
             fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) &&
               d.fixedPay >= 0 && d.fixedPay <= 100000000) ? d.fixedPay : null
           });
@@ -6891,6 +6960,471 @@
       function isMatchDuty(title) {
         return norm(title).split(/[^a-z0-9]+/).indexOf("mac") !== -1;
       }
+      /* ---------- Maç Saha / Stadyum ----------
+         Saha kutusu yalnızca görev Maç olunca (isMatchDuty)
+         1. adımda görünür; diğer görevlerde hiç çıkmaz ve
+         Maç'tan başka göreve dönülürse saha değeri silinir,
+         kayda girmez. Liste KTFF resmî "Sahalar" listesidir
+         (135 saha, bölge bilgisiyle). Yazarken ve sesle
+         eşleştirme kelime başından olur: söylenen/yazılan
+         kelime, saha adının ilk, orta veya son kelimesinin
+         başıyla uyuşursa o saha adaydır (norm() ile Türkçe
+         duyarsız). Listede olmayan ad elle yazılırsa aynen
+         kaydedilir; saha boş bırakılabilir, kayıt engellenmez.
+         Birden çok aday kalırsa uygulama kendiliğinden
+         yazmaz; adaylar dokunulabilir seçim listesi olarak
+         çıkar, seçim yapılmadan kaydedilirse saha boş kalır.
+         Görev adı "Maç" kalır; sahalar görev seçimi
+         tekerleğine ve görev adı önerilerine girmez. Hesap
+         değişmez: kayıt 2 saat, ücret hafta içi 3, hafta
+         sonu ve resmî tatilde 4,5 saat. */
+      var SAHALAR = [
+        /* Lefkoşa (66) */
+        ["Alaniçi Sahası", "Lefkoşa"], ["Altınova Sahası", "Lefkoşa"], ["Arslanköy Sahası", "Lefkoşa"],
+        ["Aydınköy Sahası", "Lefkoşa"], ["Aygün Sahası", "Lefkoşa"], ["Ağırdağ Sahası", "Lefkoşa"],
+        ["Bahçeli Aytunç Şen Stadı", "Lefkoşa"], ["Boğaziçi İbrahim Gadır Stadı", "Lefkoşa"], ["Büyükkaya Sahası", "Lefkoşa"],
+        ["Büyükkonuk Sahası", "Lefkoşa"], ["Cihangir Antrenman Sahası", "Lefkoşa"], ["Cihangir Stadı", "Lefkoşa"],
+        ["Değirmenlik Sadık Cemil Stadı", "Lefkoşa"], ["Dika Kırıkkale Stadı", "Lefkoşa"], ["Düzova Sahası", "Lefkoşa"],
+        ["Dilekkaya Sahası", "Lefkoşa"], ["Ergazi Sahası", "Lefkoşa"], ["Gaziköy Şenol Stadı", "Lefkoşa"],
+        ["Güneşköy Sahası", "Lefkoşa"], ["Haspolat Sahası", "Lefkoşa"], ["Hisarköy Sahası", "Lefkoşa"],
+        ["Kalkanlı Sahası", "Lefkoşa"], ["Karaağaç", "Lefkoşa"], ["Kırıkkale Sahası", "Lefkoşa"],
+        ["Küçük Kaymaklı Şht. Hüseyin Ruso Stadı", "Lefkoşa"], ["LAÜ Rauf Raif Denktaş Spor Salonu", "Lefkoşa"], ["Mağusa Gelişim Akademisi Spor Salonu", "Lefkoşa"],
+        ["Mağusa Halil Hamza Sahası", "Lefkoşa"], ["Mağusa Harika Sahası", "Lefkoşa"], ["Mağusa İdman Yurdu", "Lefkoşa"],
+        ["Metehan Kemal Küçük", "Lefkoşa"], ["Mutluyaka Sahası", "Lefkoşa"], ["Minareliköy Sahası", "Lefkoşa"],
+        ["Necati Taşkın İlkokulu Spor Salonu", "Lefkoşa"], ["Nergisli Sahası", "Lefkoşa"], ["Pınarbaşı Stadı", "Lefkoşa"],
+        ["Serhatköy Sahası", "Lefkoşa"], ["UKÜ Arena", "Lefkoşa"], ["Yarköy Sahası", "Lefkoşa"],
+        ["Yayla Sahası", "Lefkoşa"], ["Yeniceköy Sahası", "Lefkoşa"], ["Yeşilköy Sahası", "Lefkoşa"],
+        ["Yeşilyurt Sahası", "Lefkoşa"], ["Yıldırım Sahası", "Lefkoşa"], ["Yiğitler Sahası", "Lefkoşa"],
+        ["Yılmazköy Mustafa Üçöz Stadı", "Lefkoşa"], ["Çamlıköy Sahası", "Lefkoşa"], ["Çayönü Sahası", "Lefkoşa"],
+        ["Ötüken Sahası", "Lefkoşa"], ["Şirinevler Sahası", "Lefkoşa"], ["Akçay Rauf Raif Denktaş Stadı", "Lefkoşa"],
+        ["Alayköy Stadı", "Lefkoşa"], ["Atatürk Spor Kompleksi Antrenman Sahası", "Lefkoşa"], ["Balıkesir Stadı", "Lefkoşa"],
+        ["Demirhan Ramadan Yücel Stadı", "Lefkoşa"], ["Göçmenköy Sentetik Sahası", "Lefkoşa"], ["Göçmenköy Stadı", "Lefkoşa"],
+        ["Gönyeli Stadı", "Lefkoşa"], ["Hamitköy Esat Erdoğmuş Stadı", "Lefkoşa"], ["Lefkoşa Atatürk Stadı", "Lefkoşa"],
+        ["Lefkoşa Attila Topaloğlu Sahası", "Lefkoşa"], ["Lefkoşa Ortaköy İrsen Küçük Stadı", "Lefkoşa"], ["Lefkoşa YDÜ Futbol Sahası", "Lefkoşa"],
+        ["Lefkoşa Yusuf Kaptan Sahası", "Lefkoşa"], ["Turunçlu Hasan Bardakko Stadı", "Lefkoşa"], ["YDÜ RA 25 Spor Salonu", "Lefkoşa"],
+        /* Girne (21) */
+        ["Akdeniz Mustafa Güneralp Stadı", "Girne"], ["Alsancak Mustafa Hidayet Çağlar Stadı", "Girne"], ["Arkın Bellapais Stadı", "Girne"],
+        ["Ağırdağ Boğaz Ahmet Dayı Stadı", "Girne"], ["Esentepe Erdal Barut Stadı", "Girne"], ["Esentepe Mehmet Kim Stadı", "Girne"],
+        ["Karaoğlanoğlu Orhan Dural Stadı", "Girne"], ["Karşıyaka Şampiyon Melekler Stadı", "Girne"], ["Lapta Şht. Şevket Kadir Stadı", "Girne"],
+        ["Taşkent 15 Ağustos Şehitler Stadı", "Girne"], ["Çamlıbel Ahmet Ratip Okkan Stadı", "Girne"], ["Çatalköy Nihat Bağcıer Stadı", "Girne"],
+        ["Dağyolu Stadı", "Girne"], ["Dikmen Dr. Fazıl Küçük Stadı", "Girne"], ["Girne 20 Temmuz Mete Adanır Stadı", "Girne"],
+        ["Girne Acapulco Sports Park", "Girne"], ["Girne Ertuğrul Apakan Spor Salonu", "Girne"], ["Girne Pia Bella Sahası", "Girne"],
+        ["Kozanköy Raif Rauf Denktaş Stadı", "Girne"], ["Ozanköy Mustafa Özkayım Stadı", "Girne"], ["Tepebaşı Turgay Ersalıcı Stadı", "Girne"],
+        /* Gazimağusa (24) */
+        ["Gazimağusa Canbulat Stadı", "Gazimağusa"], ["Geçitkale Stadı", "Gazimağusa"], ["Güvercinlik Bay Therma Stadı", "Gazimağusa"],
+        ["Mormenekşe Cemal Balses Stadı", "Gazimağusa"], ["Paşaköy Hasan Onalt Stadı", "Gazimağusa"], ["Tuzla Stadı", "Gazimağusa"],
+        ["Yeniboğaziçi Osman Ergün Mehmet Stadı", "Gazimağusa"], ["İnönü Stadı", "Gazimağusa"], ["Akdoğan Polatpaşa Lisesi Sahası", "Gazimağusa"],
+        ["Akdoğan Özgürlük Stadı", "Gazimağusa"], ["Akova Eray Vudalı Stadı", "Gazimağusa"], ["Beyarmudu Mustafa Taner Yalluri Stadı", "Gazimağusa"],
+        ["Dörtyol Stadı", "Gazimağusa"], ["Görneç Üç Şehitler Stadı", "Gazimağusa"], ["Gazimağusa Dr. Fazıl Küçük Stadı", "Gazimağusa"],
+        ["Gazimağusa Lala Mustafa Paşa Spor Salonu", "Gazimağusa"], ["Gazimağusa Yonpaş Arena", "Gazimağusa"], ["Maraş Necip Halil Kartal Stadı", "Gazimağusa"],
+        ["Pile Aydan Karahan Stadı", "Gazimağusa"], ["Serdarlı 14 Ağustos Stadı", "Gazimağusa"], ["Türkmenköy Suma Zafer Stadı", "Gazimağusa"],
+        ["Vadili 14 Ağustos Stadı", "Gazimağusa"], ["Çanakkale Muharrem Döveç Stadı", "Gazimağusa"], ["İncirli Hüseyin Altıncıoğlu Stadı", "Gazimağusa"],
+        /* İskele (10) */
+        ["Civisil Zehra Çırakoğlu Stadı", "İskele"], ["Kaplıca Emre Genç Stadı", "İskele"], ["İskele Şht. Eren Bülbül Stadı", "İskele"],
+        ["Dipkarpaz Stadı", "İskele"], ["Kumyalı Şht. Süleyman Gül Stadı", "İskele"], ["Mehmetçik Stadı", "İskele"],
+        ["Tatlısu Rauf Raif Denktaş Stadı", "İskele"], ["Yedikonuk Sahası", "İskele"], ["Yenierenköy 8 Ağustos Stadı", "İskele"],
+        ["İskele Cumhuriyet Stadı", "İskele"],
+        /* Güzelyurt (10) */
+        ["Bostancı Tahsin Mertekçi Stadı", "Güzelyurt"], ["Gayretköy Sahası", "Güzelyurt"], ["Bostancı Bağcıl Stadı", "Güzelyurt"],
+        ["Güzelyurt Atatürk Spor Salonu", "Güzelyurt"], ["Güzelyurt Baf Ülkü Yurdu Alpay Volkan Sahası", "Güzelyurt"], ["Güzelyurt Besim Erdenay Sahası", "Güzelyurt"],
+        ["Güzelyurt Binatlı Erhan Şendur Sahası", "Güzelyurt"], ["Güzelyurt Üner Berkalp Stadı", "Güzelyurt"], ["ODTÜ Spor Salonu", "Güzelyurt"],
+        ["Zümrütköy Stadı", "Güzelyurt"],
+        /* Lefke (4) */
+        ["Denizli Bilal İyigün Stadı", "Lefke"], ["Doğancı Emek Stadı", "Lefke"], ["Gaziveren Hüseyin Özkorkut Stadı", "Lefke"],
+        ["Lefke 16 Ağustos Stadı", "Lefke"]
+      ];
+      /* Saha adındaki genel kelimeler tek başına sahayı
+         belirlemez; sesle eşleştirmede yalnızca ayırt edici
+         kelimeyle birlikte puan kazandırır ("Cihangir
+         Stadı" ile "Cihangir Antrenman Sahası" böyle ayrılır) */
+      var SAHA_GENERIC = { stadi: 1, sahasi: 1, spor: 1, salonu: 1,
+        arena: 1, park: 1, sports: 1, futbol: 1, antrenman: 1,
+        sentetik: 1, kompleksi: 1, ilkokulu: 1, lisesi: 1,
+        dr: 1, sht: 1 };
+      function sahaWordsOf(name) {
+        return norm(name).split(/[^a-z0-9]+/).filter(function (w) { return !!w; });
+      }
+      var SAHA_INDEX = SAHALAR.map(function (s) {
+        return { name: s[0], region: s[1], words: sahaWordsOf(s[0]) };
+      });
+      function sahaByName(name) {
+        var key = norm(name || "").trim();
+        for (var i = 0; i < SAHA_INDEX.length; i++) {
+          if (norm(SAHA_INDEX[i].name) === key) return SAHA_INDEX[i];
+        }
+        return null;
+      }
+      /* Öneri/seçim sıralaması: kısa ad önce (örn. Cihangir
+         Stadı, Cihangir Antrenman Sahası'ndan önce; Vadili
+         14 Ağustos Stadı, Serdarlı 14 Ağustos Stadı'ndan önce) */
+      function sahaSort(list) {
+        return list.slice().sort(function (a, b) {
+          return a.name.length - b.name.length ||
+            a.name.localeCompare(b.name, "tr-TR");
+        });
+      }
+      /* Yazarken arama: yazılan her kelime, saha adının bir
+         kelimesinin başıyla uyuşmalıdır ("cih" -> Cihangir
+         Stadı + Cihangir Antrenman Sahası, "met" -> Girne
+         20 Temmuz Mete Adanır Stadı, "ona" -> Paşaköy Hasan
+         Onalt Stadı, "14 ağustos" -> iki 14 Ağustos stadı).
+         Kutu boşken liste bölge sırasıyla bütünüyle çıkar. */
+      function sahaSearch(query) {
+        var toks = norm(query || "").split(/[^a-z0-9]+/)
+          .filter(function (t) { return !!t; });
+        if (!toks.length) return SAHA_INDEX.slice();
+        /* Tam kelime eşleşmesi yarım kelimeden önce gelir:
+           "met" önce Mete Adanır'ı, sonra Metehan'ı gösterir */
+        return SAHA_INDEX.map(function (s) {
+          var rank = 0, ok = true;
+          toks.forEach(function (t) {
+            var best = null;
+            s.words.forEach(function (w) {
+              if (w.indexOf(t) === 0) {
+                var diff = w.length - t.length;
+                if (best === null || diff < best) best = diff;
+              }
+            });
+            if (best === null) ok = false;
+            else rank += best;
+          });
+          return ok ? { s: s, rank: rank } : null;
+        }).filter(function (x) { return !!x; })
+          .sort(function (a, b) {
+            return a.rank - b.rank ||
+              a.s.name.length - b.s.name.length ||
+              a.s.name.localeCompare(b.s.name, "tr-TR");
+          }).map(function (x) { return x.s; });
+      }
+      /* Yazılan sözler birden çok sahanın tam kelimesiyse
+         (örn. "14 Ağustos", "Hasan", "Cihangir") seçim
+         listesi çıkar; yarım kelimede ("cih", "met") öneri
+         listesi çıkar. Tam saha adı yazılmışsa seçim çıkmaz. */
+      function sahaChoiceForQuery(query) {
+        var toks = norm(query || "").split(/[^a-z0-9]+/)
+          .filter(function (t) { return !!t; });
+        if (!toks.length || sahaByName(query)) return null;
+        var matches = sahaSearch(query);
+        if (matches.length < 2 || matches.length > 6) return null;
+        var allFull = toks.every(function (t) {
+          return matches.every(function (s) {
+            return s.words.indexOf(t) !== -1;
+          });
+        });
+        return allFull ? matches : null;
+      }
+      /* Kayıtlı görevin sahası: yalnızca Maç görevinde ve
+         doluysa gösterilir; eski kayıtlarda alan yoktur,
+         boş sayılır */
+      function dutySaha(d) {
+        return d && isMatchDuty(d.title) && typeof d.saha === "string"
+          ? d.saha.trim() : "";
+      }
+      /* Form durumu: seçim listesi bekliyorsa kutudaki söz
+         (örn. "14 Ağustos") saha adı değildir; seçim
+         yapılmadan kaydedilirse saha boş kalır */
+      var sahaPendingPhrase = "";
+      var sahaChoiceNames = [];
+      var formWasMatch = false;
+      function sahaInputEl() { return document.getElementById("dutySaha"); }
+      function effectiveFormSaha(isMatch) {
+        if (!isMatch) return "";
+        var el = sahaInputEl();
+        var v = el ? el.value.trim().replace(/\s+/g, " ") : "";
+        if (sahaPendingPhrase && norm(v) === norm(sahaPendingPhrase)) return "";
+        return v.slice(0, 200);
+      }
+      function hideSahaDropdown() {
+        var box = document.getElementById("sahaDropdown");
+        if (box) box.hidden = true;
+        var el = sahaInputEl();
+        if (el) el.setAttribute("aria-expanded", "false");
+      }
+      function renderSahaChoice() {
+        var wrap = document.getElementById("sahaChoice");
+        var list = document.getElementById("sahaChoiceList");
+        var hint = document.getElementById("sahaHint");
+        if (!wrap || !list) return;
+        var show = sahaChoiceNames.length > 1;
+        wrap.hidden = !show;
+        if (hint) hint.hidden = show;
+        list.innerHTML = "";
+        if (!show) return;
+        sahaChoiceNames.forEach(function (name) {
+          var s = sahaByName(name);
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "saha-choice-card";
+          btn.setAttribute("aria-label", name + " sahasını seç");
+          var nm = document.createElement("span");
+          nm.className = "sc-name"; nm.textContent = name;
+          var rg = document.createElement("span");
+          rg.className = "sc-region"; rg.textContent = s ? s.region : "";
+          btn.appendChild(nm); btn.appendChild(rg);
+          btn.addEventListener("click", function () {
+            setFormSaha(name);
+            refreshHoursField();
+            noteDutyFormChanged();
+          });
+          list.appendChild(btn);
+        });
+      }
+      function setFormSaha(value, pendingPhrase, choiceNames) {
+        var el = sahaInputEl();
+        if (el) el.value = value || "";
+        sahaPendingPhrase = pendingPhrase || "";
+        sahaChoiceNames = choiceNames ? choiceNames.slice() : [];
+        hideSahaDropdown();
+        renderSahaChoice();
+      }
+      function clearFormSaha() { setFormSaha(""); }
+      function showSahaDropdown() {
+        var box = document.getElementById("sahaDropdown");
+        var el = sahaInputEl();
+        if (!box || !el) return;
+        /* Seçim listesi bekliyorsa öneri listesi açılmaz */
+        if (sahaChoiceNames.length > 1 &&
+            norm(el.value.trim()) === norm(sahaPendingPhrase)) {
+          hideSahaDropdown();
+          renderSahaChoice();
+          return;
+        }
+        var query = el.value.trim();
+        var exact = sahaByName(query);
+        var items;
+        if (exact) {
+          /* Tam ad yazılıyken aynı ilk kelimeli sahalar da
+             görünür; seçili olan tikle işaretlenir */
+          var first = exact.words[0];
+          items = [exact].concat(sahaSort(SAHA_INDEX.filter(function (s) {
+            return s !== exact && s.words[0].indexOf(first) === 0;
+          })));
+        } else {
+          items = sahaSearch(query);
+        }
+        box.innerHTML = "";
+        if (!items.length) { hideSahaDropdown(); return; }
+        items.forEach(function (s) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "saha-option" + (exact === s ? " selected" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", exact === s ? "true" : "false");
+          btn.setAttribute("aria-label", s.name + ", " + s.region + " sahasını seç");
+          var nm = document.createElement("span");
+          nm.className = "so-name"; nm.textContent = s.name;
+          btn.appendChild(nm);
+          if (exact === s) {
+            var ck = document.createElement("span");
+            ck.className = "so-check"; ck.textContent = "✓";
+            ck.setAttribute("aria-hidden", "true");
+            btn.appendChild(ck);
+          }
+          var rg = document.createElement("span");
+          rg.className = "so-region"; rg.textContent = s.region;
+          btn.appendChild(rg);
+          btn.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault();
+            setFormSaha(s.name);
+            refreshHoursField();
+            noteDutyFormChanged();
+          });
+          box.appendChild(btn);
+        });
+        box.hidden = false;
+        el.setAttribute("aria-expanded", "true");
+      }
+      /* Kutu görünürlüğü görev adına bağlıdır: Maç'ta görünür,
+         başka görevde kapanır ve saha değeri silinir */
+      function syncSahaVisibility(isMatch) {
+        var wrap = document.getElementById("sahaWrap");
+        if (wrap) wrap.hidden = !isMatch;
+        if (formWasMatch && !isMatch) clearFormSaha();
+        if (!isMatch) hideSahaDropdown();
+        formWasMatch = !!isMatch;
+      }
+      (function wireSahaBox() {
+        var el = sahaInputEl();
+        if (!el) return;
+        el.addEventListener("input", function () {
+          var query = el.value.trim();
+          var choice = sahaChoiceForQuery(query);
+          if (choice) {
+            sahaPendingPhrase = query;
+            sahaChoiceNames = choice.map(function (s) { return s.name; });
+            hideSahaDropdown();
+            renderSahaChoice();
+          } else {
+            sahaPendingPhrase = "";
+            sahaChoiceNames = [];
+            renderSahaChoice();
+            showSahaDropdown();
+          }
+          refreshHoursField();
+          noteDutyFormChanged();
+        });
+        el.addEventListener("focus", showSahaDropdown);
+        el.addEventListener("click", showSahaDropdown);
+        el.addEventListener("blur", function () {
+          setTimeout(hideSahaDropdown, 180);
+        });
+        el.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            hideSahaDropdown();
+            document.getElementById("addDutyBtn").click();
+          } else if (ev.key === "Escape") {
+            hideSahaDropdown();
+          }
+        });
+        var chevron = document.getElementById("sahaChevronBtn");
+        if (chevron) {
+          chevron.addEventListener("pointerdown", function (ev) {
+            ev.preventDefault();
+            var box = document.getElementById("sahaDropdown");
+            if (box && !box.hidden) hideSahaDropdown();
+            else showSahaDropdown();
+          });
+        }
+      })();
+      /* Sesle saha: cümlede maç / stad / stadında / stadyum /
+         stadyumunda / saha / sahası / sahasında kelimelerinden
+         biri (ekleri köke indirerek) geçerse görev Maç sayılır
+         ve saha araması yapılır. Cümledeki kelimeler saha
+         adlarındaki kelimelerle kelime başından eşleştirilir;
+         tek aday sahayı doldurur, birden çok aday seçim
+         listesi çıkarır, aday yoksa saha boş kalır. Saha
+         kelimeleri görev adına ve tarihe karışmaz: eşleşen
+         kelimeler cümleden çıkarılır ("14 Ağustos stadında
+         maç" tarih sanılmaz). Yalnızca "maç" geçiyor ve
+         eşleşen kelimeler gün+ay ise ("14 Ağustos maç") o
+         tarih sayılır, saha aranmaz. */
+      function sahaTriggerKind(tok) {
+        if (/^mac(i|u|ta|te|da|de|a|e|in|un|lar|lari|larda|lara)?$/.test(tok)) return "mac";
+        if (/^stad(i|u|in|un|da|de|ta|te|a|e|inda|inde|ina|ine|indan|inden|ini|inu|lar|lari|larda)?$/.test(tok)) return "stad";
+        if (/^stadyum(u|un|da|de|a|e|unda|unde|una|une|undan|unden|unu|lar|lari|larda)?$/.test(tok)) return "stad";
+        if (/^saha(si|su|da|de|ya|ye|yi|yu|nin|nun|sinda|sinde|sina|sine|sindan|sinden|sini|sunu|lar|lari|larda)?$/.test(tok)) return "saha";
+        return "";
+      }
+      function sahaTokenMatchesWord(tok, word) {
+        if (!tok || !word) return false;
+        if (tok === word) return true;
+        if (/^\d+$/.test(tok) || /^\d+$/.test(word)) return false;
+        /* Yarım duyulan kelime de kelime başından uyar */
+        if (tok.length >= 3 && word.indexOf(tok) === 0) return true;
+        /* Ekli hâl köke iner: "adanırda" -> adanır, "cihangirde" -> cihangir */
+        if (tok.indexOf(word) === 0) {
+          return /^(da|de|ta|te|a|e|i|u|yi|yu|ya|ye|dan|den|tan|ten|nin|nun|si|su|sinda|sinde|nda|nde)$/
+            .test(tok.slice(word.length));
+        }
+        return false;
+      }
+      var SAHA_MONTH_WORDS = { ocak: 1, subat: 1, mart: 1, nisan: 1,
+        mayis: 1, haziran: 1, temmuz: 1, agustos: 1, eylul: 1,
+        ekim: 1, kasim: 1, aralik: 1 };
+      function sahaVoiceExtract(normText) {
+        var tokens = normText.trim() ? normText.trim().split(/\s+/) : [];
+        var kinds = tokens.map(sahaTriggerKind);
+        var triggerIdx = [];
+        kinds.forEach(function (k, i) { if (k) triggerIdx.push(i); });
+        if (!triggerIdx.length) return null;
+        var hasStadSaha = kinds.some(function (k) {
+          return k === "stad" || k === "saha";
+        });
+        /* Yalnızca tetikleyicinin çevresindeki kelimeler
+           saha adı olabilir; cümlenin öbür ucundaki tarih
+           ve saat kelimeleri sahaya karışmaz */
+        function inWindow(i) {
+          return triggerIdx.some(function (t) {
+            return i >= t - 6 && i <= t + 6;
+          });
+        }
+        var scored = [];
+        SAHA_INDEX.forEach(function (s) {
+          var distinctIdx = [], genericIdx = [], wordIdx = [];
+          tokens.forEach(function (tok, i) {
+            if (!inWindow(i) || kinds[i]) return;
+            /* "saat 14"teki sayı saattir, saha sayısı değildir */
+            if (/^\d+$/.test(tok) &&
+                ["saat", "baslangic", "bitis"].indexOf(tokens[i - 1] || "") !== -1) return;
+            for (var wi = 0; wi < s.words.length; wi++) {
+              var w = s.words[wi];
+              if (!sahaTokenMatchesWord(tok, w)) continue;
+              if (SAHA_GENERIC[w]) genericIdx.push(i);
+              else { distinctIdx.push(i); wordIdx.push(wi); }
+              break;
+            }
+          });
+          /* Ay adından önceki sayı, ay da eşleşmedikçe tarihtir:
+             "14 Aralık Vadili stadında" 14'ü sahaya yazmaz */
+          var keptDistinct = [], keptWords = [];
+          distinctIdx.forEach(function (i, pos) {
+            if (/^\d+$/.test(tokens[i])) {
+              var next = tokens[i + 1] || "";
+              if (SAHA_MONTH_WORDS[next] &&
+                  !distinctIdx.some(function (j) { return tokens[j] === next; })) {
+                return;
+              }
+            }
+            keptDistinct.push(i); keptWords.push(wordIdx[pos]);
+          });
+          distinctIdx = keptDistinct; wordIdx = keptWords;
+          if (!distinctIdx.length) return;
+          /* Yalnızca sayı eşleşmesi saha belirlemez:
+             "stadında maç 14" saha boş kalır */
+          var hasNameWord = distinctIdx.some(function (i) {
+            return !/^\d+$/.test(tokens[i]);
+          });
+          if (!hasNameWord) return;
+          /* "stad / saha" sözü genel kelimeyi de eşleştirir:
+             stad -> Stadı, saha -> Sahası */
+          kinds.forEach(function (k, i) {
+            if (k === "stad" && s.words.indexOf("stadi") !== -1) genericIdx.push(i);
+            if (k === "saha" && s.words.indexOf("sahasi") !== -1) genericIdx.push(i);
+          });
+          scored.push({ saha: s, distinctIdx: distinctIdx,
+            genericIdx: genericIdx, wordIdx: wordIdx,
+            score: distinctIdx.length * 2 + genericIdx.length,
+            dateLike: distinctIdx.every(function (i) {
+              return /^\d+$/.test(tokens[i]) || SAHA_MONTH_WORDS[tokens[i]];
+            }) });
+        });
+        var strip = {};
+        kinds.forEach(function (k, i) {
+          if (k === "stad" || k === "saha") strip[i] = 1;
+        });
+        var result = { trigger: true, saha: "", candidates: [],
+          phrase: "", strip: strip };
+        if (!scored.length) return result;
+        var best = Math.max.apply(null, scored.map(function (x) { return x.score; }));
+        var top = scored.filter(function (x) { return x.score === best; });
+        /* Yalnızca "maç" denmiş ve eşleşme gün+ay ise tarihtir */
+        if (!hasStadSaha && top.every(function (x) { return x.dateLike; })) {
+          return null;
+        }
+        top = top.slice().sort(function (a, b) {
+          return a.saha.name.length - b.saha.name.length ||
+            a.saha.name.localeCompare(b.saha.name, "tr-TR");
+        });
+        top.forEach(function (x) {
+          x.distinctIdx.concat(x.genericIdx).forEach(function (i) {
+            strip[i] = 1;
+          });
+        });
+        if (top.length === 1) {
+          result.saha = top[0].saha.name;
+        } else {
+          result.candidates = top.map(function (x) { return x.saha.name; });
+          /* Seçim kutusunda söylenen söz görünür: adayların
+             ortak kelimeleri (örn. "14 Ağustos") */
+          var first = top[0];
+          var lo = Math.min.apply(null, first.wordIdx);
+          var hi = Math.max.apply(null, first.wordIdx);
+          result.phrase = first.saha.name.split(/\s+/).slice(lo, hi + 1).join(" ");
+        }
+        return result;
+      }
+
       /* Görev türü başlıktan anlaşılır (Türkçe büyük/küçük harf
          duyarsız, başlık içinde geçmesi yeterli):
          - "fixed": Seçim / İhraç. %25,00 kuralından bağımsız sabit
@@ -7290,7 +7824,8 @@
             (holidayName(k) ? " · Resmî tatil" : "") + ")";
         }
         var lines = [
-          "Görev: " + dutyDisplayTitle(d.title, matchPeriodOf(d)),
+          "Görev: " + dutyDisplayTitle(d.title, matchPeriodOf(d)) +
+            (dutySaha(d) ? " · " + dutySaha(d) : ""),
           "Tarih: " + (dutyEndOffset(d) > 0
             ? dayText(d.date) + " - " + dayText(dutyEndKey(d))
             : dayText(d.date))
@@ -12301,6 +12836,7 @@
         return list.map(function (d) {
           return d.id + ":" + d.date + ":" + d.title + ":" + d.hours + ":" + (d.selected ? 1 : 0) + ":" + d.start + ":" + d.end +
             ":" + (d.endDate || "") + ":" + (d.matchPeriod || "") + ":" + (d.place || "") +
+            ":" + (d.saha || "") +
             ":" + (typeof d.fixedPay === "number" ? d.fixedPay : "");
         }).join(";");
       }
@@ -14354,6 +14890,10 @@
           if (pending || d.hours === null) {
             subHtml += "<span class='entered-sub pending-sub'>Bitiş bekleniyor</span>";
           }
+          if (dutySaha(d)) {
+            subHtml = "<span class='entered-sub saha-sub'>" +
+              esc(dutySaha(d)) + "</span>" + subHtml;
+          }
           var titleCell = esc(d.title) + subHtml;
           /* TARİH / SAAT / GÜN: tarih, başlangıç-bitiş saati, gün
              kısaltması + Hafta içi/sonu; resmî tatilse kırmızı
@@ -14984,14 +15524,16 @@
       }
 
       /* ---------- Görev ekleme ve düzenleme ---------- */
-      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay) {
+      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay, saha) {
         var duty = {
           id: state.nextId++, date: date, title: title, hours: hours, source: "manuel", selected: true,
           start: start || "", end: end || "", endDate: endDate || "", matchPeriod: matchPeriod || "",
           fixedPay: (typeof fixedPay === "number" && isFinite(fixedPay) && fixedPay >= 0) ? fixedPay : null,
           /* Eski kayıtlardaki yer bilgisi veri kaybı olmasın diye saklanan
              veride korunur; formda ve listede gösterilmez. */
-          place: ""
+          place: "",
+          /* Maç sahası; Maç dışında boştur, hesaplara girmez */
+          saha: typeof saha === "string" ? saha : ""
         };
         /* Bitişi gelmemiş görev mavi tiksiz başlar, aylık
            toplama katılmaz; beklenen kazancı satırında görünür.
@@ -15141,6 +15683,7 @@
           : "Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.";
         var matchNote = document.getElementById("matchNote");
         matchNote.hidden = !isMatch;
+        syncSahaVisibility(isMatch);
         var summaryMatchNote = document.getElementById("summaryMatchNote");
         if (summaryMatchNote) summaryMatchNote.hidden = !isMatch;
         /* Seçim/İhraç başlığında Sabit Ödeme alanı görünür;
@@ -15736,6 +16279,7 @@
         dutyWheelSelectedTitle = "";
         dutyWheelPending = false;
         document.getElementById("dutyTitle").value = "";
+        clearFormSaha();
         var fixedPayEl = document.getElementById("dutyFixedPay");
         fixedPayEl.value = "";
         fixedPayEl.placeholder = "Örn. 5.000";
@@ -16187,6 +16731,7 @@
         delete fixedPayEl.dataset.fixedPayDraft;
         fixedPayEl.classList.remove("invalid");
         formMatchPeriod = matchPeriodOf(d);
+        setFormSaha(isMatchDuty(d.title) && typeof d.saha === "string" ? d.saha : "");
         formPreservedHours = (!isMatchDuty(d.title) && !d.end &&
           typeof d.hours === "number" && isFinite(d.hours) &&
           d.hours > 0 && d.hours <= 24 * 31) ? d.hours : null;
@@ -16370,6 +16915,7 @@
         var saveEnd = end;
         var saveEndDate = !endDate || endDate === date ? "" : endDate;
         var savePeriod = isMatch ? formMatchPeriod : "";
+        var saveSaha = effectiveFormSaha(isMatch);
         var displayTitle = dutyDisplayTitle(title, savePeriod);
         var wasEditing = editingId !== null;
         var addedIds = [];
@@ -16381,7 +16927,7 @@
             target.date = date; target.title = title; target.hours = hours;
             target.start = saveStart; target.end = saveEnd;
             target.endDate = saveEndDate; target.matchPeriod = savePeriod;
-            target.fixedPay = fixedPay;
+            target.fixedPay = fixedPay; target.saha = saveSaha;
             /* Düzenlenen görevin bitişi henüz gelmemişse mavi
                tiki kalkar; bitişi geçip kullanıcı tikleyince
                yeniden aylık toplama katılır */
@@ -16390,7 +16936,7 @@
           }
           cancelEdit();
         } else {
-          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay);
+          addDuty(date, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha);
           addedIds.push(state.duties[state.duties.length - 1].id);
           dutySaved = true;
           clearDutyForm();
@@ -16405,7 +16951,8 @@
         if (addedIds.length) {
           showUndo(addedIds);
           /* Kartta görevin kısa özeti: adı, tarihi ve saatleri */
-          var addedSummary = displayTitle + " • " +
+          var addedSummary = displayTitle +
+            (saveSaha ? " • " + saveSaha : "") + " • " +
             (saveEndDate ? fmtDateDots(date) + " - " + fmtDateDots(saveEndDate) : fmtDateDots(date)) +
             (saveStart ? " • " + saveStart + (saveEnd ? "–" + saveEnd : "") : "") +
             (hours !== null && hours > 0 ? " (" + fmt(hours) + " saat)" : "");
@@ -16500,6 +17047,9 @@
             ? fixedPayEl.dataset.fixedPayDraft : "",
           fixedPayMasked: !!(fixedPayEl && fixedPayEl.dataset.maskedFixedPay),
           formMatchPeriod: formMatchPeriod,
+          saha: sahaInputEl() ? sahaInputEl().value : "",
+          sahaPendingPhrase: sahaPendingPhrase,
+          sahaChoiceNames: sahaChoiceNames.slice(),
           formPreservedHours: formPreservedHours,
           autoEndSig: autoEndSig,
           autoEndHours: autoEndHours,
@@ -16530,7 +17080,8 @@
         snap.sig = JSON.stringify([
           snap.editingId, snap.date, snap.title, snap.start, snap.end,
           snap.endDate, snap.hours, snap.fixedPay, snap.fixedPayDraft,
-          snap.fixedPayMasked, snap.formMatchPeriod,
+          snap.fixedPayMasked, snap.formMatchPeriod, snap.saha,
+          snap.sahaPendingPhrase, snap.sahaChoiceNames.join(","),
           snap.formPreservedHours, snap.autoEndSig, snap.autoEndHours,
           snap.wizardEndLater, snap.wizardConfirmedSig,
           snap.wizardNewDutyOpen, snap.newDutyWrapHidden,
@@ -16641,6 +17192,8 @@
           fixedPayEl.classList.remove("invalid");
         }
         formMatchPeriod = snap.formMatchPeriod;
+        setFormSaha(snap.saha || "", snap.sahaPendingPhrase || "",
+          snap.sahaChoiceNames || []);
         formPreservedHours = snap.formPreservedHours;
         autoEndSig = snap.autoEndSig;
         autoEndHours = snap.autoEndHours;
@@ -17326,9 +17879,11 @@
         refreshHoursField();
       }
       function wizardFormValues() {
+        var title = document.getElementById("dutyTitle").value.trim();
         return {
           date: document.getElementById("dutyDate").value,
-          title: document.getElementById("dutyTitle").value.trim(),
+          title: title,
+          saha: effectiveFormSaha(isMatchDuty(title)),
           start: document.getElementById("dutyStart").value,
           end: document.getElementById("dutyEnd").value,
           endDate: document.getElementById("dutyEndDate").value
@@ -17336,7 +17891,7 @@
       }
       function wizardFormSig() {
         var v = wizardFormValues();
-        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod].join("|");
+        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod, v.saha].join("|");
       }
       /* Özet ve uyarılar için formun hesaplanan hâli */
       function wizardComputed() {
@@ -17492,6 +18047,10 @@
           var html = "";
           html += row("Görev", v.title
             ? dutyDisplayTitle(v.title, c.isMatch ? formMatchPeriod : "") : "—");
+          if (c.isMatch && v.saha) html += row("Saha", v.saha);
+          else if (c.isMatch && sahaChoiceNames.length > 1) {
+            html += row("Saha", "Seçilmedi — 1. adımda dokunarak seç");
+          }
           html += row("Başlangıç", v.date
             ? dutyLongDateText(v.date) + (!v.start ? "" : " · " + v.start.replace(":", "."))
             : "—");
@@ -19311,8 +19870,26 @@
         var out = { date: "", endDate: "", times: [], start: "", end: "",
           startExplicit: false, endExplicit: false, title: "",
           period: "", endOffset: null, incomplete: false, score: 0,
-          guessed: false, durationHours: null };
+          guessed: false, durationHours: null,
+          saha: "", sahaCandidates: [], sahaPhrase: "",
+          sahaTrigger: false };
         var rest = text;
+        /* Maç saha sözleri tarih/saat/görev adı ayrıştırmasından
+           önce çıkarılır: "Cihangir Stadı'nda maç saat 14" ->
+           görev Maç, saha Cihangir Stadı, başlangıç 14.00.
+           Birden çok adayda saha yazılmaz, seçim listesi çıkar */
+        var sahaVoice = sahaVoiceExtract(rest);
+        if (sahaVoice) {
+          out.sahaTrigger = true;
+          out.saha = sahaVoice.saha;
+          out.sahaCandidates = sahaVoice.candidates;
+          out.sahaPhrase = sahaVoice.phrase;
+          out.score += 2;
+          var sahaRestToks = rest.trim().split(/\s+/);
+          rest = " " + sahaRestToks.filter(function (t, i) {
+            return !sahaVoice.strip[i];
+          }).join(" ") + " ";
+        }
         function eat(re) {
           var m = rest.match(re);
           if (m) rest = rest.replace(m[0], " ");
@@ -20255,8 +20832,8 @@
 
         /* Maç gündüz/gece (saat sözleri tüketilmeden önceki hâl:
            "gece maçı"ndaki gece saat niteleyicisi sanılmasın) */
-        if (/\bgunduz\b/.test(restBeforeTimes) && /\bmac/.test(restBeforeTimes)) out.period = "gunduz";
-        else if (/\bgece\b/.test(restBeforeTimes) && /\bmac/.test(restBeforeTimes)) out.period = "gece";
+        if (/\bgunduz\b/.test(restBeforeTimes) && (/\bmac/.test(restBeforeTimes) || out.sahaTrigger)) out.period = "gunduz";
+        else if (/\bgece\b/.test(restBeforeTimes) && (/\bmac/.test(restBeforeTimes) || out.sahaTrigger)) out.period = "gece";
         /* Görev adı: önce önceden eklenen görevlerden en uzun
            eşleşme. Eşleşme saatler tüketilmeden önceki metinde
            aranır; "Pile Akşam 17 den..." cümlesinde akşam saat
@@ -20318,6 +20895,9 @@
             out.title = "Maç"; out.score += 2;
           }
         }
+        /* Stad/saha sözü geçerse görev Maç'tır; saha kelimeleri
+           görev adına karışmaz, ad "Maç" kalır */
+        if (out.sahaTrigger) out.title = "Maç";
         /* Doğal cümle saat çıkarımı:
            - Maç / Akşam / Gece görevinde yalın başlangıç
              akşamdır: "Maç yarın yedi buçukta" 19.30,
@@ -20436,6 +21016,14 @@
         }
         if (parsed.period) formMatchPeriod = parsed.period;
         var isMatch = isMatchDuty(titleEl.value);
+        if (parsed.sahaTrigger && isMatch) {
+          if (parsed.sahaCandidates && parsed.sahaCandidates.length > 1) {
+            setFormSaha(parsed.sahaPhrase, parsed.sahaPhrase,
+              parsed.sahaCandidates);
+          } else {
+            setFormSaha(parsed.saha || "");
+          }
+        }
         var endAutoFilled = false;
         if (isMatch) {
           /* Maçta söylenen başlangıçtır; bitiş başlangıcın 2 saat sonrası olarak
@@ -20592,13 +21180,16 @@
            ya da dokunarak ilerleyebilir. */
         var v = wizardFormValues();
         var target;
-        if (!v.title) target = 1;
+        if (sahaChoiceNames.length > 1) target = 1;
+        else if (!v.title) target = 1;
         else if (parsed.incomplete) target = 2;
         else if (!v.date || (!v.start && formPreservedHours === null)) target = 2;
         else if (!isMatch && !v.end && dutyKind(v.title) === "normal" &&
                  !wizardEndLater && formPreservedHours === null) target = 2;
         else target = 3;
-        if (target === 3) {
+        if (sahaChoiceNames.length > 1) {
+          voiceStatus("Hangi saha? Dokunarak seç.");
+        } else if (target === 3) {
           voiceStatus("Özet hazır — Kaydet'e bas veya “kaydet” de.");
         } else if (!v.title) {
           voiceStatus("Eksik: görev adı — adı söyle veya yaz.");
@@ -22154,7 +22745,18 @@
           voiceExpect = "";
         }
         var missingNow = voiceSeqMissing();
-        if (missingNow.length) {
+        if (sahaChoiceNames.length > 1) {
+          /* Birden çok saha adayı: seçim listesi 1. adımda
+             görünür; seçim yapılmadan da kaydedilebilir,
+             saha boş kalır */
+          voiceExpect = missingNow.length ? missingNow[0] : "";
+          voiceClearMissingMarks();
+          wizardGoStep(1);
+          voiceStatus("Hangi saha? Dokunarak seç." +
+            (missingNow.length
+              ? " " + voiceMissingText(missingNow) + "." : ""));
+          voiceSeqAnnounced = true;
+        } else if (missingNow.length) {
           voiceSeqAnnounceMissing(raw, missingNow, false);
         } else {
           voiceExpect = "";
@@ -24375,7 +24977,8 @@
               statusCell += fAmt === null ? " · Sabit ödeme girilmedi"
                 : " · Sabit ödeme";
             }
-            return "<tr><td>" + dayInfo + "</td><td>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d))) + "</td><td>" + timeCell + "</td>" +
+            return "<tr><td>" + dayInfo + "</td><td>" + esc(dutyDisplayTitle(d.title, matchPeriodOf(d)) +
+              (dutySaha(d) ? " · " + dutySaha(d) : "")) + "</td><td>" + timeCell + "</td>" +
               "<td class='num'>" + hoursCell + "</td><td class='num'>" + (kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym))) + "</td>" +
               "<td class='num'><strong>" + sonucCell + "</strong></td>" +
               "<td class='num r-earn-cell'><strong>" + reportDutyEarningHtml(d, reportEarnings) + "</strong></td>" +
@@ -24762,7 +25365,8 @@
             }
             var cells = [
                 wrapReportText(mctx, dayInfo, colW[0] - 10),
-                wrapReportText(mctx, dutyDisplayTitle(d.title, matchPeriodOf(d)), colW[1] - 10),
+                wrapReportText(mctx, dutyDisplayTitle(d.title, matchPeriodOf(d)) +
+                  (dutySaha(d) ? " · " + dutySaha(d) : ""), colW[1] - 10),
                 wrapReportText(mctx, d.start ? d.start + (d.end ? " – " + d.end : "") : "—", colW[2] - 10),
                 wrapReportText(mctx, d.hours === null ? "Bitiş bekleniyor" : fmt(dutyMonthPortion(d, ymKeyOf(ym)).raw) + " sa", colW[3] - 10),
                 wrapReportText(mctx, kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym)), colW[4] - 10),
