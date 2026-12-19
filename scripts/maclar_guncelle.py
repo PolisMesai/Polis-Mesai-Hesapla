@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """KTFF fikstür sayfalarından maclar.json üretir.
 
+Puan durumları da çekilir (v40): her ligin puan durumu
+sayfası ayrıştırılır ve maclar.json'a "puanlar" alanıyla
+yazılır; çekilemeyen ligin eski tablosu korunur. Puan
+sayfası da 403 verebildiği için fikstürdeki nazik yol
+yetmezse detaylardaki kanal zinciri kullanılır.
 Fikstür çekimi Python standart kütüphanesiyle yapılır;
 detay (dakika) çekiminde kanal zinciri kullanılır (v37):
 urllib, curl_cffi (Chrome parmak izi + gezinme başlıkları),
@@ -680,6 +685,256 @@ def parse_fixture(html):
                 match["_href"] = best
                 used.add(best)
     return week, matches
+
+
+# --- Puan durumu ayrıştırma (v40) ---
+# KTFF puan durumu sayfasında üç tablo olur: genel sıralama
+# (ilk tablo), iç saha ve dış saha. Genel tablo, oynanan maç
+# toplamı en büyük olan ve O = G+B+M eşitliğini en çok
+# sağlayan tablodur; o seçilir. Sütunlar başlık satırından
+# eşleştirilir (sütun adları değişebilir).
+
+
+class TableCollector(HTMLParser):
+    """Sayfadaki tabloları satır/sütun olarak toplar.
+
+    Her hücre: metin, varsa kulüp logosu (/clubs/) ve hücrenin
+    sınıfı. Satır sınıfı da saklanır (üst sıra / düşme hattı
+    işaretleri satır sınıfında olabilir)."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables = []
+        self._table = None
+        self._row = None
+        self._cell = None
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style", "noscript"):
+            self._skip += 1
+            return
+        if self._skip:
+            return
+        if tag == "table":
+            self._table = []
+        elif tag == "tr" and self._table is not None:
+            self._row = {"cls": a.get("class") or "", "cells": []}
+        elif tag in ("td", "th") and self._row is not None:
+            self._cell = {"text": [], "logo": "", "cls": a.get("class") or "",
+                          "head": tag == "th"}
+        elif tag == "img" and self._cell is not None:
+            src = a.get("src") or ""
+            if "/clubs/" in src and not self._cell["logo"]:
+                self._cell["logo"] = src if src.startswith("http") else BASE + src
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            if self._skip:
+                self._skip -= 1
+            return
+        if self._skip:
+            return
+        if tag in ("td", "th") and self._cell is not None:
+            self._cell["text"] = " ".join(
+                " ".join(self._cell["text"]).split())
+            if self._row is not None:
+                self._row["cells"].append(self._cell)
+            self._cell = None
+        elif tag == "tr" and self._row is not None:
+            if self._table is not None and self._row["cells"]:
+                self._table.append(self._row)
+            self._row = None
+        elif tag == "table" and self._table is not None:
+            if self._table:
+                self.tables.append(self._table)
+            self._table = None
+            self._row = None
+            self._cell = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        if self._cell is not None:
+            self._cell["text"].append(data)
+
+
+def _norm_header(s):
+    s = (s or "").lower().replace("ı", "i").replace("ş", "s").replace("ğ", "g")
+    s = s.replace("ü", "u").replace("ö", "o").replace("ç", "c")
+    return re.sub(r"[^a-z0-9#]+", " ", s).strip()
+
+
+_STANDINGS_HEADERS = {
+    "sira": ("#", "sira", "no", "siralama"),
+    "takim": ("takim", "kulup", "takim adi"),
+    "o": ("o", "oynadigi", "mac", "oynanan"),
+    "g": ("g", "galibiyet"),
+    "b": ("b", "beraberlik"),
+    "m": ("m", "maglubiyet"),
+    "a": ("a", "attigi", "atilan", "atilan gol"),
+    "y": ("y", "yedigi", "yenilen", "yenilen gol"),
+    "av": ("av", "averaj"),
+    "p": ("puan", "p"),
+}
+
+
+def _standings_colmap(header_texts):
+    """Başlık satırından sütun eşlemesi çıkarır; takım ve
+    O/G/B/M/P sütunları yoksa None döner."""
+    colmap = {}
+    for idx, h in enumerate(header_texts):
+        nh = _norm_header(h)
+        for key, names in _STANDINGS_HEADERS.items():
+            if nh in names and key not in colmap:
+                colmap[key] = idx
+                break
+    if not all(k in colmap for k in ("takim", "o", "g", "b", "m", "p")):
+        return None
+    return colmap
+
+
+def _parse_int(s):
+    m = re.search(r"-?\d+", (s or "").replace("−", "-"))
+    return int(m.group(0)) if m else None
+
+
+def _zone_from_classes(*classes):
+    text = " ".join(c for c in classes if c).lower()
+    if not text:
+        return ""
+    if any(k in text for k in ("dusme", "düşme", "relegation", "kume")):
+        return "dusme"
+    if any(k in text for k in ("playout", "play-out", "play out")):
+        return "playout"
+    if any(k in text for k in ("champ", "sampiyon", "şampiyon",
+                                "yukselme", "yükselme", "promotion",
+                                "ust", "üst")):
+        return "ust"
+    return ""
+
+
+def _standings_rows_from_table(table):
+    """Bir tablodan (satır listesi, geçerli satır sayısı)
+    döndürür; başlık eşleşmezse ([], 0)."""
+    if not table:
+        return [], 0
+    # Başlık satırı: th taşıyan ilk satır ya da ilk satır
+    header_idx = None
+    for i, row in enumerate(table[:3]):
+        texts = [c["text"] for c in row["cells"]]
+        if _standings_colmap(texts):
+            header_idx = i
+            break
+    if header_idx is None:
+        return [], 0
+    colmap = _standings_colmap([c["text"] for c in table[header_idx]["cells"]])
+    rows = []
+    valid = 0
+    for row in table[header_idx + 1:]:
+        cells = row["cells"]
+        if len(cells) <= max(colmap.values()):
+            continue
+        takim = cells[colmap["takim"]]["text"].strip()
+        if not _valid_team_name(takim):
+            continue
+        nums = {}
+        ok = True
+        for key in ("o", "g", "b", "m", "p"):
+            v = _parse_int(cells[colmap[key]]["text"])
+            if v is None:
+                ok = False
+                break
+            nums[key] = v
+        if not ok:
+            continue
+        for key in ("a", "y", "av"):
+            nums[key] = (_parse_int(cells[colmap[key]]["text"])
+                         if key in colmap else None)
+        if nums["av"] is None and nums["a"] is not None and nums["y"] is not None:
+            nums["av"] = nums["a"] - nums["y"]
+        sira = (_parse_int(cells[colmap["sira"]]["text"])
+                if "sira" in colmap else None)
+        entry = {
+            "sira": sira if sira else len(rows) + 1,
+            "takim": takim,
+            "o": nums["o"], "g": nums["g"], "b": nums["b"],
+            "m": nums["m"], "a": nums["a"] if nums["a"] is not None else 0,
+            "y": nums["y"] if nums["y"] is not None else 0,
+            "av": nums["av"] if nums["av"] is not None else 0,
+            "p": nums["p"],
+        }
+        logo = cells[colmap["takim"]].get("logo") or ""
+        if logo:
+            entry["logo"] = logo
+        zone = _zone_from_classes(
+            row.get("cls"), cells[colmap["takim"]].get("cls"),
+            cells[0].get("cls") if cells else "")
+        if zone:
+            entry["bolge"] = zone
+        rows.append(entry)
+        if nums["o"] == nums["g"] + nums["b"] + nums["m"]:
+            valid += 1
+    if len(rows) < 4:
+        return [], 0
+    return rows, valid
+
+
+def parse_standings(html):
+    """Puan durumu sayfasından genel sıralamayı çıkarır.
+
+    Birden çok tablo varsa (genel/iç saha/dış saha), O=G+B+M
+    eşitliğini en çok sağlayan ve toplam oynananı en büyük
+    tablo seçilir (genel tablo). Tablo bulunamazsa [] döner."""
+    parser = TableCollector()
+    try:
+        parser.feed(html or "")
+    except Exception:
+        return []
+    best, best_score = [], (-1, -1)
+    for table in parser.tables:
+        rows, valid = _standings_rows_from_table(table)
+        if not rows:
+            continue
+        total_o = sum(r["o"] for r in rows)
+        score = (valid, total_o)
+        if score > best_score:
+            best, best_score = rows, score
+    return best
+
+
+def parse_standings_text(text):
+    """Markdown metindeki puan tablosunu çıkarır (jina kanalı).
+
+    "| # | Takım | O | ... |" satırları tablo blokları hâlinde
+    toplanır; genel tablo parse_standings ile aynı ölçütle
+    seçilir."""
+    blocks = []
+    current = []
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if line.startswith("|") and line.endswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if cells and all(set(c) <= set("-: ") and c for c in cells):
+                continue  # ayraç satırı
+            current.append({"cls": "", "cells": [
+                {"text": c, "logo": "", "cls": "", "head": False}
+                for c in cells]})
+        elif current:
+            blocks.append(current)
+            current = []
+    if current:
+        blocks.append(current)
+    best, best_score = [], (-1, -1)
+    for block in blocks:
+        rows, valid = _standings_rows_from_table(block)
+        if not rows:
+            continue
+        score = (valid, sum(r["o"] for r in rows))
+        if score > best_score:
+            best, best_score = rows, score
+    return best
 
 
 MIN_RE = re.compile(r"^(\d{1,3})(\+\d{1,2})?'$")
@@ -1484,6 +1739,194 @@ def fetch_detail_updates(match, href, referer=None):
     raise RuntimeError("; ".join(errors) or "kanal yok")
 
 
+# --- Puan durumu çekimi (v40) ---
+# Puan sayfası fikstür gibi nazik yolla çekilir; 403/engel
+# alınırsa detaylardaki kanal zinciri (curl_cffi, aktarım,
+# jina, aracılar, tarayıcı) puan sayfası için de denenir.
+# Her deneme "Kanal puan <ad>: HTTP <kod> / satır <n>"
+# satırıyla günlüğe yazılır. Hiçbir kanal tablo vermezse
+# ligin eski tablosu korunur.
+
+
+def _standings_url(slug):
+    return "%s/ligler/%s/puan-durumu" % (BASE, slug)
+
+
+def _find_standings_link(slug):
+    """Puan durumu adresi 404 verirse lig fikstür sayfasındaki
+    puan durumu bağlantısını bulur; yoksa None."""
+    try:
+        html = fetch("%s/ligler/%s/fikstur" % (BASE, slug))
+    except Exception:
+        return None
+    parser = TextCollector()
+    parser.feed(html)
+    for href, text, _hd in parser.links:
+        if href and ("puan" in href.lower()
+                     or "puan" in (text or "").lower()):
+            return href if href.startswith("http") else BASE + href
+    return None
+
+
+def _ch_puan_urllib(url):
+    try:
+        html = fetch_retry(url)
+        return 200, parse_standings(html)
+    except urllib.error.HTTPError as e:
+        return e.code, []
+    except Exception as e:
+        return 0, []
+
+
+def _ch_puan_curlcffi(url):
+    if _curl_requests is None:
+        return 0, []
+    _detail_throttle()
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": ("text/html,application/xhtml+xml,"
+                   "application/xml;q=0.9,image/avif,image/webp,"
+                   "*/*;q=0.8"),
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "same-origin",
+        "Sec-Fetch-User": "?1",
+        "Upgrade-Insecure-Requests": "1",
+        "Referer": BASE + "/",
+    }
+    try:
+        resp = _curl_session().get(url, headers=headers,
+                                   timeout=25, allow_redirects=True)
+    except Exception:
+        return 0, []
+    if resp.status_code != 200:
+        return resp.status_code, []
+    return 200, parse_standings(resp.text)
+
+
+def _ch_puan_jina(url):
+    code, text, err = _http_get("https://r.jina.ai/" + url, timeout=30)
+    if not text:
+        return code, []
+    return code, parse_standings_text(text)
+
+
+def _ch_puan_proxy(url, proxy_url):
+    code, text, err = _http_get(proxy_url, timeout=25)
+    if not text:
+        return code, []
+    return code, parse_standings(text)
+
+
+def _ch_puan_browser(url):
+    if os.environ.get("MACLAR_BROWSER", "on").lower() == "off":
+        return 0, []
+    _detail_throttle()
+    try:
+        page = _browser_page()
+        resp = page.goto(url, wait_until="domcontentloaded",
+                         timeout=25000, referer=BASE + "/")
+        status = resp.status if resp is not None else None
+        # Tablo satırları görünene kadar kısa bekle;
+        # Cloudflare bekleme sayfasında bir kez yenile.
+        deadline = time.monotonic() + 20
+        reloaded = False
+        html = page.content()
+        while time.monotonic() < deadline:
+            rows = parse_standings(html)
+            if rows:
+                return 200, rows
+            text = _page_text(page)
+            if ("Just a moment" in html or "Just a moment" in text) \
+                    and not reloaded:
+                reloaded = True
+                try:
+                    page.reload(wait_until="domcontentloaded",
+                                timeout=20000)
+                except Exception:
+                    pass
+            page.wait_for_timeout(1000)
+            html = page.content()
+        if status is not None and status >= 400:
+            return status, []
+        return 200, parse_standings(html)
+    except Exception as e:
+        m = re.search(r"HTTP (\d{3})", str(e))
+        return (int(m.group(1)) if m else 0), []
+
+
+def _puan_channels(url):
+    chans = [
+        ("urllib", lambda: _ch_puan_urllib(url)),
+        ("curl_cffi", lambda: _ch_puan_curlcffi(url)),
+    ]
+    if AKTARIM_ADRES and AKTARIM_ANAHTAR:
+        chans.append(("aktarim", lambda: _ch_puan_proxy(
+            url, AKTARIM_ADRES + "?u=" + urllib.parse.quote(url, safe="")
+            + "&k=" + urllib.parse.quote(AKTARIM_ANAHTAR, safe=""))))
+    chans += [
+        ("jina", lambda: _ch_puan_jina(url)),
+        ("allorigins", lambda: _ch_puan_proxy(
+            url, "https://api.allorigins.win/raw?url="
+            + urllib.parse.quote(url, safe=""))),
+        ("codetabs", lambda: _ch_puan_proxy(
+            url, "https://api.codetabs.com/v1/proxy?quest=" + url)),
+        ("corsproxy", lambda: _ch_puan_proxy(
+            url, "https://corsproxy.io/?url="
+            + urllib.parse.quote(url, safe=""))),
+        ("tarayıcı", lambda: _ch_puan_browser(url)),
+    ]
+    return chans
+
+
+def fetch_standings(name, slug):
+    """Bir ligin puan tablosunu çeker; satır listesi döndürür
+    (boş liste = alınamadı, eski tablo korunur)."""
+    url = _standings_url(slug)
+    for ch_name, fn in _puan_channels(url):
+        need = 30 if ch_name == "tarayıcı" else 12
+        if time_left() < need:
+            print("Süre bütçesi puan kanalına yetmiyor; "
+                  "sonraki çalışmaya bırakıldı: %s" % name)
+            break
+        code, rows = fn()
+        print("Kanal puan %s: HTTP %s / satır %d"
+              % (ch_name, code, len(rows)))
+        if rows:
+            return rows
+        if ch_name == "urllib" and code == 404:
+            alt = _find_standings_link(slug)
+            if alt and alt != url:
+                print("Puan adresi fikstürden bulundu: %s" % alt)
+                return fetch_standings_url(name, alt)
+            break  # 404: bu ligde puan sayfası yok (örn. kupa)
+    return []
+
+
+def fetch_standings_url(name, url):
+    for ch_name, fn in _puan_channels(url):
+        need = 30 if ch_name == "tarayıcı" else 12
+        if time_left() < need:
+            break
+        code, rows = fn()
+        print("Kanal puan %s: HTTP %s / satır %d"
+              % (ch_name, code, len(rows)))
+        if rows:
+            return rows
+    return []
+
+
+def load_old_puanlar():
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            data = json.load(f)
+        puanlar = data.get("puanlar")
+        return puanlar if isinstance(puanlar, dict) else {}
+    except Exception:
+        return {}
+
+
 def main():
     old = load_old()
     try:
@@ -1586,6 +2029,7 @@ def main():
     # aşılırsa kalanlar bir sonraki çalışmaya bırakılır
     # (eski olaylar korunur).
     done_details = 0
+    puanlar = {}
     try:
         for idx, (_prio, match, href, slug) in enumerate(detail_tasks):
             if time_left() < 20:
@@ -1635,6 +2079,29 @@ def main():
                       "yeniden denenecek): %s - %s"
                       % (match.get("ev"), match.get("dep")))
 
+        # 4b) Puan durumları: her ligin tablosu çekilir;
+        # çekilemeyen ligin eski tablosu korunur. Skorlar
+        # güncellendikçe tablo da her çalışmada yenilenir.
+        old_puanlar = load_old_puanlar()
+        puanlar = {}
+        for name, slug in leagues:
+            rows = []
+            if time_left() >= 15:
+                try:
+                    rows = fetch_standings(name, slug)
+                except Exception as e:
+                    print("Puan durumu alınamadı: %s (%s)"
+                          % (name, _err_text(e)))
+            if rows:
+                puanlar[name] = rows
+                print("Puan OK: %s — %d takım" % (name, len(rows)))
+            elif old_puanlar.get(name):
+                puanlar[name] = old_puanlar[name]
+                print("Puan durumu alınamadı: %s "
+                      "(eski tablo korundu)" % name)
+            else:
+                print("Puan durumu alınamadı: %s" % name)
+
     finally:
         close_browser()
 
@@ -1674,6 +2141,7 @@ def main():
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
         "kaynak": "KTFF (ktff.org)",
         "ligler": result,
+        "puanlar": puanlar,
     }
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
