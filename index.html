@@ -2123,6 +2123,12 @@
         opacity: 0; visibility: hidden; pointer-events: none;
         transform: translateY(14px) scale(.92);
       }
+      /* Klavye açıkken yüzen düğmeler içeriği örtmez: arama ve
+         diğer yazı alanlarında klavye kapanınca geri gelirler
+         (Caner, 2026-12-19). */
+      body.keyboard-open .fab-add, body.keyboard-open .fab-wa {
+        display: none !important;
+      }
       @media (prefers-reduced-motion: reduce) {
         .fab-add, .fab-wa { transition: none; }
         body.cal-panel-open .fab-add, body.cal-panel-open .fab-wa { transform: none; }
@@ -2150,12 +2156,14 @@
 
       /* Başa Dön düğmesi: yalnızca DÖVİZ KURLARI, Aylık Mesai
          Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
-         GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
-         açıkken, o bölüm ekrandayken ve başlıktan aşağı
-         uzaklaşılmışken sağ kenarın ortasında belirir; başlık
-         düğmeyle aynı hizaya gelince kaybolur, sayfa aşağı
-         kaydırılınca tekrar görünür. Takvimde ve diğer
-         bölümlerde görünmez. Düğme sayfaların
+         GRAFİĞİ, MESAİ NASIL HESAPLANIR ve KKTC TÜM LİG
+         MAÇLARI başlıklarından biri açıkken, o bölüm
+         ekrandayken ve başlıktan aşağı uzaklaşılmışken sağ
+         kenarın ortasında belirir; başlık düğmeyle aynı
+         hizaya gelince kaybolur, sayfa aşağı kaydırılınca
+         tekrar görünür. Maçlar bölümünde düğme açık bölge
+         başlığına, açık bölge yoksa bölüm başlığına döner.
+         Takvimde ve diğer bölümlerde görünmez. Düğme sayfaların
          boyutunu etkilemez: sağda şerit ayrılmaz, içerik
          daralmaz, düğme görünürken de gizliyken de sayfa
          genişliği ve yerleşimi aynı kalır. Düğme yalnızca sağ
@@ -2193,6 +2201,7 @@
       body.gate-open .back-to-top {
         opacity: 0; visibility: hidden; pointer-events: none;
       }
+      body.keyboard-open .back-to-top { display: none !important; }
       @media (prefers-reduced-motion: reduce) {
         .back-to-top { transition: none; }
         .back-to-top:not([hidden]) { animation: none; }
@@ -3092,6 +3101,9 @@
       /* Maçta bitiş saati ve tarihi başlangıçtan kendiliğinden
          hesaplanır; alanlar hesaplanmış (yeşil) görünür, dokunulmaz */
       #dutyFormWrap.match-mode #dutyEnd { background: var(--good-soft); color: var(--good); cursor: default; }
+      /* Maçta bitiş kendiliğinden çıktığı için boş bitiş
+         çubuğu görünmez */
+      #dutyFormWrap.match-mode .end-date-bar { display: none; }
       #dutyFormWrap.match-mode #dutyEndDate { color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
       #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden], #fixedPayWrap[hidden], #excludedNote[hidden] { display: none !important; }
       #dutyFixedPay { font-size: 1.08rem; font-weight: 900; min-height: 2.75rem; }
@@ -3154,7 +3166,8 @@
          diğerleriyle aynı belirginliktedir.
          Geçmiş yoksa soluk görünür ama yeri değişmez */
       #undoDutyFormBtn { font-weight: 900; }
-      #undoDutyFormBtn:disabled { opacity: .45; cursor: default; }
+      /* Geri Al pasifken de soluk görünmez; görünüm diğer
+         düğmelerle aynıdır */
 
       /* ---------- Adım adım görev ekleme ----------
          1) Görevi seç  2) Tarih ve saatler  3) Özet ve ekle.
@@ -3914,12 +3927,19 @@
          alana göre kısalır, uyan görev/saha satırları en çok
          4 satır görünür, fazlasında yalnızca kutunun içi
          kayar, sayfa kaymaz */
+      /* Form alanı sığmazsa kendi içinde kayar: hiçbir kutu
+         mikrofonun ve alt düğmelerin arkasında kesik
+         kalmaz (Caner, 2026-12-19: 2. adımda Bitiş Saati
+         kutusu yarım görünüyordu) */
       #dutyFormWrap .wizard-pane {
         flex: 1 1 auto; min-height: 0;
         display: flex; flex-direction: column;
-        overflow: hidden;
-        padding: 2px 2px 2px;
+        overflow-y: auto; overflow-x: hidden;
+        overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 2px 10px;
       }
+      #dutyFormWrap .wizard-pane::-webkit-scrollbar { display: none; }
       #dutyFormWrap .wizard-pane > * { flex: 0 0 auto; }
       #dutyFormWrap .new-duty-box { flex: 0 0 auto; }
       /* Tekerlek kalan alana göre kısalır; kendi içinde döner,
@@ -3945,15 +3965,16 @@
         flex: 1 1 auto; min-height: 0;
         max-height: calc(4 * 2.95rem + 2.2rem);
       }
-      /* 2. adım her yükseklikte tek ekrana sığar */
-      #dutyFormWrap .datetime-grid label { margin: 5px 0 2px; font-size: .88rem; line-height: 1.2; }
-      #dutyFormWrap .datetime-grid input { min-height: 3rem; }
-      #dutyFormWrap .quick-date-row { margin-top: 5px; }
+      /* 2. adım her yükseklikte tek ekrana sığar: aralıklar
+         dar, dokunma alanları en az 44px (2.75rem) */
+      #dutyFormWrap .datetime-grid label { margin: 4px 0 2px; font-size: .86rem; line-height: 1.2; }
+      #dutyFormWrap .datetime-grid input { min-height: 2.75rem; }
+      #dutyFormWrap .quick-date-row { margin-top: 4px; }
       #dutyFormWrap .quick-date-row .chip,
       #dutyFormWrap .end-offset-row .chip,
-      #dutyFormWrap .end-later-btn { min-height: 3rem; }
-      #dutyFormWrap .date-info { margin: 2px 0 0; font-size: .85rem; line-height: 1.3; }
-      #dutyFormWrap .end-date-bar { margin-top: 5px; padding: 6px 10px; }
+      #dutyFormWrap .end-later-btn { min-height: 2.75rem; }
+      #dutyFormWrap .date-info { margin: 2px 0 0; font-size: .8rem; line-height: 1.25; }
+      #dutyFormWrap .end-date-bar { margin-top: 4px; padding: 5px 10px; }
       #dutyFormWrap .edb-title { font-size: .93rem; line-height: 1.3; }
       #dutyFormWrap .edb-sub { font-size: .82rem; line-height: 1.3; margin-top: 0; }
       #dutyFormWrap .end-offset-row { margin-top: 6px; }
@@ -4008,6 +4029,21 @@
          göstergesi, mikrofon ve düğmeler bir boy küçülür; form
          alanına ve öneri listesine daha çok yer kalır. Dokunma
          alanları yine en az 44px'dir */
+      /* Orta yükseklikte logo bir boy küçülür, 2. adım
+         başlığı kalkar; alanlar tek ekrana tam sığar */
+      @media (max-height: 820px) {
+        #templateSheet .sheet-logo-img { width: 80px; height: 80px; border-radius: 16px; }
+        #templateSheet .sheet-brand { font-size: .95rem; margin-top: 1px; }
+        #templateSheet .sheet-head h2 { font-size: 1.08rem; }
+        #dutyFormWrap .wizard-pane h3 { display: none; }
+        #dutyFormWrap .datetime-grid label { margin: 3px 0 1px; font-size: .82rem; }
+        #dutyFormWrap .date-info { font-size: .76rem; line-height: 1.25; }
+        #dutyFormWrap .end-date-bar { margin-top: 4px; padding: 5px 8px; }
+        #dutyFormWrap .edb-title { font-size: .88rem; }
+        #dutyFormWrap .edb-sub { font-size: .78rem; }
+        #dutyFormWrap .end-offset-row { margin-top: 4px; }
+        #dutyFormWrap .end-later-btn { margin-top: 4px; }
+      }
       /* Kısa ekranlarda (360x640 gibi) aralıklar ve yazılar
          bir boy küçülür; dokunma alanları 44px altına inmez,
          alt çubuk düğmeleri 48px kalır */
@@ -4017,21 +4053,21 @@
           max-height: calc(var(--vv-height, 100dvh) - 12px);
           padding-top: 5px;
         }
-        #templateSheet .sheet-logo-img { width: 72px; height: 72px; border-radius: 16px; }
+        #templateSheet .sheet-logo-img { width: 56px; height: 56px; border-radius: 12px; }
         #dutyFormWrap .duty-wheel-wrap { --dw-item: 60px; --dw-gap: 5px; }
         #dutyFormWrap .saha-input-wrap input { min-height: 2.75rem; }
         #dutyFormWrap .ocr-btn-row { margin-top: 4px; }
         #dutyFormWrap .date-info { font-size: .78rem; line-height: 1.25; margin-top: 1px; }
         #templateSheet .sheet-head { margin-top: 0; }
         #templateSheet .sheet-logo { margin-top: 0; }
-        #templateSheet .sheet-brand { font-size: .92rem; margin-top: 1px; }
-        #templateSheet .sheet-brand::after { width: 44px; height: 2px; margin-top: 2px; }
-        #templateSheet .sheet-head h2 { font-size: 1.05rem; }
+        #templateSheet .sheet-brand { font-size: .85rem; margin-top: 0; }
+        #templateSheet .sheet-brand::after { display: none; }
+        #templateSheet .sheet-head h2 { font-size: 1rem; }
         #templateSheet .selected-duty-name { display: none; }
         #dutyFormWrap .wizard-pane h3 { display: none; }
-        #dutyFormWrap .wizard-steps { margin-top: 4px; }
+        #dutyFormWrap .wizard-steps { margin-top: 2px; }
         #dutyFormWrap .wizard-step-dot { min-height: 2.75rem; padding: 4px 2px; font-size: .78rem; }
-        #dutyFormWrap .wizard-progress { height: 4px; margin-top: 3px; }
+        #dutyFormWrap .wizard-progress { height: 4px; margin-top: 2px; }
         #dutyFormWrap .wizard-pane h3 { margin: 6px 0 2px; font-size: .98rem; }
         #dutyFormWrap .new-duty-box { margin-top: 4px; }
         #dutyFormWrap .new-duty-input { min-height: 3rem; padding: 8px 12px; }
@@ -4071,10 +4107,13 @@
         #dutyFormWrap .end-offset-row .chip,
         #dutyFormWrap .end-later-btn { min-height: 2.75rem; }
         #dutyFormWrap .date-info { margin: 1px 0 0; font-size: .72rem; line-height: 1.2; }
-        #dutyFormWrap .end-date-bar { margin-top: 5px; padding: 6px 8px; }
+        #dutyFormWrap .end-date-bar { margin-top: 4px; padding: 4px 8px; }
         #dutyFormWrap .edb-title, #dutyFormWrap .edb-sub { display: none; }
         #dutyFormWrap .end-offset-row { margin-top: 0; }
         #dutyFormWrap .end-later-btn { margin-top: 4px; }
+        #dutyFormWrap .datetime-grid label { margin: 2px 0 1px; font-size: .8rem; }
+        #dutyFormWrap .datetime-grid input { min-height: 2.75rem; padding: 5px 10px; }
+        #dutyFormWrap .quick-date-row { margin-top: 3px; }
         #wizardStep3 .wizard-hint { display: none; }
         #dutyFormWrap .summary-box { padding: 8px 10px; }
         #dutyFormWrap .summary-lines { font-size: .9rem; line-height: 1.35; }
@@ -4089,12 +4128,22 @@
         #dutyFormWrap .summary-edit-btn { margin-top: 6px; }
         #dutyFormWrap .wizard-bottom { margin-top: 2px; padding-top: 6px; }
         #dutyFormWrap .voice-status { min-height: 2.2rem; margin-bottom: 4px; font-size: .84rem; }
-        #dutyFormWrap .mic-row { margin-bottom: 8px; }
+        #dutyFormWrap .mic-row { margin-bottom: 6px; }
         #dutyFormWrap .mic-btn { width: 3rem; height: 3rem; min-height: 3rem; }
         #dutyFormWrap .mic-btn svg { width: 22px; height: 22px; }
         #dutyFormWrap .mic-hint { font-size: .66rem; margin-top: 2px; }
         #dutyFormWrap .wizard-nav .btn { height: 3rem; min-height: 3rem; }
-        #dutyFormWrap .voice-status { min-height: 1.7rem; font-size: .8rem; }
+        #dutyFormWrap .voice-status { min-height: 1.2rem; font-size: .8rem; }
+      }
+      /* En kısa ekranlarda marka yazısı ve mikrofon ipucu
+         kalkar; 2. adımın bütün kutuları yine tam sığar */
+      @media (max-height: 660px) {
+        #templateSheet .sheet-brand { display: none; }
+        #templateSheet .sheet-head h2 { font-size: .95rem; }
+        #templateSheet .mic-hint { display: none; }
+        #dutyFormWrap .end-date-bar { padding: 3px 6px; }
+        #dutyFormWrap .wizard-bottom { padding-top: 4px; }
+        #dutyFormWrap .mic-row { margin-bottom: 4px; }
       }
       @media (max-height: 600px) {
         #templateSheet .sheet-panel {
@@ -5246,7 +5295,7 @@
         .greeting-toast { transition: none; }
         .greeting-toast.counting .greeting-progress { animation: none; }
       }
-      /* ---------- Oynanacak Maçlar sayfası ---------- */
+      /* ---------- KKTC Tüm Lig Maçları sayfası ---------- */
       .matches-entry-btn {
         display: flex; align-items: center; gap: 12px; width: 100%;
         min-height: 64px; padding: 12px 14px; border: 1px solid #123f7a;
@@ -5360,6 +5409,42 @@
       .mp-region.closed .mp-region-chev { transform: rotate(-90deg); }
       .mp-region-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
       .mp-region.closed .mp-region-body { display: none; }
+      .mp-league-group { display: flex; flex-direction: column; gap: 10px; }
+      .mp-league-title {
+        display: flex; align-items: center; gap: 8px; margin: 2px 0 0;
+        padding: 10px 11px; border-radius: 10px;
+        background: #0a2a5e; color: #f6dc8a;
+        font-size: .94rem; font-weight: 800; line-height: 1.25;
+      }
+      .mp-league-title span {
+        margin-left: auto; flex: 0 0 auto; font-size: .76rem; font-weight: 800;
+        background: #f2c94c; color: #0a2a5e; border-radius: 999px; padding: 2px 8px;
+      }
+      .mp-day-group { display: flex; flex-direction: column; gap: 10px; }
+      .mp-day-group-title {
+        display: flex; align-items: center; gap: 8px; margin: 2px 0 0;
+        padding: 9px 11px; border-radius: 10px;
+        background: var(--primary-soft); color: var(--primary-dark);
+        font-size: .92rem; font-weight: 800; line-height: 1.25;
+      }
+      .mp-day-group-title span {
+        margin-left: auto; flex: 0 0 auto; font-size: .76rem; font-weight: 800;
+        background: #0a2a5e; color: #f2c94c; border-radius: 999px; padding: 2px 8px;
+      }
+      .mp-more-days, .mp-less-days {
+        width: 100%; min-height: 48px; border-radius: 12px; cursor: pointer;
+        font: inherit; font-size: .96rem; font-weight: 800; line-height: 1.3;
+        padding: 10px 12px; text-align: center;
+      }
+      .mp-more-days {
+        border: 1.5px solid #0a2a5e; background: #0a2a5e; color: #f6dc8a;
+      }
+      .mp-less-days {
+        border: 1.5px solid var(--line); background: var(--primary-soft); color: var(--primary-dark);
+      }
+      .mp-more-days span, .mp-less-days span {
+        display: block; margin-top: 2px; font-size: .78rem; font-weight: 700; opacity: .9;
+      }
       .mp-match {
         border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
         background: var(--card); cursor: pointer;
@@ -5442,7 +5527,6 @@
       .wizard-nav #undoDutyFormBtn:active,
       .wizard-nav #clearDutyBtn:active,
       .wizard-nav #wizardBackBtn:active { filter: brightness(.92); }
-      .wizard-nav #undoDutyFormBtn[disabled] { opacity: .55; }
       .wizard-nav #addDutyBtn {
         background: linear-gradient(180deg, #0d47a1, #08306b);
         color: #f6dc8a; border: 1.5px solid #06264f;
@@ -5489,6 +5573,19 @@
       .mp-rbt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
       .mp-rbt-head h3 { margin: 0; font-size: 1rem; color: var(--primary-dark); flex: 1 1 auto; }
       .mp-rbt-body p { margin: 0 0 6px; line-height: 1.55; font-size: .98rem; }
+      /* Satır içi maç detayı: kartın içinde açılır; açılış ve
+         kapanış sayfa konumunu değiştirmez (Caner, 2026-12-19) */
+      .mp-inline { margin-top: 12px; border-top: 1.5px dashed var(--line); padding-top: 12px; cursor: default; }
+      .mp-inline[hidden] { display: none !important; }
+      .mp-rbt-toggle {
+        display: flex; align-items: center; gap: 8px; flex: 1 1 auto;
+        min-height: 44px; padding: 6px 4px; background: none; border: 0;
+        font: inherit; cursor: pointer; text-align: left; color: inherit;
+      }
+      .mp-rbt-title { font-size: 1rem; font-weight: 800; color: var(--primary-dark); flex: 1 1 auto; }
+      .mp-rbt-chev { display: inline-flex; flex: 0 0 auto; color: var(--primary-dark); transition: transform .18s ease; }
+      .mp-rbt-toggle[aria-expanded="false"] .mp-rbt-chev { transform: rotate(-90deg); }
+      .mp-rbt-body[hidden] { display: none !important; }
       .mp-events { border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); padding: 6px 14px; margin-bottom: 12px; }
       .mp-events h3 { margin: 10px 0 6px; font-size: 1rem; color: var(--primary-dark); }
       .mp-event { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
@@ -5580,6 +5677,52 @@
       .mp-follow-btn.on { background: #fdf0d5; border-color: #c9930a; color: #7a5b00; }
       .mp-follow-btn svg { flex: 0 0 auto; }
       .mp-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      /* Maçı Paylaş: kartta ve detayda WhatsApp düğmesi */
+      .mp-share-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid #0b6e63; background: #128c7e; color: #ffffff;
+        font-weight: 800; font-size: .9rem;
+      }
+      .mp-share-btn:active { background: #075e54; }
+      .mp-share-btn svg { flex: 0 0 auto; }
+      .mp-detail-actions .mp-add-btn { width: auto; flex: 1 1 150px; }
+      .mp-detail-actions .mp-share-btn { flex: 1 1 140px; }
+      .mp-detail-actions .mp-follow-btn { flex: 1 1 120px; justify-content: center; }
+      /* Uzun detayda en altta Kapat: basınca detay kapanır ve
+         sayfa maç kartının başında kalır (Caner, 2026-12-19) */
+      .mp-detail-close-bottom {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        width: 100%; min-height: 48px; margin-top: 12px; padding: 10px 16px;
+        font: inherit; font-weight: 800; font-size: .98rem;
+        color: #f6dc8a; background: linear-gradient(180deg, #0d47a1, #08306b);
+        border: 1.5px solid #06264f; border-radius: 14px; cursor: pointer;
+      }
+      .mp-detail-close-bottom:active { filter: brightness(.94); }
+      /* Maç paylaşım penceresi maç bölümünün ve Maç Skor
+         düğmesinin üstünde açılır */
+      .mp-share-overlay { z-index: 1450; }
+      .share-panel #mpShareText {
+        display: block; resize: none; overflow: hidden;
+        width: 100%; box-sizing: border-box; min-height: 24px;
+        background: transparent; color: #111b21;
+        border: 0; box-shadow: none; padding: 0;
+      }
+      .share-panel #mpShareText:focus { outline: none; border-color: transparent; }
+      @media (prefers-color-scheme: dark) {
+        .share-panel #mpShareText { color: #e9edef; }
+      }
+      /* Klavye açılınca pencere görünür alana uyar (JS yükseklik
+         verir); gönder düğmeleri panelin altında sabit durur,
+         klavyenin üstünde görünür kalır */
+      .mp-share-overlay .share-panel { max-height: min(92dvh, 100%); }
+      .mp-share-overlay .share-actions {
+        position: sticky; bottom: 0; z-index: 2;
+        background: #ece5dd; padding: 10px 0 4px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .mp-share-overlay .share-actions { background: #0b141a; }
+      }
       #mpScoreFab {
         position: fixed; right: 14px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 1200;
         display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -5587,6 +5730,7 @@
       }
       #mpScoreFab[hidden] { display: none; }
       html:not(.standalone-app) #mpScoreFab { display: none; }
+      body.keyboard-open #mpScoreFab { display: none !important; }
       .mp-fab-ball {
         position: relative; width: 58px; height: 58px; border-radius: 50%;
         background: radial-gradient(circle at 35% 30%, #ffffff 0 38%, #e8edf5 60%, #c9d4e8 100%);
@@ -5601,6 +5745,77 @@
       .mp-fab-label {
         background: #0a2a5e; color: #f2c94c; font-weight: 800; font-size: .78rem;
         padding: 3px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(10,42,94,.3);
+      }
+      /* Çoklu seçim çubuğu: yüzen düğmelerin üstünde, sağ
+         sütun Maç Skor düğmesine bırakılır; sayfa boyutunu
+         etkilemez (Caner, 2026-12-19). */
+      #mpSelectBar {
+        position: fixed; z-index: 1150;
+        left: calc(12px + env(safe-area-inset-left, 0px));
+        right: calc(104px + env(safe-area-inset-right, 0px));
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        display: flex; align-items: center; gap: 8px;
+        background: #0a2a5e; border-radius: 16px; padding: 10px;
+        box-shadow: 0 10px 28px rgba(10,42,94,.4);
+      }
+      #mpSelectBar[hidden] { display: none; }
+      html:not(.standalone-app) #mpSelectBar { display: none; }
+      #mpSelectCount {
+        color: #ffffff; font-weight: 800; font-size: .85rem; white-space: nowrap;
+      }
+      #mpSelectShareBtn {
+        flex: 1; min-height: 48px; border: none; border-radius: 12px;
+        background: #25d366; color: #ffffff; font-weight: 900; font-size: .95rem;
+        cursor: pointer; padding: 10px 12px;
+      }
+      #mpSelectClearBtn {
+        min-height: 48px; border-radius: 12px; cursor: pointer;
+        background: transparent; color: #f2c94c; border: 2px solid #f2c94c;
+        font-weight: 800; font-size: .9rem; padding: 10px 12px;
+      }
+      @media (max-width: 380px) {
+        #mpSelectCount { display: none; }
+      }
+      .mp-select-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px; padding: 8px 14px; border-radius: 999px;
+        border: 2px solid var(--primary); background: var(--surface);
+        color: var(--primary); font-weight: 800; font-size: .9rem; cursor: pointer;
+      }
+      .mp-select-btn svg { width: 20px; height: 20px; flex: none; }
+      .mp-select-btn .mp-sel-check { opacity: 0; }
+      .mp-select-btn.on { background: var(--primary); color: #f2c94c; }
+      .mp-select-btn.on .mp-sel-check { opacity: 1; }
+      /* Maç kartı satırı: Takip Et | tik seçim kutusu |
+         yazısız WhatsApp simgesi; Görev olarak ekle altta
+         tam genişlikte kalır (Caner, 2026-12-19) */
+      .mp-match.open .mp-actions { display: flex; }
+      .mp-actions { align-items: center; }
+      .mp-actions .mp-follow-btn { min-height: 44px; }
+      .mp-actions .mp-add-btn { flex: 1 1 100%; }
+      .mp-tick-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
+        border-radius: 12px; border: 2px solid var(--primary);
+        background: var(--surface); color: var(--primary); cursor: pointer;
+      }
+      .mp-tick-btn svg { width: 26px; height: 26px; flex: none; }
+      .mp-tick-btn .mp-sel-check { opacity: 0; }
+      .mp-tick-btn.on { background: var(--primary); color: #f2c94c; }
+      .mp-tick-btn.on .mp-sel-check { opacity: 1; }
+      .mp-tick-btn:active { filter: brightness(.94); }
+      .mp-wa-icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 48px; height: 48px; min-width: 48px; min-height: 48px; padding: 0;
+        border-radius: 50%; border: 1.5px solid #0b6e63;
+        background: #25d366; color: #ffffff; cursor: pointer;
+        box-shadow: 0 3px 8px rgba(18, 140, 126, .28);
+      }
+      .mp-wa-icon-btn svg { width: 27px; height: 27px; flex: none; }
+      .mp-wa-icon-btn:active { background: #128c7e; }
+      .mp-match.selected {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(10,42,94,.28), 0 8px 22px rgba(10,42,94,.14);
       }
       .mp-sheet-overlay, .mp-pop-overlay {
         position: fixed; inset: 0; z-index: 1400; background: rgba(8,20,45,.55);
@@ -6182,9 +6397,9 @@
         </div>
       </section>
 
-      <section class="card collapsible app-only" aria-label="Oynanacak Maçlar" id="matchesEntryCard">
+      <section class="card collapsible app-only" aria-label="KKTC Tüm Lig Maçları" id="matchesEntryCard">
         <button class="collapse-toggle" id="matchesEntryBtn" type="button" aria-expanded="false" aria-controls="matchesBody">
-          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4 13.9 13h-3.8L9 9.4z"/><path d="M12 7.2V3.6M15 9.4l3.4-1.1M13.9 13l2.1 2.9M10.1 13 8 15.9M9 9.4 5.6 8.3"/></svg></span>OYNANACAK MAÇLAR</span>
+          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="34" height="25" viewBox="0 0 36 26" aria-hidden="true"><defs><clipPath id="mpTitleBallClip"><circle cx="27" cy="17" r="6.4"/></clipPath></defs><rect x="1" y="3" width="34" height="20" rx="3" fill="#2fae4e"/><rect x="9.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><rect x="26.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><g fill="none" stroke="#ffffff" stroke-width="1.2"><rect x="3.6" y="5.6" width="28.8" height="14.8"/><path d="M18 5.6v14.8"/><circle cx="18" cy="13" r="3.1"/><path d="M3.6 9.6h4.4v6.8H3.6M32.4 9.6H28v6.8h4.4"/></g><circle cx="18" cy="13" r=".7" fill="#ffffff"/><g clip-path="url(#mpTitleBallClip)"><circle cx="27" cy="17" r="6.4" fill="#ffffff"/><polygon points="24.9,16.3 27,14.8 29.1,16.3 28.2,11.2 25.8,11.2" fill="#0a2a5e"/><polygon points="24.9,16.3 25.7,18.8 22.4,20.8 21.4,17" fill="#f2c94c"/><polygon points="29.1,16.3 28.3,18.8 31.6,20.8 32.6,17" fill="#d32f2f"/><polygon points="25.7,18.8 28.3,18.8 29.3,23 24.7,23" fill="#128c7e"/><polygon points="27,14.8 29.09,16.32 28.29,18.78 25.71,18.78 24.91,16.32" fill="#111b21"/><g stroke="#0a2a5e" stroke-width=".7"><path d="M27 14.8V11.2M29.09 16.32l3.2.7M28.29 18.78l2.2 2.6M25.71 18.78l-2.2 2.6M24.91 16.32l-3.2.7" fill="none"/></g></g><circle cx="27" cy="17" r="6.4" fill="none" stroke="#0a2a5e" stroke-width="1.1"/></svg></span>KKTC TÜM LİG MAÇLARI</span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="matchesBody" hidden>
@@ -6192,7 +6407,7 @@
           <div class="mp-head">
             <img class="mp-emblem" id="mpEmblemImg" alt="Polis Mesai amblemi" /><img class="mp-robot" id="mpRobotImg" alt="Polis Mesai robotu" /><span class="mp-head-ball" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4 13.9 13h-3.8L9 9.4z"/><path d="M12 7.2V3.6M15 9.4l3.4-1.1M13.9 13l2.1 2.9M10.1 13 8 15.9M9 9.4 5.6 8.3"/></svg></span>
             <div class="mp-head-text">
-              <div class="mp-head-title" id="matchesPageTitle">Oynanacak Maçlar</div>
+              <div class="mp-head-title" id="matchesPageTitle">KKTC Tüm Lig Maçları</div>
               <div class="mp-updated" id="mpUpdated">Maçlar yükleniyor…</div>
             </div>
           </div>
@@ -6221,6 +6436,11 @@
           <button class="btn collapse-close-btn" id="matchesCloseBtn" type="button" data-collapse-close="matchesBody" aria-controls="matchesBody">Kapat</button>
         </div>
       </section>
+      <div id="mpSelectBar" hidden role="region" aria-label="Seçilen maçlar">
+        <span id="mpSelectCount">0 maç seçildi</span>
+        <button type="button" id="mpSelectShareBtn">Seçilenleri Paylaş (0)</button>
+        <button type="button" id="mpSelectClearBtn">Temizle</button>
+      </div>
       <button type="button" id="mpScoreFab" hidden aria-label="Takip edilen maçların skorları">
         <span class="mp-fab-ball"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2 15.2 10.6 14 14.3H10L8.8 10.6Z" fill="currentColor" stroke="none"/><path d="M12 3v5.2M20.6 9.2l-5.4 1.4M17.6 19.4 14 14.3M6.4 19.4 10 14.3M3.4 9.2l5.4 1.4"/></svg><span class="mp-fab-live" aria-hidden="true"></span></span>
         <span class="mp-fab-label">Maç Skor</span>
@@ -6530,9 +6750,11 @@
     <!-- Başa Dön düğmesi: sağ kenarın ortasında küçük bir üst
          katman olarak durur; yalnızca DÖVİZ KURLARI, Aylık Mesai
          Dergisi (Detaylı analiz), YILLIK ÇALIŞMA SAATLERİ
-         GRAFİĞİ ve MESAİ NASIL HESAPLANIR başlıklarından biri
-         açıkken, o bölüm ekrandayken ve başlıktan aşağı
-         uzaklaşılmışken görünür. Dokununca açık başlığın olduğu
+         GRAFİĞİ, MESAİ NASIL HESAPLANIR ve KKTC TÜM LİG
+         MAÇLARI başlıklarından biri açıkken, o bölüm
+         ekrandayken ve başlıktan aşağı uzaklaşılmışken
+         görünür. Maçlar bölümünde açık bölge başlığına, açık
+         bölge yoksa bölüm başlığına döner. Dokununca açık başlığın olduğu
          kısım düğmeyle aynı hizaya gelecek şekilde kayar ve
          düğme orada kaybolur; sayfa aşağı kaydırılınca tekrar
          görünür. Sayfa boyutunu ve içerik yerleşimini
@@ -6786,6 +7008,32 @@
         <div class="msg" id="dutyShareMsg" role="status"></div>
       </div>
     </div>
+    <!-- Maçı Paylaş penceresi: seçilen maç görev eklenmeden
+         WhatsApp'ta gönderilir -->
+    <div class="share-overlay mp-share-overlay app-only" id="mpShareOverlay" hidden>
+      <div class="share-panel" role="dialog" aria-modal="true" aria-labelledby="mpShareTitle">
+        <div class="sheet-head">
+          <h2 id="mpShareTitle">Maçı Paylaş</h2>
+          <button class="sheet-close" id="mpShareClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine bas, göndereceğin kişiyi seç; mesaj o kişiye hazır gider. İstersen metni <strong>Kopyala</strong> ile kopyalayıp gönderirsin. Bu paylaşım görev eklemez.</p>
+        <div class="share-text-wrap">
+          <div class="share-bubble">
+            <textarea id="mpShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
+          </div>
+        </div>
+        <div class="share-name-row">
+          <input id="mpShareName" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınız soyadınız" autocomplete="name" maxlength="60">
+          <button class="btn secondary share-name-add" id="mpShareNameAddBtn" type="button">Yazıya ekle</button>
+        </div>
+        <div class="share-actions">
+          <button class="btn share-wa-btn" id="mpShareWaBtn" type="button"><svg width="20" height="20" viewBox="0 0 100 100" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill-rule="evenodd" aria-hidden="true"><path d="M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z"/></svg>WhatsApp'ta Paylaş</button>
+          <button class="btn secondary" id="mpShareCopyBtn" type="button">Kopyala</button>
+          <button class="btn secondary" id="mpShareCloseBtn" type="button">Kapat</button>
+        </div>
+        <div class="msg" id="mpShareMsg" role="status"></div>
+      </div>
+    </div>
     <!-- Otomatik hatırlatma ayar formu: balondaki Açık/Kapalı
          düğmesine dokununca paylaşım penceresinin üstünde açılır;
          ayarlar Kaydet ile uygulanır -->
@@ -7012,7 +7260,7 @@
             </div>
             <div class="wizard-nav">
               <button class="btn secondary" id="wizardBackBtn" type="button" hidden>Geri</button>
-              <button class="btn secondary" id="undoDutyFormBtn" type="button" aria-label="Geri al, son değişikliği geri al" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6.5 6.5 0 0 1 0 13H10"/></svg>Geri Al</button>
+              <button class="btn secondary" id="undoDutyFormBtn" type="button" aria-label="Geri al, son değişikliği geri al"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h9.5a6.5 6.5 0 0 1 0 13H10"/></svg>Geri Al</button>
               <button class="btn secondary" id="clearDutyBtn" type="button" aria-label="Sil, formu sıfırla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg>Sil</button>
               <button class="btn secondary" id="cancelEditBtn" type="button" style="display:none">Vazgeç</button>
               <button class="btn" id="addDutyBtn" type="button">İleri<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="m13.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
@@ -10840,7 +11088,9 @@
           : [];
       }
       function shareTeamSectionSaha(sec) {
-        return sec && sec.saha ? shareTeamResolveSaha(sec.saha) : "";
+        if (!sec || !sec.saha) return "";
+        return fixtureSahaCorrection(sec.date || "", sec.teams,
+          sec.saha, sec.time || "").saha;
       }
       /* Takımlar satırları: takımlar okunmamışsa hiç çıkmaz.
          Tek maçta ya da takımlar ve sahalar aynıysa tek
@@ -11061,6 +11311,75 @@
         var matches = sahaSearch(t);
         return matches.length ? matches[0].name : t;
       }
+      /* Belge sahası KTFF fikstürüyle çelişirse fikstürdeki
+         saha kullanılır (Caner, 2026-12-19: belgede Akdoğan
+         Polatpaşa Lisesi Sahası, fikstürde Akdoğan Özgürlük
+         Stadı; doğrusu Özgürlük Stadı). Eşleşme aynı tarih
+         ve takımlarla olur; eşleşme yoksa belge sahası
+         aynen kalır. İki saha da listede ayrı kayıt olarak
+         durur; düzenleme ekranında öneriler sürer. */
+      function fixtureTeamKey(t) {
+        return norm(String(t || "")).replace(/[^a-z0-9]/g, "");
+      }
+      function fixtureTeamMatch(a, b) {
+        var ka = fixtureTeamKey(a), kb = fixtureTeamKey(b);
+        if (!ka || !kb) return false;
+        if (ka === kb) return true;
+        if (ka.length >= 4 && kb.indexOf(ka) === 0) return true;
+        if (kb.length >= 4 && ka.indexOf(kb) === 0) return true;
+        var toksA = norm(String(a || "")).split(/[^a-z0-9]+/).filter(Boolean);
+        var toksB = norm(String(b || "")).split(/[^a-z0-9]+/).filter(Boolean);
+        if (toksA.length && toksA[0] === toksB[0]) return true;
+        /* Kısa adın bütün kelimeleri uzun adda geçiyorsa
+           aynı takımdır (örn. "Gençlik Gücü" ⊂ "China
+           Bazaar Gençlik Gücü TSK") */
+        function allIn(shortToks, longToks) {
+          return shortToks.length > 0 && shortToks.every(function (t) {
+            return t.length >= 3 && longToks.indexOf(t) !== -1;
+          });
+        }
+        return allIn(toksA, toksB) || allIn(toksB, toksA);
+      }
+      function fixtureSahaCorrection(dateStr, teamsText, docSaha, timeStr) {
+        var resolved = docSaha ? shareTeamResolveSaha(docSaha) : "";
+        if (!resolved || !dateStr || !teamsText) {
+          return { saha: resolved, note: "" };
+        }
+        var parts = String(teamsText).split(/\s+[-–—]\s+/);
+        if (parts.length < 2) return { saha: resolved, note: "" };
+        var ta = parts[0], tb = parts.slice(1).join(" - ");
+        var all = [];
+        try { if (typeof mpFlatten === "function") all = mpFlatten(); } catch (e) { all = []; }
+        var cands = all.filter(function (m) {
+          return m && m.tarih === dateStr && m.saha &&
+            ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
+             (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev)));
+        });
+        if (!cands.length) return { saha: resolved, note: "" };
+        var fx = cands[0];
+        if (timeStr) {
+          var byTime = cands.filter(function (m) { return m.saat === timeStr; });
+          if (byTime.length) fx = byTime[0];
+        }
+        var fxSaha = shareTeamResolveSaha(fx.saha) || fx.saha;
+        if (norm(resolved) === norm(fxSaha)) {
+          return { saha: resolved, note: "" };
+        }
+        return {
+          saha: fxSaha,
+          note: "Saha KTFF fikstürüne göre düzeltildi: " + fxSaha
+        };
+      }
+      function ocrApplyFixtureSaha(sec, fallbackDate) {
+        if (!sec || sec.kind !== "match" || !sec.saha) return;
+        var corr = fixtureSahaCorrection(
+          sec.date || fallbackDate || "", sec.teams, sec.saha,
+          sec.time || sec.start || "");
+        if (corr.note) {
+          sec.saha = corr.saha;
+          sec.sahaNote = corr.note;
+        }
+      }
       function shareTeamAfterDutyUpdate(d) {
         if (remDutyExpired(d)) {
           pruneShareReminders();
@@ -11108,14 +11427,20 @@
             }
           }
         }
+        var sahaNote = "";
         if (section.saha) {
-          var resolved = shareTeamResolveSaha(section.saha);
+          var msS = matchStartOf(d);
+          var corrS = fixtureSahaCorrection(
+            section.date || (msS ? msS.date : d.date),
+            section.teams, section.saha, section.time || "");
+          var resolved = corrS.saha;
+          sahaNote = corrS.note || section.sahaNote || "";
           if (resolved && d.saha !== resolved) {
             d.saha = resolved;
             changed = true;
           }
         }
-        return { changed: changed, timeChanged: timeChanged };
+        return { changed: changed, timeChanged: timeChanged, sahaNote: sahaNote };
       }
       function shareTeamSectionKey(sec) {
         return (sec.time || "") + "|" + (sec.teams || "");
@@ -11142,6 +11467,7 @@
             "-" + wPrim.end.replace(":", ".") +
             " olarak güncellendi.");
         }
+        if (w0.sahaNote) notes.push(w0.sahaNote);
         var createdCount = 0;
         var touched = [d];
         secs.slice(1).forEach(function (sec) {
@@ -11158,17 +11484,25 @@
             });
           }
           if (!target) {
+            var corrX = fixtureSahaCorrection(
+              sec.date || (wSec ? wSec.date : d.date), sec.teams,
+              sec.saha, sec.time || "");
             addDuty(wSec ? wSec.date : d.date, "Maç", MATCH_WINDOW_HOURS,
               wSec ? wSec.start : sec.time,
               wSec ? wSec.end : "",
               wSec && wSec.endDate !== wSec.date ? wSec.endDate : "",
               suggestMatchPeriod(sec.time), null,
-              sec.saha ? shareTeamResolveSaha(sec.saha) : "",
+              corrX.saha,
               sec.teams);
             target = state.duties[state.duties.length - 1];
             createdCount++;
+            var noteX = corrX.note || sec.sahaNote || "";
+            if (noteX && notes.indexOf(noteX) === -1) notes.push(noteX);
           } else {
-            shareTeamWriteSection(target, sec);
+            var wX = shareTeamWriteSection(target, sec);
+            if (wX.sahaNote && notes.indexOf(wX.sahaNote) === -1) {
+              notes.push(wX.sahaNote);
+            }
           }
           st.created[key] = target.id;
           touched.push(target);
@@ -11277,7 +11611,7 @@
             return ocrReadImage(item.file, shareTeamSetProgress)
               .then(function (text) {
                 ocrParseSections(text).forEach(function (s) {
-                  if (s.kind === "match") sections.push(s);
+                  if (s.kind === "match") { ocrApplyFixtureSaha(s); sections.push(s); }
                 });
               });
           });
@@ -11471,7 +11805,8 @@
         var dateText = sec.date ? dutyLongDateText(sec.date) : "Tarih belgede yok";
         if (sec.kind === "match") {
           return dateText + " · " + (sec.time ? sec.time.replace(":", ".") : "") +
-            " · " + sec.teams + (sec.saha ? " (" + sec.saha + ")" : "");
+            " · " + sec.teams + (sec.saha ? " (" + sec.saha + ")" : "") +
+            (sec.sahaNote ? " · Saha KTFF fikstürüne göre düzeltildi" : "");
         }
         return dateText + " · " + sec.start.replace(":", ".") + "-" +
           sec.end.replace(":", ".") + " · " + (sec.title || "Görev");
@@ -11524,13 +11859,16 @@
              penceresi ve ücret yeni kurala göre kurulur */
           var mw = matchWindow(date, sec.start);
           if (!mw) return null;
+          var corrF = fixtureSahaCorrection(date, sec.teams, sec.saha,
+            sec.time || sec.start || "");
           return {
             title: "Maç", date: mw.date, start: mw.start, end: mw.end,
             endDate: mw.endDate === mw.date ? "" : mw.endDate,
             period: suggestMatchPeriod(sec.start),
             hours: MATCH_WINDOW_HOURS,
             matchDate: date,
-            saha: sec.saha ? shareTeamResolveSaha(sec.saha) : "",
+            saha: corrF.saha,
+            sahaNote: corrF.note || sec.sahaNote || "",
             takimlar: (sec.teams || "").slice(0, 120)
           };
         }
@@ -11582,7 +11920,14 @@
         render();
         shareAttachCleanup();
         showUndo(addedIds);
-        showAddedToast(addedIds.length + " görev eklendi", true);
+        var sahaNotes = [];
+        fieldsList.forEach(function (f) {
+          if (f.sahaNote && sahaNotes.indexOf(f.sahaNote) === -1) {
+            sahaNotes.push(f.sahaNote);
+          }
+        });
+        showAddedToast(addedIds.length + " görev eklendi" +
+          (sahaNotes.length ? " " + sahaNotes.join(" ") : ""), true);
         speakDutySaved();
         clearDutyForm();
         ocrFormReset();
@@ -11614,6 +11959,7 @@
         }).then(function (text) {
           if (token !== ocrFormReadToken) return;
           ocrFormSections = ocrParseSections(text);
+          ocrFormSections.forEach(function (s) { ocrApplyFixtureSaha(s); });
           if (!ocrFormSections.length) {
             ocrFormStatus("Belgede görev bölümü bulunamadı. " +
               "Daha net bir resimle tekrar dene ya da görevi elle yaz.", true);
@@ -11693,6 +12039,7 @@
           dateEl.value = sec.date || "";
           endDateEl.value = sec.date || "";
           endEl.value = "";
+          ocrApplyFixtureSaha(sec);
           ocrFormApplySaha(sec.saha);
         } else {
           var title = sec.title || "";
@@ -11727,8 +12074,12 @@
         var msg = document.getElementById("addMsg");
         if (!missing.length) {
           wizardGoStep(3);
-          ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas.");
-          if (msg) { msg.className = "msg"; msg.textContent = ""; }
+          ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas." +
+            (sec.sahaNote ? " " + sec.sahaNote : ""));
+          if (msg) {
+            msg.className = "msg";
+            msg.textContent = sec.sahaNote || "";
+          }
         } else {
           wizardGoStep(missing[0].key === "title" ? 1 : 2);
           var idMap = { title: "dutyTitle", startDate: "dutyDate",
@@ -22374,11 +22725,13 @@
         wizardGoStep(1);
       });
       /* ---------- Açılır kapanır bölümler ---------- */
-      /* Başa Dön düğmesi yalnızca şu dört başlıkta olur:
+      /* Başa Dön düğmesi yalnızca şu başlıklarda olur:
          DÖVİZ KURLARI (fxBody), Aylık Mesai Dergisi / Detaylı
          analiz (#aiBody içindeki details.ai-details), YILLIK
-         ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody) ve MESAİ NASIL
-         HESAPLANIR (rulesBody). Düğme, bu başlıklardan biri
+         ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody), MESAİ NASIL
+         HESAPLANIR (rulesBody) ve KKTC TÜM LİG MAÇLARI
+         (matchesBody; açık bölge başlığına, açık bölge yoksa
+         bölüm başlığına döner). Düğme, bu başlıklardan biri
          açıkken, o bölümün kendisi ekrandayken ve başlıktan
          aşağı uzaklaşılmışken görünür; takvimde ve diğer
          bölümlerde görünmez. Düğmeye basılınca sayfa, açık
@@ -22426,6 +22779,42 @@
             sectionRect.bottom >= buttonCenterY
         };
       }
+      /* Açık maç detayı için Başa Dön hedefi maç kartının
+         başıdır: kullanıcı uzun detayda aşağı kaydırdıysa
+         düğme belirir, basınca kartın başına döner ve
+         düğme kaybolur (Caner, 2026-12-19). */
+      function backToTopMatchDetailCandidate(card, matchesCard) {
+        if (!card) return null;
+        var cardRect = card.getBoundingClientRect();
+        if (!cardRect.height) return null;
+        var vh = window.innerHeight ||
+          document.documentElement.clientHeight || 0;
+        if (!vh) return null;
+        var scrollY = window.pageYOffset ||
+          document.documentElement.scrollTop || 0;
+        var docHeight = Math.max(
+          document.documentElement.scrollHeight || 0,
+          document.body ? document.body.scrollHeight || 0 : 0);
+        var maxScrollY = Math.max(0, docHeight - vh);
+        var targetY = Math.min(maxScrollY,
+          Math.max(0, scrollY + cardRect.top - 12));
+        var sectionRect = matchesCard ?
+          matchesCard.getBoundingClientRect() : cardRect;
+        return {
+          key: "matches-detail",
+          heading: card,
+          section: card,
+          targetY: targetY,
+          awayY: scrollY - targetY,
+          sectionBottom: cardRect.bottom,
+          onScreen: cardRect.bottom > 40 &&
+            cardRect.top < vh - 40 &&
+            sectionRect.bottom > 40 &&
+            sectionRect.top < vh - 40,
+          containsButtonLine: cardRect.top <= vh / 2 &&
+            cardRect.bottom >= vh / 2
+        };
+      }
       function backToTopCandidates() {
         var candidates = [];
         [["fx", "fxBody", "fxSection"],
@@ -22449,10 +22838,81 @@
             dergi.querySelector("summary"), dergi);
           if (dergiCandidate) candidates.push(dergiCandidate);
         }
+        /* KKTC TÜM LİG MAÇLARI: tek Başa Dön düğmesi bağlama
+           göre hedef seçer. Maç detayı açıkken açık maç
+           kartının başına, detay kapalıyken açık bölge
+           başlığının başına, açık bölge yoksa bölüm
+           başlığının başına döner. Bölge adayında bölüm
+           kartı ekrandayken düğme çalışır; hiza bölge
+           başlığına göre hesaplanır. */
+        var matchesToggle = document.getElementById("matchesEntryBtn");
+        if (matchesToggle &&
+            matchesToggle.getAttribute("aria-expanded") === "true") {
+          var matchesCard = document.getElementById("matchesEntryCard");
+          var openCard = document.querySelector(
+            "#mpList .mp-match.open");
+          var openInline = openCard ?
+            openCard.querySelector(".mp-inline:not([hidden])") : null;
+          if (openCard && openInline) {
+            var detailCand = backToTopMatchDetailCandidate(
+              openCard, matchesCard);
+            if (detailCand) candidates.push(detailCand);
+          }
+          var openHeads = Array.prototype.slice.call(
+            document.querySelectorAll(
+              "#mpList .mp-region:not(.closed) .mp-region-head")
+          ).filter(function (head) {
+            return head.getBoundingClientRect().height > 0;
+          });
+          if (openHeads.length) {
+            openHeads.forEach(function (head) {
+              var regionEl = head.closest(".mp-region");
+              var cand = backToTopCandidate("matches-region", head, regionEl);
+              if (!cand) return;
+              if (matchesCard) {
+                var cardRect = matchesCard.getBoundingClientRect();
+                var vh2 = window.innerHeight ||
+                  document.documentElement.clientHeight || 0;
+                cand.onScreen = cardRect.bottom > 40 &&
+                  cardRect.top < vh2 - 40;
+              }
+              candidates.push(cand);
+            });
+          } else {
+            var matchesCandidate = backToTopCandidate("matches",
+              matchesToggle, matchesCard);
+            if (matchesCandidate) candidates.push(matchesCandidate);
+          }
+        }
         return candidates;
       }
       function backToTopActiveCandidate(awayThreshold) {
-        var eligible = backToTopCandidates().filter(function (candidate) {
+        var allCandidates = backToTopCandidates();
+        /* Açık maç detayı ekrandaysa düğme önce maça aittir:
+           maç kartının başındayken gizlenir, detayda aşağı
+           kaydırılınca belirir ve basınca maçın başına döner.
+           Detay ekrandan tamamen çıkarsa bölge bağlamı sürer. */
+        var detailCandidates = allCandidates.filter(function (candidate) {
+          return candidate.key === "matches-detail" &&
+            candidate.onScreen;
+        });
+        if (detailCandidates.length) {
+          var dc = detailCandidates[0];
+          return dc.awayY > awayThreshold ? dc : null;
+        }
+        /* Maçlar bölümünde düğme, orta hizanın içinde
+           bulunduğu açık bölgeye aittir: o bölgenin başlığı
+           hizadaysa düğme gizlenir; üstteki başka bir bölge
+           düğmeyi göstermez. */
+        var matchesContaining = allCandidates.filter(function (candidate) {
+          return candidate.key === "matches-region" &&
+            candidate.containsButtonLine;
+        });
+        if (matchesContaining.length) {
+          var mc = matchesContaining[0];
+          return (mc.onScreen && mc.awayY > awayThreshold) ? mc : null;
+        }
+        var eligible = allCandidates.filter(function (candidate) {
           return candidate.onScreen &&
             candidate.awayY > awayThreshold;
         });
@@ -23170,7 +23630,12 @@
       function dutyFormHistoryButtonSync() {
         var btn = document.getElementById("undoDutyFormBtn");
         if (!btn) return;
-        btn.disabled = !dutyFormHistory.length && !dutyFormHistoryPendingFrom;
+        /* Geri Al diğer düğmelerle aynı dolgun görünümde
+           kalır; geri alınacak değişiklik yokken de
+           soluk görünmez, dokununca kısa bilgi verir
+           (Caner, 2026-12-19) */
+        btn.disabled = false;
+        btn.removeAttribute("aria-disabled");
       }
       function resetDutyFormHistory() {
         if (dutyFormHistoryTimer) {
@@ -24435,6 +24900,11 @@
         var msg = document.getElementById("addMsg");
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         wizardSync();
+        /* Adım açılınca form alanı en üstten başlar; alan
+           sığmazsa kendi içinde kayar, hiçbir kutu alt
+           çubuğun arkasında kesik kalmaz */
+        var paneEl = document.getElementById("wizardStep" + wizardStep);
+        if (paneEl) paneEl.scrollTop = 0;
         /* 1. adıma dönünce kutu içi satırlar tazelenir */
         if (wizardStep === 1) {
           requestAnimationFrame(function () { renderTitleMatches(); });
@@ -25524,6 +25994,14 @@
           if (!macBody || !macBody.textContent.trim()) {
             robotVoiceToast("Okunacak maç anlatımı yok.");
             return;
+          }
+          /* Anlatım kapalıyken hoparlöre basınca anlatım
+             yerinde açılır; yazı sesle birlikte görünür */
+          if (macBody.hidden) {
+            macBody.hidden = false;
+            mpRbtOpen = true;
+            var rbTgl = document.querySelector("[data-mp-rbt-toggle]");
+            if (rbTgl) rbTgl.setAttribute("aria-expanded", "true");
           }
           startRobotVoiceType(key, btn, macBody);
         } else if (key.indexOf("macskor-") === 0) {
@@ -29792,26 +30270,120 @@
          Form açılınca klavye kendiliğinden açılmaz (otomatik odak
          yok; görev düğmeleriyle klavye çoğu zaman hiç açılmaz).
          Klavye açılınca panel, visualViewport ölçüsüyle klavyenin
-         üstünde kalır; yazılan alan görünür olur. */
+         üstünde kalır; yazılan alan görünür olur. Maç araması ve
+         diğer yazı alanlarında klavye açıkken yüzen WhatsApp
+         Grup, Görev Ekle, Maç Skor ve Başa Dön düğmeleri
+         gizlenir; odak kalkınca ya da klavye kapanınca geri
+         gelirler. Görev Ekle formunun kendi alt düğmeleri bu
+         gizlemeden etkilenmez (Caner, 2026-12-19). */
       (function wireKeyboardViewport() {
-        if (!window.visualViewport) return;
-        var vv = window.visualViewport;
+        var vv = window.visualViewport || null;
+        var keyboardFocus = false;
+        var keyboardSeenOpen = false;
+        var keyboardBaselineHeight = 0;
+        var keyboardBaselineWidth = 0;
         function sync() {
+          if (!vv) return;
           document.documentElement.style.setProperty("--vv-height", vv.height + "px");
           document.documentElement.style.setProperty("--vv-top", vv.offsetTop + "px");
         }
-        vv.addEventListener("resize", sync);
-        vv.addEventListener("scroll", sync);
+        function isTextEntry(el) {
+          if (!el || el.disabled || el.readOnly) return false;
+          if (el.isContentEditable) return true;
+          if (el.tagName === "TEXTAREA") return true;
+          if (el.tagName !== "INPUT") return false;
+          var type = (el.getAttribute("type") || "text").toLowerCase();
+          return ["text", "search", "email", "tel", "url",
+            "password", "number"].indexOf(type) !== -1;
+        }
+        function viewportKeyboardOpen() {
+          var layoutHeight = window.innerHeight ||
+            document.documentElement.clientHeight || 0;
+          var visibleHeight = vv ? vv.height : layoutHeight;
+          var visibleWidth = vv ? vv.width :
+            (window.innerWidth || document.documentElement.clientWidth || 0);
+          if (!layoutHeight || !visibleHeight) return false;
+          if (!keyboardBaselineHeight ||
+              Math.abs(visibleWidth - keyboardBaselineWidth) > 2) {
+            keyboardBaselineHeight = Math.max(layoutHeight, visibleHeight);
+            keyboardBaselineWidth = visibleWidth;
+          }
+          if (!keyboardSeenOpen) {
+            keyboardBaselineHeight = Math.max(keyboardBaselineHeight,
+              layoutHeight, visibleHeight);
+          }
+          var hiddenHeight = Math.max(layoutHeight - visibleHeight,
+            keyboardBaselineHeight - visibleHeight);
+          return hiddenHeight > Math.max(120,
+            keyboardBaselineHeight * 0.18);
+        }
+        function syncKeyboardState() {
+          var editable = isTextEntry(document.activeElement);
+          var keyboardOpen = false;
+          if (editable) {
+            if (!keyboardFocus) {
+              keyboardFocus = true;
+              keyboardSeenOpen = false;
+              keyboardBaselineHeight = 0;
+              keyboardBaselineWidth = 0;
+            }
+            var vvOpen = viewportKeyboardOpen();
+            if (vvOpen) keyboardSeenOpen = true;
+            /* Odaklanma anında klavye henüz açılmamış olabilir;
+               düğmeler odakla gizlenir. Klavyenin açıldığı bir
+               kez görüldükten sonra görünür alan eski yüksekliğe
+               dönerse klavye kapanmış sayılır ve düğmeler odak
+               sürse bile geri gelir. */
+            keyboardOpen = !keyboardSeenOpen || vvOpen;
+          } else {
+            keyboardFocus = false;
+            keyboardSeenOpen = false;
+            keyboardBaselineHeight = 0;
+            keyboardBaselineWidth = 0;
+          }
+          document.body.classList.toggle("keyboard-open", keyboardOpen);
+          if (typeof updateBackToTopBtn === "function") {
+            updateBackToTopBtn();
+          }
+        }
+        function queueKeyboardState() {
+          window.requestAnimationFrame(syncKeyboardState);
+          setTimeout(syncKeyboardState, 80);
+        }
+        if (vv) {
+          vv.addEventListener("resize", function () {
+            sync();
+            syncKeyboardState();
+          });
+          vv.addEventListener("scroll", function () {
+            sync();
+            syncKeyboardState();
+          });
+        }
+        window.addEventListener("resize", queueKeyboardState);
+        window.addEventListener("orientationchange", function () {
+          keyboardSeenOpen = false;
+          keyboardBaselineHeight = 0;
+          keyboardBaselineWidth = 0;
+          queueKeyboardState();
+        });
         /* Klavye açılınca panel kısalır ama sayfa kaydırılmaz:
            her adım tek ekrana sığacak şekilde sıkışır, yazı
            alanı ve düğmeler hep görünür kalır */
         sync();
         document.addEventListener("focusin", function (ev) {
+          syncKeyboardState();
+          queueKeyboardState();
           var el = ev.target;
           if (!el || !el.closest) return;
           if (!el.closest("#templateSheet, #timePicker")) return;
           setTimeout(sync, 280);
         });
+        document.addEventListener("focusout", function () {
+          setTimeout(syncKeyboardState, 0);
+          queueKeyboardState();
+        });
+        syncKeyboardState();
       })();
 
       /* ---------- Yapay zekâ analizi (sunucusuz) ----------
@@ -32527,14 +33099,19 @@
         });
       })();
 
-      /* ---------- Oynanacak Maçlar sayfası ----------
+      /* ---------- KKTC Tüm Lig Maçları sayfası ----------
          KKTC liglerinin maçları, sonuçları ve canlı skorları.
          Veri aynı kökten maclar.json dosyasından okunur
          (GitHub Actions ile KTFF fikstüründen güncellenir);
          dosya okunamazsa telefonda saklanan son veri, o da
          yoksa gömülü yedek kullanılır. Sayfa açıkken veri
-         60 saniyede bir yenilenir. Maçlar bölge bölge
-         gösterilir; arama takım, saha, bölge, saat, gün,
+         60 saniyede bir yenilenir. Maçlar bölge bölge,
+         bölge içinde lig lig ve her ligde gün gün gösterilir;
+         lig içinde tarih ve saat sırası geçerlidir. Bölge
+         açılışında her ligde yalnızca en yakın gün görünür,
+         sonraki günler düğmeyle tek tek açılır (filtrede
+         günler açık gelir).
+         Arama takım, saha, bölge, saat, gün,
          hafta ve lig üzerinden çalışır. Maça dokununca
          "Görev olarak ekle" çıkar; görev Görev Ekle
          akışında hazır doldurulur, kayıt kullanıcı onayıyla
@@ -32547,7 +33124,16 @@
       var mpFilter = { q: "", lig: "", hafta: "", gun: "" };
       var mpCalCursor = null;
       var mpTimer = null;
+      /* Bölge başlıkları kapalı başlar; kullanıcı dokunduğu
+         bölgeyi açar. Arama/filtre değişince de kapalı
+         duruma dönülür, maç sayısı rozetinde sonuç sayısı
+         görünür (Caner, 2026-12-19) */
       var mpClosedRegions = {};
+      function mpCloseAllRegions() {
+        MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = true; });
+      }
+      var mpRegionDaysShown = {};
+      var mpLastFilterSig = null;
       var mpOpenMatchId = "";
       var mpLastFocus = null;
 
@@ -32654,6 +33240,64 @@
           return ka < kb ? -1 : ka > kb ? 1 : 0;
         });
       }
+      function mpTodayKey() {
+        var n = new Date();
+        return dateStr(n.getFullYear(), n.getMonth() + 1, n.getDate());
+      }
+      function mpFilterActive() {
+        return !!(((mpFilter.q || "").trim()) || mpFilter.lig ||
+          mpFilter.hafta !== "" || mpFilter.gun);
+      }
+      /* Maçları gün gün gruplar: en yakın gün (bugün ve sonrası,
+         artan sırayla) önce gelir; geçmiş günler en yeniden
+         eskiye doğru arkadan gelir; tarihsiz maç en sondadır.
+         Gün içindeki maçlar saat sırasındadır. */
+      function mpGroupByDay(list) {
+        var map = {}, order = [];
+        list.forEach(function (m) {
+          var key = m.tarih || "";
+          if (!map[key]) { map[key] = { key: key, matches: [] }; order.push(key); }
+          map[key].matches.push(m);
+        });
+        var today = mpTodayKey();
+        var groups = order.map(function (k) { return map[k]; });
+        groups.sort(function (a, b) {
+          var ka = a.key, kb = b.key;
+          if (!ka && !kb) return 0;
+          if (!ka) return 1;
+          if (!kb) return -1;
+          var aUp = ka >= today, bUp = kb >= today;
+          if (aUp && bUp) return ka < kb ? -1 : ka > kb ? 1 : 0;
+          if (!aUp && !bUp) return ka > kb ? -1 : ka < kb ? 1 : 0;
+          return aUp ? -1 : 1;
+        });
+        groups.forEach(function (g) { g.matches = mpSortMatches(g.matches); });
+        return groups;
+      }
+      /* Bölge içindeki maçları lige göre gruplar; lig sırası
+         veri listesindeki lig sırasıdır. Her ligin içinde
+         gün grupları (tarih, sonra saat) geçerlidir. */
+      function mpGroupByLeague(list) {
+        var order = [];
+        if (mpData && Array.isArray(mpData.ligler)) {
+          mpData.ligler.forEach(function (l) {
+            if (l.ad && order.indexOf(l.ad) === -1) order.push(l.ad);
+          });
+        }
+        var map = {};
+        list.forEach(function (m) {
+          if (!map[m.lig]) map[m.lig] = { lig: m.lig, matches: [] };
+          map[m.lig].matches.push(m);
+        });
+        var names = Object.keys(map).sort(function (a, b) {
+          var ia = order.indexOf(a), ib = order.indexOf(b);
+          if (ia === -1 && ib === -1) return a < b ? -1 : a > b ? 1 : 0;
+          if (ia === -1) return 1;
+          if (ib === -1) return -1;
+          return ia - ib;
+        });
+        return names.map(function (n) { return map[n]; });
+      }
       function mpUpdatedText() {
         var el = document.getElementById("mpUpdated");
         if (!el) return;
@@ -32741,7 +33385,8 @@
         var depLogo = m.depLogo ? "<img src='" + esc(m.depLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "";
         var leagueText = esc(m.lig) + (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
           (m.not ? " · " + esc(m.not) : "");
-        return "<article class='mp-match" + (mpOpenMatchId === m.id ? " open" : "") + "' data-mp-match='" + m.id + "'>" +
+        return "<article class='mp-match" + (mpOpenMatchId === m.id ? " open" : "") +
+          (mpIsSelected(m) ? " selected" : "") + "' data-mp-match='" + m.id + "'>" +
           "<div class='mp-match-top'><span class='mp-match-date'>" + esc(mpDateText(m.tarih)) + "</span>" +
           (m.saat ? "<span class='mp-match-time'>" + esc(m.saat.replace(":", ".")) + "</span>" : "") +
           (live ? "<span class='mp-live'>CANLI</span>" : "") +
@@ -32751,9 +33396,10 @@
           "<div class='mp-team away'>" + depLogo + "<span>" + esc(m.dep) + "</span></div></div>" +
           "<div class='mp-meta'>" + MP_PITCH_SVG + "<span>" + esc(m.saha || "Saha bekleniyor") + "</span>" +
           "<span class='mp-league'>" + leagueText + "</span></div>" +
-          "<div class='mp-actions'>" + mpFollowBtnHtml(m) + "<button type='button' class='mp-add-btn' data-mp-add='" + m.id + "'>" +
+          "<div class='mp-actions'>" + mpFollowBtnHtml(m) + mpCardTickBtnHtml(m) + mpCardShareIconBtnHtml(m) + "<button type='button' class='mp-add-btn' data-mp-add='" + m.id + "'>" +
           "<svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg>" +
-          "Görev olarak ekle</button></div></article>";
+          "Görev olarak ekle</button></div>" +
+          "<div class='mp-inline' data-mp-inline='" + m.id + "' hidden></div></article>";
       }
 
       /* ---------- Maç detayı + robot anlatımı ---------- */
@@ -32853,25 +33499,82 @@
         }
         return paras;
       }
+      /* Satır içi detay: maça basınca kartın içinde açılır,
+         tekrar basınca kapanır; açma/kapama sayfa konumunu
+         değiştirmez (Caner, 2026-12-19). Robot anlatımı
+         başlığına basınca anlatım gövdesi yerinde açılır/
+         kapanır; kapanınca sesli okuma durur. */
+      var mpRbtOpen = true;
+      function mpScrollSnapshot() {
+        var b = document.getElementById("mpBody");
+        return { y: window.scrollY || 0, bt: b ? b.scrollTop : 0 };
+      }
+      function mpScrollRestore(snap) {
+        if (!snap) return;
+        function apply() {
+          window.scrollTo(0, snap.y);
+          var b = document.getElementById("mpBody");
+          if (b) b.scrollTop = snap.bt;
+        }
+        apply();
+        if (window.requestAnimationFrame) requestAnimationFrame(apply);
+      }
+      function mpInlineBox(id) {
+        return document.querySelector("[data-mp-inline='" + id + "']");
+      }
       function mpSetDetailVisible(showDetail) {
-        var body = document.getElementById("mpBody");
-        var detail = document.getElementById("mpDetail");
-        if (!body || !detail) return;
-        Array.prototype.forEach.call(body.children, function (el) {
-          if (el === detail) el.hidden = !showDetail;
-          else el.hidden = showDetail;
-        });
+        if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
+        mpUpdateSelectBar();
       }
-      function mpCloseDetail() {
+      function mpCloseDetail(scrollToCardTop) {
+        var snap = mpScrollSnapshot();
         mpStopVoice();
+        var closingCard = null;
+        if (mpDetailId) {
+          var box = mpInlineBox(mpDetailId);
+          if (box) { box.innerHTML = ""; box.hidden = true; }
+          closingCard = document.querySelector("[data-mp-match='" + mpDetailId + "']");
+          if (closingCard) closingCard.classList.remove("open");
+        }
         mpDetailId = "";
+        mpOpenMatchId = "";
         mpSetDetailVisible(false);
+        if (scrollToCardTop && closingCard) {
+          /* Alttaki Kapat: detay kapanınca sayfa maç
+             kartının başında kalır (Caner, 2026-12-19). */
+          var goTop = function () {
+            var rect = closingCard.getBoundingClientRect();
+            var y = (window.pageYOffset ||
+              document.documentElement.scrollTop || 0) + rect.top - 12;
+            window.scrollTo(0, Math.max(0, y));
+            if (typeof updateBackToTopBtn === "function") {
+              updateBackToTopBtn();
+            }
+          };
+          goTop();
+          if (window.requestAnimationFrame) requestAnimationFrame(goTop);
+          return;
+        }
+        mpScrollRestore(snap);
       }
-      function mpOpenDetail(m) {
-        mpStopVoice();
-        mpDetailId = m.id;
-        var box = document.getElementById("mpDetail");
-        if (!box) return;
+      function mpToggleDetail(id) {
+        if (mpDetailId === id) { mpCloseDetail(); return; }
+        mpOpenDetailById(id);
+      }
+      function mpToggleRobotNarration() {
+        var body = document.getElementById("mpRobotBody");
+        if (!body) return;
+        var snap = mpScrollSnapshot();
+        body.hidden = !body.hidden;
+        mpRbtOpen = !body.hidden;
+        var btn = document.querySelector("[data-mp-rbt-toggle]");
+        if (btn) btn.setAttribute("aria-expanded", body.hidden ? "false" : "true");
+        if (body.hidden) mpStopVoice();
+        mpScrollRestore(snap);
+      }
+      function mpRenderInlineDetail(m) {
+        var box = mpInlineBox(m.id);
+        if (!box) return false;
         var robotSrc = "";
         var rimg = document.getElementById("mpRobotImg");
         if (rimg) robotSrc = rimg.getAttribute("src") || "";
@@ -32907,9 +33610,9 @@
         var speaker = (typeof robotVoiceBtnHtml === "function")
           ? robotVoiceBtnHtml("mac", "Maç anlatımını sesli oku") : "";
         box.innerHTML =
-          "<button class='mp-detail-back' type='button' id='mpDetailBack'>" +
-            "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg>" +
-            "Maçlara Dön</button>" +
+          "<button class='mp-detail-back' type='button' data-mp-close-detail aria-label='Maç detayını kapat'>" +
+            "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 15l6-6 6 6'/></svg>" +
+            "Kapat</button>" +
           "<div class='mp-detail-card'>" +
             "<div class='mp-detail-meta'>" + esc(m.lig) + (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
               " · " + esc(mpDateText(m.tarih)) + " · " + esc((m.saat || "").replace(":", ".")) + "</div>" +
@@ -32925,31 +33628,89 @@
           "</div>" +
           "<div class='mp-rbt'>" +
             (robotSrc ? "<img class='mp-rbt-img' src='" + robotSrc + "' alt='Polis Mesai robotu'>" : "") +
-            "<div class='mp-rbt-main'><div class='mp-rbt-head'><h3>Robot Anlatımı</h3>" + speaker + "</div>" +
-            "<div class='mp-rbt-body' id='mpRobotBody'>" + paras + "</div></div>" +
+            "<div class='mp-rbt-main'><div class='mp-rbt-head'>" +
+            "<button type='button' class='mp-rbt-toggle' data-mp-rbt-toggle aria-expanded='" + (mpRbtOpen ? "true" : "false") + "' aria-controls='mpRobotBody'>" +
+            "<span class='mp-rbt-title'>Robot Anlatımı</span>" +
+            "<span class='mp-rbt-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+            speaker + "</div>" +
+            "<div class='mp-rbt-body' id='mpRobotBody'" + (mpRbtOpen ? "" : " hidden") + ">" + paras + "</div></div>" +
           "</div>" +
           "<div class='mp-events'><h3>Maç Olayları</h3>" + eventsHtml + "</div>" +
-          "<div class='mp-detail-actions'><button class='mp-add-btn' type='button' id='mpDetailAdd'>Görev olarak ekle</button>" +
-          "<button class='mp-follow-btn" + (mpIsFollowed(m) ? " on" : "") + "' type='button' id='mpDetailFollow' aria-pressed='" + (mpIsFollowed(m) ? "true" : "false") + "'>" + MP_STAR_SVG + (mpIsFollowed(m) ? "Takipte" : "Takip Et") + "</button></div>";
-        mpSetDetailVisible(true);
-        var back = document.getElementById("mpDetailBack");
-        if (back) back.addEventListener("click", mpCloseDetail);
-        var add = document.getElementById("mpDetailAdd");
-        if (add) add.addEventListener("click", function () { mpAddAsDuty(m.id); });
-        var fol = document.getElementById("mpDetailFollow");
-        if (fol) fol.addEventListener("click", function () { mpToggleFollow(m.id); });
-        var bodyEl = document.getElementById("mpBody");
-        if (bodyEl) bodyEl.scrollTop = 0;
+          "<div class='mp-detail-actions'><button class='mp-add-btn' type='button' data-mp-add='" + m.id + "'>Görev olarak ekle</button>" +
+          "<button class='mp-share-btn' type='button' data-mp-share='" + m.id + "'>" + MP_WA_SVG + "Maçı Paylaş</button>" +
+          mpFollowBtnHtml(m) + mpSelectBtnHtml(m) + "</div>" +
+          "<button class='mp-detail-close-bottom' type='button' data-mp-close-detail data-mp-close-detail-bottom aria-label='Maç detayını kapat'>" +
+            "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 15l6-6 6 6'/></svg>" +
+            "Kapat</button>";
+        box.hidden = false;
+        var card = document.querySelector("[data-mp-match='" + m.id + "']");
+        if (card) card.classList.add("open");
+        return true;
       }
-      function mpOpenDetailById(id) {
+      function mpOpenDetail(m) {
+        var snap = mpScrollSnapshot();
+        mpStopVoice();
+        if (mpDetailId && mpDetailId !== m.id) {
+          var oldBox = mpInlineBox(mpDetailId);
+          if (oldBox) { oldBox.innerHTML = ""; oldBox.hidden = true; }
+          var oldCard = document.querySelector("[data-mp-match='" + mpDetailId + "']");
+          if (oldCard) oldCard.classList.remove("open");
+        }
+        mpDetailId = m.id;
+        mpOpenMatchId = m.id;
+        mpRbtOpen = true;
+        mpRenderInlineDetail(m);
+        mpSetDetailVisible(true);
+        mpScrollRestore(snap);
+      }
+      function mpEnsureDayShown(m) {
+        try {
+          var list = mpSortMatches(mpFiltered(false).filter(function (x) {
+            return x.bolge === m.bolge && x.lig === m.lig;
+          }));
+          var groups = mpGroupByDay(list);
+          for (var i = 0; i < groups.length; i++) {
+            var has = groups[i].matches.some(function (x) { return x.id === m.id; });
+            if (has) {
+              var key = m.bolge + "|" + m.lig;
+              if ((mpRegionDaysShown[key] || 1) < i + 1) mpRegionDaysShown[key] = i + 1;
+              break;
+            }
+          }
+        } catch (e) { /* yoksay */ }
+      }
+      function mpOpenDetailById(id, scrollToCard) {
         var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
-        if (m) mpOpenDetail(m);
+        if (!m) return;
+        if (!mpInlineBox(id)) {
+          if (m.bolge) mpClosedRegions[m.bolge] = false;
+          mpEnsureDayShown(m);
+          mpRenderList();
+        }
+        mpOpenDetail(m);
+        if (scrollToCard) {
+          var card = document.querySelector("[data-mp-match='" + id + "']");
+          if (card) card.scrollIntoView({ block: "start", behavior: "smooth" });
+        }
       }
       function mpRenderList() {
         var wrap = document.getElementById("mpList");
         if (!wrap) return;
+        var snap = mpScrollSnapshot();
         var list = mpFiltered(false);
+        if (mpDetailId && !list.some(function (x) { return x.id === mpDetailId; })) {
+          mpStopVoice();
+          mpDetailId = "";
+          mpOpenMatchId = "";
+        }
         var nowMs = Date.now();
+        var filterSig = [mpFilter.q || "", mpFilter.lig || "", mpFilter.hafta || "", mpFilter.gun || ""].join("|");
+        if (filterSig !== mpLastFilterSig) {
+          mpRegionDaysShown = {};
+          mpCloseAllRegions();
+          mpLastFilterSig = filterSig;
+        }
+        var filterActive = mpFilterActive();
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
           "<p class='mp-count'>" + list.length + " maç listeleniyor" +
@@ -32957,22 +33718,62 @@
         if (!list.length) {
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
           wrap.innerHTML = html;
+          if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
+          mpUpdateSelectBar();
+          mpScrollRestore(snap);
           return;
         }
         MP_REGIONS.forEach(function (region) {
           var inRegion = mpSortMatches(list.filter(function (m) { return m.bolge === region; }));
           if (!inRegion.length) return;
           var closed = !!mpClosedRegions[region];
+          var bodyHtml = mpGroupByLeague(inRegion).map(function (lg) {
+            var dayGroups = mpGroupByDay(lg.matches);
+            var dayKey = region + "|" + lg.lig;
+            var shown = filterActive ? dayGroups.length :
+              Math.max(1, Math.min(mpRegionDaysShown[dayKey] || 1, dayGroups.length));
+            var haftaText = lg.matches.length ? mpHaftaText(lg.matches[0]) : "";
+            var lgHtml = "<div class='mp-league-group' data-mp-league-group='" + esc(lg.lig) + "'>" +
+              "<h4 class='mp-league-title'>" + esc(lg.lig) +
+              (haftaText ? " · " + esc(haftaText) : "") +
+              "<span>" + lg.matches.length + " maç</span></h4>" +
+              dayGroups.slice(0, shown).map(function (g) {
+                return "<div class='mp-day-group' data-mp-day-group='" + esc(g.key || "tarihsiz") + "'>" +
+                  "<h5 class='mp-day-group-title'>" + esc(mpDateText(g.key)) +
+                  "<span>" + g.matches.length + " maç</span></h5>" +
+                  g.matches.map(function (m) { return mpMatchCardHtml(m, nowMs); }).join("") +
+                  "</div>";
+              }).join("");
+            if (!filterActive && shown < dayGroups.length) {
+              var nextGroup = dayGroups[shown];
+              var remainingDays = dayGroups.length - shown;
+              lgHtml += "<button type='button' class='mp-more-days' data-mp-more-days='" + esc(dayKey) + "'" +
+                " aria-label='" + esc(region + " " + lg.lig) + " için sonraki günleri göster'>Sonraki günleri göster" +
+                "<span>Sonraki gün: " + esc(mpDateText(nextGroup.key)) + " · " + nextGroup.matches.length +
+                " maç · " + remainingDays + " gün kaldı</span></button>";
+            } else if (!filterActive && dayGroups.length > 1 && shown > 1) {
+              lgHtml += "<button type='button' class='mp-less-days' data-mp-less-days='" + esc(dayKey) + "'" +
+                " aria-label='" + esc(region + " " + lg.lig) + " için daha az göster'>Daha az göster" +
+                "<span>Yalnızca en yakın gün görünsün</span></button>";
+            }
+            return lgHtml + "</div>";
+          }).join("");
           html += "<section class='mp-region" + (closed ? " closed" : "") + "'>" +
             "<button type='button' class='mp-region-head' data-mp-region='" + esc(region) + "'" +
             " aria-expanded='" + (closed ? "false" : "true") + "'>" + esc(region) +
             "<span class='mp-region-count'>" + inRegion.length + " maç</span>" +
             "<span class='mp-region-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
-            "<div class='mp-region-body'>" +
-            inRegion.map(function (m) { return mpMatchCardHtml(m, nowMs); }).join("") +
+            "<div class='mp-region-body'>" + bodyHtml +
             "</div></section>";
         });
         wrap.innerHTML = html;
+        if (mpDetailId) {
+          var openM = mpFlatten().filter(function (x) { return x.id === mpDetailId; })[0];
+          if (openM) mpRenderInlineDetail(openM);
+        }
+        if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
+        mpUpdateSelectBar();
+        mpScrollRestore(snap);
       }
       function mpRenderAll() {
         mpUpdatedText();
@@ -32980,7 +33781,6 @@
         mpRenderWeekChips();
         mpRenderCalendar();
         mpRenderList();
-        if (mpDetailId) mpOpenDetailById(mpDetailId);
         mpCheckFollowEvents();
         mpUpdateFab();
       }
@@ -32997,6 +33797,65 @@
       var mpSeenSet = mpLoadJson(MP_SEEN_KEY, null);
       function mpFollowKeyOf(m) { return (m.slug || m.lig || "") + "|" + m.tarih + "|" + m.ev + "|" + m.dep; }
       function mpIsFollowed(m) { return !!mpFollowSet[mpFollowKeyOf(m)]; }
+      /* Çoklu seçim: kartlardaki seçim kutusuyla maçlar
+         işaretlenir; seçim varken altta "Seçilenleri Paylaş
+         (N)" çubuğu belirir (Caner, 2026-12-19). Seçim
+         yalnızca bu açılışta tutulur; takip anahtarıyla
+         eşleştiği için veri yenilense de korunur. */
+      var mpSelectedSet = {};
+      var MP_CHECK_SVG = "<svg viewBox='0 0 24 24' aria-hidden='true' " +
+        "focusable='false'><rect x='4' y='4' width='16' height='16' " +
+        "rx='3' fill='none' stroke='currentColor' stroke-width='2'/>" +
+        "<path class='mp-sel-check' d='M8 12.5l2.6 2.6L16.2 9.4' " +
+        "fill='none' stroke='currentColor' stroke-width='2.4' " +
+        "stroke-linecap='round' stroke-linejoin='round'/></svg>";
+      function mpIsSelected(m) { return !!mpSelectedSet[mpFollowKeyOf(m)]; }
+      function mpSelectBtnHtml(m, cls) {
+        var on = mpIsSelected(m);
+        return "<button type='button' class='mp-select-btn" + (on ? " on" : "") +
+          (cls ? " " + cls : "") + "' data-mp-select='" + m.id +
+          "' aria-pressed='" + (on ? "true" : "false") + "'>" + MP_CHECK_SVG +
+          (on ? "Seçildi" : "Seç") + "</button>";
+      }
+      /* Karttaki tik seçim kutusu: yazısız kutu, dokununca
+         tiklenir; çoklu seçim detaydaki Seç ile aynıdır. */
+      function mpCardTickBtnHtml(m) {
+        var on = mpIsSelected(m);
+        return "<button type='button' class='mp-tick-btn" + (on ? " on" : "") +
+          "' data-mp-select='" + m.id +
+          "' aria-pressed='" + (on ? "true" : "false") +
+          "' aria-label='" + (on ? "Maç seçildi; seçimi kaldır" : "Maçı seç") +
+          "' title='" + (on ? "Seçimi kaldır" : "Maçı seç") + "'>" +
+          MP_CHECK_SVG + "</button>";
+      }
+      function mpSelectedMatches() {
+        return mpSortMatches(mpFlatten().filter(mpIsSelected));
+      }
+      function mpUpdateSelectBar() {
+        var bar = document.getElementById("mpSelectBar");
+        if (!bar) return;
+        var count = Object.keys(mpSelectedSet).length;
+        var body = document.getElementById("matchesBody");
+        var sectionOpen = body && !body.hidden;
+        var detail = document.getElementById("mpDetail");
+        var detailOpen = detail && !detail.hidden;
+        bar.hidden = !(count > 0 && sectionOpen && !detailOpen);
+        if (!bar.hidden) {
+          var label = document.getElementById("mpSelectCount");
+          if (label) label.textContent = count + " maç seçildi";
+          var btn = document.getElementById("mpSelectShareBtn");
+          if (btn) btn.textContent = "Seçilenleri Paylaş (" + count + ")";
+        }
+      }
+      function mpToggleSelect(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m) return;
+        var key = mpFollowKeyOf(m);
+        if (mpSelectedSet[key]) delete mpSelectedSet[key];
+        else mpSelectedSet[key] = 1;
+        mpRenderList();
+        mpUpdateSelectBar();
+      }
       function mpFollowBtnHtml(m) {
         var on = mpIsFollowed(m);
         return "<button type='button' class='mp-follow-btn" + (on ? " on" : "") + "' data-mp-follow='" + m.id + "' aria-pressed='" + (on ? "true" : "false") + "'>" +
@@ -33023,15 +33882,288 @@
         else { mpFollowSet[key] = 1; mpSeedMatchEvents(m); }
         mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
         mpRenderList();
-        var fol = document.getElementById("mpDetailFollow");
-        if (fol && mpDetailId === id) {
-          var on = mpIsFollowed(m);
-          fol.className = "mp-follow-btn" + (on ? " on" : "");
-          fol.setAttribute("aria-pressed", on ? "true" : "false");
-          fol.innerHTML = MP_STAR_SVG + (on ? "Takipte" : "Takip Et");
-        }
         mpUpdateFab();
       }
+
+      /* ---------- Maçı Paylaş: görev eklemeden WhatsApp paylaşımı ---------- */
+      var MP_WA_SVG = "<svg width='18' height='18' viewBox='0 0 100 100' fill='currentColor' stroke='currentColor' stroke-width='1.4' stroke-linejoin='round' fill-rule='evenodd' aria-hidden='true'><path d='M44.0 3.2L34.0 5.8L22.5 12.2L13.2 21.5L7.8 31.0L4.8 40.5L4.2 54.5L7.2 66.5L10.8 73.5L2.8 96.5L3.0 97.8L27.5 89.8L34.0 92.8L43.5 95.2L52.5 95.8L64.0 93.8L74.0 89.2L81.0 84.2L87.2 77.5L92.2 69.5L96.2 57.0L96.8 46.0L94.2 34.0L92.2 29.0L87.2 21.0L79.0 12.8L74.0 9.2L68.0 6.2L57.0 3.2ZM49.0 10.8L39.5 12.2L31.5 15.8L27.0 18.8L23.2 22.0L18.8 27.5L14.2 36.0L12.2 43.5L12.2 54.5L14.2 62.5L19.2 71.5L19.2 73.0L14.8 85.0L15.0 85.8L29.5 81.2L35.5 84.8L44.0 87.2L53.5 87.8L59.5 86.8L65.5 84.8L74.5 79.2L80.8 73.0L86.2 63.5L88.8 53.0L88.8 45.0L86.8 36.5L81.8 27.0L75.0 19.8L71.0 16.8L64.0 13.2L56.5 11.2ZM33.5 26.8L29.8 30.0L27.8 33.5L27.2 40.5L27.8 43.0L31.2 50.0L36.2 57.0L43.5 64.2L48.5 67.8L55.5 70.8L60.0 72.2L66.0 72.2L71.0 69.8L74.2 65.5L74.2 61.0L72.5 59.8L65.0 55.8L62.5 55.2L57.5 60.8L56.0 61.2L49.5 57.8L43.2 52.0L39.2 45.5L43.2 40.0L43.2 37.5L41.8 33.0L39.8 28.0L38.5 26.8Z'/></svg>";
+      function mpShareBtnHtml(m) {
+        return "<button type='button' class='mp-share-btn' data-mp-share='" + m.id + "'>" +
+          MP_WA_SVG + "Maçı Paylaş</button>";
+      }
+      /* Karttaki sade WhatsApp simgesi: yazısız, yalnızca
+         simge; basınca o maçın paylaşımı açılır. */
+      function mpCardShareIconBtnHtml(m) {
+        return "<button type='button' class='mp-wa-icon-btn' data-mp-share='" + m.id +
+          "' aria-label='Maçı WhatsApp ile paylaş' title='Maçı WhatsApp ile paylaş'>" +
+          MP_WA_SVG + "</button>";
+      }
+      var mpShareState = { id: "", name: "" };
+      /* Paylaşım adı görev paylaşımıyla aynı saklı addır */
+      function mpShareSavedName() {
+        try { return localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || ""; } catch (e) { return ""; }
+      }
+      /* Mesaj: Tarih / Saat (maç başlangıcı) / Yer / Takımlar /
+         (skor) / soru / ad soyad. Görev penceresi ve ücret
+         yazılmaz; bu görev paylaşımı değildir. */
+      function mpShareBlockLines(m) {
+        var nowMs = Date.now();
+        var live = mpIsLive(m, nowMs);
+        var scored = mpHasScore(m);
+        var lines = [];
+        lines.push("Tarih: " + mpDateText(m.tarih));
+        if (m.saat) lines.push("Saat: " + m.saat.replace(":", "."));
+        if (m.saha) lines.push("Yer: " + m.saha);
+        lines.push("Takımlar: " + m.ev + " - " + m.dep);
+        if (live && scored) lines.push("Skor: " + m.skorEv + " - " + m.skorDep + " (CANLI)");
+        else if (live) lines.push("Durum: CANLI");
+        else if (scored) lines.push("Skor: " + m.skorEv + " - " + m.skorDep);
+        return lines;
+      }
+      function mpShareMessage(m, name) {
+        var lines = mpShareBlockLines(m);
+        lines.push("");
+        lines.push("Beni bu maça göreve yazabilir misin?");
+        if (name) lines.push(name);
+        return lines.join("\n");
+      }
+      /* Birleşik mesaj: her maç bloğu alt alta, bloklar boş
+         satırla ayrılır; her blok kendi sahasıyla olur; en
+         altta tek soru ve ad (Caner, 2026-12-19). */
+      function mpShareMessageMany(matches, name) {
+        var blocks = matches.map(function (m) {
+          return mpShareBlockLines(m).join("\n");
+        });
+        var text = blocks.join("\n\n") + "\n\n" +
+          "Beni bu maçlara göreve yazabilir misin?";
+        if (name) text += "\n" + name;
+        return text;
+      }
+      function mpFitShareTextHeight() {
+        var text = document.getElementById("mpShareText");
+        if (!text) return;
+        var overlay = document.getElementById("mpShareOverlay");
+        if (overlay && overlay.hidden) return;
+        text.style.height = "auto";
+        var border = 0;
+        try {
+          var cs = window.getComputedStyle(text);
+          border = (parseFloat(cs.borderTopWidth) || 0) +
+            (parseFloat(cs.borderBottomWidth) || 0);
+        } catch (e) {}
+        text.style.height = (text.scrollHeight + border) + "px";
+      }
+      function mpOpenShare(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m) return;
+        var overlay = document.getElementById("mpShareOverlay");
+        var text = document.getElementById("mpShareText");
+        if (!overlay || !text) return;
+        mpShareState.id = id;
+        var titleEl = document.getElementById("mpShareTitle");
+        if (titleEl) titleEl.textContent = "Maçı Paylaş";
+        var saved = mpShareSavedName().trim().replace(/\s+/g, " ");
+        mpShareState.name = "";
+        var nameInput = document.getElementById("mpShareName");
+        if (nameInput) nameInput.value = saved;
+        text.value = mpShareMessage(m, "");
+        var msg = document.getElementById("mpShareMsg");
+        if (msg) { msg.className = "msg"; msg.textContent = ""; }
+        overlay.hidden = false;
+        mpShareFitViewport();
+        mpFitShareTextHeight();
+        if (window.requestAnimationFrame) {
+          window.requestAnimationFrame(mpFitShareTextHeight);
+        }
+        var waBtn = document.getElementById("mpShareWaBtn");
+        if (waBtn) waBtn.focus({ preventScroll: true });
+      }
+      /* Klavye açılınca pencere, klavyenin üstünde kalan
+         görünür alana sığar; gönder düğmeleri klavyenin
+         üstünde kalır */
+      function mpShareFitViewport() {
+        var overlay = document.getElementById("mpShareOverlay");
+        if (!overlay || overlay.hidden) return;
+        var vv = window.visualViewport;
+        if (vv) {
+          overlay.style.height = vv.height + "px";
+          overlay.style.top = vv.offsetTop + "px";
+        }
+      }
+      /* Seçilen maçların birleşik paylaşımı: tek maçsa tek
+         maç paylaşımı aynen açılır. */
+      function mpOpenShareMany() {
+        var matches = mpSelectedMatches();
+        if (!matches.length) return;
+        if (matches.length === 1) { mpOpenShare(matches[0].id); return; }
+        var overlay = document.getElementById("mpShareOverlay");
+        var text = document.getElementById("mpShareText");
+        if (!overlay || !text) return;
+        mpShareState.id = "";
+        var titleEl = document.getElementById("mpShareTitle");
+        if (titleEl) titleEl.textContent = "Maçları Paylaş (" + matches.length + ")";
+        var saved = mpShareSavedName().trim().replace(/\s+/g, " ");
+        mpShareState.name = "";
+        var nameInput = document.getElementById("mpShareName");
+        if (nameInput) nameInput.value = saved;
+        text.value = mpShareMessageMany(matches, "");
+        overlay.hidden = false;
+        if (window.__pmUpdateFloatingButtons) window.__pmUpdateFloatingButtons();
+        setTimeout(mpFitShareTextHeight, 30);
+        setTimeout(function () { try { text.focus(); } catch (e) {} }, 60);
+      }
+      function mpCloseShare() {
+        var overlay = document.getElementById("mpShareOverlay");
+        if (overlay) {
+          overlay.hidden = true;
+          overlay.style.height = "";
+          overlay.style.top = "";
+        }
+      }
+      /* "Yazıya ekle": yalnızca en alttaki ad satırı değişir,
+         elle düzenlenen kısımlar korunur */
+      function mpSharePatchName(name) {
+        var text = document.getElementById("mpShareText");
+        if (!text) return;
+        var lines = text.value.split("\n");
+        var prev = mpShareState.name;
+        if (prev && lines.length && lines[lines.length - 1] === prev) lines.pop();
+        if (name) lines.push(name);
+        mpShareState.name = name;
+        text.value = lines.join("\n");
+        mpFitShareTextHeight();
+      }
+      (function wireMpShare() {
+        var overlay = document.getElementById("mpShareOverlay");
+        if (!overlay) return;
+        var text = document.getElementById("mpShareText");
+        var nameInput = document.getElementById("mpShareName");
+        var nameAddBtn = document.getElementById("mpShareNameAddBtn");
+        if (text) text.addEventListener("input", mpFitShareTextHeight);
+        /* Mesaj balonuna dokununca klavye açılır; yazı elle
+           değiştirilebilir, düzenlenen metin aynen gönderilir */
+        var bubble = overlay.querySelector(".share-bubble");
+        if (bubble && text) {
+          bubble.addEventListener("click", function () { text.focus(); });
+        }
+        if (text) {
+          text.addEventListener("focus", function () {
+            setTimeout(function () {
+              mpShareFitViewport();
+              mpFitShareTextHeight();
+              try { text.scrollIntoView({ block: "center" }); } catch (e) {}
+            }, 250);
+          });
+        }
+        if (window.visualViewport) {
+          var onVvChange = function () {
+            if (overlay.hidden) return;
+            mpShareFitViewport();
+            mpFitShareTextHeight();
+          };
+          window.visualViewport.addEventListener("resize", onVvChange);
+          window.visualViewport.addEventListener("scroll", onVvChange);
+        }
+        window.addEventListener("resize", function () {
+          if (!overlay.hidden) { mpShareFitViewport(); mpFitShareTextHeight(); }
+        });
+        function addName() {
+          var msg = document.getElementById("mpShareMsg");
+          var name = nameInput ? nameInput.value.trim().replace(/\s+/g, " ") : "";
+          if (!name) {
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = "Önce adınızı soyadınızı yazın.";
+            }
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          try { localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name); } catch (e) {}
+          var dutyNameInput = document.getElementById("dutyShareName");
+          if (dutyNameInput) dutyNameInput.value = name;
+          mpSharePatchName(name);
+          if (msg) {
+            msg.className = "msg ok";
+            msg.textContent = "Adınız soyadınız yazıya eklendi.";
+          }
+        }
+        if (nameAddBtn) nameAddBtn.addEventListener("click", addName);
+        if (nameInput) {
+          nameInput.addEventListener("input", function () {
+            try { localStorage.setItem("mesai-hesabi-paylasim-adi-v1", nameInput.value); } catch (e) {}
+          });
+          nameInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); addName(); }
+          });
+        }
+        var selShare = document.getElementById("mpSelectShareBtn");
+        if (selShare) selShare.addEventListener("click", mpOpenShareMany);
+        var selClear = document.getElementById("mpSelectClearBtn");
+        if (selClear) selClear.addEventListener("click", function () {
+          mpSelectedSet = {};
+          mpRenderList();
+          mpUpdateSelectBar();
+        });
+        var closeX = document.getElementById("mpShareClose");
+        if (closeX) closeX.addEventListener("click", mpCloseShare);
+        var closeBtn = document.getElementById("mpShareCloseBtn");
+        if (closeBtn) closeBtn.addEventListener("click", mpCloseShare);
+        overlay.addEventListener("click", function (ev) {
+          if (ev.target === overlay) mpCloseShare();
+        });
+        /* Escape önce bu pencereyi kapatır; maç bölümünün
+           Escape davranışı pencere açıkken çalışmaz */
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !overlay.hidden) {
+            ev.stopPropagation();
+            mpCloseShare();
+          }
+        }, true);
+        /* Gönderim WhatsApp kişi seçimini açar: numarasız wa.me
+           bağlantısı ya da telefon paylaşım penceresiyle metin;
+           kişi seçilince mesaj o kişiye hazır gider, grup
+           zorunluluğu yoktur */
+        var waBtn = document.getElementById("mpShareWaBtn");
+        if (waBtn) waBtn.addEventListener("click", function () {
+          var t = text ? text.value : "";
+          function openWa() {
+            window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+          }
+          if (navigator.share) {
+            navigator.share({ text: t }).catch(function (err) {
+              if (!err || err.name !== "AbortError") openWa();
+            });
+          } else {
+            openWa();
+          }
+        });
+        var copyBtn = document.getElementById("mpShareCopyBtn");
+        if (copyBtn) copyBtn.addEventListener("click", function () {
+          var msg = document.getElementById("mpShareMsg");
+          function ok() {
+            if (msg) {
+              msg.className = "msg ok";
+              msg.textContent = "Mesaj kopyalandı. WhatsApp'ta yapıştırıp gönderebilirsin.";
+            }
+          }
+          function fail() {
+            if (text) { text.focus(); text.select(); }
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = "Kopyalanamadı; metne uzun basıp kopyalayabilirsin.";
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text.value).then(ok, fail);
+          } else {
+            text.focus();
+            text.select();
+            var done = false;
+            try { done = document.execCommand("copy"); } catch (e) { done = false; }
+            if (done) ok(); else fail();
+          }
+        });
+      })();
       var mpAudioCtx = null;
       function mpPrimeAudio() {
         try {
@@ -33241,9 +34373,7 @@
             var body = document.getElementById("matchesBody");
             var headBtn = document.getElementById("matchesEntryBtn");
             if (body && body.hidden && headBtn) headBtn.click();
-            mpOpenDetailById(item.getAttribute("data-mp-open"));
-            var card = document.getElementById("matchesEntryCard");
-            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+            mpOpenDetailById(item.getAttribute("data-mp-open"), true);
           }
         });
         var pc = document.getElementById("mpPopClose");
@@ -33294,7 +34424,10 @@
       function mpSectionClosed() {
         mpStopVoice();
         mpDetailId = "";
+        mpOpenMatchId = "";
         mpSetDetailVisible(false);
+        var bar = document.getElementById("mpSelectBar");
+        if (bar) bar.hidden = true;
       }
       function mpClose() {
         mpSectionClosed();
@@ -33387,20 +34520,56 @@ function mpAddAsDuty(id) {
         });
         var list = document.getElementById("mpList");
         if (list) list.addEventListener("click", function (ev) {
+          var selBtn = ev.target.closest("[data-mp-select]");
+          if (selBtn) { mpToggleSelect(selBtn.getAttribute("data-mp-select")); return; }
           var folBtn = ev.target.closest("[data-mp-follow]");
           if (folBtn) { mpToggleFollow(folBtn.getAttribute("data-mp-follow")); return; }
+          var shareBtn = ev.target.closest("[data-mp-share]");
+          if (shareBtn) { mpOpenShare(shareBtn.getAttribute("data-mp-share")); return; }
           var addBtn = ev.target.closest("[data-mp-add]");
           if (addBtn) { mpAddAsDuty(addBtn.getAttribute("data-mp-add")); return; }
-          var regionBtn = ev.target.closest("[data-mp-region]");
-          if (regionBtn) {
-            var r = regionBtn.getAttribute("data-mp-region");
-            mpClosedRegions[r] = !mpClosedRegions[r];
+          var closeBtn = ev.target.closest("[data-mp-close-detail]");
+          if (closeBtn) {
+            mpCloseDetail(closeBtn.hasAttribute("data-mp-close-detail-bottom"));
+            return;
+          }
+          var rbtBtn = ev.target.closest("[data-mp-rbt-toggle]");
+          if (rbtBtn) { mpToggleRobotNarration(); return; }
+          var moreDaysBtn = ev.target.closest("[data-mp-more-days]");
+          if (moreDaysBtn) {
+            var mr = moreDaysBtn.getAttribute("data-mp-more-days");
+            mpRegionDaysShown[mr] = (mpRegionDaysShown[mr] || 1) + 1;
             mpRenderList();
             return;
           }
+          var lessDaysBtn = ev.target.closest("[data-mp-less-days]");
+          if (lessDaysBtn) {
+            mpRegionDaysShown[lessDaysBtn.getAttribute("data-mp-less-days")] = 1;
+            mpRenderList();
+            return;
+          }
+          var regionBtn = ev.target.closest("[data-mp-region]");
+          if (regionBtn) {
+            var r = regionBtn.getAttribute("data-mp-region");
+            var wasClosed = !!mpClosedRegions[r];
+            mpClosedRegions[r] = !wasClosed;
+            if (wasClosed) {
+              Object.keys(mpRegionDaysShown).forEach(function (k) {
+                if (k.indexOf(r + "|") === 0) delete mpRegionDaysShown[k];
+              });
+            }
+            mpRenderList();
+            return;
+          }
+          /* Aç/kapa yalnızca kartın ana alanıyla olur:
+             detay içeriği ve düğme satırı (Takip Et, tik
+             kutusu, WhatsApp simgesi, Görev olarak ekle)
+             aç/kapayı tetiklemez (Caner, 2026-12-19). */
+          if (ev.target.closest(".mp-inline")) return;
+          if (ev.target.closest(".mp-actions")) return;
           var card = ev.target.closest("[data-mp-match]");
           if (card) {
-            mpOpenDetailById(card.getAttribute("data-mp-match"));
+            mpToggleDetail(card.getAttribute("data-mp-match"));
           }
         });
         document.addEventListener("keydown", function (ev) {
