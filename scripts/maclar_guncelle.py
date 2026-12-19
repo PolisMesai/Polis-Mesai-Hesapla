@@ -2,8 +2,9 @@
 """KTFF fikstür sayfalarından maclar.json üretir.
 
 Fikstür çekimi Python standart kütüphanesiyle yapılır;
-detay (dakika) çekiminde kanal zinciri kullanılır (v35):
-urllib, aktarım (Caner'in Cloudflare Worker'ı, ayarlıysa),
+detay (dakika) çekiminde kanal zinciri kullanılır (v37):
+urllib, curl_cffi (Chrome parmak izi + gezinme başlıkları),
+aktarım (Caner'in Cloudflare Worker'ı, ayarlıysa),
 r.jina.ai okuyucu, allorigins, codetabs,
 corsproxy.io ve son çare Playwright tarayıcı. KTFF detay
 sayfaları GitHub ortamından doğrudan isteğe 403 verebildiği
@@ -1231,7 +1232,7 @@ def _acceptable(match, upd):
     return skor_ev is not None
 
 
-# --- Detay kanalları (v35) ---
+# --- Detay kanalları (v37) ---
 # KTFF detay sayfaları GitHub ortamından doğrudan isteğe 403
 # verebiliyor. Her detay sırayla kanallardan denenir; ilk
 # kabul edilen sonuçta durulur. Kanallar arası bekleme
@@ -1280,6 +1281,83 @@ def _ch_urllib(match, durl, referer):
         return e.code, {}
     except Exception as e:
         return 0, {"_err": _err_text(e)}
+
+
+# curl_cffi (v37): KTFF gezinme isteklerini kabul edip
+# fetch tipi istekleri engelliyor olabilir. curl_cffi, Chrome
+# tarayıcı parmak iziyle (TLS + HTTP/2) ve gezinme
+# başlıklarıyla istek atar. Kurulum başarısız olursa içe
+# aktarma boş kalır ve kanal zincirde sessizce atlanır;
+# çalışma düşmez.
+try:
+    from curl_cffi import requests as _curl_requests
+except Exception:
+    _curl_requests = None
+
+_curl_sess = None
+
+
+def _curl_session():
+    """curl_cffi oturumu: fikstür çekimlerinden gelen çerezler
+    urllib kavanozundan aktarılır; oturum detaylar arasında
+    korunur (çerez oturumu)."""
+    global _curl_sess
+    if _curl_sess is not None:
+        return _curl_sess
+    sess = None
+    last = None
+    for imp in ("chrome131", "chrome"):
+        try:
+            sess = _curl_requests.Session(impersonate=imp)
+            break
+        except Exception as e:
+            last = e
+    if sess is None:
+        raise RuntimeError("curl_cffi oturumu açılamadı: %s" % last)
+    for c in _cookie_jar:
+        try:
+            sess.cookies.set(c.name, c.value,
+                             domain=c.domain or "ktff.org",
+                             path=c.path or "/")
+        except Exception:
+            pass
+    _curl_sess = sess
+    return sess
+
+
+def _ch_curlcffi(match, durl, referer):
+    """Detayı Chrome parmak izi + gezinme başlıklarıyla çeker.
+
+    Referer lig fikstürüdür (bağlantıya tıklama benzetimi);
+    bu yüzden Sec-Fetch-Site, referer varken same-origin,
+    yokken none olur. 403/engelde yenileme yapılmaz, kanal
+    başarısız sayılır ve zincir sıradaki kanala geçer."""
+    if _curl_requests is None:
+        return 0, {"_err": "curl_cffi yok"}
+    _detail_throttle()
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": ("text/html,application/xhtml+xml,"
+                   "application/xml;q=0.9,image/avif,image/webp,"
+                   "*/*;q=0.8"),
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Sec-Fetch-Dest": "document",
+        "Sec-Fetch-Mode": "navigate",
+        "Sec-Fetch-Site": "same-origin" if referer else "none",
+        "Sec-Fetch-User": "?1",
+        "Upgrade-Insecure-Requests": "1",
+    }
+    if referer:
+        headers["Referer"] = referer
+    try:
+        resp = _curl_session().get(durl, headers=headers,
+                                   timeout=25, allow_redirects=True)
+    except Exception as e:
+        return 0, {"_err": _err_text(e)}
+    code = resp.status_code
+    if code != 200:
+        return code, {}
+    return code, _updates_from_html(match, resp.text)
 
 
 def _ch_aktarim(match, durl, referer):
@@ -1336,24 +1414,26 @@ def _ch_browser(match, durl, referer):
 
 _CHANNELS = [
     ("urllib", _ch_urllib),
+    ("curl_cffi", _ch_curlcffi),
     ("jina", _ch_jina),
     ("allorigins", _ch_allorigins),
     ("codetabs", _ch_codetabs),
     ("corsproxy", _ch_corsproxy),
     ("tarayıcı", _ch_browser),
 ]
-# Aktarım ayarlıysa doğrudan isteğin hemen arkasına girer:
+# Aktarım ayarlıysa curl_cffi'nin hemen arkasına girer:
 # Caner'in kendi Worker'ı herkese açık aracılardan önce
 # denenir. Ayar boşsa kanal zincire hiç girmez.
 if AKTARIM_ADRES and AKTARIM_ANAHTAR:
-    _CHANNELS.insert(1, ("aktarim", _ch_aktarim))
+    _CHANNELS.insert(2, ("aktarim", _ch_aktarim))
 
 
 def fetch_detail_updates(match, href, referer=None):
     """Detay sayfasından saat/skor/olay güncellemelerini döndürür.
 
-    Kanal zinciri (v35): urllib → aktarim (ayarlıysa) →
-    jina → allorigins → codetabs → corsproxy → tarayıcı.
+    Kanal zinciri (v37): urllib → curl_cffi →
+    aktarim (ayarlıysa) → jina → allorigins → codetabs →
+    corsproxy → tarayıcı.
     Her kanal denemesi
     "Kanal <ad>: HTTP <kod> / olay <n>" satırıyla günlüğe
     yazılır; ilk kabul edilen sonuçta durulur ve kanal adı
