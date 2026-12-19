@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T16:07:18+02:00",
+ "guncelleme": "2026-12-19T16:12:22+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -1300,8 +1300,8 @@
      "ev": "Yalova SK",
      "dep": "Alayköy Gençlik SK",
      "saha": "Güzelyurt Besim Erdenay Sahası",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 6,
+     "skorDep": 1,
      "durum": "canli"
     },
     {
@@ -1397,8 +1397,8 @@
      "ev": "Taşkent TSK",
      "dep": "Yenikent Perçinci SK",
      "saha": "Taşkent 15 Ağustos Şehitler Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 4,
+     "skorDep": 0,
      "durum": "canli"
     },
     {
