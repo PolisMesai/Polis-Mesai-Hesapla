@@ -33365,12 +33365,37 @@
         });
         return out;
       }
+      /* KTFF maç saatleri KKTC yerel saatidir; canlı dakika ve
+         "başladı mı" hesabı cihaz saat dilimi ne olursa olsun
+         KKTC (Asia/Famagusta) saatine göre yapılır
+         (Caner, 2026-12-19). */
+      function mpKktcParts(ms) {
+        try {
+          var parts = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Famagusta", hourCycle: "h23",
+            year: "numeric", month: "2-digit", day: "2-digit",
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+          }).formatToParts(new Date(ms));
+          var o = {};
+          parts.forEach(function (x) { o[x.type] = x.value; });
+          return o;
+        } catch (e) { return null; }
+      }
+      function mpKktcOffsetMs(ms) {
+        var o = mpKktcParts(ms);
+        if (!o) return 2 * 3600000;
+        var asUtc = Date.UTC(+o.year, +o.month - 1, +o.day, +o.hour % 24, +o.minute, +o.second);
+        return asUtc - Math.floor(ms / 1000) * 1000;
+      }
       function mpStartMs(m) {
-        var d = mpParseDate(m.tarih);
-        if (!d || !m.saat) return null;
-        var p = m.saat.split(":");
-        d.setHours(+p[0] || 0, +p[1] || 0, 0, 0);
-        return d.getTime();
+        if (!m.tarih || !m.saat) return null;
+        var dp = String(m.tarih).split("-");
+        var tp = String(m.saat).split(":");
+        if (dp.length !== 3 || tp.length < 2) return null;
+        var guess = Date.UTC(+dp[0], +dp[1] - 1, +dp[2], +tp[0] || 0, +tp[1] || 0, 0, 0);
+        var start = guess - mpKktcOffsetMs(guess);
+        start = guess - mpKktcOffsetMs(start);
+        return isNaN(start) ? null : start;
       }
       function mpIsLive(m, nowMs) {
         if (m.durum === "canli") return true;
@@ -33430,6 +33455,8 @@
         });
       }
       function mpTodayKey() {
+        var o = mpKktcParts(Date.now());
+        if (o) return dateStr(+o.year, +o.month, +o.day);
         var n = new Date();
         return dateStr(n.getFullYear(), n.getMonth() + 1, n.getDate());
       }
@@ -33534,9 +33561,10 @@
         var el = document.getElementById("mpUpdated");
         if (!el) return;
         var g = mpData && mpData.guncelleme ? new Date(mpData.guncelleme) : null;
-        if (g && !isNaN(g.getTime())) {
-          el.textContent = "Son güncelleme: " + g.getDate() + " " + MONTH_NAMES[g.getMonth()] + " " +
-            g.getFullYear() + " " + pad(g.getHours()) + "." + pad(g.getMinutes());
+        var gp = (g && !isNaN(g.getTime())) ? mpKktcParts(g.getTime()) : null;
+        if (gp) {
+          el.textContent = "Son güncelleme: " + (+gp.day) + " " + MONTH_NAMES[+gp.month - 1] + " " +
+            gp.year + " " + pad(+gp.hour % 24) + "." + pad(+gp.minute);
         } else {
           el.textContent = "Maç bilgileri gösteriliyor";
         }
@@ -34612,7 +34640,10 @@
         var fab = document.getElementById("mpScoreFab");
         if (!fab) return;
         var list = mpFollowedMatches();
-        fab.hidden = !Object.keys(mpFollowSet).length;
+        /* Maç Skor sekmesi yalnızca takip edilen maç varken
+           görünür; takip yoksa (veya takip edilen maç artık
+           listede yoksa) hiç görünmez (Caner, 2026-12-19). */
+        fab.hidden = !list.length;
         var live = list.some(function (m) { return mpIsLive(m, Date.now()); });
         fab.classList.toggle("live", live);
       }
@@ -34666,9 +34697,8 @@
             }
             var liveMin = "";
             if (live && m.saat) {
-              var kp = m.tarih.split("-"), tp = m.saat.split(":");
-              var kick = new Date(+kp[0], +kp[1] - 1, +kp[2], +tp[0], +tp[1]).getTime();
-              var el = Math.floor((Date.now() - kick) / 60000);
+              var kick = mpStartMs(m);
+              var el = kick === null ? -1 : Math.floor((Date.now() - kick) / 60000);
               if (el >= 0 && el <= 130) liveMin = " · yaklaşık " + Math.min(el, 90) + ". dakika";
             }
             return "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
