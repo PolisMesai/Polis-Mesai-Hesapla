@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T14:19:02+03:00",
+ "guncelleme": "2026-12-19T14:42:49+03:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -195,9 +195,9 @@
      "ev": "Küçük Kaymaklı TSK",
      "dep": "Baf Ülkü Yurdu",
      "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 1,
+     "skorDep": 2,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp"
     },
@@ -286,9 +286,9 @@
      "ev": "Lefke TSK",
      "dep": "Göçmenköy İYSK",
      "saha": "Lefke 16 Ağustos Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 0,
+     "skorDep": 5,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
     },
@@ -322,9 +322,9 @@
      "ev": "M. Hacıali Yılmazköy SK",
      "dep": "Gönyeli SK",
      "saha": "Yılmazköy Mustafa Üçöz Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 1,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
     },
@@ -346,9 +346,9 @@
      "ev": "Maraş GSK",
      "dep": "DND L. Gençler Birliği SK",
      "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 0,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
     },
@@ -513,7 +513,7 @@
      "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
     },
@@ -525,7 +525,7 @@
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
     },
@@ -592,7 +592,7 @@
      "saha": "Güzelyurt Besim Erdenay Sahası",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d2/4a23a841-2723-4510-84d1-759fb856df64-canonical.webp"
     }
@@ -623,7 +623,7 @@
      "saha": "Taşkent 15 Ağustos Şehitler Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/eb/0b374d0c-fd0b-440c-9c94-00eaf8b61745-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/1990303d-8db4-4b80-a620-4ac8561607c8-canonical.webp"
     }
@@ -671,9 +671,9 @@
      "ev": "Akdoğan SK",
      "dep": "Cihangir GSK",
      "saha": "Akdoğan Özgürlük Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 1,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
     },
@@ -685,7 +685,7 @@
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp"
     },
@@ -697,7 +697,7 @@
      "saha": "İnönü Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/09b3dfc6-7f8d-460c-96da-f3853518f60e-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp"
     }
