@@ -2,8 +2,13 @@
 """KTFF fikstür sayfalarından maclar.json üretir.
 
 Fikstür çekimi Python standart kütüphanesiyle yapılır;
-detay (dakika) çekiminde urllib reddedilirse gerçek
-tarayıcı (Playwright) yedeği kullanılır (v33).
+detay (dakika) çekiminde kanal zinciri kullanılır (v35):
+urllib, aktarım (Caner'in Cloudflare Worker'ı, ayarlıysa),
+r.jina.ai okuyucu, allorigins, codetabs,
+corsproxy.io ve son çare Playwright tarayıcı. KTFF detay
+sayfaları GitHub ortamından doğrudan isteğe 403 verebildiği
+için aracı kanallar denenir; ilk olay veren ve gol
+dakikaları skoru karşılayan kanalda durulur.
 - Ligler önce https://ktff.org/sezon-ligleri sayfasından bulunur;
   bulunamazsa aşağıdaki sabit liste kullanılır.
 - Her ligin güncel hafta fikstürü çekilip ayrıştırılır.
@@ -19,6 +24,7 @@ import sys
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -147,6 +153,16 @@ def _valid_team_name(name):
 # (kısmi güncelleme, hiç güncellememekten iyidir).
 START = time.monotonic()
 BUDGET_S = float(os.environ.get("MACLAR_BUDGET_S", "360"))
+
+# KTFF detay aktarımı (Caner'in Cloudflare Worker'ı):
+# GitHub ortamından KTFF detayına doğrudan istek 403
+# alabildiği için detay, Worker üzerinden de çekilir.
+# Adres ve anahtar GitHub gizli ayarlarından gelir
+# (MACLAR_AKTARIM_ADRES / MACLAR_AKTARIM_ANAHTAR);
+# istenirse tırnak içlerine elle de yazılabilir. İkisi de
+# boşsa aktarım kanalı atlanır. Kurulum: aktarim/KURULUM.md
+AKTARIM_ADRES = os.environ.get("MACLAR_AKTARIM_ADRES", "")
+AKTARIM_ANAHTAR = os.environ.get("MACLAR_AKTARIM_ANAHTAR", "")
 
 
 def time_left():
@@ -707,15 +723,20 @@ def _pair_from(chunks, i):
 def parse_events(html):
     """Maç detay sayfasından olay akışını çıkarır:
     gol (dakika + oyuncu), sarı/kırmızı kart, oyuncu değişikliği,
-    penaltı atışları.
+    penaltı atışları."""
+    parser = TextCollector()
+    parser.feed(html)
+    return _events_from_chunks(parser.chunks)
+
+
+def _events_from_chunks(chunks):
+    """Metin parçalarından olay akışını çıkarır (HTML ve
+    markdown kanalları aynı çekirdeği kullanır).
 
     KTFF detay sayfalarında dakika, olayın hemen önünde de
     hemen arkasında da gelebilir (akış geriye doğru sıralıdır).
     Dakika parçası, önceki olay dakikası eksikse ona, değilse
     sonraki olaya bağlanır; böylece dakikalar kaymaz."""
-    parser = TextCollector()
-    parser.feed(html)
-    chunks = parser.chunks
     events = []
     pending_min = None      # sonraki olaya bağlanacak dakika
     awaiting = None         # dakikası eksik son olay (arkadan dakika alabilir)
@@ -849,6 +870,60 @@ def parse_events(html):
     return events[:80]
 
 
+_MD_MIN_HEAD_RE = re.compile(r"^(\d{1,3}(?:\+\d{1,2})?')\s+(.+)$")
+_MD_MIN_TAIL_RE = re.compile(r"\s(\d{1,3}(?:\+\d{1,2})?')$")
+_MD_KEYWORDS = ("Sarı kart", "Kırmızı kart", "Oyuncu değişikliği",
+                "Kendi kalesine", "Kaçırdı")
+
+
+def _chunks_from_markdown(text):
+    """r.jina.ai markdown metnini olay çekirdeğinin kullandığı
+    metin parçalarına çevirir: markdown işaretleri temizlenir,
+    satır başı/sonundaki dakika ayrı parçaya alınır, satır
+    sonundaki kart/değişiklik anahtar kelimesi ayrı parçaya
+    alınır."""
+    chunks = []
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        line = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", line)
+        line = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", line)
+        line = re.sub(r"^[#>\-\*•\s]+", "", line)
+        line = line.replace("**", "").replace("__", "").replace("`", "")
+        line = line.replace("|", " ")
+        line = " ".join(line.split())
+        if not line or line.startswith("http"):
+            continue
+        m = _MD_MIN_HEAD_RE.match(line)
+        if m:
+            chunks.append(m.group(1))
+            line = m.group(2).strip()
+            if not line:
+                continue
+        else:
+            m2 = _MD_MIN_TAIL_RE.search(line)
+            if m2 and " / " in line:
+                chunks.append(line[:m2.start()].strip())
+                chunks.append(m2.group(1))
+                continue
+        split_kw = False
+        for kw in _MD_KEYWORDS:
+            if line.endswith(kw) and " / " in line and len(line) > len(kw) + 3:
+                chunks.append(line[:-len(kw)].strip())
+                chunks.append(kw)
+                split_kw = True
+                break
+        if not split_kw:
+            chunks.append(line)
+    return chunks
+
+
+def parse_events_text(text):
+    """Markdown metinden olay akışını çıkarır (jina kanalı)."""
+    return _events_from_chunks(_chunks_from_markdown(text))
+
+
 def goal_coverage(events):
     """Olay listesindeki gol sayısı (penaltı atışları hariç)."""
     return sum(1 for e in (events or []) if e.get("tur") == "gol")
@@ -887,34 +962,32 @@ def _norm_name(s):
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
-def parse_detail_time(html):
-    """Detay sayfasından maç başlangıç saatini çıkarır ("14:00") veya None.
-
-    Canlı kartta saat yerine durum metni olduğunda saat buradan
-    alınır: "Maç Başladı (14:00)" / "Maç Başlangıcı (14:00)" ya da
+def _detail_time_from_chunks(chunks):
+    """Detay parçalarından maç başlangıç saatini çıkarır
+    ("14:00") veya None: "Maç Başladı (14:00)" ya da
     "19 Aralık 2026 - 14:00" başlık satırı."""
-    parser = TextCollector()
-    parser.feed(html)
-    for c in parser.chunks:
+    for c in chunks:
         m = re.search(r"Maç (?:Başladı|Başlangıcı) \((\d{1,2}):(\d{2})\)", c)
         if m:
             return "%02d:%02d" % (int(m.group(1)), int(m.group(2)))
-    for c in parser.chunks[:160]:
+    for c in chunks[:160]:
         m = re.search(r"\d{4} - (\d{1,2}):(\d{2})$", c)
         if m:
             return "%02d:%02d" % (int(m.group(1)), int(m.group(2)))
     return None
 
 
-def parse_detail_score(html, ev="", dep=""):
-    """Maç detay sayfasından skoru çıkarır: (ev_gol, dep_gol) veya None.
-
-    Sıra: 1) başlık alanındaki "X - Y" parçası (ev sahibi adının
-    hemen çevresindeyse o), 2) olay akışındaki son skor eki
-    "(X-Y)" (gol olaylarında takım adının arkasında gelir)."""
+def parse_detail_time(html):
     parser = TextCollector()
     parser.feed(html)
-    chunks = parser.chunks
+    return _detail_time_from_chunks(parser.chunks)
+
+
+def _detail_score_from_chunks(chunks, ev="", dep=""):
+    """Detay parçalarından skoru çıkarır: (ev_gol, dep_gol)
+    veya None. Sıra: 1) başlık alanındaki "X - Y" parçası
+    (ev sahibi adının hemen çevresindeyse o), 2) olay
+    akışındaki son skor eki "(X-Y)"."""
     head = chunks[:120]
     evn = _norm_name(ev)
     anchor = None
@@ -940,6 +1013,12 @@ def parse_detail_score(html, ev="", dep=""):
             if sm:
                 last = (int(sm.group(1)), int(sm.group(2)))
     return last
+
+
+def parse_detail_score(html, ev="", dep=""):
+    parser = TextCollector()
+    parser.feed(html)
+    return _detail_score_from_chunks(parser.chunks, ev, dep)
 
 
 def score_from_events(events, ev="", dep=""):
@@ -1071,19 +1150,37 @@ def _fetch_detail_urllib(match, durl, referer=None):
                             referer=referer)
 
 
-def _updates_from_html(match, dhtml):
-    """Detay HTML'inden saat/skor/olay güncellemeleri çıkarır."""
-    upd = {}
+def _looks_like_detail(chunks, match):
+    """Gelen içerik bu maçın detay sayfası gibi mi görünüyor?
+    Aracı kanallar hata/engel sayfasını 200 ile döndürebilir;
+    takım adı veya "Maç Başladı" işareti yoksa içerik detay
+    sayılmaz."""
+    text = " ".join(chunks)
+    if "Maç Başladı" in text or "MAÇ BAŞLADI" in text:
+        return True
+    norm = _norm_name(text)
+    for key in ("ev", "dep"):
+        name = _norm_name(match.get(key))
+        if name and name in norm:
+            return True
+    return False
+
+
+def _updates_from_chunks(match, chunks, raw_len):
+    """Detay parçalarından saat/skor/olay güncellemeleri çıkarır
+    (HTML ve markdown kanalları ortak kullanır)."""
+    upd = {"_detail_ok": _looks_like_detail(chunks, match)}
     if not match.get("saat"):
-        dtm = parse_detail_time(dhtml)
+        dtm = _detail_time_from_chunks(chunks)
         if dtm:
             upd["saat"] = dtm
     skor_ev, skor_dep = match.get("skorEv"), match.get("skorDep")
     if skor_ev is None:
-        sc = parse_detail_score(dhtml, match.get("ev"), match.get("dep"))
+        sc = _detail_score_from_chunks(chunks, match.get("ev"),
+                                       match.get("dep"))
         if sc:
             skor_ev, skor_dep = sc
-    evs = parse_events(dhtml)
+    evs = _events_from_chunks(chunks)
     if skor_ev is None and evs:
         sc = score_from_events(evs, match.get("ev"), match.get("dep"))
         if sc:
@@ -1093,95 +1190,218 @@ def _updates_from_html(match, dhtml):
     if evs:
         upd["olaylar"] = evs
     else:
-        # Tanı: sayfa geldi ama olay çıkmadıysa sebep günlükten
-        # okunabilsin (sayfa uzunluğu + metnin ilk 200 karakteri;
+        # Tanı: içerik geldi ama olay çıkmadıysa sebep
+        # günlükten okunabilsin (uzunluk + ilk 200 karakter;
         # kişisel veri içermez).
-        p2 = TextCollector()
-        p2.feed(dhtml)
-        snippet = " ".join(p2.chunks)[:200]
-        upd["_diag"] = (len(dhtml), snippet)
+        upd["_diag"] = (raw_len, " ".join(chunks)[:200])
     return upd
 
 
-def _needs_browser(match, upd):
-    """urllib sonucu yetersizse tarayıcı yedeği gerekir mi?"""
-    if upd.get("olaylar"):
-        return False
-    total = (match.get("skorEv") or 0) + (match.get("skorDep") or 0)
+def _updates_from_html(match, dhtml):
+    parser = TextCollector()
+    parser.feed(dhtml)
+    return _updates_from_chunks(match, parser.chunks, len(dhtml))
+
+
+def _acceptable(match, upd):
+    """Kanal sonucu kabul edilir mi? Gol olayları skoru
+    karşılamıyorsa kabul edilmez, sıradaki kanal denenir;
+    hiçbiri karşılamazsa eski olaylar korunur (ana akış
+    olayları yalnızca kabul edilen sonuçla değiştirir)."""
+    evs = upd.get("olaylar")
+    skor_ev = upd.get("skorEv", match.get("skorEv"))
+    skor_dep = upd.get("skorDep", match.get("skorDep"))
+    total = (skor_ev or 0) + (skor_dep or 0)
+    if evs:
+        if total > 0 and goal_coverage(evs) < total:
+            return False
+        return True
+    # Olay yok: gollü maçta kabul edilmez.
     if total > 0:
-        return True
+        return False
+    if not upd.get("_detail_ok"):
+        return False
     if match.get("durum") == "canli":
+        # Canlı 0-0: detay sayfası geldiyse kabul; canlı maç
+        # her çalışmada yeniden çekilir.
         return True
-    if not match.get("saat") and not upd.get("saat"):
+    if upd.get("skorEv") is not None or upd.get("saat"):
         return True
-    if match.get("skorEv") is None and upd.get("skorEv") is None:
-        return True
-    return False
+    # Bitmiş 0-0: detay sayfası geldiyse olay yokluğu geçerli.
+    return skor_ev is not None
+
+
+# --- Detay kanalları (v35) ---
+# KTFF detay sayfaları GitHub ortamından doğrudan isteğe 403
+# verebiliyor. Her detay sırayla kanallardan denenir; ilk
+# kabul edilen sonuçta durulur. Kanallar arası bekleme
+# _detail_throttle ile 1,5 sn'dir. Bir kanal üst üste 3
+# detayda kabul edilen sonuç vermezse o çalışmada atlanır
+# (hız koruma); başarılı kanalın sayacı sıfırlanır.
+_channel_fail = {}
+_channel_off = set()
+
+
+def _http_get(url, timeout=20):
+    """Aracı kanal isteği: (HTTP kodu, metin, hata) döndürür.
+    Hata durumunda kod 0 olur; HTTP hatasında gövde boştur."""
+    _detail_throttle()
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "*/*",
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Accept-Encoding": "gzip",
+    }
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with _opener_lock:
+            resp = _opener.open(req, timeout=timeout)
+        with resp:
+            raw = resp.read()
+            code = resp.status
+            encoding = (resp.headers.get("Content-Encoding") or "").lower()
+    except urllib.error.HTTPError as e:
+        return e.code, "", None
+    except Exception as e:
+        return 0, "", _err_text(e)
+    if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:
+            pass
+    return code, raw.decode("utf-8", errors="replace"), None
+
+
+def _ch_urllib(match, durl, referer):
+    try:
+        html = _fetch_detail_urllib(match, durl, referer=referer)
+        return 200, _updates_from_html(match, html)
+    except urllib.error.HTTPError as e:
+        return e.code, {}
+    except Exception as e:
+        return 0, {"_err": _err_text(e)}
+
+
+def _ch_aktarim(match, durl, referer):
+    """Caner'in Cloudflare Worker aktarımı: detay HTML'i
+    Worker üzerinden gelir (aktarim/worker.js). Worker
+    KTFF'nin gerçek durumunu X-Kaynak-Durum başlığında
+    verir; gövde engel sayfasıysa olay çıkmaz ve zincir
+    sıradaki kanala geçer."""
+    url = (AKTARIM_ADRES + "?u=" + urllib.parse.quote(durl, safe="")
+           + "&k=" + urllib.parse.quote(AKTARIM_ANAHTAR, safe=""))
+    return _proxy_html(url, match)
+
+
+def _ch_jina(match, durl, referer):
+    code, text, err = _http_get("https://r.jina.ai/" + durl, timeout=30)
+    if not text:
+        return code, ({"_err": err} if err else {})
+    chunks = _chunks_from_markdown(text)
+    return code, _updates_from_chunks(match, chunks, len(text))
+
+
+def _proxy_html(url, match):
+    code, text, err = _http_get(url, timeout=25)
+    if not text:
+        return code, ({"_err": err} if err else {})
+    return code, _updates_from_html(match, text)
+
+
+def _ch_allorigins(match, durl, referer):
+    url = ("https://api.allorigins.win/raw?url="
+           + urllib.parse.quote(durl, safe=""))
+    return _proxy_html(url, match)
+
+
+def _ch_codetabs(match, durl, referer):
+    return _proxy_html("https://api.codetabs.com/v1/proxy?quest=" + durl,
+                       match)
+
+
+def _ch_corsproxy(match, durl, referer):
+    url = ("https://corsproxy.io/?url="
+           + urllib.parse.quote(durl, safe=""))
+    return _proxy_html(url, match)
+
+
+def _ch_browser(match, durl, referer):
+    try:
+        html = fetch_detail_browser(durl, referer=referer, match=match)
+        return 200, _updates_from_html(match, html)
+    except Exception as e:
+        m = re.search(r"HTTP (\d{3})", str(e))
+        return (int(m.group(1)) if m else 0), {"_err": _err_text(e)}
+
+
+_CHANNELS = [
+    ("urllib", _ch_urllib),
+    ("jina", _ch_jina),
+    ("allorigins", _ch_allorigins),
+    ("codetabs", _ch_codetabs),
+    ("corsproxy", _ch_corsproxy),
+    ("tarayıcı", _ch_browser),
+]
+# Aktarım ayarlıysa doğrudan isteğin hemen arkasına girer:
+# Caner'in kendi Worker'ı herkese açık aracılardan önce
+# denenir. Ayar boşsa kanal zincire hiç girmez.
+if AKTARIM_ADRES and AKTARIM_ANAHTAR:
+    _CHANNELS.insert(1, ("aktarim", _ch_aktarim))
 
 
 def fetch_detail_updates(match, href, referer=None):
     """Detay sayfasından saat/skor/olay güncellemelerini döndürür.
 
-    İki katmanlı çekim (v33): önce nazik urllib yolu (sıralı +
-    1,5 sn ara + oturum çerezleri + lig fikstürü Referer'ı).
-    urllib reddedilirse veya sayfa gelip olay çıkmazsa aynı
-    sayfa gerçek tarayıcıyla çekilir. Hangi yolla geldiği
-    upd["_yol"] ile döner ("urllib" / "tarayıcı"). İki yol da
-    olmazsa hata yükselir; maç bir sonraki çalışmaya kalır,
+    Kanal zinciri (v35): urllib → aktarim (ayarlıysa) →
+    jina → allorigins → codetabs → corsproxy → tarayıcı.
+    Her kanal denemesi
+    "Kanal <ad>: HTTP <kod> / olay <n>" satırıyla günlüğe
+    yazılır; ilk kabul edilen sonuçta durulur ve kanal adı
+    upd["_yol"] ile döner. Hiçbir kanal kabul edilmezse
+    saat/skor taşıyan kısmi sonuç (olaysız) döner; o da
+    yoksa hata yükselir, maç bir sonraki çalışmaya kalır,
     çalışma düşmez."""
     durl = href if href.startswith("http") else BASE + href
-    upd = {}
-    urllib_err = None
-    try:
-        dhtml = _fetch_detail_urllib(match, durl, referer=referer)
-        upd = _updates_from_html(match, dhtml)
-        upd["_yol"] = "urllib"
-    except Exception as e:
-        urllib_err = _err_text(e)
-    if urllib_err is None and not _needs_browser(match, upd):
-        return upd
-    # Tarayıcı yedeği; süre bütçesi yetmezse sonraki çalışmaya.
-    if time_left() < 30:
-        print("Süre bütçesi tarayıcı detayına yetmiyor; "
-              "sonraki çalışmaya bırakıldı: %s - %s"
-              % (match.get("ev"), match.get("dep")))
-        if urllib_err:
-            raise RuntimeError(
-                "urllib: %s; tarayıcı: süre bütçesi yok" % urllib_err)
-        return upd
-    try:
-        bhtml = fetch_detail_browser(durl, referer=referer, match=match)
-    except Exception as e:
-        berr = _err_text(e)
-        if urllib_err:
-            raise RuntimeError("urllib: %s; tarayıcı: %s"
-                               % (urllib_err, berr))
-        upd["_diag_browser"] = berr
-        return upd
-    bupd = _updates_from_html(match, bhtml)
-    if urllib_err:
-        # Sayfa yalnızca tarayıcıyla geldi; sonucu ondan al.
-        bupd["_yol"] = "tarayıcı"
-        return bupd
-    # İki yol da sayfa verdi: daha iyi olay listesi kazanır.
-    contributed = False
-    if bupd.get("olaylar") and goal_coverage(bupd["olaylar"]) >= \
-            goal_coverage(upd.get("olaylar")):
-        upd["olaylar"] = bupd["olaylar"]
-        upd.pop("_diag", None)
-        contributed = True
-    if not upd.get("saat") and bupd.get("saat"):
-        upd["saat"] = bupd["saat"]
-        contributed = True
-    if upd.get("skorEv") is None and bupd.get("skorEv") is not None:
-        upd["skorEv"], upd["skorDep"] = bupd["skorEv"], bupd["skorDep"]
-        contributed = True
-    if contributed:
-        upd["_yol"] = "tarayıcı"
-    elif bupd.get("_diag"):
-        upd["_diag_browser"] = ("sayfa %d karakter; özet: %s"
-                                % (bupd["_diag"][0], bupd["_diag"][1]))
-    return upd
+    best = {}
+    errors = []
+    for name, fn in _CHANNELS:
+        if name in _channel_off:
+            continue
+        need = 30 if name == "tarayıcı" else 15
+        if time_left() < need:
+            print("Süre bütçesi %s kanalına yetmiyor; "
+                  "sonraki çalışmaya bırakıldı: %s - %s"
+                  % (name, match.get("ev"), match.get("dep")))
+            break
+        code, upd = fn(match, durl, referer)
+        evs = upd.get("olaylar") or []
+        err = upd.get("_err")
+        print("Kanal %s: HTTP %s / olay %d%s"
+              % (name, code, len(evs),
+                 (" (%s)" % err) if err else ""))
+        if _acceptable(match, upd):
+            _channel_fail[name] = 0
+            upd["_yol"] = name
+            for k in ("saat", "skorEv", "skorDep"):
+                if upd.get(k) is None and best.get(k) is not None:
+                    upd[k] = best[k]
+            return upd
+        _channel_fail[name] = _channel_fail.get(name, 0) + 1
+        if _channel_fail[name] >= 3:
+            _channel_off.add(name)
+            print("Kanal %s bu çalışmada atlanıyor "
+                  "(3 başarısızlık)" % name)
+        errors.append("%s: HTTP %s" % (name, code))
+        # Kabul edilmeyen kanalın saat/skor bilgisi saklanır;
+        # olayları kabul edilmez, eski olaylar korunur.
+        for k in ("saat", "skorEv", "skorDep"):
+            if upd.get(k) is not None and best.get(k) is None:
+                best[k] = upd[k]
+        if upd.get("_diag") and not best.get("_diag"):
+            best["_diag"] = upd["_diag"]
+    if best:
+        return best
+    raise RuntimeError("; ".join(errors) or "kanal yok")
 
 
 def main():
@@ -1324,10 +1544,6 @@ def main():
                       "(sayfa %d karakter; özet: %s)"
                       % (match.get("ev"), match.get("dep"),
                          diag[0], diag[1]))
-            diag_b = upd.pop("_diag_browser", None)
-            if diag_b:
-                print("Tarayıcı detayı da olay vermedi: %s - %s (%s)"
-                      % (match.get("ev"), match.get("dep"), diag_b))
             # Detay çekildiği hâlde gol dakikaları hâlâ
             # skoru karşılamıyorsa günlüğe yaz; maç bir
             # sonraki çalışmada yeniden denenir.
