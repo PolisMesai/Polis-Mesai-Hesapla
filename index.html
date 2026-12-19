@@ -6002,6 +6002,212 @@
         background: #0a2a5e; color: #f2c94c; font-weight: 800; font-size: 1rem;
       }
       .mp-pop-queue { margin-top: 8px; font-size: .82rem; color: var(--ink-soft); }
+
+      /* v38 (Caner, 2026-12-19): bölüm arka planı çok açık
+         yeşil, takvim beyaz, arama belirgin ve renkli,
+         düğmeler ile takvim çerçeveleri altın tonlarında;
+         uzun takım adları taşmadan sığar. Alt başlıklar
+         (bölge, tarih, lig ve kartlar) aynı kalır. */
+      #matchesBody {
+        background: #e9f7ec; border: 1.5px solid #bfe3c8;
+        border-radius: 14px; padding: 10px 10px 12px;
+      }
+      .mp-cal {
+        background: #ffffff; color: #0d2f47;
+        border: 2px solid #c9930a;
+        box-shadow: 0 2px 10px rgba(201, 147, 10, .14);
+      }
+      .mp-cal-title { color: #0d2f47; }
+      .mp-cal-week span { color: #5a6b7a; }
+      .mp-cal-day { color: #0d2f47; border: 1px solid #f0e2b6; background: #fffdf5; }
+      .mp-cal-day.other { color: #8a97a3; }
+      .mp-cal-day.today { border: 2px solid #c9930a; background: #fff3cd; }
+      .mp-cal-day.sel { background: #0a2a5e; color: #ffffff; border-color: #c9930a; }
+      .mp-cal-nav {
+        border: 2px solid #c9930a; background: #fdf6e0; color: #7a5b00;
+      }
+      .mp-cal-clear {
+        border: 2px solid #c9930a; background: #fdf6e0; color: #7a5b00;
+      }
+      .mp-search {
+        border: 2px solid #c9930a; background: #fffdf5;
+        color: #b07d00;
+        box-shadow: 0 2px 10px rgba(201, 147, 10, .22);
+      }
+      .mp-search:focus-within {
+        border-color: #e8a812; background: #ffffff;
+        box-shadow: 0 0 0 3px rgba(242, 201, 76, .45);
+      }
+      .mp-search input { color: #0d2f47; font-weight: 600; }
+      .mp-search input::placeholder { color: #7a5b00; opacity: .8; font-weight: 600; font-size: .88rem; }
+      .mp-add-btn {
+        background: linear-gradient(180deg, #f6dc8a, #e8a812);
+        color: #0a2a5e; border: 1.5px solid #b07d00;
+        box-shadow: 0 3px 10px rgba(201, 147, 10, .35);
+      }
+      .mp-add-btn:active { filter: brightness(.95); }
+      .mp-follow-btn {
+        border: 2px solid #c9930a; background: #fdf6e0; color: #7a5b00;
+      }
+      .mp-follow-btn.on {
+        background: linear-gradient(180deg, #f6dc8a, #e8a812);
+        border-color: #b07d00; color: #0a2a5e;
+      }
+      .mp-detail-close-bottom {
+        background: linear-gradient(180deg, #f6dc8a, #e8a812);
+        color: #0a2a5e; border: 1.5px solid #b07d00;
+      }
+      .mp-detail-back {
+        border: 2px solid #c9930a; background: #fdf6e0; color: #7a5b00;
+      }
+      .mp-pop-close {
+        background: linear-gradient(180deg, #f6dc8a, #e8a812);
+        color: #0a2a5e; border: 1.5px solid #b07d00;
+      }
+      .mp-chip { border-color: #d9b64a; }
+      .mp-chip.on { border-color: #c9930a; box-shadow: inset 0 0 0 1px #c9930a; }
+      .mp-select-btn { border-color: #c9930a; color: #7a5b00; background: #fdf6e0; }
+      .mp-select-btn.on { background: linear-gradient(180deg, #f6dc8a, #e8a812); color: #0a2a5e; }
+      .mp-tick-btn.on { color: #b07d00; }
+      .mp-tick-btn.on svg rect { fill: #f2c94c; }
+      /* Uzun takım adları: yazı kademeli küçülür ve alt
+         satıra sarar; yatay taşma olmaz, düğme/yazı
+         şekilleri bozulmaz (Caner, 2026-12-19). */
+      .mp-detail-teams { align-items: flex-start; }
+      .mp-detail-team .mp-dt-name {
+        font-size: clamp(.72rem, 3.4vw, 1rem); line-height: 1.3;
+        overflow-wrap: anywhere; word-break: break-word;
+      }
+      .mp-detail-score { min-width: 72px; }
+      .mp-detail-score .mp-ds-num { font-size: clamp(1.5rem, 6vw, 2rem); }
+      .mp-detail-score .mp-ds-vs { font-size: clamp(1.05rem, 4.5vw, 1.3rem); overflow-wrap: anywhere; }
+      .mp-team span, .mp-fi-teams, .mp-fi-events, .mp-fi-voice,
+      .mp-ev-team, .mp-pop-lines, .mp-pop-score,
+      .mp-league-title, .mp-lig-name, .mp-lig-meta {
+        overflow-wrap: anywhere; word-break: break-word;
+      }
+      .mp-lig-name { max-width: 100%; white-space: normal; }
+      .mp-fi-teams { line-height: 1.35; }
+      .mp-match-top { row-gap: 4px; }
+      @media (max-width: 380px) {
+        .mp-detail-score { min-width: 64px; }
+        .mp-detail-team img { width: 44px; height: 44px; }
+      }
+      @media (prefers-color-scheme: dark) {
+        #matchesBody { background: #0e2f1e; border-color: #1e5c3a; }
+        .mp-search { background: #0e3552; }
+        .mp-search:focus-within { background: #123d5e; }
+        .mp-search input { color: #e8f4fc; }
+        .mp-search input::placeholder { color: #f6dc8a; opacity: .85; }
+        .mp-follow-btn { background: #fdf6e0; border-color: #c9930a; color: #7a5b00; }
+        .mp-follow-btn.on { color: #0a2a5e; }
+        .mp-detail-back { background: #fdf6e0; color: #7a5b00; }
+        .mp-select-btn { background: #fdf6e0; color: #7a5b00; }
+        .mp-chip { border-color: #c9930a; }
+      }
+
+      /* v39 (Caner, 2026-12-19): KKTC Tüm Lig Fikstürleri
+         başlığı bölgelerin üstünde durur; açılınca yalnızca
+         lig sıralamaları (puan tabloları) görünür. Tablo
+         altın çerçeveli, satırlar telefona sığar; üst sıra
+         ve düşme hattı sade işaretlerle ayrışır. */
+      .mp-standings {
+        margin-top: 10px; background: var(--card);
+        border: 2px solid #c9930a; border-radius: 14px; overflow: hidden;
+        box-shadow: 0 2px 10px rgba(201, 147, 10, .14);
+      }
+      .mp-standings-head {
+        display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px;
+        padding: 10px 14px; border: 0; cursor: pointer; text-align: left;
+        background: linear-gradient(90deg, #14532d, #1e7a46); color: #ffffff;
+        font-size: 1.02rem; font-weight: 800; letter-spacing: .03em;
+      }
+      .mp-standings-head .mp-standings-title { min-width: 0; overflow-wrap: anywhere; }
+      .mp-standings-count {
+        margin-left: auto; flex: 0 0 auto; font-size: .78rem; font-weight: 800;
+        background: #f2c94c; color: #14532d; border-radius: 999px; padding: 2px 9px;
+      }
+      .mp-standings-chev { display: flex; flex: 0 0 auto; color: #f2c94c; transition: transform .15s ease; }
+      .mp-standings.closed .mp-standings-chev { transform: rotate(-90deg); }
+      .mp-standings-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+      .mp-standings.closed .mp-standings-body { display: none; }
+      .mp-standings-league { display: flex; flex-direction: column; gap: 8px; }
+      .mp-standings-lig-head {
+        display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px;
+        padding: 9px 12px; border: 0; border-radius: 10px; cursor: pointer; text-align: left;
+        background: var(--mp-lg, #14532d); color: #ffffff;
+        font-size: .94rem; font-weight: 800; line-height: 1.25;
+      }
+      .mp-standings-lig-head .mp-standings-lig-name { min-width: 0; overflow-wrap: anywhere; }
+      .mp-standings-lig-count {
+        margin-left: auto; flex: 0 0 auto; font-size: .76rem; font-weight: 800;
+        background: #ffffff; color: #263238; border-radius: 999px; padding: 2px 8px;
+      }
+      .mp-standings-lig-chev { display: flex; flex: 0 0 auto; color: #f2c94c; transition: transform .15s ease; }
+      .mp-standings-league.closed .mp-standings-lig-chev { transform: rotate(-90deg); }
+      .mp-standings-league.closed .mp-standings-table-wrap { display: none; }
+      .mp-standings-empty { margin: 2px; font-size: .9rem; font-weight: 700; color: var(--ink-soft); }
+      .mp-standings-table-wrap {
+        border: 1.5px solid #c9930a; border-radius: 10px; overflow: hidden;
+        background: var(--card);
+      }
+      .mp-standings-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+      .mp-standings-table th, .mp-standings-table td {
+        padding: 6px 3px; font-size: .76rem; text-align: center;
+        color: var(--ink); border-bottom: 1px solid var(--line);
+        font-variant-numeric: tabular-nums;
+      }
+      .mp-standings-table thead th {
+        background: #fdf6e0; color: #7a5b00; font-weight: 800;
+        border-bottom: 2px solid #c9930a; font-size: .72rem;
+        overflow-wrap: anywhere;
+      }
+      .mp-standings-table td.mp-st-num { font-weight: 700; }
+      .mp-standings-table td.mp-st-puan { font-weight: 900; color: #0a2a5e; background: #fdf6e0; }
+      .mp-standings-table th.mp-st-team-h, .mp-standings-table td.mp-st-team {
+        text-align: left; padding-left: 6px; padding-right: 4px;
+      }
+      .mp-st-team-in { display: flex; align-items: center; gap: 5px; min-width: 0; }
+      .mp-st-team-in img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; }
+      .mp-st-team-in span {
+        font-weight: 700; font-size: clamp(.68rem, 3vw, .8rem); line-height: 1.25;
+        overflow-wrap: anywhere; word-break: break-word; min-width: 0;
+      }
+      .mp-standings-table tbody tr:last-child td { border-bottom: 0; }
+      .mp-standings-table tbody tr.mp-st-leader td { background: #fdf0d5; }
+      .mp-standings-table tbody tr.mp-st-leader td.mp-st-puan { background: #f6dc8a; }
+      .mp-standings-table tbody tr.mp-st-ust td:first-child { box-shadow: inset 4px 0 0 #2fae4e; }
+      .mp-standings-table tbody tr.mp-st-playout td:first-child { box-shadow: inset 4px 0 0 #e8a812; }
+      .mp-standings-table tbody tr.mp-st-dusme td:first-child { box-shadow: inset 4px 0 0 #c62828; }
+      .mp-standings-table tbody tr.mp-st-dusme td { background: #fdf0f0; }
+      .mp-standings-legend { margin: 0; font-size: .74rem; line-height: 1.45; color: var(--ink-soft); }
+      .mp-standings-legend .mp-st-dot {
+        display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+        margin: 0 3px 0 8px; vertical-align: baseline;
+      }
+      .mp-standings-legend .mp-st-dot:first-child { margin-left: 0; }
+
+      /* Hafta bilgisi gün hücresinde yazılmaz (Caner,
+         2026-12-19: "Gün hücresinde yazmasın"); yalnızca
+         gün görünümü başlığında lig lig hafta yazılır. */
+      /* Hafta bilgisi takvimin üstünde tek satırdır
+         (Caner, 2026-12-19): seçilen günün (seçili değilse
+         bugünün) lig lig haftası burada yazar. */
+      .mp-cal-weekinfo {
+        margin: 6px 0 4px; padding: 6px 8px; text-align: center;
+        font-size: .8rem; font-weight: 800; line-height: 1.35;
+        color: #0a2a5e; background: #fdf6e0; border: 1px solid #e8c96a;
+        border-radius: 10px; overflow-wrap: anywhere;
+      }
+      .mp-cal-weekinfo:empty { display: none; }
+      @media (prefers-color-scheme: dark) {
+        .mp-standings-table thead th { background: #3a2f10; color: #f6dc8a; }
+        .mp-standings-table td.mp-st-puan { color: #f6dc8a; background: #3a2f10; }
+        .mp-standings-table tbody tr.mp-st-leader td { background: #3a2f10; }
+        .mp-standings-table tbody tr.mp-st-leader td.mp-st-puan { background: #54420f; }
+        .mp-standings-table tbody tr.mp-st-dusme td { background: #3d1a1a; }
+        .mp-cal-weekinfo { background: #3a2f10; color: #f6dc8a; border-color: #c9930a; }
+      }
 </style>
     <script>
       /* Onay daha önce verilmişse kapıyı hiç gösterme (yanıp sönmeyi önler) */
@@ -6557,7 +6763,7 @@
         <p class="mp-follow-note">Takip ettiğiniz maçlarda gol veya kart olunca, uygulama açıkken pencere ve sesle haber verilir. Uygulama kapalıyken bildirim gönderilemez.</p>
           <div class="mp-search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-          <input type="search" id="mpSearch" placeholder="Takım, saha, bölge, saat, gün, hafta ara" autocomplete="off" aria-label="Maç ara" />
+          <input type="search" id="mpSearch" placeholder="Takım, saha, bölge, gün, hafta ara" autocomplete="off" aria-label="Maç ara" />
         </div>
         <div class="mp-chips" id="mpLeagueChips" role="group" aria-label="Lig seçimi"></div>
         <div class="mp-chips" id="mpWeekChips" role="group" aria-label="Hafta seçimi"></div>
@@ -6567,6 +6773,7 @@
             <div class="mp-cal-title" id="mpCalTitle"></div>
             <button class="mp-cal-nav" id="mpCalNext" type="button" aria-label="Sonraki ay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
+          <div class="mp-cal-weekinfo" id="mpCalWeekInfo" aria-live="polite"></div>
           <div class="mp-cal-week"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
           <div class="mp-cal-grid" id="mpCalGrid"></div>
           <button class="mp-cal-clear" id="mpCalClear" type="button" hidden>Tüm Günleri Göster</button>
@@ -15483,10 +15690,14 @@
           options.signal = controller.signal;
           timeoutId = setTimeout(function () { controller.abort(); }, 10000);
         }
+        if (fxState.etag) options.headers = { "If-None-Match": fxState.etag };
         fetch(FX_URL, options).then(function (res) {
+          if (res.status === 304) return null; /* kur değişmedi: indirme yok */
           if (!res.ok) throw new Error("http");
+          fxState.etag = res.headers.get("ETag") || fxState.etag;
           return res.json();
         }).then(function (json) {
+          if (!json) return; /* 304: mevcut kurlar korunur */
           var data = fxNormalize(json);
           if (!data) throw new Error("data");
           fxState.data = data;
@@ -22872,8 +23083,10 @@
          analiz (#aiBody içindeki details.ai-details), YILLIK
          ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody), MESAİ NASIL
          HESAPLANIR (rulesBody) ve KKTC TÜM LİG MAÇLARI
-         (matchesBody; açık bölge başlığına, açık bölge yoksa
-         bölüm başlığına döner). Düğme, bu başlıklardan biri
+         (matchesBody; açık lig tablosunda lig başlığına,
+         sıralama başlığı açıkken o başlığa, açık bölge
+         başlığına, açık bölge yoksa bölüm başlığına döner).
+         Düğme, bu başlıklardan biri
          açıkken, o bölümün kendisi ekrandayken ve başlıktan
          aşağı uzaklaşılmışken görünür; takvimde ve diğer
          bölümlerde görünmez. Düğmeye basılınca sayfa, açık
@@ -23022,6 +23235,51 @@
             }
             candidates.push(dcand);
           });
+          /* KKTC Tüm Lig Fikstürleri: açık lig tablosunda
+             aşağı kaydırıldıysa Başa Dön açık lig başlığına,
+             lig açık değilse sıralama başlığına döner
+             (Caner, 2026-12-19). */
+          var standingsEl = document.querySelector(
+            "#mpList .mp-standings:not(.closed)");
+          if (standingsEl) {
+            var openLigHeads = Array.prototype.slice.call(
+              standingsEl.querySelectorAll(
+                ".mp-standings-league:not(.closed) .mp-standings-lig-head")
+            ).filter(function (head) {
+              return head.getBoundingClientRect().height > 0;
+            });
+            openLigHeads.forEach(function (head) {
+              var ligEl = head.closest(".mp-standings-league");
+              var lcand = backToTopCandidate(
+                "matches-standings-lig", head, ligEl);
+              if (!lcand) return;
+              if (matchesCard) {
+                var lcardRect = matchesCard.getBoundingClientRect();
+                var lvh = window.innerHeight ||
+                  document.documentElement.clientHeight || 0;
+                lcand.onScreen = lcardRect.bottom > 40 &&
+                  lcardRect.top < lvh - 40;
+              }
+              candidates.push(lcand);
+            });
+            var standingsHead = standingsEl.querySelector(
+              ".mp-standings-head");
+            if (standingsHead &&
+                standingsHead.getBoundingClientRect().height > 0) {
+              var scand = backToTopCandidate(
+                "matches-standings", standingsHead, standingsEl);
+              if (scand) {
+                if (matchesCard) {
+                  var scardRect = matchesCard.getBoundingClientRect();
+                  var svh = window.innerHeight ||
+                    document.documentElement.clientHeight || 0;
+                  scand.onScreen = scardRect.bottom > 40 &&
+                    scardRect.top < svh - 40;
+                }
+                candidates.push(scand);
+              }
+            }
+          }
           var openHeads = Array.prototype.slice.call(
             document.querySelectorAll(
               "#mpList .mp-region:not(.closed) .mp-region-head")
@@ -23075,6 +23333,37 @@
         if (dateContaining.length) {
           var dtc = dateContaining[0];
           return (dtc.onScreen && dtc.awayY > awayThreshold) ? dtc : null;
+        }
+        /* Sıralama başlığı açıkken düğme önce açık lig
+           tablosuna aittir: kullanıcı sıralama bölümündeyken
+           ve bir lig tablosu açıksa, düğme o ligin başlığına
+           döner (lig tablosu kısa olup düğme hizası tablonun
+           altına taşsa bile). Lig açık değilse sıralama
+           başlığına döner. */
+        var standingsSectionContains = allCandidates.some(function (candidate) {
+          return candidate.key === "matches-standings" &&
+            candidate.containsButtonLine;
+        });
+        if (standingsSectionContains) {
+          var standingsLigCands = allCandidates.filter(function (candidate) {
+            return candidate.key === "matches-standings-lig" &&
+              candidate.onScreen && candidate.awayY > awayThreshold;
+          });
+          if (standingsLigCands.length) {
+            var slc = standingsLigCands[0];
+            standingsLigCands.forEach(function (candidate) {
+              if (candidate.awayY < slc.awayY) slc = candidate;
+            });
+            return slc;
+          }
+        }
+        var standingsContaining = allCandidates.filter(function (candidate) {
+          return candidate.key === "matches-standings" &&
+            candidate.containsButtonLine;
+        });
+        if (standingsContaining.length) {
+          var stc = standingsContaining[0];
+          return (stc.onScreen && stc.awayY > awayThreshold) ? stc : null;
         }
         var matchesContaining = allCandidates.filter(function (candidate) {
           return candidate.key === "matches-region" &&
@@ -25751,6 +26040,21 @@
              .replace(/\+\s*(?=[\d])/g, " artı ")
              .replace(/\bTL\b/g, " lira ")
              .replace(/\bKKTC\b/g, " Kuzey Kıbrıs Türk Cumhuriyeti ")
+             /* Takım kısaltmaları: SK Spor Kulübü demektir,
+                Sokak değildir; sesli okumada kısaltma doğru
+                açılımıyla okunur, açılımı bilinmeyen kulüp
+                kısaltmaları harf harf söylenir (Caner,
+                2026-12-19). Yazılı anlatımda ad aynen kalır. */
+             .replace(/\bGSK\b/g, " Gençlik Spor Kulübü ")
+             .replace(/\bTSK\b/g, " Türk Spor Kulübü ")
+             .replace(/\bASK\b/g, " Amatör Spor Kulübü ")
+             .replace(/\bS\.K\./g, " Spor Kulübü ")
+             .replace(/\bSK\b/g, " Spor Kulübü ")
+             .replace(/\b(KSKK|İYSK|TÇBSK|GSD|BTM)\b/g, function (m) {
+               return " " + m.split("").join(" ") + " ";
+             })
+             .replace(/\bU17\b/g, " U 17 ")
+             .replace(/\bU21\b/g, " U 21 ")
              .replace(/(^|\s)örn\./gi, "$1örneğin ")
              .replace(/\bvb\./gi, " ve benzeri ")
              .replace(/\bvs\./gi, " vesaire ");
@@ -33308,6 +33612,13 @@
          başlığa dokununca liste ve bilgi yazısı kapanır
          (Caner, 2026-12-19). */
       var mpLiveClosed = false;
+      /* KKTC Tüm Lig Fikstürleri başlığı (v39): bölgelerin
+         üstünde durur, kapalı başlar; açılınca yalnızca lig
+         sıralamaları görünür. Ligler de kapalı başlar, lige
+         dokununca yalnızca o ligin puan tablosu açılır
+         (Caner, 2026-12-19). */
+      var mpStandingsClosed = true;
+      var mpOpenStandings = {};
       function mpCloseAllRegions() {
         MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = true; });
       }
@@ -33976,7 +34287,12 @@
         var y = mpCalCursor.y, mo = mpCalCursor.m;
         title.textContent = MONTH_NAMES[mo] + " " + y;
         var matchDays = {};
-        mpFiltered(true).forEach(function (m) { if (m.tarih) matchDays[m.tarih] = true; });
+        /* Hafta bilgisi gün hücresinde yazılmaz (Caner,
+           2026-12-19); gün seçilince açılan gün görünümü
+           başlığındaki lig lig hafta çiplerinde gösterilir. */
+        mpFiltered(true).forEach(function (m) {
+          if (m.tarih) matchDays[m.tarih] = true;
+        });
         var first = new Date(y, mo, 1);
         var startOffset = (first.getDay() + 6) % 7;
         var daysInMonth = new Date(y, mo + 1, 0).getDate();
@@ -33990,11 +34306,39 @@
           if (key === mpFilter.gun) cls += " sel";
           html += "<button type='button' class='" + cls + "' data-mp-day='" + key + "'" +
             " aria-label='" + d + " " + MONTH_NAMES[mo] + (matchDays[key] ? ", maç var" : "") + "'>" +
-            "<span>" + d + "</span>" + (matchDays[key] ? "<span class='mp-cal-dot' aria-hidden='true'></span>" : "") +
+            "<span>" + d + "</span>" +
+            (matchDays[key] ? "<span class='mp-cal-dot' aria-hidden='true'></span>" : "") +
             "</button>";
         }
         grid.innerHTML = html;
         if (clear) clear.hidden = !mpFilter.gun;
+        mpRenderCalWeekInfo();
+      }
+      /* Takvimin üstündeki hafta satırı: seçilen günün
+         (gün seçili değilse bugünün, KKTC tarihiyle) maçları
+         lig lig haftasıyla yazılır; gün hücresinde rozet yok. */
+      function mpRenderCalWeekInfo() {
+        var el = document.getElementById("mpCalWeekInfo");
+        if (!el) return;
+        var infoDay = mpFilter.gun || mpTodayKey();
+        var dayMatches = mpFiltered(true).filter(function (m) { return m.tarih === infoDay; });
+        var byLig = {};
+        dayMatches.forEach(function (m) {
+          var w = mpHaftaText(m) || m.not || "";
+          if (!w) return;
+          if (!byLig[m.lig]) byLig[m.lig] = {};
+          byLig[m.lig][w] = (byLig[m.lig][w] || 0) + 1;
+        });
+        var parts = mpGroupByLeague(dayMatches).map(function (lg) {
+          var weeks = byLig[lg.lig];
+          if (!weeks) return "";
+          var label = Object.keys(weeks).sort(function (a, b) {
+            return weeks[b] - weeks[a];
+          }).join(" · ");
+          return esc(lg.lig) + " " + esc(label);
+        }).filter(Boolean);
+        el.innerHTML = esc(mpDateText(infoDay)) + " — " +
+          (parts.length ? parts.join(" · ") : "bu gün maç yok");
       }
       var MP_PITCH_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M12 5v14'/><circle cx='12' cy='12' r='3'/><path d='M3 9h3v6H3M21 9h-3v6h3'/></svg>";
       var MP_CHEV_SVG = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 9l6 6 6-6'/></svg>";
@@ -34391,6 +34735,100 @@
         }
         mpScrollRestore(snap);
       }
+      /* ---------- KKTC Tüm Lig Fikstürleri: lig sıralamaları ----------
+         Veri maclar.json içindeki "puanlar" alanından gelir
+         (lig adı → sıralama satırları). Bu başlığın içinde
+         yalnızca sıralama olur; maç kartı, hafta listesi ve
+         görev düğmesi yoktur (Caner, 2026-12-19). Tablo 60
+         saniyelik yenilemeyle kendiliğinden güncellenir;
+         açık/kapalı durumu yenilemede korunur. */
+      function mpStandingsLeagues() {
+        var names = [];
+        if (mpData && Array.isArray(mpData.ligler)) {
+          mpData.ligler.forEach(function (l) {
+            if (l.ad && names.indexOf(l.ad) === -1) names.push(l.ad);
+          });
+        }
+        var puanlar = (mpData && mpData.puanlar) || {};
+        Object.keys(puanlar).forEach(function (n) {
+          if (names.indexOf(n) === -1) names.push(n);
+        });
+        return names;
+      }
+      function mpStandingsRows(lig) {
+        var puanlar = (mpData && mpData.puanlar) || {};
+        var rows = puanlar[lig];
+        return Array.isArray(rows) ? rows : [];
+      }
+      function mpStandingsTableHtml(lig) {
+        var rows = mpStandingsRows(lig);
+        if (!rows.length) {
+          return "<p class='mp-standings-empty'>Sıralama henüz gelmedi.</p>";
+        }
+        var hasZone = rows.some(function (r) { return !!r.bolge; });
+        var body = rows.map(function (r) {
+          var cls = "";
+          if (r.bolge === "ust") cls += " mp-st-ust";
+          else if (r.bolge === "playout") cls += " mp-st-playout";
+          else if (r.bolge === "dusme") cls += " mp-st-dusme";
+          if (Number(r.sira) === 1) cls += " mp-st-leader";
+          var av = Number(r.av) || 0;
+          var avText = (av > 0 ? "+" : "") + av;
+          return "<tr class='" + cls.trim() + "'>" +
+            "<td class='mp-st-num'>" + esc(r.sira) + "</td>" +
+            "<td class='mp-st-team'><span class='mp-st-team-in'>" +
+              (r.logo ? "<img src='" + esc(r.logo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+              "<span>" + esc(r.takim) + "</span></span></td>" +
+            "<td>" + esc(r.o) + "</td><td>" + esc(r.g) + "</td>" +
+            "<td>" + esc(r.b) + "</td><td>" + esc(r.m) + "</td>" +
+            "<td>" + esc(r.a) + "</td><td>" + esc(r.y) + "</td>" +
+            "<td>" + esc(avText) + "</td>" +
+            "<td class='mp-st-puan'>" + esc(r.p) + "</td></tr>";
+        }).join("");
+        var legend = hasZone ?
+          "<p class='mp-standings-legend'>" +
+          "<span class='mp-st-dot' style='background:#2fae4e'></span>Üst sıra" +
+          "<span class='mp-st-dot' style='background:#e8a812'></span>Play-Out" +
+          "<span class='mp-st-dot' style='background:#c62828'></span>Düşme hattı</p>" : "";
+        return "<div class='mp-standings-table-wrap'><table class='mp-standings-table' aria-label='" +
+          esc(lig) + " puan durumu'>" +
+          "<colgroup><col style='width:8%'><col style='width:31%'>" +
+          "<col style='width:6.5%'><col style='width:6.5%'><col style='width:6.5%'>" +
+          "<col style='width:6.5%'><col style='width:6.5%'><col style='width:6.5%'>" +
+          "<col style='width:9%'><col style='width:13%'></colgroup>" +
+          "<thead><tr><th>#</th><th class='mp-st-team-h'>Takım</th>" +
+          "<th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th>" +
+          "<th>AV</th><th>Puan</th></tr></thead><tbody>" + body +
+          "</tbody></table></div>" + legend;
+      }
+      function mpStandingsHtml() {
+        var leagues = mpStandingsLeagues();
+        var body = leagues.map(function (lig) {
+          var rows = mpStandingsRows(lig);
+          var open = !!mpOpenStandings[lig];
+          return "<div class='mp-standings-league" + (open ? "" : " closed") +
+            "' data-mp-standings-league='" + esc(lig) + "'>" +
+            "<button type='button' class='mp-standings-lig-head' style='--mp-lg:" +
+            mpLeagueColor(lig) + "' data-mp-standings-lig='" + esc(lig) +
+            "' aria-expanded='" + (open ? "true" : "false") + "'>" +
+            "<span class='mp-standings-lig-name'>" + esc(lig) + "</span>" +
+            "<span class='mp-standings-lig-count'>" +
+            (rows.length ? rows.length + " takım" : "Sıralama yok") + "</span>" +
+            "<span class='mp-standings-lig-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+            "<div class='mp-standings-table-wrap-outer'>" +
+            (open ? mpStandingsTableHtml(lig) : "") + "</div></div>";
+        }).join("");
+        return "<section class='mp-standings" + (mpStandingsClosed ? " closed" : "") +
+          "' id='mpStandings'>" +
+          "<button type='button' class='mp-standings-head' data-mp-standings-toggle" +
+          " aria-expanded='" + (mpStandingsClosed ? "false" : "true") + "'>" +
+          "<span class='mp-standings-title'>KKTC Tüm Lig Fikstürleri</span>" +
+          "<span class='mp-standings-count'>" + leagues.length + " lig</span>" +
+          "<span class='mp-standings-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+          "<div class='mp-standings-body'>" + body + "</div></section>";
+      }
+      /* Hafta bilgisi gün görünümünde tekrarlanmaz;
+         takvimin üstündeki satırda gösterilir. */
       function mpRenderList() {
         var wrap = document.getElementById("mpList");
         if (!wrap) return;
@@ -34430,6 +34868,10 @@
             return "<div style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + mpMatchCardHtml(m, nowMs) + "</div>";
           }).join("") : "<p class='mp-live-empty'>Şu an canlı maç yok.</p>") +
           "</div><p class='mp-score-note'>Skorlar KTFF'den alınır; sahadan girilene kadar 0 - 0 görünebilir. Dakika maç saatinden yaklaşık hesaplanır.</p></section>";
+        /* KKTC Tüm Lig Fikstürleri: bölgelerin üstünde tek
+           başlık; açılınca yalnızca lig sıralamaları görünür
+           (Caner, 2026-12-19). */
+        html += mpStandingsHtml();
         if (!list.length) {
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
           wrap.innerHTML = html;
@@ -35146,13 +35588,38 @@
         } catch (e) {}
         return false;
       }
+      /* Koşullu yenileme (veri azaltma): ETag / Last-Modified
+         saklanır; veri değişmediyse sunucu 304 döner, dosya
+         yeniden inmez ve ekran yenilenmez. İlk istekte ve
+         doğrulayıcı yoksa normal indirme yapılır. */
+      var MP_ETAG_KEY = "polis-mesai-mac-etag-v1";
+      var mpValidators = { etag: "", lastModified: "" };
+      try {
+        var savedValidators = JSON.parse(localStorage.getItem(MP_ETAG_KEY) || "{}");
+        mpValidators.etag = savedValidators.etag || "";
+        mpValidators.lastModified = savedValidators.lastModified || "";
+      } catch (e) {}
+      function mpSaveValidators() {
+        try { localStorage.setItem(MP_ETAG_KEY, JSON.stringify(mpValidators)); } catch (e) {}
+      }
       function mpFetchData() {
         mpPhoneTick();
         if (!window.fetch) return;
-        fetch("maclar.json?v=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+        if (document.hidden) return; /* arka planda yenileme duraklasın */
+        var headers = {};
+        if (mpValidators.etag) headers["If-None-Match"] = mpValidators.etag;
+        if (mpValidators.lastModified) headers["If-Modified-Since"] = mpValidators.lastModified;
+        fetch("maclar.json", { cache: "no-cache", headers: headers })
+          .then(function (r) {
+            if (r.status === 304) return null; /* değişmedi: indirme yok */
+            if (!r.ok) throw new Error("http");
+            mpValidators.etag = r.headers.get("ETag") || mpValidators.etag;
+            mpValidators.lastModified = r.headers.get("Last-Modified") || mpValidators.lastModified;
+            mpSaveValidators();
+            return r.json();
+          })
           .then(function (data) {
-            if (mpSetData(data, true)) mpRenderAll();
+            if (data && mpSetData(data, true)) mpRenderAll();
           })
           .catch(function () { /* ağ yoksa elde olan veri gösterilir */ });
       }
@@ -35290,6 +35757,19 @@ function mpAddAsDuty(id) {
           var liveBtn = ev.target.closest("[data-mp-live-toggle]");
           if (liveBtn) {
             mpLiveClosed = !mpLiveClosed;
+            mpRenderList();
+            return;
+          }
+          var standingsBtn = ev.target.closest("[data-mp-standings-toggle]");
+          if (standingsBtn) {
+            mpStandingsClosed = !mpStandingsClosed;
+            mpRenderList();
+            return;
+          }
+          var standingsLigBtn = ev.target.closest("[data-mp-standings-lig]");
+          if (standingsLigBtn) {
+            var slig = standingsLigBtn.getAttribute("data-mp-standings-lig");
+            mpOpenStandings[slig] = !mpOpenStandings[slig];
             mpRenderList();
             return;
           }
