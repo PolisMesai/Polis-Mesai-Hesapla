@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """KTFF fikstür sayfalarından maclar.json üretir.
 
-Yalnızca Python standart kütüphanesi kullanılır.
+Fikstür çekimi Python standart kütüphanesiyle yapılır;
+detay (dakika) çekiminde urllib reddedilirse gerçek
+tarayıcı (Playwright) yedeği kullanılır (v33).
 - Ligler önce https://ktff.org/sezon-ligleri sayfasından bulunur;
   bulunamazsa aşağıdaki sabit liste kullanılır.
 - Her ligin güncel hafta fikstürü çekilip ayrıştırılır.
@@ -138,12 +140,13 @@ def _valid_team_name(name):
     return True
 
 
-# Çalışma süresi bütçesi: hedef 3 dakikanın altında bitmek.
-# Bütçe aşılırsa kalan detaylar bir sonraki çalışmaya bırakılır
-# ama maclar.json yine de yazılır (kısmi güncelleme, hiç
-# güncellememekten iyidir).
+# Çalışma süresi bütçesi: iş akışı sınırı 8 dakika; betik
+# 6 dakikanın altında bitmeyi hedefler (kurulum + kaydetme
+# payı kalır). Bütçe aşılırsa kalan detaylar bir sonraki
+# çalışmaya bırakılır ama maclar.json yine de yazılır
+# (kısmi güncelleme, hiç güncellememekten iyidir).
 START = time.monotonic()
-BUDGET_S = float(os.environ.get("MACLAR_BUDGET_S", "150"))
+BUDGET_S = float(os.environ.get("MACLAR_BUDGET_S", "360"))
 
 
 def time_left():
@@ -223,6 +226,97 @@ def fetch_retry(url):
         pass
     time.sleep(3)
     return fetch(url)
+
+
+# --- Tarayıcı yedeği (v33) ---
+# KTFF detay sayfaları doğrudan (urllib) isteğe 403 verebilir;
+# gerçek tarayıcı sayfayı açıyor. Detay urllib ile alınamazsa
+# veya sayfa gelip olay çıkmazsa aynı sayfa Playwright +
+# sistem Chrome/Chromium ile çekilir. Tarayıcı tek sefer
+# başlatılır, detaylar aynı sayfada sıralı açılır; istek
+# arası bekleme (_detail_throttle) korunur.
+_browser_state = {"pw": None, "browser": None, "context": None,
+                  "page": None, "failed": False}
+_TIMELINE_MARKERS = ("Maç Başladı", "MAÇ BAŞLADI", "Devre Arası",
+                     "Sarı kart", "Kırmızı kart", "Oyuncu değişikliği")
+
+
+def _browser_page():
+    if _browser_state["failed"]:
+        raise RuntimeError("tarayıcı başlatılamadı")
+    if _browser_state["page"] is not None:
+        return _browser_state["page"]
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception as e:
+        _browser_state["failed"] = True
+        raise RuntimeError("playwright yok: %s" % e)
+    pw = sync_playwright().start()
+    browser = None
+    last = None
+    # Önce runner'daki sistem Chrome'u, yoksa Playwright Chromium'u.
+    for kwargs in ({"channel": "chrome"}, {}):
+        try:
+            browser = pw.chromium.launch(
+                headless=True,
+                args=["--no-sandbox", "--disable-dev-shm-usage"],
+                **kwargs)
+            break
+        except Exception as e:
+            last = e
+    if browser is None:
+        _browser_state["failed"] = True
+        try:
+            pw.stop()
+        except Exception:
+            pass
+        raise RuntimeError("tarayıcı başlatılamadı: %s" % last)
+    context = browser.new_context(
+        user_agent=HEADERS["User-Agent"], locale="tr-TR",
+        viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    _browser_state.update(pw=pw, browser=browser,
+                          context=context, page=page)
+    return page
+
+
+def fetch_detail_browser(url, referer=None):
+    """Detay sayfasını gerçek tarayıcıyla çeker; HTML döndürür."""
+    if os.environ.get("MACLAR_BROWSER", "on").lower() == "off":
+        raise RuntimeError("tarayıcı kapalı (MACLAR_BROWSER=off)")
+    _detail_throttle()
+    page = _browser_page()
+    resp = page.goto(url, wait_until="domcontentloaded",
+                     timeout=25000, referer=referer or BASE + "/")
+    status = resp.status if resp is not None else None
+    # Zaman çizelgesi belirmemişse veya Cloudflare bekleme
+    # sayfası çıkmışsa kısa süre bekleyip yeniden bakılır.
+    html = page.content()
+    waited = 0
+    while waited < 6000:
+        if ("Just a moment" not in html
+                and any(mk in html for mk in _TIMELINE_MARKERS)):
+            break
+        page.wait_for_timeout(1000)
+        waited += 1000
+        html = page.content()
+    if status is not None and status >= 400:
+        raise RuntimeError("HTTP %d (tarayıcı)" % status)
+    return html
+
+
+def close_browser():
+    try:
+        if _browser_state["browser"] is not None:
+            _browser_state["browser"].close()
+    except Exception:
+        pass
+    try:
+        if _browser_state["pw"] is not None:
+            _browser_state["pw"].stop()
+    except Exception:
+        pass
+    _browser_state.update(pw=None, browser=None, context=None, page=None)
 
 
 class TextCollector(HTMLParser):
@@ -842,31 +936,31 @@ def merge_matches(base, extra):
                   key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
 
 
-def fetch_detail_updates(match, href, referer=None):
-    """Detay sayfasından saat/skor/olay güncellemelerini döndürür.
+def _fetch_detail_urllib(match, durl, referer=None):
+    """Detay sayfasını nazik urllib yoluyla çeker.
 
-    İstek nazik çekilir (sıralı + 1,5 sn ara + oturum çerezleri
-    + lig fikstürü Referer'ı). 403 alınırsa 20 sn beklenip bir
-    kez daha denenir; yine olmazsa hata yükselir ve maç bir
-    sonraki çalışmaya bırakılır (çalışma düşmez)."""
-    durl = href if href.startswith("http") else BASE + href
+    403 alınırsa 20 sn beklenip bir kez daha denenir; diğer
+    hatalarda ?tab=summary yedeği denenir."""
     try:
-        dhtml = fetch_detail(durl, referer=referer)
+        return fetch_detail(durl, referer=referer)
     except urllib.error.HTTPError as e:
         if e.code == 403:
             print("Detay 403 aldı, 20 sn bekleyip yeniden "
                   "denenecek: %s - %s"
                   % (match.get("ev"), match.get("dep")))
             time.sleep(20)
-            dhtml = fetch_detail(durl, referer=referer)
-        else:
-            sep = "&" if "?" in durl else "?"
-            dhtml = fetch_detail(durl + sep + "tab=summary",
-                                 referer=referer)
+            return fetch_detail(durl, referer=referer)
+        sep = "&" if "?" in durl else "?"
+        return fetch_detail(durl + sep + "tab=summary",
+                            referer=referer)
     except Exception:
         sep = "&" if "?" in durl else "?"
-        dhtml = fetch_detail(durl + sep + "tab=summary",
-                             referer=referer)
+        return fetch_detail(durl + sep + "tab=summary",
+                            referer=referer)
+
+
+def _updates_from_html(match, dhtml):
+    """Detay HTML'inden saat/skor/olay güncellemeleri çıkarır."""
     upd = {}
     if not match.get("saat"):
         dtm = parse_detail_time(dhtml)
@@ -894,6 +988,87 @@ def fetch_detail_updates(match, href, referer=None):
         p2.feed(dhtml)
         snippet = " ".join(p2.chunks)[:200]
         upd["_diag"] = (len(dhtml), snippet)
+    return upd
+
+
+def _needs_browser(match, upd):
+    """urllib sonucu yetersizse tarayıcı yedeği gerekir mi?"""
+    if upd.get("olaylar"):
+        return False
+    total = (match.get("skorEv") or 0) + (match.get("skorDep") or 0)
+    if total > 0:
+        return True
+    if match.get("durum") == "canli":
+        return True
+    if not match.get("saat") and not upd.get("saat"):
+        return True
+    if match.get("skorEv") is None and upd.get("skorEv") is None:
+        return True
+    return False
+
+
+def fetch_detail_updates(match, href, referer=None):
+    """Detay sayfasından saat/skor/olay güncellemelerini döndürür.
+
+    İki katmanlı çekim (v33): önce nazik urllib yolu (sıralı +
+    1,5 sn ara + oturum çerezleri + lig fikstürü Referer'ı).
+    urllib reddedilirse veya sayfa gelip olay çıkmazsa aynı
+    sayfa gerçek tarayıcıyla çekilir. Hangi yolla geldiği
+    upd["_yol"] ile döner ("urllib" / "tarayıcı"). İki yol da
+    olmazsa hata yükselir; maç bir sonraki çalışmaya kalır,
+    çalışma düşmez."""
+    durl = href if href.startswith("http") else BASE + href
+    upd = {}
+    urllib_err = None
+    try:
+        dhtml = _fetch_detail_urllib(match, durl, referer=referer)
+        upd = _updates_from_html(match, dhtml)
+        upd["_yol"] = "urllib"
+    except Exception as e:
+        urllib_err = _err_text(e)
+    if urllib_err is None and not _needs_browser(match, upd):
+        return upd
+    # Tarayıcı yedeği; süre bütçesi yetmezse sonraki çalışmaya.
+    if time_left() < 30:
+        print("Süre bütçesi tarayıcı detayına yetmiyor; "
+              "sonraki çalışmaya bırakıldı: %s - %s"
+              % (match.get("ev"), match.get("dep")))
+        if urllib_err:
+            raise RuntimeError(
+                "urllib: %s; tarayıcı: süre bütçesi yok" % urllib_err)
+        return upd
+    try:
+        bhtml = fetch_detail_browser(durl, referer=referer)
+    except Exception as e:
+        berr = _err_text(e)
+        if urllib_err:
+            raise RuntimeError("urllib: %s; tarayıcı: %s"
+                               % (urllib_err, berr))
+        upd["_diag_browser"] = berr
+        return upd
+    bupd = _updates_from_html(match, bhtml)
+    if urllib_err:
+        # Sayfa yalnızca tarayıcıyla geldi; sonucu ondan al.
+        bupd["_yol"] = "tarayıcı"
+        return bupd
+    # İki yol da sayfa verdi: daha iyi olay listesi kazanır.
+    contributed = False
+    if bupd.get("olaylar") and goal_coverage(bupd["olaylar"]) >= \
+            goal_coverage(upd.get("olaylar")):
+        upd["olaylar"] = bupd["olaylar"]
+        upd.pop("_diag", None)
+        contributed = True
+    if not upd.get("saat") and bupd.get("saat"):
+        upd["saat"] = bupd["saat"]
+        contributed = True
+    if upd.get("skorEv") is None and bupd.get("skorEv") is not None:
+        upd["skorEv"], upd["skorDep"] = bupd["skorEv"], bupd["skorDep"]
+        contributed = True
+    if contributed:
+        upd["_yol"] = "tarayıcı"
+    elif bupd.get("_diag"):
+        upd["_diag_browser"] = ("sayfa %d karakter; özet: %s"
+                                % (bupd["_diag"][0], bupd["_diag"][1]))
     return upd
 
 
@@ -994,52 +1169,66 @@ def main():
     detail_tasks = detail_tasks[:40]
 
     # 4) Detaylar sıralı ve nazik çekilir (1,5 sn ara, oturum
-    # çerezleri, lig fikstürü Referer'ı); süre bütçesi aşılırsa
-    # kalanlar bir sonraki çalışmaya bırakılır (eski olaylar
-    # korunur).
+    # çerezleri, lig fikstürü Referer'ı); urllib yetmezse
+    # tarayıcı yedeği devreye girer (v33). Süre bütçesi
+    # aşılırsa kalanlar bir sonraki çalışmaya bırakılır
+    # (eski olaylar korunur).
     done_details = 0
-    for idx, (_prio, match, href, slug) in enumerate(detail_tasks):
-        if time_left() < 15:
-            print("Süre bütçesi doldu; şu detaylar sonraki "
-                  "çalışmaya bırakıldı:")
-            for _, m, _h, _s in detail_tasks[idx:]:
-                print("  - %s - %s (%s %s)"
-                      % (m.get("ev"), m.get("dep"),
-                         m.get("tarih"), m.get("saat")))
-            break
-        referer = "%s/ligler/%s/fikstur" % (BASE, slug)
-        try:
-            upd = fetch_detail_updates(match, href, referer=referer)
-        except Exception as e:
-            print("Detay çekilemedi: %s - %s (%s)"
-                  % (match.get("ev"), match.get("dep"), _err_text(e)))
-            continue
-        done_details += 1
-        if upd.get("saat"):
-            match["saat"] = upd["saat"]
-        if upd.get("skorEv") is not None:
-            match["skorEv"] = upd["skorEv"]
-            match["skorDep"] = upd["skorDep"]
-        evs = upd.get("olaylar")
-        if evs and goal_coverage(evs) >= goal_coverage(
-                match.get("_old_evs")):
-            match["olaylar"] = evs
-        diag = upd.pop("_diag", None)
-        if diag:
-            print("Detay çekildi ama olay çıkmadı: %s - %s "
-                  "(sayfa %d karakter; özet: %s)"
-                  % (match.get("ev"), match.get("dep"),
-                     diag[0], diag[1]))
-        # Detay çekildiği hâlde gol dakikaları hâlâ
-        # skoru karşılamıyorsa günlüğe yaz; maç bir
-        # sonraki çalışmada yeniden denenir.
-        evs_now = match.get("olaylar") or match.get("_old_evs")
-        if (match.get("durum") != "canli"
-                and match.get("skorEv") is not None
-                and needs_events(match, evs_now)):
-            print("Olaylar hâlâ eksik (sonraki çalışmada "
-                  "yeniden denenecek): %s - %s"
-                  % (match.get("ev"), match.get("dep")))
+    try:
+        for idx, (_prio, match, href, slug) in enumerate(detail_tasks):
+            if time_left() < 20:
+                print("Süre bütçesi doldu; şu detaylar sonraki "
+                      "çalışmaya bırakıldı:")
+                for _, m, _h, _s in detail_tasks[idx:]:
+                    print("  - %s - %s (%s %s)"
+                          % (m.get("ev"), m.get("dep"),
+                             m.get("tarih"), m.get("saat")))
+                break
+            referer = "%s/ligler/%s/fikstur" % (BASE, slug)
+            try:
+                upd = fetch_detail_updates(match, href, referer=referer)
+            except Exception as e:
+                print("Detay çekilemedi: %s - %s (%s)"
+                      % (match.get("ev"), match.get("dep"), _err_text(e)))
+                continue
+            done_details += 1
+            if upd.get("saat"):
+                match["saat"] = upd["saat"]
+            if upd.get("skorEv") is not None:
+                match["skorEv"] = upd["skorEv"]
+                match["skorDep"] = upd["skorDep"]
+            evs = upd.get("olaylar")
+            if evs and goal_coverage(evs) >= goal_coverage(
+                    match.get("_old_evs")):
+                match["olaylar"] = evs
+            yol = upd.pop("_yol", None)
+            if evs:
+                print("Dakikalar geldi (%s): %s - %s (%d olay)"
+                      % (yol or "?", match.get("ev"),
+                         match.get("dep"), len(evs)))
+            diag = upd.pop("_diag", None)
+            if diag:
+                print("Detay çekildi ama olay çıkmadı: %s - %s "
+                      "(sayfa %d karakter; özet: %s)"
+                      % (match.get("ev"), match.get("dep"),
+                         diag[0], diag[1]))
+            diag_b = upd.pop("_diag_browser", None)
+            if diag_b:
+                print("Tarayıcı detayı da olay vermedi: %s - %s (%s)"
+                      % (match.get("ev"), match.get("dep"), diag_b))
+            # Detay çekildiği hâlde gol dakikaları hâlâ
+            # skoru karşılamıyorsa günlüğe yaz; maç bir
+            # sonraki çalışmada yeniden denenir.
+            evs_now = match.get("olaylar") or match.get("_old_evs")
+            if (match.get("durum") != "canli"
+                    and match.get("skorEv") is not None
+                    and needs_events(match, evs_now)):
+                print("Olaylar hâlâ eksik (sonraki çalışmada "
+                      "yeniden denenecek): %s - %s"
+                      % (match.get("ev"), match.get("dep")))
+
+    finally:
+        close_browser()
 
     # 5) Durum hesabı ve sonuç (lig sırası korunur).
     result = []
