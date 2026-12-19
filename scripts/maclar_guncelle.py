@@ -8,6 +8,8 @@ Yalnızca Python standart kütüphanesi kullanılır.
 - Bir lig çekilemezse maclar.json içindeki eski kaydı korunur.
 - Hiçbir lig çekilemezse dosya değiştirilmeden çıkılır (hata verilmez).
 """
+import gzip
+import http.cookiejar
 import json
 import os
 import re
@@ -38,8 +40,25 @@ HEADERS = {
                    "Chrome/131.0.0.0 Safari/537.36"),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+    "Accept-Encoding": "gzip",
     "Referer": "https://ktff.org/",
+    "sec-ch-ua": '"Google Chrome";v="131", "Chromium";v="131", "Not_A Brand";v="24"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "sec-fetch-dest": "document",
+    "sec-fetch-mode": "navigate",
+    "sec-fetch-site": "same-origin",
+    "sec-fetch-user": "?1",
+    "Upgrade-Insecure-Requests": "1",
 }
+
+# Oturum: fikstür isteklerinden gelen çerezler saklanır ve
+# detay isteklerinde aynen gönderilir; KTFF/Cloudflare
+# çerezsiz detay isteğini reddedebilir (v32).
+_cookie_jar = http.cookiejar.CookieJar()
+_opener = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(_cookie_jar))
+_opener_lock = threading.Lock()
 
 # Keşif çalışmazsa kullanılacak sabit lig listesi (ad, slug).
 # Kupa/U21 adresleri KTFF'de değişirse keşif (sezon-ligleri) esas alınır;
@@ -78,6 +97,46 @@ STATUS_RE = re.compile(
     r"Uzatma|Uzatmalar|Penaltılar|Ertelendi|Hükmen|Başlamadı)$",
     re.IGNORECASE)
 
+# Sayfa alt/üst bilgisi metinleri maç çapası olamaz; bu
+# işaretleri taşıyan parçalar takım adı sayılmaz. (Canlıda
+# ev="Ligler", dep="Bu site Google Analytics çerezleri
+# kullanır." sahte kaydı bu yüzden oluşmuştu; v31.)
+BAD_NAME_MARKERS = (
+    "çerez", "cerez", "analytics", "google", "ligler",
+    "gizlilik", "ana sayfa", "iletişim", "iletisim",
+    "tüm hakları", "telif", "kabul et", "kullanır", "kullanir",
+    "çıkış yap", "giriş yap", "tüm maçlar", "puan durumu",
+)
+BAD_WORD_RE = re.compile(r"\b(site|menü|menu)\b", re.IGNORECASE)
+
+
+def _bad_text(s):
+    low = (s or "").lower()
+    return any(m in low for m in BAD_NAME_MARKERS) or bool(BAD_WORD_RE.search(low))
+
+
+def _valid_team_name(name):
+    """Parça geçerli bir takım adı mı? En az 2 harf taşımalı;
+    tarih/saat/skor/durum biçiminde olmamalı; sayfa metni
+    işaretleri ve cümle görünümü taşımamalı."""
+    name = (name or "").strip()
+    if len(name) < 2:
+        return False
+    if sum(1 for ch in name if ch.isalpha()) < 2:
+        return False
+    if (DATE_RE.search(name) or TIME_RE.match(name)
+            or SCORE_RE.match(name) or STATUS_RE.match(name)
+            or MINUTE_RE.match(name)):
+        return False
+    if _bad_text(name):
+        return False
+    # Cümle görünümü: uzun ve noktayla biten metin takım adı
+    # değildir ("M. Hacıali Yılmazköy SK" gibi kısaltmalı
+    # gerçek adlar noktayla bitmediği için elenmez).
+    if name.endswith(".") and len(name.split()) >= 4:
+        return False
+    return True
+
 
 # Çalışma süresi bütçesi: hedef 3 dakikanın altında bitmek.
 # Bütçe aşılırsa kalan detaylar bir sonraki çalışmaya bırakılır
@@ -105,12 +164,49 @@ def _throttle():
         _last_req[0] = time.monotonic()
 
 
-def fetch(url):
+def fetch(url, referer=None):
     _throttle()
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=12) as resp:
+    headers = dict(HEADERS)
+    if referer:
+        headers["Referer"] = referer
+    req = urllib.request.Request(url, headers=headers)
+    with _opener_lock:
+        resp = _opener.open(req, timeout=12)
+    with resp:
         raw = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "").lower()
+    if encoding == "gzip" or raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:
+            pass
     return raw.decode("utf-8", errors="replace")
+
+
+# Detay istekleri nazik çekilir: sıralı, başlangıçlar arası
+# en az 1,5 sn. Paralel patlama KTFF/Cloudflare hız sınırına
+# takılıp 403 alabilir (v32).
+_detail_lock = threading.Lock()
+_last_detail_req = [0.0]
+
+
+def _detail_throttle():
+    with _detail_lock:
+        wait = _last_detail_req[0] + 1.5 - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_detail_req[0] = time.monotonic()
+
+
+def fetch_detail(url, referer=None):
+    _detail_throttle()
+    return fetch(url, referer=referer)
+
+
+def _err_text(e):
+    if isinstance(e, urllib.error.HTTPError):
+        return "HTTP %d" % e.code
+    return "%s: %s" % (type(e).__name__, e)
 
 
 def fetch_retry(url):
@@ -300,6 +396,19 @@ def parse_fixture(html):
                     if h and "/maclar/" in h:
                         href = h
                         break
+            # Sahte maç koruması: kayıt ancak tarih başlığı
+            # altındaysa, iki takım adı da geçerliyse ve
+            # (/maclar/ bağlantısı varsa ya da saat belliyse)
+            # kabul edilir. Saati boş maç yalnızca bağlantısı
+            # varsa girer; sayfa alt bilgisi böyle elenir.
+            has_href = bool(href and "/maclar/" in href)
+            if (not current_date or not _valid_team_name(home)
+                    or not _valid_team_name(away)
+                    or (not has_href and not saat)):
+                i += 1
+                continue
+            if venue and _bad_text(venue):
+                venue = ""
             match = {
                 "tarih": current_date,
                 "saat": saat,
@@ -323,6 +432,30 @@ def parse_fixture(html):
         for k, match in enumerate(matches):
             match["evLogo"] = logos[2 * k]
             match["depLogo"] = logos[2 * k + 1]
+    # href yedeği: kart çevresinde bağlantı yakalanamazsa,
+    # sayfadaki /maclar/ bağlantılarından takım adlarıyla
+    # eşleşeni bul (v32). Eşleşme yoksa _href boş kalır ve
+    # ana akış bunu günlüğe yazar.
+    mac_links = [(h, _norm_name(t)) for h, t, _hd in parser.links
+                 if h and "/maclar/" in h]
+    if mac_links:
+        used = {m.get("_href") for m in matches if m.get("_href")}
+        for match in matches:
+            if match.get("_href"):
+                continue
+            evn = _norm_name(match.get("ev"))
+            depn = _norm_name(match.get("dep"))
+            best, best_score = None, 0
+            for h, tn in mac_links:
+                if h in used or not tn:
+                    continue
+                score = (2 if evn and evn in tn else 0) \
+                    + (2 if depn and depn in tn else 0)
+                if score > best_score:
+                    best, best_score = h, score
+            if best and best_score >= 2:
+                match["_href"] = best
+                used.add(best)
     return week, matches
 
 
@@ -650,6 +783,26 @@ def needs_detail(match, old_events, now):
     return needs_events(match, old_events)
 
 
+def detail_priority(match, old_events, now):
+    """Detay çekme önceliği: (kuşak, başlangıç anı); küçük önce.
+
+    Kuşak 0: canlı maçlar ve bitmiş ama gol dakikaları skoru
+    karşılamayan maçlar (aynı kuşakta en eski bitmiş önce).
+    Kuşak 1: başlamış ama skoru/saati eksik maçlar.
+    Kuşak 2: diğer detay ihtiyaçları."""
+    start = match_start_dt(match)
+    ts = start.timestamp() if start else float("inf")
+    if match.get("durum") == "canli":
+        return (0, ts)
+    started = start is not None and start <= now
+    if started and match.get("skorEv") is not None \
+            and needs_events(match, old_events):
+        return (0, ts)
+    if started and (match.get("skorEv") is None or not match.get("saat")):
+        return (1, ts)
+    return (2, ts)
+
+
 def load_old():
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -689,14 +842,31 @@ def merge_matches(base, extra):
                   key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
 
 
-def fetch_detail_updates(match, href):
-    """Detay sayfasından saat/skor/olay güncellemelerini döndürür."""
+def fetch_detail_updates(match, href, referer=None):
+    """Detay sayfasından saat/skor/olay güncellemelerini döndürür.
+
+    İstek nazik çekilir (sıralı + 1,5 sn ara + oturum çerezleri
+    + lig fikstürü Referer'ı). 403 alınırsa 20 sn beklenip bir
+    kez daha denenir; yine olmazsa hata yükselir ve maç bir
+    sonraki çalışmaya bırakılır (çalışma düşmez)."""
     durl = href if href.startswith("http") else BASE + href
     try:
-        dhtml = fetch_retry(durl)
+        dhtml = fetch_detail(durl, referer=referer)
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            print("Detay 403 aldı, 20 sn bekleyip yeniden "
+                  "denenecek: %s - %s"
+                  % (match.get("ev"), match.get("dep")))
+            time.sleep(20)
+            dhtml = fetch_detail(durl, referer=referer)
+        else:
+            sep = "&" if "?" in durl else "?"
+            dhtml = fetch_detail(durl + sep + "tab=summary",
+                                 referer=referer)
     except Exception:
         sep = "&" if "?" in durl else "?"
-        dhtml = fetch_retry(durl + sep + "tab=summary")
+        dhtml = fetch_detail(durl + sep + "tab=summary",
+                             referer=referer)
     upd = {}
     if not match.get("saat"):
         dtm = parse_detail_time(dhtml)
@@ -716,6 +886,14 @@ def fetch_detail_updates(match, href):
         upd["skorEv"], upd["skorDep"] = skor_ev, skor_dep
     if evs:
         upd["olaylar"] = evs
+    else:
+        # Tanı: sayfa geldi ama olay çıkmadıysa sebep günlükten
+        # okunabilsin (sayfa uzunluğu + metnin ilk 200 karakteri;
+        # kişisel veri içermez).
+        p2 = TextCollector()
+        p2.feed(dhtml)
+        snippet = " ".join(p2.chunks)[:200]
+        upd["_diag"] = (len(dhtml), snippet)
     return upd
 
 
@@ -782,8 +960,9 @@ def main():
     now = datetime.now(KKTC_TZ)
 
     # 3) Eski skor/olay koruma + detay görevlerini öncelikle topla.
-    # Öncelik: 0 canlı, 1 başlamış ama skoru/saati eksik,
-    # 2 bitmiş ama gol dakikaları skoru karşılamıyor.
+    # Öncelik kuşakları detail_priority'de: 0 canlı + bitmiş ama
+    # gol dakikaları eksik (en eski bitmiş önce), 1 başlamış ama
+    # skoru/saati eksik, 2 diğerleri.
     detail_tasks = []
     for name, slug in leagues:
         matches = league_matches.get(slug) or []
@@ -800,51 +979,67 @@ def main():
                 match["skorEv"] = om.get("skorEv")
                 match["skorDep"] = om.get("skorDep")
             href = match.get("_href")
-            if href and needs_detail(match, match["_old_evs"], now):
-                start = match_start_dt(match)
-                started = start is not None and start <= now
-                if match.get("durum") == "canli":
-                    prio = 0
-                elif started and (match.get("skorEv") is None
-                                  or not match.get("saat")):
-                    prio = 1
+            if needs_detail(match, match["_old_evs"], now):
+                if href:
+                    prio = detail_priority(match, match["_old_evs"], now)
+                    detail_tasks.append((prio, match, href, slug))
                 else:
-                    prio = 2
-                detail_tasks.append((prio, match, href))
+                    print("Bağlantı bulunamadı, detay çekilemiyor: "
+                          "%s - %s (%s)"
+                          % (match.get("ev"), match.get("dep"),
+                             match.get("tarih")))
     detail_tasks.sort(key=lambda t: t[0])
-    detail_tasks = detail_tasks[:80]
+    # Çalışma başına en fazla 40 detay; kalanlar sonraki
+    # çalışmaya (öncelik: canlı + dakikası eksik bitmiş).
+    detail_tasks = detail_tasks[:40]
 
-    # 4) Detaylar paralel çekilir; süre bütçesi aşılırsa kalanlar
-    # bir sonraki çalışmaya bırakılır (eski olaylar korunur).
+    # 4) Detaylar sıralı ve nazik çekilir (1,5 sn ara, oturum
+    # çerezleri, lig fikstürü Referer'ı); süre bütçesi aşılırsa
+    # kalanlar bir sonraki çalışmaya bırakılır (eski olaylar
+    # korunur).
     done_details = 0
-    BATCH = 16
-    for i in range(0, len(detail_tasks), BATCH):
-        if time_left() < 10:
-            print("Süre bütçesi doldu; %d detay sonraki çalışmaya "
-                  "bırakıldı." % (len(detail_tasks) - i))
+    for idx, (_prio, match, href, slug) in enumerate(detail_tasks):
+        if time_left() < 15:
+            print("Süre bütçesi doldu; şu detaylar sonraki "
+                  "çalışmaya bırakıldı:")
+            for _, m, _h, _s in detail_tasks[idx:]:
+                print("  - %s - %s (%s %s)"
+                      % (m.get("ev"), m.get("dep"),
+                         m.get("tarih"), m.get("saat")))
             break
-        batch = detail_tasks[i:i + BATCH]
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            futs = {ex.submit(fetch_detail_updates, m, h): m
-                    for _, m, h in batch}
-            for fut in as_completed(futs):
-                match = futs[fut]
-                try:
-                    upd = fut.result()
-                except Exception as e:
-                    print("Detay çekilemedi: %s - %s (%s)"
-                          % (match.get("ev"), match.get("dep"), e))
-                    continue
-                done_details += 1
-                if upd.get("saat"):
-                    match["saat"] = upd["saat"]
-                if upd.get("skorEv") is not None:
-                    match["skorEv"] = upd["skorEv"]
-                    match["skorDep"] = upd["skorDep"]
-                evs = upd.get("olaylar")
-                if evs and goal_coverage(evs) >= goal_coverage(
-                        match.get("_old_evs")):
-                    match["olaylar"] = evs
+        referer = "%s/ligler/%s/fikstur" % (BASE, slug)
+        try:
+            upd = fetch_detail_updates(match, href, referer=referer)
+        except Exception as e:
+            print("Detay çekilemedi: %s - %s (%s)"
+                  % (match.get("ev"), match.get("dep"), _err_text(e)))
+            continue
+        done_details += 1
+        if upd.get("saat"):
+            match["saat"] = upd["saat"]
+        if upd.get("skorEv") is not None:
+            match["skorEv"] = upd["skorEv"]
+            match["skorDep"] = upd["skorDep"]
+        evs = upd.get("olaylar")
+        if evs and goal_coverage(evs) >= goal_coverage(
+                match.get("_old_evs")):
+            match["olaylar"] = evs
+        diag = upd.pop("_diag", None)
+        if diag:
+            print("Detay çekildi ama olay çıkmadı: %s - %s "
+                  "(sayfa %d karakter; özet: %s)"
+                  % (match.get("ev"), match.get("dep"),
+                     diag[0], diag[1]))
+        # Detay çekildiği hâlde gol dakikaları hâlâ
+        # skoru karşılamıyorsa günlüğe yaz; maç bir
+        # sonraki çalışmada yeniden denenir.
+        evs_now = match.get("olaylar") or match.get("_old_evs")
+        if (match.get("durum") != "canli"
+                and match.get("skorEv") is not None
+                and needs_events(match, evs_now)):
+            print("Olaylar hâlâ eksik (sonraki çalışmada "
+                  "yeniden denenecek): %s - %s"
+                  % (match.get("ev"), match.get("dep")))
 
     # 5) Durum hesabı ve sonuç (lig sırası korunur).
     result = []
