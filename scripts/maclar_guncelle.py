@@ -18,9 +18,17 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
+try:
+    from zoneinfo import ZoneInfo
+except Exception:  # pragma: no cover - eski Python yedeği
+    ZoneInfo = None
+
 BASE = "https://ktff.org"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "maclar.json")
-TR_TZ = timezone(timedelta(hours=3))
+# KTFF maç saatleri KKTC yerel saatidir; bütün "şimdi" ve durum
+# hesapları Asia/Famagusta saat dilimiyle yapılır (yaz saati
+# geçişlerini zoneinfo doğru ele alır; Caner, 2026-12-19).
+KKTC_TZ = ZoneInfo("Asia/Famagusta") if ZoneInfo is not None else timezone(timedelta(hours=2))
 
 HEADERS = {
     "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -60,6 +68,13 @@ SCORE_RE = re.compile(r"^(\d{1,2})\s*-\s*(\d{1,2})$")
 WEEK_RE = re.compile(r"(\d{1,2})\s*\.\s*Hafta")
 ROUND_RE = re.compile(r"(\d{1,2}\s*\.\s*Tur|Çeyrek Final|Yarı Final|Final)", re.IGNORECASE)
 MINUTE_RE = re.compile(r"^\d{1,3}('|\+)")
+# Canlı maç kartlarında saat yerine durum metni olur
+# ("İkinci Yarı", "Devre Arası" vb.); bu parçalar da maç
+# çapasıdır, yoksa canlı maçlar listeden düşer.
+STATUS_RE = re.compile(
+    r"^(İlk Yarı|İkinci Yarı|Devre Arası|Maç Sonucu|MS|CANLI|"
+    r"Uzatma|Uzatmalar|Penaltılar|Ertelendi|Hükmen|Başlamadı)$",
+    re.IGNORECASE)
 
 
 def fetch(url):
@@ -183,44 +198,66 @@ def parse_fixture(html):
         if rm and len(c) < 40 and not TIME_RE.match(c):
             current_round = rm.group(1)
         tm = TIME_RE.match(c)
-        if tm and i >= 1:
-            # Ev sahibi: saatten önceki parça (yinelenmişse tek sayılır)
+        sm_anchor = STATUS_RE.match(c) or MINUTE_RE.match(c)
+        sc_anchor = SCORE_RE.match(c)
+        if (tm or sm_anchor or sc_anchor) and i >= 1:
+            # Ev sahibi: çapadan önceki parça (yinelenmişse tek sayılır)
             home = chunks[i - 1]
-            if DATE_RE.search(home) or home.lower() in ("vs",) or SCORE_RE.match(home):
+            if (DATE_RE.search(home) or home.lower() in ("vs",)
+                    or SCORE_RE.match(home) or STATUS_RE.match(home)
+                    or TIME_RE.match(home)):
                 i += 1
                 continue
             j = i + 1
             score_ev = score_dep = None
-            live = False
+            live = bool(sm_anchor)
+            finished = bool(sm_anchor) and c.lower() in ("maç sonucu", "ms")
             note = current_round
-            if j < n and chunks[j].lower() == "vs":
+            saat = "%02d:%02d" % (int(tm.group(1)), int(tm.group(2))) if tm else ""
+            # Çapadan sonra saat parçası da olabilir (bazı kartlarda ikisi de var)
+            if not tm and j < n and TIME_RE.match(chunks[j]):
+                tm2 = TIME_RE.match(chunks[j])
+                saat = "%02d:%02d" % (int(tm2.group(1)), int(tm2.group(2)))
+                j += 1
+            if sc_anchor and not tm and not sm_anchor:
+                # Çapa skorun kendisi: saat yok, maç yine de alınır
+                score_ev, score_dep = int(sc_anchor.group(1)), int(sc_anchor.group(2))
+            elif j < n and chunks[j].lower() == "vs":
                 j += 1
             elif j < n and SCORE_RE.match(chunks[j]):
                 sm = SCORE_RE.match(chunks[j])
                 score_ev, score_dep = int(sm.group(1)), int(sm.group(2))
                 j += 1
-            else:
+            elif tm:
                 i += 1
                 continue
+            # Durum çapasında skor/vs yoksa da maç düşürülmez:
+            # sonraki parça deplasman sayılır.
             if j >= n:
                 break
             away = chunks[j]
+            if DATE_RE.search(away) or STATUS_RE.match(away) or TIME_RE.match(away):
+                i += 1
+                continue
             j += 1
             if j < n and chunks[j] == away:
                 j += 1
             venue = ""
             if j < n:
                 nxt = chunks[j]
-                if not TIME_RE.match(nxt) and not DATE_RE.search(nxt) and "bay geçen" not in nxt.lower():
+                if (not TIME_RE.match(nxt) and not DATE_RE.search(nxt)
+                        and not STATUS_RE.match(nxt) and not SCORE_RE.match(nxt)
+                        and "bay geçen" not in nxt.lower()):
                     venue = nxt
                     j += 1
-            # Canlı/sonuç işaretleri maç çevresinde aranır
-            window = " ".join(chunks[max(0, i - 3):j + 4])
-            if "CANLI" in window or any(MINUTE_RE.match(x) for x in chunks[max(0, i - 3):j + 4]):
+            # Canlı işareti yalnızca kartın kendi parçalarında aranır;
+            # sonraki kartın dakikası bu maçı canlı yapmaz
+            window = " ".join(chunks[max(0, i - 1):j])
+            if "CANLI" in window:
                 live = True
             if "HÜKMEN" in window:
                 note = (note + " · Hükmen").strip(" ·")
-            if score_ev is not None and not live:
+            if finished or (score_ev is not None and not live):
                 durum = "oynandi"
             elif live:
                 durum = "canli"
@@ -235,7 +272,7 @@ def parse_fixture(html):
                         break
             match = {
                 "tarih": current_date,
-                "saat": "%02d:%02d" % (int(tm.group(1)), int(tm.group(2))),
+                "saat": saat,
                 "ev": home,
                 "dep": away,
                 "saha": venue,
@@ -466,11 +503,11 @@ def needs_events(match, old_events):
 
 
 def match_start_dt(match):
-    """Maçın başlangıç anı (Türkiye saati) veya None."""
+    """Maçın başlangıç anı (KKTC saati, Asia/Famagusta) veya None."""
     try:
         d = datetime.strptime(match.get("tarih") or "", "%Y-%m-%d")
         hh, mm = (match.get("saat") or "").split(":")
-        return d.replace(hour=int(hh), minute=int(mm), tzinfo=TR_TZ)
+        return d.replace(hour=int(hh), minute=int(mm), tzinfo=KKTC_TZ)
     except Exception:
         return None
 
@@ -479,6 +516,25 @@ def _norm_name(s):
     s = (s or "").lower().replace("ı", "i").replace("ş", "s").replace("ğ", "g")
     s = s.replace("ü", "u").replace("ö", "o").replace("ç", "c")
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def parse_detail_time(html):
+    """Detay sayfasından maç başlangıç saatini çıkarır ("14:00") veya None.
+
+    Canlı kartta saat yerine durum metni olduğunda saat buradan
+    alınır: "Maç Başladı (14:00)" / "Maç Başlangıcı (14:00)" ya da
+    "19 Aralık 2026 - 14:00" başlık satırı."""
+    parser = TextCollector()
+    parser.feed(html)
+    for c in parser.chunks:
+        m = re.search(r"Maç (?:Başladı|Başlangıcı) \((\d{1,2}):(\d{2})\)", c)
+        if m:
+            return "%02d:%02d" % (int(m.group(1)), int(m.group(2)))
+    for c in parser.chunks[:160]:
+        m = re.search(r"\d{4} - (\d{1,2}):(\d{2})$", c)
+        if m:
+            return "%02d:%02d" % (int(m.group(1)), int(m.group(2)))
+    return None
 
 
 def parse_detail_score(html, ev="", dep=""):
@@ -555,6 +611,8 @@ def needs_detail(match, old_events, now):
     - Diğer durumlarda olay kuralı (needs_events) geçerlidir."""
     if match.get("durum") == "canli":
         return True
+    if not match.get("saat"):
+        return True
     start = match_start_dt(match)
     if start is not None and start <= now and match.get("skorEv") is None:
         if now - start < timedelta(hours=48):
@@ -594,6 +652,39 @@ def main():
         try:
             html = fetch_retry(url)
             week, matches = parse_fixture(html)
+            # Hafta geçişinde maç düşmesin: bir önceki ve bir
+            # sonraki hafta da çekilip tekilleştirilerek birleştirilir.
+            if week:
+                by_key = {}
+                for m in matches:
+                    by_key[(m.get("tarih"), m.get("ev"), m.get("dep"))] = m
+                for w in (week - 1, week + 1):
+                    if w < 1:
+                        continue
+                    try:
+                        whtml = fetch_retry("%s?hafta=%d" % (url, w))
+                        _, wmatches = parse_fixture(whtml)
+                    except Exception as e:
+                        print("Hafta çekilemedi: %s %d (%s)" % (name, w, e))
+                        continue
+                    for m in wmatches:
+                        k = (m.get("tarih"), m.get("ev"), m.get("dep"))
+                        cur = by_key.get(k)
+                        if cur is None:
+                            by_key[k] = m
+                            continue
+                        # Daha dolu kayıt kazanır: skorlu > skorsuz,
+                        # canlı > oynanacak, saatli > saatsiz
+                        def _rank(x):
+                            return ((x.get("skorEv") is not None),
+                                    x.get("durum") == "canli",
+                                    bool(x.get("saat")),
+                                    bool(x.get("_href")))
+                        if _rank(m) > _rank(cur):
+                            by_key[k] = m
+                    time.sleep(1)
+                matches = sorted(by_key.values(),
+                                 key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
         except Exception as e:
             print("Çekilemedi: %s (%s)" % (name, e))
             matches = []
@@ -605,7 +696,7 @@ def main():
             if slug in old:
                 for om in old[slug].get("maclar", []):
                     old_matches[(om.get("tarih"), om.get("ev"), om.get("dep"))] = om
-            now = datetime.now(TR_TZ)
+            now = datetime.now(KKTC_TZ)
             detail_count = 0
             for match in matches:
                 href = match.pop("_href", None)
@@ -623,7 +714,19 @@ def main():
                     detail_count += 1
                     try:
                         durl = href if href.startswith("http") else BASE + href
-                        dhtml = fetch_retry(durl)
+                        try:
+                            dhtml = fetch_retry(durl)
+                        except Exception:
+                            sep = "&" if "?" in durl else "?"
+                            try:
+                                dhtml = fetch_retry(durl + sep + "tab=summary")
+                            except Exception:
+                                time.sleep(8)
+                                dhtml = fetch_retry(durl)
+                        if not match.get("saat"):
+                            dtm = parse_detail_time(dhtml)
+                            if dtm:
+                                match["saat"] = dtm
                         if match.get("skorEv") is None:
                             sc = parse_detail_score(dhtml, match.get("ev"), match.get("dep"))
                             if sc:
@@ -637,7 +740,7 @@ def main():
                             match["olaylar"] = evs
                         # Skor/olay çekilemezse alanlar boş kalır;
                         # bir sonraki çalışmada yeniden denenir.
-                        time.sleep(1)
+                        time.sleep(2)
                     except Exception as e:
                         print("Detay çekilemedi: %s - %s (%s)" % (match.get("ev"), match.get("dep"), e))
                 if "olaylar" not in match and old_evs:
@@ -647,7 +750,9 @@ def main():
                 if started:
                     if fixture_live or (now - start) < timedelta(minutes=150):
                         match["durum"] = "canli"
-                    elif match.get("skorEv") is not None:
+                    else:
+                        # 150 dakika dolmuşsa maç bitmiştir; skor
+                        # KTFF'ye geç girilse bile "oynanacak" kalmaz
                         match["durum"] = "oynandi"
                 elif fixture_live:
                     match["durum"] = "canli"
@@ -662,7 +767,7 @@ def main():
         print("Hiçbir lig çekilemedi; maclar.json değiştirilmedi.")
         return 0
     data = {
-        "guncelleme": datetime.now(TR_TZ).isoformat(timespec="seconds"),
+        "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
         "kaynak": "KTFF (ktff.org)",
         "ligler": result,
     }
