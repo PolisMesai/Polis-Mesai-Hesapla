@@ -28,7 +28,26 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Dakika (detay) çekiminde tarayıcı yedeği için Playwright.
+      # Önbellek kurulumu hızlandırır; tarayıcı olarak önce
+      # runner'daki sistem Chrome'u kullanılır, Chromium yedeği
+      # de indirilir.
+      - name: Playwright önbelleği
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/ms-playwright
+          key: playwright-1.49.1-${{ runner.os }}
+
+      - name: Playwright kur
+        run: |
+          pip install playwright==1.49.1
+          python3 -m playwright install chromium
+
       - name: KTFF maçlarını çek
+        env:
+          MACLAR_BUDGET_S: "360"
         run: python3 scripts/maclar_guncelle.py
 
       - name: Değişiklik varsa kaydet
