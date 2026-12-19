@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T16:12:22+02:00",
+ "guncelleme": "2026-12-19T16:17:23+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -1601,8 +1601,8 @@
      "ev": "Yeniboğaziçi DSK",
      "dep": "Vadili TÇBSK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 0,
      "durum": "canli"
     },
     {
