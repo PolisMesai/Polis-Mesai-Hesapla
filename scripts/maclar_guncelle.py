@@ -210,8 +210,8 @@ def parse_fixture(html):
                     venue = nxt
                     j += 1
             # Canlı/sonuç işaretleri maç çevresinde aranır
-            window = " ".join(chunks[max(0, i - 2):j + 2])
-            if "CANLI" in window or any(MINUTE_RE.match(x) for x in chunks[i:j + 2]):
+            window = " ".join(chunks[max(0, i - 3):j + 4])
+            if "CANLI" in window or any(MINUTE_RE.match(x) for x in chunks[max(0, i - 3):j + 4]):
                 live = True
             if "HÜKMEN" in window:
                 note = (note + " · Hükmen").strip(" ·")
@@ -222,6 +222,12 @@ def parse_fixture(html):
             else:
                 durum = "oynanacak"
             href = parser.chunk_href[i] if i < len(parser.chunk_href) else None
+            if not href or "/maclar/" not in href:
+                for k in range(max(0, i - 2), min(n, j + 2)):
+                    h = parser.chunk_href[k] if k < len(parser.chunk_href) else None
+                    if h and "/maclar/" in h:
+                        href = h
+                        break
             match = {
                 "tarih": current_date,
                 "saat": "%02d:%02d" % (int(tm.group(1)), int(tm.group(2))),
@@ -268,114 +274,147 @@ def tr_title(name):
     return " ".join(out)
 
 
+def _pair_from(chunks, i):
+    """i konumundaki oyuncu/takım çiftini döndürür:
+    (oyuncu, takim, skor_suffix_var, sonraki_indeks) veya None.
+    Çift iki biçimde gelebilir: tek parça "AD / Takım" ya da
+    "AD" + "/ Takım" iki parça."""
+    c = chunks[i]
+    if c.startswith("/ ") and i >= 1:
+        oyuncu = chunks[i - 1].strip()
+        takim = c[2:].strip()
+        if oyuncu and takim and len(takim) <= 70 and not MIN_RE.match(oyuncu):
+            return oyuncu, takim, bool(SCORE_SUFFIX_RE.search(takim)), i + 1
+        return None
+    if " / " in c and 5 <= len(c) <= 140:
+        oyuncu, takim = [x.strip() for x in c.split(" / ", 1)]
+        if oyuncu and takim and len(takim) <= 70:
+            return oyuncu, takim, bool(SCORE_SUFFIX_RE.search(takim)), i + 1
+    return None
+
+
 def parse_events(html):
     """Maç detay sayfasından olay akışını çıkarır:
     gol (dakika + oyuncu), sarı/kırmızı kart, oyuncu değişikliği,
-    penaltı atışları."""
+    penaltı atışları.
+
+    KTFF detay sayfalarında dakika, olayın hemen önünde de
+    hemen arkasında da gelebilir (akış geriye doğru sıralıdır).
+    Dakika parçası, önceki olay dakikası eksikse ona, değilse
+    sonraki olaya bağlanır; böylece dakikalar kaymaz."""
     parser = TextCollector()
     parser.feed(html)
     chunks = parser.chunks
     events = []
-    last_min = None
-    prev_text = ""
+    pending_min = None      # sonraki olaya bağlanacak dakika
+    awaiting = None         # dakikası eksik son olay (arkadan dakika alabilir)
     i = 0
-    while i < len(chunks):
+    n = len(chunks)
+    while i < n:
         c = chunks[i]
         m = MIN_RE.match(c)
         if m:
-            last_min = m.group(1) + (m.group(2) or "")
+            dk = m.group(1) + (m.group(2) or "")
+            if awaiting is not None and awaiting.get("dk") is None:
+                awaiting["dk"] = dk
+                awaiting = None
+            else:
+                pending_min = dk
             i += 1
             continue
-        is_pen = bool(PEN_RE.match(c))
-        if is_pen:
-            last_min = "Penaltı"
+        if PEN_RE.match(c):
+            pending_min = "Penaltı"
+            awaiting = None
             i += 1
             continue
-        if c.startswith("/ ") and prev_text:
-            # <a>AD</a> / Takım yapısı: ad önceki parçada
-            oyuncu, takim = prev_text, c[2:]
-        elif " / " in c and 5 <= len(c) <= 120:
-            oyuncu, takim = c.split(" / ", 1)
-        else:
-            if not MIN_RE.match(c) and c not in ("Sarı kart", "Kırmızı kart",
-                                                 "Oyuncu değişikliği", "Penaltı", "Kaçırdı"):
-                prev_text = c
+        if c in ("Devre Arası",) or c.startswith("Maç Başladı") or c.startswith("Maç Başlangıcı"):
+            awaiting = None
+            pending_min = None
             i += 1
             continue
-        has_score = bool(SCORE_SUFFIX_RE.search(takim))
+        pair = _pair_from(chunks, i)
+        if not pair:
+            i += 1
+            continue
+        oyuncu, takim, has_score, j = pair
         takim = SCORE_SUFFIX_RE.sub("", takim).strip()
-        oyuncu = oyuncu.strip()
-        if not oyuncu or not takim or len(takim) > 60:
-            i += 1
-            continue
-        # sonraki parçalarda ikinci oyuncu / tür anahtarları
-        tur = None
         ikinci = None
+        tur = None
         kacti = False
         pen_kw = False
-        j = i + 1
-        consumed = i + 1
-        while j < min(i + 6, len(chunks)):
-            n = chunks[j]
-            if MIN_RE.match(n) or PEN_RE.match(n):
+        own_goal = False
+        # Olay bloğu: varsa ikinci oyuncu çifti ve anahtar kelimeler
+        while j < n:
+            nc = chunks[j]
+            if MIN_RE.match(nc) or PEN_RE.match(nc):
                 break
-            if "Kırmızı kart" in n:
+            if "Kırmızı kart" in nc:
                 tur = "kirmizi"
-                consumed = j + 1
+                j += 1
                 break
-            elif "Sarı kart" in n:
+            if "Sarı kart" in nc:
                 tur = "sari"
-                consumed = j + 1
+                j += 1
                 break
-            elif "Oyuncu değişikliği" in n:
+            if "Oyuncu değişikliği" in nc:
                 tur = "degisiklik"
-                consumed = j + 1
+                j += 1
                 break
-            elif "Kaçırdı" in n:
+            if "Kaçırdı" in nc:
                 kacti = True
-                consumed = j + 1
-            elif n == "Penaltı":
+                j += 1
+                break
+            if nc == "Penaltı":
                 pen_kw = True
-                consumed = j + 1
-            elif n.startswith("/ ") and ikinci is None and tur is None and j > i + 1:
-                ikinci = chunks[j - 1].strip()
-                if SCORE_SUFFIX_RE.search(n):
-                    has_score = True
-                consumed = j + 1
-            elif " / " in n and ikinci is None and tur is None:
-                ikinci = n.split(" / ", 1)[0].strip()
-                if SCORE_SUFFIX_RE.search(n):
-                    has_score = True
-                consumed = j + 1
-            j += 1
+                j += 1
+                break
+            if "Kendi kalesine" in nc:
+                own_goal = True
+                j += 1
+                break
+            if ikinci is None and tur is None:
+                p2 = _pair_from(chunks, j)
+                if not p2 and j + 1 < n and chunks[j + 1].startswith("/ "):
+                    p2 = _pair_from(chunks, j + 1)
+                if p2:
+                    ikinci = p2[0]
+                    if p2[2]:
+                        has_score = True
+                    j = p2[3]
+                    continue
+            break
         if tur is None and ikinci:
             tur = "degisiklik"
-        dk = last_min
-        if dk is None:
-            # dakika olaydan sonra geliyorsa ileriye bak
-            for k in range(i + 1, min(i + 4, len(chunks))):
-                mm = MIN_RE.match(chunks[k])
-                if mm:
-                    dk = mm.group(1) + (mm.group(2) or "")
-                    break
-        if dk == "Penaltı" or is_pen:
+        dk = pending_min
+        pending_min = None
+        if dk == "Penaltı":
             tur = "penalti"
-            oyuncu = tr_title(oyuncu) + (" (Kaçırdı)" if kacti else " (Gol)")
-        elif tur is None:
-            if has_score:
-                tur = "gol"
-                oyuncu = tr_title(oyuncu) + (" (Penaltı)" if pen_kw else "")
-            else:
-                i += 1
-                continue
+            oyuncu_out = tr_title(oyuncu) + (" (Kaçırdı)" if kacti else " (Gol)")
         elif tur == "degisiklik":
-            oyuncu = tr_title(oyuncu) + (" → " + tr_title(ikinci) if ikinci else "")
+            oyuncu_out = tr_title(oyuncu) + (" \u2192 " + tr_title(ikinci) if ikinci else "")
+        elif tur in ("sari", "kirmizi"):
+            oyuncu_out = tr_title(oyuncu)
+        elif has_score:
+            tur = "gol"
+            oyuncu_out = tr_title(oyuncu)
+            if pen_kw:
+                oyuncu_out += " (Penaltı)"
+            if own_goal:
+                oyuncu_out += " (kendi kalesine)"
         else:
-            oyuncu = tr_title(oyuncu)
-        if dk is None:
-            dk = ""
-        events.append({"dk": dk, "tur": tur, "oyuncu": oyuncu, "takim": takim})
-        i = consumed
+            # Skor/kart/değişiklik işareti olmayan çift olay değildir
+            # (örn. kadro listesi); dakikayı da tüketme.
+            if dk is not None:
+                pending_min = dk
+            i = j
+            continue
+        ev = {"dk": dk, "tur": tur, "oyuncu": oyuncu_out, "takim": takim}
+        events.append(ev)
+        awaiting = ev if dk is None else None
+        i = j
+    for ev in events:
+        if ev.get("dk") is None:
+            ev["dk"] = ""
 
     def dk_num(e):
         if e["dk"] == "Penaltı":
@@ -387,6 +426,125 @@ def parse_events(html):
 
     events.sort(key=dk_num)
     return events[:80]
+
+
+def goal_coverage(events):
+    """Olay listesindeki gol sayısı (penaltı atışları hariç)."""
+    return sum(1 for e in (events or []) if e.get("tur") == "gol")
+
+
+def needs_events(match, old_events):
+    """Detay sayfasından olay çekilmeli mi?
+    - Canlı maçta her çalışmada çekilir (olaylar büyür).
+    - Oynanmış maçta eski olay yoksa ya da gol dakikaları
+      skoru karşılamıyorsa çekilir; böylece çekilemeyen/
+      eksik olay bir sonraki çalışmada yeniden denenir.
+    - Gol dakikaları skoru karşılıyorsa tekrar çekilmez."""
+    if match.get("durum") == "canli":
+        return True
+    if match.get("skorEv") is None:
+        return False
+    total = (match.get("skorEv") or 0) + (match.get("skorDep") or 0)
+    if not old_events:
+        return True
+    return goal_coverage(old_events) < total
+
+
+def match_start_dt(match):
+    """Maçın başlangıç anı (Türkiye saati) veya None."""
+    try:
+        d = datetime.strptime(match.get("tarih") or "", "%Y-%m-%d")
+        hh, mm = (match.get("saat") or "").split(":")
+        return d.replace(hour=int(hh), minute=int(mm), tzinfo=TR_TZ)
+    except Exception:
+        return None
+
+
+def _norm_name(s):
+    s = (s or "").lower().replace("ı", "i").replace("ş", "s").replace("ğ", "g")
+    s = s.replace("ü", "u").replace("ö", "o").replace("ç", "c")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def parse_detail_score(html, ev="", dep=""):
+    """Maç detay sayfasından skoru çıkarır: (ev_gol, dep_gol) veya None.
+
+    Sıra: 1) başlık alanındaki "X - Y" parçası (ev sahibi adının
+    hemen çevresindeyse o), 2) olay akışındaki son skor eki
+    "(X-Y)" (gol olaylarında takım adının arkasında gelir)."""
+    parser = TextCollector()
+    parser.feed(html)
+    chunks = parser.chunks
+    head = chunks[:120]
+    evn = _norm_name(ev)
+    anchor = None
+    if evn:
+        for idx, c in enumerate(head):
+            if evn and evn in _norm_name(c):
+                anchor = idx
+                break
+    if anchor is not None:
+        for c in head[anchor:anchor + 16]:
+            m = SCORE_RE.match(c)
+            if m:
+                return int(m.group(1)), int(m.group(2))
+    for c in head[:80]:
+        m = SCORE_RE.match(c)
+        if m:
+            return int(m.group(1)), int(m.group(2))
+    last = None
+    for c in chunks:
+        m = SCORE_SUFFIX_RE.search(c)
+        if m:
+            sm = re.search(r"\((\d+)-(\d+)\)", c)
+            if sm:
+                last = (int(sm.group(1)), int(sm.group(2)))
+    return last
+
+
+def score_from_events(events, ev="", dep=""):
+    """Olay listesindeki gollerden skor türetir (kendi kalesine
+    gol karşı takıma yazılır). Bir golün takımı iki takımdan
+    biriyle eşleşmezse tahmin yapılmaz, None döner."""
+    if not events:
+        return None
+    evn, depn = _norm_name(ev), _norm_name(dep)
+    home = away = 0
+    seen_goal = False
+    for e in events:
+        if e.get("tur") != "gol":
+            continue
+        seen_goal = True
+        tn = _norm_name(e.get("takim"))
+        is_home = bool(tn) and (tn == evn or tn in evn or evn in tn)
+        is_away = bool(tn) and (tn == depn or tn in depn or depn in tn)
+        if is_home == is_away:
+            return None
+        if "kendi kalesine" in (e.get("oyuncu") or ""):
+            is_home = not is_home
+        if is_home:
+            home += 1
+        else:
+            away += 1
+    if not seen_goal:
+        return (0, 0)
+    return (home, away)
+
+
+def needs_detail(match, old_events, now):
+    """Detay sayfası çekilmeli mi?
+    - Fikstür canlı diyorsa çekilir.
+    - Maç saati başlamış ama skor yoksa çekilir (skor detaydan
+      alınır); skor gelene kadar 48 saat boyunca her çalışmada
+      yeniden denenir.
+    - Diğer durumlarda olay kuralı (needs_events) geçerlidir."""
+    if match.get("durum") == "canli":
+        return True
+    start = match_start_dt(match)
+    if start is not None and start <= now and match.get("skorEv") is None:
+        if now - start < timedelta(hours=48):
+            return True
+    return needs_events(match, old_events)
 
 
 def load_old():
@@ -427,31 +585,57 @@ def main():
             week = None
         if matches:
             fetched += 1
-            # Oynanmış/devam eden maçların detayından olayları çek
-            old_events = {}
+            # Oynanmış/devam eden maçların detayından skor ve olayları çek
+            old_matches = {}
             if slug in old:
                 for om in old[slug].get("maclar", []):
-                    if om.get("olaylar"):
-                        old_events[(om.get("tarih"), om.get("ev"), om.get("dep"))] = om["olaylar"]
+                    old_matches[(om.get("tarih"), om.get("ev"), om.get("dep"))] = om
+            now = datetime.now(TR_TZ)
             detail_count = 0
             for match in matches:
                 href = match.pop("_href", None)
-                played = match.get("skorEv") is not None or match.get("durum") == "canli"
-                if played and href and detail_count < 40:
+                key = (match.get("tarih"), match.get("ev"), match.get("dep"))
+                om = old_matches.get(key) or {}
+                old_evs = om.get("olaylar")
+                # Fikstür bu sefer skor vermediyse eski skor korunur
+                if match.get("skorEv") is None and om.get("skorEv") is not None:
+                    match["skorEv"] = om.get("skorEv")
+                    match["skorDep"] = om.get("skorDep")
+                start = match_start_dt(match)
+                started = start is not None and start <= now
+                fixture_live = match.get("durum") == "canli"
+                if href and detail_count < 40 and needs_detail(match, old_evs, now):
+                    detail_count += 1
                     try:
                         durl = href if href.startswith("http") else BASE + href
                         dhtml = fetch_retry(durl)
+                        if match.get("skorEv") is None:
+                            sc = parse_detail_score(dhtml, match.get("ev"), match.get("dep"))
+                            if sc:
+                                match["skorEv"], match["skorDep"] = sc
                         evs = parse_events(dhtml)
-                        if evs:
+                        if match.get("skorEv") is None and evs:
+                            sc = score_from_events(evs, match.get("ev"), match.get("dep"))
+                            if sc:
+                                match["skorEv"], match["skorDep"] = sc
+                        if evs and goal_coverage(evs) >= goal_coverage(old_evs):
                             match["olaylar"] = evs
-                        detail_count += 1
+                        # Skor/olay çekilemezse alanlar boş kalır;
+                        # bir sonraki çalışmada yeniden denenir.
                         time.sleep(1)
                     except Exception as e:
                         print("Detay çekilemedi: %s - %s (%s)" % (match.get("ev"), match.get("dep"), e))
-                if "olaylar" not in match:
-                    key = (match.get("tarih"), match.get("ev"), match.get("dep"))
-                    if key in old_events:
-                        match["olaylar"] = old_events[key]
+                if "olaylar" not in match and old_evs:
+                    match["olaylar"] = old_evs
+                # Başlamış maçta durum saate ve skora göre yazılır:
+                # ilk 150 dakika canlı; skor varsa ve süre dolmuşsa oynandı.
+                if started:
+                    if fixture_live or (now - start) < timedelta(minutes=150):
+                        match["durum"] = "canli"
+                    elif match.get("skorEv") is not None:
+                        match["durum"] = "oynandi"
+                elif fixture_live:
+                    match["durum"] = "canli"
             result.append({"ad": name, "slug": slug, "hafta": week, "maclar": matches})
             print("OK: %s — %d maç" % (name, len(matches)))
         elif slug in old:
