@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T12:18:22+03:00",
+ "guncelleme": "2026-12-19T12:54:40+03:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -377,9 +377,9 @@
      "ev": "Kaplıca Karadeniz 61 SK",
      "dep": "Dipkarpaz SK",
      "saha": "Kaplıca Emre Genç Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 4,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/43/7f259d39-fdef-45e8-a8b4-74973532cf84-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp"
     },
