@@ -5400,8 +5400,8 @@
       .mp-multi-hint svg { flex: 0 0 auto; }
       .mp-live-section { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
       .mp-live-head {
-        display: flex; align-items: center; gap: 8px; min-height: 50px;
-        padding: 10px 14px;
+        display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px;
+        padding: 10px 14px; border: 0; cursor: pointer; text-align: left;
         background: linear-gradient(90deg, #7f1d1d, #b91c1c); color: #ffffff;
         font-size: 1rem; font-weight: 800; letter-spacing: .03em;
       }
@@ -5413,8 +5413,16 @@
         margin-left: auto; font-size: .78rem; font-weight: 800;
         background: #ffffff; color: #7f1d1d; border-radius: 999px; padding: 2px 9px;
       }
+      .mp-live-chev { display: flex; color: #ffffff; transition: transform .15s ease; }
+      .mp-live-section.closed .mp-live-chev { transform: rotate(-90deg); }
       .mp-live-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+      .mp-live-section.closed .mp-live-body,
+      .mp-live-section.closed .mp-score-note { display: none; }
       .mp-live-empty { margin: 2px; font-size: .92rem; font-weight: 700; color: var(--ink-soft); }
+      .mp-score-note {
+        margin: 0; padding: 0 12px 10px; font-size: .8rem; line-height: 1.4;
+        color: var(--ink-soft);
+      }
       .mp-region { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
       /* Renk düzeni (Caner, 2026-12-19): bölge başlıkları
          lacivert/altın, tarih satırları koyu gri-mavi,
@@ -33290,6 +33298,10 @@
          duruma dönülür, maç sayısı rozetinde sonuç sayısı
          görünür (Caner, 2026-12-19) */
       var mpClosedRegions = {};
+      /* Canlı Maçlar açılır kapanır; varsayılan açık başlar,
+         başlığa dokununca liste ve bilgi yazısı kapanır
+         (Caner, 2026-12-19). */
+      var mpLiveClosed = false;
       function mpCloseAllRegions() {
         MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = true; });
       }
@@ -33937,6 +33949,7 @@
             mpRenderLeagueChips(); mpRenderWeekChips(); mpRenderCalendar();
             mpRenderList();
           }
+          if (live) mpLiveClosed = false;
           if (!live) {
             if (m.bolge) mpClosedRegions[m.bolge] = false;
             mpEnsureDayShown(m);
@@ -34010,14 +34023,17 @@
            saniyelik veri yenilemesiyle güncellenir
            (Caner, 2026-12-19). */
         var liveList = mpSortMatches(list.filter(function (m) { return mpIsLive(m, nowMs); }));
-        html += "<section class='mp-live-section' id='mpLiveList'>" +
-          "<div class='mp-live-head'><span class='mp-live-dot' aria-hidden='true'></span>Canlı Maçlar" +
-          (liveList.length ? "<span class='mp-live-count'>" + liveList.length + " maç</span>" : "") +
-          "</div><div class='mp-live-body'>" +
+        html += "<section class='mp-live-section" + (mpLiveClosed ? " closed" : "") + "' id='mpLiveList'>" +
+          "<button type='button' class='mp-live-head' data-mp-live-toggle" +
+          " aria-expanded='" + (mpLiveClosed ? "false" : "true") + "'>" +
+          "<span class='mp-live-dot' aria-hidden='true'></span>Canlı Maçlar" +
+          "<span class='mp-live-count'>" + liveList.length + " maç</span>" +
+          "<span class='mp-live-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+          "<div class='mp-live-body'>" +
           (liveList.length ? liveList.map(function (m) {
             return "<div style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + mpMatchCardHtml(m, nowMs) + "</div>";
           }).join("") : "<p class='mp-live-empty'>Şu an canlı maç yok.</p>") +
-          "</div></section>";
+          "</div><p class='mp-score-note'>Skorlar KTFF'den alınır; sahadan girilene kadar 0 - 0 görünebilir. Dakika maç saatinden yaklaşık hesaplanır.</p></section>";
         if (!list.length) {
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
           wrap.innerHTML = html;
@@ -34872,6 +34888,12 @@ function mpAddAsDuty(id) {
           }
           var rbtBtn = ev.target.closest("[data-mp-rbt-toggle]");
           if (rbtBtn) { mpToggleAiNarration(); return; }
+          var liveBtn = ev.target.closest("[data-mp-live-toggle]");
+          if (liveBtn) {
+            mpLiveClosed = !mpLiveClosed;
+            mpRenderList();
+            return;
+          }
           var dateBtn = ev.target.closest("[data-mp-date]");
           if (dateBtn) {
             var dk = dateBtn.getAttribute("data-mp-date");
