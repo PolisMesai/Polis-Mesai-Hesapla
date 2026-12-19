@@ -5246,7 +5246,406 @@
         .greeting-toast { transition: none; }
         .greeting-toast.counting .greeting-progress { animation: none; }
       }
-    </style>
+      /* ---------- Oynanacak Maçlar sayfası ---------- */
+      .matches-entry-btn {
+        display: flex; align-items: center; gap: 12px; width: 100%;
+        min-height: 64px; padding: 12px 14px; border: 1px solid #123f7a;
+        border-radius: 14px; cursor: pointer; text-align: left;
+        background: linear-gradient(135deg, #0a2a5e, #14509e);
+        color: #ffffff; box-shadow: var(--shadow);
+      }
+      .matches-entry-btn:active { transform: scale(.99); }
+      .matches-entry-icon {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(242, 201, 76, .18); color: #f2c94c;
+        border: 1px solid rgba(242, 201, 76, .55);
+      }
+      .matches-entry-text { flex: 1 1 auto; min-width: 0; }
+      .matches-entry-title { display: block; font-size: 1.05rem; font-weight: 800; letter-spacing: .04em; }
+      .matches-entry-sub { display: block; font-size: .82rem; color: #cfe4f7; margin-top: 2px; }
+      .matches-entry-arrow { flex: 0 0 auto; color: #f2c94c; display: flex; }
+      .matches-page {
+        position: fixed; inset: 0; z-index: 960; display: flex; flex-direction: column;
+        background: var(--bg); color: var(--ink);
+      }
+      .matches-page[hidden] { display: none; }
+      .mp-head {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+        padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+        background: linear-gradient(135deg, #0a2a5e, #14509e); color: #ffffff;
+        border-bottom: 3px solid #f2c94c;
+      }
+      .mp-back {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.08);
+        color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .mp-head-ball { flex: 0 0 auto; color: #f2c94c; display: flex; }
+      .mp-emblem {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%;
+        object-fit: cover; border: 2px solid #f2c94c; background: #ffffff;
+      }
+      .mp-robot {
+        flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px;
+        object-fit: cover; border: 2px solid #f2c94c; background: #ffffff;
+      }
+      .mp-head-text { flex: 1 1 auto; min-width: 0; }
+      .mp-head-title { font-size: 1.12rem; font-weight: 800; letter-spacing: .03em; line-height: 1.15; }
+      .mp-updated { font-size: .76rem; color: #cfe4f7; margin-top: 2px; }
+      .mp-body { flex: 1 1 auto; overflow-y: auto; padding: 12px 12px calc(env(safe-area-inset-bottom, 0px) + 18px); }
+      .mp-search {
+        display: flex; align-items: center; gap: 8px; padding: 0 12px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        min-height: 48px; color: var(--ink-soft);
+      }
+      .mp-search input {
+        flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+        color: var(--ink); font-size: 1rem; min-height: 46px;
+      }
+      .mp-search input::placeholder { color: var(--ink-soft); }
+      .mp-chips {
+        display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .mp-chips::-webkit-scrollbar { display: none; }
+      .mp-chip {
+        flex: 0 0 auto; min-height: 40px; padding: 6px 14px; border-radius: 999px;
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        font-size: .88rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+      }
+      .mp-chip.on { background: #0a2a5e; border-color: #0a2a5e; color: #f2c94c; }
+      .mp-cal {
+        margin-top: 10px; background: var(--card); border: 1px solid var(--line);
+        border-radius: 14px; padding: 10px 12px 12px;
+      }
+      .mp-cal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .mp-cal-title { flex: 1 1 auto; text-align: center; font-weight: 800; font-size: 1rem; color: var(--ink); }
+      .mp-cal-nav {
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+        background: var(--primary-soft); color: var(--primary-dark);
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .mp-cal-week, .mp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+      .mp-cal-week span { text-align: center; font-size: .72rem; font-weight: 700; color: var(--ink-soft); padding: 2px 0; }
+      .mp-cal-day {
+        position: relative; min-height: 44px; border: 1px solid transparent; border-radius: 10px;
+        background: transparent; color: var(--ink); font-size: .95rem; font-weight: 600; cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      }
+      .mp-cal-day.other { color: var(--ink-soft); opacity: .45; }
+      .mp-cal-day.today { border-color: var(--today-line); background: var(--today-bg); }
+      .mp-cal-day.sel { background: #0a2a5e; color: #ffffff; border-color: #0a2a5e; }
+      .mp-cal-dot { width: 7px; height: 7px; border-radius: 50%; background: #e8a812; flex: 0 0 auto; }
+      .mp-cal-day.sel .mp-cal-dot { background: #f2c94c; }
+      .mp-cal-clear {
+        margin-top: 8px; width: 100%; min-height: 40px; border-radius: 10px;
+        border: 1px solid var(--line); background: var(--primary-soft);
+        color: var(--primary-dark); font-weight: 700; cursor: pointer;
+      }
+      .mp-day-title { margin: 14px 2px 4px; font-size: 1rem; font-weight: 800; color: var(--ink); }
+      .mp-count { margin: 2px 2px 8px; font-size: .82rem; color: var(--ink-soft); }
+      .mp-region { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .mp-region-head {
+        display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px;
+        padding: 10px 14px; border: 0; cursor: pointer; text-align: left;
+        background: var(--primary-soft); color: var(--primary-dark);
+        font-size: 1rem; font-weight: 800; letter-spacing: .03em;
+      }
+      .mp-region-count {
+        margin-left: auto; font-size: .78rem; font-weight: 700;
+        background: #0a2a5e; color: #f2c94c; border-radius: 999px; padding: 2px 9px;
+      }
+      .mp-region-chev { display: flex; transition: transform .15s ease; }
+      .mp-region.closed .mp-region-chev { transform: rotate(-90deg); }
+      .mp-region-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+      .mp-region.closed .mp-region-body { display: none; }
+      .mp-match {
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+        background: var(--card); cursor: pointer;
+      }
+      .mp-match-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .mp-match-date { font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
+      .mp-match-time {
+        font-size: .82rem; font-weight: 800; color: #0a2a5e;
+        background: #fdf0d5; border: 1px solid #e8c96a; border-radius: 999px; padding: 1px 9px;
+      }
+      .mp-live {
+        display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 800;
+        color: #ffffff; background: #c62828; border-radius: 999px; padding: 2px 9px; letter-spacing: .05em;
+      }
+      .mp-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ffffff; animation: mp-pulse 1.2s infinite; }
+      @keyframes mp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+      .mp-done-chip { font-size: .74rem; font-weight: 700; color: var(--good); background: var(--good-soft); border-radius: 999px; padding: 2px 9px; }
+      .mp-teams { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+      .mp-team { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: .98rem; color: var(--ink); }
+      .mp-team.away { flex-direction: row-reverse; text-align: right; }
+      .mp-team img { width: 30px; height: 30px; object-fit: contain; flex: 0 0 auto; }
+      .mp-team span { overflow-wrap: anywhere; }
+      .mp-score { flex: 0 0 auto; font-size: 1.35rem; font-weight: 900; color: var(--ink); padding: 0 4px; white-space: nowrap; }
+      .mp-score.vs { font-size: .95rem; font-weight: 700; color: var(--ink-soft); }
+      .mp-meta { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .84rem; color: var(--ink-soft); flex-wrap: wrap; }
+      .mp-meta svg { flex: 0 0 auto; color: var(--primary); }
+      .mp-league { margin-left: auto; font-size: .78rem; font-weight: 700; color: var(--primary-dark); }
+      .mp-actions { display: none; margin-top: 10px; }
+      .mp-match.open .mp-actions { display: block; }
+      .mp-add-btn {
+        width: 100%; min-height: 46px; border: 0; border-radius: 10px; cursor: pointer;
+        background: #0a2a5e; color: #f2c94c; font-size: .98rem; font-weight: 800;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .mp-empty { margin: 18px 4px; text-align: center; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
+      .mp-source { margin: 16px 4px 0; text-align: center; font-size: .76rem; color: var(--ink-soft); }
+    
+      /* Tekerlek düzeltmesi: alan esnek yükseklikte, kartlar
+         alanın içinde; düğmeler tekerleğin altında çakışmadan
+         durur; kart yazısı iki satıra kadar tam görünür */
+      #dutyFormWrap .duty-wheel-wrap {
+        --dw-item: 98px;
+        flex: 1 1 auto;
+        min-height: calc(var(--dw-item) + var(--dw-gap) * 2);
+      }
+      #dutyFormWrap .duty-chip-grid {
+        height: 100%;
+        max-height: calc(var(--dw-item) * 3 + var(--dw-gap) * 2);
+      }
+      #dutyFormWrap .duty-chip .dc-sub {
+        display: -webkit-box; -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2; white-space: normal;
+        overflow: hidden; text-overflow: clip;
+      }
+      @media (max-height: 720px) {
+        #dutyFormWrap .duty-wheel-wrap { --dw-item: 86px; }
+        #dutyFormWrap .duty-chip .dc-title { font-size: .98rem; line-height: 1.2; }
+        #dutyFormWrap .duty-chip.wheel-center .dc-title { font-size: 1.02rem; }
+        #dutyFormWrap .duty-chip .dc-sub { font-size: .78rem; line-height: 1.25; }
+      }
+      @media (max-height: 600px) {
+        #dutyFormWrap .duty-wheel-wrap { --dw-item: 76px; }
+        #dutyFormWrap .duty-chip { padding: 6px 12px; }
+        #dutyFormWrap .duty-chip .dc-title { font-size: .9rem; line-height: 1.15; }
+        #dutyFormWrap .duty-chip.wheel-center .dc-title { font-size: .94rem; }
+        #dutyFormWrap .duty-chip .dc-sub { font-size: .72rem; line-height: 1.2; }
+      }
+      /* Alt çubuk: dört düğme aynı modern lacivert/altın
+         dilinde, aynı boy ve köşe; Kaydet altın zeminle
+         ana düğme olarak belirgin */
+      .wizard-nav .btn { border-radius: 16px; }
+      .wizard-nav #undoDutyFormBtn,
+      .wizard-nav #clearDutyBtn,
+      .wizard-nav #wizardBackBtn,
+      .wizard-nav #cancelEditBtn {
+        background: linear-gradient(180deg, #17579f, #0d3f7d);
+        color: #f6dc8a; border: 1.5px solid #0a2f5e;
+        box-shadow: 0 3px 8px rgba(8, 48, 107, .28), inset 0 1px 0 rgba(255,255,255,.18);
+      }
+      .wizard-nav #undoDutyFormBtn:active,
+      .wizard-nav #clearDutyBtn:active,
+      .wizard-nav #wizardBackBtn:active { filter: brightness(.92); }
+      .wizard-nav #undoDutyFormBtn[disabled] { opacity: .55; }
+      .wizard-nav #addDutyBtn {
+        background: linear-gradient(180deg, #0d47a1, #08306b);
+        color: #f6dc8a; border: 1.5px solid #06264f;
+        box-shadow: 0 3px 8px rgba(8, 48, 107, .32), inset 0 1px 0 rgba(255,255,255,.18);
+      }
+      .wizard-nav #addDutyBtn:active { filter: brightness(.92); }
+      .wizard-nav #saveDutyBtn {
+        background: linear-gradient(180deg, #f2c94c, #d9a521);
+        color: #0b2a52; border: 1.5px solid #b8860b; border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(184, 134, 11, .45), inset 0 1px 0 rgba(255,255,255,.35);
+      }
+      .wizard-nav #saveDutyBtn:active { filter: brightness(.94); }
+      /* Maç detayı */
+      .mp-detail { margin-top: 4px; }
+      .mp-detail[hidden] { display: none !important; }
+      .mp-detail-back {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px; padding: 8px 14px; margin-bottom: 10px;
+        font: inherit; font-weight: 800; font-size: .95rem;
+        color: #f6dc8a; background: linear-gradient(180deg, #0d47a1, #08306b);
+        border: 1.5px solid #06264f; border-radius: 14px; cursor: pointer;
+      }
+      .mp-detail-card {
+        border: 1.5px solid var(--line); border-radius: 16px;
+        background: var(--card); padding: 14px; margin-bottom: 12px;
+      }
+      .mp-detail-meta { font-size: .85rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+      .mp-detail-teams { display: flex; align-items: center; gap: 10px; }
+      .mp-detail-team { flex: 1 1 0; min-width: 0; text-align: center; }
+      .mp-detail-team img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px; }
+      .mp-detail-team .mp-dt-name { font-weight: 900; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+      .mp-detail-score { flex: 0 0 auto; text-align: center; min-width: 86px; }
+      .mp-detail-score .mp-ds-num { font-size: 2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; }
+      .mp-detail-score .mp-ds-vs { font-size: 1.3rem; font-weight: 900; color: var(--ink-soft); }
+      .mp-detail-venue { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-weight: 700; color: var(--ink-soft); }
+      .mp-detail-venue svg { flex: 0 0 auto; color: var(--primary); }
+      .mp-rbt {
+        display: flex; gap: 12px; align-items: flex-start;
+        border: 1.5px solid var(--line); border-radius: 16px;
+        background: var(--card); padding: 12px; margin-bottom: 12px;
+      }
+      .mp-rbt-img { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; border-radius: 12px; }
+      .mp-rbt-main { flex: 1 1 auto; min-width: 0; }
+      .mp-rbt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .mp-rbt-head h3 { margin: 0; font-size: 1rem; color: var(--primary-dark); flex: 1 1 auto; }
+      .mp-rbt-body p { margin: 0 0 6px; line-height: 1.55; font-size: .98rem; }
+      .mp-events { border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); padding: 6px 14px; margin-bottom: 12px; }
+      .mp-events h3 { margin: 10px 0 6px; font-size: 1rem; color: var(--primary-dark); }
+      .mp-event { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+      .mp-event:first-of-type { border-top: none; }
+      .mp-ev-dk { flex: 0 0 auto; min-width: 46px; text-align: center; font-weight: 900; color: var(--primary-dark); background: var(--primary-soft, rgba(2,119,189,.12)); border-radius: 10px; padding: 4px 6px; font-size: .85rem; }
+      .mp-ev-icon { flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: var(--primary-dark); }
+      .mp-ev-main { flex: 1 1 auto; min-width: 0; }
+      .mp-ev-player { font-weight: 800; overflow-wrap: anywhere; }
+      .mp-ev-team { font-size: .83rem; color: var(--ink-soft); font-weight: 600; }
+      .mp-cardrect { width: 13px; height: 18px; border-radius: 3px; display: inline-block; }
+      .mp-cardrect.sari { background: #f7c948; border: 1px solid #c49002; }
+      .mp-cardrect.kirmizi { background: #d32f2f; border: 1px solid #8e1414; }
+      .mp-events-empty { padding: 10px 0 14px; color: var(--ink-soft); font-weight: 600; line-height: 1.5; }
+
+      /* Alt çubuk düğmeleri: dördü de lacivert/altın,
+         aynı boy ve köşe; Kaydet altınla belirgin */
+      #templateSheet .wizard-nav .btn { border-radius: 16px !important; }
+      #templateSheet .wizard-nav #undoDutyFormBtn,
+      #templateSheet .wizard-nav #clearDutyBtn,
+      #templateSheet .wizard-nav #wizardBackBtn,
+      #templateSheet .wizard-nav #cancelEditBtn {
+        background: linear-gradient(180deg, #17579f, #0d3f7d) !important;
+        color: #f6dc8a !important; border: 1.5px solid #0a2f5e !important;
+        box-shadow: 0 3px 8px rgba(8, 48, 107, .28), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      #templateSheet .wizard-nav #addDutyBtn {
+        background: linear-gradient(180deg, #0d47a1, #08306b) !important;
+        color: #f6dc8a !important; border: 1.5px solid #06264f !important;
+        box-shadow: 0 3px 8px rgba(8, 48, 107, .32), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      #templateSheet .wizard-nav #saveDutyBtn {
+        background: linear-gradient(180deg, #f2c94c, #d9a521) !important;
+        color: #0b2a52 !important; border: 1.5px solid #b8860b !important;
+        box-shadow: 0 4px 12px rgba(184, 134, 11, .45), inset 0 1px 0 rgba(255,255,255,.35) !important;
+      }
+
+      /* Yüzen düğmeler: alt alan şeffaf, düğmeler gölgeli
+         olarak içeriğin üzerinde durur; içerik altta
+         düğmelerin altında kaybolmasın diye alt boşluk */
+      #templateSheet .sheet-panel { position: relative; }
+      #templateSheet .wizard-bottom {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
+        margin: 0;
+        padding: 8px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: transparent; border-top: none; box-shadow: none;
+        pointer-events: none;
+      }
+      #templateSheet .wizard-bottom .mic-row,
+      #templateSheet .wizard-bottom .wizard-nav,
+      #templateSheet .wizard-bottom .wizard-warn,
+      #templateSheet .wizard-bottom .voice-status,
+      #templateSheet .wizard-bottom .voice-unsupported { pointer-events: auto; }
+      #templateSheet .mic-btn {
+        box-shadow: 0 10px 24px rgba(8, 48, 107, .5), 0 3px 8px rgba(8, 48, 107, .35);
+      }
+      #templateSheet .wizard-nav .btn {
+        box-shadow: 0 8px 20px rgba(8, 48, 107, .38), 0 2px 6px rgba(8, 48, 107, .25), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      #templateSheet .wizard-nav #saveDutyBtn {
+        box-shadow: 0 8px 22px rgba(184, 134, 11, .55), 0 2px 6px rgba(184, 134, 11, .35), inset 0 1px 0 rgba(255,255,255,.35) !important;
+      }
+      #dutyFormWrap { padding-bottom: 172px; }
+      @media (max-height: 600px) {
+        #dutyFormWrap { padding-bottom: 150px; }
+      }
+
+      .mp-sec-toggle {
+        display: flex; align-items: center; gap: 8px; flex: 1 1 auto;
+        min-height: 44px; padding: 6px 2px; margin: 0;
+        font: inherit; background: none; border: none; cursor: pointer;
+        color: var(--primary-dark); text-align: left;
+      }
+      .mp-sec-toggle h3 { margin: 0; font-size: 1rem; color: var(--primary-dark); flex: 1 1 auto; }
+      .mp-sec-toggle svg { flex: 0 0 auto; transition: transform .2s ease; }
+      .mp-sec-toggle.closed svg { transform: rotate(-90deg); }
+      .mp-events .mp-sec-toggle { width: 100%; }
+
+      #matchesBody .mp-body { overflow: visible; padding: 4px 0 6px; }
+      #matchesBody .mp-head { margin-bottom: 10px; }
+
+      /* Maç takip + yüzen Maç Skor düğmesi + olay penceresi */
+      .mp-follow-note { margin: 8px 0 2px; font-size: .84rem; color: var(--ink-soft); line-height: 1.45; }
+      .mp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .mp-follow-btn {
+        display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 12px;
+        border-radius: 999px; border: 1.5px solid #0a2a5e; background: var(--card); color: #0a2a5e;
+        font-weight: 800; font-size: .9rem; cursor: pointer;
+      }
+      .mp-follow-btn.on { background: #fdf0d5; border-color: #c9930a; color: #7a5b00; }
+      .mp-follow-btn svg { flex: 0 0 auto; }
+      .mp-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+      #mpScoreFab {
+        position: fixed; right: 14px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 1200;
+        display: flex; flex-direction: column; align-items: center; gap: 4px;
+        background: transparent; border: none; cursor: pointer; padding: 0;
+      }
+      #mpScoreFab[hidden] { display: none; }
+      html:not(.standalone-app) #mpScoreFab { display: none; }
+      .mp-fab-ball {
+        position: relative; width: 58px; height: 58px; border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ffffff 0 38%, #e8edf5 60%, #c9d4e8 100%);
+        border: 2.5px solid #0a2a5e; box-shadow: 0 6px 18px rgba(10,42,94,.35);
+        display: flex; align-items: center; justify-content: center; color: #0a2a5e;
+      }
+      .mp-fab-live {
+        position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; border-radius: 50%;
+        background: #d32f2f; border: 2px solid #ffffff; display: none;
+      }
+      #mpScoreFab.live .mp-fab-live { display: block; }
+      .mp-fab-label {
+        background: #0a2a5e; color: #f2c94c; font-weight: 800; font-size: .78rem;
+        padding: 3px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(10,42,94,.3);
+      }
+      .mp-sheet-overlay, .mp-pop-overlay {
+        position: fixed; inset: 0; z-index: 1400; background: rgba(8,20,45,.55);
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      .mp-pop-overlay { align-items: center; z-index: 1500; }
+      .mp-sheet-overlay[hidden], .mp-pop-overlay[hidden] { display: none; }
+      .mp-sheet {
+        width: min(560px, 100%); max-height: 82vh; overflow-y: auto; background: var(--card);
+        border-radius: 18px 18px 0 0; padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -8px 30px rgba(0,0,0,.3);
+      }
+      .mp-sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+      .mp-sheet-head h3 { margin: 0; flex: 1 1 auto; color: var(--primary-dark); }
+      .mp-sheet-close {
+        width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line);
+        background: var(--card); color: var(--ink); font-size: 1.05rem; cursor: pointer;
+      }
+      .mp-follow-item {
+        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        background: var(--card); cursor: pointer;
+      }
+      .mp-fi-top { font-size: .8rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 8px; flex-wrap: wrap; }
+      .mp-fi-teams { font-weight: 800; margin: 4px 0; }
+      .mp-fi-events { font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
+      .mp-fi-voice { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--ink); }
+      .mp-fi-voice p { margin: 0; }
+      .mp-fi-top .robot-voice-btn { margin-left: auto; }
+      .mp-pop-card {
+        width: min(400px, calc(100% - 32px)); background: var(--card); border-radius: 18px;
+        padding: 20px 18px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.4);
+        border: 3px solid #0a2a5e;
+      }
+      .mp-pop-card.gol { border-color: #c9930a; }
+      .mp-pop-icon { display: flex; justify-content: center; margin-bottom: 8px; color: #0a2a5e; }
+      .mp-pop-title { font-size: 1.6rem; font-weight: 900; margin: 0 0 6px; color: var(--primary-dark); }
+      .mp-pop-card.gol .mp-pop-title { color: #b07d00; }
+      .mp-pop-lines { font-size: 1rem; line-height: 1.55; margin-bottom: 6px; }
+      .mp-pop-score { font-size: 1.3rem; font-weight: 900; margin-bottom: 12px; }
+      .mp-pop-close {
+        min-height: 44px; padding: 10px 26px; border-radius: 999px; border: none; cursor: pointer;
+        background: #0a2a5e; color: #f2c94c; font-weight: 800; font-size: 1rem;
+      }
+      .mp-pop-queue { margin-top: 8px; font-size: .82rem; color: var(--ink-soft); }
+</style>
     <script>
       /* Onay daha önce verilmişse kapıyı hiç gösterme (yanıp sönmeyi önler) */
       try { if (localStorage.getItem("mesai-hesabi-onay-v1")) document.documentElement.classList.add("already-approved"); } catch (e) {}
@@ -5579,6 +5978,8 @@
         </div>
       </section>
 
+      
+
       <section class="store-card store-only" aria-label="Uygulamadan görüntüler">
         <div class="shots-head">
           <h2>Uygulamadan görüntüler</h2>
@@ -5781,6 +6182,67 @@
         </div>
       </section>
 
+      <section class="card collapsible app-only" aria-label="Oynanacak Maçlar" id="matchesEntryCard">
+        <button class="collapse-toggle" id="matchesEntryBtn" type="button" aria-expanded="false" aria-controls="matchesBody">
+          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4 13.9 13h-3.8L9 9.4z"/><path d="M12 7.2V3.6M15 9.4l3.4-1.1M13.9 13l2.1 2.9M10.1 13 8 15.9M9 9.4 5.6 8.3"/></svg></span>OYNANACAK MAÇLAR</span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
+        </button>
+        <div class="collapse-body" id="matchesBody" hidden>
+          <p class="hint">KKTC liglerinde maçlar, sonuçlar ve canlı skorlar</p>
+          <div class="mp-head">
+            <img class="mp-emblem" id="mpEmblemImg" alt="Polis Mesai amblemi" /><img class="mp-robot" id="mpRobotImg" alt="Polis Mesai robotu" /><span class="mp-head-ball" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 15 9.4 13.9 13h-3.8L9 9.4z"/><path d="M12 7.2V3.6M15 9.4l3.4-1.1M13.9 13l2.1 2.9M10.1 13 8 15.9M9 9.4 5.6 8.3"/></svg></span>
+            <div class="mp-head-text">
+              <div class="mp-head-title" id="matchesPageTitle">Oynanacak Maçlar</div>
+              <div class="mp-updated" id="mpUpdated">Maçlar yükleniyor…</div>
+            </div>
+          </div>
+          <div class="mp-body" id="mpBody">
+        <p class="mp-follow-note">Takip ettiğiniz maçlarda gol veya kart olunca, uygulama açıkken pencere ve sesle haber verilir. Uygulama kapalıyken bildirim gönderilemez.</p>
+          <div class="mp-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+          <input type="search" id="mpSearch" placeholder="Takım, saha, bölge, saat, gün, hafta ara" autocomplete="off" aria-label="Maç ara" />
+        </div>
+        <div class="mp-chips" id="mpLeagueChips" role="group" aria-label="Lig seçimi"></div>
+        <div class="mp-chips" id="mpWeekChips" role="group" aria-label="Hafta seçimi"></div>
+        <div class="mp-cal" aria-label="Maç takvimi">
+          <div class="mp-cal-head">
+            <button class="mp-cal-nav" id="mpCalPrev" type="button" aria-label="Önceki ay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="mp-cal-title" id="mpCalTitle"></div>
+            <button class="mp-cal-nav" id="mpCalNext" type="button" aria-label="Sonraki ay"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="mp-cal-week"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+          <div class="mp-cal-grid" id="mpCalGrid"></div>
+          <button class="mp-cal-clear" id="mpCalClear" type="button" hidden>Tüm Günleri Göster</button>
+        </div>
+        <div id="mpList"></div>
+        <div class="mp-detail" id="mpDetail" hidden></div>
+        <p class="mp-source">Maç bilgileri KTFF (ktff.org) fikstüründen alınır; saat ve sahalar değişebilir, görev öncesi teyit edin.</p>
+          </div>
+          <button class="btn collapse-close-btn" id="matchesCloseBtn" type="button" data-collapse-close="matchesBody" aria-controls="matchesBody">Kapat</button>
+        </div>
+      </section>
+      <button type="button" id="mpScoreFab" hidden aria-label="Takip edilen maçların skorları">
+        <span class="mp-fab-ball"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2 15.2 10.6 14 14.3H10L8.8 10.6Z" fill="currentColor" stroke="none"/><path d="M12 3v5.2M20.6 9.2l-5.4 1.4M17.6 19.4 14 14.3M6.4 19.4 10 14.3M3.4 9.2l5.4 1.4"/></svg><span class="mp-fab-live" aria-hidden="true"></span></span>
+        <span class="mp-fab-label">Maç Skor</span>
+      </button>
+      <div class="mp-sheet-overlay" id="mpFollowSheet" hidden role="dialog" aria-modal="true" aria-label="Takip ettiğim maçlar">
+        <div class="mp-sheet">
+          <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3><button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button></div>
+          <div id="mpFollowList"></div>
+        </div>
+      </div>
+      <div class="mp-pop-overlay" id="mpEventPop" hidden role="alertdialog" aria-modal="true" aria-label="Maç olayı">
+        <div class="mp-pop-card" id="mpPopCard">
+          <div class="mp-pop-icon" id="mpPopIcon"></div>
+          <h3 class="mp-pop-title" id="mpPopTitle"></h3>
+          <div class="mp-pop-lines" id="mpPopLines"></div>
+          <div class="mp-pop-score" id="mpPopScore"></div>
+          <button type="button" class="mp-pop-close" id="mpPopClose">Tamam</button>
+          <div class="mp-pop-queue" id="mpPopQueue"></div>
+        </div>
+      </div>
+
+
       <section class="card collapsible app-only" aria-label="Kalan saatlerimi nasıl tamamlayabilirim" id="planCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="planBodyWrap">
           <span class="collapse-title"><img class="title-robot-icon" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QCFRXhpZgAATU0AKgAAAAgABAEAAAQAAAABAAAIAAEBAAQAAAABAAAIAIdpAAQAAAABAAAAPgESAAQAAAABAAAAAAAAAAAAAqQgAAIAAAAhAAAAXJIIAAQAAAABAAAAAAAAAAA3NWRkNDgwY2VkZWFlNWMyMDAwMDAwMDAwMDAwMDAwMAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAQDAwQDAwQEBAQFBQQFBwsHBwYGBw4KCggLEA4RERAOEA8SFBoWEhMYEw8QFh8XGBsbHR0dERYgIh8cIhocHRz/2wBDAQUFBQcGBw0HBw0cEhASHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBz/wAARCAGAAYADASIAAhEBAxEB/8QAHQAAAAcBAQEAAAAAAAAAAAAAAgMEBQYHCAEACf/EAFQQAAEDAwEFAwgFCAYGCQQDAAECAwQABREGBxIhMUETUWEIFCIycYGRoRUjQrHBM1JicoKSotEWJENTssIlNGNz0tMXRFRWg5OV4fAmRqPDdIWz/8QAGgEAAwEBAQEAAAAAAAAAAAAAAgMEAQAFBv/EADMRAAICAQQABAQFBAIDAQAAAAABAhEDBBIhMRMiQVEFMmFxFJGhwfAjQoGx0eEGUmJT/9oADAMBAAIRAxEAPwDf1er1crjjvKuE1wmi3HUtIUtakpQkEqUo4AA65rjgZNM2pdVWTR9rdul/usO2W9v1n5byW057hnmfAZNZa23+W3aNLrk2TZ+hi83ZGW3Lo56UNhXI7mOLyh4EJ8VcqwrrHXOo9f3Zd21NeJd0nHO6uQvKWx3IQPRQPBIFU49NKXL4ETzqPC5N2a/8vXSdlU7F0hZ5l/fTkCVIPmsbPeMgrUP2U+2s6ap8s7axqRbgiXaHYo6+TVsiJCgP945vK+GKz5zoQTVccEI+hPLNN+pKr1tO1tqRSlXfV9+m55h6e6U/uggfKoy466+reccccV3rUVH50EChAU1JLoW22eFDArwBFC3c1xhyhAV0JxQgM1pjZxIowJrqU0MJokgGzgTQwmuhNCAokjGzgTQt3hQgMV0JJrQbAV6jAjFdCPCtMsLA48uFCCeIoe74UJCfSSPGuMsJUBQSMdKUOI9JXtovcrjkwrFeING7mK4U1xu4K3a4U0Zu4rmKxo2wkpBoJRR+KCU0NBCcigFOaUFNAKKGjUxOU1yjimgEVgdhZFAIOKNKaARXGgEOOMqCm1rQroUKKT8qk9k2m6200tKrRq6/Qt3kGZ7oT+6SR8qjJoJFY0n2am10aC0p5aW1bTi20zblCv0ZHAt3OKneI/3je6r45rRmgfL00he1tRtW2mbp+QrAMlo+dRs95KQFpH7J9tfO+vUqWCEvQZHNOPqfbHTuqbLq61tXOw3WHc7e56siI8lxHsJHI+B4075r4saN11qPZ9d03XTN5l2uaMby2F4S6O5aD6Kx4KBrdexDy27Rqlcaya/bj2W7rwhu5t8Ib6uQ388WVHxJT4jlUmTTSjzHlFEM6lw+DXteoDbqXEJWhQUhQBCgcgjvodTDz1er1erjgVBJrpNFOuIZbU44tKUJBKlKOAAOZJrjhHebzA0/a5d0ukxmHbobZefkPqCUNoHMk182PKN8qy67VX5Wn9NuP23RaSUKAyh64gfac6pb7m+vNWeQ55VflGvbVr45pzT8lSdF2130VIOPpF5J/Kq/QB9QftHiRjNlX4MFeaXZJly35Ync91eHGuiupFVEx5IoQFdAoYTXHHAmh7vdXQmhAVpzYEJoYHhQkp76MCfhXUA2BCO+hhOfZQgmhBNGkCBAoYTQ0powJokC5BYQevChBPHlRiUZo1LWa0ByCd00IIpSljJA691O0PS90nAFmA+Un7Sk7o+JxWqLYDmly2MQboW54VNo2zm5ugFxcdkeKio/IU4J2eRmBmXeG0d+EgfeaLw5Cnqca9Sug2e6jG2suIGPtD76sI6W0yz+VvRUeuHEfgDXm7LpFLiMXFxSsjH1p4n92t8Ng/iY+if5FeutYdXw5KP30WW6sdyy6QWtYNycSrJz9byP7tB/orph/wDI3spPi6g/eBXeGzvxEfZ/kVwUcOVBKasZezyO9xiXhtz2pB+40gk7OrozxaVHeHgopPzFZ4cl6GrU4/cgxRQS3UgmaYukIEvQH0pH2kp3h8RmmoskEjqOlC012OjJPpiIoxQSmlZbPdRZRWBqQlKaAU0pKaLUisoNSE5TQSmjimuFPfQtBWJlJIoBFKSmi1IoKCTE5TQSM0cRRZTXBphRHGg9aNIoBFYcAIro5V6vCuONKeTl5Vl12VyI2ntSuv3LRalBCc5W9bh+c31U33t9Oaccj9JrPeIN/tcS52yWzLt8xtLzEhlYUhxBGQQe6viLWl/JR8o53Zbem9M6ikqVoy4u4C1nP0a8o/lB3NqPrjp6w65kz4E/NHsow5q8sj6ZV6gNuJdQlaFBSVDIIOQR30OoSw4TWP8Ay3duC9NWRGz2ySSi6XhrtLk62rixEPAN5HJThBz+iD+cK1PqvUsHR+m7tf7m52dvtkZyU8rPHdSM4HieQ8SK+N+t9X3HX+rbxqa6rKp90kKfWM5DYPBKB4JSAkeAqnTY90tz9BOae1UvUj5FexXa9jjXoER0DNDArwGKEBWnHQKGBivJTQwMmuBbPAcaMSmupTRgT3VtANnAnFDAryU0aE4o0gW6OBNDCc0JLZJo9DNELcgpKCaOQznFSyx6En3FKXpA8zjHjvOD0yPBP4nFP4m6b0r6MJnz6anm4SFYP63IfsijUH2yaWdJ1HlkXtWirrcglaY/YMn+0f8ARz7BzPwqRJ0nYbKAq7XHtHR/ZJO78hlVNdy1ddblvJ7bzdk/YZ4cPE8zTHukkk8SeZ76LyrpC34k/mdfYmZ1XaLWNy02pORyWoBH8zTfJ1vdpOQhbTCf9mjJ+JzUeCKEE1u5mLFBeliiRdJ8v8vMkOA9C4cfCke7k5PE+NGEJQnKiAO8nApO5cIbR9KS17lZ+6hb9xiT/tQcB3UdGT/WGf10/fTWq+QEf22fYk11nUtvbfaWpxe6lQJwnx9tZuj7hPHN/wBrHKSjEl79dX30QU0kf1LbnH3VpcXuqUSMp6Z9tcTfYC/7fHtSazdH3NWOaXTFQTg5HA+HClse6z4n5CbIb8A4cfCm9Fwhu+rJaz3E4++lAAUMpII7wcitT9gWv/ZD9G1xdoxG+tp8f7RGD8RinH+ldnuoCLrak5PNaQF49/BVQ8ooJRRbmLeKD5qiXq0jYr0Cq0XLs3P7pR3vkcKHzqOXXRl1te8pcftmR/aMekB7RzHwpBggggkEcj3U+23WF0txSkvecMj7D3H4K5iu8r7OrJD5Xf3Ieto0UUYq0TL03qr0ZbXmM5XDtMhOT+tyPvpgvehJ9sCnWB53FAzvtj0gPFP4jNC4PtDI6hXUuGQlSKLUmlq2jRCkYoClMTEUAilCk0WU1jQadiZSaLIpQU0ApzQNBp0JlJ6ii1UpUnB5UUU0IaYTiuEUZjFBIxXGgK9XjXqw4+hfkS7cV6osa9n98kld2s7PaW51xXpPxBwLeTzU3kD9Uj801r4V8VtDawuOz/V1n1LallM61yEvoTnAcA4KQfBSSUn219kNKakg6w03ar/bHA5AucZuSyrPHdWnOD4jkfEGvP1OPbK10y3BPcqZlvy9doCrNoSz6QjO7si/yC/JCTx82ZIOD4KcKP3DXzzzWgPLN1WrUm3W7xQ5vxrFHZtzY6BQT2jn8ThHurP4qvBHbBE+WW6TOihAVwUIDNNFggKGBXEijEpya0Fs6lPGjUpryU9KNSmtSAbOBNGpTiupTRiU5plANnAmjUN0Y21Uz05opU1sTrkvzW3pG/6R3VLHfx9UePwooxcuhGTKoK5DFZdPzL2/2cVrKR67iuCEe0/hzqboiWPRSQp4+e3UDIGBlJ8BySPE8aTXXVrcdj6PsTYjxUDHbJTgn9UdPaeNREgrUVKJUpRySTkmmKo9dkrc8vzcL2Ha8aluF6KkuudnHJ4Mt8E+/qffTQE0YlFdcWhlBW4pKEDmpRwBWd8sNJJUgKUUaEdaT2kXTVNzbtWmLTLu1xc9Vthsq4dT4DxOBV96Q8jy/wB5Q3L11qFu2MHibfbsPO47is+gn3BVIyaiECrHpMmT6FASbtBiA78hJI5hHHH4UFqRc58WRMt1juEiHHQXHZKWFqabQOJUpSRgAd5Nb40lsH2b6J7Ndu0xHlzG+Uu5f1lzPeN/0R7kipdrC3OX3RmoLM2hKGpltksJbQMJyWlAcPbipnrJPpFkdDBfM7MGWPZYiZYhqDVEx4IcSlxqEwoJ3UHkVK444HOB7zRyIOhIOA1ZUPqHV5a1/erFJrdqh6dAsMBxZ7Ex2mHB04p3fvpIbM8hxSFpIUglJHiOFVxinyxXK4HtF509HwI+nbcjx83R+INGjVkNHBFphJHgwgf5aZUWRw/ZNHCyLx6po0kDSHX+lcNYwu1QlDuLKD/loly76fkcJGn7cvPP+ro/ACmxdnWB6ppK5bFjpW0dSHRyBoWdkOWVDBPVla0fccURfNlX0fYP6R6XnOOMtoU6/BfUFHcHNSVcM8Bkg8e49KaTAc3gADknApXJ1TJYsl8hNOK7JyO4yhOe8btC4xMkpf2sjL8m5W6MxKudjnxYshCXWpC2FpbcQoZCkqUACCOOQa7Hu0KXjs30gnkF+jmvpLp63Ks2lbLZXW0OMxLfHjqaWN5J3Wkggg8DxzUG1bsB2bazDi5mm2bfMXzlWs+bLz3kJ9E+9JqKOrfqh0tFB9cGHiiglurs1Z5IWo7GlyVoq/tXaMOIgzsMvewK9RR/dqjbkq46aublr1JapVquDXrtvNlJ8Dg9PEZFVQzwmSZNNkh1yDUjpTvZtTXCylKW3O1jj+xc4p9x5j3U2IWh5AW2pK0HkpJyDXFIpy45RM0pcSJq5FsWtQVMnzK6kZIwMqPiOSvaONQi86emWV/s5TWEn1HU8UL9h/DnXAChQUkkKByCDgg1L7Tq5t9gwL62JEVfo9spOSP1h19o40TqXfYC34vl5XsVwtvFEqTU91JotUNozraoybeob3oneUgd/D1k+PxqFuNYpTi12U48qmriIVJotSaVKTiilJoR6kJlJzwNEqTilShRak0DQxMSlOaAR0pQobpotYzQhphBGK4RijCKARisCA9a+iPkF69VetAXfSUl3ef0/J7WOFHj5u/lQA8A4F/vCvnditEeRVqpWndudugqc3Y19ivwFg8ioJ7Vv+JvH7VJ1Ed0GMwupop7aPeV6k2hasu61bxnXSS9nwLqsfLFRoCjHHC8644r1lqKz7zmuCnJUqFt2cCaGkV4ChgVplnQKOQnAoKE9aOSmtQDZ1KaNSmvITR6EZpiVC5OjyE5pS00SQACSeAA5mutNFSgEpJUTgADiasezWaJpKELrdgFTT+RY5lB7h+l3npRxjZLlzKC+oTZdLxbHFTdb7upKeLcdQzg9Mjqrw6daar/AKllX1zdOWoaTlDIPPxV3n7qSXe8yb1KL8hWAOCGx6qB3D+dIkpzRt8UhEYO98+/9HkpoYTihBPdSJbky53Fmz2ZlUi5Pq3QEfZ7+PTHMk8BQtqKtjYxc3tiBm3NEVaY7SFPzFkJS0gZOTyHD7udSuz7KpUsN3DV0hcds+ki3tKwvH6R5I9g4+IqY2DSVn2XwfPpjiJl/cT6UgjIbJ5pbB5frcz4DhUVveqZd8dUlSihknggHn7TSLc++i7HCOPrv3Ly8m6NAt+0bVDdpjMx4oskVKEtDhjt1ZOepJA4nurTyWVLOVEk+NZY8l8FraK8wr/runN5PiWpQB/xVsePbc8V8B3DnUGfibL8XMUNDcQnpSxiJ2bjalI9EKGc9R1p7bitt+qkZ76G42FJIPWp7G0fKW+2pzTmqNQWdQKXLVc5MZI7gl07vyxV9f0KfvUaFe4UVx6Lc2ESPqkb26opG8CB45qMeU5phVk243jskbqL8xHuTfcVKT2bn8TZJ9tVLqrazqN5MKwWO6TY9oiIDEaPGeU12gTzcWUkE5OTgnAFerDJ5FIhyY25NGiE7P56E5NtkJHetsp++k7ukXm+CmUJPcp1A/Gsnup1RPUVPSluE8+0eW4fmTQBp2/K45R/5RP+Wi8Z+wv8P/8ARqR7TLnEBpKv1VpP3Gm9/SkgAkxHsd4QT91ZqNgvqDnKPe0R/loSE6lhHLb+5j8xxSP5Vvj/AEO8D2kXvdbQLXBlTXG1JEdtS/SGOOOHzqu9H2d3UmsNNWRAKlXO5xo6h3pLgKv4QaZ7Lre7SEyrRdZchcd0dm4284V7meS0kkngce6ru8k/TKr3tpgyHEAt2CJInr7g5jsm/wCJwn3UM8qcHJDMeNqVM3LLYDr7q0jCVKJA8OlIXIuOlSNccYxikrsbhwryrLCOKYUg5SSD4VmLyjI9vm7R9Oou8ZmRGNjkJWl0cB/WBgg9DkniO+tZOx6x15UDvabRuxSf9S0+3nwLslX4JqjT85EKzLyMp68bMJMTtJ+kpC5DWN5cB1WV4/RPJfsPHxNReDdG5a1MOoLEtBIU0sYORzAz9x41JLJqqVZ3EpCipkH1SeXsqV3zTFp2mwjNiONxL+gejIHAOkckuAf4uY8RXp7a5h+R5mRf/p+f/JXyk0AppKw/LgT3rReGVR7iwrcIX9ru9ueYI4GnApxzFEmpK0TyTg6Y5WDUkmxO7oy7EUcrZJ5eKe4/fTlqDTkO7w1XixlJTgqeYHo46kgdD3j4VF1JpNPmyIVnuQZdUhL7JbcSOSgaJypUxax3NSi6Y09uw8spbeQpfcDxoKk4rRu3fSNnsWyjZ61AtMSPcEswB2rDKUurW42sr3lAZUVEDnnjWfH2ilSgQQQSCDwwamxT3qz0MsFjdWIFJokpzSpaaJUmjoyLE6k54GiSMZpUpNFLTkUDQxMTKFAIzRxFFkUIxMKIxUv2UXo6d2n6NuoOBEu8Vaj+iXEpV8iaiRFDjPKjSWX0+s04lwe0EH8KFq1QSdOwFDFcAoQHKiBOpGaMSM0ECjkJrkC2DSKOQKAlOTR6E8aNIW3QNCeFKW0fCgtIzU50Xp5p4LvFw3UwI2VJC+S1DqfAfM0yMbZNlyKEdzF+nLNH07b/AKcuycO4ywyfWGeXD84/IVG7vdZF5mKkSDjohsckJ7h/840p1Ffnb9OLh3kxm8hps9B3nxNNaU5pjfoiaEXe+Xb/AEPJTRqU15KONBmSUQIrj6xndHBP5x6Cu65YTbbpBT/ns6fDstnjuSrxcHEssMsjKypRwAPE/LielWujQ3/QLquZbbhKRLuD1gizH3EAbqXnHV7zbZ5lI3QM9cZq0PJM2T/QlqXtFv7IVd7qgi3IcHGPGPAugdFOch3I/WqMeVyypG0XTU4AhM6wbh9rUhY+5QrzvH8XNt9D2IaZYcP1ZTF5vci9zVPPKJyfRTngkUvs1jVIKXHQQDyHfSSxW3zl4KUOAqybZAShI4VYkIbon2xhCbPtQ2evBIS3NjXS1nxVuJeSPka2YE8KxLBuCbJJ0Vd87qbRqqGpw9zb6VMq93EVtwIIJSASUnHAZrzNUvPZbpncDgFdxXiCnmCPdXRxqYpKG8pbYbctq1rtl002tlGprQl1lLTqwgSo7nrICzwCgRlOeHFQyM1juy7A9f6busuRddA6ifdzuI82h9uhKR4pJB91fUFIGaOTw5cKbDNKCoXLGpHzhRpbUcfgvRGq0Y6fQz34Ch/QF/8A+52qv/R3/wDhr6RJUT1PxoYJ7zR/jJewv8LH3PmsrT2oFctHaqP/APTv/wDDRLmjdTyQQnQ+q156fQ734ivpcpXifjRS1q/OPxrfxkvY78LH3PllO2Ba/vl2iyLVoHUDK87i/OYfYIUk+KyAPfWyvJu2Iztk1juk7UC2FalvRbDzbKgtMVhsHcb3hwUoklSiOHIccZq/Fknmc0nWBS55pTVBxxqPIjUmilIzmlK0gUX2ajySo58KWMaELrQI5ViPblu3TaZrx0+kiL9HW1J7ilouqHxVW5VtKKghSSkqIHEYrAmo7gL1J1Ld+Yu+pJ7yD3ttEMo/wmqtGrnZLqHUSnrlb1RySASnvrtjvsiyzEPtKPA+knoRUonRQtJyKh8+GWXDjl0r0uiZVJUyz/6Fo26amYgwJaItxYsEiYw4oDdU828gJbcPMJO8RnoSDyqsojkyNLl2i7MORrvAWpl9l0YUFJODnxHz4Grv8kiKp3XWqJqslMKxhseBckI/BBqReVNsx+krejaDY2d252xIFxQgfl2BwDpHUo5HvSf0anWXblZk8CeNQ/IzupNNl8Tm2OpHHfUlGO/JpxhyUTojUhHJY4j809RRM5nzhy3sDm/NYb+KxVU35GyDDfiKL9y6vKLt9205E0k3N1HLu7Db0PEeRGZaDZS2ogJKACABkYOeeelQTUtiYv0D6etScrUCp9kDie84/OHXv51ZvlZr/r+n2uiZbQ+DH/vVOafv7tim7/FUVzAdbHd3jxFI0dOHJR8QUt6lHtEPdbxSZaKn+stPNx9y6wAlUCThR3OSFHr7D8jwqDOowfCmyjToXjyKa3IRKHGi1J60pUmiVChaKExKtPWiymlKk4olQpbQxMIIoNGkUWRQhoHQkivYrqRyrTGwxIo1IoKRRyBRJC2waE0obRmi0JpYyjl+FGhUmPGm7G5e7i3FRlLfrOrH2E9ff0FSfV93bARZYGEQ4uErCeSlD7PsH30tbbGitMjkLrO596OH+UH4moQBk5PEnrT/AJVRDfiS3ei6PJGelHITxriUgUchNCkFJ0dQinzZnoU7WNqNr02sKNnh5l3JSejKMbyc96iUoH6x7qZZDqYcR59XJtJV7T0+dan8j/Rw0/s+uGq5SP8ASGonyULI4+btEpT7lLK1e4VNrMjhCl2yv4di3z3vpF/zS2OzisIS2wykJS2gYSkAYCQOgA4Vm/yu7WTD2eXXHBuRMty1frpS4kfFKq0dEbLrm8riSc1VPlZWxErY8VN/WXOBcGLjFjJ4uOpbyl3A7ghZPurzcL2SR7E/MmZm05CUR6Cc44k9AO8npTnN17prT4KXpi7hJTw83t4CgD3KdPoj3b1UNdtdyLg0I6XVFhfFMZkkJ/a7z7aNtmib3fQlyUsQYaun2iPZXozzxXRFHBfMia6221yrxZpNphRYNrhurbdOCXnyttQUglZ5YIHICp675XmoNQRGENMaiuc9Tae2aju9m0HMeljcBJGfAVB7PoewWQBQgtzJA/tZf1nHwT6o+FSNU91DfZtultocm2sISPcMCpJ5dzuiiMVFUhRC8ofWGmrrFuN30zc7Xb1OBJloecUtGepChhX6pxmt+bNdewdoGnY8+M8yqR2aVOBo5StJ5OI/RPyPCvnsiY2W3o8lsSIkhJbeZWcpcSent7jQ9k+0qfsP1pFtbkwnTc1wuW+U6fQbKj6Tbn6J5K7jhXU0t+dchRdPg+mrj7bDa3HVpQ2gbylKOAAOpNGsPofaQ62tK21gKSpJyFA8iDUCY1Jp/XtpZbcuPmJ30reiuOJQrh9nJ5juIqWxrja2GW2WJcNDTaQlCUvJwAOQ50lqhqlY8BVC36bU3KIrlLjn/wAVP86NEyOeUlj/AM1P86GgrFhXRSlUR52x/wBoY/8ANT/OgKmRxzkxx7Xk/wA66jmwT77bDa3XVpQ2gbylKOAkd5NFIeQ8hK21JWhYylSTkEd4oiTKtz7DjMiVDUy4kpWlT6MEH31EJOpLFoSzONIuSbg4lSlMxm3AtXHknI4BPeT40SVguVdhm0vXkHZ/p2RcJL7KJHZqW32p9FtI5uK/RHQdTgVgO5+Unqi9XOTPtun7hcIO+QmU9IcS4vxASMJ9gzikW2PalM2yarlQUzT/AEcguBc2S0fRfUn1W0fojknvOVd1QWdcO3KENJ7CMyncZZQcJbSOQ/8AeqIRpcCZSt8lpM+V9fbTb5LZbv8Ab7iG1dgh5/tWt/HDO+AQM+FVzpjau5CscOzzosO4xo2+pC8ll9KlqKlHeHPJJ5imlU58oKFOqWg/Zc9IfA00TbVBmZKoyGnD9tn0flypsZuDsBpSVMs9nVFluvosyFxnDyamAJ4+Cx6J9+KSXSIcEkY61UbkSdbslpztmB9lXHFOdt1i5EaLRcIaTzZcOR+yelURzxl2KeGvlNi+SLbSLVr+5bvByVEgJV37iFuKHxWmtCW9liS+5AloQtiUhTZSsZScjGCO4jgfbVbeSnZkRNjaFLO5cps9+4S46hhxkOYS1vDuKEA58ase5MlpYcRwIOaic7yNjpQuFGB9eaLXsr2lXfS5Cvo55QkQFL6tKyUj2jCkHxRTZEZ7fVGlmP7y6McPYoGtH+VrpdV/0dbtYR2x9I2N5IdUkcSw4QCT+q4En9o1nnTjiZesdGPp9Vcrtsd2E5+8VdGd4mjznD+tGfv/ALLV8qWQJF8sYB4efEfusI/nVKLGKtPygpRl3fTSzzclPL//ABNVWCxW6VeQ7WO5ok2kLu2pLlkngLhyQUt73Qn7Pv6dxqKaisjlluLsVeSj1m1n7aDyPt6GvHIwQcEdR0qbPoGtdNFWAbrB+KuH+YD4iqq3KiC/Cnu9H3/yVWtHOiFppc6jBpK4KS0XxYlUM0SpNKFDjRahQtDbExFAIo5YxRZFLDTOijEjhQBRqRxrUYwxI5UckYoCedGpHGjSAkHtJyamug7KJ9z86eA81h4cUVciroPdjPuqIsIyeVWVcE/0X0ixb0+jNnZLpHMA+t8sJ+NNgvVkWok62Ltkf1Fdzerq7IBPYJ9Bofojr7+dNqE0ACjkDFb2wUlFUgaEZNKm0UW2nlS6PLhW5aX5xy0jiloes6rokeHeegokJk23wItUQXU2y329hJVcLo+hCU49VOQEj2lRSfdX0OtFoj6a07Z7DEASxbozcVIHchIBPvOT76xZpPT1ymau0Bqi6oaFsuN+aYjt72Sd1YJOO4EAceeO6tuOkrmY57oxXn65Pej1/h0l4XD5vkXqmR7RbZNwlnEeMjfUBzUeiR4k8KxD5Q22u5JuLtrhv4vc5OXXUH/UmT6qEdyiOvQceZFal2wXxqyaZioeXusJQ7Pkf7tsHA/xV8ypdykX+5TrzMO9LuDynlE9ATy9g5ewVHBUr9y+XLomuxvZtM1zqtES3tJWIjfnMh1z1UgEAZ9qjy64rS132Qs2e3OuyLopyQhOTupwnNc8kqxJsuz67X5xGH7xLLaFHn2TI3R7itS/hTtta1KIVrdSleFukgcaFvmkGlStlDSngy8tAVkJOM0iXL8aQLkqdUSTxNeShblNjBsRKaQoVKOedJprcS7wHbfcEFyK4d4FPrNK6KT4/fQlRV45UndbUjmKPw5IBZYvoVWnVu0DSsVEG2Xe33W3NDdZRNSCtCeg9IhQ9mTS/wD6Wdo452iyL9iR/wAyou6vvpOpyuSNsmA2ubReun7Qr2A/8yhf9L20L/u1az+9/wAyoQV8a52lad/gnB2v7Qv+7VqH73/MoP8A0vbRDy0/aB7c/wDMqE7+aDv13+Tibna9tH6Wixo9qc//ALKab3rTXmqIjkK63iDbLc6N15uCkBTieo9HJI8MgVHCquAlR4V1WbdBpLESI3BhILcRo5GfWcV1Urx+6kxUTSpERbnIUaba5jO6aNY5PoU8sV2xsUqvMOBLyN71ScGlL0NaM5FN7iFIPGhlBrsOMk+iYx7HGnt7q07qj9pPAioJqzTDlinJQ4QW3R2jLqeGcHiPaDViablB5hpZ544+2lO0S2ifpUykjLsFxLmf0T6KvvB91IfY5E88nfbXcXbi1b5j2b3CTlK1nhOY+0lXeoDn3jjzBraElyPc4DE6Id6LKQHEZ5jvSfEHIr5L226yNO3WDeoZ3ZMB5Lo/SAPEewjI99fTbZNe2r5pZ9tpW8xutzo5z/ZuAZHxwffXS5V+xqVOvcVXiyMan03ebDJALVwjORTnpvpISfcrB91fP7QqpkTVNrQ5Blyn7W4+lceM3vuFWCnAHgrNfRRr6q4FPLe5e2scXK0T7LqfWmrrdHZctMO/PRpLO9hSculSSPAk4yOR5jFV4IvJaRBmyQxPzuuf16GHarqRN8vmnm3Lbcbc9GU6XGp7PZE7wQBjv9X7qjK01M9qOqLfrLSsmfDc3y1LiAIc/KMKO8FDHT2jgaiDqcEiqNN00TaziUWJFCnLT13NmujTxJ7BfoOj9E9fdzpApNFKp64ZM0pKmOuubMLfc/OWQPNpmVpxyCvtD8ffUNcTxqzoSf6TaSegq9KZB4t55nA9H4jKarh5GKzIvVB6eTra+0N6xRShzpQ4KJVSmWR5CFjIooij1UUoUsNM6E0alPCgpFGAdKJIwMQOFHtp48qKQONKmU5okLkyUaJtX0lfI6VJy0x9csHrjkPecUs1ZcvpO+PqSrLLP1SPYOZ95zTrpYCyaVuN1Iw69lLefDgP4ifhUPTx65NO6ikQ3uyOXtwGIFHoGTRSBShtNYjZOgq4T0WuGqQsBR9VKfzjUn0tpJm3wXL/AKmw7c32lLhw1Dg36JIUpPf1xyHXJqLMwRe9Z2G1qG8ylRkOp6FKQVnPuQfjU2aTLnsXK4y1lbvmzi/BIxwAHQDNJleTJtvhFunjHFi3tcssZ9hy26d2LtnOGrrHc961BR++tSNelMfPcsiqF2iW3zDTuy13GA1cIP8AhQav2K3/AFt0d7pHzofidOSaI/8Ax+blhd+7f6sz55X17MDSl9aQvCixGtyP2yFK+RVWHlI83Q22fsNpz8Mn761X5Zs0uR244P8ArV7Ix3hDagPvFZauA/r7yOm+U/hXn9I9/wBTdGzlaNP7KtKwQQCmAhxQ/SXlZ+aqpPavqQXG7CM2vKW+eKZ5V61bpqzMsKmjzEICEJyFFAxwFQJ2e6/IU664VuKOST1oIrmwpPgn+i9G3PWU5Ua2Ry6ptO+4s+q2nvUavay7A7fGQFXGVJlujILbLK2kA+3dJPyqgtCbQbhouU8/A7Bfbo7NxuQ2FoWOnDpjwp4vW06/X9ZVInKQgnPZR0hpsfspx869fBsUT5zWw1M8lRdRNDjZDpPd3VW10OD/AGz2efsqCbRdjlptFguF3gvyYoiNlzspCVKSsZwAFFIwTnh7KpBd4fJ3ipW935pNcdSTpMYRnZT62Ad4NrcJSD34Jpspxomw6TOpJqYxTlBKyBTep3xrsp/eJNIS5Xmy7Po4dCrtPGvdoO+knaV7tKEIV7/jXCvHWk3aVwuVxwo36VRAFLAPfTXv8aVR3SlQooumDNcGptnWxSz3PTdvvNwekSvPGu1DbCVpQ2O4qCTkjrU2c2PaNKC2i3OFfEcJD5UD8PwrJMK/TWY3myJT6WM57NLhCc9+M4pQ3dpCFBQUoHvBr045I0fOZdHnlJtzNEXzyc4EltbltmyYy+OGpLC3En9oJBHzrO+vNDXLRlyVCucYsukb6COKXE5I3knqMg/CpVZdqt/sBSWZynGx/YyUh1B9ys/LFRvaJtAn66nty56Y7Zab7JtuO0G0ITknl35PM0GZwcR2ihqceRKTuIyaYkbnaNk+qrPxqfFCbjZ5sNXEPsLR7yk4+eKqyzyezlq48xU+tdwCSkk8K8mfZ9HDopZpsupcbI4qQfiBn8K3X5Il5Nx0fZG1KJUI0mArPe2SU/IJrErLITflsj1RIWj3ZIrVPkXTCmB5uT/q16KMdwW2kfzrO0b6moZA3Z8ZXesD4msuw2l3DRW1cDJ3rrIdHtSve/CtUzG8zIw/2yR/EKzxs+t3nuhNormMh2dOz+6TXqfCmrd+x89/5DLZii//AKj/ALKL1do6NdLe5erGAiY0hLkyEngHMAHeSO/rjkenHmywp7d1hoktjG9wUnOd09RUquqZVr8ynRFFKjHbX4KykZBHUcKhrUL6F1TfbWButbwfaT3JUAofJY+FFJqOSl6lEoOeG36ChYopQpSscTRJFMZNBjppS4/Rt7ZKlYaf+qX3DPI+44pDrK1fRt7kISnDT31yPAHmPcc0jXwOQcHv7qlmqk/TOmbddgMutYS57+B/iHzru40dezIpe/BWjieNJ1ClzycKpGsYNJL4sIUOFFkUcRzotWMUtjDooxI40FIoxAojAxA40tYSVEAcSeQpIgVItKwxMvsBkjKe1ClexPE/dRRVuhOSVJtku1aRbLLabSg8UpClgfojH+ImoggU+a1ledageSD6LCUtj24yfmaZECmy7JMaqCDUDOKVNDjSdscacrdH84lsNdFqAPs6/KtQE3Q6bMLaJu1K7hwHMKxSF/qqU2lP/wCw1bV5ssO26Cu4ZaAX5tgrPFR4jrVZ7JJqf6cbR5xxvJtDm57N9v8AAVJZWo37lYruy46opMRWE9OBT0qXFbyv7nqS4wxv2Lu23xDF0NoR3GA1coX+Afyq4YycT3B/tz/iqs9vqArZPpp/+6mQV5/8M1Zsc/15Z73c/OlauW7HF/cm+DY1iTijFHldrLl50410cu0pR+KB+NZxlq/0q6T/AH5/xVo3ytUEai0mccPpOV/jbrN9z+quckn7Lyj/ABVM+j112T7UWrxdIaY4BHHjmoq25vGm0yA6d5CgR4UriEqUKGCthTdIfYLanFADNW7s/wBkl31i0JTSBHtwUUmU6MgkcwlI4q5+zxqL7MtJq1VqGBbRvBL6/rFAH0UAZUeAPQH34rbUa3R7ew1GjMJbjMJDbTYQnCUjAA/JV62HGoq2fM/EtbKL2QKaf8m6OI6i3epHagfbhDdz7l5ql9ebNbvo2SETmPqHCQzIRxQ5ju7j4HjW1ylOOLYPEj1U/wDKpr1HpiFqWzS7XKaAbkIwlW6AULz6KhhrPA/jTWk+JHmYtbkhK7tHztmsltRGOVNi1VMtV2p223CTGeRuPMLU2tJGMKBwahj4wTUGeGyR9ZpsqyQTOb/jXt+iM1zeFIKBR2njXO0486I3q5vVxoqSrJ505QmC6QBTUxxIqb6Rs711uMWIwgrfkOJbQAM5JOBTsGPdIn1GXw4tslWg9md31lIKIEf6hvHayF8G2/b3nwHGrnR5NcZMf072+XsfYhDcz+/nFXBYNNwdOWWJa4jI7KOjdKikErXw3lElriSeOacVtp4/V458kJ4//ir0VS4R8pm1mScrTpGOtoOyS76OT5w4gP25StxMpsYAV3KSeKT8vGqinsqQog54V9GJloiXOG/Elx0OxX0FDiClPpJPMfkvnWGNqGml6S1FcbWQVCM4UoWoH0kHilXEDmCKXlxqStHofDtbKT2T7K7afTGdC1KwOVOLF+UpQAO6gdKi01Su1JUSTRTcvd615E+HR9NB2h4ir7XUSF/nSQfiqtK+R0vs7jqBro1eI5+O8PwrMtkPa3eGeqn0feK0z5H6f9N6rPT6Vjf4nK5fKZ6mwpQ/0iz4Pg/xVTGxmH5zsp1u9jguXOOf/C/96uaUoefIPc4T95qsdhTYGwrU7x/tHZ6//wAQqvSS2Qb+qPF+N4vFiosruHpuFeNB2YvtguGInDg4KHCqV2k236O2pQG0D/W7OwvP5xS2Un//ADqwW9USbTZLS006ezENrKDxHLuqIbWJiF7QdAzgAC5aWisDu33Mj4Gm5bWVX7lUOcMvsRZwUmXTlPj+bSXmvzFED2dPlTesVU0eZBiddS7SmLpY7ralnOUlSB3bw/4gPjUSWOdPmipXm1/aQT6L6FN+/mPmKyPYWVXBtehDH0kZzwI4EUhdGDUl1PEEK9z2QMJDpUn2HiPvqPOilNUyzHLckxKoUWoZo5Q4UUqgZQgYoaaAOVGJ6VxjD2xxFTvZ1GDt5cdPJlk/EkD+dQZocasXQQ83t15lH7CAM+xKj/KmY/mI9S/6bojdwf8AOrhKfJz2jqlfOi0USnJx30oQM1oPXAe2KerX9UmU/wD3TKse1Xoj76aGxyp4Y+rtUhX946hHuAJ/lTETzCdm7/Yan14gcC7algfFBpfAm79vnJz68ZY+VMOknPNtoVzZ/wC22x5IHedwH/KaT2i7pcbW0QQpbak+HEVHje3I/uew1uxJ/Q2jtxlh7yfrPJHEhMB3Ptb/APenq33raEFJcGkrHM3glWI98DauQPJaBUG15M+lfJbtzgOVJgQlfuqCTVqaclBUC3uA5LsRhefa0k1mpjtx1Xqzz/hGTe5c9Nr/AEZF8qhV+cmaalXmws2pKLo9uhE5EklStwlJ3QMYxzrO2oE7t1nDueV99a88tuMVaYt0xI/1e8IUT3BbKvxArJGpR/pSUr85QX8QDUV3E9zqSI2FKQ5lKiD3in21y1laQsBXyNMCj6Zp1tqgHE0WH5gc17TWPkzNNO3y4SVYSpiH6JUQOKlgHGVJ6ZrUHaNqPFxJ4n7Q7/8Ae1l/yYZQFzu7KSe0chpUkJzk4cGeST31qFBc48HMZPRz/l17LXVHxGrd5pWDBQT646/aH/Nop1Sd1WHBkjnvJ7/97SjLp4/WYHg53/7ugFTgySHOXc53/wC7oE2IaRi/bxAbia6vJbxuurS7wxzUgE8ieuepqjZhws1enlFTCraBdgFfkw02Qe8Np7wD17qz9NlK3zy+FI1Z9R8LvwkcKq8FUi84VnkK75we4VCetQr3sda9vUjMlXh8K526++uNoeInFYq+dgENuVrq1lzdw0HHRvY5pbURzI6461nmG6rfGVGtB+TpI3NfW1IJy428gYz1bV3Anp3VdpPU8j4o34TNkIcR6Se0BIzyUn/m0NSm+J7QYyftJ/5tCUXBvD6zOCfVc8P9nQldpg5DvM/Zc/5dUNs+YSQQp1AB+sHXjvJ/5tZT8p6G2nU0SSjBMiGCo8OJStQ6KV0x1rVqw6AR9Z144c/5dZa8qOYDfbYwVHeahEkEKBG84rvSO6jXTH6R/wBeNGVbgkBZpt+1TjcVZWabU8VgV4uX5j7fD8qJDppG9eYH++SfnWi/JVd1Aw9qOTZNPs3ZK7q1vb85MchSQohI3gc5zzrPelxi7RVHkglfwSTWuPImZLekJ81Q/wBYu7q8+CGU/iTQ3UTauT/wW1crrtCCXXFaVscTcQtX198CzjdJPBCDnhTZsYfTG8m28vq4BTFwX/AR+FS3UckIttzczjs4Uhee7DSqrnSsk2ryVJpJ3VLgSj+84U1bpY7sdfVHifF8myUV7tIz7epW5DhIz6kVofwimbaO922rdGN5yWrW2D4cV0jvV3SVpbGVKShKfDgAK9q5XnO0WE1z8ztzST4HcJ/zCiyvdlX3LYrbhk/oON0HamO//fMpJ9o9E/dTQsU8vp37XGV1bcWj44I/GmlwcTVjPIg+BIqh258xLnEfB/JupV7s8aCscTSdfDJHMUBR2qH/AGiRg1ekOgcHmUn4Ej+VQZ0YqxtfjziHZ5Y+2ggn2hJ/nVdujnQ5PmC0r/poSK60UeNGqHGiyKWy1AuQoxA40EA91DSk9Aa4yTFTXMVYenfqdFXl0c1FQ/hA/Gq+ZaWojCFfCrCtLa06CnpCFb6lq4Y4800zH2Ral+VfdEQSMmlDYryIj+fyDv7hpSiFIP8A1d39w1qMk0dRTwfRtEYfnvLV8ABTeiFJyP6u9+4adXor4t0JPYuZBcJG4eHEUwnk1aIwh8WzaBpqYrg2+rzdZ8FZT/nFMjCVw7m8yrgWnVIPuURTxrK2SlWtua204lcF1LoUUEY6Z+OKJuyEzLiq6RwPN5pD4x9kqAJB9hJHuqOUWsjZ6+mmpYUvbg01FnG4eTOpjez2UFSPeh/+VWroW5CVpbTTwOe0tkY/BsD8KorZ8+q5bF9QwAcmOJSMe1AWPxqytlE4vbP9JOE8oIbP7K1p/CqviEF4UWvU8f4L5M+aD9JP9Ru8ra1G57JLrISnJjmJKz3brgQT8FViG9/XebPDk7GaV793B+6vo7tOs39K9leoLehO86/b5LKR+kE76PmK+bcd7z61wD1QhTZ9xyPka8aLtM+na5TO6Y0u/qm/wrTHcaafmOBtC3jhCTgnifdXJ1tdslzkwnintYzqml7pyMpJBx4cKkGhXfo/V1ikFW6G5jWT3DeH86ctr1mcteub2lTa0hx8vo3gQSlYCgfZxNVY8a8PeuyHJnl+I8J9NfuSzYlqxnT2rLdIkLAirJZeyARuLGM4PDgcH3Vt1K44B/1br1a4/OvmRarkuI6DmtP7MPKD+joEe138yH4zI3WpTbyy42nhhJSCN4DoeftxV2LIpxS9TwviWjkpeJFGnQ6xn/q5Hta/nSe5TYECC/Nkrjojx0FxxWWuCQcnrUIc25aKbjdoL84s4z2aWpG/8z+NUNtY27ydUx3LZb+1i2jOVJU6pS5BByN4EkADnujPHjTarl8Hm4tNkyy20VdtA1Gu/wB6nz3AErlOqdKQMBOTwGPAYqtpK8qNOVynl9ajnnTQs7x515uoyb5cH2Gkw+FBIBmu71BxXMEVLZYC3q7mg4Ne3fbXWcKY7mFirP2d6kVp6+W+4IAUqM6lzdIzvDqPeMiqqQd009WycWFpOeVVafJslyRavCskGj6Y22XBuENmZHXHWw+32rSstcUnBHXupUpyOM8I/M8ctfzrJmyvbxI0xFRarkXpNp49nuPKC42ee6AQCPD4VeQ246Kcjdp9POpPE7im5O97MZ/GvR75R8jl0+TE9tE+K45SonzYDBJJUzw9vpVhjbTq1vU2r7lLYUnzRKuxY3QAOzRwB4cOPE++rF2o+UG5doUi02FUiPDeBQ9IceX2jyeqQkk7oPXqfCs0XKcqS4o550rNkUItHp/DNHLf4k0cttrdvl0iwWSkOynUsoKjgAqIAye7jQtSaae0xf5lqkONOvQ3OzWtkkoUcA8CfbUz2PWN66a6siENqWG3w8oJGSEpGSfkPjTPrh4T9X3yQkgpXLdwRyI3iB8hUM8a8Pc+z24Z29R4S6S/cbrKQwiY+eHZRXVD2lOB99bc8lK1G1bG7VIUnCpIlSuX57pQPkkVhyU75lZpx+06lLY95yfur6R6Aso0pss09bFDdcjwIzCh+lub6/4jU0uki2PbY167uHmuldSu5x2dskfNBH41Xl3m+Y+TQxG3sF2I0jH672aedrc0s6A1S4D60QND9pxA/GoJtJfVbtkunbcSQX/Nk48EtlR+eK9r4fjTwyk/Q+Z+NNy1GGHvL/Rnh7elXRlocS46lA96gKdUvi6a91LNScttL7BB8AQkfJFJoTYhThc3uDEMl/j9opGQPiAPfRui7ZLbtK5bjLqnJrhdKggneHLPxzUyV5T1tRNRwNe/BJvWtD4/MeQr4gimZynxmO+bfNQWXQolsgbhyeJprchyP7h79w1WzyIvsb1UQsUtVEkZ/IO/uGiVxHz/AGDv7hpbKYtEi1L9do+zOn7JQP4SPwqvXhgmrEu7TitD29G4rfStHo4OR63Sq+fZcBOW1/umsydhaZ+V/diE0UrgaOUlQ5pI91FEE9KUWxOgnhRqFHPM0TyoxPOuOl0L2HFg8FK+NWDa1rVoOcoLVvpWrjnjzTVdsnjVg6dPbaLvDXVJWf4QfwpuMh1K4T+qI0iU/wD3zv75pQiW+P7d3980hRzpQjlXI6SQvblyP7939807OSHjb4Su2czlwE7x48RTEinj1rSwfzH1j4pBpiJ5LlAVvLkMuMPLWtlxJQtClHCgeYqHR/ONMyzClIU7anVEsu4zu56H8R7xUrQeNKg22+hTbqErbVzSoZBoZY94WLO8LfFplqbAmGZ6dWWVK0rbkx0yGgk5yFJUhWP3k1KNjz5OzW2pJ4w5UmMfDC97/NVJaXut02dXpm+6f3XVNgpciujeDjZxvJ7yDgeIwDVobA723ftManjIAbdauipAYzktpdSCPdlJHurtS7xqD9DtFBx1OTPH5ZV+fRoDT0pMuNIjK9IAB0DvxwUPga+cOpdNr0XtD1Jpt5JSiDcHA14tKOUH3pUg1vvTNzEC4MOLHoJVhY70ngflWfvLV0Iqy6gsuuobe9FmIFvmqQOAWkEtLP6yMj2oFeI+JUfSLlGeJ7Koe+QPV41ZFouMfa3Y41invIb1RAb3LbJcVgSmxn6hZJACuWDjp7ahrYTd7ah8YUsDdXjv/wDfnUOdW/ZJxDa1oKDvIWkkEd2COoqjBm8N0+iTU6bxkpR4kumWHd9iurrPBkz5NnW3GjtqecWHWzupTzOArNQFE9UdWAo8K7J1ZdJLSm3blMWhYIUlT6yCDzBGeNMbj+8eNHkywvyA4MOWqzNP7IkP047jG+fjSJ+4LdJyrNNAdz1rvaUp55NUPjp4rlIVFZWaXwLW/PcS2w0t1xXJKElRPuFNTaxkVauxzXydn+pEXMsdu2tssuoSQle4SDlKiDg5SPbyo8MVOVMXqZyx43KCtkDkWZ1kZKTSNURYPq1tmdpHQ22BCrjbZrbNydAK1MuAOZ4/lGtweHEfGoFc/JtuKHMQ7jbH0HlvuKbUPcUn76tlor+U8jH8Zh1k4f1MxCIsn1TS1i0OPY3Ukk8uFaRtXk03B1xIl3W1soJGQ2tbiseA3R99Tu36V0HsZb+kLhPbkXVCSUKcXvO8uTbQQd08eZ+IrI6OvmOyfGYdY+X9DFs+2PQHFNvtLbcQcFC0lKh7QaQpcKFVZm2LXadoGqZF3EbzdBQhltClBS9xPIqUAMnj+HSqsWriajzJQlSPX00pZMac1THVm4Kbxx+dK/ppwJxvn41Hd/HWvdr40CzSQ16eL7Q8qnLkKwVVP7Vsa1fdIseaxaFqjyG0utrLqBvJUMg4Ks1VTbxSQc0/RtWXNhtLbdxmpSkAJCZCwAByxx4U3Hkg3eQRnw5aSwtL7r/tFwXq5xNk1hk6dtzqHdTzkblzmNnhGQR+QQQognmCcA8fZirojKpRSoj1jmmyOX7xLG+pS8neWpRyT76ljzabTblPKwFqGE57+/3ChzZvEdLo7S6bwE3J3J9sDpDTS9bbRdKaZbSVNzJ6FPgdGkneWf3Eqr6M6oliM2xHACQElwp7t7kPgKzL5E2g1XW9X7X81soiREG3QVLHDeICnlj9VASn2rNXnqS6G43F91PquK9EdyeQHwxU680ix+WJXm2JzGzianrNmxo48fTKj/hqPeUChm2ydLWdxSUNxo65Lu8cAAJCE/4TSzb9embDp7ScRaUuuuXMSSxnBcS0nj7srA99Vhqu4XTaLen77qPdbW6AluI0N0NtjO6nvAGfaeJNe3pW1icUfNa/Hv1OPPJ8Rv8AN8FcSXJGrZghxUKZtDSh2rxGCvHQfgPeamIdVHZbYZWtDLSQhCAo4SByFGFlqOhLbSEttoGEpSMAUmX1row2fc7LmeVrikhY1Ie+j5i+2c3gWwDvHhxNNTst/wDv3f3zS/1bQ+fz30J+CSaaHDWsGK7AKlP8frnf3zRK5Tx/tnf3zXl86IWcUDKYolt3WtGhbcrfVvqWnjk5Prdar591ZJ9NfxNT7Up7LRtmaPNRQf4SfxqvXTzrMnZ2mXlb+rEylHJyT8aJUqhr4mijSmXRR0HlRqaJHE0Yk1xzQsZPEVYegz5xbrzE6qQCB7UqFV00eVTrZ1IDd4eaJ4PMnh4pIP3ZpuPsj1K/psjrZPDPOlKeVenRzEuEpg/2bqk/OuINcD2rFKDwFPEX6y1Sk9W3EOfHKT+FMrfEU8Wg9oqQx/fsqA9o9IfdRoRMKTSllVJEnkaPQcGiixU0ODa+FD0DqEbOtpsaZIXuWS/DzaSo+qhRIwo/qrIPsUaTtHhRd4tKb/Y5sHh26AJDBPRaeY9hSSDQ5Y740FpsqxZLfT4ZqW4IXBmFQHoqOeHfUpNktW1jQtz0heklaXWCgEevuA5StGfttqwR4e+qK2E6/wD6cafXpu7OEahs6Aj6w+k+ynglfipPBKvcetWpGM7TU9p9BWy+0QpKscv/AGrycmPcrR9FDKova2Yfv2mL1sc1hN0tqBr02uLTwGG5TJPoOIJ6H5HKTypov0Jq5Mh5ghSk8Un7wa+i2vdB6S8o3Swtlzb80vcUKXHfZA7aMsjipvPrtn7SD8iAawXtA2Xas2MXXzLU8RxdrdXuRbxFSVx3x0BPRXelWFDxHGkJ3w+x7Xqiq3GCkkEUnU0RyqWTIIfb84a3HGj/AGjRyk+3uPtpochkdK2mjlJPoaMY512lqoxFFKYx0rgrCEq3aWR5JbUCDScs+NeCFA1qlQMopktteqZNvWhxh5xpxPJbaylQ9hHGrCtm3TVkBtKUahnlKeSXHd8D45qkhvChhxYqqGrlEgy6DFkfKLqum3TVk5ooXqGeEEYKW3Sj/Diq6ump5E9xbjry3HF8VKWokn2k86jRWs0A7xrp6uUjsWgxY/lQbIkKcJJNJCaGW1HrXQwfGpZSsvjFJBXKucTyFKkx/Cj0Rc9KE2xElonnSqNEW8tKEJJUaWNwielSCBHECP26koab6vOnA93U+wUSi30Y5JDlZrfHtEYOvqAHMnqo9wpXp3Sl6206zh6XsDeC4d598jLcRgH03FnuHzOEilugNlmr9tl1EbT0dxqztL3JV6lpKWGR1Ccc1foJyrvwONbv0XpDSfk46U+h7M0JV8kgLkPvAdtIWBwW7j1UjPotjl8Scbryrs5L+5hsq3WrZVoi16LsaC02wwEHPr7mclS/03FZUfbUYs7Cp0wOK4pScnPLNAUxcNSznpThceecJW4s8c95PhVY7fNon9B9PI0rZnCdRXpG4otn02GFcCrwUvilPhk9BT4Y9qtk08ynJxiVhrvUg2kbUpdxiq37FYgIsVQ9Ve6T6Q/WXvK9iRQnHSRSa0WlGnrBAgDd84UkvvqHVauAHsAAArriq9bFHZGj5/UZVlyWul0EvKpIs0c4rJpOo1rYERTJPZ2qKjq44tz4YSPxpnWedO93+rVHY/uWUg+0+kfvpmcNYxsAlZpM4TxAo9RoVvY87uURgD8o6lPzoCjpEk17/V4Nni/mIJI9iUj+dV26ck1OdoskO3ltoHgyyPiST/KoI6aHI/MFplWNCVZ40WqjF0Uo0tlsTooxNFA8qNRWGsUNmpHpWYId9gOk4SXAhXsVw/Go22eNK2FKSQU8FDiD3Gji6ZPONppkx1rFMbUDysYDyUue/GD8xTKg8qlusALnaLVdkD1k7qiOm8M/eDUPQabLskxO4KxU3S+BI81ksvD+zWFe7rTcg8qUNnjXIGaHOax5tMeaHqpUd39U8R8qAg8qUSj5xDiyRxUkdg57U8vl91JUGj9RD5QsQvFLIkjsJDbh4pSfSHeOR+VN7ZpQk0Qtob7xAuGm78xqTT7ymbtb3O0BQM9onHPHXKeBHUVqjZ3tase2DShSrci3yEj6+LnKmj3jqpsnkenI8eeeCoyYaHObkf0F+Kfsn8PhUVlWW4Wi7tag0xKXBvDCt/DZwF9/hx6pPA0jJjae6KKcOWOWKx5XTXT9jViJb1vmBTa1tuNqylSThST4GrKt+vbZqK1vWfV0BidCkp3HVuMpcS4nucbPBXtHGs4aH202fWwbtl+S3ZdTo+rw56DEhX6JPqqP5qvcTU8cbfiuFCgQRXmzxqR9BCbihj1/5F1nvZevey3UAtTisq8xeWp2Io9wVxW37FBQ9lZY1Bo3VOln7m1f9NPOM2ySqJIuVsT2sdLoAJSVpBRnBHdW27DeJUCcw4w+6y5vgZQognjSnYvr42TRLUV6E1IC5ctT694ocW4XlbxUriFE8OYpW2UeuRlxl2fPMO26UMsS0fquDdPx5fOgrgZGU4I70nIr6Pai2b7GdpClu3nTMOHOd4qkNsmO5nv7RnGfeKre6+Qrou57zultZXKEpXFLanGpSR/gX86xz90ao+zMRKhkdKTBkvSm4kZpyRLdVuoZYQVrUe4AcSfAVrOV5B+sGpKUI1rAVCJwpxyE8FgewEgn9qrw2abG9IbEIwFtQbhfnE4kXF8Dtl94BHBpP6KePeTWNp9G012fPw7NNcjnobUv/pb/APwUE7ONbf8AcjUv/pb/APwV9VU67kYAEaP+8v8AnRg13IH/AFZj95f86G5ewXB8pv8Ao41sf/sjUv8A6W//AMFe/wCjfW4/+x9S/wDpb/8AwV9WP6dyP+ysfvr/AJ0FWupBBHmsfB/SX/Out+x1xPkWWSzJcivtOR5Tat1bLyChaT3EHiD4GlCYZNfRPafsb0ptqYPnyDBvqE4YuDAHbI7gSeDqf0VcR0Iql4nkHawffKHNa29EPPouIhPFwj9UkAH9qitLsGm+jLiIQSMq4DvJwKF29uijL0pPDo2N4/Hl862ravIV0VaSh3VOsbjOUnipsONREH/Gv5irL01s92M7Nihyy6YhypzfqyFsGQ5nv7V/OPcK1T9kY4e7MFad0ZqvVcq1R7Bpt5lu6v8Am0W43NJaYW5gqwlagEZwCcDJ7q1PoDyNbFYlNXzahf03h5OFCEhamoiT3E8FuewBI9tTrbPr1d70m3HjQ2YxbuENcde8VutuB5O6Uq+yefIUgvl0kTZ77jzzjzm+r0lqJxxotspd8GXGPRPbrtBt9jtzVp0lCZgw46OzacQyltLae5tscE+3nVbJW9cp2VqU444rKlE5Kj3k0Swy9LdCEgnx7qgWutt1p0aHLRphLd61K59Xvt+mxHV4keuofmp4d56U3HjUWKyTclRae0/bFYNjmk0RI6US77MRlmMTguq/OV1S0D71ch1IyjY7VcL9fXtR6heW/ergsuKU5zbSRxOOno8APsgYpLAsU6fdntQamlrn3uQrfJdVvbh6eGRyAHBPSpchXm0Jbp/KP5bR+r9o/h8a9HFib880fP5ssccXixO77fuJpr4kSHHAMJJ9EdwHAfKm91VHLVgUlcVmntk8UFK7+tChx/OpbLP2VKG94AcT8qLUaUxj5vElyuSiOwb9qufy++hG9Ib7hJ85kvvdHFlQ9nT5U3rOaPcOTSZZ40DHQQUo0+aMiec6gZVjIYSpw+3GB8zTEupdpLFsst2uqhghJSjxwP5kV0VyFldQdepE9US/PL3PeBykulKfYngPuqOumlkhZJ48TzNIHFcaTLllcI0kgpRopRoazmiyeFA2UHgcUYk4ooHFDBrkzhQg4IpYyeIpADypU0rlRoXNFlaaV9NaTuFrPF6PlTY9vpJ+YI99Q9PA8vdTloq5/R17Y3lYaf8AqV9wzyPxxR+qbb9F3p9CRhp49q37DzHuOad3GyCtmRx9+RtQaUIPKkqaPQa5HTQ+WpQfD0JRH9YHoZ6ODin48R76Sp4HBGCOlEMuFBSpJIUk5BHQ06XAJd7OagAIkcVAfZWPWH4++iQiXDCUHFKEGkqFZo5CqJMW0OUJ8MOhShvIUN1ae9J50ZIYMZ0ozvIPFKvzknkaQIVxFOkVSZbQirICwcsqPQ/mnwP30SYqSrkYL3pqDf28SW914DCXkD0h4HvHgaO0/rfW+ztKI72NQ6fb4Bp4kraT+iripHsO8mnEhSFFKgQoHBB6V5x9MdsuOLShtPNSjgD30rJghPl8MpwazLi8q5XsWdpXbTo3UpZQZn0bPyMR5+GznuDnqq+IPhT1oWKBc9R2YOoSWbiuSyVKASpp8BaSDyxneHtFZd1FP0tcXCnsFzJqzgGEnCifbyV8DTjpDT+0exvKuWnbddoLG5jflhKEKbHHBDmAR7BULxqLq7PbhleSF04v6my5FluFuTvuNq3eiuY+IpMJbqOaTnvrNcTyndT2F1dv1DZ23HG/RcSytUdft3TvJPuwKlVo8pjSc8hMzz6Avr20ftEj9pBP3Uqe2+BuNZK8/P2L0bvslCdwPvBH5vaHHwoabtnmcVW8Pa5oy5hPYajtRUeSXHuyV8F4p6Y1Bb5oBjTIbwPLspCVfcaCkxnJMk3Ud/zoX0qO8VF0vlXJtRHhxofan+7c+FZSOtkm+lB30FV1HfUb7Y/3bnwoJf3RxbUB4121HWyQLux76C5f5K07hkPFP5vaEj76jD99t8MZkyobKRz7WQlH3mmKfta0dawe31FakqH2Wnu1V8EZruDuSdecvOngkjxNK49juE9O+hCtzqo8B8TVDXbymNKwVFMNM+escuyY7NJ/aWR91RiT5TGq9Ruot+n7Q22tYwgOrVIWB349FI9/Cm49t8isqyV5OPuXPrVkKvWm7P2qFZnCbIUlYKUNMJ3iSeWN4pFMGq9tujNN9q2iWbpPyf6vb8L9LuU4fRT7snwqhNYac2i3iQLlqK3XeawpASpcPdcQG85wA3kAZ48RSbTNx0pbXAhLKok1HAmanKwfbyT8qYsalKroVPM8cLpyf0JNqDWOuNoyFRt4af065zjskhbqf0lcFL/hT4V6yadgafa3YreXSMKeXxWrw8B4CnZL6X0BxCkrQriFJOQffXAStQSkEqJwAOpq7HgjDldniZ9ZlzeV8L2BMMmQ8EZ3UjipXRKRzNAmyA+7lIKWkjdQnuSOVHylCKyYyCC4eLyh3/mjwH302OKprZNFXyFOLpOo0Ys5ohRzQNj4oCT7c0puyvN0swgfyCcr8XFcT8OA91GW9KWi5McALcfBSD9pZ9Ufj7qaZDqnFqUo5Uo5JPU0Ia5f2EyzRJ40Ys54UUo1jKIrgKVnuqW6nV9DaYt9rBAdewtz3cT/ABEfCmvS9u+kr0wlSctMntV+7kPecUl1ldPpG9PqSrLTP1SD345n3nNddRs6t+RR9uSMvqyaQrPGlLyudJFHNJsuigsnjQFKoSjRSjS2NPJNGJNEijEmuRzQek0e2qkqTR6Dxo0DJDiys95Bqxrn/wDU2k49xTxlw8h0Dnw4K/BVVk0qproS8iFcTDeI81mYQQrkF9Pjy94psH6EOoi63rtDKg0alXGlmoLSqy3R2Pg9ir02ieqT/LlSFNb0wLUlaFTaqd7a6hYXEeUEtP4AUfsL6H8D7aZEHFKUrCUqUpQSkDJJOABRIVKN8C5Ta2HVtOJKVoO6pJ6GhpNNrFyuurn0R9O2l6dKZ+remK9GOAORUo44+/jT1J2bmMyHdU6zRGURkxIAxjwyefwqeeqhB0uWW4PhWozR3NUvdhfapT6y0p9pxSht1KxlKkq/VOajkiy6AiKKQm7zVfnqdIz8hUevUW0QS1LshlQXAfQLrpO8rux7q2Opk/7QsnwpRXzpssDUWombbaVSXk787IbaT/fHx8QPjU40t5Oky6RWLvtGuj7SXUhxuzxDuqQk8QFq47p/RSCR1Vmqx0n2Wtdf7M4ziR2Uy4Nreb6ZSsbw/gPxrfS7Oq8yFyDxQs5T7Kn1Ooe6vQbodGowv1KXttrsOjkFjTViiQByLyW8uq9qzlR+NNeopUuVAkqUpSju8cnpmtAv6at8JrenrjsoI/6woJz7AeJ91MDumtKalcftMCUgz3m1BIbSpIJx0zwPfjwpUc/F0V+DFP6nz113MVd9aTGJRJi21KWkNjhkkAnJ8SfkKiWoHVCalsJShpCBuBIwMYqwtrGnZGmdoU5iU2W3JLSVkEY9NHoKHxT86hsqK3cWQytW44n8m53eB8K1rdF12MXDRHo26462XhlgrCFHOMZp1lWAR4zrzaFpLfHJHDhz40SqA7bmHI85hTaHMlDwGUk9ONWHpOLb79YpKXBvS0M9ohHaEjeTwUN3PUcanprsZa9Cu4r8xCEqjzpbf6jqhj4Gl6bxfUDCb9c0jwlOf8VJY1vS3PkxFlaFsuYCkKIJSeRqQNacccHCe+n2gH8Kw2hqXeL44MKv1zV7ZTn/ABUhkvzFoUp+fLc/XeUc/E1I3dNuJHG4Pq9gA/Co4/AC58aMhTilur4qWok7o511nUHR7Cl5lt11KipYBPvpqfKULWWgQxvlKOPdVlasjwbNZmEBIRNWzvrQFkAlXBPo56DjUDTAduLDbEFhSm2j6TyhhI761Jvoy16grC4VTFIKEraUg74UMjAqXaCmLtOtY0WKSIlyQpC2zxwQCR8CPnTDHjN29kstneWr13Met4DwqbbINNyNUbRIjEZBW5GZJSAM+ms7iR/Fn3VQltirFNptmkdPPyokCKptSwrcyCDS+52awavT2WprBFn9A/2e68n2LThXzq0UWLSenZCLTLlN+fMISlQWlSsHHUjgD92afo+mLfOb34SmHkDqwoKx7hxFd49K2uBTwRk+HyZH1VsAmWOLIvOz66yH2GUl120S/SWpIGSEK4bxx0IBPQk1EbBqGPcrS3Ljjdlqyhwf3JHPHeTzB6A1taXZjaVCSjgls5V7M1g2/ONaL1XtFiNJHZwpzimUdOK1bo9npD4VRgzrv0PP1elclT5fFfnXI/uOpSMqUlOe84pOXUr9VQV7Dmq5tMW3XAuyruuTMcJ9NTbpG6rqMVJYVl0LIIS4u6xFfnocPD5GqFlcuUv1FPQKKq3+X/Y9rPDFFoQp1xDbaSpazupA6ml0bZsqcyV6T1q1KWBkRLgM58MjOP3aZn5d40bJVG1LaXYEp4bjExHpxlA8ylQzx+7wrd9fMqE+D6Qdv26f5Mcrk8hoIhsqCmmM7yh9tZ9Y/gPZTOtRo1SkqSFJUFJIyCDkEUnWedE2ZCIWpVFKVQ1Gl1gtRvN0aYIPYp9N0jokdPfyoasa2oq2SCB/9NaUfnq9GZN4N55jPq/LKqrl5fjUt11eUzbiIjJHm0MbgCeRV1+HL3VC3VZrMj9EHp4ut77YndVRBNDWcmilGlMsigCjRKjQ1miqWMSOg0MKokGhg1prQek0cg0nSaNScUUWAxYhYpYw5ggjge+mxCqVtL40aYmSLTB/ppppKxg3SFwI6rOP8w+YqFDh0xRmmr6ux3FuQnKmj6LqB9pP8xzFSTV9pbbWi7wsLhSsKWU8go8j7D99N7VkCXhz2ej6I0p1DDS3XFhDaBvKUTwAp90loN/VryrjqHtoOno5SW4Zyh2WSkKBV1SgpUD3kEY76N2a6ctuqtQvTb6op0vZsl5O6SJUrdJQ0e9I4FQ68B1p92l6ufXqNoNySbh2bS7kzgbiJCEhKU5HXcCN5I4JIx4CPNkcpLGvW/0/b9z1tHjhB+JNXX7/AM/IuS1aOau1oQww8LTa2kYQzDAbIT7ent5+NUZfdHNS9RTGLCmXPhsnCnjlzKuvpdRRy9b36+xxGelGPBIwppn0d/2nmasSBtINv0+xarfAjxUoRuqcHEnvOO/20ODBOHLKdVqvEdFVK0G/ukFrdPcTxqrdeJVDu7cBHEMZGB35x+BrRsG6iTcorSuJdeSkk+KhWbdZSFTNW3KQCsNIcOXEj1ckkeznR6rywoTp25S5JBsumy7RtI0KuQ0WW27gnsyrgcLOOXTiqt6a72gr0fszizbY+2q5JIbcaS4ErSCrdGTzSMkZPPhXzgbMq0S405EhS3orzT7JOc7wVkfMCtnxti20XX+mpsy+XaDYosqKt5izwGu3feXulSEOuq4JyoAEJyfZUcJRtOZRKMqagTuPs0fu8GPeNZ6+TDjSmw75raz2RUCM4LisrPuqr9dxrDoTUlmu2ztLi5KHURXTLfWjt1ukoBU4eIG8UnPDFQ2FrqT9DRJT6EIacYQovSJKWW0nGFAk5VkKB4AUdE07qbacxJZ0zZ511dfbDTcuPGUzBjq3woOKkOkBW6Rnh7hV+TUQ2tf8JHkYNDmWRTnLr9Sb6u8l7Xe0ZTd01JqOzRLlGSvsYttireIJ5hTq1Ar5fyrNGotEXzQF+Fp1FEDTxJUw+jJZlJB5oPf3pOCOor6txI7iWWg+pK3whIcUnkpeBvEeBOaY9f7MtNbUbC/aNRQitC+KJLOEvMrHJaT+cO/ryORXmQzOL5PacLVHzXipHZ7qkpcaWOKFgKSfcaSu6Jtk94LhF61zT+TdjuENhXTI6DPca0levIr1dbCo6Z1jaboyOKGbpHXGdx3b6N4H5VANQbFtqOjIzsm66JkSYbKStyTaX0SkpSOat1J3sY8KqWXHPhiHDJHlGbJoW3cg3cgUTmCqPJBO6d5PJXD4e6niK5AUgf6TmtK6hEsY+YqyO0tOo2GpT9ugTwtIAeda+sIHQqHHh40WdLaYVxVp2JnwWsfjQvTv0Zqz+6K6lrgpQcXOa4eQC5acfIU1W1Dj9y7G2grnyFCPHwckE81ZP/zmelWudL6aTxTp2JnxWs/jQ+1tenI7smPb4MAbpSXWWvrMHoCePHwrlga7Zzzp9Ijo0XbYEgrkF26TAfTfkLJQpXXCeoz30rkAdnjCUNoHBCRhI9gqz7DsO2pawjNSLdol6JEeSFIkXeQiKCk8juE7+PdU9s3kUaquRSdT6ztdtYPFbFpjqkOY7t9e6Afca3xccOEcoTlyzMeltCX3aJfVWvTsQOLSQX5LmQzGSTw3iOZPRIyT3VpXSfkya+2b9rctNahs02fJ3O2iXKMthSinON11Kjuczzx41qjQOzXTWzCwx7PpyCWmmuKpDxCnXVnmtR6qPf7hgcKernEedgSkRFpblKaWGlq5JWUndJ8AcGpp5nJ8DlClyY40DCsGtr/dr3tBS4iQ+6phoxn1r7FTZCCUuJ4kbwUc9asq57OX7ZbpF50XrtMuLEbLxi3NXalKQM4DicLSfbVAv2PUmzaPFZ1LZ59qVHZ7BciTGU9DeUFFRWl9okJ3ic8fDhRNx1tJVZZcmGlC0JZWA8xIS8haiN1CUkYVkqI4EV6cNRBxSf7NHiZdDl8R5IS7/n2/Q0fo7aIdY7LpEue8hNzcO620tzK1J3t04PNQyk4PPB41g3aNJmXTX2tlx2i629cVdoRz9BXDA9orVE/Yxr/Z3p6NLsV4h3+LCjIcetE9vsXmlBIK0sup4KwrOArB9tYyWZV1kvzVyFIdlOOPOkZyVE5P3moJSjy4Hrxi+FIetnrBuN4VbDwMkhIB/OJx95FWzJ2T3SO0XBFSoD81VU5oaUu360tEsqWWlPpIcWPXwoE/dWrLltIMaXKiCECGnVo3t7uJFWaZtwJ9RcZcFEzLFKtz+8kOsvIOQRkEew1K9P7S3GIy7RqeOi6Wl4biw8gKIHiOv3jvp8vl3iXRlRLOHTxBI5VXF3gheVoHHqO+qbcehMoRyrbNDtqfQrmm+xvOl1u3PSszeWY6D2jsQhJWojqpASlRzzABz30xJdQ82h1tQW2sZSociKl+x+/rteoCymW4iYll022OVANuSFJKFDj9vsyrdTyUTjnjINpulLfpS+R7lYFhWk76olhIGBDlBIU4zg8knO8kdPST9mkxyre4JcKv1/b9xeTA4xW523f+a9/qRBWTwxxPdU0JGjNNKWcC6TeQ6pOP8oPxNJNI2htxS7vMIRDi5Ukq5KUOavYPvqM6lvi75cXJCspZT6LSD9lP8zzNUXSsia8SW30XYyurPEknJ6mkbqqNcXmkqzmksuigtR4UUo8KMUqk61UEhyAqOaDyrxNBUaBjEBoQNFg8KEK1GhyTxo5JpMDmjUHNbdANUKUGlDasUlSfjRqT1o0xckL23Kk9v1cq12C4wXWPOQ62Uxm8Z+tVwCcdxJz7R41EG1eNSPRDKZutLWXy2mHbUruUhbpwhCWhwUo9wUQa6WTZFsX4KySSaLSuq42yzQ1rtkNfaXKKkjtFAbr1wcAUteOoaGTk88IHWqegoU69lalLKiVKWs5Uok5JJ6knjTprTUy9TXdL4StENlJRFbc4K3CclxQ6KWcHHQbo6U3QFbpBpGnhtW59/t/OS7I+OP4yUxFhKQOlObTi1Z3QTjmegqMvXNm3RlSHz6CeQzjePdUMm3u76ilBplfZsY3gBwShPfj/AOGnTzLH2Kjjc+i2Re4trUZLspgOsgqQhLgUoqwcDA8aguzR60TdQS0XhBWiUsrQFjHaNgFJKCeBxx4Ulj7O5MtlLrs5zK/VDzag2s92c/z9lSm4Nw7po0QDERBulrcw2Wv7FwcUqSfzTwz0IIPsizZvE4opxYljIvL0y2NbwbNDc7aG/dozUfqQ2pQOPYM/hX0/0lK7W0RlZwpJIz3YJr5s7HX1al2r6PLyAFolLkOJ6AtNE/eK+h2jJBRGfY/NUFj30hryjLe4W23Yfs7gXh69R9H2g3N9xTxeeZLoStRyShCyUIyTn0QKmQWvdS2pXoo4BA4JT4AchVHt+UXPcvWorZatnV/vLenpS4suTBfbUlO6T6W6RniEk48KfJ3lAaTa2dx9dNGY7Dlv+aMwENjzpcrqzu5xkc85xjB6gULxz9Td8fQtpvpSlFUvpPbr9I6rgaY1PpG8aTu10QV28XEpW3Kx9kKAGFeB68OBxmV7PNpsfXt41fbmbc9EVpm4fR7jjjiVB9XpekkAcB6PI99Y4SXZykmWDu9aGhxSCCCeFU9ctTtNeUXarIZ17Sten3XzHTKQLcUhSiVqaxvFz0eee7uxUbf8qJsxJ19t+g9RXDRMB9TL9/aLaW/RIClpbPEpBI6jmM4rVjk+gt6CNoHkiWfUuoJ190rqFzTUieouyIJiJfirdPNaU5SUZPEgZGeWKpPV/k/7Q9Dz4cXctuo2poV2TsFfm60kccKS5w4gHkTyrddnu8S/WmFdIDoegzmUSGHAMb6FAFJx7DUT2gK/0jpvwkfgujx5ZxdWBPHFq6MhaN8nzaFrmXNZItmnGYRCXHJy/OFqUeOEpbOOAI5kVd+zzySLNpTUMK/6nv69SzIB7SLE81SzFadHJZTlRWRzGcDPHBwKtHZ+cP6g8ZR+8VNSquyZZydNm48cUro8talKJJ50WePCuqPjUH2i3t22xrVCEpyBDussQ5Nxb9eMhQ4bp+yVnCN88EZz3VNkmscXJ+g2K3NRQ9t6tsD8iRHbvduMiMstutmShKkqHAjiRnB4cMimuXtBsjTrjcVx+6Fgb0lVrZMlMZHVS1J4D9UEq7hVdNTHpIdtwTAiNwGllNvkRmXGIbbZ3dwb6FKKgfWPXO91qN6tu0Z6IxHVqxhSG3GlJaYAZaYyrClJS1wCgDkA4VwNHj02qyJVtV+vL/0TZNXp4Nrl0XW1q7T1yhqkR73bHYih6SvOkAY7lAnh7CKg7WzHZdqqezqOFp6ySpMeRvCVCTuIU6gg+mlBCVEHB9IHoeNU++/MkNSJ0S7QJ6GGPOHZMiOwpxIyAE7+6pW9xOd/d4pOMilGz/Vt5t13gy0NuPpuktMF5pWEmYkDPaY+y40CBvcik7p4gVmSGowVLKlV1w3/AKpDMWXDm4xt33yi9tWS+wtb6jxK1JT7cnjXzMj6bbc1pKsktzsojF0ksyOmW0qzj2HH4V9G9byMoYjA5JJWfuH418+9rzqtO7VNX9gj01S0yGh3l1sH7zT0vKCn5gnadKs8a8wGbK3uCE4FrCBns0EBIKyOAJOOFS5V3jXFQlNymS4+AtSFOAKSojiMHxzTRBYg2zRxgCIifc7m5hZc5uuHipSj3DjjuAzUed2cvssqdbuLoUjmGWlFtB7s5/l7Kdhz+GmmgMuJTJw4tSB6YIzyPQ03SlhVV9Hud403KUy+rtGgN/HNDiPzh3469RUxjXBm4xkyGT6Kuac53T3VbDNHIuCaWNw7Ge5Mlt0LQpSDkKCknBSoHIIPQg8RV36fMba3s/u9qmudldJCRhxIGGbg2Cpt3HRLo7uRLndVNXAb6DSrQ+qXtK3kyUhxUR5HZym2hlZQDkLSOqkHiB1G8OtJzwbW6Pf7fzkZB2qf8Yvu+rTc7BboEdgxUNtJTKbxj61PAo9gIz7fZUSdcySM0/a6ZTE1jcVMKbVCuaUXKO40ctrS6PSUk9QVAn31GXFU+M98UyLwljbigDiuNELNCUqilGubGxQBSuFEqOaGo0UTmgbDRwmgE5rqjQaEM8sFtakHmklJ9oNdBqRbRrIrTO0LVdmUnd8wuklgDwDqsfLFRsHhWJ2rNap0GA0Yk0UONCBogWhQldHJVSQGj21USYDQqQrFP+konnj95cdX/UWm2g83/fKBKkIP6II3iOpSmo6k1JNPrMXR90k54y5agD4JSEj5k1k6dJm41TbGd99UiU64o5K1E0sjuBI3lK3UpGST0FNjfpLwOZ5Cm7UF183ZEVhXpq5kf/Ph8ayU9sbY/bfCBXWa5qCb5q0cMI4Y/D486mdlgN2+dNQtOcrZdHDm0UDBHhkH4GqutU7zJ5K+zUopzvbozlPU+7nmrr03d7DdYcdF5dkxVtg+bXSEkLU2DzStCiAtGeO7kEHiCOVQSlvdscltXAvlSw1DdAWFdqkpABzvk8vbx4/Oo5dJw3bu8D9lhknvcGSfkRUquEfT8NgujWkJ9KukO1uJfUP2zug+9XvqrNV3xjCWYTRZhtk9i2tW8tajzWs9Se+hZvZYHkwQPPNqT8rGUw4chee4rWlH4mtzaakebT288Er9A++se+R9C7S6akmkcUsx2AfFSlrP+EVryG3hQI4EcaL0oz1spzQdr13cde7WBoy/We0tG9rTJVPhqfWVEubqkEcsDPPriha40FH2M6d2WvPyXp9ps+ozOu8wt4G+6W/T3eOEgNkD2d5q5dN6i0bG1XdLBanLfH1O9/Wp8ZhooddVgErWcYUcLB5k+lTvO1lpWVqBzRk+dDfuz8cuuWx5sr32twrJUCkpI3RnBNb4klLrgzYqKr2uX60bQNpeyO0aWucS6XCNdjcHnYLodDEcbhKlKTyyEE48OPMUfsX1bp/TWudsbd3vVutqpGolLaTMkoaKwC4CQFEZxkU+6R2k7ENOS0saauGnrfMnLS1/U4a21uqUoBKSdzOCSOGcUbqm6bCrbqiVbtQs6STqB14mT5xEC1B1Rye0cCSlKiTx3iPGuvjZTMr+6xpl3eHM8qqw3GE4idFd0i860qMQ4l9P1hG6RwVnkO+q3jXi06U0ld9a7L9oKrRb2n3HZGi9QJbWFOb2FIS0VFQz08B6wxw0jdEaD2exIupp8a0WiPb2EQI88MAFlpWd1pBSCd05PAcOdRjazA0bp+zNa0TpnR0m6vS4wTNu7G624lxXrbyEkqUU8RkHPXx6M1wq+hriWjo++r1JpGxXh2H5k5cYTMlUXoyVpBKR4ceHhimPXat65af8JA+5VSwOjn0qGa0c3rnY/CQn/NSY98DJPgV6FO7IvneZKvvFTHtPGoLot3dmXnjzkL+8VL+3FdLs6PQpK6hO1eK1P0BfmXE7yjHPZAc+0yAjHjvEVK1PVANpN78wZtrZIIC3Zm6eS1MNlSAR1HaKQf2anzy2Y5S+gzEt00iB6hgWubdbpLujzbUZdwLSnC6G0urShKDvKPIFaFcevLNTJvSxl6bu75MbzVEMiMmI6lwdpkYV6GRkDl7TVcxLi32K7ZIQl1tLYC+0AIXvesT355n21CtQaki2C3CyaUtyxPdJduExsFSkN5ylgHPAYwVeHDvpOqzaiOCGCPVJfXg3BgwSyyyvuxRr7TZaW15+qNGmqIwpDqN8qzy3c7yuPQj7qfdksaOnUltZcAPmUOUloHj9YXkqUfE7qgc1DbEbZLQ7NiRsPOYCkKyVMqwQpPHlx6noaP03eHYF+ZmNLTusvjJQreSUlXZqweoIXn3D2lv4nNmwwnm/ta/4/MGOnxYcso4/Vf8AZcGopPndxdWDlKTup9grFflKw/MtqSJGPRlw4zntKVKR/lFbPlN+ke+sm+VpE3Lxp2aBxXHfYJ8UrSof4jV76onj2Qu0ywBa3ic4S80PBZwR8galESbvw2hv7vZpCSFHG4evzyfnVX6XvbOFMzW1OxHCO1QhW6tBHJaT0I76tGE3p+ayhxOsobSU/ZmWtan0+HoHdJ/d91ChnRF79HRPkwG0I4hx17OOTQQd73EkfEVCrZOc07PTGcJUwsYKSfl8eVWRqO6WK2Q302p6RKU4kCTcZiQhTgByEpQCQhGeO6CSTxJNUxc5xmvqWW1JKsbu+MEJ5g+/nmtjJwdoxrcqZZMh5LiApKt5ChlJHUU0tPqizWnUnBbWFAj201aeuvasmK8r0k8UqNL3/Rcq9TUo2ifbtdEl1lE8xdsjjK/6g+28WW/7lRIUtCf0SfSA6FSu+oytWfZUl1C8ZuiLRK5qhy0pJ8FJKT8wKiy1UUaVpCZK+WBUqilKrq1UQpWa5sygKjxoBNdUeNAJoWMSPE0NllT77TSRlTi0oA8ScfjRdS3ZZZTqTabo60pTnzy7RW1D9HtElXyBoG6VmpW6LR8s7SitN7drtLS3uxr7HZuLZxwKins1/wATZPvrP4OK+hPl76BVdtEWTWEZneesUkxpJSOPm7+ACfBLiUfvmvnqaXglughmaNTYMHFDzRWcUIKpwoOSc+2jEKxRANDCq0FoVIXShu4zYlvVATuvQi5vpbPrIUTyHfk9KRJVU82Q6Vnau1/AahxBLRa0Kuj7JOAtLZG6nJ4ZKynGeeKyTpWdC7oQM6IvqnXm34bsN1pfZrQ8ndUFYBIxzPAju9tXVsv8n5m/R1N3iIl6C6N50ODBJ7wRyPdjlV2WzRTcl5hDraXFNDLi8Z33FHK1e9RPuAq3YdqZtEBmO2hKTjKsCop5C2ETFurvJLl6fvMqXoG7szUtoANuuqwy+kkZKW3R6KsAj1t3n1qjdTWWbpKaqNeLXcdPXA8w81uNuHvB4oV7QRX0Yv1hU/IfkxZPZvOneUh0FSCcY4EcU8vEeFVzqaHcHoKoMyI2/GcVuqS4gSGcezB+4Glx5NbPn9Mu0wOdmJQWDyUlsAmjoljlz4siUltTgbUEuHO84eGSUjrjhnHHjWh9ebJdFtuqVHtb0B9KcqMV4oTn9QggeyqpeDGn1y4UR55yM1GU8e2wSlZJAwR3j7qdjxpvzCcuRxjcS8fJMh+b6bu0pO7vyLgG07xwDuNDHH2qrUUUrSd1aClYA8QcjmD1FZJ8nS/RkaIlQArdlMTFuLGeOFhO6r+Ej3VouwawbJRGmuDuQ6eXsNA0GmVHeFuae2z6q1q3vlOnLhblS0pHrQ32uye4eGUmleh+3um2Owatmbwk6ph3iehKvsR0pU0wP3EZ99XkjR2npbl8fdtjLq9QNJZuClKURJQkYSDx4YHdil7GjLA3cbVPRbGUyrTEVBhrSVDsGFDBQBnGCO/Jo3lVdelGbGU55OKdY/0N02ph/SY04Jbu+3KaWZ5T2p3sKzu5z6uelIZcIWC0a/vunZOntXaBlT3X73Z7mhbEtl3eHaIQ4QCcE8PkCc5taJsJ2bxZLElnSkND7C0uNrDruUqSQQfX6ECnG77HtCagvbt5uWmYUi4PL7R1w7yQ8rvWlKglR9orPEjubN2OqKi2p6t09qS47PNMi33RWkI1sTdpUKBFXJebS4yURmylOT6IOck9RUcu2q39TeS7Et8wu/SWnb3EtcgOpKXN1CyWipJ4glBAweqTWprbpizWm9XC9QYDUe6XFttqTIQVby0IACE4zhKQAMAADgKa52zLSFzVeFTLGw8q8yGpc7K3AH3m87iyArGRk8sZzxzXLJHhV0c4Nk8LvD3VENWub1ys/g+n/NT+mQlwEoWlQBwSDnB7qgl9v0WZqCGwy6lRjvJBIPDOFZpMFyHLofdIrxMu/wD/ACF/eKlnagVXOnL7Gi3ubHddSlT76wnJ4ZyCBU5W+hG7vrSneOBk4ya6S5Oj0Ky6Krfa9BlSLRDukSOqS5bHVOOR0nBdZUndcSPHHEeyp6V0U5urSQoApPDBpc4KcXGXTDjJxdoy7GXHduce9QmHb3ZWwpT0WO4A8hRBGVNkgjGclPAEjmQTTc9e9NgsIafnwQqSW32pCilaEBsekSpGMqWFE4PDI5VcGqti9ivstU6Gp62XAneD0RRQc9/Cq5velNT6ZebblxE6jjLO429ns3QroFqHFSe/r3EVsc+bHFRmt6XC9xctPjk3KD2t/kQ5a4k6PIh2c3G4XGSH2nnGWShpSe0JZWCcHgEpyMYKXDyIxTzpKyoaWzZ0qQ/dX3W1zOyO8mKyhW/hShw31EAbo5AceJxUmi7K75e0JXfLsuNGVxMGD9U0PAhPP38an1k0ra9KwuxgsIaSB6S+p9prZyy50ozqMbul+50IQxPdHmXVnZTbqspab33CCc8kjA6nurNXlWQO105ZZasbzE9bSiOON9o/iir2veqkZXHiLynkt0Hn4D+dZ+8oy/xXdExLfkGU7NQ6hI6JQFBSv4gPfVC+oHqZylWSZCisSVNltDit1s53XBw4FQ6Z44zxpPEuMvtNzzgIA5qUgEipswmNqB2LDmvPtxnYwdHYEAqWCOee4ffVx7PtlOht9CpNpduD6hlK5rxcAPfuDCT7K3JjSfl6BxZG43IpjS1gnaumCPZ7VcdQ3AHA7JveaaPeTwQn2kmrz0p5JU3UF4izNfXdmIlScfR1rWHX1EDIS48fRTkA+qDyxwq59LRLmzb0wo8VpiM2ohCW0COxu9CE4z8jVgWWxKZkMyZUrtXWzvJbaTutg4xnjxPPw9lKY5MzTtR8nuNZYSBZIgZgsjLYbGSD3knio9+edUO/om/hxppmC7LccX2SEsDeUVYJAxzHAHv9tfTaVbm7nAdjrSFHGU5qoLxpBuLIeDLaGlu4La931HEneQr3KA92aPHkfQM4mCzcZsi2pt6yGoId7RTY9Zagep6YPSiVqqd7ZtKTdIa9lolRExGbu2m6MNJOQgOE76MjhlKwrOO8VX6lVbBpqyOd3RxZzRRNeKs0AmtOSPE0AnFeJoJNYEdznrWh/Ir0orUO3O3TVN78exRX56yeQUU9kj+JzP7NZ3FfQ7yCNBqtGg71q6S1uvX6UGI6lDj5uxkZHgXFL/dFIzy2wY3CrkjT2sNLwNaaXu+nrmjfgXSMuM8McQFDG8PEHBHiBXxu1npO46F1Vd9N3ZG5cLXIVHd4cF49VY8FJIUPBVfaw1jny39iCr/aEbRbJGKrjamg1dG208Xoo9V3A5lvJz+gf0al02TbLa/UpzQ3K16Hz8BoQoBGDQq9AiBhVDSaKoSTxFccHpOK1/5INnixtG6p1BvIVPmzUwQPtNttICgD+spwn3CswaK0dK1rdxBYkNxY6MF+S5xCAc4SlORvLODgdwJPAVoPYVcbLoHU0qxt3GX5heUpIdnlKEmU2TgDHAbySR+yKVllaoOEebNa2CEhkpUvHD0iacZ0sKUo1D9Sa3tmkbUuXLktJwgqQkrA3sdc9B41Udk2zq1G6t2332DNQScsJCeHgAMKHzqOm3ZTdF0XCUAlRzUCvs/cS4vPIUld18w4golMOsqP2kHtEfzHwqM6gvTUiIpbLqXEK4BSTTYIXJlf6sm+dKWnexvZye4dT8Kzvc5BkRLnMGcS14R+pndT8uPvq1doFzVDsj24siTPX5q13hJ4rV7k8PfVVz8CAoBIKG91W6RwIB5VVCHDZNOXKX1HHSt5l6bciSoS0pebThSVeq4k8ShXge/oeNaM0lqWLqe3+cRFKDiODzC/XZV3EfceRrKzEkoUoH0sH5E86vjydtRaXteopcfUkdxbc1kR25DRwtg72d4fndxHd0PKthjWR0jNRmeCDnVl3WPWc2xKS2vL0Xq2o8R7DVj23XlmmthRlpZX1Q7wIqN6p2cuwoCbpbnm7jaHE77cyPxTu/pAcvby9nKqkuJMZwpUQnHU8KTkwpco3T6pZV9TRy9b2JgZXc2MeBzSN7appyPnEtThHRCCazY3K84VuMJcfX3MoK/up2h6YvlwI7OGGUn7UheP4U5NJ2L1Kt7Lok7a7U1nsIkl0+OEimeTtulOA+a21lA6FxZNRu17K5L+DOuSgOqY7YT81ZNSJey+1QG40pqKuW4w6lTrbyi72rZ4KGDwyM5GB0rqijuSPytq9+uyjES+nC+HZQ28rPh6OTU52daPlMyReLu32bmCGIq8EozzWrpvY4AdOPXlLLdZ4VtSERozTSRww2gJHyp1DoTwHIUMpcUkao+rK42jaQlqlqvNnbKyoDziM3wKiOS0eOOBHXA684XE2vX21KEVx1tfZ8Ozlt4WPDjg1fS3AoEHjTNcbJAuIKZMdp1J6LQFD51ylxTOcfYgEbbjJSB51a2l+Layn76eI22m0vY7aLJaPhhQphZ2X2uey/LeiriOyHVLbaZUprsm84SN0cMkDJyOtMVx2VyWMqg3FRHRMhsK+Ywa2oszzFnNbUNOyMf1wtk/noIpYNX2OSMouMdXtVWe5ml75byrtIaXkj7TC8/wnBpnck+bK3H0rYX+a8go++t2L0M3M0VddZ2iA2VCUl5fRDXEmq6vGrZt8WUDLMXo2k8/aah1sJkuJSk7wPUcat3TWzkO283a7yUW60NJ33JL/AFP6IPP28u7NOx4b5ZLqNVHF32U5rDVETStu7eUSp5zgzHQfTeV3DuHeeQrOGqbxL1GqZJnLC33U8Ep9VsDiEJ8B8zxq2/KJ1Ppm96liMabhqZYhMmOt5wkuP8ApZ31Z5Z5Y54545VQ70tS3EAeic59w607JjWN0zNNmeeCnVCq2vdjDtkw8oq/SP6Gd1Xy4+6tD6OuBjLQ2VZKCOPeOhrPdvAMBIKRuObytwcgCeXwqz9AXVUi1s76syIKvNXc8yB6ivenHwrJx4TCxy5a+pq2wz99tCs5z1qdwpWUjjVKacvbMeGHJDyW204BUo/CpKjX0dCAiKw6+sclL+rR/M/CpZopiy44csJUDTVqKAh/fUjkfSGKofUG2hWnFpdn32FBSk8GMJ4+BByo/KrU0vr61aws7c2LKaO8gKUkLBA8QeqfGlVTsY3aKS8ra1RJeg9NX1akIuMCf5mkHm426glSR34U2FfGsfqNab26Xaza71NHsK7hL8wsqFL7aBurT505gEHPA7qEgftGqD1rpGToq8KgOympjCxvMSmhgLHDKVJz6KxkZHcQRwNW4nSolmrdkdJoJNBJrhNNsE8TXK9Xq44kGidI3HXurLPpq0oKp90kJYbOMhAPFSz4JSCo+Ar7IaS0zA0Zpm06ftjfZwLZGbjMjHEpSMZPieJPiTWV/Ij2HL01ZV7Q75GKLpd2eztrTicFiIeJcweSnMDH6AH5xrYNebqMm6VL0LcMNqtnSKKeZbkNLadQlbawUqQsZCgeBBHUUbXDxqccfMXyqPJye2TXxzUFhjLXoq4u+gEjP0c6o/kVfoE+or9k8QM5wr7c3qy2/UVqmWq6w2ZlumNlp+O+kKQ4g8wRXzW8ozyVbtsnkSb/AKebfuWilqKivBW9bsn1XepR3Oe5WDxN+DPfll2SZcNeaJm+u7wSCo8gMmuU+6S0dedcXdm1WS1y7g+tae1TGaKuzbKhlSjySMZ4kiqW6QhK2WRoCyLtYtj7wQns2VSnN9IJDjqd0EHoQFITnwPeasbaBaNNaksGn7NDCWrrLuKUKWn7LfrFR9iG1H30n2gbNtV6Ossq93CM0bMmUO3ejPJUqMyDhveQPsgq9I54Hd6VUMPUynNQecpewmM2pDZz9teAfggY/aqJ8lMRt1HovWCblK0/NnS5jFujJmLQXy4hCFKwnn9xqK2tyPBipU+y4Fq9JLyeY9hHEe6rPZ1k+3ZdT3LtCqbf1piNLPMNpBbR81LP7Ippuduszsda0KUwmO1koJwoBKeqVezmCPZQhDHB2s3+wvqbjThcITaQSiaSv3BXrffV9Wq8LvmlbTN7EsuT2/OCgqzuZ4c+7hnNUFfdCeZWHS4b9K5XZKFqa6hSzkD4LQKUtt3rTyYsebcJL9oafU0IpdPZrQF7hGPzc54cuFHB0+QZq1wOGtL21fL8TGWFwIKPN2FDks5ytY9p4DwFMBIWlSVeqoYNI2FAI3UnKUlSUk9wJA+VKAqvRj0efNcjWhJbCTn6xs9kr3cj8Ke2SqMhK2iUrb45HMjvpA4AmVx/JyQEHwWOR/ClttJdf7JwgJSkgg86nTcJcFK88bLh2Z+UhqPQDgbQ6JMNR+sjvZU257R0P6Q49+asPZ7qG37TnbvKkworU9mWt0soQN1LThKkboPQcU/s1k+YyqJIUnp0qYbL9cf0K1XCuDqyISz5vLA6tKPrfsqwr40zLleSPPZPi0uPFPdBUbTg2SLGSAEAgdOQ+FP0dttsAJSAPCopI1VBhsF0uhz0d7DfHh355AeJqmdbeUnFt5djWxztnhw3YhCgD4ungP2c1Hsb5ZapLpGmX7nCtrfaS5LLCR1cWBUZu22bSljBL0/OPtcEj4qIrDV42l6p1Q8tS5yojKvssE7x9rhyr4YpgTbGZDhXK3n1L9ZTiipR95yaJYW+THM2rL8qrSEckNK7U/oub3+EGm1flb6fB9CC8rxCHP8AgrJDVudaAS3OYKBwBdZXve/HDNKRHkJH+uwv/JcrPCl7Bbl7mrkeVvp4nC4LyR3lDn/BTlD8qrR8pQS4vsifznN3/EBWPyxJUP8AXIX/AJLlJ3LWp7IenMBs8+xYVv8Au3jge2u8KXsZuXub3te2LSt7G8zcAnPVWFD4pJqSx7pDuTfaRJTL6D1bWDXzXctrUdwLib0dSfVLaikj3jBp9su0nU+ln0KRMVKaT0dJC8eCxx+Oa14mjN1n0EkIQsEKSCKYJ1qjyMpUlOD9k8QfdVG6L8pGLclNRbk72T6sDdlkJyfBweiffirjY1NDmMl3f7LCd4hzhgY555EeIodklyjtyuiu9oWpLfs0kWeVEhRXJ7ktD3ZKQAlTTZCl7wHQ8E++q82leUVqLaA8Q48I8RJ+rjtei217B1P6R492Kr/aPrY601TOuKFkxM9hFSejKTwP7Ryr3iovDZVKfSkcuZqzFleOKrsjzaTFlnumha6C8krcJK3OOTzA76YXEle8c/WOHsk+/mfhTxc3VNSC22obikgAdaRIwqRgcW443Qe9R5n8KW3vkUfJGxYkhCQkcEpGBT3pK8t2a9hUhYRCmJDL6jyQfsLPsPA+BqPlVEPqBSEqOEKUlKj4EgH5U+XRPBcmibnfHLPpG6z0Nds5AQJAQFY3scOfdhXOqMn7WNQ3x9LUmf5hCcTnchZRnwKvW+6vLVeb0JUWDOksWh14NKipcPZoQpW6Bj83OOHLjXNOaG+krLqVK8Jn2xC1pbPMqQd7A9u4sV5822+C+KpcjFc1NT4ylMsuKWnKlOq5n3niffUpsWhdY/SkPTsGZLit3OKqahtLxQlxCThXI/KnSBFssZLLxeEhqQgKCN4klKk8QEI49cekT7KcF6yfYt2mbmh0pmWFxUVxQ9bslDs1Z/dSffQBFm6HsOm9O6cvtqkp7W9R7mtGT9prG8kj2pcSfdUD13YHLwLjIZShZdjJlNbicHtWU7qs95ISoZ8R3Co5O1QW9QCWX/RlICHCD9tAwPig4/Zq39n2znVmsLJDvUCMymzLklTDzzyUrkNb265hBx6JKfROePHpTIsXJGXchQBB4EZFep+1bo686HvL9rvVrl295C1dkmS2UhxsKICknkoYxxBNMHWrE7ENUdrS3kpeTg9tUvTWptQxlJ0XbnchCxj6SeSfyY/2YPrnr6o6495OHkp3Pao/G1FqZp+3aLQoLQDlD1yx9lvqlvvc68k94+k1ntEGw2yJbLZEZiW+I2lpiOykJQ2gDASAOQqXPnryx7H4sV+aQrabS0hKEJCUJACUpGAB3ChV2uVAVna9ivZr2a449iinWkPtrbcQlbawUqSoZCgeYI7qNzXq44xvtw8iC3agckXzZ0ti1XFRK3LO6d2I8eZ7NX9kT3cUfq09bFNncvZLs1jWu5wzEv09ZkT0KwT2iuScjgoJQEpGCRzxzrVuBSeZAjT2eyksNvN9yxnHs7qcs0q2sW8SbtFVxrXHvNrk22ZHakxZbam3WXk7yHEqGFJUO4g4rOPlH+TZpa37OVao0TZ2bNcYDzYksx1qDK2FrCFlSSTgoJB3hjhnOa2YjS8eMveirUgfmK9IfHnTJqDSzl2td4tUuL5zbbi2ttaEK4lK04WO8ccke2u3pszbSPkZKs15dU1ELTbaYjKXm2ivO+hQwFZGRj249akqlTgpmBMS83HcUCpKzlG6OJ3c5x7jWuNXeTbetPXSdOtT/nbDrbbTbEpBYdbQgYA3vVVyHH0eVUdr/Sl4t8Mt3KyS2V74ShwsnAJPMLTkfOj+oN+hDZWqnbhqJucVZTb0YZT03/s495H7tG6ruZVEhxN7eVHQlOe8p4k+9aqCxohd42iW3TunkSNx+Q2wt45WlB+2snkMJClVYW1bYxG0faXr5BvMmVEakpZDEttO+Uk7oIWnGcKzzHHB7qOCt0DJ0rKeYHZNoR+aMUcF0nzQgrFXrgha9Q15AfaUg8M8j3HvoAkZKVqWG5SBhaScb3iKEF0GQEux3EkZO6ccOVBOO7kKE9vAObd4zrGH1fWDlu8TTVHlLkPJS00Skn7XUeNLrm1GLUR1MNMZTraTkJG6rhzBHD3UO2tpbdSccDUiyOyvYqNNx9Hs668ml2TBXITetMSlfSLCH1lD8cjKVbmcYCSCB+iqsvyIAjOlJTxBxWjtgm0qNonUQNxwuw3NnzG5tKGQls+q4R13SSD+io1Gdu2yNzZzqtTCHO1sdwSZNtkoOQ41n1CR9pOQMjmMHrXpNrJC/wCfVf4PFwSenzvFLplNMeioU4oPUU3hCknB50d5wpJDTaN95XEJzgAd5PQUi6PV7HFKqHmkqGnyBmVGB7gys/jRgZfx/rkb/wAhf/FW7jKDt6gKXRZZf/7XH/8AIX/xUWpl/BxKjE9xZWPxrrOBKVniabZJ31GlHbqJU24js3kjinOQR3g9RRPZqWrdHMmsuzeguFbvOn0p3fWOK1VcdIs6M8muKZjj5vWpZQVAZW+sIZjgZUSjPFJSCcfppqC7BdkC9ouq+zWvs7Bb0iRcpSjuhDfPcBPVWCMnkAT3VINvW1CNrXUihb/QsVtZ8xtraRgFses4B03sAD9ECnxaxx/3+y/yeXqG9Rmjjj0n/P59TMkiQuK+sOskIzj0TwHspyh3qM0zusn6w897gaDcQHXFkjh0pLAbYCJTnmgkFttSskDdTw5kmvN8R2ezsVB5kbylLSoOSV8Egcd3xNGNIDDSUA5xzPee+gR91thCQADujPDnQiqrIR28kk57uARVRTw7VtaO8Yr2a5vUT5MSZINKXENxpkYndL6FJB/NJ4g+5aR8K6zqpcPUjk9KtwXBILyRy3/tZ/aB/eqzNkOwyNrmyNX24XuTFhuy1MGPEbTv7oOCStWcZVgcAcZHfVfzNnosO066aYv6JBZZkuMMSMlCXM8ULzyOUqSrHtqCa2uiyLtEcSZilvQ4SXVR21EpCTupCTxAJ+XGlUex3ht5cRLbTiZLKnnGt7dCEAYKsnAIx3Z9WrF2d6JvdzhNi3WGW85vlK3QzugkHGStWB86vjS/kw3jUF0g3C8yvM2G2XGHY0NJeddQsEEFfBKeBPEb1AF2GeTr5NGlZuzhrVGtLSze7lcXFmM1IWostsJWUIKUgjJWQTvHpjGK0W9aY1ktka3Q2Go8WK2lttllO6htKRhKUjuAGKllm0yu3W+022LGTGt0BCW0NlXqpQndQn8fdTorS0aQ5vylrcH5ifRHx50G9Jh7bM37bNnM3a1s2k2y1wzLv1vcTIgoTgEuJPFO8cBIUgqHEgcu6mvYd5EVr005Gvm0Nce73RBDjVpa9KGweY7Qn8sod3BHgrnWu4cGNAZDUZhDTf5qBjPt76UCueaVUuDo4kuWAbbS0hKEJCUJGEpSMADoBRmK5Xc0kadxXD1r2fGvE1xx/9k=" alt="" width="384" height="384" loading="lazy" decoding="async" />KALAN SAATLERİMİ NASIL TAMAMLAYABİLİRİM?</span>
@@ -5823,43 +6285,7 @@
 
       </div>
 
-      <section class="card collapsible app-only" aria-label="Aylık Görev Saatleri Grafikleri" id="donutCard">
-        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="donutBody">
-          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" opacity=".45"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor" opacity=".7"/><rect x="17" y="3" width="4" height="17" rx="1" fill="currentColor"/></svg></span>AYLIK GÖREV SAATLERİ GRAFİKLERİ</span>
-          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
-        </button>
-        <div class="collapse-body" id="donutBody" hidden>
-          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği ve hangi saatlerde çalışıldığı gösterilir.</p>
-          <div class="donut-grid">
-            <div class="donut-panel">
-              <h3>Hangi Göreve Kaç Kez Gidildi</h3>
-              <p class="donut-sub">Seçili ayda seçili görevlerin sayısı</p>
-              <div id="dutyCounts"></div>
-            </div>
-            <div class="donut-panel">
-              <h3>Hangi Saatlerde Çalışıldı</h3>
-              <div id="clockChart"></div>
-            </div>
-            <div class="donut-panel">
-              <h3>Hafta İçi · Hafta Sonu · Resmî Tatil</h3>
-              <p class="donut-sub">Görev saatlerinin gün türüne göre dağılımı</p>
-              <div id="donutDayType"></div>
-            </div>
-            <div class="donut-panel">
-              <h3>Gündüz · Gece</h3>
-              <p class="donut-sub">Güneşin doğuş ve batış saatlerine göre dağılım</p>
-              <div id="donutDayNight"></div>
-            </div>
-            <div class="donut-panel weekly-panel">
-              <h3>Haftalık Çalışma Saatleri</h3>
-              <p class="donut-sub">Takvimde işaretli günlerin saatleri; hafta Pazartesi-Pazar. Yalnızca bilgi amaçlıdır, mesai hesabını değiştirmez.</p>
-              <div id="weeklyWorkedChart"></div>
-            </div>
-          </div>
-          <p class="hint donut-note" id="donutNote"></p>
-        <button class="btn collapse-close-btn" type="button" data-collapse-close="donutBody" aria-controls="donutBody">Kapat <span aria-hidden="true">▴</span></button>
-        </div>
-      </section>
+      
 
       <section class="card collapsible app-only" aria-label="Yıllık Çalışma Saatleri Grafiği" id="monthlyCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="monthlyBody">
@@ -6084,6 +6510,8 @@
       <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmî çizelgeler esas alınmalıdır.</p>
 
     </div>
+
+    
 
     <!-- Sağ altta sabit yuvarlak Görev Ekle düğmesi; dokununca
          görev ekle sayfası açılır. Yalnızca yüklü uygulamada
@@ -6445,16 +6873,11 @@
             <div class="new-duty-box" id="newDutyWrap">
               <div class="title-input-wrap">
                 <div class="title-ghost" id="titleGhost" aria-hidden="true" hidden></div>
-                <input type="text" id="dutyTitle" class="new-duty-input" placeholder="+ Yeni görev yaz" autocomplete="off" enterkeyhint="next" aria-label="Görevin Adı" aria-controls="dutyChips" />
+                <input type="text" id="dutyTitle" class="new-duty-input" placeholder="+ Yeni görev yaz" autocomplete="off" enterkeyhint="next" aria-label="Görevin Adı" />
               </div>
             </div>
-            <div class="wheel-title-row">
-              <div class="wheel-title" id="wheelTitle">Tekrarlayan Görevler</div>
-              
-            </div>
-            <div class="duty-wheel-wrap" id="dutyWheelWrap"><div class="duty-chip-grid" id="dutyChips" role="listbox" aria-label="Tekrarlayan görevler tekerleği; yukarı-aşağı çevir, karta dokununca tarih ve saat adımı hazır saatlerle açılır"></div></div>
-            <p class="wizard-hint wheel-none" id="wheelNone" hidden>Tekrarlayan görev yok</p>
-            <p class="wizard-hint duty-filter-empty" id="dutyFilterEmpty" hidden>Uyan kayıtlı görev yok; yazdığın ad yeni görev olur.</p>
+
+
             <div class="ocr-btn-row">
               <button class="ocr-camera-btn" id="dutyOcrCameraBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2h3.1l1.7-2.4a1.6 1.6 0 0 1 1.3-.7h4.8a1.6 1.6 0 0 1 1.3.7l1.7 2.4h3.1a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9h-17a1.9 1.9 0 0 1-1.9-1.9v-7.4a1.9 1.9 0 0 1 1.9-1.9Z"/><circle cx="12" cy="13.6" r="3.6"/><circle cx="12" cy="13.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.6" cy="10.6" r="0.95" fill="currentColor" stroke="none"/></svg>Fotoğraf Çek</button>
               <button class="ocr-read-btn" id="dutyOcrBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor" stroke="none"/><path d="m4.6 17.8 4.6-4.6a1.2 1.2 0 0 1 1.7 0l2.4 2.4 2.2-2.2a1.2 1.2 0 0 1 1.7 0l2.2 2.2"/></svg>Resimden Ekle</button>
@@ -6585,7 +7008,7 @@
                 <button class="mic-btn" id="voiceBtn" type="button" aria-label="Basılı tut, konuş" aria-pressed="false"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9" y="1.8" width="6" height="11.4" rx="3"/><path d="M5.4 11.2a6.6 6.6 0 0 0 13.2 0h-2.1a4.5 4.5 0 0 1-9 0Z"/><rect x="11" y="16.6" width="2" height="3.6"/><rect x="8.3" y="20.2" width="7.4" height="1.9" rx="0.95"/></svg></button>
                 <span class="mic-hint" id="micHint">Basılı tut, konuş</span>
               </div>
-              <button class="wizard-close-x" id="wizardCloseBtn" type="button" aria-label="Kapat" title="Kapat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+              
             </div>
             <div class="wizard-nav">
               <button class="btn secondary" id="wizardBackBtn" type="button" hidden>Geri</button>
@@ -21599,7 +22022,6 @@
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
       /* Kaydet'in üstündeki kırmızı X de sayfayı kayıt
          yapılmadan kapatır; kayıtlı görevler etkilenmez */
-      document.getElementById("wizardCloseBtn").addEventListener("click", closeTemplateSheet);
       /* Yukarıda Tamam düğmesi yoktur; kapatma X ile, kayıt
          alt çubuktaki Kaydet ile yapılır */
       document.getElementById("templateSheet").addEventListener("click", function (ev) {
@@ -23323,6 +23745,7 @@
       var dutyWheelLockTimer = null;
       var dutyWheelSuppressUntil = 0;
       function wheelClickSound(lock) {
+        return; /* Tekerlek kaldırıldı; çevirme sesi yok */
         try {
           var AC = window.AudioContext || window.webkitAudioContext;
           if (AC) {
@@ -23520,7 +23943,7 @@
         var filterEmpty = document.getElementById("dutyFilterEmpty");
         var wheelWrap = document.getElementById("dutyWheelWrap");
         var titleEl = document.getElementById("dutyTitle");
-        if (!box || !titleEl) return;
+        if (!titleEl) return;
         /* Kartlar yalnızca seçili ayın listesinde/takviminde
            kayıtlı görevlerdir; kutuya yazıldıkça uyan kartlar
            tekerlekte kalır, uymayanlar kalkar. Bu ayda hiç
@@ -23532,6 +23955,10 @@
         var monthProfiles = dutyProfilesForSelectedMonth();
         var query = titleEl.value.trim();
         renderTitleGhost();
+        if (!box) {
+          if (empty) empty.hidden = monthProfiles.length > 0;
+          return;
+        }
         var sig = query + "|" + monthOf() + "|" + state.duties.length +
           "|" + (dutyWheelSelectedTitle || "");
         if (sig === dutyWheelSig) { dutyWheelUpdate(); return; }
@@ -25092,6 +25519,21 @@
             return;
           }
           startRobotVoiceType(key, btn, aiBody);
+        } else if (key === "mac") {
+          var macBody = document.getElementById("mpRobotBody");
+          if (!macBody || !macBody.textContent.trim()) {
+            robotVoiceToast("Okunacak maç anlatımı yok.");
+            return;
+          }
+          startRobotVoiceType(key, btn, macBody);
+        } else if (key.indexOf("macskor-") === 0) {
+          var skorBody = document.querySelector("[data-mp-voice-body='" + key + "']");
+          if (!skorBody || !skorBody.textContent.trim()) {
+            robotVoiceToast("Okunacak skor bilgisi yok.");
+            return;
+          }
+          skorBody.hidden = false;
+          startRobotVoiceType(key, btn, skorBody);
         } else if (key === "backup") {
           startBackupVoice(key, btn);
         } else if (key === "aiDetails") {
@@ -32082,6 +32524,894 @@
           gate.hidden = true;
           document.body.classList.remove("gate-open");
           renderApprovalStamp();
+        });
+      })();
+
+      /* ---------- Oynanacak Maçlar sayfası ----------
+         KKTC liglerinin maçları, sonuçları ve canlı skorları.
+         Veri aynı kökten maclar.json dosyasından okunur
+         (GitHub Actions ile KTFF fikstüründen güncellenir);
+         dosya okunamazsa telefonda saklanan son veri, o da
+         yoksa gömülü yedek kullanılır. Sayfa açıkken veri
+         60 saniyede bir yenilenir. Maçlar bölge bölge
+         gösterilir; arama takım, saha, bölge, saat, gün,
+         hafta ve lig üzerinden çalışır. Maça dokununca
+         "Görev olarak ekle" çıkar; görev Görev Ekle
+         akışında hazır doldurulur, kayıt kullanıcı onayıyla
+         yapılır. */
+      var MACLAR_YEDEK = {"guncelleme":"2026-12-19T04:21:33+03:00","kaynak":"KTFF (ktff.org)","ligler":[{"ad":"AKSA Süper Lig","slug":"aksa-super-lig-163","hafta":15,"maclar":[{"tarih":"2026-12-19","saat":"14:00","ev":"Küçük Kaymaklı TSK","dep":"Baf Ülkü Yurdu","saha":"Küçük Kaymaklı Şht. Hüseyin Ruso Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Esentepe KSKK","dep":"Aslanköy GSD","saha":"Esentepe Erdal Barut Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Değirmenlik SK","dep":"Yenicami AK","saha":"Cihangir Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Karşıyaka SK","dep":"Dumlupınar TSK","saha":"Karşıyaka Şampiyon Melekler Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Mesarya SK","dep":"China Bazaar Gençlik Gücü TSK","saha":"Paşaköy Hasan Onalt Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Mağusa Türk Gücü","dep":"Alsancak Yeşilova SK","saha":"Gazimağusa Dr. Fazıl Küçük Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Çetinkaya TSK","dep":"Cihangir GSK","saha":"Lefkoşa Atatürk Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"AKSA 1.Lig","slug":"aksa-1lig-164","hafta":15,"maclar":[{"tarih":"2026-12-19","saat":"14:00","ev":"Lefke TSK","dep":"Göçmenköy İYSK","saha":"Lefke 16 Ağustos Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Geçitkale GSK","dep":"Türk Ocağı Limasol SK","saha":"Geçitkale Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Akdoğan SK","dep":"Mormenekşe GBSK","saha":"Akdoğan Özgürlük Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"M. Hacıali Yılmazköy SK","dep":"Gönyeli SK","saha":"Yılmazköy Mustafa Üçöz Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Karaoğlanoğlu SK","dep":"Lapta Türk Birliği SK","saha":"Alsancak Mustafa Hidayet Çağlar Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Maraş GSK","dep":"DND L. Gençler Birliği SK","saha":"Maraş Necip Halil Kartal Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:00","ev":"Yeniboğaziçi DSK","dep":"Çello Dikmen Gücü SK","saha":"Yeniboğaziçi Osman Ergün Mehmet Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"AKSA A2 Süper Lig","slug":"aksa-a2-super-lig-165","hafta":15,"maclar":[{"tarih":"2026-12-19","saat":"11:30","ev":"Küçük Kaymaklı TSK","dep":"Baf Ülkü Yurdu","saha":"Küçük Kaymaklı Şht. Hüseyin Ruso Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Esentepe KSKK","dep":"Aslanköy GSD","saha":"Esentepe Erdal Barut Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Değirmenlik SK","dep":"Yenicami AK","saha":"Demirhan Ramadan Yücel Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Karşıyaka SK","dep":"Dumlupınar TSK","saha":"Karşıyaka Şampiyon Melekler Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Mesarya SK","dep":"China Bazaar Gençlik Gücü TSK","saha":"Turunçlu Hasan Bardakko Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Mağusa Türk Gücü","dep":"Alsancak Yeşilova SK","saha":"Gazimağusa Canbulat Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Çetinkaya TSK","dep":"Cihangir GSK","saha":"Ağırdağ Boğaz Ahmet Dayı Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"AKSA A2 1.Lig","slug":"aksa-a2-1lig-166","hafta":15,"maclar":[{"tarih":"2026-12-19","saat":"11:30","ev":"Lefke TSK","dep":"Göçmenköy İYSK","saha":"Lefke 16 Ağustos Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Geçitkale GSK","dep":"Türk Ocağı Limasol SK","saha":"Geçitkale Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Akdoğan SK","dep":"Mormenekşe GBSK","saha":"Akdoğan Özgürlük Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"M. Hacıali Yılmazköy SK","dep":"Gönyeli SK","saha":"Yılmazköy Mustafa Üçöz Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Karaoğlanoğlu SK","dep":"Lapta Türk Birliği SK","saha":"Karaoğlanoğlu Orhan Dural Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Maraş GSK","dep":"DND L. Gençler Birliği SK","saha":"Maraş Necip Halil Kartal Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Yeniboğaziçi DSK","dep":"Çello Dikmen Gücü SK","saha":"Yeniboğaziçi Osman Ergün Mehmet Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"BTM 1.Lig Kırmızı Grup","slug":"digiturk-kibris-btm-1lig-kirmizi-grup","hafta":8,"maclar":[{"tarih":"2026-12-19","saat":"10:45","ev":"Kaplıca Karadeniz 61 SK","dep":"Dipkarpaz SK","saha":"Kaplıca Emre Genç Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"10:45","ev":"Evleksiz Uni. Güvercinlik İYSK","dep":"Alacan Group Türkmenköy ASK","saha":"Güvercinlik Bay Therma Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"10:45","ev":"Dika SK","dep":"Boğaziçi SK","saha":"Dika Kırıkkale Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"10:45","ev":"Dörtyol SK","dep":"Vadili TÇBSK","saha":"Dörtyol Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:00","ev":"Hamitköy ŞHSK","dep":"Tuzlaspor","saha":"Hamitköy Esat Erdoğmuş Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"BTM 1.Lig Beyaz Grup","slug":"digiturk-kibris-btm-1lig-beyaz-grup","hafta":10,"maclar":[{"tarih":"2026-12-20","saat":"10:45","ev":"Akdeniz KVSD","dep":"Çamlıbel SKD","saha":"Akdeniz Mustafa Güneralp Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"10:45","ev":"Girne Halk Evi SK","dep":"Yalova SK","saha":"Girne 20 Temmuz Mete Adanır Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"10:45","ev":"Ortaköy SK","dep":"Ysabel Pınarbaşı ÇSK","saha":"Lefkoşa Ortaköy İrsen Küçük Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"10:45","ev":"Binatlı YSK","dep":"Denizli SK","saha":"Güzelyurt Üner Berkalp Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"10:45","ev":"Gaziveren SK","dep":"T. Ersalıcı Tepebaşı SK","saha":"Gaziveren Hüseyin Özkorkut Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Elit Lig","slug":"u17-elit-lig-245","hafta":12,"maclar":[{"tarih":"2026-12-19","saat":"14:30","ev":"Binatlı YSK","dep":"Dumlupınar TSK","saha":"Güzelyurt Binatlı Erhan Şendur Sahası","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:30","ev":"Çetinkaya TSK","dep":"Yenicami AK","saha":"Ağırdağ Boğaz Ahmet Dayı Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"09:00","ev":"Göçmenköy İYSK","dep":"Gönyeli SK","saha":"Göçmenköy Sentetik Sahası","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:30","ev":"Doğan Türk Birliği","dep":"DND L. Gençler Birliği SK","saha":"Ağırdağ Boğaz Ahmet Dayı Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:30","ev":"Mağusa Türk Gücü","dep":"Türk Ocağı Limasol SK","saha":"Gazimağusa Canbulat Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Bölgesel Lig 1.Grup","slug":"u17-bolgesel-lig-1grup","hafta":6,"maclar":[{"tarih":"2026-12-19","saat":"09:00","ev":"Baf Ülkü Yurdu","dep":"M. Hacıali Yılmazköy SK","saha":"Güzelyurt Baf Ülkü Yurdu Alpay Volkan Sahası","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:30","ev":"Yalova SK","dep":"Alayköy Gençlik SK","saha":"Güzelyurt Besim Erdenay Sahası","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Bölgesel Lig 2.Grup","slug":"u17-bolgesel-lig-2grup","hafta":6,"maclar":[{"tarih":"2026-12-19","saat":"09:00","ev":"Çello Dikmen Gücü SK","dep":"Küçük Kaymaklı TSK","saha":"Taşkent 15 Ağustos Şehitler Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:30","ev":"Taşkent TSK","dep":"Yenikent Perçinci SK","saha":"Taşkent 15 Ağustos Şehitler Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Bölgesel Lig 3.Grup","slug":"u17-bolgesel-lig-3grup","hafta":6,"maclar":[{"tarih":"2026-12-19","saat":"09:00","ev":"Lapta Türk Birliği SK","dep":"Alsancak Yeşilova SK","saha":"Lapta Şht. Şevket Kadir Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"11:30","ev":"Akdeniz Spor Birliği","dep":"Girne Halk Evi SK","saha":"Ağırdağ Boğaz Ahmet Dayı Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Bölgesel Lig 4.Grup","slug":"u17-bolgesel-lig-4grup","hafta":6,"maclar":[{"tarih":"2026-12-19","saat":"09:00","ev":"Akdoğan SK","dep":"Cihangir GSK","saha":"Akdoğan Özgürlük Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:30","ev":"Yeniboğaziçi DSK","dep":"Vadili TÇBSK","saha":"Yeniboğaziçi Osman Ergün Mehmet Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-19","saat":"14:30","ev":"Sinde ASK","dep":"Değirmenlik SK","saha":"İnönü Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Digiturk Kıbrıs U17 Bölgesel Lig 5.Grup","slug":"digiturk-kibris-u17-bolgesel-lig-5grup","hafta":6,"maclar":[{"tarih":"2026-12-20","saat":"09:00","ev":"Mutluyaka HSK","dep":"Maraş GSK","saha":"Gazimağusa Canbulat Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"11:30","ev":"Tuzlaspor","dep":"Civisil SK","saha":"Tuzla Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"},{"tarih":"2026-12-20","saat":"14:30","ev":"Mehmetçik TÇBSK","dep":"1461 İskele Trabzonspor","saha":"Maraş Necip Halil Kartal Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak"}]},{"ad":"Hitit Kıbrıs Kupası","slug":"hitit-kibris-kupasi","hafta":null,"maclar":[{"tarih":"2026-12-01","saat":"13:00","ev":"DND L. Gençler Birliği SK","dep":"Esentepe KSKK","saha":"İskele Cumhuriyet Stadı","skorEv":1,"skorDep":3,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"13","tur":"gol","oyuncu":"Barın Bozak","takim":"DND L. Gençler Birliği SK"},{"dk":"45+1","tur":"gol","oyuncu":"Boubacar Diallo","takim":"Esentepe KSKK"},{"dk":"62","tur":"gol","oyuncu":"Kaya Miroğlu Bahadır","takim":"Esentepe KSKK"},{"dk":"65","tur":"gol","oyuncu":"Frederic Koloto Vivien","takim":"Esentepe KSKK"}]},{"tarih":"2026-12-01","saat":"13:00","ev":"Küçük Kaymaklı TSK","dep":"Çetinkaya TSK","saha":"Küçük Kaymaklı Şht. Hüseyin Ruso Stadı","skorEv":2,"skorDep":1,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"12","tur":"gol","oyuncu":"Christopher Josue Fourmy","takim":"Çetinkaya TSK"},{"dk":"20","tur":"sari","oyuncu":"Gime Toure","takim":"Çetinkaya TSK"},{"dk":"40","tur":"sari","oyuncu":"Tuğra Kılıç","takim":"Çetinkaya TSK"},{"dk":"40","tur":"sari","oyuncu":"Muammer Tip","takim":"Çetinkaya TSK"},{"dk":"46","tur":"degisiklik","oyuncu":"Muammer Tip → Nehir Cantaş","takim":"Çetinkaya TSK"},{"dk":"46","tur":"degisiklik","oyuncu":"Deran Çöllo → Alp Gazi Emirkanı","takim":"Küçük Kaymaklı TSK"},{"dk":"49","tur":"gol","oyuncu":"Billy Auta Michael","takim":"Küçük Kaymaklı TSK"},{"dk":"51","tur":"sari","oyuncu":"Aşkın Kavaklı","takim":"Çetinkaya TSK"},{"dk":"60","tur":"degisiklik","oyuncu":"Arda Maydon → Orhan Çokbekler","takim":"Çetinkaya TSK"},{"dk":"72","tur":"sari","oyuncu":"Hasan Çakır","takim":"Küçük Kaymaklı TSK"},{"dk":"76","tur":"degisiklik","oyuncu":"Hasan Çakır → Kaan Erdoğan","takim":"Küçük Kaymaklı TSK"},{"dk":"80","tur":"degisiklik","oyuncu":"Tuğra Kılıç → Ayaz Tunç","takim":"Çetinkaya TSK"},{"dk":"80","tur":"degisiklik","oyuncu":"Aşkın Kavaklı → Aras Uysal","takim":"Çetinkaya TSK"},{"dk":"86","tur":"sari","oyuncu":"Nehir Cantaş","takim":"Çetinkaya TSK"},{"dk":"88","tur":"sari","oyuncu":"Babatunde Temitope Adeniji","takim":"Küçük Kaymaklı TSK"},{"dk":"90","tur":"gol","oyuncu":"Arda Kortay (Penaltı)","takim":"Küçük Kaymaklı TSK"},{"dk":"90","tur":"degisiklik","oyuncu":"Babatunde Temitope Adeniji → Tuğrul Çiftçioğlu","takim":"Küçük Kaymaklı TSK"},{"dk":"90","tur":"degisiklik","oyuncu":"Emre Nazik → Mehmet Öztürk","takim":"Küçük Kaymaklı TSK"}]},{"tarih":"2026-12-02","saat":"13:00","ev":"Türk Ocağı Limasol SK","dep":"Mesarya SK","saha":"Ağırdağ Boğaz Ahmet Dayı Stadı","skorEv":4,"skorDep":5,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"12","tur":"gol","oyuncu":"Emre Can Olur","takim":"Türk Ocağı Limasol SK"},{"dk":"20","tur":"gol","oyuncu":"Cevdet Güsel Alıcı","takim":"Türk Ocağı Limasol SK"},{"dk":"43","tur":"gol","oyuncu":"Diallo","takim":"Mesarya SK"},{"dk":"53","tur":"gol","oyuncu":"Miraç Çelik","takim":"Türk Ocağı Limasol SK"},{"dk":"57","tur":"gol","oyuncu":"Miraç Çelik","takim":"Türk Ocağı Limasol SK"},{"dk":"66","tur":"gol","oyuncu":"Kingsley (kendi kalesine)","takim":"Mesarya SK"},{"dk":"74","tur":"gol","oyuncu":"Cemal Şevket Kurt","takim":"Mesarya SK"},{"dk":"85","tur":"gol","oyuncu":"Diallo","takim":"Mesarya SK"},{"dk":"90+8","tur":"kirmizi","oyuncu":"Oğuzhan","takim":"Mesarya SK"},{"dk":"104","tur":"gol","oyuncu":"Abdullah Erol","takim":"Mesarya SK"}]},{"tarih":"2026-12-02","saat":"13:00","ev":"Aslanköy GSD","dep":"Değirmenlik SK","saha":"Gaziköy Şenol Stadı","skorEv":6,"skorDep":0,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"22","tur":"gol","oyuncu":"Sadık Balarabe","takim":"Aslanköy GSD"},{"dk":"29","tur":"gol","oyuncu":"Andy Okpe","takim":"Aslanköy GSD"},{"dk":"30","tur":"sari","oyuncu":"Osman Erbay","takim":"Değirmenlik SK"},{"dk":"31","tur":"gol","oyuncu":"Andy Okpe","takim":"Aslanköy GSD"},{"dk":"42","tur":"gol","oyuncu":"Andy Okpe","takim":"Aslanköy GSD"},{"dk":"46","tur":"degisiklik","oyuncu":"Aboubacar Bemba Sangare → Hasan Osmanlızadeler","takim":"Aslanköy GSD"},{"dk":"46","tur":"degisiklik","oyuncu":"Andy Okpe → Ubeydullah Bayır","takim":"Aslanköy GSD"},{"dk":"46","tur":"degisiklik","oyuncu":"Halil İbrahim Uçar → Hascan Kırmaz","takim":"Aslanköy GSD"},{"dk":"46","tur":"degisiklik","oyuncu":"Sadık Balarabe → Zeka Korkmazel","takim":"Aslanköy GSD"},{"dk":"46","tur":"degisiklik","oyuncu":"Cemal Koççat → Tanur Cincioğlu","takim":"Değirmenlik SK"},{"dk":"46","tur":"degisiklik","oyuncu":"Mustafa Karaismailoğlu → Tekin Gürgöze","takim":"Değirmenlik SK"},{"dk":"53","tur":"gol","oyuncu":"Hüseyin Kasaboğlu","takim":"Aslanköy GSD"},{"dk":"61","tur":"gol","oyuncu":"Ubeydullah Bayır","takim":"Aslanköy GSD"},{"dk":"62","tur":"degisiklik","oyuncu":"Sinan Öğüt → Tahir Gazi","takim":"Aslanköy GSD"},{"dk":"77","tur":"degisiklik","oyuncu":"Mehmet Fatih Atılğan → Gökhan Gök","takim":"Değirmenlik SK"}]},{"tarih":"2026-12-02","saat":"13:00","ev":"Baf Ülkü Yurdu","dep":"Karşıyaka SK","saha":"Güzelyurt Üner Berkalp Stadı","skorEv":3,"skorDep":5,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"15","tur":"gol","oyuncu":"Salih Sakallı","takim":"Baf Ülkü Yurdu"},{"dk":"25","tur":"gol","oyuncu":"Cheıkh Mahfouz Kande","takim":"Karşıyaka SK"},{"dk":"32","tur":"gol","oyuncu":"Mustafa Yorulmaz","takim":"Baf Ülkü Yurdu"},{"dk":"41","tur":"gol","oyuncu":"Wesley Nurettin Mcdonald","takim":"Karşıyaka SK"},{"dk":"44","tur":"gol","oyuncu":"Hadjı Drame","takim":"Baf Ülkü Yurdu"},{"dk":"45+3","tur":"sari","oyuncu":"Salih Sakallı","takim":"Baf Ülkü Yurdu"},{"dk":"45+3","tur":"sari","oyuncu":"Ahmet Duran Ceyhan","takim":"Baf Ülkü Yurdu"},{"dk":"45+4","tur":"gol","oyuncu":"Mel Lıdee Yoane Claude Lasme (Penaltı)","takim":"Karşıyaka SK"},{"dk":"46","tur":"degisiklik","oyuncu":"Wesley Nurettin Mcdonald → Fırat Emre Batıhan","takim":"Karşıyaka SK"},{"dk":"46","tur":"degisiklik","oyuncu":"Evanonya Kossı Adetu → Hüseyin Çiftçi","takim":"Baf Ülkü Yurdu"},{"dk":"46","tur":"degisiklik","oyuncu":"Ali Kerim Yeşim → Yusuf Yıldız","takim":"Baf Ülkü Yurdu"},{"dk":"46","tur":"degisiklik","oyuncu":"Çınar Gökçeli → Hasan Sedatgil","takim":"Baf Ülkü Yurdu"},{"dk":"55","tur":"gol","oyuncu":"Mel Lıdee Yoane Claude Lasme","takim":"Karşıyaka SK"},{"dk":"64","tur":"gol","oyuncu":"Mel Lıdee Yoane Claude Lasme","takim":"Karşıyaka SK"},{"dk":"70","tur":"sari","oyuncu":"Muhammet Hasan Çirkin","takim":"Baf Ülkü Yurdu"},{"dk":"70","tur":"degisiklik","oyuncu":"Mustafa Yorulmaz → Tuğha Doruk Börekci","takim":"Baf Ülkü Yurdu"},{"dk":"76","tur":"sari","oyuncu":"Süleyman Batuk","takim":"Karşıyaka SK"},{"dk":"76","tur":"degisiklik","oyuncu":"Cheıkh Mahfouz Kande → Rıfat Yıldırım","takim":"Karşıyaka SK"},{"dk":"80","tur":"degisiklik","oyuncu":"Salih Sakallı → Hasan Erdelhun","takim":"Baf Ülkü Yurdu"},{"dk":"86","tur":"sari","oyuncu":"Yusuf Yıldız","takim":"Baf Ülkü Yurdu"},{"dk":"86","tur":"degisiklik","oyuncu":"Hanıbal Fawzı Sassı Saıd → Halil Köprücü","takim":"Karşıyaka SK"},{"dk":"87","tur":"sari","oyuncu":"Ufuk Şimşek","takim":"Karşıyaka SK"}]},{"tarih":"2026-12-02","saat":"18:00","ev":"China Bazaar Gençlik Gücü TSK","dep":"Dumlupınar TSK","saha":"Lefkoşa Atatürk Stadı","skorEv":4,"skorDep":4,"durum":"oynandi","not":"2. Tur · Penaltılar 3-1","olaylar":[{"dk":"8","tur":"gol","oyuncu":"Berk Büyükkal","takim":"Dumlupınar TSK"},{"dk":"13","tur":"gol","oyuncu":"Issiaka Bamba","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"16","tur":"gol","oyuncu":"Berk Büyükkal","takim":"Dumlupınar TSK"},{"dk":"25","tur":"degisiklik","oyuncu":"Chrıstıan Mızode Robert → Rasim Çalış","takim":"Dumlupınar TSK"},{"dk":"33","tur":"sari","oyuncu":"Orhan Kalaycı","takim":"Dumlupınar TSK"},{"dk":"36","tur":"gol","oyuncu":"Wısdom Samuel","takim":"Dumlupınar TSK"},{"dk":"40","tur":"sari","oyuncu":"Turan Altay","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"45","tur":"gol","oyuncu":"İsmail Bulut","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"54","tur":"sari","oyuncu":"Mustafa Erendağ","takim":"Dumlupınar TSK"},{"dk":"56","tur":"gol","oyuncu":"Amara Fofana (Penaltı)","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"57","tur":"gol","oyuncu":"Rasim Çalış","takim":"Dumlupınar TSK"},{"dk":"60","tur":"degisiklik","oyuncu":"Alihan Ak → Mert Güçlücan","takim":"Dumlupınar TSK"},{"dk":"61","tur":"degisiklik","oyuncu":"Semih Ünaldı → Arif Uysal","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"61","tur":"degisiklik","oyuncu":"Mustafa Sakallı → Vakkas Kaynarca","takim":"Dumlupınar TSK"},{"dk":"75","tur":"gol","oyuncu":"Amara Fofana","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"75","tur":"sari","oyuncu":"Hüseyin Mertol","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"82","tur":"degisiklik","oyuncu":"Nazım Deveci → Osman Şanverdi","takim":"Dumlupınar TSK"},{"dk":"82","tur":"degisiklik","oyuncu":"Mehmet Altın → Mahmut Yumuşak","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"90+5","tur":"sari","oyuncu":"Berk Büyükkal","takim":"Dumlupınar TSK"},{"dk":"90+5","tur":"sari","oyuncu":"Ünal Kaya","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"91","tur":"degisiklik","oyuncu":"Wısdom Samuel → Alikemal Karaca","takim":"Dumlupınar TSK"},{"dk":"91","tur":"degisiklik","oyuncu":"Farouk Dadzıe → Sekou Sonko","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"102","tur":"degisiklik","oyuncu":"Mustafa Kemal Atlar → Erdem Zekioğulları","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"110","tur":"sari","oyuncu":"Mahmut Yumuşak","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"112","tur":"sari","oyuncu":"Yasin Kurt","takim":"Dumlupınar TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Amara Fofana (Gol)","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Yasin Kurt (Kaçırdı)","takim":"Dumlupınar TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Mert Güçlücan (Gol)","takim":"Dumlupınar TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Ünal Kaya (Gol)","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Orhan Kalaycı (Kaçırdı)","takim":"Dumlupınar TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Ahmet Sönmez (Gol)","takim":"China Bazaar Gençlik Gücü TSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Olcay Mahmut Aykut (Kaçırdı)","takim":"Dumlupınar TSK"}]},{"tarih":"2026-12-16","saat":"13:00","ev":"Doğan Türk Birliği","dep":"Cihangir GSK","saha":"Girne 20 Temmuz Mete Adanır Stadı","skorEv":1,"skorDep":1,"durum":"oynandi","not":"2. Tur · Penaltılar 4-2","olaylar":[{"dk":"71","tur":"gol","oyuncu":"Laurys Ndong Meye","takim":"Cihangir GSK"},{"dk":"74","tur":"gol","oyuncu":"Arda Eren Metin","takim":"Doğan Türk Birliği"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Muhittin Tümbül (Gol)","takim":"Doğan Türk Birliği"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Yakup Şen (Kaçırdı)","takim":"Cihangir GSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Erhun Öztümer (Gol)","takim":"Doğan Türk Birliği"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Fikret Yağcıoğlu (Kaçırdı)","takim":"Cihangir GSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Ufuk Andiç (Kaçırdı)","takim":"Doğan Türk Birliği"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Yasin Doğan (Gol)","takim":"Cihangir GSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Babacar Mbaye Diop (Gol)","takim":"Doğan Türk Birliği"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Laurys Ndong Meye (Gol)","takim":"Cihangir GSK"},{"dk":"Penaltı","tur":"penalti","oyuncu":"Arda Eren Metin (Gol)","takim":"Doğan Türk Birliği"}]},{"tarih":"2026-12-16","saat":"13:00","ev":"Alsancak Yeşilova SK","dep":"Mağusa Türk Gücü","saha":"Alsancak Mustafa Hidayet Çağlar Stadı","skorEv":0,"skorDep":3,"durum":"oynandi","not":"2. Tur","olaylar":[{"dk":"51","tur":"gol","oyuncu":"Emmanuel Ernest (Penaltı)","takim":"Mağusa Türk Gücü"},{"dk":"76","tur":"gol","oyuncu":"Gökcan","takim":"Mağusa Türk Gücü"},{"dk":"90","tur":"gol","oyuncu":"Emmanuel Ernest","takim":"Mağusa Türk Gücü"}]}]},{"ad":"KTFF Süper Kupa","slug":"ktff-super-kupa","hafta":null,"maclar":[{"tarih":"2026-12-25","saat":"18:00","ev":"China Bazaar Gençlik Gücü TSK","dep":"Cihangir GSK","saha":"Lefkoşa Atatürk Stadı","skorEv":null,"skorDep":null,"durum":"oynanacak","not":"Final"}]},{"ad":"U21 Ligi","slug":"u21-ligi","hafta":null,"maclar":[]}]};
+      var MP_REGIONS = ["Lefkoşa", "Girne", "Gazimağusa", "İskele", "Güzelyurt", "Lefke", "Diğer"];
+      var MP_DAY_NAMES = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+      var MP_CACHE_KEY = "polis-mesai-maclar-v1";
+      var mpData = null;
+      var mpFilter = { q: "", lig: "", hafta: "", gun: "" };
+      var mpCalCursor = null;
+      var mpTimer = null;
+      var mpClosedRegions = {};
+      var mpOpenMatchId = "";
+      var mpLastFocus = null;
+
+      function mpRegionOf(saha) {
+        var name = String(saha || "").trim();
+        if (!name) return "Diğer";
+        var exact = sahaByName(name);
+        if (exact) return exact.region;
+        var words = sahaWordsOf(name);
+        var best = null, bestScore = 0;
+        for (var i = 0; i < SAHA_INDEX.length; i++) {
+          var cand = SAHA_INDEX[i];
+          var distinctive = cand.words.filter(function (w) { return !SAHA_GENERIC[w]; });
+          if (!distinctive.length) continue;
+          var all = distinctive.every(function (w) { return words.indexOf(w) !== -1; });
+          if (all && distinctive.length > bestScore) { best = cand; bestScore = distinctive.length; }
+        }
+        return best ? best.region : "Diğer";
+      }
+      function mpParseDate(key) {
+        if (!key) return null;
+        var p = String(key).split("-");
+        if (p.length !== 3) return null;
+        var d = new Date(+p[0], +p[1] - 1, +p[2]);
+        return isNaN(d.getTime()) ? null : d;
+      }
+      function mpDateText(key) {
+        var d = mpParseDate(key);
+        if (!d) return "Tarih bekleniyor";
+        return d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear() + " " + MP_DAY_NAMES[d.getDay()];
+      }
+      function mpFlatten() {
+        var out = [];
+        if (!mpData || !Array.isArray(mpData.ligler)) return out;
+        mpData.ligler.forEach(function (lig, li) {
+          (lig.maclar || []).forEach(function (m, mi) {
+            out.push({
+              id: li + "-" + mi,
+              lig: lig.ad || "", slug: lig.slug || "",
+              hafta: (lig.hafta === null || lig.hafta === undefined) ? null : lig.hafta,
+              tarih: m.tarih || "", saat: m.saat || "",
+              ev: m.ev || "", dep: m.dep || "", saha: m.saha || "",
+              skorEv: (m.skorEv === null || m.skorEv === undefined) ? null : m.skorEv,
+              skorDep: (m.skorDep === null || m.skorDep === undefined) ? null : m.skorDep,
+              durum: m.durum || "oynanacak",
+              not: m.not || "",
+              evLogo: m.evLogo || "", depLogo: m.depLogo || "",
+              olaylar: Array.isArray(m.olaylar) ? m.olaylar : [],
+              bolge: mpRegionOf(m.saha)
+            });
+          });
+        });
+        return out;
+      }
+      function mpStartMs(m) {
+        var d = mpParseDate(m.tarih);
+        if (!d || !m.saat) return null;
+        var p = m.saat.split(":");
+        d.setHours(+p[0] || 0, +p[1] || 0, 0, 0);
+        return d.getTime();
+      }
+      function mpIsLive(m, nowMs) {
+        if (m.durum === "canli") return true;
+        if (m.durum === "oynandi") return false;
+        var s = mpStartMs(m);
+        if (s === null) return false;
+        return nowMs >= s && nowMs < s + 2.25 * 3600000;
+      }
+      function mpHasScore(m) { return m.skorEv !== null && m.skorDep !== null; }
+      function mpSearchWords(m) {
+        var d = mpParseDate(m.tarih);
+        var parts = [m.ev, m.dep, m.saha, m.bolge, m.lig, m.saat,
+          m.saat ? m.saat.replace(":", ".") : "",
+          m.hafta !== null ? m.hafta + ". hafta" : "",
+          m.hafta !== null ? String(m.hafta) : "",
+          d ? MP_DAY_NAMES[d.getDay()] : "",
+          d ? d.getDate() + " " + MONTH_NAMES[d.getMonth()] : "",
+          d ? d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear() : "",
+          m.not || ""];
+        return norm(parts.join(" ")).split(/[^a-z0-9.]+/).filter(function (w) { return !!w; });
+      }
+      function mpSearchOk(m, q) {
+        var query = norm(q || "").replace(/:/g, ".").trim();
+        if (!query) return true;
+        var words = mpSearchWords(m);
+        var joined = words.join(" ");
+        return query.split(/[^a-z0-9.]+/).filter(function (w) { return !!w; }).every(function (qw) {
+          if (joined.indexOf(qw) !== -1) return true;
+          return words.some(function (w) { return w.indexOf(qw) === 0; });
+        });
+      }
+      function mpFiltered(ignoreGun) {
+        return mpFlatten().filter(function (m) {
+          if (mpFilter.lig && m.lig !== mpFilter.lig) return false;
+          if (mpFilter.hafta !== "" && String(m.hafta) !== String(mpFilter.hafta)) return false;
+          if (!ignoreGun && mpFilter.gun && m.tarih !== mpFilter.gun) return false;
+          return mpSearchOk(m, mpFilter.q);
+        });
+      }
+      function mpSortMatches(list) {
+        return list.slice().sort(function (a, b) {
+          var ka = (a.tarih || "9999-99-99") + " " + (a.saat || "99:99");
+          var kb = (b.tarih || "9999-99-99") + " " + (b.saat || "99:99");
+          return ka < kb ? -1 : ka > kb ? 1 : 0;
+        });
+      }
+      function mpUpdatedText() {
+        var el = document.getElementById("mpUpdated");
+        if (!el) return;
+        var g = mpData && mpData.guncelleme ? new Date(mpData.guncelleme) : null;
+        if (g && !isNaN(g.getTime())) {
+          el.textContent = "Son güncelleme: " + g.getDate() + " " + MONTH_NAMES[g.getMonth()] + " " +
+            g.getFullYear() + " " + pad(g.getHours()) + "." + pad(g.getMinutes());
+        } else {
+          el.textContent = "Maç bilgileri gösteriliyor";
+        }
+      }
+      function mpRenderLeagueChips() {
+        var wrap = document.getElementById("mpLeagueChips");
+        if (!wrap) return;
+        var names = [];
+        if (mpData && Array.isArray(mpData.ligler)) {
+          mpData.ligler.forEach(function (l) { if (l.ad && names.indexOf(l.ad) === -1) names.push(l.ad); });
+        }
+        var html = "<button type='button' class='mp-chip" + (mpFilter.lig === "" ? " on" : "") +
+          "' data-mp-lig=''>Tüm Ligler</button>";
+        names.forEach(function (n) {
+          html += "<button type='button' class='mp-chip" + (mpFilter.lig === n ? " on" : "") +
+            "' data-mp-lig='" + esc(n) + "'>" + esc(n) + "</button>";
+        });
+        wrap.innerHTML = html;
+      }
+      function mpRenderWeekChips() {
+        var wrap = document.getElementById("mpWeekChips");
+        if (!wrap) return;
+        var weeks = [];
+        mpFlatten().forEach(function (m) {
+          if (mpFilter.lig && m.lig !== mpFilter.lig) return;
+          if (m.hafta !== null && weeks.indexOf(m.hafta) === -1) weeks.push(m.hafta);
+        });
+        weeks.sort(function (a, b) { return a - b; });
+        var html = "<button type='button' class='mp-chip" + (mpFilter.hafta === "" ? " on" : "") +
+          "' data-mp-hafta=''>Tüm Haftalar</button>";
+        weeks.forEach(function (w) {
+          html += "<button type='button' class='mp-chip" + (String(mpFilter.hafta) === String(w) ? " on" : "") +
+            "' data-mp-hafta='" + w + "'>" + w + ". Hafta</button>";
+        });
+        wrap.innerHTML = html;
+        wrap.hidden = weeks.length === 0;
+      }
+      function mpRenderCalendar() {
+        var title = document.getElementById("mpCalTitle");
+        var grid = document.getElementById("mpCalGrid");
+        var clear = document.getElementById("mpCalClear");
+        if (!title || !grid) return;
+        var now = new Date();
+        if (!mpCalCursor) mpCalCursor = { y: now.getFullYear(), m: now.getMonth() };
+        var y = mpCalCursor.y, mo = mpCalCursor.m;
+        title.textContent = MONTH_NAMES[mo] + " " + y;
+        var matchDays = {};
+        mpFiltered(true).forEach(function (m) { if (m.tarih) matchDays[m.tarih] = true; });
+        var first = new Date(y, mo, 1);
+        var startOffset = (first.getDay() + 6) % 7;
+        var daysInMonth = new Date(y, mo + 1, 0).getDate();
+        var todayKey = dateStr(now.getFullYear(), now.getMonth() + 1, now.getDate());
+        var html = "";
+        for (var i = 0; i < startOffset; i++) html += "<span></span>";
+        for (var d = 1; d <= daysInMonth; d++) {
+          var key = dateStr(y, mo + 1, d);
+          var cls = "mp-cal-day";
+          if (key === todayKey) cls += " today";
+          if (key === mpFilter.gun) cls += " sel";
+          html += "<button type='button' class='" + cls + "' data-mp-day='" + key + "'" +
+            " aria-label='" + d + " " + MONTH_NAMES[mo] + (matchDays[key] ? ", maç var" : "") + "'>" +
+            "<span>" + d + "</span>" + (matchDays[key] ? "<span class='mp-cal-dot' aria-hidden='true'></span>" : "") +
+            "</button>";
+        }
+        grid.innerHTML = html;
+        if (clear) clear.hidden = !mpFilter.gun;
+      }
+      var MP_PITCH_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M12 5v14'/><circle cx='12' cy='12' r='3'/><path d='M3 9h3v6H3M21 9h-3v6h3'/></svg>";
+      var MP_CHEV_SVG = "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 9l6 6 6-6'/></svg>";
+      function mpMatchCardHtml(m, nowMs) {
+        var live = mpIsLive(m, nowMs);
+        var scored = mpHasScore(m);
+        var done = m.durum === "oynandi" || (scored && !live);
+        var scoreHtml = scored
+          ? "<span class='mp-score'>" + m.skorEv + " - " + m.skorDep + "</span>"
+          : "<span class='mp-score vs'>vs</span>";
+        var evLogo = m.evLogo ? "<img src='" + esc(m.evLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "";
+        var depLogo = m.depLogo ? "<img src='" + esc(m.depLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "";
+        var leagueText = esc(m.lig) + (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
+          (m.not ? " · " + esc(m.not) : "");
+        return "<article class='mp-match" + (mpOpenMatchId === m.id ? " open" : "") + "' data-mp-match='" + m.id + "'>" +
+          "<div class='mp-match-top'><span class='mp-match-date'>" + esc(mpDateText(m.tarih)) + "</span>" +
+          (m.saat ? "<span class='mp-match-time'>" + esc(m.saat.replace(":", ".")) + "</span>" : "") +
+          (live ? "<span class='mp-live'>CANLI</span>" : "") +
+          (done ? "<span class='mp-done-chip'>Maç Sonucu</span>" : "") + "</div>" +
+          "<div class='mp-teams'><div class='mp-team'>" + evLogo + "<span>" + esc(m.ev) + "</span></div>" +
+          scoreHtml +
+          "<div class='mp-team away'>" + depLogo + "<span>" + esc(m.dep) + "</span></div></div>" +
+          "<div class='mp-meta'>" + MP_PITCH_SVG + "<span>" + esc(m.saha || "Saha bekleniyor") + "</span>" +
+          "<span class='mp-league'>" + leagueText + "</span></div>" +
+          "<div class='mp-actions'>" + mpFollowBtnHtml(m) + "<button type='button' class='mp-add-btn' data-mp-add='" + m.id + "'>" +
+          "<svg width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg>" +
+          "Görev olarak ekle</button></div></article>";
+      }
+
+      /* ---------- Maç detayı + robot anlatımı ---------- */
+      var mpDetailId = "";
+      function mpStopVoice() {
+        try { if (typeof stopRobotVoice === "function") stopRobotVoice(true); } catch (e) { /* yoksay */ }
+      }
+      function mpDkNum(dk) {
+        if (dk === "Penaltı") return 999;
+        var m = /^(\d+)(?:\+(\d+))?/.exec(dk || "");
+        return m ? parseInt(m[1], 10) * 10 + parseInt(m[2] || "0", 10) : 500;
+      }
+      function mpSortedEvents(m) {
+        return (m.olaylar || []).slice().sort(function (a, b) { return mpDkNum(a.dk) - mpDkNum(b.dk); });
+      }
+      var MP_BALL_SVG = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7l3.2 2.3-1.2 3.7h-4L8.8 9.3z'/><path d='M12 3v4M20.5 9l-5.3.3M17.5 19.5 14 13M6.5 19.5 10 13M3.5 9l5.3.3'/></svg>";
+      function mpEventIcon(tur) {
+        if (tur === "sari") return "<span class='mp-cardrect sari' aria-label='Sarı kart'></span>";
+        if (tur === "kirmizi") return "<span class='mp-cardrect kirmizi' aria-label='Kırmızı kart'></span>";
+        if (tur === "degisiklik") return "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 7h13l-3-3'/><path d='M20 17H7l3 3'/></svg>";
+        if (tur === "penalti") return "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='3.4'/></svg>";
+        return MP_BALL_SVG;
+      }
+      function mpEventLabel(e) {
+        if (e.tur === "gol") return "Gol";
+        if (e.tur === "sari") return "Sarı kart";
+        if (e.tur === "kirmizi") return "Kırmızı kart";
+        if (e.tur === "degisiklik") return "Oyuncu değişikliği";
+        if (e.tur === "penalti") return "Penaltı atışı";
+        return "";
+      }
+      function mpHaftaText(m) {
+        if (m.hafta === null || m.hafta === undefined || m.hafta === "") return "";
+        return /^\d+$/.test(String(m.hafta)) ? m.hafta + ". Hafta" : String(m.hafta);
+      }
+      function mpNarrate(m) {
+        var paras = [];
+        var tarih = mpDateText(m.tarih);
+        var hafta = mpHaftaText(m);
+        var ligHafta = m.lig + (hafta ? " " + hafta : "");
+        var evs = mpSortedEvents(m);
+        var goller = evs.filter(function (e) { return e.tur === "gol"; });
+        var sarilar = evs.filter(function (e) { return e.tur === "sari"; });
+        var kirmizilar = evs.filter(function (e) { return e.tur === "kirmizi"; });
+        var degisimler = evs.filter(function (e) { return e.tur === "degisiklik"; });
+        var penaltlar = evs.filter(function (e) { return e.tur === "penalti"; });
+        function golText(list) {
+          return list.map(function (e) {
+            var pen = /\(Penaltı\)/.test(e.oyuncu) ? " penaltıdan" : "";
+            var kk = /kendi kalesine/.test(e.oyuncu) ? " kendi kalesine" : "";
+            var ad = e.oyuncu.replace(/\s*\((Penaltı|kendi kalesine)\)/g, "");
+            return e.dk + ". dakikada " + ad + " (" + e.takim + ")" + pen + kk;
+          }).join(", ");
+        }
+        var live = mpIsLive(m, Date.now());
+        var scored = mpHasScore(m);
+        if (live || scored) {
+          var skor = m.ev + " " + m.skorEv + " - " + m.skorDep + " " + m.dep;
+          if (live) {
+            paras.push("Maç şu an devam ediyor. Skor: " + skor + ".");
+          } else {
+            paras.push("Maç sonucu: " + skor + ".");
+            if (m.skorEv > m.skorDep) paras.push(m.ev + " maçı kazandı.");
+            else if (m.skorDep > m.skorEv) paras.push(m.dep + " maçı kazandı.");
+            else paras.push("Maç berabere bitti.");
+          }
+          if (goller.length) {
+            paras.push((live ? "Şu ana kadarki goller: " : "Goller: ") + golText(goller) + ".");
+          } else if (!evs.length) {
+            paras.push("Bu maç için gol ve kart bilgisi henüz yok.");
+          }
+          if (kirmizilar.length) {
+            paras.push(kirmizilar.map(function (e) {
+              return e.oyuncu + " (" + e.takim + ") " + e.dk + ". dakikada kırmızı kart gördü";
+            }).join("; ") + ".");
+          }
+          if (sarilar.length) {
+            paras.push("Sarı kart görenler: " + sarilar.map(function (e) {
+              return e.oyuncu + " (" + e.takim + ", " + e.dk + ". dakika)";
+            }).join(", ") + ".");
+          }
+          if (degisimler.length) {
+            paras.push("Maçta toplam " + degisimler.length + " oyuncu değişikliği yapıldı.");
+          }
+          if (penaltlar.length) {
+            var pe = penaltlar.filter(function (e) { return e.takim === m.ev && /\(Gol\)/.test(e.oyuncu); }).length;
+            var pd = penaltlar.filter(function (e) { return e.takim === m.dep && /\(Gol\)/.test(e.oyuncu); }).length;
+            var kaz = pe > pd ? m.ev : (pd > pe ? m.dep : "");
+            paras.push("Penaltı atışları " + pe + " - " + pd + (kaz ? " " + kaz + " üstünlüğüyle" : "") + " sonuçlandı.");
+          }
+          paras.push("Maç " + tarih + " günü" + (m.saha ? " " + m.saha + "'nda" : "") +
+            " oynandı. " + ligHafta + " karşılaşmasıydı.");
+        } else {
+          paras.push(tarih + " günü saat " + (m.saat || "").replace(":", ".") + "'de" +
+            (m.saha ? " " + m.saha + "'nda " : " ") + m.ev + " ile " + m.dep + " karşılaşacak.");
+          paras.push("Bu maç " + ligHafta + " karşılaşmasıdır. Maç başlayınca goller, kartlar ve oyuncu değişiklikleri burada görünecek.");
+        }
+        return paras;
+      }
+      function mpSetDetailVisible(showDetail) {
+        var body = document.getElementById("mpBody");
+        var detail = document.getElementById("mpDetail");
+        if (!body || !detail) return;
+        Array.prototype.forEach.call(body.children, function (el) {
+          if (el === detail) el.hidden = !showDetail;
+          else el.hidden = showDetail;
+        });
+      }
+      function mpCloseDetail() {
+        mpStopVoice();
+        mpDetailId = "";
+        mpSetDetailVisible(false);
+      }
+      function mpOpenDetail(m) {
+        mpStopVoice();
+        mpDetailId = m.id;
+        var box = document.getElementById("mpDetail");
+        if (!box) return;
+        var robotSrc = "";
+        var rimg = document.getElementById("mpRobotImg");
+        if (rimg) robotSrc = rimg.getAttribute("src") || "";
+        var live = mpIsLive(m, Date.now());
+        var scored = mpHasScore(m);
+        var scoreHtml;
+        if (live) {
+          scoreHtml = "<div class='mp-ds-num'>" + m.skorEv + " - " + m.skorDep + "</div>" +
+            "<span class='mp-live'>CANLI</span>";
+        } else if (scored) {
+          scoreHtml = "<div class='mp-ds-num'>" + m.skorEv + " - " + m.skorDep + "</div>" +
+            "<div class='mp-score-label'>Maç Sonucu</div>";
+        } else {
+          scoreHtml = "<div class='mp-ds-vs'>" + esc((m.saat || "").replace(":", ".")) + "</div>" +
+            "<div class='mp-score-label'>Maç Saati</div>";
+        }
+        var evs = mpSortedEvents(m);
+        var eventsHtml;
+        if (evs.length) {
+          eventsHtml = evs.map(function (e) {
+            return "<div class='mp-event'><span class='mp-ev-dk'>" +
+              esc(e.dk === "Penaltı" ? "Pen." : e.dk + "'") + "</span>" +
+              "<span class='mp-ev-icon'>" + mpEventIcon(e.tur) + "</span>" +
+              "<div class='mp-ev-main'><div class='mp-ev-player'>" + esc(e.oyuncu) + "</div>" +
+              "<div class='mp-ev-team'>" + esc(mpEventLabel(e)) + " · " + esc(e.takim) + "</div></div></div>";
+          }).join("");
+        } else if (!live && !scored) {
+          eventsHtml = "<div class='mp-events-empty'>Maç henüz başlamadı. Goller, kartlar ve oyuncu değişiklikleri maç başlayınca burada görünecek.</div>";
+        } else {
+          eventsHtml = "<div class='mp-events-empty'>Bu maç için olay bilgisi yok.</div>";
+        }
+        var paras = mpNarrate(m).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var speaker = (typeof robotVoiceBtnHtml === "function")
+          ? robotVoiceBtnHtml("mac", "Maç anlatımını sesli oku") : "";
+        box.innerHTML =
+          "<button class='mp-detail-back' type='button' id='mpDetailBack'>" +
+            "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg>" +
+            "Maçlara Dön</button>" +
+          "<div class='mp-detail-card'>" +
+            "<div class='mp-detail-meta'>" + esc(m.lig) + (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
+              " · " + esc(mpDateText(m.tarih)) + " · " + esc((m.saat || "").replace(":", ".")) + "</div>" +
+            "<div class='mp-detail-teams'>" +
+              "<div class='mp-detail-team'>" + (m.evLogo ? "<img src='" + esc(m.evLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+                "<div class='mp-dt-name'>" + esc(m.ev) + "</div></div>" +
+              "<div class='mp-detail-score'>" + scoreHtml + "</div>" +
+              "<div class='mp-detail-team'>" + (m.depLogo ? "<img src='" + esc(m.depLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+                "<div class='mp-dt-name'>" + esc(m.dep) + "</div></div>" +
+            "</div>" +
+            (m.saha ? "<div class='mp-detail-venue'>" + MP_PITCH_SVG + "<span>" + esc(m.saha) + "</span></div>" : "") +
+            (m.not ? "<div class='mp-note'>" + esc(m.not) + "</div>" : "") +
+          "</div>" +
+          "<div class='mp-rbt'>" +
+            (robotSrc ? "<img class='mp-rbt-img' src='" + robotSrc + "' alt='Polis Mesai robotu'>" : "") +
+            "<div class='mp-rbt-main'><div class='mp-rbt-head'><h3>Robot Anlatımı</h3>" + speaker + "</div>" +
+            "<div class='mp-rbt-body' id='mpRobotBody'>" + paras + "</div></div>" +
+          "</div>" +
+          "<div class='mp-events'><h3>Maç Olayları</h3>" + eventsHtml + "</div>" +
+          "<div class='mp-detail-actions'><button class='mp-add-btn' type='button' id='mpDetailAdd'>Görev olarak ekle</button>" +
+          "<button class='mp-follow-btn" + (mpIsFollowed(m) ? " on" : "") + "' type='button' id='mpDetailFollow' aria-pressed='" + (mpIsFollowed(m) ? "true" : "false") + "'>" + MP_STAR_SVG + (mpIsFollowed(m) ? "Takipte" : "Takip Et") + "</button></div>";
+        mpSetDetailVisible(true);
+        var back = document.getElementById("mpDetailBack");
+        if (back) back.addEventListener("click", mpCloseDetail);
+        var add = document.getElementById("mpDetailAdd");
+        if (add) add.addEventListener("click", function () { mpAddAsDuty(m.id); });
+        var fol = document.getElementById("mpDetailFollow");
+        if (fol) fol.addEventListener("click", function () { mpToggleFollow(m.id); });
+        var bodyEl = document.getElementById("mpBody");
+        if (bodyEl) bodyEl.scrollTop = 0;
+      }
+      function mpOpenDetailById(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (m) mpOpenDetail(m);
+      }
+      function mpRenderList() {
+        var wrap = document.getElementById("mpList");
+        if (!wrap) return;
+        var list = mpFiltered(false);
+        var nowMs = Date.now();
+        var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
+        var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
+          "<p class='mp-count'>" + list.length + " maç listeleniyor" +
+          (mpFilter.lig ? " · " + esc(mpFilter.lig) : "") + "</p>";
+        if (!list.length) {
+          html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
+          wrap.innerHTML = html;
+          return;
+        }
+        MP_REGIONS.forEach(function (region) {
+          var inRegion = mpSortMatches(list.filter(function (m) { return m.bolge === region; }));
+          if (!inRegion.length) return;
+          var closed = !!mpClosedRegions[region];
+          html += "<section class='mp-region" + (closed ? " closed" : "") + "'>" +
+            "<button type='button' class='mp-region-head' data-mp-region='" + esc(region) + "'" +
+            " aria-expanded='" + (closed ? "false" : "true") + "'>" + esc(region) +
+            "<span class='mp-region-count'>" + inRegion.length + " maç</span>" +
+            "<span class='mp-region-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+            "<div class='mp-region-body'>" +
+            inRegion.map(function (m) { return mpMatchCardHtml(m, nowMs); }).join("") +
+            "</div></section>";
+        });
+        wrap.innerHTML = html;
+      }
+      function mpRenderAll() {
+        mpUpdatedText();
+        mpRenderLeagueChips();
+        mpRenderWeekChips();
+        mpRenderCalendar();
+        mpRenderList();
+        if (mpDetailId) mpOpenDetailById(mpDetailId);
+        mpCheckFollowEvents();
+        mpUpdateFab();
+      }
+
+      /* ---------- Maç takibi: tik, gol/kart penceresi ve sesler ---------- */
+      var MP_FOLLOW_KEY = "polis-mesai-mac-takip-v1";
+      var MP_SEEN_KEY = "polis-mesai-mac-olay-v1";
+      var MP_STAR_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
+      function mpLoadJson(key, fallback) {
+        try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      }
+      function mpSaveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+      var mpFollowSet = mpLoadJson(MP_FOLLOW_KEY, {});
+      var mpSeenSet = mpLoadJson(MP_SEEN_KEY, null);
+      function mpFollowKeyOf(m) { return (m.slug || m.lig || "") + "|" + m.tarih + "|" + m.ev + "|" + m.dep; }
+      function mpIsFollowed(m) { return !!mpFollowSet[mpFollowKeyOf(m)]; }
+      function mpFollowBtnHtml(m) {
+        var on = mpIsFollowed(m);
+        return "<button type='button' class='mp-follow-btn" + (on ? " on" : "") + "' data-mp-follow='" + m.id + "' aria-pressed='" + (on ? "true" : "false") + "'>" +
+          MP_STAR_SVG + (on ? "Takipte" : "Takip Et") + "</button>";
+      }
+      function mpEventId(m, e) {
+        return mpFollowKeyOf(m) + "|" + (e.dk || "") + "|" + (e.tur || "") + "|" + (e.oyuncu || "") + "|" + (e.takim || "");
+      }
+      function mpPopWorthy(e) {
+        return e.tur === "gol" || e.tur === "sari" || e.tur === "kirmizi" ||
+          (e.tur === "penalti" && e.sonuc === "gol");
+      }
+      function mpSeedMatchEvents(m) {
+        if (!mpSeenSet) mpSeenSet = {};
+        (m.olaylar || []).forEach(function (e) { mpSeenSet[mpEventId(m, e)] = 1; });
+        mpSaveJson(MP_SEEN_KEY, mpSeenSet);
+      }
+      function mpToggleFollow(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m) return;
+        mpPrimeAudio();
+        var key = mpFollowKeyOf(m);
+        if (mpFollowSet[key]) { delete mpFollowSet[key]; }
+        else { mpFollowSet[key] = 1; mpSeedMatchEvents(m); }
+        mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
+        mpRenderList();
+        var fol = document.getElementById("mpDetailFollow");
+        if (fol && mpDetailId === id) {
+          var on = mpIsFollowed(m);
+          fol.className = "mp-follow-btn" + (on ? " on" : "");
+          fol.setAttribute("aria-pressed", on ? "true" : "false");
+          fol.innerHTML = MP_STAR_SVG + (on ? "Takipte" : "Takip Et");
+        }
+        mpUpdateFab();
+      }
+      var mpAudioCtx = null;
+      function mpPrimeAudio() {
+        try {
+          if (!mpAudioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) mpAudioCtx = new AC();
+          }
+          if (mpAudioCtx && mpAudioCtx.state === "suspended") mpAudioCtx.resume();
+        } catch (e) {}
+      }
+      function mpGoalSound() {
+        window.__mpLastSound = "gol";
+        mpPrimeAudio();
+        if (!mpAudioCtx) return;
+        try {
+          var ctx = mpAudioCtx, t = ctx.currentTime;
+          [349.23, 466.16, 698.46].forEach(function (f) {
+            var o = ctx.createOscillator(), g = ctx.createGain(), flt = ctx.createBiquadFilter();
+            o.type = "sawtooth"; o.frequency.value = f;
+            flt.type = "lowpass"; flt.frequency.value = 1800;
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.16, t + 0.08);
+            g.gain.setValueAtTime(0.16, t + 0.55);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+            o.connect(flt); flt.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + 1.05);
+          });
+          var len = Math.floor(ctx.sampleRate * 1.2);
+          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var d = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+          var src = ctx.createBufferSource(); src.buffer = buf;
+          var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900; bp.Q.value = 0.6;
+          var ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, t);
+          ng.gain.exponentialRampToValueAtTime(0.20, t + 0.15);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+          src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+      function mpWhistleSound() {
+        window.__mpLastSound = "duduk";
+        mpPrimeAudio();
+        if (!mpAudioCtx) return;
+        try {
+          var ctx = mpAudioCtx, t = ctx.currentTime;
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "square"; o.frequency.value = 2350;
+          var lfo = ctx.createOscillator(), lg = ctx.createGain();
+          lfo.type = "sine"; lfo.frequency.value = 30; lg.gain.value = 0.09;
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
+          g.gain.setValueAtTime(0.14, t + 0.55);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+          lfo.connect(lg); lg.connect(g.gain);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); lfo.start(t); o.stop(t + 0.8); lfo.stop(t + 0.8);
+        } catch (e) {}
+      }
+      var mpPopQueue = [];
+      var mpPopShowing = false;
+      function mpCheckFollowEvents() {
+        if (!mpData) return;
+        var firstSeed = !mpSeenSet;
+        if (firstSeed) mpSeenSet = {};
+        var fresh = [];
+        mpFlatten().forEach(function (m) {
+          if (!mpIsFollowed(m)) return;
+          (m.olaylar || []).forEach(function (e) {
+            if (!mpPopWorthy(e)) return;
+            var id = mpEventId(m, e);
+            if (!mpSeenSet[id]) {
+              mpSeenSet[id] = 1;
+              if (!firstSeed) fresh.push({ m: m, e: e });
+            }
+          });
+        });
+        mpSaveJson(MP_SEEN_KEY, mpSeenSet);
+        if (fresh.length) {
+          fresh.sort(function (a, b) { return mpDkNum(a.e.dk) - mpDkNum(b.e.dk); });
+          fresh.forEach(function (x) { mpPopQueue.push(x); });
+          mpShowNextPop();
+        }
+      }
+      function mpShowNextPop() {
+        if (mpPopShowing) return;
+        var item = mpPopQueue.shift();
+        if (!item) return;
+        mpPopShowing = true;
+        var m = item.m, e = item.e;
+        var isGoal = e.tur === "gol" || (e.tur === "penalti" && e.sonuc === "gol");
+        var card = document.getElementById("mpPopCard");
+        var icon = document.getElementById("mpPopIcon");
+        var title = document.getElementById("mpPopTitle");
+        var lines = document.getElementById("mpPopLines");
+        var score = document.getElementById("mpPopScore");
+        var queue = document.getElementById("mpPopQueue");
+        card.className = "mp-pop-card" + (isGoal ? " gol" : "");
+        if (isGoal) {
+          icon.innerHTML = "<svg width='46' height='46' viewBox='0 0 24 24' fill='none' stroke='#b07d00' stroke-width='1.7' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 8.2 15.2 10.6 14 14.3H10L8.8 10.6Z' fill='#b07d00' stroke='none'/><path d='M12 3v5.2M20.6 9.2l-5.4 1.4M17.6 19.4 14 14.3M6.4 19.4 10 14.3M3.4 9.2l5.4 1.4'/></svg>";
+          title.textContent = "GOL!";
+          lines.innerHTML = "<strong>" + esc(e.oyuncu || "") + "</strong> · " + esc(e.dk || "") + ". dakika<br>" + esc(e.takim || "");
+          mpGoalSound();
+        } else {
+          var red = e.tur === "kirmizi";
+          icon.innerHTML = "<svg width='34' height='46' viewBox='0 0 24 32' aria-hidden='true'><rect x='3' y='2' width='18' height='28' rx='3' fill='" + (red ? "#d32f2f" : "#f2c94c") + "' stroke='#0a2a5e' stroke-width='1.5'/></svg>";
+          title.textContent = red ? "Kırmızı Kart" : "Sarı Kart";
+          lines.innerHTML = "<strong>" + esc(e.oyuncu || "") + "</strong> · " + esc(e.dk || "") + ". dakika<br>" + esc(e.takim || "");
+          mpWhistleSound();
+        }
+        score.textContent = m.ev + " " + (m.skorEv === null || m.skorEv === undefined ? "-" : m.skorEv) +
+          " - " + (m.skorDep === null || m.skorDep === undefined ? "-" : m.skorDep) + " " + m.dep;
+        queue.textContent = mpPopQueue.length ? ("Sırada " + mpPopQueue.length + " olay daha var") : "";
+        document.getElementById("mpEventPop").hidden = false;
+      }
+      function mpClosePop() {
+        document.getElementById("mpEventPop").hidden = true;
+        mpPopShowing = false;
+        mpShowNextPop();
+      }
+      function mpFollowedMatches() {
+        return mpFlatten().filter(function (m) { return mpIsFollowed(m); })
+          .sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
+      }
+      function mpUpdateFab() {
+        var fab = document.getElementById("mpScoreFab");
+        if (!fab) return;
+        var list = mpFollowedMatches();
+        fab.hidden = !Object.keys(mpFollowSet).length;
+        var live = list.some(function (m) { return mpIsLive(m, Date.now()); });
+        fab.classList.toggle("live", live);
+      }
+      function mpScoreSpeechText(m) {
+        var evs = mpSortedEvents(m);
+        var goller = evs.filter(function (e) { return e.tur === "gol" || (e.tur === "penalti" && e.sonuc === "gol"); });
+        var kartlar = evs.filter(function (e) { return e.tur === "sari" || e.tur === "kirmizi"; });
+        var parts = [];
+        if (mpHasScore(m)) {
+          parts.push((mpIsLive(m, Date.now()) ? "Canlı maç. " : "") + m.ev + " " + m.skorEv + ", " + m.dep + " " + m.skorDep + ".");
+          if (goller.length) {
+            parts.push("Goller: " + goller.map(function (e) {
+              return e.dk + ". dakikada " + e.oyuncu + " (" + e.takim + ")";
+            }).join(", ") + ".");
+          }
+          if (kartlar.length) {
+            parts.push("Kartlar: " + kartlar.map(function (e) {
+              return e.dk + ". dakikada " + (e.tur === "kirmizi" ? "kırmızı kart " : "sarı kart ") + e.oyuncu + " (" + e.takim + ")";
+            }).join(", ") + ".");
+          }
+        } else {
+          parts.push(m.ev + " ile " + m.dep + " maçı " + mpDateText(m.tarih) +
+            (m.saat ? " saat " + m.saat.replace(":", ".") + "te" : "") +
+            (m.saha ? " " + m.saha + " oynanacak." : " oynanacak."));
+        }
+        return parts.join(" ");
+      }
+      function mpOpenFollowSheet() {
+        var box = document.getElementById("mpFollowList");
+        var list = mpFollowedMatches();
+        if (!list.length) {
+          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç bu haftanın listesinde yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
+        } else {
+          box.innerHTML = list.map(function (m) {
+            var live = mpIsLive(m, Date.now());
+            var scored = mpHasScore(m);
+            var evsSorted = mpSortedEvents(m);
+            var goals = evsSorted.filter(function (e) { return e.tur === "gol" || (e.tur === "penalti" && e.sonuc === "gol"); })
+              .map(function (e) { return esc(e.dk || "") + "' " + esc(e.oyuncu || "") + " (" + esc(e.takim || "") + ")"; });
+            var cards = evsSorted.filter(function (e) { return e.tur === "sari" || e.tur === "kirmizi"; })
+              .map(function (e) { return esc(e.dk || "") + "' " + (e.tur === "kirmizi" ? "Kırmızı" : "Sarı") + ": " + esc(e.oyuncu || "") + " (" + esc(e.takim || "") + ")"; });
+            var evs = (goals.length ? "<strong>Goller:</strong> " + goals.join(" · ") : "") +
+              (cards.length ? (goals.length ? "<br>" : "") + "<strong>Kartlar:</strong> " + cards.join(" · ") : "");
+            var liveMin = "";
+            if (live && m.saat) {
+              var kp = m.tarih.split("-"), tp = m.saat.split(":");
+              var kick = new Date(+kp[0], +kp[1] - 1, +kp[2], +tp[0], +tp[1]).getTime();
+              var el = Math.floor((Date.now() - kick) / 60000);
+              if (el >= 0 && el <= 130) liveMin = " · yaklaşık " + Math.min(el, 90) + ". dakika";
+            }
+            return "<div class='mp-follow-item' data-mp-open='" + m.id + "' role='button' tabindex='0'>" +
+              "<div class='mp-fi-top'><span>" + esc(m.lig) + "</span><span>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
+              (typeof robotVoiceBtnHtml === "function" ? robotVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "") +
+              (live ? "<span class='mp-live'>CANLI</span><span>" + esc(liveMin) + "</span>" : "") + "</div>" +
+              "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored ? m.skorEv + " - " + m.skorDep : "vs") + " " + esc(m.dep) + "</div>" +
+              (evs ? "<div class='mp-fi-events'>" + evs + "</div>" : "<div class='mp-fi-events'>Henüz gol veya kart yok.</div>") +
+              "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
+              "</div>";
+          }).join("");
+        }
+        document.getElementById("mpFollowSheet").hidden = false;
+      }
+      function mpCloseFollowSheet() { document.getElementById("mpFollowSheet").hidden = true; }
+      function mpWireFollow() {
+        if (window.__mpFollowWired) { mpUpdateFab(); return; }
+        window.__mpFollowWired = 1;
+        var fab = document.getElementById("mpScoreFab");
+        if (fab) fab.addEventListener("click", function () { mpPrimeAudio(); mpOpenFollowSheet(); });
+        var fc = document.getElementById("mpFollowClose");
+        if (fc) fc.addEventListener("click", mpCloseFollowSheet);
+        var sheet = document.getElementById("mpFollowSheet");
+        if (sheet) sheet.addEventListener("click", function (ev) {
+          if (ev.target === sheet) { mpCloseFollowSheet(); return; }
+          var item = ev.target.closest("[data-mp-open]");
+          if (item) {
+            mpCloseFollowSheet();
+            var body = document.getElementById("matchesBody");
+            var headBtn = document.getElementById("matchesEntryBtn");
+            if (body && body.hidden && headBtn) headBtn.click();
+            mpOpenDetailById(item.getAttribute("data-mp-open"));
+            var card = document.getElementById("matchesEntryCard");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+        var pc = document.getElementById("mpPopClose");
+        if (pc) pc.addEventListener("click", mpClosePop);
+        mpUpdateFab();
+      }
+
+      function mpSetData(data, fromFetch) {
+        if (!data || !Array.isArray(data.ligler)) return false;
+        mpData = data;
+        if (fromFetch) {
+          try { localStorage.setItem(MP_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
+        }
+        return true;
+      }
+      function mpLoadCached() {
+        try {
+          var raw = localStorage.getItem(MP_CACHE_KEY);
+          if (raw) return mpSetData(JSON.parse(raw), false);
+        } catch (e) {}
+        return false;
+      }
+      function mpFetchData() {
+        if (!window.fetch) return;
+        fetch("maclar.json?v=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("http"); return r.json(); })
+          .then(function (data) {
+            if (mpSetData(data, true)) mpRenderAll();
+          })
+          .catch(function () { /* ağ yoksa elde olan veri gösterilir */ });
+      }
+      function mpSectionOpened() {
+        var mpEmblem = document.getElementById("mpEmblemImg");
+        var emblemImg = document.querySelector("img.emblem");
+        if (mpEmblem && emblemImg && !mpEmblem.src) mpEmblem.src = emblemImg.src;
+        var mpRobot = document.getElementById("mpRobotImg");
+        var robotImg = document.querySelector("img.plan-robot-img");
+        if (mpRobot && robotImg && !mpRobot.src) mpRobot.src = robotImg.src;
+        if (!mpData) {
+          if (!mpLoadCached()) mpSetData(MACLAR_YEDEK, false);
+        }
+        mpWireFollow();
+        mpRenderAll();
+        mpFetchData();
+        if (mpTimer) clearInterval(mpTimer);
+        mpTimer = setInterval(mpFetchData, 60000);
+      }
+      function mpSectionClosed() {
+        mpStopVoice();
+        mpDetailId = "";
+        mpSetDetailVisible(false);
+      }
+      function mpClose() {
+        mpSectionClosed();
+        var toggle = document.getElementById("matchesEntryBtn");
+        if (typeof setCollapsible === "function") setCollapsible(toggle, false);
+        else {
+          var body = document.getElementById("matchesBody");
+          if (body) body.hidden = true;
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+        }
+      }
+function mpAddAsDuty(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m) return;
+        mpClose();
+        openTemplateSheet();
+        ocrFormApplySection({
+          kind: "match",
+          teams: (m.ev + " - " + m.dep).slice(0, 120),
+          start: m.saat || "",
+          date: m.tarih || "",
+          saha: m.saha || ""
+        });
+      }
+      (function wireMatchesPage() {
+        if (!mpData) { if (!mpLoadCached()) mpSetData(MACLAR_YEDEK, false); }
+        mpWireFollow();
+        mpRenderAll();
+        mpFetchData();
+        if (mpTimer) clearInterval(mpTimer);
+        mpTimer = setInterval(mpFetchData, 60000);
+        var entry = document.getElementById("matchesEntryBtn");
+        if (entry) entry.addEventListener("click", function () {
+          var body = document.getElementById("matchesBody");
+          if (body && !body.hidden) mpSectionOpened();
+          else mpSectionClosed();
+        });
+        var closeBtn = document.getElementById("matchesCloseBtn");
+        if (closeBtn) closeBtn.addEventListener("click", mpSectionClosed);
+        var search = document.getElementById("mpSearch");
+        if (search) search.addEventListener("input", function () {
+          mpFilter.q = search.value;
+          mpRenderCalendar();
+          mpRenderList();
+        });
+        var leagues = document.getElementById("mpLeagueChips");
+        if (leagues) leagues.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-mp-lig]");
+          if (!btn) return;
+          mpFilter.lig = btn.getAttribute("data-mp-lig") || "";
+          mpFilter.hafta = "";
+          mpRenderLeagueChips();
+          mpRenderWeekChips();
+          mpRenderCalendar();
+          mpRenderList();
+        });
+        var weeks = document.getElementById("mpWeekChips");
+        if (weeks) weeks.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-mp-hafta]");
+          if (!btn) return;
+          mpFilter.hafta = btn.getAttribute("data-mp-hafta") || "";
+          mpRenderWeekChips();
+          mpRenderCalendar();
+          mpRenderList();
+        });
+        var prev = document.getElementById("mpCalPrev");
+        var next = document.getElementById("mpCalNext");
+        var clear = document.getElementById("mpCalClear");
+        function shiftMonth(delta) {
+          if (!mpCalCursor) { var n = new Date(); mpCalCursor = { y: n.getFullYear(), m: n.getMonth() }; }
+          var d = new Date(mpCalCursor.y, mpCalCursor.m + delta, 1);
+          mpCalCursor = { y: d.getFullYear(), m: d.getMonth() };
+          mpRenderCalendar();
+        }
+        if (prev) prev.addEventListener("click", function () { shiftMonth(-1); });
+        if (next) next.addEventListener("click", function () { shiftMonth(1); });
+        if (clear) clear.addEventListener("click", function () {
+          mpFilter.gun = "";
+          mpRenderCalendar();
+          mpRenderList();
+        });
+        var grid = document.getElementById("mpCalGrid");
+        if (grid) grid.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-mp-day]");
+          if (!btn) return;
+          var key = btn.getAttribute("data-mp-day");
+          mpFilter.gun = (mpFilter.gun === key) ? "" : key;
+          mpRenderCalendar();
+          mpRenderList();
+        });
+        var list = document.getElementById("mpList");
+        if (list) list.addEventListener("click", function (ev) {
+          var folBtn = ev.target.closest("[data-mp-follow]");
+          if (folBtn) { mpToggleFollow(folBtn.getAttribute("data-mp-follow")); return; }
+          var addBtn = ev.target.closest("[data-mp-add]");
+          if (addBtn) { mpAddAsDuty(addBtn.getAttribute("data-mp-add")); return; }
+          var regionBtn = ev.target.closest("[data-mp-region]");
+          if (regionBtn) {
+            var r = regionBtn.getAttribute("data-mp-region");
+            mpClosedRegions[r] = !mpClosedRegions[r];
+            mpRenderList();
+            return;
+          }
+          var card = ev.target.closest("[data-mp-match]");
+          if (card) {
+            mpOpenDetailById(card.getAttribute("data-mp-match"));
+          }
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Escape") return;
+          var page = document.getElementById("matchesBody");
+          var sheet = document.getElementById("templateSheet");
+          if (page && !page.hidden && (!sheet || sheet.hidden)) mpClose();
+        });
+        document.addEventListener("visibilitychange", function () {
+          var page = document.getElementById("matchesBody");
+          if (!document.hidden && page && !page.hidden) mpFetchData();
         });
       })();
 

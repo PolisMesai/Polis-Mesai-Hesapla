@@ -1,0 +1,1465 @@
+{
+ "guncelleme": "2026-12-19T04:21:33+03:00",
+ "kaynak": "KTFF (ktff.org)",
+ "ligler": [
+  {
+   "ad": "AKSA Süper Lig",
+   "slug": "aksa-super-lig-163",
+   "hafta": 15,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Küçük Kaymaklı TSK",
+     "dep": "Baf Ülkü Yurdu",
+     "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Esentepe KSKK",
+     "dep": "Aslanköy GSD",
+     "saha": "Esentepe Erdal Barut Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Değirmenlik SK",
+     "dep": "Yenicami AK",
+     "saha": "Cihangir Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Karşıyaka SK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Karşıyaka Şampiyon Melekler Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Mesarya SK",
+     "dep": "China Bazaar Gençlik Gücü TSK",
+     "saha": "Paşaköy Hasan Onalt Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Alsancak Yeşilova SK",
+     "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Çetinkaya TSK",
+     "dep": "Cihangir GSK",
+     "saha": "Lefkoşa Atatürk Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "AKSA 1.Lig",
+   "slug": "aksa-1lig-164",
+   "hafta": 15,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Lefke TSK",
+     "dep": "Göçmenköy İYSK",
+     "saha": "Lefke 16 Ağustos Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Geçitkale GSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Geçitkale Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Akdoğan SK",
+     "dep": "Mormenekşe GBSK",
+     "saha": "Akdoğan Özgürlük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "M. Hacıali Yılmazköy SK",
+     "dep": "Gönyeli SK",
+     "saha": "Yılmazköy Mustafa Üçöz Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Karaoğlanoğlu SK",
+     "dep": "Lapta Türk Birliği SK",
+     "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Maraş GSK",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:00",
+     "ev": "Yeniboğaziçi DSK",
+     "dep": "Çello Dikmen Gücü SK",
+     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "AKSA A2 Süper Lig",
+   "slug": "aksa-a2-super-lig-165",
+   "hafta": 15,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Küçük Kaymaklı TSK",
+     "dep": "Baf Ülkü Yurdu",
+     "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Esentepe KSKK",
+     "dep": "Aslanköy GSD",
+     "saha": "Esentepe Erdal Barut Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Değirmenlik SK",
+     "dep": "Yenicami AK",
+     "saha": "Demirhan Ramadan Yücel Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Karşıyaka SK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Karşıyaka Şampiyon Melekler Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Mesarya SK",
+     "dep": "China Bazaar Gençlik Gücü TSK",
+     "saha": "Turunçlu Hasan Bardakko Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Alsancak Yeşilova SK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Çetinkaya TSK",
+     "dep": "Cihangir GSK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "AKSA A2 1.Lig",
+   "slug": "aksa-a2-1lig-166",
+   "hafta": 15,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Lefke TSK",
+     "dep": "Göçmenköy İYSK",
+     "saha": "Lefke 16 Ağustos Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Geçitkale GSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Geçitkale Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Akdoğan SK",
+     "dep": "Mormenekşe GBSK",
+     "saha": "Akdoğan Özgürlük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "M. Hacıali Yılmazköy SK",
+     "dep": "Gönyeli SK",
+     "saha": "Yılmazköy Mustafa Üçöz Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Karaoğlanoğlu SK",
+     "dep": "Lapta Türk Birliği SK",
+     "saha": "Karaoğlanoğlu Orhan Dural Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Maraş GSK",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Yeniboğaziçi DSK",
+     "dep": "Çello Dikmen Gücü SK",
+     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "BTM 1.Lig Kırmızı Grup",
+   "slug": "digiturk-kibris-btm-1lig-kirmizi-grup",
+   "hafta": 8,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Kaplıca Karadeniz 61 SK",
+     "dep": "Dipkarpaz SK",
+     "saha": "Kaplıca Emre Genç Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Evleksiz Uni. Güvercinlik İYSK",
+     "dep": "Alacan Group Türkmenköy ASK",
+     "saha": "Güvercinlik Bay Therma Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Dika SK",
+     "dep": "Boğaziçi SK",
+     "saha": "Dika Kırıkkale Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Dörtyol SK",
+     "dep": "Vadili TÇBSK",
+     "saha": "Dörtyol Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Hamitköy ŞHSK",
+     "dep": "Tuzlaspor",
+     "saha": "Hamitköy Esat Erdoğmuş Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "BTM 1.Lig Beyaz Grup",
+   "slug": "digiturk-kibris-btm-1lig-beyaz-grup",
+   "hafta": 10,
+   "maclar": [
+    {
+     "tarih": "2026-12-20",
+     "saat": "10:45",
+     "ev": "Akdeniz KVSD",
+     "dep": "Çamlıbel SKD",
+     "saha": "Akdeniz Mustafa Güneralp Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "10:45",
+     "ev": "Girne Halk Evi SK",
+     "dep": "Yalova SK",
+     "saha": "Girne 20 Temmuz Mete Adanır Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "10:45",
+     "ev": "Ortaköy SK",
+     "dep": "Ysabel Pınarbaşı ÇSK",
+     "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "10:45",
+     "ev": "Binatlı YSK",
+     "dep": "Denizli SK",
+     "saha": "Güzelyurt Üner Berkalp Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "10:45",
+     "ev": "Gaziveren SK",
+     "dep": "T. Ersalıcı Tepebaşı SK",
+     "saha": "Gaziveren Hüseyin Özkorkut Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Elit Lig",
+   "slug": "u17-elit-lig-245",
+   "hafta": 12,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Binatlı YSK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Çetinkaya TSK",
+     "dep": "Yenicami AK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "09:00",
+     "ev": "Göçmenköy İYSK",
+     "dep": "Gönyeli SK",
+     "saha": "Göçmenköy Sentetik Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:30",
+     "ev": "Doğan Türk Birliği",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:30",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 1.Grup",
+   "slug": "u17-bolgesel-lig-1grup",
+   "hafta": 6,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "09:00",
+     "ev": "Baf Ülkü Yurdu",
+     "dep": "M. Hacıali Yılmazköy SK",
+     "saha": "Güzelyurt Baf Ülkü Yurdu Alpay Volkan Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Yalova SK",
+     "dep": "Alayköy Gençlik SK",
+     "saha": "Güzelyurt Besim Erdenay Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 2.Grup",
+   "slug": "u17-bolgesel-lig-2grup",
+   "hafta": 6,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "09:00",
+     "ev": "Çello Dikmen Gücü SK",
+     "dep": "Küçük Kaymaklı TSK",
+     "saha": "Taşkent 15 Ağustos Şehitler Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Taşkent TSK",
+     "dep": "Yenikent Perçinci SK",
+     "saha": "Taşkent 15 Ağustos Şehitler Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 3.Grup",
+   "slug": "u17-bolgesel-lig-3grup",
+   "hafta": 6,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "09:00",
+     "ev": "Lapta Türk Birliği SK",
+     "dep": "Alsancak Yeşilova SK",
+     "saha": "Lapta Şht. Şevket Kadir Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Akdeniz Spor Birliği",
+     "dep": "Girne Halk Evi SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 4.Grup",
+   "slug": "u17-bolgesel-lig-4grup",
+   "hafta": 6,
+   "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "09:00",
+     "ev": "Akdoğan SK",
+     "dep": "Cihangir GSK",
+     "saha": "Akdoğan Özgürlük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Yeniboğaziçi DSK",
+     "dep": "Vadili TÇBSK",
+     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Sinde ASK",
+     "dep": "Değirmenlik SK",
+     "saha": "İnönü Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 5.Grup",
+   "slug": "digiturk-kibris-u17-bolgesel-lig-5grup",
+   "hafta": 6,
+   "maclar": [
+    {
+     "tarih": "2026-12-20",
+     "saat": "09:00",
+     "ev": "Mutluyaka HSK",
+     "dep": "Maraş GSK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "11:30",
+     "ev": "Tuzlaspor",
+     "dep": "Civisil SK",
+     "saha": "Tuzla Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:30",
+     "ev": "Mehmetçik TÇBSK",
+     "dep": "1461 İskele Trabzonspor",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak"
+    }
+   ]
+  },
+  {
+   "ad": "Hitit Kıbrıs Kupası",
+   "slug": "hitit-kibris-kupasi",
+   "hafta": null,
+   "maclar": [
+    {
+     "tarih": "2026-12-01",
+     "saat": "13:00",
+     "ev": "DND L. Gençler Birliği SK",
+     "dep": "Esentepe KSKK",
+     "saha": "İskele Cumhuriyet Stadı",
+     "skorEv": 1,
+     "skorDep": 3,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "13",
+       "tur": "gol",
+       "oyuncu": "Barın Bozak",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "45+1",
+       "tur": "gol",
+       "oyuncu": "Boubacar Diallo",
+       "takim": "Esentepe KSKK"
+      },
+      {
+       "dk": "62",
+       "tur": "gol",
+       "oyuncu": "Kaya Miroğlu Bahadır",
+       "takim": "Esentepe KSKK"
+      },
+      {
+       "dk": "65",
+       "tur": "gol",
+       "oyuncu": "Frederic Koloto Vivien",
+       "takim": "Esentepe KSKK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-01",
+     "saat": "13:00",
+     "ev": "Küçük Kaymaklı TSK",
+     "dep": "Çetinkaya TSK",
+     "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "12",
+       "tur": "gol",
+       "oyuncu": "Christopher Josue Fourmy",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "20",
+       "tur": "sari",
+       "oyuncu": "Gime Toure",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "40",
+       "tur": "sari",
+       "oyuncu": "Tuğra Kılıç",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "40",
+       "tur": "sari",
+       "oyuncu": "Muammer Tip",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Muammer Tip → Nehir Cantaş",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Deran Çöllo → Alp Gazi Emirkanı",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "49",
+       "tur": "gol",
+       "oyuncu": "Billy Auta Michael",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "51",
+       "tur": "sari",
+       "oyuncu": "Aşkın Kavaklı",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Arda Maydon → Orhan Çokbekler",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "72",
+       "tur": "sari",
+       "oyuncu": "Hasan Çakır",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Hasan Çakır → Kaan Erdoğan",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "80",
+       "tur": "degisiklik",
+       "oyuncu": "Tuğra Kılıç → Ayaz Tunç",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "80",
+       "tur": "degisiklik",
+       "oyuncu": "Aşkın Kavaklı → Aras Uysal",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "86",
+       "tur": "sari",
+       "oyuncu": "Nehir Cantaş",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "88",
+       "tur": "sari",
+       "oyuncu": "Babatunde Temitope Adeniji",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Arda Kortay (Penaltı)",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "90",
+       "tur": "degisiklik",
+       "oyuncu": "Babatunde Temitope Adeniji → Tuğrul Çiftçioğlu",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "90",
+       "tur": "degisiklik",
+       "oyuncu": "Emre Nazik → Mehmet Öztürk",
+       "takim": "Küçük Kaymaklı TSK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-02",
+     "saat": "13:00",
+     "ev": "Türk Ocağı Limasol SK",
+     "dep": "Mesarya SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": 4,
+     "skorDep": 5,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "12",
+       "tur": "gol",
+       "oyuncu": "Emre Can Olur",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "20",
+       "tur": "gol",
+       "oyuncu": "Cevdet Güsel Alıcı",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "43",
+       "tur": "gol",
+       "oyuncu": "Diallo",
+       "takim": "Mesarya SK"
+      },
+      {
+       "dk": "53",
+       "tur": "gol",
+       "oyuncu": "Miraç Çelik",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "57",
+       "tur": "gol",
+       "oyuncu": "Miraç Çelik",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "66",
+       "tur": "gol",
+       "oyuncu": "Kingsley (kendi kalesine)",
+       "takim": "Mesarya SK"
+      },
+      {
+       "dk": "74",
+       "tur": "gol",
+       "oyuncu": "Cemal Şevket Kurt",
+       "takim": "Mesarya SK"
+      },
+      {
+       "dk": "85",
+       "tur": "gol",
+       "oyuncu": "Diallo",
+       "takim": "Mesarya SK"
+      },
+      {
+       "dk": "90+8",
+       "tur": "kirmizi",
+       "oyuncu": "Oğuzhan",
+       "takim": "Mesarya SK"
+      },
+      {
+       "dk": "104",
+       "tur": "gol",
+       "oyuncu": "Abdullah Erol",
+       "takim": "Mesarya SK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-02",
+     "saat": "13:00",
+     "ev": "Aslanköy GSD",
+     "dep": "Değirmenlik SK",
+     "saha": "Gaziköy Şenol Stadı",
+     "skorEv": 6,
+     "skorDep": 0,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "22",
+       "tur": "gol",
+       "oyuncu": "Sadık Balarabe",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "29",
+       "tur": "gol",
+       "oyuncu": "Andy Okpe",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "30",
+       "tur": "sari",
+       "oyuncu": "Osman Erbay",
+       "takim": "Değirmenlik SK"
+      },
+      {
+       "dk": "31",
+       "tur": "gol",
+       "oyuncu": "Andy Okpe",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "42",
+       "tur": "gol",
+       "oyuncu": "Andy Okpe",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Aboubacar Bemba Sangare → Hasan Osmanlızadeler",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Andy Okpe → Ubeydullah Bayır",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Halil İbrahim Uçar → Hascan Kırmaz",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Sadık Balarabe → Zeka Korkmazel",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Cemal Koççat → Tanur Cincioğlu",
+       "takim": "Değirmenlik SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Karaismailoğlu → Tekin Gürgöze",
+       "takim": "Değirmenlik SK"
+      },
+      {
+       "dk": "53",
+       "tur": "gol",
+       "oyuncu": "Hüseyin Kasaboğlu",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "61",
+       "tur": "gol",
+       "oyuncu": "Ubeydullah Bayır",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "62",
+       "tur": "degisiklik",
+       "oyuncu": "Sinan Öğüt → Tahir Gazi",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "77",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Fatih Atılğan → Gökhan Gök",
+       "takim": "Değirmenlik SK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-02",
+     "saat": "13:00",
+     "ev": "Baf Ülkü Yurdu",
+     "dep": "Karşıyaka SK",
+     "saha": "Güzelyurt Üner Berkalp Stadı",
+     "skorEv": 3,
+     "skorDep": 5,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "15",
+       "tur": "gol",
+       "oyuncu": "Salih Sakallı",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "25",
+       "tur": "gol",
+       "oyuncu": "Cheıkh Mahfouz Kande",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "32",
+       "tur": "gol",
+       "oyuncu": "Mustafa Yorulmaz",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "41",
+       "tur": "gol",
+       "oyuncu": "Wesley Nurettin Mcdonald",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "44",
+       "tur": "gol",
+       "oyuncu": "Hadjı Drame",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "45+3",
+       "tur": "sari",
+       "oyuncu": "Salih Sakallı",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "45+3",
+       "tur": "sari",
+       "oyuncu": "Ahmet Duran Ceyhan",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "45+4",
+       "tur": "gol",
+       "oyuncu": "Mel Lıdee Yoane Claude Lasme (Penaltı)",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Wesley Nurettin Mcdonald → Fırat Emre Batıhan",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Evanonya Kossı Adetu → Hüseyin Çiftçi",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Ali Kerim Yeşim → Yusuf Yıldız",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Çınar Gökçeli → Hasan Sedatgil",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "55",
+       "tur": "gol",
+       "oyuncu": "Mel Lıdee Yoane Claude Lasme",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "64",
+       "tur": "gol",
+       "oyuncu": "Mel Lıdee Yoane Claude Lasme",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "70",
+       "tur": "sari",
+       "oyuncu": "Muhammet Hasan Çirkin",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Yorulmaz → Tuğha Doruk Börekci",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "76",
+       "tur": "sari",
+       "oyuncu": "Süleyman Batuk",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Cheıkh Mahfouz Kande → Rıfat Yıldırım",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "80",
+       "tur": "degisiklik",
+       "oyuncu": "Salih Sakallı → Hasan Erdelhun",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "86",
+       "tur": "sari",
+       "oyuncu": "Yusuf Yıldız",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "86",
+       "tur": "degisiklik",
+       "oyuncu": "Hanıbal Fawzı Sassı Saıd → Halil Köprücü",
+       "takim": "Karşıyaka SK"
+      },
+      {
+       "dk": "87",
+       "tur": "sari",
+       "oyuncu": "Ufuk Şimşek",
+       "takim": "Karşıyaka SK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-02",
+     "saat": "18:00",
+     "ev": "China Bazaar Gençlik Gücü TSK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Lefkoşa Atatürk Stadı",
+     "skorEv": 4,
+     "skorDep": 4,
+     "durum": "oynandi",
+     "not": "2. Tur · Penaltılar 3-1",
+     "olaylar": [
+      {
+       "dk": "8",
+       "tur": "gol",
+       "oyuncu": "Berk Büyükkal",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "13",
+       "tur": "gol",
+       "oyuncu": "Issiaka Bamba",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "16",
+       "tur": "gol",
+       "oyuncu": "Berk Büyükkal",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "25",
+       "tur": "degisiklik",
+       "oyuncu": "Chrıstıan Mızode Robert → Rasim Çalış",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "33",
+       "tur": "sari",
+       "oyuncu": "Orhan Kalaycı",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "36",
+       "tur": "gol",
+       "oyuncu": "Wısdom Samuel",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "40",
+       "tur": "sari",
+       "oyuncu": "Turan Altay",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "45",
+       "tur": "gol",
+       "oyuncu": "İsmail Bulut",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "54",
+       "tur": "sari",
+       "oyuncu": "Mustafa Erendağ",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "56",
+       "tur": "gol",
+       "oyuncu": "Amara Fofana (Penaltı)",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "57",
+       "tur": "gol",
+       "oyuncu": "Rasim Çalış",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Alihan Ak → Mert Güçlücan",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Semih Ünaldı → Arif Uysal",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Sakallı → Vakkas Kaynarca",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "75",
+       "tur": "gol",
+       "oyuncu": "Amara Fofana",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "75",
+       "tur": "sari",
+       "oyuncu": "Hüseyin Mertol",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Nazım Deveci → Osman Şanverdi",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Altın → Mahmut Yumuşak",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "90+5",
+       "tur": "sari",
+       "oyuncu": "Berk Büyükkal",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "90+5",
+       "tur": "sari",
+       "oyuncu": "Ünal Kaya",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "91",
+       "tur": "degisiklik",
+       "oyuncu": "Wısdom Samuel → Alikemal Karaca",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "91",
+       "tur": "degisiklik",
+       "oyuncu": "Farouk Dadzıe → Sekou Sonko",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "102",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Kemal Atlar → Erdem Zekioğulları",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "110",
+       "tur": "sari",
+       "oyuncu": "Mahmut Yumuşak",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "112",
+       "tur": "sari",
+       "oyuncu": "Yasin Kurt",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Amara Fofana (Gol)",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Yasin Kurt (Kaçırdı)",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Mert Güçlücan (Gol)",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Ünal Kaya (Gol)",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Orhan Kalaycı (Kaçırdı)",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Ahmet Sönmez (Gol)",
+       "takim": "China Bazaar Gençlik Gücü TSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Olcay Mahmut Aykut (Kaçırdı)",
+       "takim": "Dumlupınar TSK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-16",
+     "saat": "13:00",
+     "ev": "Doğan Türk Birliği",
+     "dep": "Cihangir GSK",
+     "saha": "Girne 20 Temmuz Mete Adanır Stadı",
+     "skorEv": 1,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "not": "2. Tur · Penaltılar 4-2",
+     "olaylar": [
+      {
+       "dk": "71",
+       "tur": "gol",
+       "oyuncu": "Laurys Ndong Meye",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "74",
+       "tur": "gol",
+       "oyuncu": "Arda Eren Metin",
+       "takim": "Doğan Türk Birliği"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Muhittin Tümbül (Gol)",
+       "takim": "Doğan Türk Birliği"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Yakup Şen (Kaçırdı)",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Erhun Öztümer (Gol)",
+       "takim": "Doğan Türk Birliği"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Fikret Yağcıoğlu (Kaçırdı)",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Ufuk Andiç (Kaçırdı)",
+       "takim": "Doğan Türk Birliği"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Yasin Doğan (Gol)",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Babacar Mbaye Diop (Gol)",
+       "takim": "Doğan Türk Birliği"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Laurys Ndong Meye (Gol)",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "Penaltı",
+       "tur": "penalti",
+       "oyuncu": "Arda Eren Metin (Gol)",
+       "takim": "Doğan Türk Birliği"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-16",
+     "saat": "13:00",
+     "ev": "Alsancak Yeşilova SK",
+     "dep": "Mağusa Türk Gücü",
+     "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
+     "skorEv": 0,
+     "skorDep": 3,
+     "durum": "oynandi",
+     "not": "2. Tur",
+     "olaylar": [
+      {
+       "dk": "51",
+       "tur": "gol",
+       "oyuncu": "Emmanuel Ernest (Penaltı)",
+       "takim": "Mağusa Türk Gücü"
+      },
+      {
+       "dk": "76",
+       "tur": "gol",
+       "oyuncu": "Gökcan",
+       "takim": "Mağusa Türk Gücü"
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Emmanuel Ernest",
+       "takim": "Mağusa Türk Gücü"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "ad": "KTFF Süper Kupa",
+   "slug": "ktff-super-kupa",
+   "hafta": null,
+   "maclar": [
+    {
+     "tarih": "2026-12-25",
+     "saat": "18:00",
+     "ev": "China Bazaar Gençlik Gücü TSK",
+     "dep": "Cihangir GSK",
+     "saha": "Lefkoşa Atatürk Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "not": "Final"
+    }
+   ]
+  },
+  {
+   "ad": "U21 Ligi",
+   "slug": "u21-ligi",
+   "hafta": null,
+   "maclar": []
+  }
+ ]
+}

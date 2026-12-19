@@ -1,5 +1,5 @@
 // Polis Mesai Hesapla - service worker
-const CACHE = 'polis-mesai-v20261219-9';
+const CACHE = 'polis-mesai-v20261219-10';
 // Resimden okuma (OCR) motor dosyaları ayrı önbellekte durur:
 // ilk okumada CDN'den alınır, sonraki okumalar internetsiz çalışır.
 // Bu önbellek sürüm geçişlerinde silinmez.
@@ -45,6 +45,19 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  // Maç verisi: önce ağdan taze al, ağ yoksa saklanan kopya
+  if (url.pathname.endsWith('/maclar.json')) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put('maclar.json', copy));
+        }
+        return res;
+      }).catch(() => caches.match('maclar.json'))
+    );
+    return;
+  }
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then((res) => {
