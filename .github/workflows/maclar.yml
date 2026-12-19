@@ -51,6 +51,11 @@ jobs:
       - name: KTFF maçlarını çek
         env:
           MACLAR_BUDGET_S: "360"
+          # KTFF detay aktarımı (Cloudflare Worker); gizli
+          # ayarlar yoksa boş gelir ve aktarım kanalı atlanır.
+          # Kurulum: aktarim/KURULUM.md
+          MACLAR_AKTARIM_ADRES: ${{ secrets.MACLAR_AKTARIM_ADRES }}
+          MACLAR_AKTARIM_ANAHTAR: ${{ secrets.MACLAR_AKTARIM_ANAHTAR }}
         run: python3 scripts/maclar_guncelle.py
 
       - name: Değişiklik varsa kaydet
