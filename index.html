@@ -2436,7 +2436,7 @@
       .share-actions .btn { flex: 1 1 130px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
       .share-actions .share-wa-btn { background: #25d366; color: #ffffff; border-color: #1faa55; }
       .share-actions .share-wa-btn:active { background: #1faa55; }
-      /* Mesajın son sorusunu seçen iki düğme; seçili olan açık
+      /* Mesajın son sorusunu seçen düğmeler; seçili olan açık
          yeşil dolar, tekrar dokununca varsayılan soruya dönülür */
       .share-question-row { display: flex; gap: 8px; margin-top: 10px; }
       .share-q-btn {
@@ -2449,6 +2449,12 @@
       .share-q-btn.selected { background: #dcf8c6; border-color: #25d366; color: #075e54; }
       .share-q-btn:active { filter: brightness(.97); }
       .share-q-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      /* Maçı Paylaş'ta üç soru düğmesi: varsayılan soru üstte
+         tam genişlik, diğer ikisi altında yan yana; dar
+         ekranda alt alta sarar, taşma olmaz */
+      .mp-question-row { flex-wrap: wrap; }
+      .mp-question-row .share-q-btn { flex: 1 1 150px; min-height: 44px; }
+      .mp-question-row .mp-q-default { flex: 1 1 100%; }
       /* Ad soyad kutusu ve "Yazıya ekle" düğmesi */
       .share-name-row { display: flex; gap: 8px; margin-top: 10px; }
       .share-name-row input {
@@ -2545,6 +2551,7 @@
         margin: 0 0 10px;
       }
       .share-team-status[hidden] { display: none !important; }
+.share-actions[hidden] { display: none !important; }
       .share-team-pick { margin: 0 0 10px; }
       .share-team-pick[hidden] { display: none !important; }
       .share-team-pick-title {
@@ -5249,7 +5256,7 @@
          uygulama arka plana alınırsa mesaj gösterilmiş sayılmaz;
          dönüşte aynı sabah/gece içinde yeniden 15 saniye gösterilir. */
       .greeting-toast {
-        position: fixed; z-index: 900;
+        position: fixed; z-index: 1050;
         top: calc(env(safe-area-inset-top, 0px) + 14px);
         left: 50%;
         width: min(92vw, 420px);
@@ -5277,6 +5284,47 @@
       .greeting-main { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: var(--primary-dark); }
       .greeting-sub { margin: 2px 0 0; font-size: .88rem; color: var(--ink-soft); line-height: 1.35; }
       .greeting-sub:empty { display: none; }
+      .greeting-name-row { display: flex; gap: 8px; margin-top: 8px; }
+      .greeting-name-row[hidden] { display: none !important; }
+      .greeting-name-row input {
+        flex: 1 1 auto; min-width: 0; min-height: 2.5rem;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 6px 10px; font: inherit; font-size: .95rem;
+        background: var(--card); color: var(--ink);
+      }
+      .name-confirm-overlay { z-index: 1200; }
+      .greeting-opts { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .greeting-opts[hidden] { display: none !important; }
+      .greeting-voice-row { display: flex; gap: 8px; }
+      .greeting-voice-row button {
+        flex: 1 1 0; min-height: 2.5rem; border: 1.5px solid var(--line);
+        border-radius: 10px; padding: 6px 10px; font: inherit; font-weight: 700;
+        background: var(--card); color: var(--ink); cursor: pointer;
+      }
+      .greeting-voice-row button.selected {
+        background: var(--primary-dark); border-color: var(--primary-dark);
+        color: #ffffff;
+      }
+      .greeting-never {
+        display: flex; align-items: center; gap: 8px;
+        font-size: .92rem; color: var(--ink); cursor: pointer;
+      }
+      .greeting-never input { width: 20px; height: 20px; flex: 0 0 auto; }
+      .greeting-never-confirm {
+        margin-top: 8px; border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 10px;
+      }
+      .greeting-never-confirm[hidden] { display: none !important; }
+      .greeting-never-confirm p {
+        margin: 0 0 8px; font-weight: 700; color: var(--primary-dark);
+      }
+      .greeting-never-confirm .greeting-name-row button { flex: 1 1 0; }
+      .greeting-name-row button {
+        flex: 0 0 auto; min-height: 2.5rem; border: none;
+        border-radius: 10px; padding: 6px 14px; font: inherit;
+        font-weight: 700; background: var(--primary-dark);
+        color: #ffffff; cursor: pointer;
+      }
       .greeting-close {
         flex: 0 0 auto;
         width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
@@ -6296,11 +6344,51 @@
       </div>
     </div>
 
+    <div class="share-overlay name-confirm-overlay" id="nameConfirmOverlay" hidden>
+      <div class="share-panel" role="dialog" aria-modal="true" aria-labelledby="nameConfirmTitle">
+        <div class="sheet-head">
+          <h2 id="nameConfirmTitle">Hangisi doğru?</h2>
+          <button class="sheet-close" id="nameConfirmClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <p class="hint" id="nameConfirmText"></p>
+        <div class="share-actions">
+          <button class="btn secondary" id="nameConfirmKeep" type="button"></button>
+          <button class="btn" id="nameConfirmUseNew" type="button"></button>
+        </div>
+        <p class="hint">Düzeltmek istersen adını soyadını yazıp Ekle'ye bas; yeni ad kaydedilir, eski ad değişir.</p>
+        <div class="greeting-name-row">
+          <input id="nameConfirmInput" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınız soyadınız" autocomplete="name" maxlength="60">
+          <button id="nameConfirmAdd" type="button">Ekle</button>
+        </div>
+        <div class="share-actions">
+          <button class="btn secondary" id="nameConfirmCancel" type="button">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+
     <div class="greeting-toast" id="greetingToast" role="status" aria-live="polite" hidden>
       <span class="greeting-icon" id="greetingIcon" aria-hidden="true"></span>
       <div class="greeting-texts">
         <p class="greeting-main" id="greetingMain"></p>
         <p class="greeting-sub" id="greetingSub"></p>
+        <div class="greeting-name-row" id="greetingNameRow" hidden>
+          <input id="greetingNameInput" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınızı soyadınız" autocomplete="name" maxlength="60">
+          <button id="greetingNameSave" type="button">Ekle</button>
+        </div>
+        <div class="greeting-opts" id="greetingOpts" hidden>
+          <div class="greeting-voice-row" role="group" aria-label="Sesli veya sessiz">
+            <button id="greetingVoiceOn" type="button">Sesli</button>
+            <button id="greetingVoiceOff" type="button">Sessiz</button>
+          </div>
+          <label class="greeting-never"><input type="checkbox" id="greetingNever"> Bir daha gösterme</label>
+          <div class="greeting-never-confirm" id="greetingNeverConfirm" hidden>
+            <p>Bu mesajı bir daha görmeyeceksiniz</p>
+            <div class="greeting-name-row">
+              <button id="greetingNeverOk" type="button">Tamam</button>
+              <button id="greetingNeverNo" type="button">Hayır</button>
+            </div>
+          </div>
+        </div>
       </div>
       <button class="greeting-close" id="greetingClose" type="button" aria-label="Mesajı kapat">&times;</button>
       <span class="greeting-progress" aria-hidden="true"></span>
@@ -7078,6 +7166,20 @@
             <h3>Resmî Geçerlilik</h3>
             <p>Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
           </section>
+          <section class="info-sec">
+            <h3>Adınız</h3>
+            <p>Karşılama mesajlarında ve paylaşımlarda adınızla hitap edilir. Adınız yalnızca bu telefonda saklanır.</p>
+            <div class="greeting-name-row">
+              <input id="settingsNameInput" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınız soyadınız" autocomplete="name" maxlength="60">
+              <button id="settingsNameSave" type="button">Ekle</button>
+            </div>
+            <p class="greeting-sub" id="settingsNameMsg" role="status"></p>
+            <div class="greeting-voice-row" role="group" aria-label="Karşılama sesi" style="margin-top:10px">
+              <button id="settingsVoiceOn" type="button">Sesli</button>
+              <button id="settingsVoiceOff" type="button">Sessiz</button>
+            </div>
+            <label class="greeting-never" style="margin-top:8px"><input type="checkbox" id="settingsGreetOn"> Karşılama mesajlarını göster</label>
+          </section>
           <div class="approval-stamp" id="approvalStamp" hidden>Okudum ve onaylıyorum — <span class="approval-when" id="approvalWhen"></span></div>
           <div class="approval-pending" id="approvalPending" hidden>Bu bilgilendirme henüz onaylanmadı. Uygulama ilk açıldığında onay vermen gerekir; onay bir kez verilir ve bu cihazda saklanır.</div>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="infoBody" aria-controls="infoBody">Kapat <span aria-hidden="true">▴</span></button>
@@ -7335,7 +7437,7 @@
           <h2 id="dutyShareTitle">Görevi Paylaş</h2>
           <button class="sheet-close" id="dutyShareClose" type="button" aria-label="Kapat">×</button>
         </div>
-        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Ekler görevin saati geçene kadar bu telefonda saklanır; saati geçince silinir. Hatırlatma kapalıyken eklenen ekler yalnızca o gönderimde kalır. Maç görevinde resim eklersen takım isimleri resimden okunup mesaja eklenir.</p>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Ekler görevin saati geçene kadar bu telefonda saklanır; saati geçince silinir. Hatırlatma kapalıyken eklenen ekler yalnızca o gönderimde kalır. Resim veya dosya eklersen adın belgede bulunursa görev bilgileri resimden okunup mesaja eklenir.</p>
         <div class="share-attach-row">
           <button class="share-attach-btn" id="dutyShareCameraBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></svg>Resim Çek</button>
           <button class="share-attach-btn" id="dutyShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
@@ -7399,13 +7501,20 @@
         <input id="mpShareFileInput" type="file" multiple hidden aria-label="Dosya seç">
         <div class="share-attach-list" id="mpShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
         <p class="share-attach-total" id="mpShareAttachTotal" role="status" hidden></p>
+        <p class="share-team-status" id="mpShareOcrStatus" role="status" hidden></p>
         <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
+        <div class="share-team-pick" id="mpShareOcrPick" hidden></div>
         <div class="share-text-wrap">
           <div class="share-bubble">
             <textarea id="mpShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
           </div>
         </div>
-        <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
+        <div class="share-team-info" id="mpShareOcrInfo" hidden></div>
+        <div class="share-actions" id="mpShareOcrAddRow" hidden>
+          <button class="btn secondary" id="mpShareAddDutyBtn" type="button">Görev olarak ekle</button>
+        </div>
+        <div class="share-question-row mp-question-row" role="group" aria-label="Mesajın son sorusu">
+          <button class="share-q-btn mp-q-default" id="mpShareQGorev" type="button" data-question="Beni bu maça göreve yazabilir misin?" aria-pressed="false">Beni bu maça göreve yazabilir misin?</button>
           <button class="share-q-btn" id="mpShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
           <button class="share-q-btn" id="mpShareQYerime" type="button" data-question="Yerime gitmek isteyen var mı?" aria-pressed="false">Yerime gitmek isteyen var mı?</button>
         </div>
@@ -11381,6 +11490,48 @@
           });
         });
       }
+      /* Paylaşım pencerelerinde belge okuma: saklı ad
+         belgede bulunursa o bölümler aday olur; ad yoksa
+         bölümler elle seçim için listelenir. Resim ve
+         metin dosyası okunur; maç saatleri belgede ne ise
+         aynen alınır, görev penceresi yalnızca kayıtta
+         kurulur */
+      function shareOcrUserName(inputId) {
+        var el = inputId ? document.getElementById(inputId) : null;
+        var v = el ? el.value.trim().replace(/\s+/g, " ") : "";
+        return v || ocrSavedName().trim().replace(/\s+/g, " ");
+      }
+      function shareOcrFileKind(file) {
+        if (!file) return "";
+        var type = (file.type || "").toLowerCase();
+        var name = (file.name || "").toLowerCase();
+        if (type.indexOf("image/") === 0 ||
+            /\.(png|jpe?g|webp|gif|bmp)$/.test(name)) return "image";
+        if (type === "text/plain" || /\.txt$/.test(name)) return "text";
+        return "";
+      }
+      function shareOcrReadFile(file, onProgress) {
+        if (shareOcrFileKind(file) === "text") {
+          return file.text();
+        }
+        return ocrReadImage(file, onProgress);
+      }
+      function shareOcrPrepareSections(text) {
+        var secs = ocrParseSections(text);
+        secs.forEach(function (sec) { ocrApplyFixtureSaha(sec); });
+        return secs;
+      }
+      function shareOcrCandidates(sections, userName) {
+        var found = userName ? ocrSectionsForName(sections, userName) : [];
+        return {
+          nameFound: found.length > 0,
+          candidates: found.length ? found : sections
+        };
+      }
+      function shareOcrSectionKey(sec) {
+        return [sec.kind || "", sec.date || "", sec.start || sec.time || "",
+          sec.end || "", sec.teams || "", sec.title || ""].join("|");
+      }
       function dutyTakimlar(d) {
         return d && isMatchDuty(d.title) && typeof d.takimlar === "string"
           ? d.takimlar.trim() : "";
@@ -11400,15 +11551,23 @@
       var shareTeamState = { byDuty: {} };
       function sanitizeShareTeamSection(s) {
         if (!s || typeof s !== "object") return null;
+        var kind = s.kind === "shift" ? "shift" : "match";
         var teams = typeof s.teams === "string" ? s.teams.trim().slice(0, 120) : "";
-        if (!teams) return null;
+        if (kind === "match" && !teams) return null;
+        if (kind === "shift" &&
+            !(remValidTime(s.start) && remValidTime(s.end))) return null;
         return {
-          kind: "match", teams: teams,
+          kind: kind, teams: teams,
           saha: typeof s.saha === "string" ? s.saha.trim().slice(0, 200) : "",
-          time: remValidTime(s.time) ? s.time : "",
-          start: remValidTime(s.start) ? s.start : (remValidTime(s.time) ? s.time : ""),
-          end: "", date: typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
-          title: "Maç", personnel: []
+          time: remValidTime(s.time) ? s.time :
+            (remValidTime(s.start) ? s.start : ""),
+          start: remValidTime(s.start) ? s.start :
+            (remValidTime(s.time) ? s.time : ""),
+          end: kind === "shift" ? s.end : "",
+          date: typeof s.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date) ? s.date : "",
+          title: typeof s.title === "string" && s.title.trim()
+            ? s.title.trim().slice(0, 120) : (kind === "match" ? "Maç" : ""),
+          personnel: []
         };
       }
       function sanitizeShareTeams(raw) {
@@ -11455,6 +11614,8 @@
               sections: sections, selected: selected,
               selectedList: selectedList, created: created,
               removed: !!e.removed,
+              nameFound: !!e.nameFound,
+              recordApplied: !!e.recordApplied,
               attachKey: typeof e.attachKey === "string" ? e.attachKey.slice(0, 300) : "",
               origin: e.origin === "duty" ? "duty" : "image"
             };
@@ -11523,8 +11684,7 @@
       }
       function shareTeamImageItems() {
         return dutyShareAttachments.filter(function (item) {
-          return item.file && item.file.type &&
-            item.file.type.indexOf("image/") === 0;
+          return item.file && !!shareOcrFileKind(item.file);
         });
       }
       function shareTeamAttachKey() {
@@ -11537,7 +11697,7 @@
          Okuma durumu yoksa görevde saklı takımlar tek seçim
          sayılır */
       function shareTeamSelectedSections(d) {
-        if (!d || !isMatchDuty(d.title)) return [];
+        if (!d) return [];
         var st = dutyShareState.teamByDuty[String(d.id)];
         if (st) {
           if (st.removed) return [];
@@ -11545,7 +11705,8 @@
             return !!st.sections[i];
           }).map(function (i) { return st.sections[i]; });
           list.sort(function (a, b) {
-            return String(a.time || "").localeCompare(String(b.time || ""));
+            return String((a.date || "") + (a.start || a.time || ""))
+              .localeCompare(String((b.date || "") + (b.start || b.time || "")));
           });
           if (list.length) return list;
           if (st.status === "ok" && st.sections.length) return [];
@@ -11607,11 +11768,16 @@
         return lines;
       }
       function shareMatchYerText(d) {
-        var secs = shareTeamSelectedSections(d);
+        var secs = shareTeamSelectedSections(d).filter(function (s) {
+          return s.kind === "match";
+        });
         if (secs.length >= 2) {
           var sahas = secs.map(shareTeamSectionSaha);
           var sameSaha = sahas.every(function (x) { return x === sahas[0]; });
           return sameSaha ? sahas[0] : "";
+        }
+        if (secs.length === 1 && secs[0].saha) {
+          return shareTeamSectionSaha(secs[0]);
         }
         return dutySaha(d);
       }
@@ -11621,18 +11787,22 @@
       /* Saat satırı yalnızca aralıkları yazar: Gündüz/Gece
          etiketi ve ücret saati paylaşım mesajında çıkmaz */
       function shareMatchSaatLine(d) {
-        var secs = shareTeamSelectedSections(d);
-        if (secs.length >= 2) {
+        var secs = shareTeamSelectedSections(d).filter(function (s) {
+          return s.kind === "match";
+        });
+        if (secs.length) {
           /* Saat satırı görev pencerelerini yazar (örn.
-             11.00 - 14.00 ve 13.30 - 16.30) */
+             11.00 - 14.00 ve 13.30 - 16.30); pencere
+             belgedeki maç saatinden kurulur */
           var ranges = secs.map(function (sec) {
             var msD = matchStartOf(d);
-            var w = matchWindow(sec.date || (msD ? msD.date : d.date), sec.time);
+            var w = matchWindow(sec.date || (msD ? msD.date : d.date),
+              sec.time || sec.start);
             if (!w) w = matchDutyWindow(d);
             if (!w) return "";
             return w.start.replace(":", ".") + " - " + w.end.replace(":", ".");
           }).filter(function (x) { return !!x; });
-          return ranges.length ? "Saat: " + ranges.join(" ve ") : "";
+          if (ranges.length) return "Saat: " + ranges.join(" ve ");
         }
         var mw = matchDutyWindow(d);
         if (mw) {
@@ -11643,25 +11813,36 @@
       }
       function shareMatchTarihLine(d) {
         var startKey = d.date, endKey = dutyEndKey(d);
-        shareTeamSelectedSections(d).forEach(function (sec) {
-          if (!sec.time) return;
-          var msD = matchStartOf(d);
-          var w = matchWindow(sec.date || (msD ? msD.date : d.date), sec.time);
-          if (!w) return;
-          if (w.date < startKey) startKey = w.date;
-          if (w.endDate > endKey) endKey = w.endDate;
+        var docSecs = shareTeamSelectedSections(d);
+        var docWins = [];
+        docSecs.forEach(function (sec) {
+          if (sec.kind === "match" && (sec.time || sec.start)) {
+            var msD = matchStartOf(d);
+            var w = matchWindow(sec.date || (msD ? msD.date : d.date),
+              sec.time || sec.start);
+            if (w) docWins.push(w);
+          } else if (sec.date) {
+            var f = ocrSectionFields(sec, d.date);
+            if (f) docWins.push({ date: f.date, endDate: f.endDate || f.date });
+          }
         });
+        if (docWins.length) {
+          startKey = docWins[0].date; endKey = docWins[0].endDate;
+          docWins.forEach(function (w) {
+            if (w.date < startKey) startKey = w.date;
+            if (w.endDate > endKey) endKey = w.endDate;
+          });
+        }
         return "Tarih: " + (endKey > startKey
           ? shareDayText(startKey) + " - " + shareDayText(endKey)
           : shareDayText(startKey));
       }
-      /* Maç bloklarının yönetilen satırlarını (Tarih, Saat,
-         Yer, Takımlar) seçime göre günceller; bloklar boş
-         satırla ayrılır, Maç bloğu Tarih satırıyla, diğer
-         bloklar Görev satırıyla başlar. Elle yazılan kısımlar
+      /* Belge seçiminden sonra görev bloklarının yönetilen
+         satırları (Görev/Tarih/Saat/Yer/Takımlar) yenilenir;
+         bloklar boş satırla ayrılır. Elle yazılan kısımlar
          korunur; birleşik mesajda yalnızca ilgili blok
          güncellenir */
-      function patchShareMatchBlocks(lines) {
+      function patchShareDocBlocks(lines) {
         var duties = dutyShareState.duties && dutyShareState.duties.length
           ? dutyShareState.duties
           : (dutyShareState.duty ? [dutyShareState.duty] : []);
@@ -11677,70 +11858,36 @@
           }
           return starts;
         }
-        function findInBlock(start, prefix) {
-          for (var i = start; i < lines.length; i++) {
-            var l = lines[i] || "";
-            if (i > start && !l.trim()) return -1;
-            if (l.indexOf(prefix) === 0) return i;
+        function blockEnd(startIdx) {
+          for (var i = startIdx + 1; i < lines.length; i++) {
+            if (!(lines[i] || "").trim()) return i;
           }
-          return -1;
+          return lines.length;
         }
         for (var k = duties.length - 1; k >= 0; k--) {
           var d = duties[k];
-          if (!isMatchDuty(d.title)) continue;
           var st = dutyShareState.teamByDuty[String(d.id)];
           if (!st) continue;
           var starts = blockStarts();
           var start = starts[k];
           if (start === undefined) continue;
-          var tarihIdx = findInBlock(start, "Tarih: ");
-          if (tarihIdx === -1) {
-            lines.splice(start, 0, shareMatchTarihLine(d));
-            tarihIdx = start;
-          } else {
-            lines[tarihIdx] = shareMatchTarihLine(d);
+          var be = blockEnd(start);
+          var preserved = [], afterTeams = false;
+          for (var i2 = start; i2 < be; i2++) {
+            var t2 = (lines[i2] || "").trim();
+            if (t2.indexOf("Takımlar:") === 0) afterTeams = true;
+            var managed = /^(Görev|Tarih|Saat|Yer|Takımlar):/.test(t2) ||
+              (afterTeams && /^\d{2}\.\d{2}\s/.test(t2));
+            if (!managed) preserved.push(lines[i2]);
           }
-          var saatIdx = findInBlock(start, "Saat: ");
-          var saatDesired = shareMatchSaatLine(d);
-          if (!saatDesired) {
-            if (saatIdx !== -1) lines.splice(saatIdx, 1);
-            saatIdx = tarihIdx;
-          } else if (saatIdx === -1) {
-            lines.splice(tarihIdx + 1, 0, saatDesired);
-            saatIdx = tarihIdx + 1;
-          } else {
-            lines[saatIdx] = saatDesired;
-          }
-          var yer = shareMatchYerText(d);
-          var yerIdx = findInBlock(start, "Yer: ");
-          if (yer) {
-            if (yerIdx !== -1) lines[yerIdx] = "Yer: " + yer;
-            else { lines.splice(saatIdx + 1, 0, "Yer: " + yer); yerIdx = saatIdx + 1; }
-          } else if (yerIdx !== -1) {
-            lines.splice(yerIdx, 1);
-          }
-          var desired = shareMatchTakimLines(d);
-          var takimIdx = findInBlock(start, "Takımlar:");
-          var takimCount = 0;
-          if (takimIdx !== -1) {
-            takimCount = 1;
-            while (/^\d{2}\.\d{2} /.test(lines[takimIdx + takimCount] || "")) {
-              takimCount++;
-            }
-          }
-          if (takimIdx !== -1) {
-            lines.splice.apply(lines, [takimIdx, takimCount].concat(desired));
-          } else if (desired.length) {
-            var anchor = yerIdx !== -1 ? yerIdx : saatIdx;
-            lines.splice.apply(lines, [anchor + 1, 0].concat(desired));
-          }
+          var desired = dutyShareBlockLines(d);
+          lines.splice.apply(lines, [start, be - start].concat(desired, preserved));
         }
         return lines;
       }
       function shareTeamInitDialog() {
         dutyShareState.teamByDuty = {};
         shareTeamDialogDuties().forEach(function (d) {
-          if (!isMatchDuty(d.title)) return;
           var entry = shareTeamEntry(d.id);
           if (entry) {
             var initList = (entry.selectedList || []).slice();
@@ -11751,7 +11898,10 @@
               selected: initList.length ? initList[0] : -1,
               selectedList: initList,
               created: entry.created || {},
-              removed: !!entry.removed, attachKey: entry.attachKey || "",
+              removed: !!entry.removed,
+              nameFound: !!entry.nameFound,
+              recordApplied: !!entry.recordApplied,
+              attachKey: entry.attachKey || "",
               origin: entry.origin || "image", persisted: true
             };
           } else if (dutyTakimlar(d)) {
@@ -11764,7 +11914,8 @@
                 end: "", date: matchStartOf(d) ? matchStartOf(d).date : d.date,
                 title: "Maç", personnel: [] }],
               selected: 0, selectedList: [0], created: {},
-              removed: false, attachKey: "",
+              removed: false, nameFound: true, recordApplied: true,
+              attachKey: "",
               origin: "duty", persisted: false
             };
           }
@@ -11931,84 +12082,100 @@
         return { changed: changed, timeChanged: timeChanged, sahaNote: sahaNote };
       }
       function shareTeamSectionKey(sec) {
-        return (sec.time || "") + "|" + (sec.teams || "");
+        return shareOcrSectionKey(sec);
       }
       /* Seçimi görev kayıtlarına işler: mevcut görev ilk
          (en erken) maça güncellenir, diğer maçlar için ayrı
          Maç görevleri oluşturulur/güncellenir. Seçimden
          düşen ek görevler silinmez; bilgi notunda belirtilir */
+      /* Seçilen belge bölümleri görev kaydına işlenir:
+         Maç'ta görev penceresi maç saatinden kurulur
+         (başlangıç -30 dk, bitiş +2,5 saat; ücret sabit),
+         maç dışı görevde tarih/saat belgeden aynen alınır.
+         Kayıt yalnızca kullanıcı karta dokununca güncellenir */
       function shareTeamApplySelection(d) {
-        var st = dutyShareState.teamByDuty[String(d.id)];
-        if (!st) return "";
         var secs = shareTeamSelectedSections(d);
         if (!secs.length) return "";
-        if (!st.created) st.created = {};
-        var notes = [];
-        var primary = secs[0];
-        var msPrim = matchStartOf(d);
-        var wPrim = primary.time
-          ? matchWindow(primary.date || (msPrim ? msPrim.date : d.date), primary.time)
-          : null;
-        var w0 = shareTeamWriteSection(d, primary);
-        if (w0.timeChanged && wPrim) {
-          notes.push("Görev saati " + wPrim.start.replace(":", ".") +
-            "-" + wPrim.end.replace(":", ".") +
-            " olarak güncellendi.");
+        var fieldsList = [];
+        secs.forEach(function (sec) {
+          var f = ocrSectionFields(sec, d.date);
+          if (f) fieldsList.push({ sec: sec, f: f });
+        });
+        if (!fieldsList.length) return "";
+        var st = dutyShareState.teamByDuty[String(d.id)] || {};
+        var created = st.created || {};
+        var notes = [], touched = [d], createdCount = 0;
+        function writeFields(target, f) {
+          var before = target.date + "|" + target.start + "|" +
+            target.end + "|" + (target.endDate || "");
+          target.title = f.title;
+          target.date = f.date;
+          target.start = f.start;
+          target.end = f.end;
+          target.endDate = f.endDate || "";
+          target.hours = f.hours;
+          target.matchPeriod = f.period || "";
+          target.macV2 = isMatchDuty(f.title);
+          target.saha = f.saha || "";
+          target.takimlar = f.takimlar || "";
+          var after = target.date + "|" + target.start + "|" +
+            target.end + "|" + (target.endDate || "");
+          return { timeChanged: before !== after, sahaNote: f.sahaNote || "" };
+        }
+        var primary = fieldsList[0];
+        var w0 = writeFields(d, primary.f);
+        if (primary.sec.kind === "match" && w0.timeChanged) {
+          notes.push("Görev saati maç saatinden kuruldu: " +
+            primary.f.start.replace(":", ".") + " - " +
+            primary.f.end.replace(":", ".") + ".");
         }
         if (w0.sahaNote) notes.push(w0.sahaNote);
-        var createdCount = 0;
-        var touched = [d];
-        secs.slice(1).forEach(function (sec) {
-          var key = shareTeamSectionKey(sec);
-          var target = st.created[key] ? remDutyById(st.created[key]) : null;
-          var msSec = matchStartOf(d);
-          var wSec = matchWindow(sec.date || (msSec ? msSec.date : d.date),
-            sec.time);
-          if (!target && wSec) {
+        for (var i = 1; i < fieldsList.length; i++) {
+          var item = fieldsList[i], f = item.f;
+          var key = shareTeamSectionKey(item.sec);
+          var target = null;
+          if (created[key] != null) {
             state.duties.forEach(function (x) {
-              if (!target && x.id !== d.id && isMatchDuty(x.title) &&
-                  x.date === wSec.date && x.start === wSec.start &&
-                  dutyTakimlar(x) === sec.teams) target = x;
+              if (x.id === created[key]) target = x;
             });
           }
           if (!target) {
-            var corrX = fixtureSahaCorrection(
-              sec.date || (wSec ? wSec.date : d.date), sec.teams,
-              sec.saha, sec.time || "");
-            addDuty(wSec ? wSec.date : d.date, "Maç", MATCH_WINDOW_HOURS,
-              wSec ? wSec.start : sec.time,
-              wSec ? wSec.end : "",
-              wSec && wSec.endDate !== wSec.date ? wSec.endDate : "",
-              suggestMatchPeriod(sec.time), null,
-              corrX.saha,
-              sec.teams);
+            state.duties.forEach(function (x) {
+              if (target || x === d) return;
+              if (x.date === f.date && x.start === f.start &&
+                  x.title === f.title &&
+                  (f.takimlar ? dutyTakimlar(x) === f.takimlar
+                    : x.end === f.end)) target = x;
+            });
+          }
+          if (!target) {
+            addDuty(f.date, f.title, f.hours, f.start, f.end,
+              f.endDate, f.period, null, f.saha, f.takimlar);
             target = state.duties[state.duties.length - 1];
             createdCount++;
-            var noteX = corrX.note || sec.sahaNote || "";
-            if (noteX && notes.indexOf(noteX) === -1) notes.push(noteX);
-          } else {
-            var wX = shareTeamWriteSection(target, sec);
-            if (wX.sahaNote && notes.indexOf(wX.sahaNote) === -1) {
-              notes.push(wX.sahaNote);
-            }
           }
-          st.created[key] = target.id;
+          var wX = writeFields(target, f);
+          if (wX.sahaNote) notes.push(wX.sahaNote);
+          created[key] = target.id;
           touched.push(target);
-        });
-        var leftExtra = Object.keys(st.created).some(function (key) {
-          return !secs.some(function (sec) {
-            return shareTeamSectionKey(sec) === key;
-          }) && !!remDutyById(st.created[key]);
-        });
-        if (secs.length > 1) {
-          notes.push(secs.length + " maç görevi " +
-            (createdCount ? "oluşturuldu/güncellendi." : "güncellendi."));
         }
+        if (fieldsList.length > 1) {
+          notes.push(fieldsList.length + " görev ayrı ayrı kaydedildi.");
+        }
+        var leftExtra = Object.keys(created).some(function (key) {
+          return !fieldsList.some(function (item) {
+            return shareTeamSectionKey(item.sec) === key;
+          });
+        });
         if (leftExtra) {
-          notes.push("Ek görevler silinmedi; istersen listeden sil.");
+          notes.push("Daha önce eklenen görevler silinmedi; istersen listeden silebilirsin.");
         }
+        st.created = created;
+        st.recordApplied = true;
         saveState();
-        touched.forEach(shareTeamAfterDutyUpdate);
+        touched.forEach(function (x) { remSyncDutyTick(x, false); });
+        /* Görevin bitişi geçtiyse saklanan ekler silinir */
+        shareAttachCleanup(true);
         return notes.join(" ");
       }
       function shareTeamApplyToDuty(d, section) {
@@ -12032,7 +12199,10 @@
           time: list.length ? st.sections[list[0]].time : "",
           sections: st.sections, selected: st.selected,
           selectedList: list.slice(), created: st.created || {},
-          removed: !!st.removed, attachKey: st.attachKey || "",
+          removed: !!st.removed,
+          nameFound: !!st.nameFound,
+          recordApplied: !!st.recordApplied,
+          attachKey: st.attachKey || "",
           origin: st.origin || "image"
         });
         st.persisted = true;
@@ -12044,11 +12214,18 @@
         if (!st || !st.sections[idx]) return;
         if (!st.selectedList) st.selectedList = [];
         var at = st.selectedList.indexOf(idx);
-        if (at !== -1) st.selectedList.splice(at, 1);
-        else st.selectedList.push(idx);
+        /* Okumada önseçili kart: ilk dokunuş seçimi kaldırmaz,
+           görev kaydını günceller */
+        if (at !== -1 && st.recordApplied) st.selectedList.splice(at, 1);
+        else if (at === -1) st.selectedList.push(idx);
         st.selectedList.sort(function (a, b) { return a - b; });
         st.removed = false;
-        st.timeNote = shareTeamApplySelection(d);
+        if (st.selectedList.length) {
+          st.timeNote = shareTeamApplySelection(d);
+        } else {
+          st.recordApplied = false;
+          st.timeNote = "";
+        }
         shareTeamPersistState(d);
         renderShareTeamUi();
         refreshDutyShareText("teams");
@@ -12061,6 +12238,7 @@
         st.removed = true;
         st.selectedList = [];
         st.selected = -1;
+        st.recordApplied = false;
         st.timeNote = "";
         if (d.takimlar) { d.takimlar = ""; saveState(); }
         shareTeamPersistState(d);
@@ -12086,6 +12264,8 @@
             selectedList: prev ? (prev.selectedList || []) : [],
             created: prev ? (prev.created || {}) : {},
             removed: false,
+            nameFound: prev ? !!prev.nameFound : false,
+            recordApplied: prev ? !!prev.recordApplied : false,
             attachKey: prev ? prev.attachKey : "",
             origin: "image",
             persisted: prev ? !!prev.persisted : false
@@ -12096,10 +12276,10 @@
         var chain = Promise.resolve();
         images.forEach(function (item) {
           chain = chain.then(function () {
-            return ocrReadImage(item.file, shareTeamSetProgress)
+            return shareOcrReadFile(item.file, shareTeamSetProgress)
               .then(function (text) {
-                ocrParseSections(text).forEach(function (s) {
-                  if (s.kind === "match") { ocrApplyFixtureSaha(s); sections.push(s); }
+                shareOcrPrepareSections(text).forEach(function (s) {
+                  sections.push(s);
                 });
               });
           });
@@ -12108,23 +12288,30 @@
           if (token !== shareTeamReadToken) return;
           var seen = {}, uniq = [];
           sections.forEach(function (s) {
-            var k = s.time + "|" + s.teams;
+            var k = shareOcrSectionKey(s);
             if (!seen[k]) { seen[k] = 1; uniq.push(s); }
           });
+          var cand = shareOcrCandidates(uniq,
+            shareOcrUserName("dutyShareName"));
           duties.forEach(function (d) {
             var st = dutyShareState.teamByDuty[String(d.id)];
             st.attachKey = key;
             if (!uniq.length) {
               st.status = "fail"; st.sections = [];
               st.selected = -1; st.selectedList = [];
+              st.nameFound = false; st.recordApplied = false;
               return;
             }
-            st.status = "ok"; st.sections = uniq;
-            st.selectedList = shareTeamPickList(uniq, d);
+            /* Ad belgede bulunursa adaylar mesaj için seçili
+               gelir; görev kaydı karta dokununca güncellenir */
+            st.status = "ok"; st.sections = cand.candidates;
+            st.nameFound = cand.nameFound;
+            st.recordApplied = false;
+            st.timeNote = "";
+            st.selectedList = cand.nameFound
+              ? cand.candidates.map(function (_, ix) { return ix; })
+              : (cand.candidates.length === 1 ? [0] : []);
             st.selected = st.selectedList.length ? st.selectedList[0] : -1;
-            if (st.selectedList.length) {
-              st.timeNote = shareTeamApplySelection(d);
-            }
             shareTeamPersistState(d);
           });
           renderShareTeamUi();
@@ -12144,9 +12331,7 @@
       function shareTeamOnAttachmentsChanged() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (!overlay || overlay.hidden) return;
-        var duties = shareTeamDialogDuties().filter(function (d) {
-          return isMatchDuty(d.title);
-        });
+        var duties = shareTeamDialogDuties();
         if (!duties.length) { renderShareTeamUi(); return; }
         var images = shareTeamImageItems();
         if (!images.length) { renderShareTeamUi(); return; }
@@ -12163,10 +12348,8 @@
         var pickEl = document.getElementById("dutyShareTeamPick");
         var infoEl = document.getElementById("dutyShareTeamInfo");
         if (!statusEl || !pickEl || !infoEl) return;
-        var duties = shareTeamDialogDuties().filter(function (d) {
-          return isMatchDuty(d.title);
-        });
-        var anyReading = false, anyFail = false;
+        var duties = shareTeamDialogDuties();
+        var anyReading = false, anyFail = false, anyNameMiss = false;
         pickEl.innerHTML = "";
         infoEl.innerHTML = "";
         var pickShown = false, infoShown = false;
@@ -12175,13 +12358,18 @@
           if (!st) return;
           if (st.status === "reading") anyReading = true;
           if (st.status === "fail") anyFail = true;
-          if (st.status === "ok" && st.sections.length > 1) {
+          if (st.status === "ok" && !st.nameFound && st.sections.length) {
+            anyNameMiss = true;
+          }
+          if (st.status === "ok" && st.sections.length) {
             pickShown = true;
             var title = document.createElement("div");
             title.className = "share-team-pick-title";
             title.textContent = (duties.length > 1
               ? dutyDisplayTitle(d.title, matchPeriodOf(d)) + " · " : "") +
-              "Hangi maçlar? Dokunarak seç.";
+              (st.nameFound
+                ? "Hangi görevler? Dokunarak seç."
+                : "Adın belgede bulunamadı. Görevini listeden seç.");
             pickEl.appendChild(title);
             st.sections.forEach(function (s, idx) {
               var isSel = !st.removed &&
@@ -12197,8 +12385,7 @@
               mark.textContent = isSel ? "✓" : "";
               var tx = document.createElement("span");
               tx.className = "stc-text";
-              tx.textContent = (s.time ? s.time.replace(":", ".") + " · " : "") +
-                s.teams + (s.saha ? " (" + s.saha + ")" : "");
+              tx.textContent = ocrFormSectionLabel(s);
               btn.appendChild(mark);
               btn.appendChild(tx);
               pickEl.appendChild(btn);
@@ -12214,8 +12401,7 @@
             tx2.appendChild(document.createTextNode("Resimden okundu: "));
             var strong = document.createElement("strong");
             strong.textContent = selSecs.map(function (sec) {
-              return sec.teams + (selSecs.length > 1 && sec.time
-                ? " · " + sec.time.replace(":", ".") : "");
+              return ocrFormSectionLabel(sec);
             }).join(", ");
             tx2.appendChild(strong);
             var rm = document.createElement("button");
@@ -12223,24 +12409,29 @@
             rm.className = "share-team-remove";
             rm.textContent = "Kaldır";
             rm.setAttribute("data-team-remove", String(d.id));
-            rm.setAttribute("aria-label", "Takım satırını kaldır");
+            rm.setAttribute("aria-label", "Okunan bilgiyi kaldır");
             row.appendChild(tx2);
             row.appendChild(rm);
             infoEl.appendChild(row);
-            if (st.timeNote) {
+            var noteText = st.timeNote || (!st.recordApplied
+              ? "Görev kaydını güncellemek için karta dokun." : "");
+            if (noteText) {
               var note = document.createElement("div");
               note.className = "share-team-info-text";
               note.style.marginTop = "4px";
-              note.textContent = st.timeNote;
+              note.textContent = noteText;
               infoEl.appendChild(note);
             }
           }
         });
-        statusEl.hidden = !(anyReading || anyFail);
+        statusEl.hidden = !(anyReading || anyFail || anyNameMiss);
         if (anyReading) statusEl.textContent = "Resim okunuyor…";
         else if (anyFail) {
-          statusEl.textContent = "Resimden takım okunamadı; istersen " +
+          statusEl.textContent = "Resimden bilgi okunamadı; istersen " +
             "mesaja elle yazabilirsin. (İlk okuma için internet gerekir.)";
+        } else if (anyNameMiss) {
+          statusEl.textContent = "Adın belgede bulunamadı; görevini " +
+            "listeden seçebilirsin.";
         }
         pickEl.hidden = !pickShown;
         infoEl.hidden = !infoShown;
@@ -12262,6 +12453,99 @@
           return localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || "";
         } catch (e) { return ""; }
       }
+      /* Ad tek kayıttır (paylaşım adı = karşılama adı).
+         Farklı ikinci ad girilirse hangisinin doğru olduğu
+         sorulur; "Ekle" ile düzeltilen ad kaydedilir, eski
+         ad değişir. Ad yoksa hitap adsız olur */
+      var userNamePending = null;
+      function userNameNormalize(v) {
+        return (v || "").trim().replace(/\s+/g, " ");
+      }
+      function userNameSaved() {
+        try {
+          return userNameNormalize(
+            localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || "");
+        } catch (e) { return ""; }
+      }
+      function userNameApply(name) {
+        try {
+          localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name);
+        } catch (e) {}
+        ["dutyShareName", "mpShareName", "settingsNameInput",
+         "greetingNameInput", "dutyOcrName"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = name;
+        });
+      }
+      function userNameConfirmClose() {
+        var ov = document.getElementById("nameConfirmOverlay");
+        if (ov) ov.hidden = true;
+      }
+      function userNameConfirmFinish(finalName) {
+        var pending = userNamePending;
+        userNamePending = null;
+        userNameConfirmClose();
+        if (pending && pending.onDone) pending.onDone(finalName);
+      }
+      function userNameRequestSave(newRaw, onDone) {
+        var name = userNameNormalize(newRaw);
+        var saved = userNameSaved();
+        if (!name) { if (onDone) onDone(null); return; }
+        if (!saved || norm(name) === norm(saved)) {
+          userNameApply(name);
+          if (onDone) onDone(name);
+          return;
+        }
+        userNamePending = { oldName: saved, newName: name, onDone: onDone };
+        var ov = document.getElementById("nameConfirmOverlay");
+        var text = document.getElementById("nameConfirmText");
+        var keepBtn = document.getElementById("nameConfirmKeep");
+        var newBtn = document.getElementById("nameConfirmUseNew");
+        var input = document.getElementById("nameConfirmInput");
+        if (!ov || !text || !keepBtn || !newBtn) {
+          userNameApply(name);
+          if (onDone) onDone(name);
+          return;
+        }
+        text.textContent = "Kayıtlı ad: " + saved +
+          " — Yeni yazılan: " + name + ". Hangisi doğru?";
+        keepBtn.textContent = saved + " doğru";
+        newBtn.textContent = name + " doğru";
+        if (input) input.value = name;
+        ov.hidden = false;
+        if (input) input.focus();
+      }
+      (function wireNameConfirm() {
+        var keepBtn = document.getElementById("nameConfirmKeep");
+        var newBtn = document.getElementById("nameConfirmUseNew");
+        var addBtn = document.getElementById("nameConfirmAdd");
+        var cancelBtn = document.getElementById("nameConfirmCancel");
+        var closeBtn = document.getElementById("nameConfirmClose");
+        var input = document.getElementById("nameConfirmInput");
+        if (keepBtn) keepBtn.addEventListener("click", function () {
+          if (!userNamePending) return;
+          userNameApply(userNamePending.oldName);
+          userNameConfirmFinish(userNamePending.oldName);
+        });
+        if (newBtn) newBtn.addEventListener("click", function () {
+          if (!userNamePending) return;
+          userNameApply(userNamePending.newName);
+          userNameConfirmFinish(userNamePending.newName);
+        });
+        if (addBtn) addBtn.addEventListener("click", function () {
+          if (!userNamePending) return;
+          var edited = userNameNormalize(input ? input.value : "");
+          if (!edited) { if (input) input.focus(); return; }
+          userNameApply(edited);
+          userNameConfirmFinish(edited);
+        });
+        function cancel() { userNameConfirmFinish(null); }
+        if (cancelBtn) cancelBtn.addEventListener("click", cancel);
+        if (closeBtn) closeBtn.addEventListener("click", cancel);
+        if (input) input.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") { ev.preventDefault(); addBtn.click(); }
+        });
+      })();
       function ocrFormStatus(text, isErr) {
         var el = document.getElementById("dutyOcrStatus");
         if (!el) return;
@@ -12632,14 +12916,15 @@
             if (nameInput) nameInput.focus();
             return;
           }
-          try {
-            localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name);
-          } catch (e) {}
-          var shareNameInput = document.getElementById("dutyShareName");
-          if (shareNameInput) shareNameInput.value = name;
-          var nameBox = document.getElementById("dutyOcrNameBox");
-          if (nameBox) nameBox.hidden = true;
-          ocrFormSearch(name);
+          userNameRequestSave(name, function (finalName) {
+            if (!finalName) {
+              if (nameInput) nameInput.value = ocrSavedName();
+              return;
+            }
+            var nameBox = document.getElementById("dutyOcrNameBox");
+            if (nameBox) nameBox.hidden = true;
+            ocrFormSearch(finalName);
+          });
         }
         if (nameBtn) nameBtn.addEventListener("click", saveOcrName);
         if (nameInput) {
@@ -13281,6 +13566,44 @@
       /* Tek görevin mesaj bloğu (Görev/Tarih/Saat/Yer satırları);
          birleşik mesajda bloklar alt alta yazılır */
       function dutyShareBlockLines(d) {
+        var docSecs = shareTeamSelectedSections(d);
+        if (docSecs.length && docSecs.every(function (x) { return x.kind === "match"; })) {
+          var dlines = ["Tarih: " + shareMatchTarihLine(d)];
+          var dSaat = shareMatchSaatLine(d);
+          if (dSaat) dlines.push(dSaat);
+          var dYer = shareMatchYerText(d);
+          if (dYer) dlines.push("Yer: " + dYer);
+          shareMatchTakimLines(d).forEach(function (l) { dlines.push(l); });
+          return dlines;
+        }
+        if (docSecs.length) {
+          var dFields = docSecs.map(function (sec) {
+            return ocrSectionFields(sec, d.date);
+          }).filter(function (x) { return !!x; });
+          if (dFields.length) {
+            var titles = [];
+            dFields.forEach(function (f) {
+              if (titles.indexOf(f.title) === -1) titles.push(f.title);
+            });
+            var startKey = dFields[0].date, endKey = dFields[0].endDate || dFields[0].date;
+            dFields.forEach(function (f) {
+              if (f.date < startKey) startKey = f.date;
+              var e2 = f.endDate || f.date;
+              if (e2 > endKey) endKey = e2;
+            });
+            var slines = ["Görev: " + titles.join(", ")];
+            slines.push("Tarih: " + (startKey === endKey
+              ? dutyLongDateText(startKey)
+              : dutyLongDateText(startKey) + " - " + dutyLongDateText(endKey)));
+            slines.push("Saat: " + dFields.map(function (f) {
+              return f.start + " – " + f.end;
+            }).join(" ve "));
+            var sYer = "";
+            dFields.forEach(function (f) { if (!sYer && f.saha) sYer = f.saha; });
+            if (sYer) slines.push("Yer: " + sYer);
+            return slines;
+          }
+        }
         if (isMatchDuty(d.title)) {
           /* Maç mesajı: Tarih, Saat, Yer, Takımlar sırası;
              saha yoksa Yer, takımlar okunmamışsa Takımlar
@@ -13442,7 +13765,7 @@
           } else if (changed === "name") {
             lines = patchShareNameLine(lines, prevName);
           } else if (changed === "teams") {
-            lines = patchShareMatchBlocks(lines);
+            lines = patchShareDocBlocks(lines);
           }
           text.value = lines.join("\n");
         }
@@ -13642,20 +13965,27 @@
             if (nameInput) nameInput.focus();
             return;
           }
-          var prevShareName = dutyShareState.name;
-          dutyShareState.name = name;
-          try { localStorage.setItem(DUTY_SHARE_NAME_KEY, name); } catch (e) {}
-          refreshDutyShareText("name", prevShareName);
-          if (msg) {
-            msg.className = "msg ok";
-            msg.textContent = "Adınız soyadınız yazıya eklendi.";
-          }
+          userNameRequestSave(name, function (finalName) {
+            if (!finalName) {
+              if (nameInput) nameInput.value = userNameSaved();
+              if (msg) {
+                msg.className = "msg";
+                msg.textContent = "Ad değişmedi.";
+              }
+              return;
+            }
+            var prevShareName = dutyShareState.name;
+            dutyShareState.name = finalName;
+            if (nameInput) nameInput.value = finalName;
+            refreshDutyShareText("name", prevShareName);
+            if (msg) {
+              msg.className = "msg ok";
+              msg.textContent = "Adınız soyadınız yazıya eklendi.";
+            }
+          });
         }
         if (nameAddBtn) nameAddBtn.addEventListener("click", addDutyShareName);
         if (nameInput) {
-          nameInput.addEventListener("input", function () {
-            try { localStorage.setItem(DUTY_SHARE_NAME_KEY, nameInput.value); } catch (e) {}
-          });
           nameInput.addEventListener("keydown", function (ev) {
             if (ev.key === "Enter") { ev.preventDefault(); addDutyShareName(); }
           });
@@ -35213,7 +35543,9 @@
           "' aria-label='Maçı WhatsApp ile paylaş' title='Maçı WhatsApp ile paylaş'>" +
           MP_WA_SVG + "</button>";
       }
-      var mpShareState = { id: "", name: "", question: null, swaps: [], matches: [] };
+      var mpShareState = { id: "", name: "", question: null, swaps: [], matches: [],
+        ocr: { status: "", sections: [], selectedList: [], nameFound: false,
+          removed: false, token: 0 } };
       var mpShareAttachments = [];
       var mpShareSending = false;
       var MP_SHARE_QUESTIONS = [
@@ -35223,8 +35555,64 @@
         "Yerime gitmek isteyen var mı?"
       ];
       function mpShareDefaultQuestion() {
-        return mpShareState.matches.length > 1
+        return mpShareEffectiveBlocks().length > 1
           ? MP_SHARE_QUESTIONS[1] : MP_SHARE_QUESTIONS[0];
+      }
+      /* Belgeden seçilen bölümler mesaj bloklarını verir:
+         maç saatleri belgede ne ise aynen yazılır (görev
+         penceresi yazılmaz); saha fikstürle çelişirse
+         fikstür sahası kullanılır. Seçim yoksa fikstür
+         maçları kullanılır */
+      function mpShareOcrSelectedSections() {
+        var ocr = mpShareState.ocr;
+        if (!ocr || ocr.removed || ocr.status !== "ok") return [];
+        return (ocr.selectedList || []).filter(function (i) {
+          return !!ocr.sections[i];
+        }).map(function (i) { return ocr.sections[i]; });
+      }
+      function mpShareMatchFromSection(sec) {
+        var parts = String(sec.teams || "").split(/\s+[-–—]\s+/);
+        var ev = parts[0] || "", dep = parts.slice(1).join(" - ");
+        var fx = null;
+        mpFlatten().forEach(function (m) {
+          if (fx || !m || m.tarih !== sec.date) return;
+          if ((fixtureTeamMatch(ev, m.ev) && fixtureTeamMatch(dep, m.dep)) ||
+              (fixtureTeamMatch(ev, m.dep) && fixtureTeamMatch(dep, m.ev))) fx = m;
+        });
+        var saat = sec.time || sec.start || (fx ? fx.saat : "");
+        var sahaIn = sec.saha || (fx ? fx.saha : "");
+        var saha = sahaIn
+          ? fixtureSahaCorrection(sec.date || "", sec.teams, sahaIn, saat).saha
+          : "";
+        var sameMatch = !!fx && (!saat || !fx.saat ||
+          normTimeStr(fx.saat) === normTimeStr(saat));
+        return {
+          tarih: sec.date || (fx ? fx.tarih : ""),
+          saat: saat, saha: saha, ev: ev, dep: dep,
+          skorEv: sameMatch ? fx.skorEv : null,
+          skorDep: sameMatch ? fx.skorDep : null,
+          durum: sameMatch ? fx.durum : ""
+        };
+      }
+      function mpShareBlockLinesFromSection(sec) {
+        if (sec.kind === "match") {
+          return mpShareBlockLines(mpShareMatchFromSection(sec));
+        }
+        var lines = [];
+        if (sec.title) lines.push("Görev: " + sec.title);
+        if (sec.date) lines.push("Tarih: " + mpDateText(sec.date));
+        if (sec.start && sec.end) {
+          lines.push("Saat: " + sec.start + " – " + sec.end);
+        }
+        if (sec.saha) lines.push("Yer: " + sec.saha);
+        return lines;
+      }
+      function mpShareEffectiveBlocks() {
+        var secs = mpShareOcrSelectedSections();
+        if (secs.length) return secs.map(mpShareBlockLinesFromSection);
+        return mpShareState.matches.map(function (m) {
+          return mpShareBlockLines(m);
+        });
       }
       function mpShareQuestionLineIndex(lines) {
         for (var i = 0; i < lines.length; i++) {
@@ -35258,8 +35646,11 @@
         return lines;
       }
       function mpPatchShareSwapLine(lines) {
+        /* Görev satırı yalnızca "Değiştirmek isteyen var mı?"
+           seçiliyken görünür; varsayılan soruda ve "Yerime
+           gitmek isteyen var mı?" seçiliyken gizlenir */
         var desired = (mpShareState.swaps.length &&
-            mpShareState.question !== "Yerime gitmek isteyen var mı?")
+            mpShareState.question === "Değiştirmek isteyen var mı?")
           ? "Değiştirmek istediği görevler: " + mpShareState.swaps.join(", ")
           : null;
         var idx = mpShareSwapLineIndex(lines);
@@ -35282,14 +35673,44 @@
         var text = document.getElementById("mpShareText");
         if (!text || !mpShareState.matches.length) return;
         if (!changed) {
-          text.value = mpShareState.matches.length > 1
-            ? mpShareMessageMany(mpShareState.matches, mpShareState.name,
-                mpShareState.question, mpShareState.swaps)
-            : mpShareMessage(mpShareState.matches[0], mpShareState.name,
-                mpShareState.question, mpShareState.swaps);
+          var blocks0 = mpShareEffectiveBlocks();
+          var built = blocks0.map(function (b) { return b.join("\n"); }).join("\n\n") +
+            "\n\n" + (mpShareState.question || mpShareDefaultQuestion());
+          if (mpShareState.swaps.length &&
+              mpShareState.question === "Değiştirmek isteyen var mı?") {
+            built += "\nDeğiştirmek istediği görevler: " +
+              mpShareState.swaps.join(", ");
+          }
+          if (mpShareState.name) built += "\n" + mpShareState.name;
+          text.value = built;
         } else {
           var lines = text.value.split("\n");
-          if (changed === "question") {
+          if (changed === "ocr") {
+            /* Belge seçimi blok satırlarını yeniler; elle
+               yazılan kısımlar korunur */
+            var qIdx = mpShareQuestionLineIndex(lines);
+            var regionEnd = qIdx === -1 ? lines.length : qIdx;
+            var preserved = [], afterTeams = false;
+            for (var pi = 0; pi < regionEnd; pi++) {
+              var pt = (lines[pi] || "").trim();
+              if (!pt) continue;
+              if (pt.indexOf("Takımlar:") === 0) afterTeams = true;
+              var managed = /^(Görev|Tarih|Saat|Yer|Takımlar|Skor):/.test(pt) ||
+                (afterTeams && /^\d{2}\.\d{2}\s/.test(pt));
+              if (!managed) preserved.push(lines[pi]);
+            }
+            var newRegion = [];
+            mpShareEffectiveBlocks().forEach(function (b, bi) {
+              if (bi) newRegion.push("");
+              newRegion = newRegion.concat(b);
+            });
+            if (preserved.length) {
+              newRegion.push("");
+              preserved.forEach(function (x) { newRegion.push(x); });
+            }
+            lines = newRegion.concat(lines.slice(regionEnd));
+            lines = mpPatchShareSwapLine(mpPatchShareQuestionLine(lines));
+          } else if (changed === "question") {
             lines = mpPatchShareSwapLine(mpPatchShareQuestionLine(lines));
           } else if (changed === "swaps") {
             lines = mpPatchShareSwapLine(lines);
@@ -35311,10 +35732,23 @@
           }
           text.value = lines.join("\n");
         }
-        ["mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
+        /* Varsayılan soru düğmesinin yazısı tek maçta "Beni bu
+           maça göreve yazabilir misin?", birden çok maçta "Beni
+           bu maçlara göreve yazabilir misin?" olur; varsayılan
+           soru etkinse (soru seçilmemişse de) seçili görünür */
+        var gorevBtn = document.getElementById("mpShareQGorev");
+        if (gorevBtn) {
+          var defaultQ = mpShareDefaultQuestion();
+          gorevBtn.setAttribute("data-question", defaultQ);
+          gorevBtn.textContent = defaultQ;
+        }
+        ["mpShareQGorev", "mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
           var btn = document.getElementById(id);
           if (!btn) return;
-          var on = mpShareState.question === btn.getAttribute("data-question");
+          var on = id === "mpShareQGorev"
+            ? (!mpShareState.question ||
+                mpShareState.question === mpShareDefaultQuestion())
+            : mpShareState.question === btn.getAttribute("data-question");
           btn.classList.toggle("selected", on);
           btn.setAttribute("aria-pressed", on ? "true" : "false");
         });
@@ -35417,6 +35851,7 @@
           mpShareAttachments.push(item);
         });
         mpRenderShareAttachments();
+        mpShareOcrRead();
       }
       function mpClearShareAttachments() {
         mpShareAttachments.forEach(function (item) {
@@ -35430,6 +35865,187 @@
       /* Paylaşım adı görev paylaşımıyla aynı saklı addır */
       function mpShareSavedName() {
         try { return localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || ""; } catch (e) { return ""; }
+      }
+      /* Maçı Paylaş belge okuma: eklenen resim/dosya okunur;
+         ad belgede bulunursa görev bilgileri mesaja işlenir.
+         Ekler saklanmaz, yalnızca gönderimde kullanılır */
+      function mpShareOcrReset() {
+        var ocr = mpShareState.ocr;
+        ocr.token++;
+        ocr.status = ""; ocr.sections = []; ocr.selectedList = [];
+        ocr.nameFound = false; ocr.removed = false;
+        mpShareOcrRender();
+      }
+      function mpShareOcrSetProgress(p) {
+        var el = document.getElementById("mpShareOcrStatus");
+        if (!el || el.hidden) return;
+        var pct = Math.round((p || 0) * 100);
+        el.textContent = "Resim okunuyor…" +
+          (pct > 0 && pct < 100 ? " %" + pct : "");
+      }
+      function mpShareOcrRead() {
+        var readable = mpShareAttachments.filter(function (item) {
+          return item.file && !!shareOcrFileKind(item.file);
+        });
+        if (!readable.length) return;
+        var ocr = mpShareState.ocr;
+        var token = ++ocr.token;
+        ocr.status = "reading"; ocr.removed = false;
+        mpShareOcrRender();
+        var sections = [];
+        var chain = Promise.resolve();
+        readable.forEach(function (item) {
+          chain = chain.then(function () {
+            return shareOcrReadFile(item.file, mpShareOcrSetProgress)
+              .then(function (text) {
+                shareOcrPrepareSections(text).forEach(function (sec) {
+                  sections.push(sec);
+                });
+              });
+          });
+        });
+        chain.then(function () {
+          if (token !== ocr.token) return;
+          var seen = {}, uniq = [];
+          sections.forEach(function (sec) {
+            var k = shareOcrSectionKey(sec);
+            if (!seen[k]) { seen[k] = 1; uniq.push(sec); }
+          });
+          if (!uniq.length) {
+            ocr.status = "fail"; ocr.sections = [];
+            ocr.selectedList = []; ocr.nameFound = false;
+            mpShareOcrRender();
+            return;
+          }
+          var cand = shareOcrCandidates(uniq,
+            shareOcrUserName("mpShareName"));
+          ocr.status = "ok";
+          ocr.sections = cand.candidates;
+          ocr.nameFound = cand.nameFound;
+          ocr.selectedList = cand.nameFound
+            ? cand.candidates.map(function (_, ix) { return ix; })
+            : (cand.candidates.length === 1 ? [0] : []);
+          mpShareOcrRender();
+          mpRefreshShareText("ocr");
+        }).catch(function () {
+          if (token !== ocr.token) return;
+          ocr.status = "fail";
+          mpShareOcrRender();
+        });
+      }
+      function mpShareOcrRender() {
+        var statusEl = document.getElementById("mpShareOcrStatus");
+        var pickEl = document.getElementById("mpShareOcrPick");
+        var infoEl = document.getElementById("mpShareOcrInfo");
+        var addRow = document.getElementById("mpShareOcrAddRow");
+        if (!statusEl || !pickEl || !infoEl) return;
+        var ocr = mpShareState.ocr;
+        pickEl.innerHTML = "";
+        infoEl.innerHTML = "";
+        var pickShown = false, infoShown = false;
+        if (ocr.status === "ok" && ocr.sections.length) {
+          pickShown = true;
+          var title = document.createElement("div");
+          title.className = "share-team-pick-title";
+          title.textContent = ocr.nameFound
+            ? "Hangi görevler? Dokunarak seç."
+            : "Adın belgede bulunamadı. Görevini listeden seç.";
+          pickEl.appendChild(title);
+          ocr.sections.forEach(function (sec, idx) {
+            var isSel = !ocr.removed &&
+              (ocr.selectedList || []).indexOf(idx) !== -1;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "share-team-card" + (isSel ? " selected" : "");
+            btn.setAttribute("aria-pressed", isSel ? "true" : "false");
+            btn.setAttribute("data-mp-ocr-index", String(idx));
+            var mark = document.createElement("span");
+            mark.className = "stc-mark";
+            mark.textContent = isSel ? "✓" : "";
+            var tx = document.createElement("span");
+            tx.className = "stc-text";
+            tx.textContent = ocrFormSectionLabel(sec);
+            btn.appendChild(mark);
+            btn.appendChild(tx);
+            pickEl.appendChild(btn);
+          });
+          var selSecs = mpShareOcrSelectedSections();
+          if (selSecs.length) {
+            infoShown = true;
+            var row = document.createElement("div");
+            row.className = "share-team-info-row";
+            var tx2 = document.createElement("span");
+            tx2.className = "share-team-info-text";
+            tx2.appendChild(document.createTextNode("Resimden okundu: "));
+            var strong = document.createElement("strong");
+            strong.textContent = selSecs.map(function (sec) {
+              return ocrFormSectionLabel(sec);
+            }).join(", ");
+            tx2.appendChild(strong);
+            var rm = document.createElement("button");
+            rm.type = "button";
+            rm.className = "share-team-remove";
+            rm.textContent = "Kaldır";
+            rm.setAttribute("data-mp-ocr-remove", "1");
+            rm.setAttribute("aria-label", "Okunan bilgiyi kaldır");
+            row.appendChild(tx2);
+            row.appendChild(rm);
+            infoEl.appendChild(row);
+          }
+        }
+        statusEl.hidden = !(ocr.status === "reading" ||
+          ocr.status === "fail" ||
+          (ocr.status === "ok" && !ocr.nameFound && ocr.sections.length));
+        if (ocr.status === "reading") statusEl.textContent = "Resim okunuyor…";
+        else if (ocr.status === "fail") {
+          statusEl.textContent = "Resimden bilgi okunamadı; istersen " +
+            "mesaja elle yazabilirsin. (İlk okuma için internet gerekir.)";
+        } else if (ocr.status === "ok" && !ocr.nameFound) {
+          statusEl.textContent = "Adın belgede bulunamadı; görevini " +
+            "listeden seçebilirsin.";
+        }
+        pickEl.hidden = !pickShown;
+        infoEl.hidden = !infoShown;
+        if (addRow) {
+          addRow.hidden = !mpShareOcrSelectedSections().length;
+        }
+      }
+      function mpShareOcrToggle(idx) {
+        var ocr = mpShareState.ocr;
+        if (!ocr.sections[idx]) return;
+        if (!ocr.selectedList) ocr.selectedList = [];
+        var at = ocr.selectedList.indexOf(idx);
+        if (at !== -1) ocr.selectedList.splice(at, 1);
+        else ocr.selectedList.push(idx);
+        ocr.selectedList.sort(function (a, b) { return a - b; });
+        ocr.removed = false;
+        mpShareOcrRender();
+        mpRefreshShareText("ocr");
+      }
+      function mpShareOcrRemove() {
+        var ocr = mpShareState.ocr;
+        ocr.removed = true;
+        ocr.selectedList = [];
+        mpShareOcrRender();
+        mpRefreshShareText("ocr");
+      }
+      /* Belgeden seçilen görev göreve çevrilir: Maç'ta görev
+         penceresi maç saatinden kurulur (başlangıç -30 dk,
+         bitiş +2,5 saat; ücret sabit), maç dışı görevde
+         tarih/saat belgeden aynen alınır */
+      function mpShareAddAsDutyFromOcr() {
+        var secs = mpShareOcrSelectedSections();
+        if (!secs.length) return;
+        mpCloseShare();
+        mpClose();
+        openTemplateSheet();
+        if (secs.length === 1) {
+          ocrFormApplySection(secs[0]);
+        } else {
+          ocrFormSections = secs.slice();
+          ocrFormSelected = secs.map(function (_, i) { return i; });
+          ocrFormAddSelected();
+        }
       }
       /* Mesaj: Tarih / Saat (maç başlangıcı) / Yer / Takımlar /
          (skor) / soru / ad soyad. Görev penceresi ve ücret
@@ -35452,7 +36068,7 @@
         lines.push("");
         lines.push(question || "Beni bu maça göreve yazabilir misin?");
         if (swaps && swaps.length &&
-            question !== "Yerime gitmek isteyen var mı?") {
+            question === "Değiştirmek isteyen var mı?") {
           lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
         }
         if (name) lines.push(name);
@@ -35468,7 +36084,7 @@
         var text = blocks.join("\n\n") + "\n\n" +
           (question || "Beni bu maçlara göreve yazabilir misin?");
         if (swaps && swaps.length &&
-            question !== "Yerime gitmek isteyen var mı?") {
+            question === "Değiştirmek isteyen var mı?") {
           text += "\nDeğiştirmek istediği görevler: " + swaps.join(", ");
         }
         if (name) text += "\n" + name;
@@ -35499,6 +36115,7 @@
         mpShareState.question = null;
         mpShareState.swaps = [];
         mpClearShareAttachments();
+        mpShareOcrReset();
         var swapInput0 = document.getElementById("mpShareSwap");
         if (swapInput0) swapInput0.value = "";
         var titleEl = document.getElementById("mpShareTitle");
@@ -35545,6 +36162,7 @@
         mpShareState.question = null;
         mpShareState.swaps = [];
         mpClearShareAttachments();
+        mpShareOcrReset();
         var swapInput1 = document.getElementById("mpShareSwap");
         if (swapInput1) swapInput1.value = "";
         var titleEl = document.getElementById("mpShareTitle");
@@ -35567,6 +36185,7 @@
           overlay.style.top = "";
         }
         mpClearShareAttachments();
+        mpShareOcrReset();
       }
       /* "Yazıya ekle": yalnızca en alttaki ad satırı değişir,
          elle düzenlenen kısımlar korunur */
@@ -35620,28 +36239,35 @@
             if (nameInput) nameInput.focus();
             return;
           }
-          try { localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name); } catch (e) {}
-          var dutyNameInput = document.getElementById("dutyShareName");
-          if (dutyNameInput) dutyNameInput.value = name;
-          mpSharePatchName(name);
-          if (msg) {
-            msg.className = "msg ok";
-            msg.textContent = "Adınız soyadınız yazıya eklendi.";
-          }
+          userNameRequestSave(name, function (finalName) {
+            if (!finalName) {
+              if (nameInput) nameInput.value = userNameSaved();
+              if (msg) {
+                msg.className = "msg";
+                msg.textContent = "Ad değişmedi.";
+              }
+              return;
+            }
+            if (nameInput) nameInput.value = finalName;
+            mpSharePatchName(finalName);
+            if (msg) {
+              msg.className = "msg ok";
+              msg.textContent = "Adınız soyadınız yazıya eklendi.";
+            }
+          });
         }
         if (nameAddBtn) nameAddBtn.addEventListener("click", addName);
         if (nameInput) {
-          nameInput.addEventListener("input", function () {
-            try { localStorage.setItem("mesai-hesabi-paylasim-adi-v1", nameInput.value); } catch (e) {}
-          });
           nameInput.addEventListener("keydown", function (ev) {
             if (ev.key === "Enter") { ev.preventDefault(); addName(); }
           });
         }
         /* Soru düğmeleri görev paylaşımıyla aynı davranır:
            dokununca mesajın sorusu o olur, seçili düğmeye
-           tekrar dokununca varsayılan soruya dönülür */
-        ["mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
+           tekrar dokununca varsayılan soruya dönülür.
+           Varsayılan sorunun düğmesi de aynı mantıkla çalışır:
+           sorusu varsayılanın kendisidir */
+        ["mpShareQGorev", "mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
           var qBtn = document.getElementById(id);
           if (!qBtn) return;
           qBtn.addEventListener("click", function () {
@@ -35744,6 +36370,28 @@
               mpRenderShareAttachments();
             }
           });
+        }
+        var ocrPick = document.getElementById("mpShareOcrPick");
+        if (ocrPick) {
+          ocrPick.addEventListener("click", function (ev) {
+            var card = ev.target.closest
+              ? ev.target.closest("button[data-mp-ocr-index]") : null;
+            if (!card) return;
+            mpShareOcrToggle(Number(card.getAttribute("data-mp-ocr-index")));
+          });
+        }
+        var ocrInfo = document.getElementById("mpShareOcrInfo");
+        if (ocrInfo) {
+          ocrInfo.addEventListener("click", function (ev) {
+            var rm = ev.target.closest
+              ? ev.target.closest("button[data-mp-ocr-remove]") : null;
+            if (!rm) return;
+            mpShareOcrRemove();
+          });
+        }
+        var ocrAddBtn = document.getElementById("mpShareAddDutyBtn");
+        if (ocrAddBtn) {
+          ocrAddBtn.addEventListener("click", mpShareAddAsDutyFromOcr);
         }
         var selShare = document.getElementById("mpSelectShareBtn");
         if (selShare) selShare.addEventListener("click", mpOpenShareMany);
@@ -37005,6 +37653,14 @@ function mpAddAsDuty(id) {
         var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';
 
         var MORNING_KEY = "mesai-hesabi-gunaydin-gosterildi-v1";
+        var EVENING_KEY = "mesai-hesabi-iyi-aksamlar-gosterildi-v1";
+        var NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
+        var NAME_SUGGEST_KEY = "mesai-hesabi-ad-oneri-gosterildi-v1";
+        var VOICE_KEY = "mesai-hesabi-karsilama-ses-v1";
+        /* "Bir daha gösterme" tek seçimdir: Tamam denirse
+           sabah ve akşam karşılamalarının ikisi de bir daha
+           gösterilmez; Hayır denirse ikisi de sürer */
+        var GREET_OFF_KEY = "mesai-hesabi-karsilama-kapatildi-v1";
         var NIGHT_KEY = "mesai-hesabi-iyi-geceler-gosterildi-v1";
         var NIGHT_PENDING_KEY = "mesai-hesabi-iyi-geceler-bekliyor-v1";
         var SHOW_MS = 15000;
@@ -37019,6 +37675,75 @@ function mpAddAsDuty(id) {
           try { localStorage.removeItem(key); } catch (e) {}
         }
 
+        /* Saklı ad (paylaşım adıyla aynı): yazılınca telefonda
+           saklanır; karşılamada ilk adla hitap edilir */
+        function savedFirstName() {
+          var full = (storageGet(NAME_KEY) || "").trim().replace(/\s+/g, " ");
+          return full ? full.split(" ")[0] : "";
+        }
+        function greetingText(kind) {
+          var name = savedFirstName();
+          if (kind === "morning") {
+            return name
+              ? "Günaydın " + name + ", iyi görevler dilerim."
+              : "Günaydın, iyi görevler dilerim.";
+          }
+          if (kind === "evening") {
+            return name ? "İyi akşamlar " + name + "." : "İyi akşamlar.";
+          }
+          return "İyi Geceler";
+        }
+        /* Sesli karşılama: sabit 1,25 hız; ses bitince pencere
+           kendiliğinden kapanır. Ses yoksa/izin yoksa yazı
+           yine görünür, süre dolunca kapanır */
+        function greetingVoiceOn() {
+          return storageGet(VOICE_KEY) !== "sessiz";
+        }
+        function greetingOffKey() {
+          return GREET_OFF_KEY;
+        }
+        function speakGreeting(msg) {
+          if (!greetingVoiceOn()) return;
+          try {
+            if (!("speechSynthesis" in window) ||
+                !window.SpeechSynthesisUtterance) return;
+            var synth = window.speechSynthesis;
+            if (!synth || typeof synth.speak !== "function") return;
+            var utter = new window.SpeechSynthesisUtterance(msg.text);
+            if (typeof applyAnnouncerVoice === "function") {
+              applyAnnouncerVoice(utter, {});
+            } else {
+              utter.lang = "tr-TR";
+              utter.rate = 1.25;
+            }
+            if (typeof pauseMusicForVoice === "function") {
+              pauseMusicForVoice();
+            }
+            var resumed = false;
+            function done() {
+              if (resumed) return;
+              resumed = true;
+              if (typeof resumeMusicAfterVoice === "function") {
+                resumeMusicAfterVoice();
+              }
+            }
+            utter.onend = function () {
+              done();
+              if (activeMessage === msg && !msg.voiceHold) {
+                window.setTimeout(function () {
+                  if (activeMessage === msg && !msg.voiceHold) {
+                    completeActiveMessage();
+                  }
+                }, 500);
+              }
+            };
+            utter.onerror = done;
+            if (synth.paused && typeof synth.resume === "function") {
+              synth.resume();
+            }
+            synth.speak(utter);
+          } catch (e) { /* ses yoksa yazı yine görünür */ }
+        }
         function dateKey(d) {
           var m = d.getMonth() + 1;
           var day = d.getDate();
@@ -37070,6 +37795,9 @@ function mpAddAsDuty(id) {
            kapatırsa "gösterildi" sayılır. */
         function completeActiveMessage() {
           if (!activeMessage) return;
+          if (activeMessage.nameSuggested) {
+            storageSet(NAME_SUGGEST_KEY, "1");
+          }
           var onComplete = activeMessage.onComplete;
           activeMessage = null;
           hideToast();
@@ -37102,8 +37830,15 @@ function mpAddAsDuty(id) {
           if (msg.kind === "morning") {
             var now = new Date();
             var h = now.getHours();
-            return h >= 8 && h < 12 && dateKey(now) === msg.key &&
-              storageGet(MORNING_KEY) !== msg.key;
+            return h >= 8 && h < 11 && dateKey(now) === msg.key &&
+              storageGet(MORNING_KEY) !== msg.key &&
+              storageGet(GREET_OFF_KEY) !== "1";
+          }
+          if (msg.kind === "evening") {
+            var nowE = new Date();
+            return nowE.getHours() >= 22 && dateKey(nowE) === msg.key &&
+              storageGet(EVENING_KEY) !== msg.key &&
+              storageGet(GREET_OFF_KEY) !== "1";
           }
           if (msg.kind === "night") {
             return nightKeyFor(new Date()) === msg.key &&
@@ -37148,7 +37883,24 @@ function mpAddAsDuty(id) {
           if (msg.kind === "night") preparedNightKey = null;
           iconEl.innerHTML = msg.icon;
           mainEl.textContent = msg.text;
-          subEl.textContent = "";
+          /* Ad yoksa hitap adsız olur ve ad yazma önerisi
+             yalnızca bir kez görünür; ad varsa düzeltme aynı
+             kutudan yapılır (kutu kayıtlı adla dolu gelir) */
+          var suggestName = msg.kind !== "night" && !savedFirstName() &&
+            storageGet(NAME_SUGGEST_KEY) !== "1";
+          msg.nameSuggested = suggestName;
+          subEl.textContent = suggestName
+            ? "Adını yazarsan sana adınla hitap ederim." : "";
+          var nameRow = document.getElementById("greetingNameRow");
+          if (nameRow) {
+            nameRow.hidden = msg.kind === "night";
+            var nameInp = document.getElementById("greetingNameInput");
+            if (nameInp) {
+              nameInp.value = (storageGet(NAME_KEY) || "")
+                .trim().replace(/\s+/g, " ");
+            }
+          }
+          renderGreetingOpts(msg);
           if (removeTimer) { window.clearTimeout(removeTimer); removeTimer = null; }
           toast.hidden = false;
           toast.classList.remove("show");
@@ -37171,6 +37923,7 @@ function mpAddAsDuty(id) {
             hideTimer = window.setTimeout(function () {
               if (activeMessage === shownMessage) completeActiveMessage();
             }, SHOW_MS);
+            speakGreeting(shownMessage);
           }
           if (window.requestAnimationFrame) {
             window.requestAnimationFrame(function () {
@@ -37185,18 +37938,36 @@ function mpAddAsDuty(id) {
         toast.addEventListener("click", dismissByTap);
         if (closeBtn) closeBtn.addEventListener("click", dismissByTap);
 
-        /* Gündüz 08.00–12.00: o gün ilk açılışta sadece 1 kez */
+        /* Sabah 08.00–11.00: o gün ilk açılışta sesli olarak
+           adıyla hitap edilir, sadece 1 kez */
         function maybeShowMorning() {
           var now = new Date();
           var h = now.getHours();
-          if (h < 8 || h >= 12) return false;
+          if (h < 8 || h >= 11) return false;
           if (document.visibilityState === "hidden") return false;
           var today = dateKey(now);
+          if (storageGet(GREET_OFF_KEY) === "1") return false;
           if (storageGet(MORNING_KEY) === today) return false;
           return showMessage({
             kind: "morning", key: today,
-            text: "Günaydın İyi Görevler Dilerim", icon: SUN,
+            text: greetingText("morning"), icon: SUN,
             onComplete: function () { storageSet(MORNING_KEY, today); }
+          });
+        }
+
+        /* Akşam 22.00–00.00: o gün ilk açılışta sesli olarak
+           adıyla hitap edilir, sadece 1 kez */
+        function maybeShowEvening() {
+          var now = new Date();
+          if (now.getHours() < 22) return false;
+          if (document.visibilityState === "hidden") return false;
+          var today = dateKey(now);
+          if (storageGet(GREET_OFF_KEY) === "1") return false;
+          if (storageGet(EVENING_KEY) === today) return false;
+          return showMessage({
+            kind: "evening", key: today,
+            text: greetingText("evening"), icon: MOON,
+            onComplete: function () { storageSet(EVENING_KEY, today); }
           });
         }
 
@@ -37244,6 +38015,10 @@ function mpAddAsDuty(id) {
           iconEl.innerHTML = MOON;
           mainEl.textContent = "İyi Geceler";
           subEl.textContent = "";
+          var nameRowN = document.getElementById("greetingNameRow");
+          if (nameRowN) nameRowN.hidden = true;
+          var optsN = document.getElementById("greetingOpts");
+          if (optsN) optsN.hidden = true;
           clearHideTimer();
           if (removeTimer) { window.clearTimeout(removeTimer); removeTimer = null; }
           toast.hidden = false;
@@ -37268,6 +38043,7 @@ function mpAddAsDuty(id) {
             preparedNightKey = null;
             hideToastNow();
           }
+          if (maybeShowEvening()) return;
           maybeShowMorning();
         }
 
@@ -37289,8 +38065,226 @@ function mpAddAsDuty(id) {
         });
         window.addEventListener("focus", handleReturn);
 
+        /* Sesli/Sessiz seçimi ve "Bir daha gösterme" tiki:
+           seçim telefonda saklanır; sessizde ses çıkmaz, yazı
+           görünür. Tik konulursa onay yazısı çıkar; Tamam o
+           karşılamayı bir daha göstermez, Hayır tiki kaldırır
+           ve mesaj gösterilmeye devam eder */
+        function renderGreetingOpts(msg) {
+          var opts = document.getElementById("greetingOpts");
+          if (!opts) return;
+          var show = !!msg && msg.kind !== "night";
+          opts.hidden = !show;
+          if (!show) return;
+          var onBtn = document.getElementById("greetingVoiceOn");
+          var offBtn = document.getElementById("greetingVoiceOff");
+          var voiceOn = greetingVoiceOn();
+          if (onBtn) {
+            onBtn.classList.toggle("selected", voiceOn);
+            onBtn.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+          }
+          if (offBtn) {
+            offBtn.classList.toggle("selected", !voiceOn);
+            offBtn.setAttribute("aria-pressed", !voiceOn ? "true" : "false");
+          }
+          var never = document.getElementById("greetingNever");
+          if (never) {
+            never.checked =
+              storageGet(GREET_OFF_KEY) === "1";
+          }
+          var confirm = document.getElementById("greetingNeverConfirm");
+          if (confirm) confirm.hidden = true;
+        }
+        function setGreetingVoice(on) {
+          storageSet(VOICE_KEY, on ? "sesli" : "sessiz");
+          renderGreetingOpts(activeMessage);
+          renderSettingsGreeting();
+          if (!on) {
+            try {
+              if (window.speechSynthesis &&
+                  typeof window.speechSynthesis.cancel === "function") {
+                window.speechSynthesis.cancel();
+              }
+            } catch (e) {}
+            if (activeMessage) activeMessage.voiceHold = true;
+          } else if (activeMessage) {
+            activeMessage.voiceHold = false;
+            speakGreeting(activeMessage);
+          }
+        }
+        function renderSettingsGreeting() {
+          var onBtn = document.getElementById("settingsVoiceOn");
+          var offBtn = document.getElementById("settingsVoiceOff");
+          var voiceOn = greetingVoiceOn();
+          if (onBtn) onBtn.classList.toggle("selected", voiceOn);
+          if (offBtn) offBtn.classList.toggle("selected", !voiceOn);
+          var gOn = document.getElementById("settingsGreetOn");
+          if (gOn) gOn.checked = storageGet(GREET_OFF_KEY) !== "1";
+        }
+        (function wireGreetingOpts() {
+          var opts = document.getElementById("greetingOpts");
+          if (opts) {
+            opts.addEventListener("click", function (ev) {
+              ev.stopPropagation();
+            });
+          }
+          var onBtn = document.getElementById("greetingVoiceOn");
+          var offBtn = document.getElementById("greetingVoiceOff");
+          if (onBtn) onBtn.addEventListener("click", function () {
+            setGreetingVoice(true);
+          });
+          if (offBtn) offBtn.addEventListener("click", function () {
+            setGreetingVoice(false);
+          });
+          var never = document.getElementById("greetingNever");
+          var confirm = document.getElementById("greetingNeverConfirm");
+          if (never) {
+            never.addEventListener("change", function () {
+              if (!activeMessage) return;
+              if (never.checked) {
+                activeMessage.voiceHold = true;
+                clearHideTimer();
+                try {
+                  if (window.speechSynthesis &&
+                      typeof window.speechSynthesis.cancel === "function") {
+                    window.speechSynthesis.cancel();
+                  }
+                } catch (e) {}
+                if (confirm) confirm.hidden = false;
+              } else {
+                storageRemove(GREET_OFF_KEY);
+                if (confirm) confirm.hidden = true;
+                renderSettingsGreeting();
+              }
+            });
+          }
+          var okBtn = document.getElementById("greetingNeverOk");
+          var noBtn = document.getElementById("greetingNeverNo");
+          if (okBtn) okBtn.addEventListener("click", function () {
+            if (!activeMessage) return;
+            storageSet(GREET_OFF_KEY, "1");
+            renderSettingsGreeting();
+            completeActiveMessage();
+          });
+          if (noBtn) noBtn.addEventListener("click", function () {
+            if (!activeMessage) return;
+            if (never) never.checked = false;
+            storageRemove(GREET_OFF_KEY);
+            if (confirm) confirm.hidden = true;
+            renderSettingsGreeting();
+            completeActiveMessage();
+          });
+          var sOn = document.getElementById("settingsVoiceOn");
+          var sOff = document.getElementById("settingsVoiceOff");
+          if (sOn) sOn.addEventListener("click", function () {
+            setGreetingVoice(true);
+          });
+          if (sOff) sOff.addEventListener("click", function () {
+            setGreetingVoice(false);
+          });
+          var gOn = document.getElementById("settingsGreetOn");
+          if (gOn) gOn.addEventListener("change", function () {
+            if (gOn.checked) storageRemove(GREET_OFF_KEY);
+            else storageSet(GREET_OFF_KEY, "1");
+          });
+          renderSettingsGreeting();
+        })();
+
+        /* Ad yazılınca telefonda saklanır; paylaşım
+           pencerelerindeki ad kutularıyla aynı kayıttır */
+        function saveGreetingName(raw, onDone) {
+          var name = (raw || "").trim().replace(/\s+/g, " ");
+          if (!name) { if (onDone) onDone(null); return; }
+          /* Farklı ikinci ad girilirse hangisinin doğru
+             olduğu sorulur; Ekle ile düzeltilen ad kaydedilir */
+          if (typeof userNameRequestSave === "function") {
+            userNameRequestSave(name, function (finalName) {
+              if (finalName) storageSet(NAME_SUGGEST_KEY, "1");
+              if (onDone) onDone(finalName);
+            });
+          } else {
+            storageSet(NAME_KEY, name);
+            storageSet(NAME_SUGGEST_KEY, "1");
+            if (onDone) onDone(name);
+          }
+        }
+        var greetingNameRow = document.getElementById("greetingNameRow");
+        var greetingNameInput = document.getElementById("greetingNameInput");
+        var greetingNameSave = document.getElementById("greetingNameSave");
+        if (greetingNameRow) {
+          greetingNameRow.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+          });
+        }
+        if (greetingNameInput) {
+          /* Ad yazarken pencere kendiliğinden kapanmaz */
+          greetingNameInput.addEventListener("focus", function () {
+            if (activeMessage) activeMessage.voiceHold = true;
+            clearHideTimer();
+            try {
+              if (window.speechSynthesis &&
+                  typeof window.speechSynthesis.cancel === "function") {
+                window.speechSynthesis.cancel();
+              }
+            } catch (e) {}
+          });
+        }
+        if (greetingNameSave) {
+          greetingNameSave.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            saveGreetingName(
+              greetingNameInput ? greetingNameInput.value : "",
+              function (saved) {
+                if (!saved) {
+                  if (greetingNameInput) {
+                    greetingNameInput.value = (storageGet(NAME_KEY) || "")
+                      .trim().replace(/\s+/g, " ");
+                    greetingNameInput.focus();
+                  }
+                  return;
+                }
+                subEl.textContent = "";
+                if (activeMessage) {
+                  activeMessage.voiceHold = false;
+                  activeMessage.text = greetingText(activeMessage.kind);
+                  activeMessage.nameSuggested = false;
+                  mainEl.textContent = activeMessage.text;
+                  clearHideTimer();
+                  hideTimer = window.setTimeout(function () {
+                    if (activeMessage) completeActiveMessage();
+                  }, SHOW_MS);
+                  speakGreeting(activeMessage);
+                }
+              });
+          });
+        }
+        var settingsNameInput = document.getElementById("settingsNameInput");
+        var settingsNameSave = document.getElementById("settingsNameSave");
+        var settingsNameMsg = document.getElementById("settingsNameMsg");
+        if (settingsNameInput) {
+          settingsNameInput.value =
+            (storageGet(NAME_KEY) || "").trim().replace(/\s+/g, " ");
+        }
+        if (settingsNameSave) {
+          settingsNameSave.addEventListener("click", function () {
+            saveGreetingName(
+              settingsNameInput ? settingsNameInput.value : "",
+              function (saved) {
+                if (settingsNameMsg) {
+                  settingsNameMsg.textContent = saved
+                    ? "Adınız kaydedildi."
+                    : "Ad değişmedi.";
+                }
+                if (!saved && settingsNameInput) {
+                  settingsNameInput.value = (storageGet(NAME_KEY) || "")
+                    .trim().replace(/\s+/g, " ");
+                }
+              });
+          });
+        }
+
         /* İlk açılış: bekleyen gece mesajı varsa o, yoksa
-           08.00–12.00 arasındaysa günaydın mesajı gösterilir. */
+           akşam/sabah karşılaması gösterilir. */
         window.setTimeout(handleReturn, 600);
       })();
     </script>
