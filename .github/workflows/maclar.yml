@@ -16,9 +16,12 @@ concurrency:
 jobs:
   guncelle:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - name: Depoyu al
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -30,12 +33,24 @@ jobs:
 
       - name: Değişiklik varsa kaydet
         run: |
-          if git diff --quiet -- maclar.json; then
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add maclar.json
+          if git diff --cached --quiet; then
             echo "maclar.json değişmedi."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add maclar.json
-            git commit -m "Maç verileri güncellendi (KTFF)"
-            git push
+            exit 0
           fi
+          git commit -m "Maç verileri güncellendi (KTFF)"
+          # Çalışma sürerken depoya başka commit girdiyse push
+          # reddedilir; rebase yapıp yeniden denenir.
+          for deneme in 1 2 3; do
+            if git pull --rebase origin main && git push; then
+              echo "Kaydedildi (deneme $deneme)."
+              exit 0
+            fi
+            echo "Push olmadı; rebase ile yeniden deneniyor ($deneme)."
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "Kaydetme başarısız oldu."
+          exit 1
