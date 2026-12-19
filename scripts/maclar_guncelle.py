@@ -228,80 +228,192 @@ def fetch_retry(url):
     return fetch(url)
 
 
-# --- Tarayıcı yedeği (v33) ---
+# --- Tarayıcı yedeği (v33, v34'te sertleştirildi) ---
 # KTFF detay sayfaları doğrudan (urllib) isteğe 403 verebilir;
 # gerçek tarayıcı sayfayı açıyor. Detay urllib ile alınamazsa
 # veya sayfa gelip olay çıkmazsa aynı sayfa Playwright +
 # sistem Chrome/Chromium ile çekilir. Tarayıcı tek sefer
 # başlatılır, detaylar aynı sayfada sıralı açılır; istek
-# arası bekleme (_detail_throttle) korunur.
+# arası bekleme (_detail_throttle) korunur. v34: otomasyon
+# izleri azaltıldı, detay önce lig fikstüründen bağlantıya
+# tıklanarak açılır, zaman çizelgesi 25 sn'ye kadar beklenir,
+# Cloudflare bekleme sayfasında bir kez yenilenir ve
+# başarısızlıkta başlık/durum/özet günlüğe yazılır.
 _browser_state = {"pw": None, "browser": None, "context": None,
                   "page": None, "failed": False}
 _TIMELINE_MARKERS = ("Maç Başladı", "MAÇ BAŞLADI", "Devre Arası",
                      "Sarı kart", "Kırmızı kart", "Oyuncu değişikliği")
+_MINUTE_TEXT_RE = re.compile(r"\b\d{1,3}'")
 
 
 def _browser_page():
     if _browser_state["failed"]:
-        raise RuntimeError("tarayıcı başlatılamadı")
+        raise RuntimeError("tarayıcı başlatılamadı (önceki hata)")
     if _browser_state["page"] is not None:
         return _browser_state["page"]
     try:
         from playwright.sync_api import sync_playwright
     except Exception as e:
         _browser_state["failed"] = True
+        print("Tarayıcı başlatılamadı: playwright yok (%s)" % e)
         raise RuntimeError("playwright yok: %s" % e)
     pw = sync_playwright().start()
     browser = None
     last = None
     # Önce runner'daki sistem Chrome'u, yoksa Playwright Chromium'u.
+    # Otomasyon izi azaltılır: AutomationControlled kapatılır,
+    # gerçekçi dil/saat dilimi ve pencere boyutu kullanılır.
+    launch_args = [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-blink-features=AutomationControlled",
+        "--lang=tr-TR",
+    ]
     for kwargs in ({"channel": "chrome"}, {}):
         try:
             browser = pw.chromium.launch(
-                headless=True,
-                args=["--no-sandbox", "--disable-dev-shm-usage"],
-                **kwargs)
+                headless=True, args=launch_args, **kwargs)
             break
         except Exception as e:
             last = e
     if browser is None:
         _browser_state["failed"] = True
+        print("Tarayıcı başlatılamadı: %s" % last)
         try:
             pw.stop()
         except Exception:
             pass
         raise RuntimeError("tarayıcı başlatılamadı: %s" % last)
     context = browser.new_context(
-        user_agent=HEADERS["User-Agent"], locale="tr-TR",
-        viewport={"width": 1280, "height": 900})
+        user_agent=HEADERS["User-Agent"],
+        locale="tr-TR",
+        timezone_id="Europe/Istanbul",
+        viewport={"width": 1366, "height": 768},
+        extra_http_headers={"Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8"})
+    # navigator.webdriver izini gizle (otomasyon işareti).
+    context.add_init_script(
+        "Object.defineProperty(navigator, 'webdriver', "
+        "{get: () => undefined});")
     page = context.new_page()
     _browser_state.update(pw=pw, browser=browser,
                           context=context, page=page)
     return page
 
 
-def fetch_detail_browser(url, referer=None):
+def _page_text(page):
+    try:
+        return page.evaluate(
+            "() => document.body ? document.body.innerText : ''") or ""
+    except Exception:
+        return ""
+
+
+def _timeline_ready(html, text):
+    if "Just a moment" in html or "Just a moment" in text:
+        return False
+    if any(mk in html for mk in _TIMELINE_MARKERS):
+        return True
+    if "MAÇ BAŞLADI" in text or "Maç Başladı" in text:
+        return True
+    return bool(_MINUTE_TEXT_RE.search(text))
+
+
+def _wait_timeline(page, status=None, timeout_s=25):
+    """Zaman çizelgesi görünene kadar bekler; HTML döndürür.
+
+    Cloudflare "Just a moment" sayfasında beklenir ve bir kez
+    yenilenir. Süre dolarsa başlık/durum/özet içeren hata
+    yükselir (günlükten sebep okunabilsin)."""
+    deadline = time.monotonic() + timeout_s
+    reloaded = False
+    html = page.content()
+    while True:
+        text = _page_text(page)
+        if _timeline_ready(html, text):
+            return html
+        now = time.monotonic()
+        if now >= deadline:
+            title = ""
+            try:
+                title = page.title()
+            except Exception:
+                pass
+            snippet = " ".join((text or html).split())[:300]
+            raise RuntimeError(
+                "zaman çizelgesi gelmedi; başlık=%r; durum=%s; "
+                "özet: %s" % (title, status, snippet))
+        cloudflare = ("Just a moment" in html or "Just a moment" in text
+                      or "challenges.cloudflare.com" in html)
+        if cloudflare and not reloaded and now > deadline - timeout_s + 8:
+            reloaded = True
+            try:
+                page.reload(wait_until="domcontentloaded", timeout=20000)
+            except Exception:
+                pass
+        page.wait_for_timeout(1000)
+        html = page.content()
+
+
+def _open_detail_via_fixture(page, url, referer):
+    """Detayı lig fikstür sayfasından bağlantıya tıklayarak açar.
+
+    Bağlantı bulunamazsa veya tıklama detaya gitmezse doğrudan
+    adrese gidilir. HTTP durumu (biliniyorsa) döner."""
+    # Detay kimliği: adresin son parçası (örn. 25918) veya yol.
+    path = url.split("ktff.org", 1)[-1] if "ktff.org" in url else url
+    detail_id = path.rstrip("/").split("/")[-1]
+    try:
+        page.goto(referer, wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(800)
+        clicked = page.evaluate(
+            """(detailId) => {
+              const links = [...document.querySelectorAll('a[href*="/maclar/"]')];
+              const a = links.find(x => x.href.includes('/' + detailId)
+                                     || x.getAttribute('href')?.includes(detailId));
+              if (!a) return false;
+              a.scrollIntoView();
+              a.click();
+              return true;
+            }""", detail_id)
+        if clicked:
+            try:
+                page.wait_for_load_state("domcontentloaded", timeout=20000)
+            except Exception:
+                pass
+            page.wait_for_timeout(500)
+            if "/maclar/" in page.url:
+                return None
+    except Exception:
+        pass
+    resp = page.goto(url, wait_until="domcontentloaded",
+                     timeout=25000, referer=referer or BASE + "/")
+    return resp.status if resp is not None else None
+
+
+def fetch_detail_browser(url, referer=None, match=None):
     """Detay sayfasını gerçek tarayıcıyla çeker; HTML döndürür."""
     if os.environ.get("MACLAR_BROWSER", "on").lower() == "off":
         raise RuntimeError("tarayıcı kapalı (MACLAR_BROWSER=off)")
     _detail_throttle()
     page = _browser_page()
-    resp = page.goto(url, wait_until="domcontentloaded",
-                     timeout=25000, referer=referer or BASE + "/")
-    status = resp.status if resp is not None else None
-    # Zaman çizelgesi belirmemişse veya Cloudflare bekleme
-    # sayfası çıkmışsa kısa süre bekleyip yeniden bakılır.
-    html = page.content()
-    waited = 0
-    while waited < 6000:
-        if ("Just a moment" not in html
-                and any(mk in html for mk in _TIMELINE_MARKERS)):
-            break
-        page.wait_for_timeout(1000)
-        waited += 1000
-        html = page.content()
+    status = None
+    if referer and "/fikstur" in referer:
+        status = _open_detail_via_fixture(page, url, referer)
+    else:
+        resp = page.goto(url, wait_until="domcontentloaded",
+                         timeout=25000, referer=referer or BASE + "/")
+        status = resp.status if resp is not None else None
+    html = _wait_timeline(page, status=status)
     if status is not None and status >= 400:
-        raise RuntimeError("HTTP %d (tarayıcı)" % status)
+        title = ""
+        try:
+            title = page.title()
+        except Exception:
+            pass
+        snippet = " ".join(_page_text(page).split())[:300]
+        raise RuntimeError(
+            "HTTP %d (tarayıcı); başlık=%r; özet: %s"
+            % (status, title, snippet))
     return html
 
 
@@ -1038,7 +1150,7 @@ def fetch_detail_updates(match, href, referer=None):
                 "urllib: %s; tarayıcı: süre bütçesi yok" % urllib_err)
         return upd
     try:
-        bhtml = fetch_detail_browser(durl, referer=referer)
+        bhtml = fetch_detail_browser(durl, referer=referer, match=match)
     except Exception as e:
         berr = _err_text(e)
         if urllib_err:
