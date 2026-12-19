@@ -70,13 +70,18 @@ def fetch(url):
 
 
 def fetch_retry(url):
-    try:
-        return fetch(url)
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 429, 503):
-            time.sleep(6)
+    # KTFF ara sıra 403/429/503 verebilir; artan beklemeyle
+    # üç kez denenir, yine olmazsa hata yükselir ve o kayıt
+    # bir sonraki çalışmada yeniden denenir.
+    for wait in (6, 15):
+        try:
             return fetch(url)
-        raise
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429, 503):
+                time.sleep(wait)
+                continue
+            raise
+    return fetch(url)
 
 
 class TextCollector(HTMLParser):
@@ -372,19 +377,29 @@ def parse_events(html):
                 own_goal = True
                 j += 1
                 break
-            if ikinci is None and tur is None:
+            if ikinci is None and tur is None and not has_score:
                 p2 = _pair_from(chunks, j)
                 if not p2 and j + 1 < n and chunks[j + 1].startswith("/ "):
                     p2 = _pair_from(chunks, j + 1)
                 if p2:
+                    # İkinci çift yalnızca oyuncu değişikliğinin
+                    # ikinci oyuncusuysa tüketilir. Skor eki taşıyan
+                    # çift kendi gol olayıdır; kart anahtarıyla biten
+                    # çift kendi kart olayıdır. İkisi de tüketilmez,
+                    # yoksa gol/kart bir önceki olayla birleşip kaybolur.
+                    after = chunks[p2[3]] if p2[3] < n else ""
+                    if p2[2] or "Sarı kart" in after or "Kırmızı kart" in after:
+                        break
                     ikinci = p2[0]
-                    if p2[2]:
-                        has_score = True
                     j = p2[3]
                     continue
             break
         if tur is None and ikinci:
-            tur = "degisiklik"
+            # Anahtar kelimesiz ikinci çift, ancak dakika bağlıysa
+            # (önde ya da hemen arkada) değişiklik sayılır; dakikası
+            # olmayan çiftler kadro listesidir, olay değildir.
+            if pending_min is not None or (j < n and MIN_RE.match(chunks[j])):
+                tur = "degisiklik"
         dk = pending_min
         pending_min = None
         if dk == "Penaltı":
