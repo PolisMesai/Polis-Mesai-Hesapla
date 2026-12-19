@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T16:02:42+02:00",
+ "guncelleme": "2026-12-19T16:07:18+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -1611,8 +1611,8 @@
      "ev": "Sinde ASK",
      "dep": "Değirmenlik SK",
      "saha": "İnönü Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 9,
      "durum": "canli"
     },
     {
