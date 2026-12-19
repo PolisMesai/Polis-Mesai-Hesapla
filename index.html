@@ -3114,16 +3114,6 @@
       #dutyFormWrap.match-mode #dutyEndDate { color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
       #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden], #fixedPayWrap[hidden], #excludedNote[hidden] { display: none !important; }
       #dutyFixedPay { font-size: 1.08rem; font-weight: 900; min-height: 2.75rem; }
-      /* Elle sıralı akışta sıradaki alan altın çerçeveyle
-         belirginleşir; alanlar yine elle de seçilebilir */
-      #templateSheet .manual-flow-active {
-        outline: 3px solid #d9a514 !important;
-        outline-offset: 2px;
-        box-shadow: 0 0 0 5px rgba(217, 165, 20, .22) !important;
-      }
-      #templateSheet .summary-box.manual-flow-active {
-        border-radius: 14px;
-      }
       /* Görevin kaç saat olduğu: başlangıç–bitişten kendiliğinden hesaplanır, elle yazılamaz */
       .hours-row { display: flex; align-items: center; gap: 10px; }
       /* Kutu 4 hane büyüklüğünde */
@@ -3487,6 +3477,12 @@
       }
       .quick-date-row, .end-offset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
       .end-offset-row[hidden], .end-later-btn[hidden] { display: none !important; }
+      /* Otomatik sıralama (v50): sıradaki alan altın çerçeveyle
+         işaretlenir; seçicilerdeki Bitiş sonra düğmesi tam
+         genişliktedir */
+      #templateSheet .manual-flow-active { outline: 3px solid #d4a017 !important; outline-offset: 2px; border-color: #d4a017 !important; }
+      .tp-end-later, .dp-end-later { width: 100%; margin-top: 10px; min-height: 3rem; }
+      .tp-end-later[hidden], .dp-end-later[hidden] { display: none !important; }
       .quick-date-row .chip, .end-offset-row .chip { flex: 1 1 auto; text-align: center; }
       .end-date-bar {
         margin-top: 12px; padding: 11px 12px; border-radius: 12px;
@@ -3563,7 +3559,7 @@
       .wizard-nav #addDutyBtn { border: 1.5px solid var(--primary); }
       .wizard-nav .btn[hidden] { display: none !important; }
       /* Klavye açılınca panel klavyenin üstünde kalır */
-      .sheet-overlay, .time-picker-overlay, .share-overlay { top: var(--vv-top, 0px); height: var(--vv-height, 100dvh); }
+      .sheet-overlay, .time-picker-overlay, .date-picker-overlay, .share-overlay { top: var(--vv-top, 0px); height: var(--vv-height, 100dvh); }
       .sheet-panel { max-height: calc(var(--vv-height, 100dvh) - 24px); }
       @media (min-width: 640px) { .sheet-panel { max-height: calc(var(--vv-height, 100dvh) - 40px); } }
       /* Görev Ekle paneli üç parçadır: üstte başlık ve adım
@@ -3695,7 +3691,7 @@
          vurgular altın. Kırmızı yalnızca kapat X'inde ve
          Eksik uyarısında kalır (kota aşımı kırmızısı
          işlevsel işaret olarak korunur) */
-      #templateSheet, .time-picker-panel {
+      #templateSheet, .time-picker-panel, .date-picker-panel {
         --ink: #0a2a5e;
         --ink-soft: #33507e;
         --primary: #123a75;
@@ -3860,8 +3856,9 @@
         border-color: #071f45; color: #ffffff;
         box-shadow: 0 3px 8px rgba(10, 42, 94, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
       }
-      /* Saat seçici düğmeleri aynı renkli-modern dilde */
-      .time-picker-panel .tp-actions .btn {
+      /* Saat ve tarih seçici düğmeleri aynı renkli-modern dilde */
+      .time-picker-panel .tp-actions .btn,
+      .date-picker-panel .dp-actions .btn {
         min-height: 3rem; border-radius: 14px; font-weight: 800;
         border: 1px solid var(--line);
         background: linear-gradient(180deg, var(--card) 0%, var(--primary-soft) 100%);
@@ -3870,8 +3867,10 @@
         transition: transform .08s ease, filter .15s ease;
         -webkit-tap-highlight-color: transparent;
       }
-      .time-picker-panel .tp-actions .btn:active { transform: scale(.97); filter: brightness(.96); }
-      .time-picker-panel #tpOkBtn {
+      .time-picker-panel .tp-actions .btn:active,
+      .date-picker-panel .dp-actions .btn:active { transform: scale(.97); filter: brightness(.96); }
+      .time-picker-panel #tpOkBtn,
+      .date-picker-panel #dpOkBtn {
         background: linear-gradient(180deg, #123a75 0%, #0a2a5e 100%);
         border-color: #d4af37; color: #f3d97b;
         box-shadow: 0 3px 8px rgba(10, 42, 94, .30), inset 0 0 0 1.5px #d4af37;
@@ -3897,7 +3896,7 @@
          açık mavi; kırmızı yalnızca kapat X'i ve Eksik
          uyarısında kalır */
       @media (prefers-color-scheme: dark) {
-        #templateSheet, .time-picker-panel {
+        #templateSheet, .time-picker-panel, .date-picker-panel {
           --ink: #eaf1fb;
           --ink-soft: #b9cdea;
           --primary: #2b5ea8;
@@ -3985,7 +3984,8 @@
         #templateSheet .ocr-read-btn,
         #templateSheet .summary-edit-btn { border-color: #d4af37; }
         #templateSheet .wizard-close-x { color: #ef9a9a; border-color: #e57373; }
-        .time-picker-panel .tp-actions .btn { color: #f3d97b; }
+        .time-picker-panel .tp-actions .btn,
+        .date-picker-panel .dp-actions .btn { color: #f3d97b; }
       }
       #dutyFormWrap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
       #dutyFormWrap .wizard-steps,
@@ -5306,7 +5306,128 @@
       .tp-wheel-item.selected { color: var(--primary-dark); font-weight: 900; font-size: 1.5rem; }
       .tp-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
       .tp-actions .btn { flex: 1 1 100px; min-height: 3.25rem; font-size: 1rem; }
+      /* Düğme sırası sütun alanının dışında, opak ve üstte
+         durur; sütun rakamları düğmelerin arkasından
+         görünmez. Klavye açıkken (görünür alan daralınca)
+         sütunlar gizlenir, rakam kutuları ve düğmeler
+         tam görünür; klavye kapanınca sütunlar geri gelir */
+      .tp-wheels { overflow: hidden; position: relative; z-index: 0; }
+      .tp-actions {
+        position: relative; z-index: 3;
+        background: var(--card);
+        padding-top: 10px; margin-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+      .tp-actions .btn { background-color: var(--card); }
+      .time-picker-panel.tp-keyboard .tp-wheels { display: none; }
+      .time-picker-panel.tp-keyboard .tp-hint { display: none; }
+      @media (max-height: 520px) {
+        .tp-wheels { display: none; }
+        .tp-hint { display: none; }
+      }
       @media print { .time-picker-overlay { display: none !important; } }
+
+      /* Tarih alanı: dokununca uygulama içi takvim açılır.
+         Telefonun kendi takvimi dokununca kendiliğinden
+         kapanmadığı için tarih, saat seçicideki gibi Tamam'a
+         dokununca yazılır ve pencere kesin kapanır; Vazgeç de
+         kapatır. Tarih rakamla gg.aa.yyyy da yazılır */
+      input.digital-date {
+        text-align: center; font-weight: 800; font-size: 1.05rem;
+        letter-spacing: .5px; cursor: pointer;
+        background: var(--primary-soft); color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      input.digital-date::-webkit-calendar-picker-indicator { opacity: 0; pointer-events: none; }
+      input.digital-date:disabled { cursor: default; }
+      .date-picker-overlay {
+        position: fixed; inset: 0; z-index: 990;
+        background: rgba(8, 35, 56, .55);
+        display: flex; align-items: flex-end; justify-content: center;
+      }
+      .date-picker-overlay[hidden] { display: none !important; }
+      .date-picker-panel {
+        width: min(560px, 100%);
+        max-height: calc(var(--vv-height, 100dvh) - 24px);
+        display: flex; flex-direction: column;
+        overflow: hidden;
+        background: var(--card); color: var(--ink);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 -8px 32px rgba(2, 71, 110, .35);
+        padding: 16px 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      @media (min-width: 640px) {
+        .date-picker-overlay { align-items: center; padding: 20px; }
+        .date-picker-panel { border-radius: 20px; }
+      }
+      .dp-field { margin-top: 14px; flex: 0 0 auto; }
+      .dp-field label {
+        margin: 0 0 6px; text-align: center; font-size: .85rem; font-weight: 800;
+        color: var(--ink-soft); text-transform: uppercase; letter-spacing: .4px;
+      }
+      .dp-field input {
+        width: 100%; height: 3.4rem; min-height: 3.4rem; padding: 4px 8px;
+        text-align: center; font-size: 1.7rem; font-weight: 900; line-height: 1;
+        letter-spacing: 1.5px; color: var(--primary-dark);
+        background: var(--primary-soft); border: 2px solid var(--line);
+        border-radius: 16px; caret-color: var(--primary);
+        font-variant-numeric: tabular-nums;
+      }
+      .dp-field input:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; background: var(--card); }
+      .dp-field input::selection { background: #bfe3ff; color: var(--primary-dark); }
+      .dp-field input::-moz-selection { background: #bfe3ff; color: var(--primary-dark); }
+      .dp-field input::placeholder { color: var(--ink-soft); opacity: .45; }
+      .dp-field input.invalid { border-color: var(--danger, #c62828); }
+      .dp-month-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex: 0 0 auto; }
+      .dp-month-title {
+        flex: 1 1 auto; min-width: 0; text-align: center;
+        font-size: 1.15rem; font-weight: 900; color: var(--primary-dark);
+      }
+      .dp-nav {
+        flex: 0 0 auto; width: 44px; height: 44px; min-height: 44px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--primary-soft); color: var(--primary-dark);
+        font-size: 1.6rem; font-weight: 900; line-height: 1; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dp-nav:active { transform: scale(.96); filter: brightness(.96); }
+      .dp-weekdays {
+        display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
+        margin-top: 10px; flex: 0 0 auto;
+      }
+      .dp-weekdays span {
+        text-align: center; font-size: .78rem; font-weight: 800;
+        color: var(--ink-soft); text-transform: uppercase; letter-spacing: .3px;
+        padding: 4px 0;
+      }
+      .dp-grid {
+        display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
+        margin-top: 4px; padding: 2px 0;
+        overflow-y: auto; min-height: 0; flex: 1 1 auto;
+        overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+      }
+      .dp-day {
+        position: relative; min-height: 44px;
+        border: 1.5px solid transparent; border-radius: 12px;
+        background: transparent; color: var(--ink);
+        font: inherit; font-size: 1.05rem; font-weight: 700;
+        font-variant-numeric: tabular-nums; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .dp-day.other-month { opacity: .38; }
+      .dp-day.weekend { font-weight: 900; }
+      .dp-day.today { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+      .dp-day.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+      .dp-day.holiday::after {
+        content: ""; position: absolute; left: 50%; bottom: 5px;
+        width: 5px; height: 5px; border-radius: 50%;
+        background: var(--accent); transform: translateX(-50%);
+      }
+      .dp-day.selected.holiday::after { background: #fff; }
+      .dp-day:active { transform: scale(.96); }
+      .dp-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; flex: 0 0 auto; }
+      .dp-actions .btn { flex: 1 1 100px; min-height: 3.25rem; font-size: 1rem; }
+      @media print { .date-picker-overlay { display: none !important; } }
 
       /* Karşılama mesajı: sabah 08.00–12.00 arasında ilk açılışta
          bir kez "Günaydın İyi Görevler Dilerim", gece 21.00–04.00
@@ -6837,7 +6958,7 @@
         <p>Polis Mesai Hesapla, aylık mesai ve görev saatlerini tek yerden takip etmen için hazırlandı. Ayı seç; toplam mesaini, %25,00 Mesai saatini, çalışılan ve kalan saatini anında gör. %25,00 Mesaiyi aşarsan fazla çalışman ayrıca gösterilir.</p>
         <div class="about-more" id="aboutMore" hidden>
           <ul>
-            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: kutuya görev adı yazarken uyan görev kutunun içinde tamamlanır; bu ayda en az iki kez tekrarlayan görevler Tekrarlayan Görevler tekerleğinde durur, tek kez geçen görev de kutudan tanınır; yalnızca seçili ayda kayıtlı görevler tanınır, o ayda kayıtlı olmayan görev görünmez; elle yeni görev adı yazmak serbesttir; karta dokununca tarih ve saat adımı hazır saatlerle açılır, hazır saatler bu aydaki en son kayıttan alınır ve kartın altında görünür. Bu ayda kayıtlı görev yoksa Yeni görev yaz veya sesle söyle. Kaydet'in hemen üst tarafındaki, sağa hizalı kırmızı X sayfayı kayıt yapılmadan kapatır. Görev başarıyla kaydedilince sesli “Görev Kaydedildi.” onayı verilir. Saati ayarlayıp İleri ile özete geçersin ya da Kaydet'e basarsın; özetteki Düzenle düğmesi tarih ve saat adımına geri götürür. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen mikrofonu basılı tutup görevi kendi cümlenle söyleyebilirsin; gün, saatler ve görev adı cümleden çıkarılır, tarih ve saat adımı dolu açılır; İleri ile özete geçersin ya da Kaydet'e basarsın. Bir alan eksikse kırmızı işaretlenir; tekrar söyleyebilir ya da alana dokunabilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
+            <li>Sağ alttaki yuvarlak Görev Ekle düğmesinden görev ekle: kutuya görev adı yazarken uyan görev kutunun içinde tamamlanır; bu ayda en az iki kez tekrarlayan görevler Tekrarlayan Görevler tekerleğinde durur, tek kez geçen görev de kutudan tanınır; yalnızca seçili ayda kayıtlı görevler tanınır, o ayda kayıtlı olmayan görev görünmez; elle yeni görev adı yazmak serbesttir; karta dokununca hazır saatler bu aydaki en son kayıttan dolar (kartın altında görünür); eksik alan varsa akış o adıma, yoksa özete gider. Elle girişte sıra kendiliğinden ilerler: görev adı, başlangıç tarihi, başlangıç saati, bitiş tarihi, bitiş saati, özet. Bitiş tarihi seçilmeden bitiş saati yazılırsa bitiş tarihi başlangıç tarihi sayılır, bitiş saati küçükse ertesi güne geçer. Bitiş sonra girilecek seçilirse görev bitişsiz kaydedilir. Saat ve tarih alanlarına kendiliğinden değer yazılmaz; ne yazarsan/seçersen o olur. Tarih alanına dokununca takvim açılır; günü seçince tarih yazılır ve takvim kapanır, istersen tarihi rakamla yazıp Tamam'a basarsın. Bu ayda kayıtlı görev yoksa Yeni görev yaz veya sesle söyle. Kaydet'in hemen üst tarafındaki, sağa hizalı kırmızı X sayfayı kayıt yapılmadan kapatır. Görev başarıyla kaydedilince sesli “Görev Kaydedildi.” onayı verilir. Saati ayarlayıp İleri ile özete geçersin ya da Kaydet'e basarsın; özetteki Düzenle düğmesi tarih ve saat adımına geri götürür. Yanlış eklenirse "Eklendi" kartındaki Geri al ile kaldırırsın. Yeni görev yazarsan tarih ve saat adımlarından ilerlersin; istersen mikrofonu basılı tutup görevi kendi cümlenle söyleyebilirsin; gün, saatler ve görev adı cümleden çıkarılır, tarih ve saat adımı dolu açılır; İleri ile özete geçersin ya da Kaydet'e basarsın. Bir alan eksikse kırmızı işaretlenir; tekrar söyleyebilir ya da alana dokunabilirsin. Bitiş tarihi saatlerden kendiliğinden çıkar; süre alışılmıştan farklıysa uygulama uyarır. Takvimde boş bir güne dokununca Görev Ekle sayfası o tarih hazır açılır; görev olan güne dokununca Eklenen Tüm Görevlerin Listesi açılır, o günün görevi belirginleşir. Seçim (mavi tik) bu listeden yapılır; mavi tiki olmayan görevi WhatsApp simgesiyle paylaşabilirsin. Görevleri sonradan düzenleyebilir veya silebilirsin.</li>
             <li><strong>Maç görevleri:</strong> maç 2 saat sürer; görev maç başlangıcından yarım saat önce başlar ve maç bitişinden yarım saat sonra biter, toplam 3 saattir (örn. maç 14.00 ise görev 13.30-16.30). Maçın başlangıç saati girilir, görev saatleri kendiliğinden yazılır. Ek mesai ücreti sabittir: hafta içi 3 saat, hafta sonu ve resmî tatilde 4,5 saat üzerinden hesaplanır; Maç'a çarpan uygulanmaz. Gündüz/Gece ayrımı maç başlangıcından kendiliğinden yapılır (18.00 sonrası Gece). Diğer görevlerde her günün saati denk geldiği güne göre hesaplanır: hafta içi ×1,1, hafta sonu ve resmî tatilde ×1,5. 24 saatten uzun görevler bitiş tarihiyle tek kayıt girilir.</li>
             <li>Eklediğin görevler uygulamanın takviminde isimleriyle görünür; kalan saatleri nasıl tamamlayabileceğin ayrıca gösterilir.</li>
             <li>Yıllık çalışma saatlerini ve görev saatlerinin hafta içi, hafta sonu, resmî tatil ile gece ve gündüz dağılımını grafiklerde gör, aylık mesai raporunu tek sayfa PDF olarak indir.</li>
@@ -7749,7 +7870,7 @@
             <div class="datetime-grid">
               <div>
                 <label for="dutyDate">Başlangıç Tarihi</label>
-                <input type="date" id="dutyDate" enterkeyhint="next" />
+                <input type="date" class="digital-date" id="dutyDate" readonly aria-haspopup="dialog" aria-label="Başlangıç Tarihi, takvimden seç veya rakamla yaz" />
               </div>
               <div id="dutyStartTimeWrap">
                 <label for="dutyStart" id="dutyStartLabel">Başlangıç Saati</label>
@@ -7765,7 +7886,7 @@
               <div class="datetime-grid">
                 <div>
                   <label for="dutyEndDate">Bitiş Tarihi</label>
-                  <input type="date" id="dutyEndDate" enterkeyhint="next" />
+                  <input type="date" class="digital-date" id="dutyEndDate" readonly aria-haspopup="dialog" aria-label="Bitiş Tarihi, takvimden seç veya rakamla yaz" />
                 </div>
                 <div>
                   <label for="dutyEnd" id="dutyEndLabel">Bitiş Saati</label>
@@ -7774,8 +7895,7 @@
               </div>
               <div class="end-date-bar">
                 <div class="edb-title" id="endDateBarTitle">Bitiş tarihi saatlerden kendiliğinden çıkar</div>
-                <div class="edb-sub" id="endDateBarSub">Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.</div>
-
+                <div class="edb-sub" id="endDateBarSub">Bitiş saati küçükse görev ertesi gün biter. Yanlışsa bitiş tarihini yukarıdan düzelt.</div>
               </div>
               <button class="chip end-later-btn" type="button" id="endLaterBtn" aria-pressed="false">Bitiş sonra girilecek</button>
             </div>
@@ -7904,10 +8024,41 @@
             <div class="tp-wheel" id="tpMinuteWheel" role="listbox" aria-label="Dakika, kaydırarak seç"></div>
           </div>
         </div>
+        <button class="btn secondary tp-end-later" id="tpEndLaterBtn" type="button" hidden>Bitiş sonra girilecek</button>
         <div class="tp-actions">
           <button class="btn secondary" id="tpClearBtn" type="button">Saati Temizle</button>
           <button class="btn secondary" id="tpCancelBtn" type="button">Vazgeç</button>
           <button class="btn" id="tpOkBtn" type="button">Tamam</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarih seçme: uygulama içi takvim; gün seçilip Tamam'a
+         dokununca tarih yazılır ve pencere kesin kapanır.
+         Tarih rakamla gg.aa.yyyy da yazılır -->
+    <div class="date-picker-overlay app-only" id="datePicker" hidden>
+      <div class="date-picker-panel" role="dialog" aria-modal="true" aria-labelledby="datePickerTitle">
+        <div class="tp-head">
+          <h2 id="datePickerTitle">Başlangıç Tarihi</h2>
+          <button class="sheet-close" id="datePickerClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div class="dp-field">
+          <label for="dpDateInput">Tarih (gün.ay.yıl)</label>
+          <input type="text" id="dpDateInput" inputmode="numeric" placeholder="gg.aa.yyyy" maxlength="10" autocomplete="off" enterkeyhint="done" aria-label="Tarih, gün ay yıl yaz" />
+        </div>
+        <p class="tp-hint">Takvimden günü seç; tarih yazılır ve pencere kapanır. Rakamla yazarsan Tamam'a dokun.</p>
+        <div class="dp-month-row">
+          <button class="dp-nav" id="dpPrevBtn" type="button" aria-label="Önceki ay">‹</button>
+          <div class="dp-month-title" id="dpMonthTitle">Aralık 2026</div>
+          <button class="dp-nav" id="dpNextBtn" type="button" aria-label="Sonraki ay">›</button>
+        </div>
+        <div class="dp-weekdays" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+        <div class="dp-grid" id="dpGrid" role="grid" aria-label="Takvim"></div>
+        <button class="btn secondary dp-end-later" id="dpEndLaterBtn" type="button" hidden>Bitiş sonra girilecek</button>
+        <div class="dp-actions">
+          <button class="btn secondary" id="dpQuickBtn" type="button">Bugün</button>
+          <button class="btn secondary" id="dpCancelBtn" type="button">Vazgeç</button>
+          <button class="btn" id="dpOkBtn" type="button">Tamam</button>
         </div>
       </div>
     </div>
@@ -13252,6 +13403,9 @@
               firstEl.scrollIntoView({ behavior: "smooth", block: "center" });
             }, 60);
           }
+          /* Doldurulan alanlar dolu sayılır; eksik alan
+             akışın sıradaki adımı olur */
+          flowGoFirstMissing(true);
         }
         noteDutyFormChanged();
       }
@@ -14995,7 +15149,7 @@
       function remDueBlocked() {
         if (!document.documentElement.classList.contains("standalone-app")) return true;
         var ids = ["dutyAlertOverlay", "calInfoOverlay", "dutyShareOverlay",
-          "shareRemindFormOverlay", "templateSheet", "timePicker", "calSettingsOverlay"];
+          "shareRemindFormOverlay", "templateSheet", "timePicker", "datePicker", "calSettingsOverlay"];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
           if (el && !el.hidden) return true;
@@ -21403,7 +21557,7 @@
          kontrol bir sonraki yenilenme anında yeniden denenir */
       function dutyAlertBlocked() {
         var ids = ["calInfoOverlay", "calSettingsOverlay",
-          "dutyShareOverlay", "templateSheet", "timePicker",
+          "dutyShareOverlay", "templateSheet", "timePicker", "datePicker",
           "shareRemindOverlay"];
         for (var i = 0; i < ids.length; i++) {
           var el = document.getElementById(ids[i]);
@@ -23078,8 +23232,12 @@
            yazılır ve elle değiştirilemez. Gündüz Maçı / Gece
            Maçı seçimi 1. adımda da özet adımında da görünür */
         document.getElementById("dutyFormWrap").classList.toggle("match-mode", isMatch);
-        document.getElementById("dutyStartTimeWrap").hidden = false;
-        document.getElementById("dutyEndWrap").hidden = false;
+        /* Seçim/İhraç'ta saat adımları yoktur: yalnızca tarih
+           ve sabit ödeme girilir */
+        document.getElementById("dutyStartTimeWrap").hidden =
+          dutyKind(title) === "fixed";
+        document.getElementById("dutyEndWrap").hidden =
+          dutyKind(title) === "fixed";
         var endLabel = document.getElementById("dutyEndLabel");
         if (endLabel) endLabel.textContent = isMatch
           ? "Bitiş Saati (kendiliğinden)" : "Bitiş Saati";
@@ -23095,10 +23253,11 @@
         if (isMatch) endEl.removeAttribute("aria-haspopup");
         else endEl.setAttribute("aria-haspopup", "dialog");
         endDateEl.disabled = isMatch;
-        var offsetRow = document.getElementById("endOffsetRow");
-        if (offsetRow) offsetRow.hidden = isMatch;
         var laterBtnEl = document.getElementById("endLaterBtn");
-        if (laterBtnEl) laterBtnEl.hidden = isMatch || !!end;
+        if (laterBtnEl) {
+          laterBtnEl.hidden = isMatch ||
+            dutyKind(title) !== "normal" || !!end;
+        }
         /* Maç'ta uzun açıklama yazısı yoktur; yalnızca
            "Bitiş: ... (aynı gün)" bilgisi görünür. Diğer
            görevlerde kısa düzeltme bilgisi kalır */
@@ -23108,7 +23267,7 @@
         if (barSub) {
           barSub.hidden = isMatch;
           barSub.textContent =
-            "Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.";
+            "Bitiş saati küçükse görev ertesi gün biter. Yanlışsa bitiş tarihini yukarıdan düzelt.";
         }
         syncSahaVisibility(isMatch);
         /* Seçim/İhraç başlığında Sabit Ödeme alanı görünür;
@@ -23340,62 +23499,41 @@
               isMatchDuty(document.getElementById("dutyTitle").value)) {
             formMatchPeriod = suggestMatchPeriod(el.value);
           }
-          /* Bilinen görevde (Maraş 9, Liman Sabah 8, Liman Gece 7,
-             Pile Gündüz 9, Pile Gece/Akşam 14,5 saat) başlangıç
-             seçilince bitiş kendiliğinden dolar. Bitiş daha önce
-             kendiliğinden dolmuşsa başlangıç değişince aynı
-             süreyle kayar; elle yazılmış bitişe dokunulmaz */
-          if (id === "dutyStart" && el.value &&
-              !isMatchDuty(document.getElementById("dutyTitle").value)) {
-            var titleNow = document.getElementById("dutyTitle").value.trim();
-            var dateNow = document.getElementById("dutyDate").value;
-            var endElNow = document.getElementById("dutyEnd");
-            var endDateElNow = document.getElementById("dutyEndDate");
-            var curSig = endElNow.value + "|" + endDateElNow.value;
-            var fillHours = !endElNow.value
-              ? knownDutyHours(titleNow, dateNow)
-              : (curSig === autoEndSig
-                  ? (autoEndHours || knownDutyHours(titleNow, dateNow)) : null);
-            var startMinNow = timeToMinutes(el.value);
-            if (fillHours && dateNow && startMinNow !== null) {
-              var totalMin = startMinNow + Math.round(fillHours * 60);
-              var fillOffset = Math.floor(totalMin / 1440);
-              var fillEndMin = totalMin - fillOffset * 1440;
-              endElNow.value = pad(Math.floor(fillEndMin / 60)) + ":" +
-                pad(fillEndMin % 60);
-              endDateElNow.value = addDaysStr(dateNow, fillOffset);
-              autoEndSig = endElNow.value + "|" + endDateElNow.value;
-              autoEndHours = fillHours;
-              formPreservedHours = null;
-              wizardEndLater = false;
-              if (voiceSeqActive) {
-                voiceSeq.endTime = true;
-                voiceSeq.endDate = true;
-                voiceSeq.dayMode = true;
-              }
-            }
-          }
+          /* Bitiş kendiliğinden dolmaz (v50): kullanıcı ne
+             yazar/seçerse o olur. Hazır saatler yalnızca görev
+             kartı seçilirse dolar; sesle girişte bilinen süre
+             ses akışının kendi kuralıyla işler */
           if (id !== "dutyTitle") {
             if (id === "dutyDate" && el.value) {
-              /* Bitiş tarihi, başlangıçla aynı gün farkını korur */
+              /* Bitiş tarihi açıkça seçilmişse başlangıçla aynı
+                 gün farkını korur; seçilmemişse başlangıç
+                 tarihini izler (bitiş tarihi başlangıç tarihi
+                 sayılır) */
               var endDateEl = document.getElementById("dutyEndDate");
-              if (prevDutyDate && endDateEl.value) {
+              if (endDateIsTouched() && prevDutyDate && endDateEl.value) {
                 endDateEl.value = addDaysStr(endDateEl.value, dayDiffStr(prevDutyDate, el.value));
+              } else if (!endDateIsTouched()) {
+                endDateEl.value = el.value;
               } else if (!endDateEl.value || endDateEl.value < el.value) {
                 endDateEl.value = el.value;
               }
             }
             if (id === "dutyEnd" || id === "dutyStart") {
-              /* Bitiş saati başlangıçtan önceyse görev ertesi gün
-                 bitiyor demektir: bitiş tarihi kendiliğinden ertesi
-                 güne geçer, başlangıç tarihiyle aynı görünmez.
-                 Saatler hangi sırayla yazılırsa yazılsın geçerli. */
+              /* Bitiş tarihi seçilmeden yalnızca bitiş saati
+                 girilirse: bitiş saati başlangıçtan küçükse
+                 görev ertesi gün biter ve bitiş tarihi
+                 kendiliğinden ertesi güne geçer. Bitiş tarihi
+                 açıkça seçilmişse kullanıcının tarihi korunur;
+                 aynı gün bitiş başlangıçtan önceyse doğrulama
+                 uyarır */
               var date = document.getElementById("dutyDate").value;
               var start = document.getElementById("dutyStart").value;
               var end = document.getElementById("dutyEnd").value;
               var endDateEl2 = document.getElementById("dutyEndDate");
-              if (date && start && end && end <= start && (!endDateEl2.value || endDateEl2.value === date)) {
-                endDateEl2.value = addDaysStr(date, 1);
+              if (!endDateIsTouched() && date &&
+                  !isMatchDuty(document.getElementById("dutyTitle").value)) {
+                endDateEl2.value = (start && end && end <= start)
+                  ? addDaysStr(date, 1) : date;
               }
             }
           }
@@ -23408,6 +23546,11 @@
           if ((id === "dutyStart" || id === "dutyEnd") && (ev.key === "Enter" || ev.key === " ")) {
             ev.preventDefault();
             openTimePicker(el);
+            return;
+          }
+          if ((id === "dutyDate" || id === "dutyEndDate") && (ev.key === "Enter" || ev.key === " ")) {
+            ev.preventDefault();
+            openDatePicker(el);
             return;
           }
           if (ev.key === "Enter") {
@@ -23493,8 +23636,8 @@
         renderSuggestions();
         renderDutyChips();
         refreshHoursField();
-        manualFlowStop();
         wizardGoStep(1);
+        manualFlowStart("title");
         sheet.hidden = false;
         document.body.classList.add("sheet-open");
         if (!voiceSupported()) {
@@ -23524,6 +23667,7 @@
          bugüne taşınır. Düzenleme açıksa önce düzenleme bırakılır. */
       function openAddSheet() {
         if (editingId !== null) cancelEdit();
+        endDateTouched = false;
         var today = dateOffsetStr(0);
         var dateEl = document.getElementById("dutyDate");
         var endDateEl = document.getElementById("dutyEndDate");
@@ -23537,7 +23681,6 @@
         endDateEl.classList.remove("invalid");
         refreshHoursField();
         openTemplateSheet();
-        manualFlowStart("title");
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
@@ -23568,7 +23711,9 @@
       document.addEventListener("keydown", function (ev) {
         if (ev.key !== "Escape") return;
         var picker = document.getElementById("timePicker");
-        if (picker && !picker.hidden) closeTimePicker();
+        var datePicker = document.getElementById("datePicker");
+        if (datePicker && !datePicker.hidden) closeDatePicker();
+        else if (picker && !picker.hidden) closeTimePicker();
         else closeTemplateSheet();
       });
 
@@ -23582,93 +23727,105 @@
          olunca saat kendiliğinden uygulanıp ekran kapanır. */
       var timePickerTarget = null;
       var tpAutoTimer = null;
-      /* Elle sıralı görev girişi: görev adı → başlangıç tarihi →
-         başlangıç saati/dakikası → Tamam → bitiş tarihi →
-         bitiş saati/dakikası → Tamam → (sabit ödemede tutar) →
-         özet. Akış kullanıcıyı kilitlemez; alanlara elle de
-         dokunulabilir, Geri ve adım düğmeleri çalışır. Sesle ve
-         resimden doldurma bu akışı başlatmaz. */
+      /* Otomatik sıralama (v50): görev kaydı durum makinesiyle
+         ilerler. Ana sıra: Görev adı → Başlangıç tarihi →
+         Başlangıç saati (saat→dakika→Tamam) → Bitiş tarihi →
+         Bitiş saati (saat→dakika→Tamam) → Özet → Kaydet.
+         Kombinasyonlar: bitiş tarihi seçilmeden bitiş saatine
+         geçilirse bitiş tarihi başlangıç tarihi sayılır, bitiş
+         saati küçükse ertesi güne geçer; bitiş tarihi ve/veya
+         saati yokken "Bitiş sonra girilecek" seçilirse özet
+         açılır ve görev bitişsiz kaydedilir. Maçta bitiş
+         adımları yoktur; Seçim/İhraç'ta saat adımları yoktur.
+         Tarih/saat alanlarına kendiliğinden değer yazılmaz:
+         kullanıcı ne yazar/seçerse o olur; hazır saatler
+         yalnızca kullanıcı görev kartını seçerse dolar.
+         Tarih adımları karar noktasıdır: tarih hazırsa
+         takvim kendiliğinden açılmaz, İleri kabul eder;
+         değiştirmek isteyen alana dokunur. Saat adımlarında
+         seçici açılır. Sıra dışı dokunmada akış o alana
+         gelir; Geri adım adım geri götürür. */
       var manualFlowActive = false;
       var manualFlowStage = "title";
       var manualFlowSuppress = false;
       var manualFlowSuppressFocusOpen = false;
       var tpApplying = false;
-      function manualFlowStageLabel() {
+      /* Bitiş tarihi kullanıcı tarafından açıkça seçildi mi?
+         Seçilmediyse bitiş tarihi başlangıç tarihini izler ve
+         bitiş saati küçükse ertesi güne geçer */
+      var endDateTouched = false;
+      function endDateIsTouched() {
+        return endDateTouched || voiceEndDateExplicit;
+      }
+      function flowFieldForStage(stage) {
+        return { title: "dutyTitle", startDate: "dutyDate",
+          startTime: "dutyStart", endDate: "dutyEndDate",
+          endTime: "dutyEnd", fixedPay: "dutyFixedPay" }[stage] || "";
+      }
+      function flowStageForField(id) {
+        return { dutyTitle: "title", dutyDate: "startDate",
+          dutyStart: "startTime", dutyEndDate: "endDate",
+          dutyEnd: "endTime", dutyFixedPay: "fixedPay" }[id] || "";
+      }
+      function flowStages() {
         var title = document.getElementById("dutyTitle").value.trim();
-        if (manualFlowStage === "startDate") return "2. Başlangıç tarihi";
-        if (manualFlowStage === "startTime") {
-          return isMatchDuty(title) ? "2. Maç başlangıcı" : "2. Başlangıç saati";
+        if (isMatchDuty(title)) {
+          return ["title", "startDate", "startTime", "summary"];
         }
-        if (manualFlowStage === "endDate") return "2. Bitiş tarihi";
-        if (manualFlowStage === "endTime") return "2. Bitiş saati";
-        if (manualFlowStage === "fixedPay") return "2. Sabit ödeme";
-        return "2. Tarih ve saatler";
+        if (dutyKind(title) === "fixed") {
+          return ["title", "startDate", "fixedPay", "summary"];
+        }
+        return ["title", "startDate", "startTime", "endDate",
+          "endTime", "summary"];
+      }
+      function flowStepForStage(stage) {
+        return stage === "title" ? 1 : stage === "summary" ? 3 : 2;
+      }
+      function manualFlowStageLabel() {
+        if (!manualFlowActive) return "2. Tarih ve saatler";
+        var title = document.getElementById("dutyTitle").value.trim();
+        switch (manualFlowStage) {
+          case "startDate": return "2. Başlangıç tarihi";
+          case "startTime": return isMatchDuty(title)
+            ? "2. Maç başlangıcı" : "2. Başlangıç saati";
+          case "endDate": return "2. Bitiş tarihi";
+          case "endTime": return "2. Bitiş saati";
+          case "fixedPay": return "2. Sabit ödeme";
+          default: return "2. Tarih ve saatler";
+        }
       }
       function manualFlowClearMarks() {
         document.querySelectorAll("#templateSheet .manual-flow-active")
           .forEach(function (el) { el.classList.remove("manual-flow-active"); });
         var wrap = document.getElementById("dutyFormWrap");
-        if (wrap) wrap.dataset.manualFlowStage = manualFlowActive ? manualFlowStage : "";
+        if (wrap) wrap.dataset.manualFlowStage = "";
       }
       function manualFlowSyncEndLater(focusLater) {
         var btn = document.getElementById("endLaterBtn");
         var endEl = document.getElementById("dutyEnd");
         var title = document.getElementById("dutyTitle").value.trim();
         if (!btn || !endEl) return;
-        var show = !isMatchDuty(title) && !endEl.value;
-        btn.hidden = !show;
-        btn.classList.toggle("manual-flow-active",
-          !!(show && manualFlowActive && manualFlowStage === "endTime"));
-        if (show && focusLater) {
-          requestAnimationFrame(function () {
-            btn.scrollIntoView({ block: "center" });
-            btn.focus({ preventScroll: true });
-          });
+        btn.hidden = isMatchDuty(title) ||
+          dutyKind(title) !== "normal" || !!endEl.value;
+        if (focusLater && !btn.hidden) {
+          btn.classList.add("manual-flow-active");
+          btn.focus({ preventScroll: true });
+          btn.scrollIntoView({ block: "center" });
         }
       }
       function manualFlowMarkStage() {
         manualFlowClearMarks();
-        if (!manualFlowActive) return;
-        var map = { title: "dutyTitle", startDate: "dutyDate",
-          startTime: "dutyStart", endDate: "dutyEndDate",
-          endTime: "dutyEnd", fixedPay: "dutyFixedPay" };
-        var el = map[manualFlowStage]
-          ? document.getElementById(map[manualFlowStage]) : null;
-        if (el) el.classList.add("manual-flow-active");
-        if (manualFlowStage === "summary") {
-          var box = document.querySelector("#wizardStep3 .summary-box");
-          if (box) box.classList.add("manual-flow-active");
+        var wrap = document.getElementById("dutyFormWrap");
+        if (wrap) {
+          wrap.dataset.manualFlowStage = manualFlowActive
+            ? manualFlowStage : "";
         }
+        var fid = flowFieldForStage(manualFlowStage);
+        var el = fid ? document.getElementById(fid) : null;
+        if (el && manualFlowActive) el.classList.add("manual-flow-active");
         manualFlowSyncEndLater(false);
-      }
-      function manualFlowFocusDate(id, openPicker) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        manualFlowMarkStage();
-        requestAnimationFrame(function () {
-          if (!manualFlowActive) return;
-          el.focus({ preventScroll: true });
-          el.scrollIntoView({ block: "center" });
-          /* Tarih alanı seçili gelir; yerel takvim dokununca
-             açılır (kendiliğinden açılan takvim klavye
-             İleri akışını keser) */
-          if (openPicker === true && el.showPicker) {
-            try { el.showPicker(); } catch (e) {}
-          }
-        });
-      }
-      function manualFlowFocusField(id, selectAll) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        manualFlowMarkStage();
-        requestAnimationFrame(function () {
-          if (!manualFlowActive) return;
-          el.focus({ preventScroll: true });
-          el.scrollIntoView({ block: "center" });
-          if (selectAll && el.select) {
-            try { el.select(); } catch (e) {}
-          }
-        });
+        var t = document.getElementById("wizardStep2Title");
+        if (t) t.textContent = manualFlowStageLabel();
       }
       function manualFlowFixedPayValid() {
         var el = document.getElementById("dutyFixedPay");
@@ -23678,189 +23835,219 @@
         return /^0([.,]0+)?$/.test(raw.replace(/\s+/g, "")) ||
           parseSalaryInput(raw) !== null;
       }
+      function flowStageComplete(stage) {
+        var v = wizardFormValues();
+        var kind = dutyKind(v.title);
+        switch (stage) {
+          case "title": return !!v.title;
+          case "startDate": return !!v.date;
+          case "startTime":
+            return kind === "fixed" || !!v.start ||
+              formPreservedHours !== null;
+          case "endDate":
+            return !v.endDate || !v.date || v.endDate >= v.date;
+          case "endTime": {
+            if (kind !== "normal") return true;
+            if (v.end) {
+              return !(endDateIsTouched() && v.endDate === v.date &&
+                v.end <= v.start);
+            }
+            return !!(wizardEndLater || voiceEndLaterSpoken);
+          }
+          case "fixedPay": return manualFlowFixedPayValid();
+          default: return true;
+        }
+      }
+      function flowFirstMissingStage() {
+        var stages = flowStages();
+        for (var i = 0; i < stages.length; i++) {
+          if (stages[i] === "summary") return "summary";
+          if (!flowStageComplete(stages[i])) return stages[i];
+        }
+        return "summary";
+      }
+      /* Sıradaki mantıklı adım tahmini: tıklanan alandan
+         devam edilir; dolu adımlar atlanır, eksik zorunlu
+         alanlar öncelik sırasıyla (ad, başlangıç tarihi,
+         başlangıç saati, bitiş tarihi, bitiş saati) seçilir.
+         Tarih adımı, saat adımı eksikse karar noktası
+         olarak durak olur (tarih hazırsa takvim açılmaz,
+         İleri kabul eder). Sırada eksik kalmazsa önceki
+         eksiklere dönülür (örn. bitiş önce doldurulduysa
+         başlangıç saatine), hepsi doluysa özet açılır.
+         Tahmin yalnızca adım seçer; alanlara kendiliğinden
+         değer yazılmaz. Geri adım adım geri götürür */
+      function flowStageIsStop(st, wrap) {
+        if (st === "summary") return false;
+        if (!flowStageComplete(st)) return true;
+        if (wrap) return false;
+        if (st === "fixedPay") return true;
+        if (st === "startDate") return !flowStageComplete("startTime");
+        if (st === "endDate") return !flowStageComplete("endTime");
+        return false;
+      }
+      function flowNextStageAfter(idx) {
+        var stages = flowStages();
+        var i;
+        for (i = idx + 1; i < stages.length; i++) {
+          if (stages[i] === "summary") break;
+          if (flowStageIsStop(stages[i], false)) return stages[i];
+        }
+        /* Geride eksik kaldıysa doğrudan o eksik adıma
+           gidilir (örn. bitiş önce doldurulduysa başlangıç
+           saatine); tarih karar noktası tekrarlanmaz */
+        for (i = 0; i <= idx && i < stages.length; i++) {
+          if (stages[i] === "summary") break;
+          if (flowStageIsStop(stages[i], true)) return stages[i];
+        }
+        return "summary";
+      }
+      function flowOpenStagePicker(stage) {
+        var fid = flowFieldForStage(stage);
+        var el = fid ? document.getElementById(fid) : null;
+        if (!el) return;
+        if (stage === "startDate" || stage === "endDate") {
+          /* Tarih hazırsa takvim kendiliğinden açılmaz;
+             değiştirmek isteyen alana dokunur */
+          if (!el.value) openDatePicker(el);
+          else el.focus({ preventScroll: true });
+        } else if (stage === "startTime" || stage === "endTime") {
+          openTimePicker(el);
+        } else {
+          el.focus({ preventScroll: true });
+        }
+      }
       function manualFlowSetStage(stage, options) {
         options = options || {};
-        if (!manualFlowActive || voiceSeqActive) return;
-        var title = document.getElementById("dutyTitle").value.trim();
-        var isMatch = isMatchDuty(title);
-        var kind = dutyKind(title);
-        if (stage === "endTime" && isMatch) stage = "summary";
-        if (stage === "fixedPay" && kind !== "fixed") stage = "summary";
-        if (stage === "summary") {
-          var v = wizardFormValues();
-          if (!v.title) stage = "title";
-          else if (!v.date) stage = "startDate";
-          else if (!v.start) stage = "startTime";
-          else if (!isMatch && kind === "normal" && !v.end && !wizardEndLater) {
-            stage = "endTime";
-            if (options.openPicker === undefined) options.openPicker = false;
-          } else if (kind === "fixed" && !manualFlowFixedPayValid()) {
-            stage = "fixedPay";
-          }
-        }
+        manualFlowActive = true;
         manualFlowStage = stage;
-        if (stage === "title") {
-          wizardGoStep(1);
-          manualFlowMarkStage();
-          if (options.focus !== false) manualFlowFocusField("dutyTitle", true);
-          return;
-        }
-        if (stage === "summary") {
-          wizardGoStep(3);
-          manualFlowMarkStage();
-          if (options.focus !== false) {
-            requestAnimationFrame(function () {
-              var saveBtn = document.getElementById("saveDutyBtn");
-              if (saveBtn) saveBtn.focus({ preventScroll: true });
-            });
-          }
-          return;
-        }
-        wizardGoStep(2);
-        if (stage === "endDate") {
-          var endDateEl = document.getElementById("dutyEndDate");
-          var startDateEl = document.getElementById("dutyDate");
-          if (endDateEl && !endDateEl.value && startDateEl.value) {
-            endDateEl.value = startDateEl.value;
-          }
-        }
+        var step = flowStepForStage(stage);
+        if (wizardStep !== step) wizardGoStep(step);
         manualFlowMarkStage();
-        if (options.focus === false) return;
-        if (stage === "startDate") {
-          manualFlowFocusDate("dutyDate", options.openPicker);
-        } else if (stage === "endDate") {
-          manualFlowFocusDate("dutyEndDate", options.openPicker);
-        } else if (stage === "startTime") {
-          if (options.openPicker !== false) {
-            openTimePicker(document.getElementById("dutyStart"));
-          }
-        } else if (stage === "endTime") {
-          if (options.openPicker !== false) {
-            openTimePicker(document.getElementById("dutyEnd"));
-          } else if (!document.getElementById("dutyEnd").value) {
-            manualFlowSyncEndLater(true);
-          }
-        } else if (stage === "fixedPay") {
-          manualFlowFocusField("dutyFixedPay", true);
-        }
+        var fid = flowFieldForStage(stage);
+        var el = fid ? document.getElementById(fid) : null;
+        if (el) el.scrollIntoView({ block: "center" });
+        if (options.openPicker) flowOpenStagePicker(stage);
+        else if (options.focus && el) el.focus({ preventScroll: true });
       }
       function manualFlowStart(stage) {
-        if (voiceSeqActive) return;
-        manualFlowActive = true;
-        manualFlowSetStage(stage || "startDate");
+        manualFlowSetStage(stage || "title", { focus: false });
       }
       function manualFlowActivateStage(stage, options) {
-        if (voiceSeqActive) return;
-        manualFlowActive = true;
         manualFlowSetStage(stage, options);
+      }
+      function flowTouchStage(stage) {
+        if (!stage) return;
+        manualFlowActive = true;
+        manualFlowStage = stage;
+        manualFlowMarkStage();
       }
       function manualFlowStop() {
         manualFlowActive = false;
         manualFlowStage = "title";
         manualFlowClearMarks();
+        var t = document.getElementById("wizardStep2Title");
+        if (t) t.textContent = "2. Tarih ve saatler";
       }
-      function manualFlowNextAfterTime(targetId, value) {
-        if (!manualFlowActive || voiceSeqActive) return;
-        var title = document.getElementById("dutyTitle").value.trim();
-        if (targetId === "dutyStart") {
-          if (!value) {
-            manualFlowSetStage("startTime", { openPicker: false, focus: false });
-            wizardShowMsg("Başlangıç saatini yaz.");
-            return;
-          }
-          manualFlowSetStage(isMatchDuty(title) ? "summary" : "endDate");
-        } else if (targetId === "dutyEnd") {
-          if (!value) {
-            manualFlowStage = "endTime";
-            wizardGoStep(2);
-            manualFlowMarkStage();
-            manualFlowSyncEndLater(true);
-            wizardShowMsg("Bitiş saatini yaz ya da Bitiş sonra girilecek düğmesine dokun.");
-            return;
-          }
-          manualFlowSetStage(dutyKind(title) === "fixed" ? "fixedPay" : "summary");
+      function flowStageBlocked(stage) {
+        var fid = flowFieldForStage(stage);
+        var el = fid ? document.getElementById(fid) : null;
+        if (el) el.classList.add("invalid");
+        var v = wizardFormValues();
+        if (stage === "title") {
+          wizardShowMsg("Önce görevi seç ya da Yeni görev yaz ile adını yaz.");
+        } else if (stage === "startDate") {
+          wizardShowMsg("Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir.");
+        } else if (stage === "startTime") {
+          wizardShowMsg(isMatchDuty(v.title)
+            ? "Maçın başlangıç saatini yaz. Görev, maçtan yarım saat önce başlayıp maç bitişinden yarım saat sonra bitecek şekilde kendiliğinden yazılır."
+            : "Başlangıç saatini yaz.");
+        } else if (stage === "endDate") {
+          wizardShowMsg("Bitiş tarihi, başlangıç tarihinden önce olamaz. Bitiş tarihini kontrol et.");
+        } else if (stage === "endTime") {
+          wizardShowMsg(v.end
+            ? "Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç."
+            : "Bitiş saatini yaz ya da Bitiş sonra girilecek'i seç.");
+        } else if (stage === "fixedPay") {
+          wizardShowMsg("Sabit ödemeyi TL olarak yaz. Örn. 5.000 — boş bırakırsan sonra düzenleyip ekleyebilirsin.");
         }
+        if (stage === "endTime" && !v.end) manualFlowSyncEndLater(true);
+        else if (stage === "endDate" ||
+            (stage === "endTime" && v.end)) {
+          var ed = document.getElementById("dutyEndDate");
+          if (ed) openDatePicker(ed);
+        } else flowOpenStagePicker(stage);
       }
       function manualFlowAdvance() {
-        if (!manualFlowActive || voiceSeqActive) return false;
-        if (wizardStep === 1) return false;
-        if (wizardStep === 3) { manualFlowStage = "summary"; return false; }
-        var v = wizardFormValues();
-        var isMatch = isMatchDuty(v.title);
-        var kind = dutyKind(v.title);
-        if (manualFlowStage === "title") {
-          manualFlowSetStage("startDate");
-          return true;
+        manualFlowActive = true;
+        var stages = flowStages();
+        var idx = stages.indexOf(manualFlowStage);
+        if (idx === -1) {
+          manualFlowSetStage(flowFirstMissingStage(),
+            { openPicker: true });
+          return false;
         }
-        if (manualFlowStage === "startDate") {
-          if (!v.date) {
-            manualFlowSetStage("startDate");
-            wizardShowMsg("Başlangıç tarihini seç.");
-            return true;
-          }
-          manualFlowSetStage("startTime");
-          return true;
+        if (manualFlowStage === "summary") return true;
+        if (!flowStageComplete(manualFlowStage)) {
+          flowStageBlocked(manualFlowStage);
+          return false;
         }
-        if (manualFlowStage === "startTime") {
-          if (!v.start) {
-            manualFlowSetStage("startTime");
-            wizardShowMsg(isMatch ? "Maçın başlangıç saatini yaz." : "Başlangıç saatini yaz.");
-            return true;
-          }
-          manualFlowSetStage(isMatch ? "summary" : "endDate");
-          return true;
-        }
-        if (manualFlowStage === "endDate") {
-          if (!v.endDate) {
-            manualFlowSetStage("endDate");
-            wizardShowMsg("Bitiş tarihini seç.");
-            return true;
-          }
-          if (v.endDate < v.date) {
-            manualFlowSetStage("endDate");
-            wizardShowMsg("Bitiş tarihi, başlangıç tarihinden önce olamaz. Bitiş tarihini kontrol et.");
-            return true;
-          }
-          manualFlowSetStage("endTime");
-          return true;
-        }
-        if (manualFlowStage === "endTime") {
-          if (v.end || wizardEndLater) {
-            manualFlowSetStage(kind === "fixed" ? "fixedPay" : "summary");
+        var next = flowNextStageAfter(idx);
+        if (next === "summary" && !wizardValidate(2)) {
+          var v = wizardFormValues();
+          if (v.endDate && v.endDate < v.date) {
+            manualFlowSetStage("endDate", { openPicker: true });
+          } else if (v.end && v.endDate === v.date && v.end <= v.start) {
+            manualFlowSetStage("endDate", { openPicker: true });
           } else {
-            manualFlowStage = "endTime";
-            wizardGoStep(2);
-            manualFlowMarkStage();
-            manualFlowSyncEndLater(true);
-            wizardShowMsg("Bitiş saatini yaz ya da Bitiş sonra girilecek düğmesine dokun.");
+            manualFlowSetStage(flowFirstMissingStage(),
+              { openPicker: true });
           }
-          return true;
+          return false;
         }
-        if (manualFlowStage === "fixedPay") {
-          if (!manualFlowFixedPayValid()) {
-            manualFlowSetStage("fixedPay");
-            wizardShowMsg("Sabit ödemeyi TL olarak yaz. Örn. 5.000 — boş bırakırsan sonra düzenleyip ekleyebilirsin.");
-            return true;
-          }
-          manualFlowSetStage("summary");
-          return true;
-        }
-        return false;
+        manualFlowSetStage(next, { openPicker: next !== "summary" });
+        return true;
       }
       function manualFlowBack() {
-        if (!manualFlowActive || voiceSeqActive) return false;
-        var kind = dutyKind(document.getElementById("dutyTitle").value.trim());
-        if (manualFlowStage === "summary") {
-          manualFlowSetStage(kind === "fixed" ? "fixedPay" : "endTime");
-          return true;
-        }
-        if (manualFlowStage === "fixedPay") { manualFlowSetStage("endTime"); return true; }
-        if (manualFlowStage === "endTime") { manualFlowSetStage("endDate"); return true; }
-        if (manualFlowStage === "endDate") { manualFlowSetStage("startTime"); return true; }
-        if (manualFlowStage === "startTime") { manualFlowSetStage("startDate"); return true; }
-        if (manualFlowStage === "startDate") { manualFlowSetStage("title"); return true; }
-        return false;
+        if (!manualFlowActive) return false;
+        var stages = flowStages();
+        var idx = stages.indexOf(manualFlowStage);
+        if (idx <= 0) return false;
+        manualFlowSetStage(stages[idx - 1],
+          { openPicker: false, focus: true });
+        return true;
       }
+      function manualFlowNextAfterTime(targetId, value) {
+        var stage = flowStageForField(targetId);
+        if (!stage) return;
+        manualFlowActive = true;
+        manualFlowStage = stage;
+        manualFlowAdvance();
+      }
+      function flowGoFirstMissing(openPicker) {
+        manualFlowSetStage(flowFirstMissingStage(),
+          { openPicker: !!openPicker });
+      }
+      function flowSelectEndLater() {
+        wizardEndLater = true;
+        voiceEndLaterSpoken = true;
+        voiceEndExplicit = false;
+        document.getElementById("dutyEnd").value = "";
+        var v = wizardFormValues();
+        if (v.date) document.getElementById("dutyEndDate").value = v.date;
+        refreshHoursField();
+        manualFlowSetStage("summary");
+      }
+      /* Alanlara dokununca akış o alana gelir (sıra dışı
+         dokunma); seçici açılması tıklama işleyicilerindedir */
+      ["dutyTitle", "dutyDate", "dutyStart", "dutyEndDate",
+        "dutyEnd", "dutyFixedPay"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("focus", function () {
+          flowTouchStage(flowStageForField(id));
+        });
+      });
       function tpPad(n) { return (n < 10 ? "0" : "") + n; }
       function tpHourEl() { return document.getElementById("tpHourInput"); }
       function tpMinuteEl() { return document.getElementById("tpMinuteInput"); }
@@ -23898,14 +24085,10 @@
         tpSelectAllSoon(input);
       }
       function tpScheduleApply() {
+        /* Saat kendiliğinden uygulanmaz: kullanıcı Tamam'a
+           dokununca uygulanır. Dakikaya geçiş ve işaretleme
+           tpFocus ile yapılır. */
         tpCancelAuto();
-        if (tpDigits(tpHourEl().value).length !== 2 ||
-            tpDigits(tpMinuteEl().value).length !== 2) return;
-        /* İkinci dakika rakamı kısa süre görünsün, sonra kendiliğinden bitsin */
-        tpAutoTimer = setTimeout(function () {
-          tpAutoTimer = null;
-          tpApplyTyped();
-        }, 220);
       }
       function openTimePicker(input) {
         if (!input) return;
@@ -23914,15 +24097,18 @@
             isMatchDuty(document.getElementById("dutyTitle").value)) return;
         var pickerNow = document.getElementById("timePicker");
         if (pickerNow && !pickerNow.hidden && timePickerTarget === input) return;
-        if ((input.id === "dutyStart" || input.id === "dutyEnd") &&
-            !voiceSeqActive) {
-          manualFlowActive = true;
-          manualFlowStage = input.id === "dutyStart" ? "startTime" : "endTime";
-          wizardGoStep(2);
-          manualFlowMarkStage();
-        }
+        /* Takvim açıksa önce o kapanır */
+        var dpNow = document.getElementById("datePicker");
+        if (dpNow && !dpNow.hidden) closeDatePicker();
         tpCancelAuto();
         timePickerTarget = input;
+        flowTouchStage(flowStageForField(input.id));
+        var tpLaterBtn = document.getElementById("tpEndLaterBtn");
+        if (tpLaterBtn) {
+          tpLaterBtn.hidden = !(input.id === "dutyEnd" &&
+            dutyKind(document.getElementById("dutyTitle").value) === "normal" &&
+            !input.value);
+        }
         buildTpWheels();
         var parts = /^([0-9]{1,2}):([0-9]{2})$/.exec(input.value || "");
         /* Saat boşsa sütunlar şimdiki saatten başlar; rakamlara
@@ -24059,14 +24245,6 @@
           setTimeout(function () { manualFlowSuppressFocusOpen = false; }, 0);
         }
         timePickerTarget = null;
-        if (!wasApplying && manualFlowActive && target &&
-            (target.id === "dutyStart" || target.id === "dutyEnd")) {
-          manualFlowStage = target.id === "dutyStart" ? "startTime" : "endTime";
-          manualFlowMarkStage();
-          if (target.id === "dutyEnd" && !target.value) {
-            manualFlowSyncEndLater(false);
-          }
-        }
       }
       function applyTimePicker(value) {
         var target = timePickerTarget;
@@ -24078,7 +24256,7 @@
         target.classList.remove("invalid");
         target.dispatchEvent(new Event("input", { bubbles: true }));
         target.dispatchEvent(new Event("change", { bubbles: true }));
-        manualFlowNextAfterTime(target.id, value);
+        if (!voiceSeqActive) manualFlowNextAfterTime(target.id, value);
       }
       function tpApplyTyped() {
         var hourDigits = tpDigits(tpHourEl().value);
@@ -24200,6 +24378,209 @@
         if (ev.target === this) closeTimePicker();
       });
 
+      /* ---------- Tarih seçimi ----------
+         Tarih alanına dokununca uygulama içi takvim açılır:
+         telefonun kendi takvimi dokununca kendiliğinden
+         kapanmıyordu. Takvimde güne dokununca tarih alana
+         yazılır ve pencere kendiliğinden kapanır (Caner,
+         2026-12-19: "Tarih seçince kapansa daha iyi").
+         Tarih rakamla gg.aa.yyyy da yazılır; rakamla yazmada
+         Tamam (ya da Enter) kabul eder, yazılan geçerli tarih
+         takvimde işaretlenir. Vazgeç ve X değişiklik yapmadan
+         kapatır. Hafta Pazartesi başlar; ay oklarıyla ileri
+         ve geri tarih seçilir. Form serbesttir: tarih seçimi
+         kendiliğinden saat açmaz. */
+      var datePickerTarget = null;
+      var dpSelected = "";
+      var dpViewYear = 0;
+      var dpViewMonth = 0;
+      function dpInputEl() { return document.getElementById("dpDateInput"); }
+      function dpFormat(iso) {
+        if (!iso) return "";
+        var p = iso.split("-");
+        return p[2] + "." + p[1] + "." + p[0];
+      }
+      function dpParse(text) {
+        var digits = String(text || "").replace(/\D/g, "");
+        var d = 0, m = 0, y = 0;
+        if (digits.length === 8) {
+          d = +digits.slice(0, 2); m = +digits.slice(2, 4); y = +digits.slice(4, 8);
+        } else if (digits.length === 6) {
+          d = +digits.slice(0, 2); m = +digits.slice(2, 4); y = 2000 + +digits.slice(4, 6);
+        } else {
+          return null;
+        }
+        if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
+        var dt = new Date(y, m - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+        return dateStr(y, m, d);
+      }
+      function dpRender() {
+        var title = document.getElementById("dpMonthTitle");
+        if (title) title.textContent = MONTH_NAMES[dpViewMonth] + " " + dpViewYear;
+        var grid = document.getElementById("dpGrid");
+        if (!grid) return;
+        var today = dateOffsetStr(0);
+        var first = new Date(dpViewYear, dpViewMonth, 1);
+        var offset = (first.getDay() + 6) % 7; /* Pazartesi = 0 */
+        var start = new Date(dpViewYear, dpViewMonth, 1 - offset);
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < 42; i++) {
+          var dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+          var iso = dateStr(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+          (function (isoKey, dayDt) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "dp-day";
+            btn.textContent = String(dayDt.getDate());
+            if (dayDt.getMonth() !== dpViewMonth) btn.classList.add("other-month");
+            if (isWeekend(isoKey)) btn.classList.add("weekend");
+            if (isoKey === today) btn.classList.add("today");
+            if (holidayName(isoKey)) btn.classList.add("holiday");
+            if (isoKey === dpSelected) btn.classList.add("selected");
+            btn.setAttribute("aria-label",
+              dayDt.getDate() + " " + MONTH_NAMES[dayDt.getMonth()] + " " +
+              dayDt.getFullYear() + " " + DAY_NAMES[dayDt.getDay()] +
+              (holidayName(isoKey) ? ", resmî tatil: " + holidayName(isoKey) : ""));
+            btn.setAttribute("aria-pressed", isoKey === dpSelected ? "true" : "false");
+            btn.addEventListener("click", function () {
+              /* Gün seçimi: tarih yazılır ve pencere kapanır */
+              applyDatePicker(isoKey);
+            });
+            frag.appendChild(btn);
+          })(iso, dt);
+        }
+        grid.innerHTML = "";
+        grid.appendChild(frag);
+      }
+      function dpSetSelected(iso) {
+        dpSelected = iso;
+        var dt = parseDateStr(iso);
+        dpViewYear = dt.getFullYear();
+        dpViewMonth = dt.getMonth();
+        var input = dpInputEl();
+        if (input) { input.value = dpFormat(iso); input.classList.remove("invalid"); }
+        dpRender();
+      }
+      function openDatePicker(input) {
+        if (!input || input.disabled) return;
+        var pickerNow = document.getElementById("datePicker");
+        if (pickerNow && !pickerNow.hidden && datePickerTarget === input) return;
+        /* Saat seçici açıksa önce o kapanır */
+        var tp = document.getElementById("timePicker");
+        if (tp && !tp.hidden) closeTimePicker();
+        datePickerTarget = input;
+        flowTouchStage(flowStageForField(input.id));
+        var dpLaterBtn = document.getElementById("dpEndLaterBtn");
+        if (dpLaterBtn) {
+          dpLaterBtn.hidden = !(input.id === "dutyEndDate" &&
+            dutyKind(document.getElementById("dutyTitle").value) === "normal");
+        }
+        document.getElementById("datePickerTitle").textContent =
+          input.id === "dutyEndDate" ? "Bitiş Tarihi" : "Başlangıç Tarihi";
+        document.getElementById("dpQuickBtn").textContent =
+          input.id === "dutyEndDate" ? "Yarın" : "Bugün";
+        var current = /^\d{4}-\d{2}-\d{2}$/.test(input.value || "")
+          ? input.value : dateOffsetStr(0);
+        dpSetSelected(current);
+        document.getElementById("datePicker").hidden = false;
+        /* Tarih alanı işaretli açılır; rakamla yazmak isteyen
+           silmeden hemen yazabilir, isteyen takvimden seçer */
+        requestAnimationFrame(function () {
+          var el = dpInputEl();
+          if (el) { el.focus({ preventScroll: true }); tpSelectAllSoon(el); }
+        });
+      }
+      function closeDatePicker() {
+        document.getElementById("datePicker").hidden = true;
+        var target = datePickerTarget;
+        datePickerTarget = null;
+        if (target && target.focus) target.focus({ preventScroll: true });
+      }
+      function applyDatePicker(iso) {
+        var target = datePickerTarget;
+        closeDatePicker();
+        if (!target || !iso) return;
+        if (target.id === "dutyEndDate") endDateTouched = true;
+        target.value = iso;
+        target.classList.remove("invalid");
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        target.dispatchEvent(new Event("change", { bubbles: true }));
+        if (!voiceSeqActive) manualFlowNextAfterTime(target.id, iso);
+      }
+      function dpApplyTyped() {
+        var el = dpInputEl();
+        var iso = dpParse(el.value);
+        if (!iso) {
+          el.classList.add("invalid");
+          el.focus({ preventScroll: true });
+          tpSelectAllSoon(el);
+          return;
+        }
+        applyDatePicker(iso);
+      }
+      ["dutyDate", "dutyEndDate"].forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener("click", function () { openDatePicker(el); });
+      });
+      dpInputEl().addEventListener("input", function () {
+        this.classList.remove("invalid");
+        var digits = String(this.value || "").replace(/\D/g, "").slice(0, 8);
+        var formatted = digits.slice(0, 2);
+        if (digits.length > 2) formatted += "." + digits.slice(2, 4);
+        if (digits.length > 4) formatted += "." + digits.slice(4, 8);
+        this.value = formatted;
+        /* Geçerli tarih yazıldıkça takvimde o gün işaretlenir;
+           yazma Tamam/Enter ile kabul edilir */
+        var iso = dpParse(formatted);
+        if (iso && iso !== dpSelected) {
+          dpSelected = iso;
+          var dt = parseDateStr(iso);
+          dpViewYear = dt.getFullYear();
+          dpViewMonth = dt.getMonth();
+          dpRender();
+        }
+      });
+      dpInputEl().addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          dpApplyTyped();
+        }
+      });
+      dpInputEl().addEventListener("focus", function () { tpSelectAllSoon(this); });
+      dpInputEl().addEventListener("click", function () { tpSelectAllSoon(this); });
+      document.getElementById("dpPrevBtn").addEventListener("click", function () {
+        dpViewMonth--;
+        if (dpViewMonth < 0) { dpViewMonth = 11; dpViewYear--; }
+        dpRender();
+      });
+      document.getElementById("dpNextBtn").addEventListener("click", function () {
+        dpViewMonth++;
+        if (dpViewMonth > 11) { dpViewMonth = 0; dpViewYear++; }
+        dpRender();
+      });
+      document.getElementById("dpQuickBtn").addEventListener("click", function () {
+        if (!datePickerTarget) return;
+        var iso = datePickerTarget.id === "dutyEndDate"
+          ? addDaysStr(document.getElementById("dutyDate").value || dateOffsetStr(0), 1)
+          : dateOffsetStr(0);
+        applyDatePicker(iso);
+      });
+      document.getElementById("dpOkBtn").addEventListener("click", dpApplyTyped);
+      document.getElementById("dpEndLaterBtn").addEventListener("click", function () {
+        closeDatePicker();
+        flowSelectEndLater();
+      });
+      document.getElementById("tpEndLaterBtn").addEventListener("click", function () {
+        closeTimePicker();
+        flowSelectEndLater();
+      });
+      document.getElementById("dpCancelBtn").addEventListener("click", closeDatePicker);
+      document.getElementById("datePickerClose").addEventListener("click", closeDatePicker);
+      document.getElementById("datePicker").addEventListener("click", function (ev) {
+        if (ev.target === this) closeDatePicker();
+      });
+
       function clearDutyForm() {
         /* Form temizlenince tekerlekteki mavi seçim de kalkar;
            görev İleri ile hazırlanırken seçim yeniden yazılır */
@@ -24218,6 +24599,7 @@
         fixedPayEl.classList.remove("invalid");
         document.getElementById("dutyStart").value = "";
         document.getElementById("dutyEnd").value = "";
+        endDateTouched = false;
         voiceEndExplicit = false;
         voiceEndLaterSpoken = false;
         voiceEndDateExplicit = false;
@@ -24256,7 +24638,6 @@
         msg.className = "msg"; msg.textContent = "";
         refreshHoursField();
         wizardGoStep(1);
-        manualFlowStart("title");
       });
       /* ---------- Açılır kapanır bölümler ---------- */
       /* Başa Dön düğmesi yalnızca şu başlıklarda olur:
@@ -24914,6 +25295,7 @@
         hideUndo();
         document.getElementById("templateSheetTitle").textContent = "Görevi Düzenle";
         loadDutyIntoForm(d, d.date);
+        endDateTouched = !!d.endDate;
         document.getElementById("cancelEditBtn").style.display = "none";
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
@@ -24930,7 +25312,7 @@
           sheet.hidden = false;
           document.body.classList.add("sheet-open");
         }
-        wizardGoStep(2);
+        manualFlowSetStage("startDate", { focus: false });
         var wrap = document.getElementById("newDutyWrap");
         if (wrap) wrap.hidden = false;
         dutyWheelSig = "";
@@ -24955,6 +25337,7 @@
          aynı gün farkıyla o güne taşınır. */
       function openSheetForDate(dateKey) {
         if (editingId !== null) cancelEdit();
+        endDateTouched = false;
         var dateEl = document.getElementById("dutyDate");
         var endDateEl = document.getElementById("dutyEndDate");
         if (dateEl.value && endDateEl.value) {
@@ -24968,7 +25351,6 @@
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
         openTemplateSheet();
-        manualFlowStart("title");
       }
 
       function submitDuty() {
@@ -24991,8 +25373,9 @@
           }
           var el = document.getElementById(id);
           el.classList.add("invalid");
-          if (id === "dutyStart" || id === "dutyEnd") { openTimePicker(el); return; }
-          el.focus();
+          var stg = flowStageForField(id);
+          if (stg) manualFlowSetStage(stg, { openPicker: true });
+          else el.focus();
         }
         if (!title) { missing("dutyTitle", "Görevin adını yeşil kutuya yaz ya da uyan görev satırına dokun."); return false; }
         if (!date) { missing("dutyDate", "Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir."); return false; }
@@ -25002,11 +25385,11 @@
         }
         /* Gündüz/Gece seçilmemişse başlangıç saatinden önerilir */
         if (isMatch && !formMatchPeriod) formMatchPeriod = suggestMatchPeriod(start);
-        if (end && !start) {
+        if (dutyKind(title) !== "fixed" && end && !start) {
           missing("dutyStart", "Bitiş saatini yazdın; başlangıç saatini de yaz.");
           return false;
         }
-        if (!start && formPreservedHours === null) {
+        if (dutyKind(title) !== "fixed" && !start && formPreservedHours === null) {
           missing("dutyStart", "Başlangıç saatini yaz. Bitişi sonra yazacaksan Bitiş sonra girilecek düğmesini seç.");
           return false;
         }
@@ -25386,8 +25769,8 @@
         autoEndSig = snap.autoEndSig;
         autoEndHours = snap.autoEndHours;
         wizardEndLater = snap.wizardEndLater;
-        manualFlowActive = !!snap.manualFlowActive;
-        manualFlowStage = snap.manualFlowStage || "title";
+        manualFlowActive = false;
+        manualFlowStage = "title";
         wizardConfirmedSig = snap.wizardConfirmedSig;
         wizardNewDutyOpen = snap.wizardNewDutyOpen;
         dutyWheelSelectedTitle = snap.dutyWheelSelectedTitle;
@@ -25415,7 +25798,6 @@
         });
         refreshHoursField();
         wizardGoStep(snap.step || 1);
-        manualFlowMarkStage();
         var wrap = document.getElementById("newDutyWrap");
         if (wrap) wrap.hidden = false;
         dutyWheelSig = "";
@@ -25814,10 +26196,10 @@
             autoEndHours = readyHours;
           }
         }
-        /* Görev seçilir seçilmez tarih ve saat adımı (2. adım)
-           açılır; hazır tarih/saatler dolu gelir. Kullanıcı
-           saati ayarlayıp İleri ile özete geçer ya da Kaydet
-           ile kaydeder. Seçince kendiliğinden özet açılmaz */
+        /* Görev kartı kullanıcı seçimidir: hazır saatler
+           kartta göründüğü gibi dolar. Dolu alanlar akışta
+           dolu sayılır; akış ilk eksik adıma gider, eksik
+           yoksa özet açılır */
         if (seqWasActive) {
           voiceSeqActive = true;
           var seqV = wizardFormValues();
@@ -25828,9 +26210,7 @@
           voiceSeq.endDate = !!seqV.endDate;
           voiceSeq.dayMode = !!seqV.endDate;
         }
-        wizardGoStep(2);
-        if (seqWasActive) manualFlowStop();
-        else if (!manualFlowSuppress) manualFlowStart("startDate");
+        flowGoFirstMissing(!seqWasActive);
       }
       /* Görev tekerleği: üstte yeşil yazı kutusu, altında
          tekerlek. Kutuya yazıldıkça tekerlekteki kartlar
@@ -26367,8 +26747,7 @@
         /* Adım 2 başlığı ve bitiş günü çubuğu */
         var step2Title = document.getElementById("wizardStep2Title");
         if (step2Title) {
-          step2Title.textContent = manualFlowActive
-            ? manualFlowStageLabel() : "2. Tarih ve saatler";
+          step2Title.textContent = manualFlowStageLabel();
         }
         var barTitle = document.getElementById("endDateBarTitle");
         if (barTitle) {
@@ -26380,27 +26759,9 @@
               (c.offset === 1 ? " (ertesi gün)" : c.offset > 1 ? " (+" + c.offset + " gün)" : " (aynı gün)")
             : "Bitiş tarihi saatlerden kendiliğinden çıkar";
         }
-        var sameBtn = document.getElementById("endSameDayBtn");
-        var nextBtn = document.getElementById("endNextDayBtn");
-        var plusBtn = document.getElementById("endPlusDayBtn");
-        var dayModeUnknown = false;
-        if (sameBtn) {
-          sameBtn.classList.toggle("active", !dayModeUnknown && c.offset === 0);
-          sameBtn.setAttribute("aria-pressed",
-            !dayModeUnknown && c.offset === 0 ? "true" : "false");
-        }
-        if (nextBtn) {
-          nextBtn.classList.toggle("active", !dayModeUnknown && c.offset === 1);
-          nextBtn.setAttribute("aria-pressed",
-            !dayModeUnknown && c.offset === 1 ? "true" : "false");
-        }
-        if (plusBtn) {
-          plusBtn.classList.toggle("active", c.offset > 1);
-          plusBtn.textContent = c.offset > 1 ? "+1 gün (şimdi +" + c.offset + " gün)" : "+1 gün";
-        }
         var laterBtn = document.getElementById("endLaterBtn");
         if (laterBtn) {
-          laterBtn.hidden = c.isMatch || !!v.end;
+          laterBtn.hidden = c.isMatch || c.kind !== "normal" || !!v.end;
           var later = wizardEndLater && !v.end;
           laterBtn.classList.toggle("active", later);
           laterBtn.setAttribute("aria-pressed", later ? "true" : "false");
@@ -26524,7 +26885,6 @@
         }
         var saveBtn = document.getElementById("saveDutyBtn");
         if (saveBtn) { saveBtn.hidden = false; }
-        manualFlowMarkStage();
         noteDutyFormChanged();
       }
       function wizardGoStep(n) {
@@ -26541,13 +26901,18 @@
             if (edEl && !edEl.value) edEl.value = dEl.value;
           }
         }
-        /* Adım değişince saat seçici açık kalmaz; eksik saat
-           uyarısı gerekirse seçiciyi yeniden açar */
+        /* Adım değişince saat ve tarih seçicileri açık kalmaz;
+           eksik alan uyarısı gerekirse seçici yeniden açılır */
         var pickerEl = document.getElementById("timePicker");
         if (pickerEl && !pickerEl.hidden) {
           tpCancelAuto();
           pickerEl.hidden = true;
           timePickerTarget = null;
+        }
+        var datePickerEl = document.getElementById("datePicker");
+        if (datePickerEl && !datePickerEl.hidden) {
+          datePickerEl.hidden = true;
+          datePickerTarget = null;
         }
         /* Dinleme özet adımında da sürer: kullanıcı "kaydet",
            "evet", "hayır", "geri", "temizle" diyerek düğmelere
@@ -26570,6 +26935,11 @@
         if (panel) panel.scrollTop = 0;
         var pane = document.getElementById("wizardStep" + wizardStep);
         if (pane) pane.scrollTop = 0;
+        if (wizardStep === 3) {
+          manualFlowActive = true;
+          manualFlowStage = "summary";
+          manualFlowMarkStage();
+        }
       }
       function wizardShowMsg(text) {
         var msg = document.getElementById("addMsg");
@@ -26599,7 +26969,8 @@
         }
         if (!v.title) add("title");
         if (!v.date) add("startDate");
-        if (!v.start && formPreservedHours === null) add("startTime");
+        if (!v.start && formPreservedHours === null &&
+            dutyKind(v.title) !== "fixed") add("startTime");
         var endLater = !!(wizardEndLater || voiceEndLaterSpoken);
         if (v.title && !isMatchDuty(v.title) &&
             dutyKind(v.title) === "normal" && !endLater && !v.end) {
@@ -26620,14 +26991,17 @@
         var keys = missing.map(function (f) { return f.key; });
         voiceSeqAnnounceMissing("", keys, true);
         if (!voiceSeqActive && keys.length) {
-          var stageMap = { title: "title", startDate: "startDate",
-            startTime: "startTime", endDate: "endDate",
-            endTime: "endTime", fixedPay: "fixedPay" };
-          var st = stageMap[keys[0]];
-          if (st) {
-            manualFlowActivateStage(st,
-              st === "endTime" ? { openPicker: false } : undefined);
-          }
+          var idMap = { title: "dutyTitle", startDate: "dutyDate",
+            startTime: "dutyStart", endDate: "dutyEndDate",
+            endTime: "dutyEnd", fixedPay: "dutyFixedPay" };
+          var fid = idMap[keys[0]];
+          wizardGoStep(keys[0] === "title" ? 1 : 2);
+          var fel = fid ? document.getElementById(fid) : null;
+          if (fel) fel.classList.add("invalid");
+          /* Kaydet eksik alanda akışı o alana getirir ve
+             seçicisini açar */
+          manualFlowSetStage(flowStageForField(fid) || "startDate",
+            { openPicker: true });
         }
       }
       function wizardSaveGate() {
@@ -26655,22 +27029,22 @@
             wizardShowMsg("Başlangıç tarihini seç. Geçmiş ve ileri tarih de seçilebilir.");
             return false;
           }
-          if (c.isMatch && !v.start) {
+          if (c.kind !== "fixed" && c.isMatch && !v.start) {
             wizardGoStep(2);
             wizardShowMsg("Maçın başlangıç saatini yaz. Görev, maçtan yarım saat önce başlayıp maç bitişinden yarım saat sonra bitecek şekilde kendiliğinden yazılır.");
-            openTimePicker(document.getElementById("dutyStart"));
+            document.getElementById("dutyStart").focus({ preventScroll: true });
             return false;
           }
-          if (v.end && !v.start) {
+          if (c.kind !== "fixed" && v.end && !v.start) {
             wizardGoStep(2);
             wizardShowMsg("Bitiş saatini yazdın; başlangıç saatini de yaz.");
-            openTimePicker(document.getElementById("dutyStart"));
+            document.getElementById("dutyStart").focus({ preventScroll: true });
             return false;
           }
-          if (!v.start && formPreservedHours === null) {
+          if (c.kind !== "fixed" && !v.start && formPreservedHours === null) {
             wizardGoStep(2);
             wizardShowMsg("Başlangıç saatini yaz. Bitişi sonra yazacaksan Bitiş sonra girilecek düğmesini seç.");
-            openTimePicker(document.getElementById("dutyStart"));
+            document.getElementById("dutyStart").focus({ preventScroll: true });
             return false;
           }
           if (v.endDate && v.endDate < v.date) {
@@ -26703,8 +27077,7 @@
         if (editingId !== null) {
           applyDutyProfile(profile.title,
             profile.monthScoped ? profile : null);
-          wizardGoStep(2);
-          if (!manualFlowSuppress) manualFlowStart("startDate");
+          flowGoFirstMissing(false);
           return true;
         }
         /* Maçta dokunmadan sonra seçilen Gündüz/Gece,
@@ -26713,7 +27086,6 @@
         return true;
       }
       function wizardPrimaryAction() {
-        if (manualFlowActive && wizardStep === 2 && manualFlowAdvance()) return;
         if (wizardStep === 1 && dutyWheelConsumeSelection()) return;
         if (wizardStep === 1 && editingId === null) {
           /* Yazılan ad tam uyan ya da tek uyan görevse İleri o
@@ -26738,10 +27110,12 @@
           }
         }
         if (wizardStep < 3) {
-          var wasStep = wizardStep;
-          if (!wizardValidate(wizardStep)) return;
-          wizardGoStep(wizardStep + 1);
-          if (wasStep === 1) manualFlowStart("startDate");
+          if (wizardStep === 1) {
+            if (!wizardValidate(1)) return;
+            manualFlowSetStage("startDate", { openPicker: true });
+            return;
+          }
+          manualFlowAdvance();
           return;
         }
         wizardSaveAction();
@@ -26806,197 +27180,94 @@
         document.querySelectorAll(".wizard-step-dot").forEach(function (dot) {
           dot.addEventListener("click", function () {
             var n = +dot.getAttribute("data-wstep");
+            if (n === wizardStep) return;
             if (n < wizardStep) {
-              wizardGoStep(n);
-              if (manualFlowActive) {
-                manualFlowSetStage(n === 1 ? "title" : "startDate");
-              }
+              var guardB = 0;
+              while (wizardStep > n && guardB++ < 8 && manualFlowBack()) {}
+              if (wizardStep > n) wizardGoStep(n);
               return;
             }
             /* Mavi seçili görev varken ileri adım düğmesi de
                İleri gibi seçili görevle devam eder */
-            if (n > wizardStep && wizardStep === 1 &&
-                dutyWheelConsumeSelection()) return;
-            if (n > wizardStep && manualFlowActive) {
-              manualFlowAdvance();
-              return;
+            if (wizardStep === 1 && dutyWheelConsumeSelection()) return;
+            var guardF = 0;
+            while (wizardStep < n && guardF++ < 8) {
+              if (wizardStep === 1) {
+                if (!wizardValidate(1)) break;
+                manualFlowSetStage("startDate", { openPicker: true });
+              } else if (!manualFlowAdvance()) break;
             }
-            if (n > wizardStep && wizardStep === 1) {
-              if (wizardValidate(1)) {
-                wizardGoStep(2);
-                manualFlowStart("startDate");
-              }
-              return;
-            }
-            if (n > wizardStep && wizardValidate(wizardStep)) wizardGoStep(n);
           });
         });
         var backBtn = document.getElementById("wizardBackBtn");
         if (backBtn) backBtn.addEventListener("click", function () {
-          if (manualFlowBack()) return;
-          wizardGoStep(wizardStep - 1);
+          if (!manualFlowBack()) wizardGoStep(wizardStep - 1);
         });
         /* Özetteki Düzenle: görev eklenmeden önce tarih ve saat
            adımı (2. adım) açılır; İleri ile özete dönülür,
            Kaydet görevi ekler */
         var summaryEditBtn = document.getElementById("summaryEditBtn");
         if (summaryEditBtn) summaryEditBtn.addEventListener("click", function () {
-          wizardGoStep(2);
-          manualFlowStart("startDate");
+          manualFlowSetStage("startDate", { focus: true });
         });
         /* "+ Yeni görev yaz" kutunun kendisidir: dokununca
            klavye açılır, yazıldıkça uyan görevler kutunun
            içinde satır satır süzülür */
         function setQuickDate(offset) {
-          /* Bitiş tarihi adımında Yarın: bitiş tarihi
-             başlangıcın bir gün sonrasına ayarlanır ve akış
-             bitiş saatine ilerler. Başlangıç adımında
-             Bugün/Yarın başlangıç tarihini seçer (Bugün
-             kendiliğinden bugündür) ve akış başlangıç
-             saatine ilerler. */
-          if (manualFlowActive && manualFlowStage === "endDate" && offset === 1) {
-            var startVal = document.getElementById("dutyDate").value || dateOffsetStr(0);
-            var endDateEl = document.getElementById("dutyEndDate");
+          /* Bugün: başlangıç tarihi bugündür. Yarın: bitiş
+             tarihi başlangıcın bir gün sonrası olur. Tarih
+             seçimi kendiliğinden saat adımına ilerlemez. */
+          var dateEl = document.getElementById("dutyDate");
+          var endDateEl = document.getElementById("dutyEndDate");
+          if (offset === 1) {
+            var startVal = dateEl.value || dateOffsetStr(0);
+            if (!dateEl.value) dateEl.value = startVal;
             endDateEl.value = addDaysStr(startVal, 1);
             endDateEl.classList.remove("invalid");
             voiceEndDateExplicit = true;
-            if (voiceSeqActive) { voiceSeq.dayMode = true; voiceSeq.endDate = true; }
-            endDateEl.dispatchEvent(new Event("input", { bubbles: true }));
-            refreshHoursField();
-            manualFlowSetStage("endTime");
-            return;
+            if (voiceSeqActive) {
+              voiceSeq.dayMode = true; voiceSeq.endDate = true;
+              voiceSeq.startDate = true;
+            }
+          } else {
+            dateEl.value = dateOffsetStr(0);
+            dateEl.classList.remove("invalid");
+            if (voiceSeqActive) voiceSeq.startDate = true;
+            if (!endDateEl.value || endDateEl.value < dateEl.value) {
+              endDateEl.value = dateEl.value;
+            }
           }
-          if (voiceSeqActive) voiceSeq.startDate = true;
-          var dateEl = document.getElementById("dutyDate");
-          dateEl.value = dateOffsetStr(offset);
+          if (offset === 1) endDateTouched = true;
           dateEl.dispatchEvent(new Event("input", { bubbles: true }));
-          dateEl.dispatchEvent(new Event("change", { bubbles: true }));
-          if (!voiceSeqActive) manualFlowActivateStage("startTime");
+          endDateEl.dispatchEvent(new Event("input", { bubbles: true }));
+          refreshHoursField();
+          if (!voiceSeqActive) {
+            manualFlowStage = offset === 1 ? "endDate" : "startDate";
+            manualFlowActive = true;
+            manualFlowAdvance();
+          }
         }
         var todayBtn = document.getElementById("quickTodayBtn");
         var tomorrowBtn = document.getElementById("quickTomorrowBtn");
         if (todayBtn) todayBtn.addEventListener("click", function () { setQuickDate(0); });
         if (tomorrowBtn) tomorrowBtn.addEventListener("click", function () { setQuickDate(1); });
-        function setEndOffset(offset) {
-          var v = wizardFormValues();
-          if (!v.date) return;
-          voiceEndDateExplicit = true;
-          if (voiceSeqActive) {
-            voiceSeq.dayMode = true; voiceSeq.endDate = true;
-          }
-          var endDateEl = document.getElementById("dutyEndDate");
-          endDateEl.value = addDaysStr(v.date, offset);
-          endDateEl.classList.remove("invalid");
-          refreshHoursField();
-        }
-        /* Aynı gün / Ertesi gün / +1 gün düğmeleri kaldırıldı
-           (Caner, 2026-12-19): bitiş tarihi sıralı akışta
-           tarih adımından seçilir; bitiş saati başlangıçtan
-           küçükse görev ertesi gün biter kuralı kendiliğinden
-           uygulanır. Yarın düğmesi korunur. */
+        /* "Aynı gün / Ertesi gün / +1 gün" düğmeleri yoktur
+           (Caner, 2026-12-19): bitiş tarihi tarih alanından
+           seçilir; bitiş saati başlangıçtan küçükse ertesi
+           gün bitişi kendiliğinden uygulanır. */
         var laterBtn = document.getElementById("endLaterBtn");
         if (laterBtn) laterBtn.addEventListener("click", function () {
           if (wizardEndLater && !document.getElementById("dutyEnd").value) {
+            /* İşaret kalkar; akış bitiş saatine döner */
             wizardEndLater = false;
             voiceEndLaterSpoken = false;
             refreshHoursField();
-            openTimePicker(document.getElementById("dutyEnd"));
+            manualFlowSetStage("endTime", { focus: true });
           } else {
-            wizardEndLater = true;
-            voiceEndLaterSpoken = true;
-            voiceEndExplicit = false;
-            document.getElementById("dutyEnd").value = "";
-            var v = wizardFormValues();
-            if (v.date) document.getElementById("dutyEndDate").value = v.date;
-            refreshHoursField();
-            if (manualFlowActive && !voiceSeqActive) {
-              manualFlowSetStage(
-                dutyKind(v.title) === "fixed" ? "fixedPay" : "summary");
-            }
+            /* Seçilirse özet açılır; görev bitişsiz kaydedilir */
+            flowSelectEndLater();
           }
         });
-        /* Sıralı akış alan geçişleri: tarih seçilince saat
-           adımına, klavye İleri/Tab aynı sırayla ilerler.
-           Alanlara elle dokunmak da akışı o alana getirir. */
-        var startDateElF = document.getElementById("dutyDate");
-        var endDateElF = document.getElementById("dutyEndDate");
-        if (startDateElF) {
-          startDateElF.addEventListener("focus", function () {
-            if (!voiceSeqActive) {
-              manualFlowActivateStage("startDate", { openPicker: false, focus: false });
-            }
-          });
-          startDateElF.addEventListener("change", function () {
-            if (manualFlowActive && manualFlowStage === "startDate" && this.value) {
-              manualFlowSetStage("startTime");
-            }
-          });
-          startDateElF.addEventListener("keydown", function (ev) {
-            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
-              ev.preventDefault();
-              manualFlowAdvance();
-            }
-          });
-        }
-        if (endDateElF) {
-          endDateElF.addEventListener("focus", function () {
-            if (!voiceSeqActive && !this.disabled) {
-              manualFlowActivateStage("endDate", { openPicker: false, focus: false });
-            }
-          });
-          endDateElF.addEventListener("change", function () {
-            if (manualFlowActive && manualFlowStage === "endDate" && this.value) {
-              manualFlowSetStage("endTime");
-            }
-          });
-          endDateElF.addEventListener("keydown", function (ev) {
-            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
-              ev.preventDefault();
-              manualFlowAdvance();
-            }
-          });
-        }
-        ["dutyStart", "dutyEnd"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (!el) return;
-          el.addEventListener("focus", function () {
-            if (manualFlowSuppressFocusOpen || tpApplying || voiceSeqActive) return;
-            var picker = document.getElementById("timePicker");
-            if (picker && !picker.hidden) return;
-            if (id === "dutyEnd" &&
-                isMatchDuty(document.getElementById("dutyTitle").value)) return;
-            manualFlowActivateStage(id === "dutyStart" ? "startTime" : "endTime");
-          });
-        });
-        var titleElF = document.getElementById("dutyTitle");
-        if (titleElF) {
-          titleElF.addEventListener("focus", function () {
-            if (!voiceSeqActive) {
-              manualFlowActivateStage("title", { focus: false });
-            }
-          });
-          titleElF.addEventListener("keydown", function (ev) {
-            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive &&
-                wizardStep === 1 && !ev.defaultPrevented) {
-              ev.preventDefault();
-              wizardPrimaryAction();
-            }
-          });
-        }
-        var fixedElF = document.getElementById("dutyFixedPay");
-        if (fixedElF) {
-          fixedElF.addEventListener("focus", function () {
-            if (!voiceSeqActive) {
-              manualFlowActivateStage("fixedPay", { focus: false });
-            }
-          });
-          fixedElF.addEventListener("keydown", function (ev) {
-            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
-              ev.preventDefault();
-              manualFlowAdvance();
-            }
-          });
-        }
         var confirmBtn = document.getElementById("wizardWarnConfirmBtn");
         if (confirmBtn) confirmBtn.addEventListener("click", function () {
           if (!wizardSaveGate()) return;
@@ -29954,6 +30225,12 @@
         if (!missing.length) missing = ["title"];
         voiceExpect = missing[0];
         wizardGoStep(missing[0] === "title" ? 1 : 2);
+        /* Eksik alan akışın sıradaki adımı olur; ses
+           akışında seçici kendiliğinden açılmaz */
+        var vStageMap = { title: "title", startDate: "startDate",
+          startTime: "startTime", endDate: "endDate",
+          endTime: "endTime", fixedPay: "fixedPay" };
+        if (vStageMap[missing[0]]) flowTouchStage(vStageMap[missing[0]]);
         voiceHighlightMissing(missing);
         voiceStatus(voiceMissingText(missing) +
           (missing[0] === "title"
@@ -32086,6 +32363,15 @@
           if (!vv) return;
           document.documentElement.style.setProperty("--vv-height", vv.height + "px");
           document.documentElement.style.setProperty("--vv-top", vv.offsetTop + "px");
+          /* Saat seçicide klavye açıkken sütunlar gizlenir;
+             düğmeler opak ve tam görünür kalır, rakam
+             kutuları çalışır. Klavye kapanınca geri gelir */
+          var tpPanel = document.querySelector(".time-picker-panel");
+          if (tpPanel) {
+            tpPanel.classList.toggle("tp-keyboard",
+              vv.height < 560 ||
+              vv.height < (window.innerHeight || vv.height) * 0.75);
+          }
         }
         function isTextEntry(el) {
           if (!el || el.disabled || el.readOnly) return false;
