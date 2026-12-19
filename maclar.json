@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T13:20:01+03:00",
+ "guncelleme": "2026-12-19T13:52:52+03:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -389,9 +389,9 @@
      "ev": "Evleksiz Uni. Güvercinlik İYSK",
      "dep": "Alacan Group Türkmenköy ASK",
      "saha": "Güvercinlik Bay Therma Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 3,
+     "skorDep": 2,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/56/c9becb33-641a-4ebd-85a6-297c88646aad-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/4bb045b6-68ab-4d0f-8d8b-8775b6be4bc0-canonical.webp"
     },
@@ -413,9 +413,9 @@
      "ev": "Dörtyol SK",
      "dep": "Vadili TÇBSK",
      "saha": "Dörtyol Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b0/dff361cd-6a5b-4a2d-b3bb-dfd043389cb1-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp"
     },
