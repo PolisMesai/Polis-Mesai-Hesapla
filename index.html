@@ -5986,6 +5986,27 @@
         display: flex; align-items: center; gap: 4px;
       }
       .mp-fi-go svg { flex: 0 0 auto; }
+      /* Takip kartının alt satırı: solda Takibi Bırak,
+         sağda Maçın olduğu yere git; ikisi çakışmaz,
+         dar ekranda alt alta geçer (Caner, 2026-12-19) */
+      .mp-fi-actions {
+        margin-top: 8px; display: flex; align-items: center;
+        justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      }
+      .mp-fi-actions .mp-fi-go { margin-top: 0; }
+      .mp-unfollow-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px; padding: 10px 14px;
+        border-radius: 999px; border: 1.5px solid #b3261e;
+        background: var(--card); color: #b3261e;
+        font: inherit; font-weight: 800; font-size: .9rem; cursor: pointer;
+      }
+      .mp-unfollow-btn:active { background: #fdecea; }
+      .mp-unfollow-btn svg { flex: 0 0 auto; }
+      @media (prefers-color-scheme: dark) {
+        .mp-unfollow-btn { border-color: #ff9d97; color: #ff9d97; }
+        .mp-unfollow-btn:active { background: #3a2321; }
+      }
       .mp-pop-card {
         width: min(400px, calc(100% - 32px)); background: var(--card); border-radius: 18px;
         padding: 20px 18px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.4);
@@ -7316,9 +7337,11 @@
         </div>
         <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine basıp grubunu seçebilirsin; istersen metni <strong>Kopyala</strong> ile kopyalayıp grupta paylaşırsın. Resim veya dosya eklersen mesajla birlikte gönderilir. Ekler görevin saati geçene kadar bu telefonda saklanır; saati geçince silinir. Hatırlatma kapalıyken eklenen ekler yalnızca o gönderimde kalır. Maç görevinde resim eklersen takım isimleri resimden okunup mesaja eklenir.</p>
         <div class="share-attach-row">
+          <button class="share-attach-btn" id="dutyShareCameraBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></svg>Resim Çek</button>
           <button class="share-attach-btn" id="dutyShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
           <button class="share-attach-btn" id="dutyShareFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 12.5-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4L12.6 5a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a1.75 1.75 0 0 1-2.5-2.5l7.3-7.3"/></svg>Dosya Ekle</button>
         </div>
+        <input id="dutyShareCameraInput" type="file" accept="image/*" capture="environment" hidden aria-label="Kamerayla resim çek">
         <input id="dutyShareImageInput" type="file" accept="image/*" multiple hidden aria-label="Resim seç">
         <input id="dutyShareFileInput" type="file" multiple hidden aria-label="Dosya seç">
         <div class="share-attach-list" id="dutyShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
@@ -7365,12 +7388,32 @@
           <h2 id="mpShareTitle">Maçı Paylaş</h2>
           <button class="sheet-close" id="mpShareClose" type="button" aria-label="Kapat">×</button>
         </div>
-        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine bas, göndereceğin kişiyi seç; mesaj o kişiye hazır gider. İstersen metni <strong>Kopyala</strong> ile kopyalayıp gönderirsin. Bu paylaşım görev eklemez.</p>
+        <p class="hint">Mesaj hazır; yazının üzerine dokunup klavyeyle düzenleyebilirsin. <strong>WhatsApp'ta Paylaş</strong> düğmesine bas, göndereceğin kişiyi seç; mesaj o kişiye hazır gider. İstersen metni <strong>Kopyala</strong> ile kopyalayıp gönderirsin. Resim veya dosya eklersen mesajla birlikte gönderilir. Bu paylaşım görev eklemez.</p>
+        <div class="share-attach-row">
+          <button class="share-attach-btn" id="mpShareCameraBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></svg>Resim Çek</button>
+          <button class="share-attach-btn" id="mpShareImageBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m5 18 4.5-4.5 3 3L16 13l3 3"/></svg>Resim Ekle</button>
+          <button class="share-attach-btn" id="mpShareFileBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 12.5-8.2 8.2a5.2 5.2 0 0 1-7.4-7.4L12.6 5a3.5 3.5 0 0 1 4.9 4.9l-8.1 8.1a1.75 1.75 0 0 1-2.5-2.5l7.3-7.3"/></svg>Dosya Ekle</button>
+        </div>
+        <input id="mpShareCameraInput" type="file" accept="image/*" capture="environment" hidden aria-label="Kamerayla resim çek">
+        <input id="mpShareImageInput" type="file" accept="image/*" multiple hidden aria-label="Resim seç">
+        <input id="mpShareFileInput" type="file" multiple hidden aria-label="Dosya seç">
+        <div class="share-attach-list" id="mpShareAttachList" aria-label="Eklenen resim ve dosyalar"></div>
+        <p class="share-attach-total" id="mpShareAttachTotal" role="status" hidden></p>
+        <p class="share-official-note">Resmi belge göndermeyin. Bu uygulama resmi bir kurum uygulaması değildir.</p>
         <div class="share-text-wrap">
           <div class="share-bubble">
             <textarea id="mpShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
           </div>
         </div>
+        <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
+          <button class="share-q-btn" id="mpShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
+          <button class="share-q-btn" id="mpShareQYerime" type="button" data-question="Yerime gitmek isteyen var mı?" aria-pressed="false">Yerime gitmek isteyen var mı?</button>
+        </div>
+        <div class="share-swap-row">
+          <input id="mpShareSwap" type="text" placeholder="Değiştirmek istediğiniz görevler" aria-label="Değiştirmek istediğiniz görevler" autocomplete="off" maxlength="60">
+          <button class="btn secondary share-swap-add" id="mpShareSwapAddBtn" type="button">Ekle</button>
+        </div>
+        <div class="share-swap-tags" id="mpShareSwapTags" aria-label="Eklenen görevler"></div>
         <div class="share-name-row">
           <input id="mpShareName" type="text" placeholder="Adınızı soyadınızı yazın" aria-label="Adınız soyadınız" autocomplete="name" maxlength="60">
           <button class="btn secondary share-name-add" id="mpShareNameAddBtn" type="button">Yazıya ekle</button>
@@ -10560,6 +10603,82 @@
           time: pad(Math.floor(m / 60)) + ":" + pad(m % 60)
         };
       }
+      /* Maç görevinin pencere aralığı: kayıtlı başlangıç-bitiş
+         varsa o; yoksa (eski saatsiz kayıt) maç başlangıcı
+         bölümlerden ya da KTFF fikstüründen bulunup pencere
+         kurulur ve kayıt onarılır. Hiçbir kaynakta saat yoksa
+         null döner; "Saat: Maç" gibi yazı üretilmez */
+      function fixtureMatchStartOf(d) {
+        var teams = dutyTakimlar(d);
+        if (!teams || !d.date) return null;
+        var parts = String(teams).split(/\s+[-–—]\s+/);
+        if (parts.length < 2) return null;
+        var ta = parts[0], tb = parts.slice(1).join(" - ");
+        var all = [];
+        try { if (typeof mpFlatten === "function") all = mpFlatten(); } catch (e) { all = []; }
+        var hit = null;
+        all.forEach(function (m) {
+          if (hit || !m || m.tarih !== d.date || !m.saat) return;
+          if ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
+              (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev))) {
+            hit = { date: m.tarih, time: normTimeStr(m.saat) || m.saat };
+          }
+        });
+        return hit;
+      }
+      function matchDutyWindow(d) {
+        if (!d || !isMatchDuty(d.title)) return null;
+        var sN = normTimeStr(d.start), eN = normTimeStr(d.end);
+        if (sN && eN) {
+          return { date: d.date, start: sN, end: eN, endDate: dutyEndKey(d) };
+        }
+        var w = null;
+        var secs = [];
+        try { secs = shareTeamSelectedSections(d) || []; } catch (e) { secs = []; }
+        /* Paylaşım penceresi kapalıyken bölümler kalıcı
+           kayıttan okunur (liste/PDF/Excel de pencereyi bulur) */
+        if (!secs.length || !secs.some(function (x) { return x && (x.time || x.start); })) {
+          try {
+            var entry = shareTeamEntry(d.id);
+            if (entry && entry.sections && entry.sections.length) {
+              var selList = (entry.selectedList && entry.selectedList.length)
+                ? entry.selectedList
+                : (typeof entry.selected === "number" && entry.selected >= 0
+                  ? [entry.selected] : entry.sections.map(function (_, ix) { return ix; }));
+              secs = selList.map(function (ix) { return entry.sections[ix]; })
+                .filter(function (x) { return !!x; });
+            }
+          } catch (e) {}
+        }
+        for (var i = 0; i < secs.length && !w; i++) {
+          var t = normTimeStr(secs[i].time || secs[i].start || "");
+          if (t) w = matchWindow(secs[i].date || d.date, t);
+        }
+        if (!w) {
+          var fx = fixtureMatchStartOf(d);
+          if (fx && fx.time) w = matchWindow(fx.date, fx.time);
+        }
+        if (!w) {
+          var ms = matchStartOf(d);
+          if (ms && ms.time) w = matchWindow(ms.date, ms.time);
+        }
+        if (!w && sN) {
+          var ms2 = matchStartOf(d);
+          if (ms2 && ms2.time) w = matchWindow(ms2.date, ms2.time);
+        }
+        if (w && !sN) {
+          /* Saatsiz eski kayıt: pencere kayda yazılır, böylece
+             liste, paylaşım, PDF ve Excel aynı aralığı gösterir */
+          d.date = w.date;
+          d.start = w.start;
+          d.end = w.end;
+          d.endDate = w.endDate === w.date ? "" : w.endDate;
+          if (!d.matchPeriod) d.matchPeriod = suggestMatchPeriod(w.matchStart);
+          d.macV2 = true;
+          try { saveState(); } catch (e) {}
+        }
+        return w;
+      }
       function matchFeeOf(d) {
         var ms = matchStartOf(d);
         return matchHours(ms ? ms.date : d.date);
@@ -10791,7 +10910,20 @@
         return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()];
       }
       function dutyRangeText(d) {
-        if (!d || !d.start) return "";
+        if (!d) return "";
+        if (isMatchDuty(d.title)) {
+          var mw = matchDutyWindow(d);
+          if (mw) {
+            var ms = mw.start.replace(":", ".");
+            var me = mw.end.replace(":", ".");
+            if (mw.endDate && mw.endDate !== mw.date) {
+              return fmtDayMonth(mw.date) + " " + ms + " - " +
+                fmtDayMonth(mw.endDate) + " " + me;
+            }
+            return ms + " - " + me;
+          }
+        }
+        if (!d.start) return "";
         var s = d.start.replace(":", ".");
         if (!d.end) return s;
         var e = d.end.replace(":", ".");
@@ -11496,15 +11628,18 @@
           var ranges = secs.map(function (sec) {
             var msD = matchStartOf(d);
             var w = matchWindow(sec.date || (msD ? msD.date : d.date), sec.time);
-            return (w ? w.start.replace(":", ".") : sec.time.replace(":", ".")) +
-              " - " + (w ? w.end.replace(":", ".") : "");
-          });
-          return "Saat: " + ranges.join(" ve ");
+            if (!w) w = matchDutyWindow(d);
+            if (!w) return "";
+            return w.start.replace(":", ".") + " - " + w.end.replace(":", ".");
+          }).filter(function (x) { return !!x; });
+          return ranges.length ? "Saat: " + ranges.join(" ve ") : "";
         }
-        return "Saat: " + (d.start
-          ? d.start.replace(":", ".") +
-            (d.end ? " - " + d.end.replace(":", ".") : "")
-          : "Maç");
+        var mw = matchDutyWindow(d);
+        if (mw) {
+          return "Saat: " + mw.start.replace(":", ".") + " - " +
+            mw.end.replace(":", ".");
+        }
+        return "";
       }
       function shareMatchTarihLine(d) {
         var startKey = d.date, endKey = dutyEndKey(d);
@@ -11566,11 +11701,15 @@
             lines[tarihIdx] = shareMatchTarihLine(d);
           }
           var saatIdx = findInBlock(start, "Saat: ");
-          if (saatIdx === -1) {
-            lines.splice(tarihIdx + 1, 0, shareMatchSaatLine(d));
+          var saatDesired = shareMatchSaatLine(d);
+          if (!saatDesired) {
+            if (saatIdx !== -1) lines.splice(saatIdx, 1);
+            saatIdx = tarihIdx;
+          } else if (saatIdx === -1) {
+            lines.splice(tarihIdx + 1, 0, saatDesired);
             saatIdx = tarihIdx + 1;
           } else {
-            lines[saatIdx] = shareMatchSaatLine(d);
+            lines[saatIdx] = saatDesired;
           }
           var yer = shareMatchYerText(d);
           var yerIdx = findInBlock(start, "Yer: ");
@@ -13146,7 +13285,9 @@
           /* Maç mesajı: Tarih, Saat, Yer, Takımlar sırası;
              saha yoksa Yer, takımlar okunmamışsa Takımlar
              satırı çıkmaz */
-          var lines = [shareMatchTarihLine(d), shareMatchSaatLine(d)];
+          var lines = [shareMatchTarihLine(d)];
+          var saatLine = shareMatchSaatLine(d);
+          if (saatLine) lines.push(saatLine);
           if (shareMatchYerText(d)) lines.push("Yer: " + shareMatchYerText(d));
           shareMatchTakimLines(d).forEach(function (l) { lines.push(l); });
           return lines;
@@ -13522,10 +13663,21 @@
         /* Resim/Dosya ekleme: düğme telefonun seçim penceresini
            açar (resimde galeri/kamera), seçilenler mesajın
            üstünde önizleme olur; × o eki kaldırır */
+        var cameraBtn = document.getElementById("dutyShareCameraBtn");
+        var cameraInput = document.getElementById("dutyShareCameraInput");
         var imageBtn = document.getElementById("dutyShareImageBtn");
         var imageInput = document.getElementById("dutyShareImageInput");
         var fileBtn = document.getElementById("dutyShareFileBtn");
         var fileInput = document.getElementById("dutyShareFileInput");
+        /* Resim Çek: telefonda kamerayı açar; kamera açılamazsa
+           seçim penceresi galeriyi gösterir, oradan da seçilir */
+        if (cameraBtn && cameraInput) {
+          cameraBtn.addEventListener("click", function () { cameraInput.click(); });
+          cameraInput.addEventListener("change", function () {
+            addDutyShareAttachments(cameraInput.files);
+            cameraInput.value = "";
+          });
+        }
         if (imageBtn && imageInput) {
           imageBtn.addEventListener("click", function () { imageInput.click(); });
           imageInput.addEventListener("change", function () {
@@ -20655,12 +20807,15 @@
         var kind = isWeekend(duty.date) ? "Hafta sonu" : "Hafta içi";
         var holiday = holidayName(duty.date) ||
           (offset ? holidayName(dutyEndKey(duty)) : null);
-        var timeLabel = duty.start
-          ? duty.start.replace(":", ".") +
-            (duty.end ? " - " + duty.end.replace(":", ".") : "") +
+        var timeLabel = (isMatchDuty(duty.title) && dutyRangeText(duty))
+          ? dutyRangeText(duty) +
             (endOffsetLabel(offset) ? " (" + endOffsetLabel(offset) + ")" : "")
-          : (matchPeriodLabel(matchPeriodOf(duty)) ||
-             (isMatchDuty(duty.title) ? "Saat girilmedi" : ""));
+          : (duty.start
+            ? duty.start.replace(":", ".") +
+              (duty.end ? " - " + duty.end.replace(":", ".") : "") +
+              (endOffsetLabel(offset) ? " (" + endOffsetLabel(offset) + ")" : "")
+            : (matchPeriodLabel(matchPeriodOf(duty)) ||
+               (isMatchDuty(duty.title) ? "Saat girilmedi" : "")));
         body.innerHTML = "<div class='calinfo-item'><div class='calinfo-name'>" +
           esc(dutyDisplayTitle(duty.title, matchPeriodOf(duty))) + "</div>" +
           "<div class='hint'>" + esc(dutyLongRangeText(duty)) + " · " + kind +
@@ -21460,9 +21615,11 @@
              "Resmî Tatil" rozeti. Saati olmayan maçta saat yerine
              Gündüz Maçı / Gece Maçı yazar. */
           var dt = parseDateStr(d.date);
-          var timeLabel = d.start
-            ? d.start.replace(":", ".") + (d.end ? " - " + d.end.replace(":", ".") : "")
-            : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Saat girilmedi" : "—"));
+          var timeLabel = (isMatchDuty(d.title) && dutyRangeText(d))
+            ? dutyRangeText(d)
+            : (d.start
+              ? d.start.replace(":", ".") + (d.end ? " - " + d.end.replace(":", ".") : "")
+              : (matchPeriodLabel(matchPeriodOf(d)) || (isMatchDuty(d.title) ? "Saat girilmedi" : "—")));
           /* Çok günlü görevde iki günün adı da yazılır (örn.
              Paz - Pzt) ve her günün hafta içi/sonu bilgisi ayrı
              satırda görünür; resmî tatil rozeti günlerden biri
@@ -32329,7 +32486,7 @@
             var dayInfo = esc(dutyDayInfoDots(d));
             var portion = dutyMonthPortion(d, ymKeyOf(ym));
             var hoursCell = d.hours === null ? "Bitiş bekleniyor" : fmt(portion.raw) + " sa";
-            var timeCell = d.start
+            var timeCell = dutyRangeText(d)
               ? esc(dutyRangeText(d))
               : (matchPeriodOf(d) ? esc(matchPeriodLabel(matchPeriodOf(d))) : "—");
             var kind = dutyKind(d.title);
@@ -32731,7 +32888,7 @@
                 wrapReportText(mctx, dayInfo, colW[0] - 10),
                 wrapReportText(mctx, dutyDisplayTitle(d.title, matchPeriodOf(d)) +
                   (dutySaha(d) ? " · " + dutySaha(d) : ""), colW[1] - 10),
-                wrapReportText(mctx, d.start ? dutyRangeText(d) : "—", colW[2] - 10),
+                wrapReportText(mctx, dutyRangeText(d) || "—", colW[2] - 10),
                 wrapReportText(mctx, d.hours === null ? "Bitiş bekleniyor" : fmt(dutyMonthPortion(d, ymKeyOf(ym)).raw) + " sa", colW[3] - 10),
                 wrapReportText(mctx, kind !== "normal" ? "—" : multiplierLabel(d, ymKeyOf(ym)), colW[4] - 10),
                 wrapReportText(mctx, kind !== "normal" ? "Mesaiye dahil değil"
@@ -33345,8 +33502,8 @@
           var dayText = DAY_NAMES[new Date(d.date + "T12:00:00").getDay()] +
             (holidayName(d.date) ? " (resmî tatil)" : "");
           var titleText = d.title + (kind !== "normal" && kind !== "fixed" ? " (mesaiye dahil değil)" : "");
-          var rangeText = d.start
-            ? (d.end ? dutyRangeText(d)
+          var rangeText = dutyRangeText(d)
+            ? (d.end || isMatchDuty(d.title) ? dutyRangeText(d)
               : d.start.replace(":", ".") + " - (bitiş bekleniyor)")
             : "(bitiş bekleniyor)";
           var cells = "";
@@ -35056,7 +35213,220 @@
           "' aria-label='Maçı WhatsApp ile paylaş' title='Maçı WhatsApp ile paylaş'>" +
           MP_WA_SVG + "</button>";
       }
-      var mpShareState = { id: "", name: "" };
+      var mpShareState = { id: "", name: "", question: null, swaps: [], matches: [] };
+      var mpShareAttachments = [];
+      var mpShareSending = false;
+      var MP_SHARE_QUESTIONS = [
+        "Beni bu maça göreve yazabilir misin?",
+        "Beni bu maçlara göreve yazabilir misin?",
+        "Değiştirmek isteyen var mı?",
+        "Yerime gitmek isteyen var mı?"
+      ];
+      function mpShareDefaultQuestion() {
+        return mpShareState.matches.length > 1
+          ? MP_SHARE_QUESTIONS[1] : MP_SHARE_QUESTIONS[0];
+      }
+      function mpShareQuestionLineIndex(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          if (MP_SHARE_QUESTIONS.indexOf(lines[i].trim()) !== -1) return i;
+        }
+        for (var j = 0; j < lines.length; j++) {
+          if (lines[j].indexOf("isteyen var mı?") !== -1 ||
+              lines[j].indexOf("yazabilir misin?") !== -1) return j;
+        }
+        return -1;
+      }
+      function mpShareSwapLineIndex(lines) {
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].indexOf("Değiştirmek istediği görevler:") === 0 ||
+              lines[i].indexOf("Değiştirmek istediğim görevler:") === 0) return i;
+        }
+        return -1;
+      }
+      function mpPatchShareQuestionLine(lines) {
+        var q = mpShareState.question || mpShareDefaultQuestion();
+        var idx = mpShareQuestionLineIndex(lines);
+        if (idx !== -1) { lines[idx] = q; return lines; }
+        var swapIdx = mpShareSwapLineIndex(lines);
+        if (swapIdx !== -1) { lines.splice(swapIdx, 0, q); return lines; }
+        if (mpShareState.name) {
+          var nameIdx = lines.lastIndexOf(mpShareState.name);
+          if (nameIdx !== -1) { lines.splice(nameIdx, 0, q); return lines; }
+        }
+        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
+        lines.push(q);
+        return lines;
+      }
+      function mpPatchShareSwapLine(lines) {
+        var desired = (mpShareState.swaps.length &&
+            mpShareState.question !== "Yerime gitmek isteyen var mı?")
+          ? "Değiştirmek istediği görevler: " + mpShareState.swaps.join(", ")
+          : null;
+        var idx = mpShareSwapLineIndex(lines);
+        if (!desired) {
+          if (idx !== -1) lines.splice(idx, 1);
+          return lines;
+        }
+        if (idx !== -1) { lines[idx] = desired; return lines; }
+        var qIdx = mpShareQuestionLineIndex(lines);
+        if (qIdx !== -1) { lines.splice(qIdx + 1, 0, desired); return lines; }
+        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
+        lines.push(desired);
+        return lines;
+      }
+      /* Soru düğmeleri, değiştirilecek görevler ve ad ekleme
+         yalnızca kendi satırlarını günceller; elle düzenlenen
+         kısımlar korunur. changed verilmezse mesaj baştan
+         yazılır (pencere açılışı) */
+      function mpRefreshShareText(changed, prevName) {
+        var text = document.getElementById("mpShareText");
+        if (!text || !mpShareState.matches.length) return;
+        if (!changed) {
+          text.value = mpShareState.matches.length > 1
+            ? mpShareMessageMany(mpShareState.matches, mpShareState.name,
+                mpShareState.question, mpShareState.swaps)
+            : mpShareMessage(mpShareState.matches[0], mpShareState.name,
+                mpShareState.question, mpShareState.swaps);
+        } else {
+          var lines = text.value.split("\n");
+          if (changed === "question") {
+            lines = mpPatchShareSwapLine(mpPatchShareQuestionLine(lines));
+          } else if (changed === "swaps") {
+            lines = mpPatchShareSwapLine(lines);
+          } else if (changed === "name") {
+            var name = mpShareState.name;
+            if (name) {
+              if (prevName && prevName !== name) {
+                var prevIdx = lines.lastIndexOf(prevName);
+                if (prevIdx !== -1) lines[prevIdx] = name;
+                else if (lines.lastIndexOf(name) === -1) {
+                  while (lines.length && !(lines[lines.length - 1] || "").trim()) lines.pop();
+                  lines.push(name);
+                }
+              } else if (lines.lastIndexOf(name) === -1) {
+                while (lines.length && !(lines[lines.length - 1] || "").trim()) lines.pop();
+                lines.push(name);
+              }
+            }
+          }
+          text.value = lines.join("\n");
+        }
+        ["mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
+          var btn = document.getElementById(id);
+          if (!btn) return;
+          var on = mpShareState.question === btn.getAttribute("data-question");
+          btn.classList.toggle("selected", on);
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var tags = document.getElementById("mpShareSwapTags");
+        if (tags) {
+          tags.textContent = "";
+          mpShareState.swaps.forEach(function (swapName, idx) {
+            var tag = document.createElement("span");
+            tag.className = "share-swap-tag";
+            var label = document.createElement("span");
+            label.textContent = swapName;
+            var removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.textContent = "×";
+            removeBtn.setAttribute("aria-label", swapName + " görevini çıkar");
+            removeBtn.setAttribute("data-mp-swap-index", String(idx));
+            tag.appendChild(label);
+            tag.appendChild(removeBtn);
+            tags.appendChild(tag);
+          });
+        }
+        mpFitShareTextHeight();
+      }
+      /* Maçı Paylaş ekleri yalnızca o gönderimde kullanılır;
+         görev eklenmediği için saklanmaz, pencere kapanınca
+         önizlemeler geri bırakılır */
+      function mpShareFormatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+        return (bytes / (1024 * 1024)).toFixed(1).replace(".", ",") + " MB";
+      }
+      function mpShareAttachTotalBytes() {
+        return mpShareAttachments.reduce(function (sum, item) {
+          return sum + (item.file.size || 0);
+        }, 0);
+      }
+      function mpRenderShareAttachments() {
+        var list = document.getElementById("mpShareAttachList");
+        var total = document.getElementById("mpShareAttachTotal");
+        if (!list) return;
+        list.textContent = "";
+        mpShareAttachments.forEach(function (item, idx) {
+          var row = document.createElement("div");
+          row.className = "share-attach-item";
+          if (item.url) {
+            var img = document.createElement("img");
+            img.className = "share-attach-thumb";
+            img.src = item.url;
+            img.alt = item.file.name;
+            row.appendChild(img);
+          } else {
+            var icon = document.createElement("span");
+            icon.className = "share-attach-fileicon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.innerHTML = "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z'/><path d='M14 3v5h5'/></svg>";
+            row.appendChild(icon);
+          }
+          var meta = document.createElement("div");
+          meta.className = "share-attach-meta";
+          var name = document.createElement("div");
+          name.className = "share-attach-name";
+          name.textContent = item.file.name;
+          var size = document.createElement("div");
+          size.className = "share-attach-size";
+          size.textContent = mpShareFormatBytes(item.file.size || 0);
+          meta.appendChild(name);
+          meta.appendChild(size);
+          row.appendChild(meta);
+          var removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "share-attach-remove";
+          removeBtn.textContent = "×";
+          removeBtn.setAttribute("aria-label", item.file.name + " ekini kaldır");
+          removeBtn.setAttribute("data-mp-attach-index", String(idx));
+          row.appendChild(removeBtn);
+          list.appendChild(row);
+        });
+        if (total) {
+          if (!mpShareAttachments.length) {
+            total.hidden = true;
+            total.textContent = "";
+          } else {
+            var bytes = mpShareAttachTotalBytes();
+            total.hidden = false;
+            total.textContent = mpShareAttachments.length + " ek · " +
+              mpShareFormatBytes(bytes) +
+              (bytes > 25 * 1024 * 1024
+                ? " · 25 MB üstü ek WhatsApp'ta gönderilemeyebilir" : "");
+          }
+        }
+      }
+      function mpAddShareAttachments(fileList) {
+        var files = Array.prototype.slice.call(fileList || []);
+        if (!files.length) return;
+        files.forEach(function (file) {
+          var item = { file: file, url: "" };
+          if (file.type && file.type.indexOf("image/") === 0) {
+            try { item.url = URL.createObjectURL(file); } catch (e) { item.url = ""; }
+          }
+          mpShareAttachments.push(item);
+        });
+        mpRenderShareAttachments();
+      }
+      function mpClearShareAttachments() {
+        mpShareAttachments.forEach(function (item) {
+          if (item.url) {
+            try { URL.revokeObjectURL(item.url); } catch (e) {}
+          }
+        });
+        mpShareAttachments = [];
+        mpRenderShareAttachments();
+      }
       /* Paylaşım adı görev paylaşımıyla aynı saklı addır */
       function mpShareSavedName() {
         try { return localStorage.getItem("mesai-hesabi-paylasim-adi-v1") || ""; } catch (e) { return ""; }
@@ -35077,22 +35447,30 @@
         else if (scored) lines.push("Skor: " + m.skorEv + " - " + m.skorDep);
         return lines;
       }
-      function mpShareMessage(m, name) {
+      function mpShareMessage(m, name, question, swaps) {
         var lines = mpShareBlockLines(m);
         lines.push("");
-        lines.push("Beni bu maça göreve yazabilir misin?");
+        lines.push(question || "Beni bu maça göreve yazabilir misin?");
+        if (swaps && swaps.length &&
+            question !== "Yerime gitmek isteyen var mı?") {
+          lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
+        }
         if (name) lines.push(name);
         return lines.join("\n");
       }
       /* Birleşik mesaj: her maç bloğu alt alta, bloklar boş
          satırla ayrılır; her blok kendi sahasıyla olur; en
          altta tek soru ve ad (Caner, 2026-12-19). */
-      function mpShareMessageMany(matches, name) {
+      function mpShareMessageMany(matches, name, question, swaps) {
         var blocks = matches.map(function (m) {
           return mpShareBlockLines(m).join("\n");
         });
         var text = blocks.join("\n\n") + "\n\n" +
-          "Beni bu maçlara göreve yazabilir misin?";
+          (question || "Beni bu maçlara göreve yazabilir misin?");
+        if (swaps && swaps.length &&
+            question !== "Yerime gitmek isteyen var mı?") {
+          text += "\nDeğiştirmek istediği görevler: " + swaps.join(", ");
+        }
         if (name) text += "\n" + name;
         return text;
       }
@@ -35117,13 +35495,19 @@
         var text = document.getElementById("mpShareText");
         if (!overlay || !text) return;
         mpShareState.id = id;
+        mpShareState.matches = [m];
+        mpShareState.question = null;
+        mpShareState.swaps = [];
+        mpClearShareAttachments();
+        var swapInput0 = document.getElementById("mpShareSwap");
+        if (swapInput0) swapInput0.value = "";
         var titleEl = document.getElementById("mpShareTitle");
         if (titleEl) titleEl.textContent = "Maçı Paylaş";
         var saved = mpShareSavedName().trim().replace(/\s+/g, " ");
         mpShareState.name = "";
         var nameInput = document.getElementById("mpShareName");
         if (nameInput) nameInput.value = saved;
-        text.value = mpShareMessage(m, "");
+        mpRefreshShareText();
         var msg = document.getElementById("mpShareMsg");
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
@@ -35157,13 +35541,19 @@
         var text = document.getElementById("mpShareText");
         if (!overlay || !text) return;
         mpShareState.id = "";
+        mpShareState.matches = matches.slice();
+        mpShareState.question = null;
+        mpShareState.swaps = [];
+        mpClearShareAttachments();
+        var swapInput1 = document.getElementById("mpShareSwap");
+        if (swapInput1) swapInput1.value = "";
         var titleEl = document.getElementById("mpShareTitle");
         if (titleEl) titleEl.textContent = "Maçları Paylaş (" + matches.length + ")";
         var saved = mpShareSavedName().trim().replace(/\s+/g, " ");
         mpShareState.name = "";
         var nameInput = document.getElementById("mpShareName");
         if (nameInput) nameInput.value = saved;
-        text.value = mpShareMessageMany(matches, "");
+        mpRefreshShareText();
         overlay.hidden = false;
         if (window.__pmUpdateFloatingButtons) window.__pmUpdateFloatingButtons();
         setTimeout(mpFitShareTextHeight, 30);
@@ -35176,19 +35566,14 @@
           overlay.style.height = "";
           overlay.style.top = "";
         }
+        mpClearShareAttachments();
       }
       /* "Yazıya ekle": yalnızca en alttaki ad satırı değişir,
          elle düzenlenen kısımlar korunur */
       function mpSharePatchName(name) {
-        var text = document.getElementById("mpShareText");
-        if (!text) return;
-        var lines = text.value.split("\n");
         var prev = mpShareState.name;
-        if (prev && lines.length && lines[lines.length - 1] === prev) lines.pop();
-        if (name) lines.push(name);
         mpShareState.name = name;
-        text.value = lines.join("\n");
-        mpFitShareTextHeight();
+        mpRefreshShareText("name", prev);
       }
       (function wireMpShare() {
         var overlay = document.getElementById("mpShareOverlay");
@@ -35253,6 +35638,113 @@
             if (ev.key === "Enter") { ev.preventDefault(); addName(); }
           });
         }
+        /* Soru düğmeleri görev paylaşımıyla aynı davranır:
+           dokununca mesajın sorusu o olur, seçili düğmeye
+           tekrar dokununca varsayılan soruya dönülür */
+        ["mpShareQDegistir", "mpShareQYerime"].forEach(function (id) {
+          var qBtn = document.getElementById(id);
+          if (!qBtn) return;
+          qBtn.addEventListener("click", function () {
+            var q = qBtn.getAttribute("data-question");
+            mpShareState.question = mpShareState.question === q ? null : q;
+            mpRefreshShareText("question");
+          });
+        });
+        /* Değiştirmek istediği görevler: ad yazılıp "Ekle"ye
+           basılınca mesajda sorunun altına virgülle eklenir;
+           aynı ad iki kez yazılmaz, etiketteki × çıkarır */
+        var swapInput = document.getElementById("mpShareSwap");
+        var swapAddBtn = document.getElementById("mpShareSwapAddBtn");
+        var swapTags = document.getElementById("mpShareSwapTags");
+        function addMpShareSwap() {
+          var swapName = swapInput ? swapInput.value.trim().replace(/\s+/g, " ") : "";
+          if (!swapName) return;
+          var key = swapName.toLocaleLowerCase("tr-TR");
+          var already = mpShareState.swaps.some(function (existing) {
+            return existing.toLocaleLowerCase("tr-TR") === key;
+          });
+          if (swapInput) swapInput.value = "";
+          if (already) {
+            var dupMsg = document.getElementById("mpShareMsg");
+            if (dupMsg) {
+              dupMsg.className = "msg err";
+              dupMsg.textContent = "Bu görev zaten eklendi.";
+            }
+            if (swapInput) swapInput.focus();
+            return;
+          }
+          mpShareState.swaps.push(swapName);
+          var okMsg = document.getElementById("mpShareMsg");
+          if (okMsg) { okMsg.className = "msg"; okMsg.textContent = ""; }
+          mpRefreshShareText("swaps");
+          if (swapInput) swapInput.focus();
+        }
+        if (swapAddBtn) swapAddBtn.addEventListener("click", addMpShareSwap);
+        if (swapInput) {
+          swapInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); addMpShareSwap(); }
+          });
+        }
+        if (swapTags) {
+          swapTags.addEventListener("click", function (ev) {
+            var btn = ev.target.closest ? ev.target.closest("button[data-mp-swap-index]") : null;
+            if (!btn) return;
+            var idx = Number(btn.getAttribute("data-mp-swap-index"));
+            if (idx >= 0 && idx < mpShareState.swaps.length) {
+              mpShareState.swaps.splice(idx, 1);
+              var rmMsg = document.getElementById("mpShareMsg");
+              if (rmMsg) { rmMsg.className = "msg"; rmMsg.textContent = ""; }
+              mpRefreshShareText("swaps");
+            }
+          });
+        }
+        /* Resim Çek / Resim Ekle / Dosya Ekle: görev
+           paylaşımıyla aynı isimler ve aynı akış. Resim Çek
+           kamerayı açar; kamera açılamazsa seçim penceresi
+           galeriyi gösterir. Ekler yalnızca bu gönderimde
+           kullanılır, saklanmaz */
+        var cameraBtn = document.getElementById("mpShareCameraBtn");
+        var cameraInput = document.getElementById("mpShareCameraInput");
+        var imageBtn = document.getElementById("mpShareImageBtn");
+        var imageInput = document.getElementById("mpShareImageInput");
+        var fileBtn = document.getElementById("mpShareFileBtn");
+        var fileInput = document.getElementById("mpShareFileInput");
+        if (cameraBtn && cameraInput) {
+          cameraBtn.addEventListener("click", function () { cameraInput.click(); });
+          cameraInput.addEventListener("change", function () {
+            mpAddShareAttachments(cameraInput.files);
+            cameraInput.value = "";
+          });
+        }
+        if (imageBtn && imageInput) {
+          imageBtn.addEventListener("click", function () { imageInput.click(); });
+          imageInput.addEventListener("change", function () {
+            mpAddShareAttachments(imageInput.files);
+            imageInput.value = "";
+          });
+        }
+        if (fileBtn && fileInput) {
+          fileBtn.addEventListener("click", function () { fileInput.click(); });
+          fileInput.addEventListener("change", function () {
+            mpAddShareAttachments(fileInput.files);
+            fileInput.value = "";
+          });
+        }
+        var attachList = document.getElementById("mpShareAttachList");
+        if (attachList) {
+          attachList.addEventListener("click", function (ev) {
+            var btn = ev.target.closest ? ev.target.closest("button[data-mp-attach-index]") : null;
+            if (!btn) return;
+            var idx = Number(btn.getAttribute("data-mp-attach-index"));
+            if (idx >= 0 && idx < mpShareAttachments.length) {
+              var removed = mpShareAttachments.splice(idx, 1)[0];
+              if (removed.url) {
+                try { URL.revokeObjectURL(removed.url); } catch (e) {}
+              }
+              mpRenderShareAttachments();
+            }
+          });
+        }
         var selShare = document.getElementById("mpSelectShareBtn");
         if (selShare) selShare.addEventListener("click", mpOpenShareMany);
         var selClear = document.getElementById("mpSelectClearBtn");
@@ -35283,16 +35775,55 @@
         var waBtn = document.getElementById("mpShareWaBtn");
         if (waBtn) waBtn.addEventListener("click", function () {
           var t = text ? text.value : "";
+          var msg = document.getElementById("mpShareMsg");
           function openWa() {
             window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
           }
-          if (navigator.share) {
-            navigator.share({ text: t }).catch(function (err) {
-              if (!err || err.name !== "AbortError") openWa();
-            });
-          } else {
-            openWa();
+          if (!mpShareAttachments.length) {
+            if (navigator.share) {
+              navigator.share({ text: t }).catch(function (err) {
+                if (!err || err.name !== "AbortError") openWa();
+              });
+            } else {
+              openWa();
+            }
+            return;
           }
+          if (mpShareSending) return;
+          var data = {
+            text: t,
+            files: mpShareAttachments.map(function (item) { return item.file; })
+          };
+          var canShareFiles = false;
+          try {
+            canShareFiles = !!(navigator.share && navigator.canShare &&
+              navigator.canShare(data));
+          } catch (e) { canShareFiles = false; }
+          if (!canShareFiles) {
+            openWa();
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = "Bu telefonda dosya birlikte gönderilemiyor; mesaj gönderildi, dosyayı WhatsApp'ta ayrıca ekleyin.";
+            }
+            return;
+          }
+          mpShareSending = true;
+          navigator.share(data).then(function () {
+            mpShareSending = false;
+            mpClearShareAttachments();
+            if (msg) {
+              msg.className = "msg ok";
+              msg.textContent = "Gönderildi, ekler silindi.";
+            }
+          }, function (err) {
+            mpShareSending = false;
+            if (msg) {
+              msg.className = "msg err";
+              msg.textContent = err && err.name === "AbortError"
+                ? "Paylaşım iptal edildi; ekler duruyor, tekrar deneyebilirsin."
+                : "Paylaşım olmadı; ekler duruyor, tekrar deneyebilirsin.";
+            }
+          });
         });
         var copyBtn = document.getElementById("mpShareCopyBtn");
         if (copyBtn) copyBtn.addEventListener("click", function () {
@@ -35300,7 +35831,9 @@
           function ok() {
             if (msg) {
               msg.className = "msg ok";
-              msg.textContent = "Mesaj kopyalandı. WhatsApp'ta yapıştırıp gönderebilirsin.";
+              msg.textContent = mpShareAttachments.length
+                ? "Mesaj kopyalandı. Ekler kopyalanmaz; WhatsApp'ta ayrıca ekleyin."
+                : "Mesaj kopyalandı. WhatsApp'ta yapıştırıp gönderebilirsin.";
             }
           }
           function fail() {
@@ -35490,7 +36023,7 @@
         var box = document.getElementById("mpFollowList");
         var list = mpFollowedMatches();
         if (!list.length) {
-          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç bu haftanın listesinde yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
+          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
         } else {
           box.innerHTML = list.map(function (m) {
             var live = mpIsLive(m, Date.now());
@@ -35519,14 +36052,33 @@
               "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored ? m.skorEv + " - " + m.skorDep : (live ? "0 - 0" : "vs")) + " " + esc(m.dep) + "</div>" +
               (evs ? "<div class='mp-fi-events'>" + evs + "</div>" : "<div class='mp-fi-events'>Henüz gol veya kart yok.</div>") +
               "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
+              "<div class='mp-fi-actions'>" +
+              "<button type='button' class='mp-unfollow-btn' data-mp-unfollow='" + m.id +
+              "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>" + MP_STAR_SVG + "Takibi Bırak</button>" +
               "<div class='mp-fi-go'>Maçın olduğu yere git" +
-              "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div>" +
+              "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div></div>" +
               "</div>";
           }).join("");
         }
         document.getElementById("mpFollowSheet").hidden = false;
       }
       function mpCloseFollowSheet() { document.getElementById("mpFollowSheet").hidden = true; }
+      /* Takip kartındaki Takibi Bırak: maç takipten çıkar,
+         kart listeden kalkar, maç kartındaki düğme Takip
+         Et hâline döner, takip kalmazsa Maç Skor sekmesi
+         gizlenir ve panelde boş durum yazısı görünür
+         (Caner, 2026-12-19). */
+      function mpUnfollow(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m) return;
+        var key = mpFollowKeyOf(m);
+        if (!mpFollowSet[key]) return;
+        delete mpFollowSet[key];
+        mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
+        mpRenderList();
+        mpUpdateFab();
+        mpOpenFollowSheet();
+      }
       function mpWireFollow() {
         if (window.__mpFollowWired) { mpUpdateFab(); return; }
         window.__mpFollowWired = 1;
@@ -35556,6 +36108,10 @@
         };
         if (sheet) sheet.addEventListener("click", function (ev) {
           if (ev.target === sheet) { mpCloseFollowSheet(); return; }
+          /* Takibi Bırak maça götürmez; yalnızca takibi
+             kaldırır (Caner, 2026-12-19). */
+          var unfollowBtn = ev.target.closest("[data-mp-unfollow]");
+          if (unfollowBtn) { mpUnfollow(unfollowBtn.getAttribute("data-mp-unfollow")); return; }
           /* Hoparlör düğmesi maça götürmez; yalnızca skoru
              sesli okur. */
           if (ev.target.closest("[data-ai-voice]")) return;
@@ -35564,7 +36120,7 @@
         if (sheet) sheet.addEventListener("keydown", function (ev) {
           if (ev.key !== "Enter" && ev.key !== " ") return;
           var item = ev.target.closest ? ev.target.closest("[data-mp-open]") : null;
-          if (!item || ev.target.closest("[data-ai-voice]")) return;
+          if (!item || ev.target.closest("[data-ai-voice]") || ev.target.closest("[data-mp-unfollow]")) return;
           ev.preventDefault();
           goToMatch(item);
         });
