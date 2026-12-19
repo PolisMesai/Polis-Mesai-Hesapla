@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T11:07:53+03:00",
+ "guncelleme": "2026-12-19T11:44:47+03:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -609,9 +609,9 @@
      "ev": "Çello Dikmen Gücü SK",
      "dep": "Küçük Kaymaklı TSK",
      "saha": "Taşkent 15 Ağustos Şehitler Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
     },
