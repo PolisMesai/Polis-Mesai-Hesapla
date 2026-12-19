@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+# Aynı grupta tek çalışma sürer; yeni çalışma gelirse
+# sırada bekleyen eski çalışma GitHub tarafından iptal
+# edilir (üst üste binme ve eski veriyle kaydetme olmaz).
 concurrency:
   group: maclar-guncelle
   cancel-in-progress: false
