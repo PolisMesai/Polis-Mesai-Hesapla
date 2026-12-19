@@ -5469,10 +5469,15 @@
         margin-left: auto; flex: 0 0 auto; font-size: .76rem; font-weight: 800;
         background: #ffffff; color: #263238; border-radius: 999px; padding: 2px 8px;
       }
+      /* Kart zemini beyaz/açık kart rengidir; lig tonlu
+         zemin Caner isteğiyle kaldırıldı (2026-12-19).
+         Lig rozeti, sol çizgi ve tarih/saat renkleri kalır. */
       .mp-match {
-        border: 1px solid var(--line); border-left: 5px solid var(--mp-lg, var(--line));
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--mp-lg, var(--line));
         border-radius: 12px; padding: 10px 12px;
-        background: var(--card); cursor: pointer;
+        background: var(--card);
+        cursor: pointer;
       }
       .mp-match-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .mp-match-date { font-size: .82rem; font-weight: 700; color: var(--ink-soft); }
@@ -5579,6 +5584,30 @@
         background: var(--card); padding: 14px; margin-bottom: 12px;
       }
       .mp-detail-meta { font-size: .85rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 10px; }
+      /* Lig adı, ligin renginde zemin üzerinde beyaz kalın
+         yazıyla rozet gibi görünür; hafta/tarih/saat de lig
+         renginin tonuyla yazılır, sade gri olmaz (kart üst
+         satırı, canlı kartlar, takip paneli, lig çipleri;
+         Caner, 2026-12-19). Kontrastlar en az 4,5'tir
+         (beyaz yazı lig zemininde; tarih/saat açık kipte
+         tam lig rengi, karanlık kipte beyaza açılmış ton).
+         Anlatım cümlesinde lig adı rozetsiz, lig rengiyle
+         kalın yazılır. */
+      .mp-lig-name {
+        background: var(--mp-lg, #0a2a5e); color: #ffffff; font-weight: 800;
+        padding: 1px 8px; border-radius: 999px; display: inline-block;
+        line-height: 1.35; vertical-align: baseline;
+      }
+      .mp-lig-meta { color: var(--mp-lg, var(--ink-soft)); font-weight: 600; }
+      @media (prefers-color-scheme: dark) {
+        .mp-lig-meta { color: color-mix(in srgb, var(--mp-lg, #ffffff) 30%, #ffffff); }
+      }
+      .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #000000) 82%, #000000); font-weight: 800; }
+      @media (prefers-color-scheme: dark) {
+        .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #ffffff) 45%, #ffffff); }
+      }
+      .mp-chip-lig { background: var(--mp-lg); border-color: var(--mp-lg); color: #ffffff; font-weight: 700; }
+      .mp-chip-lig.on { outline: 3px solid #f2c94c; outline-offset: 1px; font-weight: 900; }
       .mp-detail-teams { display: flex; align-items: center; gap: 10px; }
       .mp-detail-team { flex: 1 1 0; min-width: 0; text-align: center; }
       .mp-detail-team img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px; }
@@ -5724,6 +5753,10 @@
         font-weight: 800; font-size: .9rem; cursor: pointer;
       }
       .mp-follow-btn.on { background: #fdf0d5; border-color: #c9930a; color: #7a5b00; }
+      @media (prefers-color-scheme: dark) {
+        .mp-follow-btn { border-color: #9fd3f5; color: #eaf6ff; }
+        .mp-follow-btn.on { background: #fdf0d5; border-color: #c9930a; color: #7a5b00; }
+      }
       .mp-follow-btn svg { flex: 0 0 auto; }
       .mp-detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
       /* Maçı Paylaş: kartta ve detayda WhatsApp düğmesi */
@@ -5921,15 +5954,24 @@
         background: var(--card); color: var(--ink); font-size: 1.05rem; cursor: pointer;
       }
       .mp-follow-item {
-        border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-        background: var(--card); cursor: pointer;
+        border: 1px solid var(--line);
+        border-left: 5px solid var(--mp-lg, var(--line));
+        border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        background: var(--card);
+        cursor: pointer;
       }
-      .mp-fi-top { font-size: .8rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 8px; flex-wrap: wrap; }
+      .mp-fi-top { font-size: .8rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
       .mp-fi-teams { font-weight: 800; margin: 4px 0; }
       .mp-fi-events { font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
       .mp-fi-voice { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--ink); }
       .mp-fi-voice p { margin: 0; }
       .mp-fi-top .ai-voice-btn { margin-left: auto; }
+      .mp-follow-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .mp-fi-go {
+        margin-top: 6px; font-size: .8rem; font-weight: 700; color: var(--primary-dark);
+        display: flex; align-items: center; gap: 4px;
+      }
+      .mp-fi-go svg { flex: 0 0 auto; }
       .mp-pop-card {
         width: min(400px, calc(100% - 32px)); background: var(--card); border-radius: 18px;
         padding: 20px 18px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.4);
@@ -33497,8 +33539,8 @@
         var html = "<button type='button' class='mp-chip" + (mpFilter.lig === "" ? " on" : "") +
           "' data-mp-lig=''>Tüm Ligler</button>";
         names.forEach(function (n) {
-          html += "<button type='button' class='mp-chip" + (mpFilter.lig === n ? " on" : "") +
-            "' data-mp-lig='" + esc(n) + "'>" + esc(n) + "</button>";
+          html += "<button type='button' class='mp-chip mp-chip-lig" + (mpFilter.lig === n ? " on" : "") +
+            "' style='--mp-lg:" + mpLeagueColor(n) + "' data-mp-lig='" + esc(n) + "'>" + esc(n) + "</button>";
         });
         wrap.innerHTML = html;
       }
@@ -33573,9 +33615,11 @@
           scoreHtml = "<div class='mp-ds-vs'>" + esc((m.saat || "").replace(":", ".")) + "</div>" +
             "<div class='mp-score-label'>Maç Saati</div>";
         }
-        var metaText = esc(m.lig) + (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
+        var metaText = "<span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" +
+          esc(m.lig) + "</span><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" +
+          (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
           " · " + esc(mpDateText(m.tarih)) +
-          (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "");
+          (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>";
         return "<article class='mp-match" + (mpOpenMatchId === m.id ? " open" : "") +
           (mpIsSelected(m) ? " selected" : "") + "' data-mp-match='" + m.id + "'>" +
           "<div class='mp-card-head'>" +
@@ -33821,7 +33865,10 @@
         } else {
           eventsHtml = "<div class='mp-events-empty'>Bu maç için olay bilgisi yok.</div>";
         }
-        var paras = mpNarrate(m).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+        var ligSpan = "<span class='mp-lig-text' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span>";
+        var paras = mpNarrate(m).map(function (p) {
+          return "<p>" + esc(p).split(esc(m.lig)).join(ligSpan) + "</p>";
+        }).join("");
         var speaker = (typeof aiVoiceBtnHtml === "function")
           ? aiVoiceBtnHtml("mac", "Maç anlatımını sesli oku") : "";
         box.innerHTML =
@@ -33872,16 +33919,68 @@
       function mpOpenDetailById(id, scrollToCard, inLive) {
         var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
         if (!m) return;
-        if (!inLive && !mpInlineBox(id, false)) {
+        if (scrollToCard) {
+          /* Maç Skor panelinden maça gidilirken maç görünür
+             yapılır: arama/filtre maçı dışlıyorsa filtre
+             temizlenir; canlı maçta canlı kartına, değilse
+             bölgesi ve günü açılarak maç kartına gidilir
+             (Caner, 2026-12-19). Kapalı bölge/günde kart
+             gizli kaldığı için bölge ve gün her seferinde
+             açık duruma getirilir. */
+          var live = mpIsLive(m, Date.now());
+          inLive = live;
+          var inList = mpFiltered(false).some(function (x) { return x.id === id; });
+          if (!inList) {
+            mpFilter.q = ""; mpFilter.lig = ""; mpFilter.hafta = ""; mpFilter.gun = "";
+            var searchEl = document.getElementById("mpSearch");
+            if (searchEl) searchEl.value = "";
+            mpRenderLeagueChips(); mpRenderWeekChips(); mpRenderCalendar();
+            mpRenderList();
+          }
+          if (!live) {
+            if (m.bolge) mpClosedRegions[m.bolge] = false;
+            mpEnsureDayShown(m);
+          }
+          mpRenderList();
+        } else if (!inLive && !mpInlineBox(id, false)) {
           if (m.bolge) mpClosedRegions[m.bolge] = false;
           mpEnsureDayShown(m);
           mpRenderList();
         }
         mpOpenDetail(m, inLive);
         if (scrollToCard) {
-          var card = mpCardEl(id, inLive);
-          if (card) card.scrollIntoView({ block: "start", behavior: "smooth" });
+          /* Veri yenilemesi listeyi hemen yeniden çizebilir;
+             kaydırma isteği kısa süre saklanır ve yeniden
+             çizimde de karta gidilir, konum geri yükleme
+             kaydırmayı ezmez. */
+          mpNavScrollId = id;
+          mpNavScrollInLive = !!inLive;
+          mpNavScrollUntil = Date.now() + 2000;
+          mpScrollToCardNow(id, inLive);
+          if (window.requestAnimationFrame) {
+            requestAnimationFrame(function () { mpScrollToCardNow(id, inLive); });
+          }
+          setTimeout(function () { mpScrollToCardNow(id, inLive); }, 350);
         }
+      }
+      var mpNavScrollId = "", mpNavScrollInLive = false, mpNavScrollUntil = 0;
+      function mpScrollToCardNow(id, inLive) {
+        var card = mpCardEl(id, inLive);
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        var y = (window.pageYOffset ||
+          document.documentElement.scrollTop || 0) + rect.top - 12;
+        window.scrollTo(0, Math.max(0, y));
+        if (typeof updateBackToTopBtn === "function") {
+          updateBackToTopBtn();
+        }
+      }
+      function mpRestoreOrNavScroll(snap) {
+        if (mpNavScrollId && Date.now() < mpNavScrollUntil) {
+          mpScrollToCardNow(mpNavScrollId, mpNavScrollInLive);
+          return;
+        }
+        mpScrollRestore(snap);
       }
       function mpRenderList() {
         var wrap = document.getElementById("mpList");
@@ -33903,7 +34002,7 @@
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
           "<p class='mp-count'>" + list.length + " maç listeleniyor" +
-          (mpFilter.lig ? " · " + esc(mpFilter.lig) : "") + "</p>" +
+          (mpFilter.lig ? " · <span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(mpFilter.lig) + "'>" + esc(mpFilter.lig) + "</span>" : "") + "</p>" +
           "<p class='mp-multi-hint'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M8.5 12.5l2.4 2.4L15.6 9.6'/></svg>Birden çok maç seçip tek mesajda gönderebilirsin.</p>";
         /* Canlı Maçlar: bölgelerin üstünde, o an canlı olan
            bütün maçlar skorlarıyla listelenir; canlı maç
@@ -33924,7 +34023,7 @@
           wrap.innerHTML = html;
           if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
           mpUpdateSelectBar();
-          mpScrollRestore(snap);
+          mpRestoreOrNavScroll(snap);
           return;
         }
         MP_REGIONS.forEach(function (region) {
@@ -33977,7 +34076,7 @@
         }
         if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
         mpUpdateSelectBar();
-        mpScrollRestore(snap);
+        mpRestoreOrNavScroll(snap);
       }
       function mpRenderAll() {
         mpUpdatedText();
@@ -34556,13 +34655,16 @@
               var el = Math.floor((Date.now() - kick) / 60000);
               if (el >= 0 && el <= 130) liveMin = " · yaklaşık " + Math.min(el, 90) + ". dakika";
             }
-            return "<div class='mp-follow-item' data-mp-open='" + m.id + "' role='button' tabindex='0'>" +
-              "<div class='mp-fi-top'><span>" + esc(m.lig) + "</span><span>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
+            return "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
+              esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
+              "<div class='mp-fi-top'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
               (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "") +
               (live ? "<span class='mp-live'>CANLI</span><span>" + esc(liveMin) + "</span>" : "") + "</div>" +
               "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored ? m.skorEv + " - " + m.skorDep : (live ? "0 - 0" : "vs")) + " " + esc(m.dep) + "</div>" +
               (evs ? "<div class='mp-fi-events'>" + evs + "</div>" : "<div class='mp-fi-events'>Henüz gol veya kart yok.</div>") +
               "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
+              "<div class='mp-fi-go'>Maçın olduğu yere git" +
+              "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div>" +
               "</div>";
           }).join("");
         }
@@ -34588,16 +34690,27 @@
         var fc = document.getElementById("mpFollowClose");
         if (fc) fc.addEventListener("click", mpCloseFollowSheet);
         var sheet = document.getElementById("mpFollowSheet");
+        var goToMatch = function (item) {
+          if (!item) return;
+          mpCloseFollowSheet();
+          var body = document.getElementById("matchesBody");
+          var headBtn = document.getElementById("matchesEntryBtn");
+          if (body && body.hidden && headBtn) headBtn.click();
+          mpOpenDetailById(item.getAttribute("data-mp-open"), true);
+        };
         if (sheet) sheet.addEventListener("click", function (ev) {
           if (ev.target === sheet) { mpCloseFollowSheet(); return; }
-          var item = ev.target.closest("[data-mp-open]");
-          if (item) {
-            mpCloseFollowSheet();
-            var body = document.getElementById("matchesBody");
-            var headBtn = document.getElementById("matchesEntryBtn");
-            if (body && body.hidden && headBtn) headBtn.click();
-            mpOpenDetailById(item.getAttribute("data-mp-open"), true);
-          }
+          /* Hoparlör düğmesi maça götürmez; yalnızca skoru
+             sesli okur. */
+          if (ev.target.closest("[data-ai-voice]")) return;
+          goToMatch(ev.target.closest("[data-mp-open]"));
+        });
+        if (sheet) sheet.addEventListener("keydown", function (ev) {
+          if (ev.key !== "Enter" && ev.key !== " ") return;
+          var item = ev.target.closest ? ev.target.closest("[data-mp-open]") : null;
+          if (!item || ev.target.closest("[data-ai-voice]")) return;
+          ev.preventDefault();
+          goToMatch(item);
         });
         var pc = document.getElementById("mpPopClose");
         if (pc) pc.addEventListener("click", mpClosePop);
