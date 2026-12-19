@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T11:44:47+03:00",
+ "guncelleme": "2026-12-19T12:18:22+03:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -578,9 +578,9 @@
      "ev": "Baf Ülkü Yurdu",
      "dep": "M. Hacıali Yılmazköy SK",
      "saha": "Güzelyurt Baf Ülkü Yurdu Alpay Volkan Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 3,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp"
     },
@@ -609,8 +609,8 @@
      "ev": "Çello Dikmen Gücü SK",
      "dep": "Küçük Kaymaklı TSK",
      "saha": "Taşkent 15 Ağustos Şehitler Stadı",
-     "skorEv": 0,
-     "skorDep": 0,
+     "skorEv": 1,
+     "skorDep": 4,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
@@ -640,9 +640,9 @@
      "ev": "Lapta Türk Birliği SK",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Lapta Şht. Şevket Kadir Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
+     "skorEv": 0,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
     },
