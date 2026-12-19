@@ -12,9 +12,11 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
@@ -77,25 +79,53 @@ STATUS_RE = re.compile(
     re.IGNORECASE)
 
 
+# Çalışma süresi bütçesi: hedef 3 dakikanın altında bitmek.
+# Bütçe aşılırsa kalan detaylar bir sonraki çalışmaya bırakılır
+# ama maclar.json yine de yazılır (kısmi güncelleme, hiç
+# güncellememekten iyidir).
+START = time.monotonic()
+BUDGET_S = float(os.environ.get("MACLAR_BUDGET_S", "150"))
+
+
+def time_left():
+    return BUDGET_S - (time.monotonic() - START)
+
+
+# İstek hızı sınırlayıcı: paralel çekimde bile istek başlangıçları
+# arasında en az 0,25 sn olur; KTFF boğulmaz.
+_req_lock = threading.Lock()
+_last_req = [0.0]
+
+
+def _throttle():
+    with _req_lock:
+        wait = _last_req[0] + 0.25 - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_req[0] = time.monotonic()
+
+
 def fetch(url):
+    _throttle()
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=30) as resp:
+    with urllib.request.urlopen(req, timeout=12) as resp:
         raw = resp.read()
     return raw.decode("utf-8", errors="replace")
 
 
 def fetch_retry(url):
-    # KTFF ara sıra 403/429/503 verebilir; artan beklemeyle
-    # üç kez denenir, yine olmazsa hata yükselir ve o kayıt
-    # bir sonraki çalışmada yeniden denenir.
-    for wait in (6, 15):
-        try:
-            return fetch(url)
-        except urllib.error.HTTPError as e:
-            if e.code in (403, 429, 503):
-                time.sleep(wait)
-                continue
+    # En fazla 2 deneme, arada 3 sn. 403/429/5xx ve ağ
+    # hatalarında ikinci deneme yapılır; yine olmazsa hata
+    # yükselir ve o kayıt eski hâliyle bir sonraki çalışmada
+    # yeniden denenir (çalışma düşmez).
+    try:
+        return fetch(url)
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 429, 500, 502, 503, 504):
             raise
+    except (urllib.error.URLError, TimeoutError, OSError):
+        pass
+    time.sleep(3)
     return fetch(url)
 
 
@@ -629,6 +659,66 @@ def load_old():
         return {}
 
 
+
+def fetch_fixture(slug, hafta=None):
+    url = "%s/ligler/%s/fikstur" % (BASE, slug)
+    if hafta:
+        url += "?hafta=%d" % hafta
+    return parse_fixture(fetch_retry(url))
+
+
+def _rank(x):
+    # Daha dolu kayıt kazanır: skorlu > skorsuz,
+    # canlı > oynanacak, saatli > saatsiz
+    return ((x.get("skorEv") is not None),
+            x.get("durum") == "canli",
+            bool(x.get("saat")),
+            bool(x.get("_href")))
+
+
+def merge_matches(base, extra):
+    by_key = {}
+    for m in base:
+        by_key[(m.get("tarih"), m.get("ev"), m.get("dep"))] = m
+    for m in extra:
+        k = (m.get("tarih"), m.get("ev"), m.get("dep"))
+        cur = by_key.get(k)
+        if cur is None or _rank(m) > _rank(cur):
+            by_key[k] = m
+    return sorted(by_key.values(),
+                  key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
+
+
+def fetch_detail_updates(match, href):
+    """Detay sayfasından saat/skor/olay güncellemelerini döndürür."""
+    durl = href if href.startswith("http") else BASE + href
+    try:
+        dhtml = fetch_retry(durl)
+    except Exception:
+        sep = "&" if "?" in durl else "?"
+        dhtml = fetch_retry(durl + sep + "tab=summary")
+    upd = {}
+    if not match.get("saat"):
+        dtm = parse_detail_time(dhtml)
+        if dtm:
+            upd["saat"] = dtm
+    skor_ev, skor_dep = match.get("skorEv"), match.get("skorDep")
+    if skor_ev is None:
+        sc = parse_detail_score(dhtml, match.get("ev"), match.get("dep"))
+        if sc:
+            skor_ev, skor_dep = sc
+    evs = parse_events(dhtml)
+    if skor_ev is None and evs:
+        sc = score_from_events(evs, match.get("ev"), match.get("dep"))
+        if sc:
+            skor_ev, skor_dep = sc
+    if skor_ev is not None and match.get("skorEv") is None:
+        upd["skorEv"], upd["skorDep"] = skor_ev, skor_dep
+    if evs:
+        upd["olaylar"] = evs
+    return upd
+
+
 def main():
     old = load_old()
     try:
@@ -645,127 +735,149 @@ def main():
         if slug not in known:
             leagues.append((name, slug))
 
-    result = []
-    fetched = 0
-    for name, slug in leagues:
-        url = "%s/ligler/%s/fikstur" % (BASE, slug)
-        try:
-            html = fetch_retry(url)
-            week, matches = parse_fixture(html)
-            # Hafta geçişinde maç düşmesin: bir önceki ve bir
-            # sonraki hafta da çekilip tekilleştirilerek birleştirilir.
-            if week:
-                by_key = {}
-                for m in matches:
-                    by_key[(m.get("tarih"), m.get("ev"), m.get("dep"))] = m
-                for w in (week - 1, week + 1):
-                    if w < 1:
-                        continue
-                    try:
-                        whtml = fetch_retry("%s?hafta=%d" % (url, w))
-                        _, wmatches = parse_fixture(whtml)
-                    except Exception as e:
-                        print("Hafta çekilemedi: %s %d (%s)" % (name, w, e))
-                        continue
-                    for m in wmatches:
-                        k = (m.get("tarih"), m.get("ev"), m.get("dep"))
-                        cur = by_key.get(k)
-                        if cur is None:
-                            by_key[k] = m
-                            continue
-                        # Daha dolu kayıt kazanır: skorlu > skorsuz,
-                        # canlı > oynanacak, saatli > saatsiz
-                        def _rank(x):
-                            return ((x.get("skorEv") is not None),
-                                    x.get("durum") == "canli",
-                                    bool(x.get("saat")),
-                                    bool(x.get("_href")))
-                        if _rank(m) > _rank(cur):
-                            by_key[k] = m
-                    time.sleep(1)
-                matches = sorted(by_key.values(),
-                                 key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
-        except Exception as e:
-            print("Çekilemedi: %s (%s)" % (name, e))
-            matches = []
-            week = None
-        if matches:
-            fetched += 1
-            # Oynanmış/devam eden maçların detayından skor ve olayları çek
-            old_matches = {}
-            if slug in old:
-                for om in old[slug].get("maclar", []):
-                    old_matches[(om.get("tarih"), om.get("ev"), om.get("dep"))] = om
-            now = datetime.now(KKTC_TZ)
-            detail_count = 0
-            for match in matches:
-                href = match.pop("_href", None)
-                key = (match.get("tarih"), match.get("ev"), match.get("dep"))
-                om = old_matches.get(key) or {}
-                old_evs = om.get("olaylar")
-                # Fikstür bu sefer skor vermediyse eski skor korunur
-                if match.get("skorEv") is None and om.get("skorEv") is not None:
-                    match["skorEv"] = om.get("skorEv")
-                    match["skorDep"] = om.get("skorDep")
-                start = match_start_dt(match)
-                started = start is not None and start <= now
-                fixture_live = match.get("durum") == "canli"
-                if href and detail_count < 40 and needs_detail(match, old_evs, now):
-                    detail_count += 1
-                    try:
-                        durl = href if href.startswith("http") else BASE + href
-                        try:
-                            dhtml = fetch_retry(durl)
-                        except Exception:
-                            sep = "&" if "?" in durl else "?"
-                            try:
-                                dhtml = fetch_retry(durl + sep + "tab=summary")
-                            except Exception:
-                                time.sleep(8)
-                                dhtml = fetch_retry(durl)
-                        if not match.get("saat"):
-                            dtm = parse_detail_time(dhtml)
-                            if dtm:
-                                match["saat"] = dtm
-                        if match.get("skorEv") is None:
-                            sc = parse_detail_score(dhtml, match.get("ev"), match.get("dep"))
-                            if sc:
-                                match["skorEv"], match["skorDep"] = sc
-                        evs = parse_events(dhtml)
-                        if match.get("skorEv") is None and evs:
-                            sc = score_from_events(evs, match.get("ev"), match.get("dep"))
-                            if sc:
-                                match["skorEv"], match["skorDep"] = sc
-                        if evs and goal_coverage(evs) >= goal_coverage(old_evs):
-                            match["olaylar"] = evs
-                        # Skor/olay çekilemezse alanlar boş kalır;
-                        # bir sonraki çalışmada yeniden denenir.
-                        time.sleep(2)
-                    except Exception as e:
-                        print("Detay çekilemedi: %s - %s (%s)" % (match.get("ev"), match.get("dep"), e))
-                if "olaylar" not in match and old_evs:
-                    match["olaylar"] = old_evs
-                # Başlamış maçta durum saate ve skora göre yazılır:
-                # ilk 150 dakika canlı; skor varsa ve süre dolmuşsa oynandı.
-                if started:
-                    if fixture_live or (now - start) < timedelta(minutes=150):
-                        match["durum"] = "canli"
-                    else:
-                        # 150 dakika dolmuşsa maç bitmiştir; skor
-                        # KTFF'ye geç girilse bile "oynanacak" kalmaz
-                        match["durum"] = "oynandi"
-                elif fixture_live:
-                    match["durum"] = "canli"
-            result.append({"ad": name, "slug": slug, "hafta": week, "maclar": matches})
-            print("OK: %s — %d maç" % (name, len(matches)))
-        elif slug in old:
-            result.append(old[slug])
-            print("Eski kayıt korundu: %s" % name)
-        time.sleep(2)
+    # 1) Fikstürler paralel çekilir (8 işçi, hız sınırlayıcılı).
+    league_week = {}
+    league_matches = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(fetch_fixture, slug): (name, slug)
+                for name, slug in leagues}
+        for fut in as_completed(futs):
+            name, slug = futs[fut]
+            try:
+                week, matches = fut.result()
+            except Exception as e:
+                print("Çekilemedi: %s (%s)" % (name, e))
+                week, matches = None, []
+            league_week[slug] = week
+            league_matches[slug] = matches
 
+    # 2) Hafta geçişinde maç düşmesin: bir önceki ve bir sonraki
+    # hafta da paralel çekilip tekilleştirilerek birleştirilir.
+    week_tasks = []
+    for name, slug in leagues:
+        week = league_week.get(slug)
+        if week and league_matches.get(slug):
+            for w in (week - 1, week + 1):
+                if w >= 1:
+                    week_tasks.append((name, slug, w))
+    if week_tasks:
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = {ex.submit(fetch_fixture, slug, w): (name, slug, w)
+                    for name, slug, w in week_tasks}
+            for fut in as_completed(futs):
+                name, slug, w = futs[fut]
+                try:
+                    _, wmatches = fut.result()
+                except Exception as e:
+                    print("Hafta çekilemedi: %s %d (%s)" % (name, w, e))
+                    continue
+                league_matches[slug] = merge_matches(
+                    league_matches[slug], wmatches)
+
+    fetched = sum(1 for slug in league_matches if league_matches[slug])
     if fetched == 0:
         print("Hiçbir lig çekilemedi; maclar.json değiştirilmedi.")
         return 0
+
+    now = datetime.now(KKTC_TZ)
+
+    # 3) Eski skor/olay koruma + detay görevlerini öncelikle topla.
+    # Öncelik: 0 canlı, 1 başlamış ama skoru/saati eksik,
+    # 2 bitmiş ama gol dakikaları skoru karşılamıyor.
+    detail_tasks = []
+    for name, slug in leagues:
+        matches = league_matches.get(slug) or []
+        old_matches = {}
+        if slug in old:
+            for om in old[slug].get("maclar", []):
+                old_matches[(om.get("tarih"), om.get("ev"), om.get("dep"))] = om
+        for match in matches:
+            key = (match.get("tarih"), match.get("ev"), match.get("dep"))
+            om = old_matches.get(key) or {}
+            match["_old_evs"] = om.get("olaylar")
+            # Fikstür bu sefer skor vermediyse eski skor korunur
+            if match.get("skorEv") is None and om.get("skorEv") is not None:
+                match["skorEv"] = om.get("skorEv")
+                match["skorDep"] = om.get("skorDep")
+            href = match.get("_href")
+            if href and needs_detail(match, match["_old_evs"], now):
+                start = match_start_dt(match)
+                started = start is not None and start <= now
+                if match.get("durum") == "canli":
+                    prio = 0
+                elif started and (match.get("skorEv") is None
+                                  or not match.get("saat")):
+                    prio = 1
+                else:
+                    prio = 2
+                detail_tasks.append((prio, match, href))
+    detail_tasks.sort(key=lambda t: t[0])
+    detail_tasks = detail_tasks[:80]
+
+    # 4) Detaylar paralel çekilir; süre bütçesi aşılırsa kalanlar
+    # bir sonraki çalışmaya bırakılır (eski olaylar korunur).
+    done_details = 0
+    BATCH = 16
+    for i in range(0, len(detail_tasks), BATCH):
+        if time_left() < 10:
+            print("Süre bütçesi doldu; %d detay sonraki çalışmaya "
+                  "bırakıldı." % (len(detail_tasks) - i))
+            break
+        batch = detail_tasks[i:i + BATCH]
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = {ex.submit(fetch_detail_updates, m, h): m
+                    for _, m, h in batch}
+            for fut in as_completed(futs):
+                match = futs[fut]
+                try:
+                    upd = fut.result()
+                except Exception as e:
+                    print("Detay çekilemedi: %s - %s (%s)"
+                          % (match.get("ev"), match.get("dep"), e))
+                    continue
+                done_details += 1
+                if upd.get("saat"):
+                    match["saat"] = upd["saat"]
+                if upd.get("skorEv") is not None:
+                    match["skorEv"] = upd["skorEv"]
+                    match["skorDep"] = upd["skorDep"]
+                evs = upd.get("olaylar")
+                if evs and goal_coverage(evs) >= goal_coverage(
+                        match.get("_old_evs")):
+                    match["olaylar"] = evs
+
+    # 5) Durum hesabı ve sonuç (lig sırası korunur).
+    result = []
+    for name, slug in leagues:
+        matches = league_matches.get(slug) or []
+        if not matches:
+            if slug in old:
+                result.append(old[slug])
+                print("Eski kayıt korundu: %s" % name)
+            continue
+        for match in matches:
+            fixture_live = match.get("durum") == "canli"
+            match.pop("_href", None)
+            old_evs = match.pop("_old_evs", None)
+            if "olaylar" not in match and old_evs:
+                match["olaylar"] = old_evs
+            start = match_start_dt(match)
+            started = start is not None and start <= now
+            # Başlamış maçta durum saate ve skora göre yazılır:
+            # ilk 150 dakika canlı; skor varsa ve süre dolmuşsa oynandı.
+            if started:
+                if fixture_live or (now - start) < timedelta(minutes=150):
+                    match["durum"] = "canli"
+                else:
+                    # 150 dakika dolmuşsa maç bitmiştir; skor
+                    # KTFF'ye geç girilse bile "oynanacak" kalmaz
+                    match["durum"] = "oynandi"
+            elif fixture_live:
+                match["durum"] = "canli"
+        result.append({"ad": name, "slug": slug,
+                       "hafta": league_week.get(slug), "maclar": matches})
+        print("OK: %s — %d maç" % (name, len(matches)))
+
     data = {
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
         "kaynak": "KTFF (ktff.org)",
@@ -776,7 +888,9 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
     os.replace(tmp, OUT)
     total = sum(len(l["maclar"]) for l in result)
-    print("maclar.json güncellendi: %d lig, %d maç" % (len(result), total))
+    print("maclar.json güncellendi: %d lig, %d maç, %d detay, "
+          "süre %.1f sn" % (len(result), total, done_details,
+                            time.monotonic() - START))
     return 0
 
 
