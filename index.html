@@ -3114,6 +3114,16 @@
       #dutyFormWrap.match-mode #dutyEndDate { color: var(--ink); opacity: 1; -webkit-text-fill-color: var(--ink); }
       #dutyEndWrap[hidden], #dutyStartTimeWrap[hidden], #fixedPayWrap[hidden], #excludedNote[hidden] { display: none !important; }
       #dutyFixedPay { font-size: 1.08rem; font-weight: 900; min-height: 2.75rem; }
+      /* Elle sıralı akışta sıradaki alan altın çerçeveyle
+         belirginleşir; alanlar yine elle de seçilebilir */
+      #templateSheet .manual-flow-active {
+        outline: 3px solid #d9a514 !important;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 5px rgba(217, 165, 20, .22) !important;
+      }
+      #templateSheet .summary-box.manual-flow-active {
+        border-radius: 14px;
+      }
       /* Görevin kaç saat olduğu: başlangıç–bitişten kendiliğinden hesaplanır, elle yazılamaz */
       .hours-row { display: flex; align-items: center; gap: 10px; }
       /* Kutu 4 hane büyüklüğünde */
@@ -3417,6 +3427,51 @@
         -webkit-tap-highlight-color: transparent;
       }
       .ocr-change-name[hidden] { display: none !important; }
+      /* Resimden okuma seçim penceresi: görev kartları ayrı
+         açılır pencerede tam görünür; kart listesi kendi
+         içinde kayar, alt düğmeler her zaman görünür ve
+         kartlar alt düğmelerin altında kalmaz */
+      .ocr-pick-overlay { z-index: 1550; }
+      .ocr-pick-panel {
+        display: flex; flex-direction: column; overflow: hidden;
+        max-height: calc(var(--vv-height, 100dvh) - 24px);
+      }
+      .ocr-pick-status {
+        margin: 0 0 6px; font-size: .95rem; font-weight: 700;
+        line-height: 1.45; color: #075e54;
+      }
+      .ocr-pick-status[hidden] { display: none !important; }
+      .ocr-pick-change-name {
+        align-self: flex-start; min-height: 2.75rem;
+        padding: 6px 4px; font-size: .95rem;
+      }
+      .ocr-pick-name-box { margin: 2px 0 10px; }
+      .ocr-pick-name-box[hidden] { display: none !important; }
+      .ocr-pick-name-box label {
+        display: block; font-weight: 700; margin-bottom: 6px;
+      }
+      .ocr-pick-groups {
+        flex: 1 1 auto; min-height: 0; overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch; padding-right: 2px;
+      }
+      .ocr-pick-group-title {
+        font-weight: 800; font-size: .95rem; color: #111b21;
+        margin: 6px 0 8px;
+      }
+      .ocr-pick-actions {
+        flex: 0 0 auto; display: flex; gap: 10px;
+        margin-top: 10px; padding-top: 10px;
+        border-top: 1.5px solid #d1d7db;
+      }
+      .ocr-pick-actions .btn { flex: 1 1 0; min-height: 3rem; }
+      .ocr-pick-actions .btn[disabled] { opacity: .45; }
+      .ocr-open-pick-btn { width: 100%; min-height: 3rem; margin-top: 4px; }
+      @media (prefers-color-scheme: dark) {
+        .ocr-pick-group-title { color: #e9edef; }
+        .ocr-pick-status { color: #00a884; }
+        .ocr-pick-actions { border-top-color: #374045; }
+      }
       .duty-team-note {
         display: flex; align-items: center; gap: 10px; margin-top: 10px;
         font-size: .92rem; line-height: 1.4;
@@ -3705,6 +3760,12 @@
       }
       #templateSheet .new-duty-input { color: #0a2a5e; caret-color: #0a2a5e; }
       #templateSheet .new-duty-input::placeholder { color: #0a2a5e; }
+      /* Kutuya dokununca "+ Yeni görev yaz" yazısı kaybolur:
+         yazı yalnızca yer tutucudur, kutu boşken ve odak
+         yokken görünür; odaklanınca kutu boş görünür ve
+         yazı soldan yazılır */
+      #templateSheet .new-duty-input:focus::placeholder { color: transparent; }
+      #templateSheet .new-duty-input:focus:placeholder-shown { text-align: left; }
       #templateSheet .title-ghost { color: #8a6d1f; }
       #templateSheet .title-ghost .tg-dark { color: #0a2a5e; }
       #templateSheet .new-duty-input.ghost-on { caret-color: #0a2a5e; }
@@ -4021,10 +4082,6 @@
         display: flex; flex-direction: column;
       }
       #dutyFormWrap .ocr-pick[hidden] { display: none !important; }
-      #dutyFormWrap #dutyOcrPickList {
-        flex: 1 1 auto; min-height: 0; overflow-y: auto;
-        overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      }
       #dutyFormWrap .wizard-pane[hidden] { display: none !important; }
       #dutyFormWrap .wizard-bottom {
         position: static; flex: 0 0 auto;
@@ -5210,6 +5267,8 @@
         font-variant-numeric: tabular-nums;
       }
       .tp-field input:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; background: var(--card); }
+      .tp-field input::selection { background: #bfe3ff; color: var(--primary-dark); }
+      .tp-field input::-moz-selection { background: #bfe3ff; color: var(--primary-dark); }
       .tp-field input::placeholder { color: var(--ink-soft); opacity: .45; }
       .tp-colon {
         flex: 0 0 auto; padding-top: 1.7rem;
@@ -5221,7 +5280,8 @@
       .tp-head, .tp-time-row, .tp-hint, .tp-actions { flex: 0 0 auto; }
       .tp-wheel-wrap { flex: 1 1 0; min-width: 0; position: relative; }
       .tp-wheel-wrap::before {
-        content: ""; position: absolute; left: 0; right: 0; top: 44px; height: 44px;
+        content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 44px;
+        transform: translateY(-50%);
         background: var(--primary-soft);
         border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);
         border-radius: 10px; pointer-events: none;
@@ -5292,7 +5352,7 @@
         padding: 6px 10px; font: inherit; font-size: .95rem;
         background: var(--card); color: var(--ink);
       }
-      .name-confirm-overlay { z-index: 1200; }
+      .name-confirm-overlay { z-index: 1650; }
       .greeting-opts { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
       .greeting-opts[hidden] { display: none !important; }
       .greeting-voice-row { display: flex; gap: 8px; }
@@ -6362,6 +6422,32 @@
         </div>
         <div class="share-actions">
           <button class="btn secondary" id="nameConfirmCancel" type="button">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resimden okuma seçim penceresi: belge okununca
+         görev kartları burada tam görünür; "Adı değiştir"
+         de bu pencerededir -->
+    <div class="share-overlay ocr-pick-overlay app-only" id="ocrPickOverlay" hidden>
+      <div class="share-panel ocr-pick-panel" role="dialog" aria-modal="true" aria-labelledby="ocrPickTitle">
+        <div class="sheet-head">
+          <h2 id="ocrPickTitle">Görevlerini seç</h2>
+          <button class="sheet-close" id="ocrPickClose" type="button" aria-label="Kapat">×</button>
+        </div>
+        <p class="ocr-pick-status" id="ocrPickStatus" role="status" hidden></p>
+        <button class="ocr-change-name ocr-pick-change-name" id="ocrPickChangeNameBtn" type="button">Adı değiştir</button>
+        <div class="ocr-pick-name-box" id="ocrPickNameBox" hidden>
+          <label for="ocrPickName">Adın belgede nasıl yazıyor?</label>
+          <div class="ocr-name-row">
+            <input type="text" id="ocrPickName" placeholder="Adınızı soyadınızı yazın" autocomplete="name" maxlength="60">
+            <button class="btn" id="ocrPickNameBtn" type="button">Ekle</button>
+          </div>
+        </div>
+        <div class="ocr-pick-groups" id="ocrPickGroups"></div>
+        <div class="ocr-pick-actions">
+          <button class="btn" id="ocrPickAddBtn" type="button">Seçilenleri Ekle (0)</button>
+          <button class="btn secondary" id="ocrPickCancelBtn" type="button">Vazgeç</button>
         </div>
       </div>
     </div>
@@ -7634,18 +7720,9 @@
             <input id="dutyOcrCameraInput" type="file" accept="image/*" capture="environment" hidden aria-label="Kamerayla görev belgesi fotoğrafı çek">
             <input id="dutyOcrInput" type="file" accept="image/*" hidden aria-label="Görev belgesi resmi seç">
             <p class="ocr-status" id="dutyOcrStatus" role="status" hidden></p>
-            <div class="ocr-name-box" id="dutyOcrNameBox" hidden>
-              <label for="dutyOcrName">Adın belgede nasıl yazıyor?</label>
-              <div class="ocr-name-row">
-                <input type="text" id="dutyOcrName" placeholder="Adınızı soyadınızı yazın" autocomplete="name" maxlength="60">
-                <button class="btn" id="dutyOcrNameBtn" type="button">Adı Kaydet ve Ara</button>
-              </div>
-            </div>
             <div class="ocr-pick" id="dutyOcrPick" hidden>
-              <div class="ocr-pick-title" id="dutyOcrPickTitle">Hangi görevler? Dokunarak seç.</div>
-              <div id="dutyOcrPickList"></div>
-              <button class="btn ocr-add-btn" id="dutyOcrAddBtn" type="button" hidden>Seçilenleri Ekle</button>
-              <button class="ocr-change-name" id="dutyOcrChangeNameBtn" type="button" hidden>Adı değiştir</button>
+              <div class="ocr-pick-title" id="dutyOcrPickTitle">Görevlerini seç.</div>
+              <button class="btn ocr-open-pick-btn" id="dutyOcrOpenPickBtn" type="button">Görevleri seç</button>
             </div>
             <p class="wizard-hint" id="dutyChipsEmpty" hidden>Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle söyle.</p>
             <!-- Saha / Stadyum kutusu yalnızca görev Maç olunca görünür;
@@ -7672,7 +7749,7 @@
             <div class="datetime-grid">
               <div>
                 <label for="dutyDate">Başlangıç Tarihi</label>
-                <input type="date" id="dutyDate" />
+                <input type="date" id="dutyDate" enterkeyhint="next" />
               </div>
               <div id="dutyStartTimeWrap">
                 <label for="dutyStart" id="dutyStartLabel">Başlangıç Saati</label>
@@ -7688,7 +7765,7 @@
               <div class="datetime-grid">
                 <div>
                   <label for="dutyEndDate">Bitiş Tarihi</label>
-                  <input type="date" id="dutyEndDate" />
+                  <input type="date" id="dutyEndDate" enterkeyhint="next" />
                 </div>
                 <div>
                   <label for="dutyEnd" id="dutyEndLabel">Bitiş Saati</label>
@@ -7698,18 +7775,14 @@
               <div class="end-date-bar">
                 <div class="edb-title" id="endDateBarTitle">Bitiş tarihi saatlerden kendiliğinden çıkar</div>
                 <div class="edb-sub" id="endDateBarSub">Bitiş saati küçükse görev ertesi gün biter. Yanlışsa aşağıdan düzelt.</div>
-                <div class="end-offset-row" id="endOffsetRow" role="group" aria-label="Bitiş günü seçimi">
-                  <button class="chip" type="button" id="endSameDayBtn" aria-pressed="false">Aynı gün</button>
-                  <button class="chip" type="button" id="endNextDayBtn" aria-pressed="false">Ertesi gün</button>
-                  <button class="chip" type="button" id="endPlusDayBtn">+1 gün</button>
-                </div>
+
               </div>
               <button class="chip end-later-btn" type="button" id="endLaterBtn" aria-pressed="false">Bitiş sonra girilecek</button>
             </div>
             <p class="date-info" id="dutyEndDateInfo"></p>
             <div id="fixedPayWrap" hidden>
               <label for="dutyFixedPay">Sabit Ödeme (TL)</label>
-              <input type="text" id="dutyFixedPay" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 5.000" />
+              <input type="text" id="dutyFixedPay" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="Örn. 5.000" />
             </div>
             <p class="date-info" id="excludedNote" hidden>Bu görev mesai hesabına katılmaz; takvime kaydedilir, listede görünür.</p>
           </div>
@@ -10148,16 +10221,24 @@
       function parseDateStr(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
       function isWeekend(s) { var g = parseDateStr(s).getDay(); return g === 0 || g === 6; }
       function holidayName(s) { return HOLIDAYS[s] || null; }
-      /* Saatler tam hâliyle gösterilir: üç ondalık basamağa kadar,
-         yuvarlama yapılmaz (örn. 18,75 / 18,95; Kasım kotası 40,875;
-         37,7 ve 19 aynen kalır) */
+      /* Saatler görünüşte virgülden sonra en çok iki basamakla
+         gösterilir (40,875 → 40,88; 37,7 ve 19 aynen kalır).
+         Hesaplar bu gösterimi kullanmaz: kota, kalan ve para
+         her yerde yuvarlanmamış tam saatten yapılır. */
       function fmt(n) {
+        var r = Math.round(n * 100) / 100;
+        if (r === 0) r = 0; /* -0 görünmesin */
+        return r.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+      }
+      /* Hesaba giren saat kutularında (kalibrasyon ödenecek
+         saati) tam değer üç basamağa kadar aynen yazılır;
+         gösterim yuvarlaması hesaba sızmaz */
+      function fmtFullHours(n) {
         var r = Math.round(n * 1000) / 1000;
         return r.toLocaleString("tr-TR", { maximumFractionDigits: 3 });
       }
       /* Yüzdeler her yerde virgülden sonra iki basamakla gösterilir
-         (örn. %48,20; +%3,34; -%0,23). Saat gösterimleri (fmt)
-         aynen kalır, yuvarlanmaz. */
+         (örn. %48,20; +%3,34; -%0,23). */
       function fmtPct(n) {
         var r = Math.abs(n) < 0.005 ? 0 : n; /* -0,00 görünmesin */
         return r.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -11925,6 +12006,8 @@
       function shareTeamResetDialog() {
         shareTeamReadToken++;
         dutyShareState.teamByDuty = {};
+        shareOcrPending = {};
+        ocrPickCloseSilent();
         renderShareTeamUi();
       }
       function shareTeamPickList(sections, d) {
@@ -12303,8 +12386,10 @@
               return;
             }
             /* Ad belgede bulunursa adaylar mesaj için seçili
-               gelir; görev kaydı karta dokununca güncellenir */
+               gelir; görev kaydı seçim penceresinde
+               "Seçilenleri Ekle" ile güncellenir */
             st.status = "ok"; st.sections = cand.candidates;
+            st.allSections = uniq;
             st.nameFound = cand.nameFound;
             st.recordApplied = false;
             st.timeNote = "";
@@ -12316,6 +12401,7 @@
           });
           renderShareTeamUi();
           refreshDutyShareText("teams");
+          shareOcrPickOpen();
         }).catch(function () {
           if (token !== shareTeamReadToken) return;
           duties.forEach(function (d) {
@@ -12342,6 +12428,134 @@
         });
         if (!needsRead) { renderShareTeamUi(); return; }
         shareTeamReadImages(images, key, duties);
+      }
+      /* Paylaşım penceresi seçimleri de açılır pencerede
+         yapılır: kartlar tam görünür; seçim "Seçilenleri
+         Ekle" ile görev kaydına ve mesaja işlenir (kayıt
+         yalnızca kullanıcı onaylayınca güncellenir) */
+      var shareOcrPending = {};
+      var shareOcrGroupDutyIds = [];
+      function shareOcrPickGroups() {
+        var duties = shareTeamDialogDuties();
+        shareOcrGroupDutyIds = [];
+        var groups = [];
+        duties.forEach(function (d) {
+          var st = dutyShareState.teamByDuty[String(d.id)];
+          if (!st || st.status !== "ok" || !st.sections.length) return;
+          shareOcrGroupDutyIds.push(d.id);
+          var pending = shareOcrPending[String(d.id)] || [];
+          groups.push({
+            title: (duties.length > 1
+              ? dutyDisplayTitle(d.title, matchPeriodOf(d)) + " · " : "") +
+              (st.nameFound
+                ? "Hangi görevler? Dokunarak seç."
+                : "Adın belgede bulunamadı. Görevini listeden seç."),
+            cards: st.sections.map(function (sec, idx) {
+              return {
+                label: ocrFormSectionLabel(sec),
+                selected: pending.indexOf(idx) !== -1
+              };
+            })
+          });
+        });
+        return groups;
+      }
+      function shareOcrPendingCount() {
+        var n = 0;
+        Object.keys(shareOcrPending).forEach(function (k) {
+          n += (shareOcrPending[k] || []).length;
+        });
+        return n;
+      }
+      function shareOcrPickOpen() {
+        var duties = shareTeamDialogDuties();
+        var any = false;
+        shareOcrPending = {};
+        duties.forEach(function (d) {
+          var st = dutyShareState.teamByDuty[String(d.id)];
+          if (st && st.status === "ok" && st.sections.length) {
+            any = true;
+            shareOcrPending[String(d.id)] =
+              (st.selectedList || []).slice();
+          }
+        });
+        if (!any) return;
+        ocrPickOpen({
+          nameBoxOpen: false,
+          statusText: function () {
+            var miss = shareTeamDialogDuties().some(function (d) {
+              var st = dutyShareState.teamByDuty[String(d.id)];
+              return st && st.status === "ok" && !st.nameFound &&
+                st.sections.length;
+            });
+            return miss
+              ? "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin."
+              : "";
+          },
+          groups: shareOcrPickGroups,
+          toggle: function (gi, ci) {
+            var dutyId = shareOcrGroupDutyIds[gi];
+            if (dutyId == null) return;
+            var key = String(dutyId);
+            if (!shareOcrPending[key]) shareOcrPending[key] = [];
+            var at = shareOcrPending[key].indexOf(ci);
+            if (at !== -1) shareOcrPending[key].splice(at, 1);
+            else shareOcrPending[key].push(ci);
+            shareOcrPending[key].sort(function (a, b) { return a - b; });
+          },
+          addLabel: function () {
+            return "Seçilenleri Ekle (" + shareOcrPendingCount() + ")";
+          },
+          canAdd: function () { return true; },
+          onAdd: function () {
+            shareTeamDialogDuties().forEach(function (d) {
+              var st = dutyShareState.teamByDuty[String(d.id)];
+              if (!st || st.status !== "ok") return;
+              var pending = (shareOcrPending[String(d.id)] || [])
+                .filter(function (i) { return !!st.sections[i]; });
+              st.selectedList = pending.slice();
+              st.selected = pending.length ? pending[0] : -1;
+              st.removed = false;
+              if (pending.length) {
+                st.timeNote = shareTeamApplySelection(d);
+              } else {
+                st.recordApplied = false;
+                st.timeNote = "";
+              }
+              shareTeamPersistState(d);
+            });
+            ocrPickCloseSilent();
+            renderShareTeamUi();
+            refreshDutyShareText("teams");
+          },
+          onNameChange: function (finalName) {
+            shareTeamDialogDuties().forEach(function (d) {
+              var st = dutyShareState.teamByDuty[String(d.id)];
+              if (!st || st.status !== "ok") return;
+              var all = st.allSections && st.allSections.length
+                ? st.allSections : st.sections;
+              var hasPersonnel = all.some(function (sec) {
+                return sec.personnel && sec.personnel.length;
+              });
+              if (!hasPersonnel) return;
+              var cand = shareOcrCandidates(all, finalName);
+              st.sections = cand.candidates;
+              st.nameFound = cand.nameFound;
+              st.recordApplied = false;
+              st.timeNote = "";
+              st.selectedList = cand.nameFound
+                ? cand.candidates.map(function (_, ix) { return ix; })
+                : (cand.candidates.length === 1 ? [0] : []);
+              st.selected = st.selectedList.length
+                ? st.selectedList[0] : -1;
+              shareOcrPending[String(d.id)] = st.selectedList.slice();
+              shareTeamPersistState(d);
+            });
+            renderShareTeamUi();
+            refreshDutyShareText("teams");
+            ocrPickRender();
+          }
+        });
       }
       function renderShareTeamUi() {
         var statusEl = document.getElementById("dutyShareTeamStatus");
@@ -12371,25 +12585,12 @@
                 ? "Hangi görevler? Dokunarak seç."
                 : "Adın belgede bulunamadı. Görevini listeden seç.");
             pickEl.appendChild(title);
-            st.sections.forEach(function (s, idx) {
-              var isSel = !st.removed &&
-                (st.selectedList || []).indexOf(idx) !== -1;
-              var btn = document.createElement("button");
-              btn.type = "button";
-              btn.className = "share-team-card" + (isSel ? " selected" : "");
-              btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-              btn.setAttribute("data-team-duty", String(d.id));
-              btn.setAttribute("data-team-index", String(idx));
-              var mark = document.createElement("span");
-              mark.className = "stc-mark";
-              mark.textContent = isSel ? "✓" : "";
-              var tx = document.createElement("span");
-              tx.className = "stc-text";
-              tx.textContent = ocrFormSectionLabel(s);
-              btn.appendChild(mark);
-              btn.appendChild(tx);
-              pickEl.appendChild(btn);
-            });
+            var openBtn = document.createElement("button");
+            openBtn.type = "button";
+            openBtn.className = "btn ocr-open-pick-btn";
+            openBtn.textContent = "Görevleri seç";
+            openBtn.setAttribute("data-share-ocr-open", "1");
+            pickEl.appendChild(openBtn);
           }
           var selSecs = shareTeamSelectedSections(d);
           if (st.status === "ok" && selSecs.length && !st.removed) {
@@ -12414,7 +12615,7 @@
             row.appendChild(rm);
             infoEl.appendChild(row);
             var noteText = st.timeNote || (!st.recordApplied
-              ? "Görev kaydını güncellemek için karta dokun." : "");
+              ? "Görev kaydını güncellemek için Görevleri seç düğmesine bas." : "");
             if (noteText) {
               var note = document.createElement("div");
               note.className = "share-team-info-text";
@@ -12472,7 +12673,7 @@
           localStorage.setItem("mesai-hesabi-paylasim-adi-v1", name);
         } catch (e) {}
         ["dutyShareName", "mpShareName", "settingsNameInput",
-         "greetingNameInput", "dutyOcrName"].forEach(function (id) {
+         "greetingNameInput", "ocrPickName"].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.value = name;
         });
@@ -12553,25 +12754,228 @@
         el.textContent = text || "";
         el.classList.toggle("err", !!isErr);
       }
+      /* ---------- Resimden okuma seçim penceresi ----------
+         Belge okununca görev kartları ayrı açılır pencerede
+         tam görünür; kart listesi kendi içinde kayar, alt
+         düğmeler her zaman görünür. "Adı değiştir" de bu
+         pencerededir: ad düzeltilince belge yeniden aranır.
+         Pencere Görev Ekle'de ve paylaşım pencerelerinde
+         aynı düzenle kullanılır */
+      var ocrPickCtx = null;
+      function ocrPickOpen(ctx) {
+        ocrPickCtx = ctx;
+        var ov = document.getElementById("ocrPickOverlay");
+        if (!ov) return;
+        var nameBox = document.getElementById("ocrPickNameBox");
+        if (nameBox) nameBox.hidden = !ctx.nameBoxOpen;
+        var nameInput = document.getElementById("ocrPickName");
+        if (nameInput) nameInput.value = ocrSavedName();
+        ocrPickRender();
+        ov.hidden = false;
+        var closeBtn = document.getElementById("ocrPickClose");
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      }
+      function ocrPickCloseSilent() {
+        var ov = document.getElementById("ocrPickOverlay");
+        if (ov) ov.hidden = true;
+        ocrPickCtx = null;
+      }
+      function ocrPickClose() {
+        var ctx = ocrPickCtx;
+        ocrPickCloseSilent();
+        if (ctx && ctx.onClose) ctx.onClose();
+      }
+      function ocrPickRender() {
+        var ctx = ocrPickCtx;
+        if (!ctx) return;
+        var statusEl = document.getElementById("ocrPickStatus");
+        var statusText = ctx.statusText ? ctx.statusText() : "";
+        if (statusEl) {
+          statusEl.hidden = !statusText;
+          statusEl.textContent = statusText || "";
+        }
+        var changeBtn = document.getElementById("ocrPickChangeNameBtn");
+        if (changeBtn) changeBtn.hidden = !ctx.onNameChange;
+        var groupsEl = document.getElementById("ocrPickGroups");
+        if (groupsEl) {
+          groupsEl.innerHTML = "";
+          (ctx.groups ? ctx.groups() : []).forEach(function (group, gi) {
+            var title = document.createElement("div");
+            title.className = "ocr-pick-group-title";
+            title.textContent = group.title || "";
+            groupsEl.appendChild(title);
+            (group.cards || []).forEach(function (card, ci) {
+              var btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "share-team-card" +
+                (card.selected ? " selected" : "");
+              btn.setAttribute("aria-pressed",
+                card.selected ? "true" : "false");
+              btn.setAttribute("data-ocrpick-group", String(gi));
+              btn.setAttribute("data-ocrpick-card", String(ci));
+              var mark = document.createElement("span");
+              mark.className = "stc-mark";
+              mark.textContent = card.selected ? "✓" : "";
+              var tx = document.createElement("span");
+              tx.className = "stc-text";
+              tx.textContent = card.label || "";
+              btn.appendChild(mark);
+              btn.appendChild(tx);
+              groupsEl.appendChild(btn);
+            });
+          });
+        }
+        var addBtn = document.getElementById("ocrPickAddBtn");
+        if (addBtn) {
+          addBtn.textContent = ctx.addLabel ? ctx.addLabel()
+            : "Seçilenleri Ekle";
+          addBtn.disabled = ctx.canAdd ? !ctx.canAdd() : false;
+        }
+      }
+      (function wireOcrPick() {
+        var groupsEl = document.getElementById("ocrPickGroups");
+        if (groupsEl) {
+          groupsEl.addEventListener("click", function (ev) {
+            var card = ev.target.closest
+              ? ev.target.closest("button[data-ocrpick-group]") : null;
+            if (!card || !ocrPickCtx || !ocrPickCtx.toggle) return;
+            ocrPickCtx.toggle(
+              Number(card.getAttribute("data-ocrpick-group")),
+              Number(card.getAttribute("data-ocrpick-card")));
+            ocrPickRender();
+          });
+        }
+        var addBtn = document.getElementById("ocrPickAddBtn");
+        if (addBtn) {
+          addBtn.addEventListener("click", function () {
+            if (!ocrPickCtx || !ocrPickCtx.onAdd) return;
+            if (ocrPickCtx.canAdd && !ocrPickCtx.canAdd()) return;
+            ocrPickCtx.onAdd();
+          });
+        }
+        var cancelBtn = document.getElementById("ocrPickCancelBtn");
+        if (cancelBtn) cancelBtn.addEventListener("click", ocrPickClose);
+        var closeBtn = document.getElementById("ocrPickClose");
+        if (closeBtn) closeBtn.addEventListener("click", ocrPickClose);
+        var ov = document.getElementById("ocrPickOverlay");
+        if (ov) {
+          ov.addEventListener("click", function (ev) {
+            if (ev.target === ov) ocrPickClose();
+          });
+        }
+        var changeBtn = document.getElementById("ocrPickChangeNameBtn");
+        var nameBox = document.getElementById("ocrPickNameBox");
+        var nameInput = document.getElementById("ocrPickName");
+        if (changeBtn) {
+          changeBtn.addEventListener("click", function () {
+            if (nameBox) nameBox.hidden = false;
+            if (nameInput) {
+              nameInput.value = ocrSavedName();
+              nameInput.focus();
+            }
+          });
+        }
+        function savePickName() {
+          if (!ocrPickCtx || !ocrPickCtx.onNameChange) return;
+          var name = nameInput
+            ? nameInput.value.trim().replace(/\s+/g, " ") : "";
+          if (!name) {
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          var ctx = ocrPickCtx;
+          userNameRequestSave(name, function (finalName) {
+            if (!finalName) {
+              if (nameInput) nameInput.value = ocrSavedName();
+              return;
+            }
+            if (nameBox) nameBox.hidden = true;
+            if (ocrPickCtx === ctx) ctx.onNameChange(finalName);
+          });
+        }
+        var nameBtn = document.getElementById("ocrPickNameBtn");
+        if (nameBtn) nameBtn.addEventListener("click", savePickName);
+        if (nameInput) {
+          nameInput.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); savePickName(); }
+          });
+        }
+      })();
+      /* Görev Ekle seçim durumu: pencerede gösterilen liste
+         ve adın bulunup bulunmadığı saklanır; pencere
+         kapanınca form kaldığı yerden sürer, "Görevleri seç"
+         düğmesiyle pencere yeniden açılır */
+      var ocrFormPickList = [];
+      var ocrFormPickNameFound = false;
+      var ocrFormPickStatus = "";
+      function ocrFormPickCtx(nameBoxOpen) {
+        return {
+          nameBoxOpen: !!nameBoxOpen,
+          statusText: function () { return ocrFormPickStatus; },
+          groups: function () {
+            return [{
+              title: ocrFormPickNameFound
+                ? "Hangi görevler? Dokunarak seç."
+                : "Görevlerini listeden seç.",
+              cards: ocrFormPickList.map(function (sec) {
+                var idx = ocrFormSections.indexOf(sec);
+                return {
+                  label: ocrFormSectionLabel(sec),
+                  selected: ocrFormSelected.indexOf(idx) !== -1
+                };
+              })
+            }];
+          },
+          toggle: function (gi, ci) {
+            var sec = ocrFormPickList[ci];
+            if (!sec) return;
+            var idx = ocrFormSections.indexOf(sec);
+            if (idx === -1) return;
+            var at = ocrFormSelected.indexOf(idx);
+            if (at !== -1) ocrFormSelected.splice(at, 1);
+            else ocrFormSelected.push(idx);
+            ocrFormSelected.sort(function (a, b) { return a - b; });
+          },
+          addLabel: function () {
+            return "Seçilenleri Ekle (" + ocrFormSelected.length + ")";
+          },
+          canAdd: function () { return ocrFormSelected.length > 0; },
+          onAdd: function () { ocrFormAddSelected(); },
+          onNameChange: function (finalName) {
+            ocrFormSearch(finalName);
+          }
+        };
+      }
+      function ocrFormOpenPick(nameBoxOpen) {
+        ocrPickOpen(ocrFormPickCtx(nameBoxOpen));
+        var titleEl = document.getElementById("dutyOcrPickTitle");
+        if (titleEl) {
+          titleEl.textContent = ocrFormPickNameFound
+            ? "Hangi görevler? Dokunarak seç."
+            : "Görevlerini seç.";
+        }
+        var box = document.getElementById("dutyOcrPick");
+        if (box) box.hidden = !ocrFormSections.length;
+      }
       function ocrFormHideBoxes() {
-        ["dutyOcrPick", "dutyOcrNameBox"].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.hidden = true;
-        });
+        var el = document.getElementById("dutyOcrPick");
+        if (el) el.hidden = true;
+        ocrPickCloseSilent();
       }
       function ocrFormReset() {
         ocrFormReadToken++;
         ocrFormSections = [];
         ocrFormSelected = [];
+        ocrFormPickList = [];
+        ocrFormPickNameFound = false;
+        ocrFormPickStatus = "";
         ocrFormHideBoxes();
-        ocrFormSyncAddBtn();
         ocrFormStatus("");
       }
       function ocrFormSyncAddBtn() {
-        var btn = document.getElementById("dutyOcrAddBtn");
-        if (!btn) return;
-        btn.hidden = !ocrFormSelected.length;
-        btn.textContent = "Seçilenleri Ekle (" + ocrFormSelected.length + ")";
+        /* Seçim düğmesi açılır pencerededir; pencere açıksa
+           sayısı tazelenir */
+        if (ocrPickCtx) ocrPickRender();
       }
       function ocrFormSectionLabel(sec) {
         var dateText = sec.date ? dutyLongDateText(sec.date) : "Tarih belgede yok";
@@ -12585,43 +12989,15 @@
       }
       /* Aday kartları çoklu seçimlidir: ad birden çok
          bölümde geçerse hepsi işaretli gelir; "Seçilenleri
-         Ekle" her adayı ayrı görev kaydeder */
+         Ekle" her adayı ayrı görev kaydeder. Kartlar ayrı
+         açılır pencerede tam görünür (form içinde kesilmez) */
       function renderOcrPick(list, nameFound) {
-        var box = document.getElementById("dutyOcrPick");
-        var listEl = document.getElementById("dutyOcrPickList");
-        if (!box || !listEl) return;
+        ocrFormPickList = list.slice();
+        ocrFormPickNameFound = !!nameFound;
         ocrFormSelected = nameFound
           ? list.map(function (sec) { return ocrFormSections.indexOf(sec); })
           : [];
-        var titleEl = document.getElementById("dutyOcrPickTitle");
-        if (titleEl) {
-          titleEl.textContent = nameFound
-            ? "Hangi görevler? Dokunarak seç."
-            : "Görevlerini listeden seç.";
-        }
-        listEl.innerHTML = "";
-        list.forEach(function (sec) {
-          var idx = ocrFormSections.indexOf(sec);
-          var isSel = ocrFormSelected.indexOf(idx) !== -1;
-          var btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "ocr-pick-card" + (isSel ? " selected" : "");
-          btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-          btn.setAttribute("data-ocr-index", String(idx));
-          var mark = document.createElement("span");
-          mark.className = "opc-mark";
-          mark.textContent = isSel ? "✓" : "";
-          var tx = document.createElement("span");
-          tx.className = "opc-text";
-          tx.textContent = ocrFormSectionLabel(sec);
-          btn.appendChild(mark);
-          btn.appendChild(tx);
-          listEl.appendChild(btn);
-        });
-        box.hidden = false;
-        ocrFormSyncAddBtn();
-        var nameBtn = document.getElementById("dutyOcrChangeNameBtn");
-        if (nameBtn) nameBtn.hidden = !ocrSavedName();
+        ocrFormOpenPick(false);
       }
       function ocrSectionFields(sec, fallbackDate) {
         var date = sec.date || fallbackDate || "";
@@ -12662,6 +13038,7 @@
       }
       function ocrFormAddSelected() {
         if (!ocrFormSelected.length) return;
+        ocrPickCloseSilent();
         var dateEl = document.getElementById("dutyDate");
         var fallbackDate = dateEl ? dateEl.value : "";
         var fieldsList = [];
@@ -12713,11 +13090,11 @@
           ocrFormApplySection(found[0]);
           return;
         }
-        renderOcrPick(found.length ? found : ocrFormSections, found.length > 0);
-        ocrFormStatus(found.length
+        ocrFormPickStatus = found.length
           ? "Adın " + found.length + " görevde geçti."
-          : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.",
-          !found.length);
+          : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.";
+        renderOcrPick(found.length ? found : ocrFormSections, found.length > 0);
+        ocrFormStatus(ocrFormPickStatus, !found.length);
       }
       function ocrFormReadFile(file) {
         var token = ++ocrFormReadToken;
@@ -12739,11 +13116,14 @@
           }
           var name = ocrSavedName();
           if (!name) {
-            var nameBox = document.getElementById("dutyOcrNameBox");
-            if (nameBox) nameBox.hidden = false;
-            ocrFormStatus("Belgede " + ocrFormSections.length +
-              " görev bölümü bulundu. Adını yaz, görevini bulayım.");
-            var nameInput = document.getElementById("dutyOcrName");
+            ocrFormPickList = ocrFormSections.slice();
+            ocrFormPickNameFound = false;
+            ocrFormSelected = [];
+            ocrFormPickStatus = "Belgede " + ocrFormSections.length +
+              " görev bölümü bulundu. Adını yaz, görevini bulayım.";
+            ocrFormStatus(ocrFormPickStatus);
+            ocrFormOpenPick(true);
+            var nameInput = document.getElementById("ocrPickName");
             if (nameInput) nameInput.focus();
             return;
           }
@@ -12792,6 +13172,7 @@
         if (show) tx.textContent = formTakimlar;
       }
       function ocrFormApplySection(sec) {
+        manualFlowStop();
         ocrFormHideBoxes();
         var titleEl = document.getElementById("dutyTitle");
         var dateEl = document.getElementById("dutyDate");
@@ -12906,66 +13287,13 @@
             camInput.click();
           });
         }
-        var nameBtn = document.getElementById("dutyOcrNameBtn");
-        var nameInput = document.getElementById("dutyOcrName");
-        function saveOcrName() {
-          var name = nameInput
-            ? nameInput.value.trim().replace(/\s+/g, " ") : "";
-          if (!name) {
-            ocrFormStatus("Önce adını soyadını yaz.", true);
-            if (nameInput) nameInput.focus();
-            return;
-          }
-          userNameRequestSave(name, function (finalName) {
-            if (!finalName) {
-              if (nameInput) nameInput.value = ocrSavedName();
-              return;
-            }
-            var nameBox = document.getElementById("dutyOcrNameBox");
-            if (nameBox) nameBox.hidden = true;
-            ocrFormSearch(finalName);
+        /* Seçim kartları açılır pencerededir; formdaki
+           "Görevleri seç" düğmesi pencereyi yeniden açar */
+        var openPickBtn = document.getElementById("dutyOcrOpenPickBtn");
+        if (openPickBtn) {
+          openPickBtn.addEventListener("click", function () {
+            if (ocrFormSections.length) ocrFormOpenPick(false);
           });
-        }
-        if (nameBtn) nameBtn.addEventListener("click", saveOcrName);
-        if (nameInput) {
-          nameInput.addEventListener("keydown", function (ev) {
-            if (ev.key === "Enter") { ev.preventDefault(); saveOcrName(); }
-          });
-        }
-        var changeNameBtn = document.getElementById("dutyOcrChangeNameBtn");
-        if (changeNameBtn) {
-          changeNameBtn.addEventListener("click", function () {
-            var nameBox = document.getElementById("dutyOcrNameBox");
-            if (nameBox) nameBox.hidden = false;
-            if (nameInput) {
-              nameInput.value = ocrSavedName();
-              nameInput.focus();
-            }
-          });
-        }
-        var pickList = document.getElementById("dutyOcrPickList");
-        if (pickList) {
-          pickList.addEventListener("click", function (ev) {
-            var card = ev.target.closest
-              ? ev.target.closest("button[data-ocr-index]") : null;
-            if (!card) return;
-            var idx = Number(card.getAttribute("data-ocr-index"));
-            if (!ocrFormSections[idx]) return;
-            var at = ocrFormSelected.indexOf(idx);
-            if (at !== -1) ocrFormSelected.splice(at, 1);
-            else ocrFormSelected.push(idx);
-            ocrFormSelected.sort(function (a, b) { return a - b; });
-            var isSel = ocrFormSelected.indexOf(idx) !== -1;
-            card.classList.toggle("selected", isSel);
-            card.setAttribute("aria-pressed", isSel ? "true" : "false");
-            var mark = card.querySelector(".opc-mark");
-            if (mark) mark.textContent = isSel ? "✓" : "";
-            ocrFormSyncAddBtn();
-          });
-        }
-        var ocrAddBtn = document.getElementById("dutyOcrAddBtn");
-        if (ocrAddBtn) {
-          ocrAddBtn.addEventListener("click", ocrFormAddSelected);
         }
         var teamRemoveBtn = document.getElementById("dutyTeamRemoveBtn");
         if (teamRemoveBtn) {
@@ -12979,11 +13307,10 @@
         var pickEl = document.getElementById("dutyShareTeamPick");
         if (pickEl) {
           pickEl.addEventListener("click", function (ev) {
-            var card = ev.target.closest
-              ? ev.target.closest("button[data-team-duty]") : null;
-            if (!card) return;
-            shareTeamSelect(Number(card.getAttribute("data-team-duty")),
-              Number(card.getAttribute("data-team-index")));
+            var openBtn = ev.target.closest
+              ? ev.target.closest("button[data-share-ocr-open]") : null;
+            if (!openBtn) return;
+            shareOcrPickOpen();
           });
         }
         var infoEl = document.getElementById("dutyShareTeamInfo");
@@ -18821,7 +19148,7 @@
           var amountEl = document.getElementById("salaryCalAmount");
           setCalMoneyInput(netEl, chosen.netSalary, netSalaryHidden());
           if (hoursEl) {
-            hoursEl.value = chosen.paidHours > 0 ? fmt(chosen.paidHours) : "";
+            hoursEl.value = chosen.paidHours > 0 ? fmtFullHours(chosen.paidHours) : "";
           }
           var chosenCal = calibrationFor(salaryState.era,
             calSelectedKey.slice(0, 4));
@@ -22771,7 +23098,7 @@
         var offsetRow = document.getElementById("endOffsetRow");
         if (offsetRow) offsetRow.hidden = isMatch;
         var laterBtnEl = document.getElementById("endLaterBtn");
-        if (laterBtnEl) laterBtnEl.hidden = isMatch;
+        if (laterBtnEl) laterBtnEl.hidden = isMatch || !!end;
         /* Maç'ta uzun açıklama yazısı yoktur; yalnızca
            "Bitiş: ... (aynı gün)" bilgisi görünür. Diğer
            görevlerde kısa düzeltme bilgisi kalır */
@@ -23166,6 +23493,7 @@
         renderSuggestions();
         renderDutyChips();
         refreshHoursField();
+        manualFlowStop();
         wizardGoStep(1);
         sheet.hidden = false;
         document.body.classList.add("sheet-open");
@@ -23181,6 +23509,7 @@
       function closeTemplateSheet() {
         var sheet = document.getElementById("templateSheet");
         if (!sheet || sheet.hidden) return;
+        manualFlowStop();
         stopVoice();
         hideTitleDropdown();
         sheet.hidden = true;
@@ -23208,6 +23537,7 @@
         endDateEl.classList.remove("invalid");
         refreshHoursField();
         openTemplateSheet();
+        manualFlowStart("title");
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
       document.getElementById("templateSheetClose").addEventListener("click", closeTemplateSheet);
@@ -23252,6 +23582,285 @@
          olunca saat kendiliğinden uygulanıp ekran kapanır. */
       var timePickerTarget = null;
       var tpAutoTimer = null;
+      /* Elle sıralı görev girişi: görev adı → başlangıç tarihi →
+         başlangıç saati/dakikası → Tamam → bitiş tarihi →
+         bitiş saati/dakikası → Tamam → (sabit ödemede tutar) →
+         özet. Akış kullanıcıyı kilitlemez; alanlara elle de
+         dokunulabilir, Geri ve adım düğmeleri çalışır. Sesle ve
+         resimden doldurma bu akışı başlatmaz. */
+      var manualFlowActive = false;
+      var manualFlowStage = "title";
+      var manualFlowSuppress = false;
+      var manualFlowSuppressFocusOpen = false;
+      var tpApplying = false;
+      function manualFlowStageLabel() {
+        var title = document.getElementById("dutyTitle").value.trim();
+        if (manualFlowStage === "startDate") return "2. Başlangıç tarihi";
+        if (manualFlowStage === "startTime") {
+          return isMatchDuty(title) ? "2. Maç başlangıcı" : "2. Başlangıç saati";
+        }
+        if (manualFlowStage === "endDate") return "2. Bitiş tarihi";
+        if (manualFlowStage === "endTime") return "2. Bitiş saati";
+        if (manualFlowStage === "fixedPay") return "2. Sabit ödeme";
+        return "2. Tarih ve saatler";
+      }
+      function manualFlowClearMarks() {
+        document.querySelectorAll("#templateSheet .manual-flow-active")
+          .forEach(function (el) { el.classList.remove("manual-flow-active"); });
+        var wrap = document.getElementById("dutyFormWrap");
+        if (wrap) wrap.dataset.manualFlowStage = manualFlowActive ? manualFlowStage : "";
+      }
+      function manualFlowSyncEndLater(focusLater) {
+        var btn = document.getElementById("endLaterBtn");
+        var endEl = document.getElementById("dutyEnd");
+        var title = document.getElementById("dutyTitle").value.trim();
+        if (!btn || !endEl) return;
+        var show = !isMatchDuty(title) && !endEl.value;
+        btn.hidden = !show;
+        btn.classList.toggle("manual-flow-active",
+          !!(show && manualFlowActive && manualFlowStage === "endTime"));
+        if (show && focusLater) {
+          requestAnimationFrame(function () {
+            btn.scrollIntoView({ block: "center" });
+            btn.focus({ preventScroll: true });
+          });
+        }
+      }
+      function manualFlowMarkStage() {
+        manualFlowClearMarks();
+        if (!manualFlowActive) return;
+        var map = { title: "dutyTitle", startDate: "dutyDate",
+          startTime: "dutyStart", endDate: "dutyEndDate",
+          endTime: "dutyEnd", fixedPay: "dutyFixedPay" };
+        var el = map[manualFlowStage]
+          ? document.getElementById(map[manualFlowStage]) : null;
+        if (el) el.classList.add("manual-flow-active");
+        if (manualFlowStage === "summary") {
+          var box = document.querySelector("#wizardStep3 .summary-box");
+          if (box) box.classList.add("manual-flow-active");
+        }
+        manualFlowSyncEndLater(false);
+      }
+      function manualFlowFocusDate(id, openPicker) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        manualFlowMarkStage();
+        requestAnimationFrame(function () {
+          if (!manualFlowActive) return;
+          el.focus({ preventScroll: true });
+          el.scrollIntoView({ block: "center" });
+          /* Tarih alanı seçili gelir; yerel takvim dokununca
+             açılır (kendiliğinden açılan takvim klavye
+             İleri akışını keser) */
+          if (openPicker === true && el.showPicker) {
+            try { el.showPicker(); } catch (e) {}
+          }
+        });
+      }
+      function manualFlowFocusField(id, selectAll) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        manualFlowMarkStage();
+        requestAnimationFrame(function () {
+          if (!manualFlowActive) return;
+          el.focus({ preventScroll: true });
+          el.scrollIntoView({ block: "center" });
+          if (selectAll && el.select) {
+            try { el.select(); } catch (e) {}
+          }
+        });
+      }
+      function manualFlowFixedPayValid() {
+        var el = document.getElementById("dutyFixedPay");
+        if (!el) return true;
+        var raw = el.value.trim();
+        if (!raw || raw === "*****" || el.dataset.fixedPayDraft) return true;
+        return /^0([.,]0+)?$/.test(raw.replace(/\s+/g, "")) ||
+          parseSalaryInput(raw) !== null;
+      }
+      function manualFlowSetStage(stage, options) {
+        options = options || {};
+        if (!manualFlowActive || voiceSeqActive) return;
+        var title = document.getElementById("dutyTitle").value.trim();
+        var isMatch = isMatchDuty(title);
+        var kind = dutyKind(title);
+        if (stage === "endTime" && isMatch) stage = "summary";
+        if (stage === "fixedPay" && kind !== "fixed") stage = "summary";
+        if (stage === "summary") {
+          var v = wizardFormValues();
+          if (!v.title) stage = "title";
+          else if (!v.date) stage = "startDate";
+          else if (!v.start) stage = "startTime";
+          else if (!isMatch && kind === "normal" && !v.end && !wizardEndLater) {
+            stage = "endTime";
+            if (options.openPicker === undefined) options.openPicker = false;
+          } else if (kind === "fixed" && !manualFlowFixedPayValid()) {
+            stage = "fixedPay";
+          }
+        }
+        manualFlowStage = stage;
+        if (stage === "title") {
+          wizardGoStep(1);
+          manualFlowMarkStage();
+          if (options.focus !== false) manualFlowFocusField("dutyTitle", true);
+          return;
+        }
+        if (stage === "summary") {
+          wizardGoStep(3);
+          manualFlowMarkStage();
+          if (options.focus !== false) {
+            requestAnimationFrame(function () {
+              var saveBtn = document.getElementById("saveDutyBtn");
+              if (saveBtn) saveBtn.focus({ preventScroll: true });
+            });
+          }
+          return;
+        }
+        wizardGoStep(2);
+        if (stage === "endDate") {
+          var endDateEl = document.getElementById("dutyEndDate");
+          var startDateEl = document.getElementById("dutyDate");
+          if (endDateEl && !endDateEl.value && startDateEl.value) {
+            endDateEl.value = startDateEl.value;
+          }
+        }
+        manualFlowMarkStage();
+        if (options.focus === false) return;
+        if (stage === "startDate") {
+          manualFlowFocusDate("dutyDate", options.openPicker);
+        } else if (stage === "endDate") {
+          manualFlowFocusDate("dutyEndDate", options.openPicker);
+        } else if (stage === "startTime") {
+          if (options.openPicker !== false) {
+            openTimePicker(document.getElementById("dutyStart"));
+          }
+        } else if (stage === "endTime") {
+          if (options.openPicker !== false) {
+            openTimePicker(document.getElementById("dutyEnd"));
+          } else if (!document.getElementById("dutyEnd").value) {
+            manualFlowSyncEndLater(true);
+          }
+        } else if (stage === "fixedPay") {
+          manualFlowFocusField("dutyFixedPay", true);
+        }
+      }
+      function manualFlowStart(stage) {
+        if (voiceSeqActive) return;
+        manualFlowActive = true;
+        manualFlowSetStage(stage || "startDate");
+      }
+      function manualFlowActivateStage(stage, options) {
+        if (voiceSeqActive) return;
+        manualFlowActive = true;
+        manualFlowSetStage(stage, options);
+      }
+      function manualFlowStop() {
+        manualFlowActive = false;
+        manualFlowStage = "title";
+        manualFlowClearMarks();
+      }
+      function manualFlowNextAfterTime(targetId, value) {
+        if (!manualFlowActive || voiceSeqActive) return;
+        var title = document.getElementById("dutyTitle").value.trim();
+        if (targetId === "dutyStart") {
+          if (!value) {
+            manualFlowSetStage("startTime", { openPicker: false, focus: false });
+            wizardShowMsg("Başlangıç saatini yaz.");
+            return;
+          }
+          manualFlowSetStage(isMatchDuty(title) ? "summary" : "endDate");
+        } else if (targetId === "dutyEnd") {
+          if (!value) {
+            manualFlowStage = "endTime";
+            wizardGoStep(2);
+            manualFlowMarkStage();
+            manualFlowSyncEndLater(true);
+            wizardShowMsg("Bitiş saatini yaz ya da Bitiş sonra girilecek düğmesine dokun.");
+            return;
+          }
+          manualFlowSetStage(dutyKind(title) === "fixed" ? "fixedPay" : "summary");
+        }
+      }
+      function manualFlowAdvance() {
+        if (!manualFlowActive || voiceSeqActive) return false;
+        if (wizardStep === 1) return false;
+        if (wizardStep === 3) { manualFlowStage = "summary"; return false; }
+        var v = wizardFormValues();
+        var isMatch = isMatchDuty(v.title);
+        var kind = dutyKind(v.title);
+        if (manualFlowStage === "title") {
+          manualFlowSetStage("startDate");
+          return true;
+        }
+        if (manualFlowStage === "startDate") {
+          if (!v.date) {
+            manualFlowSetStage("startDate");
+            wizardShowMsg("Başlangıç tarihini seç.");
+            return true;
+          }
+          manualFlowSetStage("startTime");
+          return true;
+        }
+        if (manualFlowStage === "startTime") {
+          if (!v.start) {
+            manualFlowSetStage("startTime");
+            wizardShowMsg(isMatch ? "Maçın başlangıç saatini yaz." : "Başlangıç saatini yaz.");
+            return true;
+          }
+          manualFlowSetStage(isMatch ? "summary" : "endDate");
+          return true;
+        }
+        if (manualFlowStage === "endDate") {
+          if (!v.endDate) {
+            manualFlowSetStage("endDate");
+            wizardShowMsg("Bitiş tarihini seç.");
+            return true;
+          }
+          if (v.endDate < v.date) {
+            manualFlowSetStage("endDate");
+            wizardShowMsg("Bitiş tarihi, başlangıç tarihinden önce olamaz. Bitiş tarihini kontrol et.");
+            return true;
+          }
+          manualFlowSetStage("endTime");
+          return true;
+        }
+        if (manualFlowStage === "endTime") {
+          if (v.end || wizardEndLater) {
+            manualFlowSetStage(kind === "fixed" ? "fixedPay" : "summary");
+          } else {
+            manualFlowStage = "endTime";
+            wizardGoStep(2);
+            manualFlowMarkStage();
+            manualFlowSyncEndLater(true);
+            wizardShowMsg("Bitiş saatini yaz ya da Bitiş sonra girilecek düğmesine dokun.");
+          }
+          return true;
+        }
+        if (manualFlowStage === "fixedPay") {
+          if (!manualFlowFixedPayValid()) {
+            manualFlowSetStage("fixedPay");
+            wizardShowMsg("Sabit ödemeyi TL olarak yaz. Örn. 5.000 — boş bırakırsan sonra düzenleyip ekleyebilirsin.");
+            return true;
+          }
+          manualFlowSetStage("summary");
+          return true;
+        }
+        return false;
+      }
+      function manualFlowBack() {
+        if (!manualFlowActive || voiceSeqActive) return false;
+        var kind = dutyKind(document.getElementById("dutyTitle").value.trim());
+        if (manualFlowStage === "summary") {
+          manualFlowSetStage(kind === "fixed" ? "fixedPay" : "endTime");
+          return true;
+        }
+        if (manualFlowStage === "fixedPay") { manualFlowSetStage("endTime"); return true; }
+        if (manualFlowStage === "endTime") { manualFlowSetStage("endDate"); return true; }
+        if (manualFlowStage === "endDate") { manualFlowSetStage("startTime"); return true; }
+        if (manualFlowStage === "startTime") { manualFlowSetStage("startDate"); return true; }
+        if (manualFlowStage === "startDate") { manualFlowSetStage("title"); return true; }
+        return false;
+      }
       function tpPad(n) { return (n < 10 ? "0" : "") + n; }
       function tpHourEl() { return document.getElementById("tpHourInput"); }
       function tpMinuteEl() { return document.getElementById("tpMinuteInput"); }
@@ -23259,10 +23868,34 @@
       function tpCancelAuto() {
         if (tpAutoTimer) { clearTimeout(tpAutoTimer); tpAutoTimer = null; }
       }
+      function tpSelectAll(input) {
+        if (!input) return;
+        try { input.select(); } catch (e) {}
+        try { input.setSelectionRange(0, input.value.length); } catch (e) {}
+      }
+      function tpSelectAllSoon(input) {
+        if (!input) return;
+        var initialValue = input.value;
+        tpSelectAll(input);
+        /* Gecikmeli yeniden işaretleme yalnızca değer hâlâ
+           aynıysa yapılır; hızlı yazılan ilk rakam ezilmez */
+        requestAnimationFrame(function () {
+          if (document.activeElement === input && input.value === initialValue) {
+            tpSelectAll(input);
+          }
+        });
+        setTimeout(function () {
+          if (document.activeElement === input && input.value === initialValue) {
+            tpSelectAll(input);
+          }
+        }, 0);
+      }
       function tpFocus(input) {
         if (!input) return;
         input.focus({ preventScroll: true });
-        try { input.select(); } catch (e) {}
+        /* Alana geçilince içindeki saat/dakika tümüyle işaretli
+           gelir; rakam yazılınca eski değerin yerine geçer */
+        tpSelectAllSoon(input);
       }
       function tpScheduleApply() {
         tpCancelAuto();
@@ -23279,6 +23912,15 @@
         /* Maçta bitiş saati kendiliğinden hesaplanır; dokununca açılmaz */
         if (input.id === "dutyEnd" &&
             isMatchDuty(document.getElementById("dutyTitle").value)) return;
+        var pickerNow = document.getElementById("timePicker");
+        if (pickerNow && !pickerNow.hidden && timePickerTarget === input) return;
+        if ((input.id === "dutyStart" || input.id === "dutyEnd") &&
+            !voiceSeqActive) {
+          manualFlowActive = true;
+          manualFlowStage = input.id === "dutyStart" ? "startTime" : "endTime";
+          wizardGoStep(2);
+          manualFlowMarkStage();
+        }
         tpCancelAuto();
         timePickerTarget = input;
         buildTpWheels();
@@ -23297,15 +23939,39 @@
               isMatchDuty(document.getElementById("dutyTitle").value)
               ? "Maç Başlangıcı" : "Başlangıç Saati");
         document.getElementById("timePicker").hidden = false;
-        /* Klavye kendiliğinden açılmaz; önce kaydırarak seçilir,
-           rakamlara dokunulursa klavye o zaman çıkar */
-        requestAnimationFrame(tpSyncWheelsFromInputs);
+        /* Seçici saat alanı işaretli açılır; kullanıcı silmeden
+           hemen yazabilir, isterse sütunları kaydırabilir */
+        requestAnimationFrame(function () {
+          tpLayoutWheels();
+          tpSyncWheelsFromInputs();
+          tpFocus(tpHourEl());
+        });
       }
       /* Kaydırılabilir saat/dakika sütunları bir kez kurulur;
          ortadaki değer seçilidir, dokununca da o değere kayar */
       var tpWheelsBuilt = false;
       function tpWheelEl(kind) {
         return document.getElementById(kind === "hour" ? "tpHourWheel" : "tpMinuteWheel");
+      }
+      /* Sütun yüksekliği klavye/panel ölçüsüne göre değişir;
+         üst-alt boşluk, seçili değer her yükseklikte ortadaki
+         44px'lik bandın tam ortasına gelecek şekilde ayarlanır.
+         Böylece 21-23 gibi son saatler de ortalanabilir ve
+         programlı kaydırma değeri değiştirmez */
+      function tpLayoutWheels() {
+        ["hour", "minute"].forEach(function (kind) {
+          var wheel = tpWheelEl(kind);
+          if (!wheel || !wheel.clientHeight) return;
+          var pad = Math.max(0, (wheel.clientHeight - 44) / 2);
+          wheel.style.paddingTop = pad + "px";
+          wheel.style.paddingBottom = pad + "px";
+        });
+      }
+      function tpRelayoutWheels() {
+        var picker = document.getElementById("timePicker");
+        if (!picker || picker.hidden) return;
+        tpLayoutWheels();
+        tpSyncWheelsFromInputs();
       }
       function tpMarkWheelSelected(kind, value) {
         var wheel = tpWheelEl(kind);
@@ -23384,20 +24050,35 @@
       }
       function closeTimePicker() {
         tpCancelAuto();
+        var target = timePickerTarget;
+        var wasApplying = tpApplying;
         document.getElementById("timePicker").hidden = true;
-        if (timePickerTarget && timePickerTarget.focus) {
-          timePickerTarget.focus({ preventScroll: true });
+        if (target && target.focus) {
+          manualFlowSuppressFocusOpen = true;
+          target.focus({ preventScroll: true });
+          setTimeout(function () { manualFlowSuppressFocusOpen = false; }, 0);
         }
         timePickerTarget = null;
+        if (!wasApplying && manualFlowActive && target &&
+            (target.id === "dutyStart" || target.id === "dutyEnd")) {
+          manualFlowStage = target.id === "dutyStart" ? "startTime" : "endTime";
+          manualFlowMarkStage();
+          if (target.id === "dutyEnd" && !target.value) {
+            manualFlowSyncEndLater(false);
+          }
+        }
       }
       function applyTimePicker(value) {
         var target = timePickerTarget;
+        tpApplying = true;
         closeTimePicker();
+        tpApplying = false;
         if (!target) return;
         target.value = value;
         target.classList.remove("invalid");
         target.dispatchEvent(new Event("input", { bubbles: true }));
         target.dispatchEvent(new Event("change", { bubbles: true }));
+        manualFlowNextAfterTime(target.id, value);
       }
       function tpApplyTyped() {
         var hourDigits = tpDigits(tpHourEl().value);
@@ -23468,31 +24149,43 @@
         this.value = digits;
       });
       tpHourEl().addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === "ArrowRight") {
+        if (ev.key === "Enter" || ev.key === "ArrowRight" ||
+            (ev.key === "Tab" && !ev.shiftKey)) {
           ev.preventDefault();
           tpFocus(tpMinuteEl());
         }
       });
       tpMinuteEl().addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter") {
+        if (ev.key === "Enter" || (ev.key === "Tab" && !ev.shiftKey)) {
           ev.preventDefault();
           tpCancelAuto();
           tpApplyTyped();
-        } else if ((ev.key === "Backspace" && !this.value) || ev.key === "ArrowLeft") {
+        } else if ((ev.key === "Backspace" && !this.value) ||
+            ev.key === "ArrowLeft" || (ev.key === "Tab" && ev.shiftKey)) {
           ev.preventDefault();
           tpFocus(tpHourEl());
         }
       });
       [tpHourEl(), tpMinuteEl()].forEach(function (input) {
+        /* Klavyedeki İleri ile, Tab ile ya da kutuya dokunarak
+           alana gelinince değer tümüyle işaretli olur. Dokunmada
+           tarayıcı imleci sonradan yerleştirebildiği için seçim
+           odak ve dokunma sonrasında da yenilenir */
         input.addEventListener("focus", function () {
-          var el = this;
-          setTimeout(function () {
-            if (document.activeElement === el) {
-              try { el.select(); } catch (e) {}
-            }
-          }, 0);
+          tpSelectAllSoon(this);
+        });
+        input.addEventListener("click", function () {
+          tpSelectAllSoon(this);
+        });
+        input.addEventListener("pointerup", function () {
+          tpSelectAllSoon(this);
         });
       });
+      /* Klavye açılıp panel kısalınca sütunlar yeniden ortalanır */
+      window.addEventListener("resize", tpRelayoutWheels);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", tpRelayoutWheels);
+      }
       document.getElementById("tpOkBtn").addEventListener("click", function () {
         tpCancelAuto();
         tpApplyTyped();
@@ -23563,6 +24256,7 @@
         msg.className = "msg"; msg.textContent = "";
         refreshHoursField();
         wizardGoStep(1);
+        manualFlowStart("title");
       });
       /* ---------- Açılır kapanır bölümler ---------- */
       /* Başa Dön düğmesi yalnızca şu başlıklarda olur:
@@ -24274,6 +24968,7 @@
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
         openTemplateSheet();
+        manualFlowStart("title");
       }
 
       function submitDuty() {
@@ -24537,6 +25232,8 @@
           autoEndSig: autoEndSig,
           autoEndHours: autoEndHours,
           wizardEndLater: wizardEndLater,
+          manualFlowActive: !!manualFlowActive,
+          manualFlowStage: manualFlowStage,
           wizardConfirmedSig: wizardConfirmedSig,
           wizardNewDutyOpen: wizardNewDutyOpen,
           newDutyWrapHidden: wrap ? !!wrap.hidden : true,
@@ -24566,7 +25263,8 @@
           snap.fixedPayMasked, snap.formMatchPeriod, snap.saha, snap.formTakimlar,
           snap.sahaPendingPhrase, snap.sahaChoiceNames.join(","),
           snap.formPreservedHours, snap.autoEndSig, snap.autoEndHours,
-          snap.wizardEndLater, snap.wizardConfirmedSig,
+          snap.wizardEndLater, snap.manualFlowActive, snap.manualFlowStage,
+          snap.wizardConfirmedSig,
           snap.wizardNewDutyOpen, snap.newDutyWrapHidden,
           snap.dutyWheelSelectedTitle, snap.dutyWheelPending,
           snap.voiceEndExplicit, snap.voiceEndLaterSpoken,
@@ -24688,6 +25386,8 @@
         autoEndSig = snap.autoEndSig;
         autoEndHours = snap.autoEndHours;
         wizardEndLater = snap.wizardEndLater;
+        manualFlowActive = !!snap.manualFlowActive;
+        manualFlowStage = snap.manualFlowStage || "title";
         wizardConfirmedSig = snap.wizardConfirmedSig;
         wizardNewDutyOpen = snap.wizardNewDutyOpen;
         dutyWheelSelectedTitle = snap.dutyWheelSelectedTitle;
@@ -24715,6 +25415,7 @@
         });
         refreshHoursField();
         wizardGoStep(snap.step || 1);
+        manualFlowMarkStage();
         var wrap = document.getElementById("newDutyWrap");
         if (wrap) wrap.hidden = false;
         dutyWheelSig = "";
@@ -25128,6 +25829,8 @@
           voiceSeq.dayMode = !!seqV.endDate;
         }
         wizardGoStep(2);
+        if (seqWasActive) manualFlowStop();
+        else if (!manualFlowSuppress) manualFlowStart("startDate");
       }
       /* Görev tekerleği: üstte yeşil yazı kutusu, altında
          tekerlek. Kutuya yazıldıkça tekerlekteki kartlar
@@ -25664,7 +26367,8 @@
         /* Adım 2 başlığı ve bitiş günü çubuğu */
         var step2Title = document.getElementById("wizardStep2Title");
         if (step2Title) {
-          step2Title.textContent = "2. Tarih ve saatler";
+          step2Title.textContent = manualFlowActive
+            ? manualFlowStageLabel() : "2. Tarih ve saatler";
         }
         var barTitle = document.getElementById("endDateBarTitle");
         if (barTitle) {
@@ -25696,6 +26400,7 @@
         }
         var laterBtn = document.getElementById("endLaterBtn");
         if (laterBtn) {
+          laterBtn.hidden = c.isMatch || !!v.end;
           var later = wizardEndLater && !v.end;
           laterBtn.classList.toggle("active", later);
           laterBtn.setAttribute("aria-pressed", later ? "true" : "false");
@@ -25819,6 +26524,7 @@
         }
         var saveBtn = document.getElementById("saveDutyBtn");
         if (saveBtn) { saveBtn.hidden = false; }
+        manualFlowMarkStage();
         noteDutyFormChanged();
       }
       function wizardGoStep(n) {
@@ -25913,6 +26619,16 @@
         if (warnBox) warnBox.hidden = true;
         var keys = missing.map(function (f) { return f.key; });
         voiceSeqAnnounceMissing("", keys, true);
+        if (!voiceSeqActive && keys.length) {
+          var stageMap = { title: "title", startDate: "startDate",
+            startTime: "startTime", endDate: "endDate",
+            endTime: "endTime", fixedPay: "fixedPay" };
+          var st = stageMap[keys[0]];
+          if (st) {
+            manualFlowActivateStage(st,
+              st === "endTime" ? { openPicker: false } : undefined);
+          }
+        }
       }
       function wizardSaveGate() {
         var missing = wizardMissingFields();
@@ -25964,7 +26680,7 @@
           }
           if (v.end && v.endDate === v.date && v.end <= v.start) {
             wizardGoStep(2);
-            wizardShowMsg("Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa Ertesi gün düğmesine dokun.");
+            wizardShowMsg("Bitiş aynı günse bitiş saati başlangıçtan sonra olmalı. Görev ertesi gün bitiyorsa bitiş tarihini ertesi gün seç.");
             return false;
           }
         }
@@ -25988,6 +26704,7 @@
           applyDutyProfile(profile.title,
             profile.monthScoped ? profile : null);
           wizardGoStep(2);
+          if (!manualFlowSuppress) manualFlowStart("startDate");
           return true;
         }
         /* Maçta dokunmadan sonra seçilen Gündüz/Gece,
@@ -25996,6 +26713,7 @@
         return true;
       }
       function wizardPrimaryAction() {
+        if (manualFlowActive && wizardStep === 2 && manualFlowAdvance()) return;
         if (wizardStep === 1 && dutyWheelConsumeSelection()) return;
         if (wizardStep === 1 && editingId === null) {
           /* Yazılan ad tam uyan ya da tek uyan görevse İleri o
@@ -26020,8 +26738,10 @@
           }
         }
         if (wizardStep < 3) {
+          var wasStep = wizardStep;
           if (!wizardValidate(wizardStep)) return;
           wizardGoStep(wizardStep + 1);
+          if (wasStep === 1) manualFlowStart("startDate");
           return;
         }
         wizardSaveAction();
@@ -26034,6 +26754,7 @@
       function wizardSaveAction() {
         /* 1. adımda mavi seçili görev varsa önce o hazırlanır;
            kutuda tek görev tanınmışsa Kaydet o görevle sürer */
+        manualFlowSuppress = true;
         if (wizardStep === 1 && editingId === null &&
             !dutyWheelConsumeSelection()) {
           var typedProf = resolveTypedTitleProfile();
@@ -26044,6 +26765,7 @@
         } else if (wizardStep === 1) {
           dutyWheelConsumeSelection();
         }
+        manualFlowSuppress = false;
         /* Eksik alan varsa kayıt yapılmaz; eksik alan
            kırmızı işaretlenir (düğme ve sesli kaydet) */
         if (!wizardSaveGate()) return;
@@ -26063,6 +26785,7 @@
       }
       document.getElementById("saveDutyBtn").addEventListener("click", wizardSaveAction);
       function wizardAfterSubmit() {
+        manualFlowStop();
         stopVoice();
         voiceStatus("");
         wizardConfirmedSig = "";
@@ -26083,16 +26806,34 @@
         document.querySelectorAll(".wizard-step-dot").forEach(function (dot) {
           dot.addEventListener("click", function () {
             var n = +dot.getAttribute("data-wstep");
-            if (n < wizardStep) { wizardGoStep(n); return; }
+            if (n < wizardStep) {
+              wizardGoStep(n);
+              if (manualFlowActive) {
+                manualFlowSetStage(n === 1 ? "title" : "startDate");
+              }
+              return;
+            }
             /* Mavi seçili görev varken ileri adım düğmesi de
                İleri gibi seçili görevle devam eder */
             if (n > wizardStep && wizardStep === 1 &&
                 dutyWheelConsumeSelection()) return;
+            if (n > wizardStep && manualFlowActive) {
+              manualFlowAdvance();
+              return;
+            }
+            if (n > wizardStep && wizardStep === 1) {
+              if (wizardValidate(1)) {
+                wizardGoStep(2);
+                manualFlowStart("startDate");
+              }
+              return;
+            }
             if (n > wizardStep && wizardValidate(wizardStep)) wizardGoStep(n);
           });
         });
         var backBtn = document.getElementById("wizardBackBtn");
         if (backBtn) backBtn.addEventListener("click", function () {
+          if (manualFlowBack()) return;
           wizardGoStep(wizardStep - 1);
         });
         /* Özetteki Düzenle: görev eklenmeden önce tarih ve saat
@@ -26101,16 +26842,36 @@
         var summaryEditBtn = document.getElementById("summaryEditBtn");
         if (summaryEditBtn) summaryEditBtn.addEventListener("click", function () {
           wizardGoStep(2);
+          manualFlowStart("startDate");
         });
         /* "+ Yeni görev yaz" kutunun kendisidir: dokununca
            klavye açılır, yazıldıkça uyan görevler kutunun
            içinde satır satır süzülür */
         function setQuickDate(offset) {
+          /* Bitiş tarihi adımında Yarın: bitiş tarihi
+             başlangıcın bir gün sonrasına ayarlanır ve akış
+             bitiş saatine ilerler. Başlangıç adımında
+             Bugün/Yarın başlangıç tarihini seçer (Bugün
+             kendiliğinden bugündür) ve akış başlangıç
+             saatine ilerler. */
+          if (manualFlowActive && manualFlowStage === "endDate" && offset === 1) {
+            var startVal = document.getElementById("dutyDate").value || dateOffsetStr(0);
+            var endDateEl = document.getElementById("dutyEndDate");
+            endDateEl.value = addDaysStr(startVal, 1);
+            endDateEl.classList.remove("invalid");
+            voiceEndDateExplicit = true;
+            if (voiceSeqActive) { voiceSeq.dayMode = true; voiceSeq.endDate = true; }
+            endDateEl.dispatchEvent(new Event("input", { bubbles: true }));
+            refreshHoursField();
+            manualFlowSetStage("endTime");
+            return;
+          }
           if (voiceSeqActive) voiceSeq.startDate = true;
           var dateEl = document.getElementById("dutyDate");
           dateEl.value = dateOffsetStr(offset);
           dateEl.dispatchEvent(new Event("input", { bubbles: true }));
           dateEl.dispatchEvent(new Event("change", { bubbles: true }));
+          if (!voiceSeqActive) manualFlowActivateStage("startTime");
         }
         var todayBtn = document.getElementById("quickTodayBtn");
         var tomorrowBtn = document.getElementById("quickTomorrowBtn");
@@ -26128,24 +26889,11 @@
           endDateEl.classList.remove("invalid");
           refreshHoursField();
         }
-        var sameBtn = document.getElementById("endSameDayBtn");
-        var nextBtn = document.getElementById("endNextDayBtn");
-        var plusBtn = document.getElementById("endPlusDayBtn");
-        if (sameBtn) sameBtn.addEventListener("click", function () { setEndOffset(0); });
-        /* Ertesi gün: yalnızca bitiş tarihi bir sonraki gün
-           olur, başlangıç tarihi ve saati değişmez; hemen
-           bitiş saati seçimine geçilir. Sesle söyleyince
-           seçici açılmaz, ses akışı sürer */
-        if (nextBtn) nextBtn.addEventListener("click", function () {
-          setEndOffset(1);
-          if (!endPickerSuppress &&
-              !isMatchDuty(document.getElementById("dutyTitle").value)) {
-            openTimePicker(document.getElementById("dutyEnd"));
-          }
-        });
-        if (plusBtn) plusBtn.addEventListener("click", function () {
-          setEndOffset(wizardComputed().offset + 1);
-        });
+        /* Aynı gün / Ertesi gün / +1 gün düğmeleri kaldırıldı
+           (Caner, 2026-12-19): bitiş tarihi sıralı akışta
+           tarih adımından seçilir; bitiş saati başlangıçtan
+           küçükse görev ertesi gün biter kuralı kendiliğinden
+           uygulanır. Yarın düğmesi korunur. */
         var laterBtn = document.getElementById("endLaterBtn");
         if (laterBtn) laterBtn.addEventListener("click", function () {
           if (wizardEndLater && !document.getElementById("dutyEnd").value) {
@@ -26161,8 +26909,94 @@
             var v = wizardFormValues();
             if (v.date) document.getElementById("dutyEndDate").value = v.date;
             refreshHoursField();
+            if (manualFlowActive && !voiceSeqActive) {
+              manualFlowSetStage(
+                dutyKind(v.title) === "fixed" ? "fixedPay" : "summary");
+            }
           }
         });
+        /* Sıralı akış alan geçişleri: tarih seçilince saat
+           adımına, klavye İleri/Tab aynı sırayla ilerler.
+           Alanlara elle dokunmak da akışı o alana getirir. */
+        var startDateElF = document.getElementById("dutyDate");
+        var endDateElF = document.getElementById("dutyEndDate");
+        if (startDateElF) {
+          startDateElF.addEventListener("focus", function () {
+            if (!voiceSeqActive) {
+              manualFlowActivateStage("startDate", { openPicker: false, focus: false });
+            }
+          });
+          startDateElF.addEventListener("change", function () {
+            if (manualFlowActive && manualFlowStage === "startDate" && this.value) {
+              manualFlowSetStage("startTime");
+            }
+          });
+          startDateElF.addEventListener("keydown", function (ev) {
+            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
+              ev.preventDefault();
+              manualFlowAdvance();
+            }
+          });
+        }
+        if (endDateElF) {
+          endDateElF.addEventListener("focus", function () {
+            if (!voiceSeqActive && !this.disabled) {
+              manualFlowActivateStage("endDate", { openPicker: false, focus: false });
+            }
+          });
+          endDateElF.addEventListener("change", function () {
+            if (manualFlowActive && manualFlowStage === "endDate" && this.value) {
+              manualFlowSetStage("endTime");
+            }
+          });
+          endDateElF.addEventListener("keydown", function (ev) {
+            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
+              ev.preventDefault();
+              manualFlowAdvance();
+            }
+          });
+        }
+        ["dutyStart", "dutyEnd"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener("focus", function () {
+            if (manualFlowSuppressFocusOpen || tpApplying || voiceSeqActive) return;
+            var picker = document.getElementById("timePicker");
+            if (picker && !picker.hidden) return;
+            if (id === "dutyEnd" &&
+                isMatchDuty(document.getElementById("dutyTitle").value)) return;
+            manualFlowActivateStage(id === "dutyStart" ? "startTime" : "endTime");
+          });
+        });
+        var titleElF = document.getElementById("dutyTitle");
+        if (titleElF) {
+          titleElF.addEventListener("focus", function () {
+            if (!voiceSeqActive) {
+              manualFlowActivateStage("title", { focus: false });
+            }
+          });
+          titleElF.addEventListener("keydown", function (ev) {
+            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive &&
+                wizardStep === 1 && !ev.defaultPrevented) {
+              ev.preventDefault();
+              wizardPrimaryAction();
+            }
+          });
+        }
+        var fixedElF = document.getElementById("dutyFixedPay");
+        if (fixedElF) {
+          fixedElF.addEventListener("focus", function () {
+            if (!voiceSeqActive) {
+              manualFlowActivateStage("fixedPay", { focus: false });
+            }
+          });
+          fixedElF.addEventListener("keydown", function (ev) {
+            if (ev.key === "Tab" && !ev.shiftKey && manualFlowActive) {
+              ev.preventDefault();
+              manualFlowAdvance();
+            }
+          });
+        }
         var confirmBtn = document.getElementById("wizardWarnConfirmBtn");
         if (confirmBtn) confirmBtn.addEventListener("click", function () {
           if (!wizardSaveGate()) return;
@@ -29552,11 +30386,11 @@
           voiceFeedback(raw, "Önce başlangıç tarihini söyle.");
           return;
         }
-        endPickerSuppress = true;
-        if (offset === 0) document.getElementById("endSameDayBtn").click();
-        else if (offset === 1) document.getElementById("endNextDayBtn").click();
-        else document.getElementById("endPlusDayBtn").click();
-        endPickerSuppress = false;
+        /* Düğmeler kaldırıldı; sesli "aynı gün / ertesi gün /
+           +1 gün" bitiş tarihini doğrudan ayarlar */
+        var targetOffset = offset > 1 ? wizardComputed().offset + 1 : offset;
+        document.getElementById("dutyEndDate").value =
+          addDaysStr(v.date, targetOffset);
         refreshHoursField();
         var endDate = document.getElementById("dutyEndDate").value;
         var off = dayDiffStr(v.date, endDate);
@@ -33899,7 +34733,7 @@
         var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
           '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
           '<numFmts count="2">' +
-          '<numFmt numFmtId="164" formatCode="#,##0.###"/>' +
+          '<numFmt numFmtId="164" formatCode="#,##0.00"/>' +
           '<numFmt numFmtId="165" formatCode="&quot;₺&quot;#,##0.00"/>' +
           "</numFmts>" +
           '<fonts count="4">' +
@@ -35873,8 +36707,79 @@
         var ocr = mpShareState.ocr;
         ocr.token++;
         ocr.status = ""; ocr.sections = []; ocr.selectedList = [];
+        ocr.allSections = [];
         ocr.nameFound = false; ocr.removed = false;
+        mpOcrPending = [];
+        ocrPickCloseSilent();
         mpShareOcrRender();
+      }
+      /* Maçı Paylaş seçimleri de açılır pencerede yapılır */
+      var mpOcrPending = [];
+      function mpOcrPickOpen() {
+        var ocr = mpShareState.ocr;
+        if (ocr.status !== "ok" || !ocr.sections.length) return;
+        mpOcrPending = (ocr.selectedList || []).slice();
+        ocrPickOpen({
+          nameBoxOpen: false,
+          statusText: function () {
+            return mpShareState.ocr.nameFound ? ""
+              : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.";
+          },
+          groups: function () {
+            var o = mpShareState.ocr;
+            return [{
+              title: o.nameFound
+                ? "Hangi görevler? Dokunarak seç."
+                : "Adın belgede bulunamadı. Görevini listeden seç.",
+              cards: o.sections.map(function (sec, idx) {
+                return {
+                  label: ocrFormSectionLabel(sec),
+                  selected: mpOcrPending.indexOf(idx) !== -1
+                };
+              })
+            }];
+          },
+          toggle: function (gi, ci) {
+            var at = mpOcrPending.indexOf(ci);
+            if (at !== -1) mpOcrPending.splice(at, 1);
+            else mpOcrPending.push(ci);
+            mpOcrPending.sort(function (a, b) { return a - b; });
+          },
+          addLabel: function () {
+            return "Seçilenleri Ekle (" + mpOcrPending.length + ")";
+          },
+          canAdd: function () { return true; },
+          onAdd: function () {
+            var o = mpShareState.ocr;
+            o.selectedList = mpOcrPending.filter(function (i) {
+              return !!o.sections[i];
+            });
+            o.removed = false;
+            ocrPickCloseSilent();
+            mpShareOcrRender();
+            mpRefreshShareText("ocr");
+          },
+          onNameChange: function (finalName) {
+            var o = mpShareState.ocr;
+            var all = o.allSections && o.allSections.length
+              ? o.allSections : o.sections;
+            var hasPersonnel = all.some(function (sec) {
+              return sec.personnel && sec.personnel.length;
+            });
+            if (!hasPersonnel) return;
+            var cand = shareOcrCandidates(all, finalName);
+            o.sections = cand.candidates;
+            o.nameFound = cand.nameFound;
+            o.removed = false;
+            o.selectedList = cand.nameFound
+              ? cand.candidates.map(function (_, ix) { return ix; })
+              : (cand.candidates.length === 1 ? [0] : []);
+            mpOcrPending = o.selectedList.slice();
+            mpShareOcrRender();
+            mpRefreshShareText("ocr");
+            ocrPickRender();
+          }
+        });
       }
       function mpShareOcrSetProgress(p) {
         var el = document.getElementById("mpShareOcrStatus");
@@ -35921,12 +36826,14 @@
             shareOcrUserName("mpShareName"));
           ocr.status = "ok";
           ocr.sections = cand.candidates;
+          ocr.allSections = uniq;
           ocr.nameFound = cand.nameFound;
           ocr.selectedList = cand.nameFound
             ? cand.candidates.map(function (_, ix) { return ix; })
             : (cand.candidates.length === 1 ? [0] : []);
           mpShareOcrRender();
           mpRefreshShareText("ocr");
+          mpOcrPickOpen();
         }).catch(function () {
           if (token !== ocr.token) return;
           ocr.status = "fail";
@@ -35951,24 +36858,12 @@
             ? "Hangi görevler? Dokunarak seç."
             : "Adın belgede bulunamadı. Görevini listeden seç.";
           pickEl.appendChild(title);
-          ocr.sections.forEach(function (sec, idx) {
-            var isSel = !ocr.removed &&
-              (ocr.selectedList || []).indexOf(idx) !== -1;
-            var btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "share-team-card" + (isSel ? " selected" : "");
-            btn.setAttribute("aria-pressed", isSel ? "true" : "false");
-            btn.setAttribute("data-mp-ocr-index", String(idx));
-            var mark = document.createElement("span");
-            mark.className = "stc-mark";
-            mark.textContent = isSel ? "✓" : "";
-            var tx = document.createElement("span");
-            tx.className = "stc-text";
-            tx.textContent = ocrFormSectionLabel(sec);
-            btn.appendChild(mark);
-            btn.appendChild(tx);
-            pickEl.appendChild(btn);
-          });
+          var openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "btn ocr-open-pick-btn";
+          openBtn.textContent = "Görevleri seç";
+          openBtn.setAttribute("data-mp-ocr-open", "1");
+          pickEl.appendChild(openBtn);
           var selSecs = mpShareOcrSelectedSections();
           if (selSecs.length) {
             infoShown = true;
@@ -36374,10 +37269,10 @@
         var ocrPick = document.getElementById("mpShareOcrPick");
         if (ocrPick) {
           ocrPick.addEventListener("click", function (ev) {
-            var card = ev.target.closest
-              ? ev.target.closest("button[data-mp-ocr-index]") : null;
-            if (!card) return;
-            mpShareOcrToggle(Number(card.getAttribute("data-mp-ocr-index")));
+            var openBtn = ev.target.closest
+              ? ev.target.closest("button[data-mp-ocr-open]") : null;
+            if (!openBtn) return;
+            mpOcrPickOpen();
           });
         }
         var ocrInfo = document.getElementById("mpShareOcrInfo");
