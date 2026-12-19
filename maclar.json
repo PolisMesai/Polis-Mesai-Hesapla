@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T15:59:54+02:00",
+ "guncelleme": "2026-12-19T16:02:42+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -799,8 +799,8 @@
      "ev": "Hamitköy ŞHSK",
      "dep": "Tuzlaspor",
      "saha": "Hamitköy Esat Erdoğmuş Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 0,
      "durum": "canli"
     },
     {
