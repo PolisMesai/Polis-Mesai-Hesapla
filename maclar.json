@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T17:13:38+02:00",
+ "guncelleme": "2026-12-19T17:21:05+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -101,7 +101,93 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "19",
+       "tur": "gol",
+       "oyuncu": "Emre Nazik",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "28",
+       "tur": "gol",
+       "oyuncu": "Billy Auta Michael",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "35",
+       "tur": "degisiklik",
+       "oyuncu": "Babatunde Temitope Adeniji → Tuğrul Çiftçioğlu",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Yorulmaz → Kaan Karacaaslan",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "64",
+       "tur": "degisiklik",
+       "oyuncu": "Emre Nazik → Mehmet Öztürk",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "64",
+       "tur": "degisiklik",
+       "oyuncu": "Alp Gazi Emirkanı → Arseven Dağer",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "65",
+       "tur": "gol",
+       "oyuncu": "Alp Gazi Emirkanı",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "72",
+       "tur": "sari",
+       "oyuncu": "Muhammet Hasan Çirkin",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Kaan Erdoğan → Hasan Çakır",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Arcan Erçelik → Hüseyin Merteroğlu",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "80",
+       "tur": "gol",
+       "oyuncu": "Tuğrul Çiftçioğlu",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Yusuf Yıldız → Hüseyin Çiftçi",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "83",
+       "tur": "sari",
+       "oyuncu": "Mehmet Öztürk",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "89",
+       "tur": "gol",
+       "oyuncu": "Muhammet Hasan Çirkin",
+       "takim": "Baf Ülkü Yurdu"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -113,7 +199,21 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/a3407883-fcae-4768-8910-af8e1a907457-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "49",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Aslanköy GSD"
+      },
+      {
+       "dk": "86",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Aslanköy GSD"
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -276,7 +376,39 @@
      "skorDep": 3,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "17",
+       "tur": "gol",
+       "oyuncu": "Godwin Arewa",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "32",
+       "tur": "gol",
+       "oyuncu": "Erkan Yolaç",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "50",
+       "tur": "gol",
+       "oyuncu": "Godwin Arewa",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "58",
+       "tur": "gol",
+       "oyuncu": "Erkan Yolaç",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Mevlüt Önal",
+       "takim": "Göçmenköy İYSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -288,7 +420,99 @@
      "skorDep": 12,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "3",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "4",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "6",
+       "tur": "gol",
+       "oyuncu": "Hasan Hüseyin Ölmez",
+       "takim": "Geçitkale GSK"
+      },
+      {
+       "dk": "13",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "14",
+       "tur": "gol",
+       "oyuncu": "Eren Aksal",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "19",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "25",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "50",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "53",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "65",
+       "tur": "gol",
+       "oyuncu": "Mustafa Tunç",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "66",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "74",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "77",
+       "tur": "gol",
+       "oyuncu": "İlyas Yılmaz",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "81",
+       "tur": "gol",
+       "oyuncu": "Hasan Hüseyin Ölmez",
+       "takim": "Geçitkale GSK"
+      },
+      {
+       "dk": "89",
+       "tur": "gol",
+       "oyuncu": "Tochi Shaun Ukpeli",
+       "takim": "Geçitkale GSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -300,7 +524,33 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "14",
+       "tur": "gol",
+       "oyuncu": "Mehmet Ergen",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "24",
+       "tur": "gol",
+       "oyuncu": "Oladimeji Adewole",
+       "takim": "Mormenekşe GBSK"
+      },
+      {
+       "dk": "30",
+       "tur": "gol",
+       "oyuncu": "Ahmet Şenyer",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "66",
+       "tur": "gol",
+       "oyuncu": "Süleyman Şeb",
+       "takim": "Akdoğan SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -312,7 +562,39 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "29",
+       "tur": "gol",
+       "oyuncu": "Güvenç Sakallıoğlu",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "51",
+       "tur": "gol",
+       "oyuncu": "Praise Samuel Adebisi",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "58",
+       "tur": "gol",
+       "oyuncu": "Yankı Aktül",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "78",
+       "tur": "gol",
+       "oyuncu": "Praise Samuel Adebisi",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Yiğit Can Ayaz",
+       "takim": "M. Hacıali Yılmazköy SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -324,7 +606,129 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d8/1134fb64-723c-4f54-a991-0cf181b1a15d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "7",
+       "tur": "gol",
+       "oyuncu": "Albert Junior Hilary",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "16",
+       "tur": "gol",
+       "oyuncu": "Malik Yakubu",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "19",
+       "tur": "gol",
+       "oyuncu": "Mehmet Tekin",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "28",
+       "tur": "sari",
+       "oyuncu": "Ahmet Sezer Artan",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "38",
+       "tur": "sari",
+       "oyuncu": "Ahmet Avcı",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "41",
+       "tur": "sari",
+       "oyuncu": "Aydın Aygın",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "41",
+       "tur": "sari",
+       "oyuncu": "Engin Keleş",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "43",
+       "tur": "gol",
+       "oyuncu": "Berkant İstanbul (Penaltı)",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Ahmet Avcı → Murat Beşli",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Timuçin Tansever → Murat Erişik",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "66",
+       "tur": "sari",
+       "oyuncu": "Salih Zencirkıran",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "67",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Tekin → Ali Atıcı",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "67",
+       "tur": "degisiklik",
+       "oyuncu": "Koral Saymaz → Diren Niyazi Karataş",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "78",
+       "tur": "sari",
+       "oyuncu": "Joseph Ofori",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "80",
+       "tur": "degisiklik",
+       "oyuncu": "Toykan Hacet → İsmail Şaban",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "80",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Uçar → Ahmet Saygı",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "81",
+       "tur": "sari",
+       "oyuncu": "Memduh Sarıoğlu",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "82",
+       "tur": "sari",
+       "oyuncu": "Zeki Kaşifoğlu",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "87",
+       "tur": "degisiklik",
+       "oyuncu": "Memduh Sarıoğlu → Ayden Numanzade",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "88",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Yaşar → Ceylan Taneri",
+       "takim": "Karaoğlanoğlu SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -336,7 +740,45 @@
      "skorDep": 5,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "15",
+       "tur": "gol",
+       "oyuncu": "Bülent Tur",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "24",
+       "tur": "gol",
+       "oyuncu": "Emre Özsin",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "61",
+       "tur": "gol",
+       "oyuncu": "Bülent Tur",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "66",
+       "tur": "gol",
+       "oyuncu": "Bartu Güneş",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "70",
+       "tur": "gol",
+       "oyuncu": "Erencan Kalkan",
+       "takim": "Maraş GSK"
+      },
+      {
+       "dk": "73",
+       "tur": "gol",
+       "oyuncu": "Efe Kanat",
+       "takim": "DND L. Gençler Birliği SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -602,7 +1044,135 @@
      "skorDep": 5,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "13",
+       "tur": "gol",
+       "oyuncu": "Tekin Özer",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "30",
+       "tur": "sari",
+       "oyuncu": "Sayner Seyitler",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "35",
+       "tur": "gol",
+       "oyuncu": "Berkem Beşli",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "35",
+       "tur": "sari",
+       "oyuncu": "Yusuf Sevindi",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "38",
+       "tur": "sari",
+       "oyuncu": "Ertan Yolaç",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Abraam Rashidov → Cankay Ok",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "45",
+       "tur": "sari",
+       "oyuncu": "Barış Berat Altındağ",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "",
+       "tur": "sari",
+       "oyuncu": "Suay Hüsam",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "54",
+       "tur": "gol",
+       "oyuncu": "Yusuf Doğan",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "55",
+       "tur": "degisiklik",
+       "oyuncu": "Azat Köse → Emir Eryılmaz",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "56",
+       "tur": "gol",
+       "oyuncu": "Yusuf Doğan",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "56",
+       "tur": "degisiklik",
+       "oyuncu": "Berkem Beşli → Doruk Cingöz",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Ersoy Öncen → Hasan Aldıç",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "63",
+       "tur": "sari",
+       "oyuncu": "Ali Kemal Bağdaş",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "65",
+       "tur": "sari",
+       "oyuncu": "Atakan Yavuz",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "66",
+       "tur": "degisiklik",
+       "oyuncu": "Barış Berat Altındağ → Hakan Öztürk",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Taner Seyitler → Arda Uyar",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "72",
+       "tur": "degisiklik",
+       "oyuncu": "Ali Kemal Bağdaş → Ahmet Kaplan",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "73",
+       "tur": "degisiklik",
+       "oyuncu": "Atakan Yavuz → Öztan Özatay",
+       "takim": "Göçmenköy İYSK"
+      },
+      {
+       "dk": "75",
+       "tur": "degisiklik",
+       "oyuncu": "Eyyam Saylan → Mehmet Çınar Bayramoğlu",
+       "takim": "Lefke TSK"
+      },
+      {
+       "dk": "79",
+       "tur": "gol",
+       "oyuncu": "Besim Özsezer",
+       "takim": "Göçmenköy İYSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -614,7 +1184,99 @@
      "skorDep": 10,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "4",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "12",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "20",
+       "tur": "gol",
+       "oyuncu": "Ulus Vargın",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "31",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "37",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "40",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "43",
+       "tur": "gol",
+       "oyuncu": "Arif Barbaros",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Ayhan Erçağıl → Ahmet Cihan Cemiloğlu",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Muhammed Furkan Budak → Enes Telkas",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "51",
+       "tur": "degisiklik",
+       "oyuncu": "Nazım Efe Hamurcu → Muhammed Ali Yumuşak",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Ulus Vargın",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Barış Sayılır → Efen Batın Erten",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Kaan Zeytuncu → Mahmut Durmuş",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "62",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -650,7 +1312,105 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d8/1134fb64-723c-4f54-a991-0cf181b1a15d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "21",
+       "tur": "sari",
+       "oyuncu": "İzzet Tok",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "23",
+       "tur": "sari",
+       "oyuncu": "Hüseyin Atış",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "58",
+       "tur": "gol",
+       "oyuncu": "Mehmet Uyan",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "61",
+       "tur": "sari",
+       "oyuncu": "Neşet Kayışkanat",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "63",
+       "tur": "degisiklik",
+       "oyuncu": "Kemal Meren → Furkan Arda Çelenk",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "63",
+       "tur": "degisiklik",
+       "oyuncu": "Kaan Çolak → Ferhat Yıldız",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "64",
+       "tur": "degisiklik",
+       "oyuncu": "Eren Öztürk → Güler Mulla",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "69",
+       "tur": "sari",
+       "oyuncu": "Baran Yıldız",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Kuzey Mannaş → Hami Çolak",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Baran Yıldız → Ebuberda Bekir Çınar",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "72",
+       "tur": "sari",
+       "oyuncu": "Salim Kaynar",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Murat Çetinkaya → Kadirhan Gezer",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Uyan → Artun Aktuğ",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "81",
+       "tur": "sari",
+       "oyuncu": "Atakan Türüt",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "85",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Karal → Ali Sönmez",
+       "takim": "Karaoğlanoğlu SK"
+      },
+      {
+       "dk": "90+2",
+       "tur": "degisiklik",
+       "oyuncu": "Atakan Türüt → Uğur Soyak",
+       "takim": "Lapta Türk Birliği SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -662,7 +1422,75 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "39",
+       "tur": "degisiklik",
+       "oyuncu": "Erfan Mastani → Arda Dingil",
+       "takim": "Maraş GSK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Sanjar Hakyy ev → Ali Feizollahi",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "56",
+       "tur": "gol",
+       "oyuncu": "İsmail Osum",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "58",
+       "tur": "degisiklik",
+       "oyuncu": "Ufuk Erbeyaz → Baran Kaplan",
+       "takim": "Maraş GSK"
+      },
+      {
+       "dk": "58",
+       "tur": "degisiklik",
+       "oyuncu": "Sinan Alper Yılmaz → Yusuf Eren Yılmaz",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Yusuf Kabaklıoğlu → Aras Berat Avcın",
+       "takim": "Maraş GSK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Hüseyin Herbs oy → Kayra Akbora",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "73",
+       "tur": "degisiklik",
+       "oyuncu": "İsmet Raşit Çakmak → Savaş Evlat",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "81",
+       "tur": "sari",
+       "oyuncu": "Yusuf Ali Şerekioğlu",
+       "takim": "DND L. Gençler Birliği SK"
+      },
+      {
+       "dk": "85",
+       "tur": "degisiklik",
+       "oyuncu": "Azat Bahramov → Harun İrfan Kelmen",
+       "takim": "Maraş GSK"
+      },
+      {
+       "dk": "88",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Eyüp Özsüner → Matsvei Melnikau",
+       "takim": "DND L. Gençler Birliği SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -753,7 +1581,129 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/43/7f259d39-fdef-45e8-a8b4-74973532cf84-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "10",
+       "tur": "gol",
+       "oyuncu": "İsmail Özsoy",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "28",
+       "tur": "gol",
+       "oyuncu": "Said Temel",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "33",
+       "tur": "gol",
+       "oyuncu": "Eray Genç",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "34",
+       "tur": "gol",
+       "oyuncu": "Omaykan Çekiç",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "43",
+       "tur": "sari",
+       "oyuncu": "Berkan Sünmez",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "44",
+       "tur": "sari",
+       "oyuncu": "İsmail Özsoy",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "45",
+       "tur": "kirmizi",
+       "oyuncu": "Ogün Dursun",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "54",
+       "tur": "sari",
+       "oyuncu": "Gökhan Yavuz",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Emre Sünmez → Hüseyin Ayaz",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Metehan Ordu → Ferhat Çebi",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Rıfat Salih Dursun → Muhammed Yasir Begeç",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Hasdağ → Serhan Kılıç",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "70",
+       "tur": "gol",
+       "oyuncu": "Tugay Yavuz",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "73",
+       "tur": "degisiklik",
+       "oyuncu": "Gökhan Yavuz → Halil İbrahim Nazlı",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Ferdi Can Köse → Mehmet Arda Gezer",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Muhammet Ali Bolat → İshak Bingöl",
+       "takim": "Dipkarpaz SK"
+      },
+      {
+       "dk": "77",
+       "tur": "gol",
+       "oyuncu": "İsmail Özsoy",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Omaykan Çekiç → Yusuf Demircioğlu",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Yusuf Aygün → Yılmaz Kalem",
+       "takim": "Kaplıca Karadeniz 61 SK"
+      },
+      {
+       "dk": "86",
+       "tur": "sari",
+       "oyuncu": "Kayra Gülevi",
+       "takim": "Dipkarpaz SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -789,7 +1739,111 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b0/dff361cd-6a5b-4a2d-b3bb-dfd043389cb1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "19",
+       "tur": "kirmizi",
+       "oyuncu": "Salih Babaç",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "25",
+       "tur": "degisiklik",
+       "oyuncu": "Bartu Çakır → Mustafa Seleker",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "45",
+       "tur": "sari",
+       "oyuncu": "Can Babahan",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Samet Akrep → Selkan Deniz",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "56",
+       "tur": "gol",
+       "oyuncu": "Can Babahan",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "56",
+       "tur": "degisiklik",
+       "oyuncu": "Kerem Şener → Orhan Murat Çakır",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "59",
+       "tur": "sari",
+       "oyuncu": "Hüseyin Aydıngönül",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "59",
+       "tur": "degisiklik",
+       "oyuncu": "Uğur Alparslan → Çınar Çınaroğlu",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "61",
+       "tur": "sari",
+       "oyuncu": "Adahan Taşoğlu",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "66",
+       "tur": "gol",
+       "oyuncu": "Çınar Çınaroğlu",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "68",
+       "tur": "gol",
+       "oyuncu": "Adahan Taşoğlu",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Erce Çakmak → Arda Mizan",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "75",
+       "tur": "degisiklik",
+       "oyuncu": "Adahan Taşoğlu → Süleyman Özoğul",
+       "takim": "Dörtyol SK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Cemal Oktaçlı → Umut Alparslan",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Hüseyin Aydıngönül → Burak Kaan Özer",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "82",
+       "tur": "degisiklik",
+       "oyuncu": "Mahmut Meşe → Mehmetali Çimen",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "90",
+       "tur": "sari",
+       "oyuncu": "Berat Kurtay",
+       "takim": "Dörtyol SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1127,7 +2181,75 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "8",
+       "tur": "sari",
+       "oyuncu": "Soner Özbilen",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "9",
+       "tur": "sari",
+       "oyuncu": "Okan Taşçı",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "46",
+       "tur": "gol",
+       "oyuncu": "Eren Börekçi",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "50",
+       "tur": "degisiklik",
+       "oyuncu": "Selahattin Akdeniz → Emir Yılmaz",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "57",
+       "tur": "degisiklik",
+       "oyuncu": "Yusuf İsgit → Çağan Ege Sönmez",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Alperen Karakaş → Fehmi Melik Gençalioglu",
+       "takim": "Dumlupınar TSK"
+      },
+      {
+       "dk": "69",
+       "tur": "sari",
+       "oyuncu": "Müslüm Güler",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Güner Asilkan → Hüseyin Karlı",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Hasan Portocu → Çınar Uğurluel",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Hasan Enver Kızılyürek → Müslüm Güler",
+       "takim": "Binatlı YSK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Melih Ünal → Mehmet Arda İpekçi",
+       "takim": "Binatlı YSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1139,7 +2261,105 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "12",
+       "tur": "gol",
+       "oyuncu": "Kadir Çürük",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "15",
+       "tur": "sari",
+       "oyuncu": "Asır Umut Volkan",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "30",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Vahit Sapar → Yusuf Poyraz Kara",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "31",
+       "tur": "gol",
+       "oyuncu": "Kadir Çürük",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "32",
+       "tur": "degisiklik",
+       "oyuncu": "Aras Elyeli → Hüseyin Haraç",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "40",
+       "tur": "degisiklik",
+       "oyuncu": "Berkay Samer → Yunus Emre Albayrak",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "41",
+       "tur": "gol",
+       "oyuncu": "Kadir Çürük",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "52",
+       "tur": "gol",
+       "oyuncu": "Mehmet Karsu",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "59",
+       "tur": "degisiklik",
+       "oyuncu": "Demir Müezzinler → Mert Dursun Yılmaz",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "59",
+       "tur": "degisiklik",
+       "oyuncu": "Erol Özçelik → Ada Arslan",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "59",
+       "tur": "degisiklik",
+       "oyuncu": "İlhan Sergey → Doruk Beşir",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Felemez Rüzgar Elmas → Mehmet Mustafa Şanverdi",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Karsu → Fevzi Özer",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "73",
+       "tur": "degisiklik",
+       "oyuncu": "Doğan Değer → Cuma Erdem Demirel",
+       "takim": "Çetinkaya TSK"
+      },
+      {
+       "dk": "77",
+       "tur": "gol",
+       "oyuncu": "Yunus Emre Albayrak",
+       "takim": "Yenicami AK"
+      },
+      {
+       "dk": "79",
+       "tur": "degisiklik",
+       "oyuncu": "Cemil Esin → Yusuf Mert Şehirli",
+       "takim": "Çetinkaya TSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -1278,7 +2498,87 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "10",
+       "tur": "gol",
+       "oyuncu": "Shanur Dovletyarov",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "27",
+       "tur": "gol",
+       "oyuncu": "Tan Ersözer",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "40",
+       "tur": "gol",
+       "oyuncu": "Furkan Çelik",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Raif Dinarlı → Kayra Kurtarankartal",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Hüseyin Takımcılar",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Furkan Çelik → Efe Hüsam",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Atalay Demirbilek → Özten Roza",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Mahir Atamtürk → Numan Gümüş",
+       "takim": "Baf Ülkü Yurdu"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Yorulmaz Çavuş → Shanur Dovletyarov",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Enes Bülbül → Abdullah Vardar",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "69",
+       "tur": "degisiklik",
+       "oyuncu": "Kenan Kurtarankartal → Şiraly Şahriyarov",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "69",
+       "tur": "degisiklik",
+       "oyuncu": "Yasin Emin Doğan → Rüzgar Demir",
+       "takim": "M. Hacıali Yılmazköy SK"
+      },
+      {
+       "dk": "69",
+       "tur": "degisiklik",
+       "oyuncu": "Ekrem Can → Faris Bayal",
+       "takim": "M. Hacıali Yılmazköy SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1357,7 +2657,111 @@
      "skorDep": 4,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "28",
+       "tur": "sari",
+       "oyuncu": "Eren Kıcım",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "59",
+       "tur": "gol",
+       "oyuncu": "Arın Özler",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Ege Çevikerler → Mustafa Aykut",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmetali Yetken → Ahmet Özçaka",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "67",
+       "tur": "degisiklik",
+       "oyuncu": "Sertaç Efe Aras → Abdulsamet Kanlıca",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "70",
+       "tur": "gol",
+       "oyuncu": "Efekan Güler",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Ramazan Özdoğan → Furkan Beşöd",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Aras Hakel → Efekan Güler",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "70",
+       "tur": "degisiklik",
+       "oyuncu": "Kadir Aslan → Efe Hüseyin Ömerağa",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "72",
+       "tur": "gol",
+       "oyuncu": "Hüseyin Tütüncü",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "73",
+       "tur": "degisiklik",
+       "oyuncu": "Sarp Sancak → Rüzgar Kılıç",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "75",
+       "tur": "gol",
+       "oyuncu": "Çağrı Esengül",
+       "takim": "Çello Dikmen Gücü SK"
+      },
+      {
+       "dk": "77",
+       "tur": "degisiklik",
+       "oyuncu": "Gökay Çelik → Kemal Yaman Türegün",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "77",
+       "tur": "degisiklik",
+       "oyuncu": "Arın Özler → Mehmet Hüseyin İpek",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Hüseyin Tütüncü → Ali Karahüseyin",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Ares Özler → Kazım Büyükhüseyin",
+       "takim": "Küçük Kaymaklı TSK"
+      },
+      {
+       "dk": "80+2",
+       "tur": "gol",
+       "oyuncu": "Efekan Güler",
+       "takim": "Küçük Kaymaklı TSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1436,7 +2840,105 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "9",
+       "tur": "gol",
+       "oyuncu": "Mustafa Yarel",
+       "takim": "Alsancak Yeşilova SK"
+      },
+      {
+       "dk": "26",
+       "tur": "degisiklik",
+       "oyuncu": "Umut Efe Kötüce → Hugo Bora Şanlı",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "34",
+       "tur": "sari",
+       "oyuncu": "Eren Aslan",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "34",
+       "tur": "sari",
+       "oyuncu": "Artun Aktuğ",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Muhammed Can Uyan → Aran Kızıltan",
+       "takim": "Alsancak Yeşilova SK"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Berat Sönmez → Emirhan Gürsaçtı",
+       "takim": "Alsancak Yeşilova SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Ömer İhsan Türkmen → Ekrem Taha Toklu",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Batuhan Demir → Sait Yoldaş",
+       "takim": "Alsancak Yeşilova SK"
+      },
+      {
+       "dk": "65",
+       "tur": "degisiklik",
+       "oyuncu": "Yiğit Çelikkaya → Daren Oran",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "69",
+       "tur": "degisiklik",
+       "oyuncu": "Batuhan Kurmaz → Hüseyin Sarpten",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "76",
+       "tur": "sari",
+       "oyuncu": "Ali Said Kazma",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "76",
+       "tur": "kirmizi",
+       "oyuncu": "Ekrem Taha Toklu",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "76",
+       "tur": "kirmizi",
+       "oyuncu": "Sait Yoldaş",
+       "takim": "Alsancak Yeşilova SK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Gürcan Gülenay → Umut Taha Çakmak",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "78",
+       "tur": "degisiklik",
+       "oyuncu": "Berke Özbirim → Hüseyin Çamlıca",
+       "takim": "Lapta Türk Birliği SK"
+      },
+      {
+       "dk": "79",
+       "tur": "sari",
+       "oyuncu": "Umut Cuma Dağlı",
+       "takim": "Lapta Türk Birliği SK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1448,7 +2950,129 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/fd/c48f6aa8-9391-4163-a24f-9739fc3fc5f9-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "9",
+       "tur": "gol",
+       "oyuncu": "Mustafa Mert Tur",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "24",
+       "tur": "sari",
+       "oyuncu": "Arda Deniz Derin",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "31",
+       "tur": "sari",
+       "oyuncu": "Günay Kaan",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "33",
+       "tur": "gol",
+       "oyuncu": "Mustafa Mert Tur",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Nevres Bayraktar → Ahmet Aygün",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Ufuk Yalçın → Tezay Aydın Aytöre",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Kerem Çaydan → Dağer Murat",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "41",
+       "tur": "degisiklik",
+       "oyuncu": "Cem Berat Asker → Altan Yaman",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "54",
+       "tur": "gol",
+       "oyuncu": "Mustafa Baysöz",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "54",
+       "tur": "degisiklik",
+       "oyuncu": "Mustafa Mert Tur → Ege Uzunoğlu",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "62",
+       "tur": "sari",
+       "oyuncu": "Abdullah Atma",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "62",
+       "tur": "kirmizi",
+       "oyuncu": "Abdullah Atma",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "62",
+       "tur": "degisiklik",
+       "oyuncu": "Halis Kayra Oğuz → Mustafa Parlak",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "63",
+       "tur": "sari",
+       "oyuncu": "Dağer Murat",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "70",
+       "tur": "gol",
+       "oyuncu": "Mustafa Baysöz",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "71",
+       "tur": "degisiklik",
+       "oyuncu": "Bora Canatan → Yunusemre Kulaksız",
+       "takim": "Girne Halk Evi SK"
+      },
+      {
+       "dk": "71",
+       "tur": "degisiklik",
+       "oyuncu": "Ömer Faruk Kalfaoğlu → Barış Koralp",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Aral Aysu → Yücel Coşar",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "76",
+       "tur": "degisiklik",
+       "oyuncu": "Kutay Özer → Berat Güleryüz",
+       "takim": "Akdeniz Spor Birliği"
+      },
+      {
+       "dk": "80+1",
+       "tur": "gol",
+       "oyuncu": "Ege Uzunoğlu",
+       "takim": "Akdeniz Spor Birliği"
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
@@ -1527,7 +3151,57 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "4",
+       "tur": "gol",
+       "oyuncu": "Çınar Toklu",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "42",
+       "tur": "gol",
+       "oyuncu": "Mehmet Şahin",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "52",
+       "tur": "degisiklik",
+       "oyuncu": "Efecan Yumuşak → Hamza Kılıç",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "52",
+       "tur": "degisiklik",
+       "oyuncu": "Alaz Özmanevra → Mustafa Keskin",
+       "takim": "Cihangir GSK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Hakkı Ozanalp → Doğay Ataklı",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Güney Ozanalp → Toprak Şahin",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Ahmet Şaşoğlu → Berke Bezirganoğlu",
+       "takim": "Akdoğan SK"
+      },
+      {
+       "dk": "60",
+       "tur": "degisiklik",
+       "oyuncu": "Ali Kara → Aras Kanal",
+       "takim": "Cihangir GSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1539,7 +3213,45 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp"
+     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
+     "olaylar": [
+      {
+       "dk": "38",
+       "tur": "degisiklik",
+       "oyuncu": "Kamil Özer → Çınar Çavuş",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "40",
+       "tur": "degisiklik",
+       "oyuncu": "Taha Günel → Murat Çağmel",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "49",
+       "tur": "degisiklik",
+       "oyuncu": "Mehmet Yıldız → Abdullah Coşkun",
+       "takim": "Yeniboğaziçi DSK"
+      },
+      {
+       "dk": "49",
+       "tur": "degisiklik",
+       "oyuncu": "Aral Konyalı → Atakan Cumhur Bacaksız",
+       "takim": "Yeniboğaziçi DSK"
+      },
+      {
+       "dk": "58",
+       "tur": "degisiklik",
+       "oyuncu": "Ayaz Zorlu Güzel → Arda Burhan",
+       "takim": "Vadili TÇBSK"
+      },
+      {
+       "dk": "64",
+       "tur": "degisiklik",
+       "oyuncu": "Ayaz Acar → Aren Sirhan",
+       "takim": "Yeniboğaziçi DSK"
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
