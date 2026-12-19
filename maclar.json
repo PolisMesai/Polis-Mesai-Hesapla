@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-19T16:27:13+02:00",
+ "guncelleme": "2026-12-19T16:32:39+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -95,7 +95,7 @@
      "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
      "skorEv": 4,
      "skorDep": 1,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -105,7 +105,7 @@
      "saha": "Esentepe Erdal Barut Stadı",
      "skorEv": 0,
      "skorDep": 2,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-20",
@@ -262,7 +262,7 @@
      "saha": "Lefke 16 Ağustos Stadı",
      "skorEv": 2,
      "skorDep": 3,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -272,7 +272,7 @@
      "saha": "Geçitkale Stadı",
      "skorEv": 3,
      "skorDep": 12,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -282,7 +282,7 @@
      "saha": "Akdoğan Özgürlük Stadı",
      "skorEv": 3,
      "skorDep": 1,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -292,7 +292,7 @@
      "saha": "Yılmazköy Mustafa Üçöz Stadı",
      "skorEv": 5,
      "skorDep": 0,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -302,7 +302,7 @@
      "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
      "skorEv": 2,
      "skorDep": 2,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-19",
@@ -312,7 +312,7 @@
      "saha": "Maraş Necip Halil Kartal Stadı",
      "skorEv": 1,
      "skorDep": 5,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-20",
@@ -801,7 +801,7 @@
      "saha": "Hamitköy Esat Erdoğmuş Stadı",
      "skorEv": 0,
      "skorDep": 0,
-     "durum": "canli"
+     "durum": "oynandi"
     },
     {
      "tarih": "2026-12-26",
