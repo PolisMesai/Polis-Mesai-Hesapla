@@ -48,6 +48,13 @@ jobs:
           pip install playwright==1.49.1
           python3 -m playwright install chromium
 
+      # Dakika çekiminde Chrome parmak izi kanalı (v37).
+      # Kurulum başarısız olursa çalışma düşmez; betik
+      # curl_cffi kanalını atlayıp diğer kanalları dener.
+      - name: curl_cffi kur (isteğe bağlı)
+        run: |
+          pip install curl_cffi || echo "curl_cffi kurulamadı; kanal atlanacak."
+
       - name: KTFF maçlarını çek
         env:
           MACLAR_BUDGET_S: "360"
