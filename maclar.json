@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T10:55:05+02:00",
+ "guncelleme": "2026-12-20T10:59:27+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -5596,6 +5596,18 @@
   "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup": [
    {
     "sira": 1,
+    "takim": "Maraş GSK",
+    "o": 6,
+    "g": 4,
+    "b": 1,
+    "m": 1,
+    "a": 14,
+    "y": 7,
+    "av": 7,
+    "p": 13
+   },
+   {
+    "sira": 2,
     "takim": "1461 İskele Trabzonspor",
     "o": 5,
     "g": 4,
@@ -5607,7 +5619,7 @@
     "p": 12
    },
    {
-    "sira": 2,
+    "sira": 3,
     "takim": "Mehmetçik TÇBSK",
     "o": 5,
     "g": 3,
@@ -5615,18 +5627,6 @@
     "m": 1,
     "a": 13,
     "y": 8,
-    "av": 5,
-    "p": 10
-   },
-   {
-    "sira": 3,
-    "takim": "Maraş GSK",
-    "o": 5,
-    "g": 3,
-    "b": 1,
-    "m": 1,
-    "a": 11,
-    "y": 6,
     "av": 5,
     "p": 10
    },
@@ -5645,13 +5645,13 @@
    {
     "sira": 5,
     "takim": "Mutluyaka HSK",
-    "o": 5,
+    "o": 6,
     "g": 1,
     "b": 1,
-    "m": 3,
-    "a": 7,
-    "y": 8,
-    "av": -1,
+    "m": 4,
+    "a": 8,
+    "y": 11,
+    "av": -3,
     "p": 4
    },
    {
