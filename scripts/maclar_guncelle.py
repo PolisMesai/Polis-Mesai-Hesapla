@@ -1,15 +1,22 @@
 # -*- coding: utf-8 -*-
 """KTFF fikstür sayfalarından maclar.json üretir.
 
-Radyo Futbol ikinci skor kaynağı (v43): KTFF birincil
-kaynaktır; Radyo Futbol (radyofutbol.net/canli-skor)
-yalnızca KTFF'de eksik olanı doldurur: skor yoksa RF
-skoru yazılır, KTFF durumu canlı/skorsuz ama RF "bitti"
-ise maç oynandı olur. Skor çelişirse KTFF kazanır ve
-çelişki günlüğe yazılır. Gol dakikaları ve kartlar
-yalnızca KTFF'den alınır; RF olayları kullanılmaz.
-RF çekimi başarısız olursa çalışma düşmez, KTFF
-verisiyle devam edilir.
+Radyo Futbol ikinci kaynak (v43 skor, v44 dakika):
+KTFF birincil kaynaktır; Radyo Futbol
+(radyofutbol.net/canli-skor) yalnızca KTFF'de eksik
+olanı doldurur: skor yoksa RF skoru yazılır, KTFF
+durumu canlı/skorsuz ama RF "bitti" ise maç oynandı
+olur. Skor çelişirse KTFF kazanır ve çelişki günlüğe
+yazılır. Gol/kart dakikaları da aynı kuralla dolar
+(v44): KTFF olayları yoksa ya da gol sayısı skoru
+karşılamıyorsa ve RF olayları karşılıyorsa RF
+olayları alınır; iki kaynak da doluysa KTFF kalır,
+çelişki günlüğe yazılır. RF gol sayısı skoru aşıyorsa
+RF olayları alınmaz. RF'den alınan olaylar "_rf"
+işareti taşır; böylece sonraki çalışmalarda KTFF
+detayı yine çekilir ve KTFF dakikaları gelince RF
+olaylarının yerini alır. RF çekimi başarısız olursa
+çalışma düşmez, KTFF verisiyle devam edilir.
 
 Bitmiş maç durumu (v42): KTFF kartında bitmiş maç
 "saat + skor" biçiminde durur, canlı maçta saatin yerinde
@@ -2587,8 +2594,226 @@ def _rf_parse(payload, now):
             "skorEv": _int(r.get("ev_sahibi_skor")),
             "skorDep": _int(r.get("deplasman_skor")),
             "durum": (r.get("mac_durumu") or "").strip(),
+            "olaylar": _rf_raw_events(r.get("olaylar")),
         })
     return out
+
+
+def _rf_raw_events(raw):
+    """RF olay listesini ham hâliyle süzer (v44).
+
+    RF olay biçimi (2026-12-20 canlı veri): {"tur": "gol" /
+    "penalti_gol" / "kendi_kalesine_gol" / "kirmizi_kart",
+    "isim": oyuncu adı (bazı gollerde boş), "dakika": "49"
+    / "90+3" / None, "takim": "1" (ev) / "2" (dep),
+    "yari": "1_yari" / "2_yari" / ""}. Golün dakikasız ve
+    isimsiz geldiği kayıtlar da vardır (yalnızca golün
+    hangi takıma yazıldığını söyler)."""
+    out = []
+    if not isinstance(raw, list):
+        return out
+    for o in raw:
+        if not isinstance(o, dict):
+            continue
+        out.append({
+            "tur": str(o.get("tur") or "").strip(),
+            "isim": str(o.get("isim") or "").strip(),
+            "dakika": o.get("dakika"),
+            "takim": str(o.get("takim") or "").strip(),
+        })
+    return out
+
+
+def _rf_dk(dk):
+    """RF dakikasını bizim biçime çevirir ("49", "90+3");
+    bilinmiyorsa boş."""
+    s = str(dk).strip() if dk is not None else ""
+    return s if re.match(r"^\d{1,3}(\+\d{1,2})?$", s) else ""
+
+
+def _rf_dk_num(e):
+    if e.get("dk") == "Penaltı":
+        return 999
+    m = re.match(r"(\d+)(?:\+(\d+))?", e.get("dk") or "")
+    if not m:
+        return 500
+    return int(m.group(1)) * 10 + int(m.group(2) or 0)
+
+
+def _rf_clean_isim(isim):
+    """RF oyuncu adını temizler: (ad, ikinci_sari_mi).
+
+    İkinci sarıdan kırmızı, RF'de adın sonuna "(🟨🟨)"
+    eklenerek işaretlenir; işaret bizim biçimde
+    " (İkinci sarı)" eki olur (uygulama bu eki tanır)."""
+    second = isim.count("🟨") >= 2
+    name = re.sub(r"\([^)]*\)", " ", isim)
+    name = re.sub(r"[^\w\sÇĞİÖŞÜçğışöü.\-']", " ", name)
+    name = " ".join(name.split())
+    return name, second
+
+
+def _rf_convert_events(rf_events, ev_name, dep_name):
+    """RF olaylarını bizim olay biçimine çevirir (v44):
+    {"dk", "tur", "oyuncu", "takim", "_rf": 1}.
+
+    - takim bizim ev/dep adımızla birebir yazılır
+      (uygulama takımı tam adla eşler).
+    - kendi_kalesine_gol: RF'de takim golün yazıldığı
+      takımdır; bizim biçimde takim oyuncunun takımıdır
+      ve ad " (kendi kalesine)" eki taşır (KTFF biçimi).
+    - penalti_gol: tur gol, ad " (Penaltı)" eki taşır.
+    - kirmizi_kart: tur kirmizi; "(🟨🟨)" işareti
+      " (İkinci sarı)" eki olur.
+    - Dakika/ad bilinmiyorsa boş bırakılır, uydurulmaz.
+    - Bilinmeyen tür atlanır ve günlüğe yazılır."""
+    out = []
+    for o in rf_events or []:
+        side = o.get("takim")
+        if side not in ("1", "2"):
+            print("Radyo Futbol olayı atlandı (takım yok): %s" % o)
+            continue
+        takim = ev_name if side == "1" else dep_name
+        isim, second = _rf_clean_isim(o.get("isim") or "")
+        oyuncu = tr_title(isim) if isim else ""
+        tur = o.get("tur")
+        if tur == "gol":
+            ev_tur = "gol"
+        elif tur == "penalti_gol":
+            ev_tur = "gol"
+            oyuncu = (oyuncu + " (Penaltı)").strip()
+        elif tur == "kendi_kalesine_gol":
+            ev_tur = "gol"
+            takim = dep_name if side == "1" else ev_name
+            oyuncu = (oyuncu + " (kendi kalesine)").strip()
+        elif tur == "kirmizi_kart":
+            ev_tur = "kirmizi"
+            if second:
+                oyuncu = (oyuncu + " (İkinci sarı)").strip()
+        elif tur == "sari_kart":
+            ev_tur = "sari"
+        elif tur == "penalti_kacti":
+            ev_tur = "penalti"
+            oyuncu = (oyuncu + " (Kaçırdı)").strip()
+        elif tur == "penalti":
+            ev_tur = "penalti"
+        elif tur == "degisiklik":
+            ev_tur = "degisiklik"
+        else:
+            print("Radyo Futbol olayı atlandı (bilinmeyen tür "
+                  "%r): %s - %s" % (tur, ev_name, dep_name))
+            continue
+        out.append({
+            "dk": _rf_dk(o.get("dakika")),
+            "tur": ev_tur,
+            "oyuncu": oyuncu,
+            "takim": takim,
+            "_rf": 1,
+        })
+    out.sort(key=_rf_dk_num)
+    return out[:80]
+
+
+def _ktff_only(evs):
+    """Olay listesindeki KTFF kaynaklı olaylar (RF işaretsiz)."""
+    return [e for e in (evs or []) if not e.get("_rf")]
+
+
+def _rf_only(evs):
+    """Olay listesindeki RF kaynaklı olaylar ("_rf" işaretli)."""
+    return [e for e in (evs or []) if e.get("_rf")]
+
+
+def _goal_side_of(e, ev_name, dep_name):
+    """Golün yazıldığı taraf: 0 ev, 1 dep, -1 bilinmiyor.
+    Kendi kalesine golde oyuncunun takımının karşıtıdır."""
+    tn = _norm_name(e.get("takim"))
+    evn, depn = _norm_name(ev_name), _norm_name(dep_name)
+    is_home = bool(tn) and (tn == evn or tn in evn or evn in tn)
+    is_away = bool(tn) and (tn == depn or tn in depn or depn in tn)
+    if is_home == is_away:
+        return -1
+    side = 0 if is_home else 1
+    if "kendi kalesine" in (e.get("oyuncu") or ""):
+        side = 1 - side
+    return side
+
+
+def _goal_sigs(evs, ev_name, dep_name):
+    """Gol imzaları: (taraf, dakika, ad_norm). Ad eki
+    (Penaltı/kendi kalesine) imzada ayrıca tutulur."""
+    sigs = []
+    for e in evs or []:
+        if e.get("tur") != "gol":
+            continue
+        oyuncu = e.get("oyuncu") or ""
+        pen = "(Penaltı)" in oyuncu
+        kk = "(kendi kalesine)" in oyuncu
+        name = re.sub(r"\s*\((Penaltı|kendi kalesine)\)", "", oyuncu)
+        sigs.append((_goal_side_of(e, ev_name, dep_name),
+                     e.get("dk") or "",
+                     _rf_norm(name), pen, kk))
+    return sigs
+
+
+def _name_sim(a, b):
+    """İki oyuncu adı aynı kişiyi mi gösteriyor? Boşluksuz
+    eşitlik ("yigitcan" ~ "yigit can"), parça alt-kümesi
+    ("hasan cirkin" ~ "muhammet hasan cirkin") ve tek
+    harf yazım farkı ("hasna" ~ "hasan") aynı sayılır."""
+    if not a or not b:
+        return False
+    if a == b or a.replace(" ", "") == b.replace(" ", ""):
+        return True
+    ta, tb = set(a.split()), set(b.split())
+    if ta <= tb or tb <= ta:
+        return True
+    import difflib
+    return difflib.SequenceMatcher(
+        None, a.replace(" ", ""), b.replace(" ", "")).ratio() >= 0.85
+
+
+def _event_conflict(ktff_evs, rf_evs, ev_name, dep_name):
+    """İki kaynak da skoru karşılıyorsa gol çelişkisi var mı?
+    (var_mi, ayrıntı). İsimsiz/dakikasız RF golleri çelişki
+    sayılmaz (bilgi yokluğu çelişki değildir). İsimli
+    goller taraf + benzer adla eşlenir; eşleşmeyen isimli
+    gol ya da eşleşen golde dakika/işaret farkı çelişkidir.
+    Ad yazımı farkları (boşluk, eksik ilk ad, tek harf)
+    çelişki sayılmaz."""
+    ks = [s for s in _goal_sigs(ktff_evs, ev_name, dep_name) if s[2]]
+    rs = [s for s in _goal_sigs(rf_evs, ev_name, dep_name) if s[2]]
+    if not ks or not rs:
+        return False, ""
+    used = set()
+    pairs = []
+    unmatched_k = []
+    for a in ks:
+        hit = None
+        for j, b in enumerate(rs):
+            if j in used or b[0] != a[0]:
+                continue
+            if _name_sim(a[2], b[2]):
+                hit = j
+                break
+        if hit is None:
+            unmatched_k.append(a)
+        else:
+            used.add(hit)
+            pairs.append((a, rs[hit]))
+    unmatched_r = [b for j, b in enumerate(rs) if j not in used]
+    if unmatched_k or unmatched_r:
+        return True, ("golcü farkı KTFF %s / RF %s"
+                      % ([s[2] for s in unmatched_k],
+                         [s[2] for s in unmatched_r]))
+    for a, b in pairs:
+        if a[1] and b[1] and a[1] != b[1]:
+            return True, ("dakika farkı %s: KTFF %s / RF %s"
+                          % (a[2], a[1], b[1]))
+        if a[3] != b[3] or a[4] != b[4]:
+            return True, ("işaret farkı %s (penaltı/kendi "
+                          "kalesine)" % a[2])
+    return False, ""
 
 
 def _rf_nonce_from_page(html):
@@ -2796,11 +3021,66 @@ def apply_radyo_futbol(leagues, league_matches, rf_rows):
                 changed = True
                 print("Radyo Futbol bitişi doldurdu: %s - %s"
                       % (m.get("ev"), m.get("dep")))
+        # Dakika adayı: RF olayları bizim biçime çevrilip
+        # maçta saklanır; birleştirme ikinci geçişte yapılır.
+        m["_rf_evs"] = _rf_convert_events(
+            rf.get("olaylar"), m.get("ev"), m.get("dep"))
         if changed:
             filled += 1
+    # Dakika birleştirme (v44): KTFF birincildir. KTFF
+    # olayları yoksa ya da gol sayısı skoru karşılamıyorsa
+    # ve RF olayları karşılıyorsa RF olayları alınır. İki
+    # kaynak da doluysa KTFF kalır; çelişki günlüğe
+    # yazılır. RF gol sayısı skoru aşıyorsa RF alınmaz.
+    # RF çekimi bu çalışmada başarısızsa önceki çalışmadan
+    # kalan RF olayları aday olur (KTFF kısmi olayı RF
+    # dolusunu ezmez).
+    ev_filled = ev_conflicts = 0
+    for slug, matches in by_slug.items():
+        for m in matches:
+            ktff_evs = m.get("olaylar") or _ktff_only(m.get("_old_evs"))
+            rf_evs = m.pop("_rf_evs", None)
+            if rf_evs is None:
+                rf_evs = _rf_only(m.get("_old_evs"))
+            if not rf_evs:
+                continue
+            total = (m.get("skorEv") or 0) + (m.get("skorDep") or 0)
+            if m.get("skorEv") is None:
+                continue
+            rf_goals = goal_coverage(rf_evs)
+            if rf_goals > total:
+                print("Radyo Futbol olayları alınmadı (gol "
+                      "sayısı skoru aşıyor: %d > %d): %s - %s"
+                      % (rf_goals, total, m.get("ev"), m.get("dep")))
+                continue
+            ktff_goals = goal_coverage(ktff_evs)
+            ktff_covers = ktff_goals >= total and (total > 0
+                                                   or bool(ktff_evs))
+            rf_covers = rf_goals >= total
+            if ktff_covers:
+                if rf_covers and total > 0:
+                    var, detay = _event_conflict(
+                        ktff_evs, rf_evs, m.get("ev"), m.get("dep"))
+                    if var:
+                        ev_conflicts += 1
+                        print("Radyo Futbol dakika çelişkisi "
+                              "(KTFF korundu): %s - %s (%s)"
+                              % (m.get("ev"), m.get("dep"), detay))
+                continue
+            if not rf_covers:
+                print("Radyo Futbol olayları skoru karşılamıyor "
+                      "(%d/%d), KTFF olayları korundu: %s - %s"
+                      % (rf_goals, total, m.get("ev"), m.get("dep")))
+                continue
+            m["olaylar"] = rf_evs
+            ev_filled += 1
+            print("Radyo Futbol dakikaları doldurdu: %s - %s "
+                  "(%d olay)" % (m.get("ev"), m.get("dep"),
+                                 len(rf_evs)))
     print("Radyo Futbol özeti: %d eşleşti, %d dolduruldu, "
-          "%d çelişki" % (matched, filled, conflicts))
-    return matched, filled, conflicts
+          "%d çelişki; dakika: %d dolduruldu, %d çelişki"
+          % (matched, filled, conflicts, ev_filled, ev_conflicts))
+    return matched, filled, conflicts, ev_filled, ev_conflicts
 
 
 def main():
@@ -2885,9 +3165,13 @@ def main():
                 match["skorEv"] = om.get("skorEv")
                 match["skorDep"] = om.get("skorDep")
             href = match.get("_href")
-            if needs_detail(match, match["_old_evs"], now):
+            # Detay ihtiyacı KTFF olaylarına göre belirlenir:
+            # RF'den doldurulmuş dakikalar KTFF detayının
+            # yeniden çekilmesini engellemez (v44).
+            ktff_old_evs = _ktff_only(match["_old_evs"])
+            if needs_detail(match, ktff_old_evs, now):
                 if href:
-                    prio = detail_priority(match, match["_old_evs"], now)
+                    prio = detail_priority(match, ktff_old_evs, now)
                     detail_tasks.append((prio, match, href, slug))
                 else:
                     print("Bağlantı bulunamadı, detay çekilemiyor: "
@@ -2931,7 +3215,7 @@ def main():
                 match["skorDep"] = upd["skorDep"]
             evs = upd.get("olaylar")
             if evs and goal_coverage(evs) >= goal_coverage(
-                    match.get("_old_evs")):
+                    _ktff_only(match.get("_old_evs"))):
                 match["olaylar"] = evs
             yol = upd.pop("_yol", None)
             if evs:
@@ -2947,7 +3231,8 @@ def main():
             # Detay çekildiği hâlde gol dakikaları hâlâ
             # skoru karşılamıyorsa günlüğe yaz; maç bir
             # sonraki çalışmada yeniden denenir.
-            evs_now = match.get("olaylar") or match.get("_old_evs")
+            evs_now = match.get("olaylar") or _ktff_only(
+                match.get("_old_evs"))
             if (match.get("durum") != "canli"
                     and match.get("skorEv") is not None
                     and needs_events(match, evs_now)):
@@ -2981,13 +3266,15 @@ def main():
     finally:
         close_browser()
 
-    # 4c) Radyo Futbol ikinci kaynağı (v43): KTFF'de eksik
-    # skor/bitiş doldurulur; KTFF skoru çelişirse korunur.
-    # Hata maç verisinin yazılmasını engellemez.
+    # 4c) Radyo Futbol ikinci kaynağı (v43 skor, v44
+    # dakika): KTFF'de eksik skor/bitiş/dakika doldurulur;
+    # KTFF çelişirse korunur. RF çekimi başarısızsa da
+    # birleştirme çalışır (önceki RF dakikaları KTFF kısmi
+    # olayına ezdirilmez). Hata maç verisinin yazılmasını
+    # engellemez.
     try:
         rf_rows = fetch_radyo_futbol(datetime.now(KKTC_TZ))
-        if rf_rows:
-            apply_radyo_futbol(leagues, league_matches, rf_rows)
+        apply_radyo_futbol(leagues, league_matches, rf_rows)
     except Exception as e:
         print("Radyo Futbol uygulanamadı (%s); KTFF verisiyle "
               "devam ediliyor." % _err_text(e))
@@ -3035,7 +3322,7 @@ def main():
 
     data = {
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
-        "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor yedeği)",
+        "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
         "ligler": result,
         "puanlar": puanlar,
     }
