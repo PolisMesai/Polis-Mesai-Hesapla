@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T14:05:22+02:00",
+ "guncelleme": "2026-12-20T14:14:06+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -137,8 +137,8 @@
      "ev": "Değirmenlik SK",
      "dep": "Yenicami AK",
      "saha": "Cihangir Stadı",
-     "skorEv": 0,
-     "skorDep": 0,
+     "skorEv": 1,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
@@ -162,19 +162,19 @@
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 0,
-     "skorDep": 0,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
@@ -185,7 +185,7 @@
      "ev": "Çetinkaya TSK",
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
-     "skorEv": 0,
+     "skorEv": 1,
      "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
@@ -614,12 +614,12 @@
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Yeniboğaziçi DSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
