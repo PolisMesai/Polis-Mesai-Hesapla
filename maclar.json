@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T15:09:44+02:00",
+ "guncelleme": "2026-12-20T15:15:07+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -186,7 +186,7 @@
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": 1,
-     "skorDep": 0,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
@@ -618,7 +618,7 @@
      "ev": "Yeniboğaziçi DSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": 2,
+     "skorEv": 3,
      "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
@@ -3876,6 +3876,18 @@
    },
    {
     "sira": 5,
+    "takim": "Yeniboğaziçi DSK",
+    "o": 14,
+    "g": 7,
+    "b": 4,
+    "m": 3,
+    "a": 35,
+    "y": 12,
+    "av": 23,
+    "p": 25
+   },
+   {
+    "sira": 6,
     "takim": "DND L. Gençler Birliği SK",
     "o": 14,
     "g": 7,
@@ -3887,7 +3899,7 @@
     "p": 24
    },
    {
-    "sira": 6,
+    "sira": 7,
     "takim": "Düzkaya KOSK",
     "o": 13,
     "g": 6,
@@ -3899,7 +3911,7 @@
     "p": 23
    },
    {
-    "sira": 7,
+    "sira": 8,
     "takim": "Lapta Türk Birliği SK",
     "o": 14,
     "g": 7,
@@ -3909,18 +3921,6 @@
     "y": 20,
     "av": 10,
     "p": 23
-   },
-   {
-    "sira": 8,
-    "takim": "Yeniboğaziçi DSK",
-    "o": 13,
-    "g": 6,
-    "b": 4,
-    "m": 3,
-    "a": 32,
-    "y": 12,
-    "av": 20,
-    "p": 22
    },
    {
     "sira": 9,
@@ -3985,13 +3985,13 @@
    {
     "sira": 14,
     "takim": "Çello Dikmen Gücü SK",
-    "o": 12,
+    "o": 13,
     "g": 1,
     "b": 2,
-    "m": 9,
+    "m": 10,
     "a": 22,
-    "y": 42,
-    "av": -20,
+    "y": 45,
+    "av": -23,
     "p": 5
    },
    {
