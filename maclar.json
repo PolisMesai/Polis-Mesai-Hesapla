@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T13:18:07+02:00",
+ "guncelleme": "2026-12-20T13:27:24+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -937,8 +937,8 @@
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 5,
+     "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
@@ -1992,7 +1992,7 @@
      "saha": "Akdeniz Mustafa Güneralp Stadı",
      "skorEv": 2,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
     },
@@ -2004,7 +2004,7 @@
      "saha": "Girne 20 Temmuz Mete Adanır Stadı",
      "skorEv": 0,
      "skorDep": 0,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp"
     },
@@ -2016,7 +2016,7 @@
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
      "skorEv": 6,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp"
     },
@@ -2028,7 +2028,7 @@
      "saha": "Güzelyurt Üner Berkalp Stadı",
      "skorEv": 12,
      "skorDep": 2,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp"
     },
@@ -2040,7 +2040,7 @@
      "saha": "Gaziveren Hüseyin Özkorkut Stadı",
      "skorEv": 3,
      "skorDep": 0,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp"
     },
@@ -4619,14 +4619,14 @@
    {
     "sira": 3,
     "takim": "Mağusa Türk Gücü",
-    "o": 13,
-    "g": 9,
+    "o": 14,
+    "g": 10,
     "b": 2,
     "m": 2,
-    "a": 55,
+    "a": 60,
     "y": 14,
-    "av": 41,
-    "p": 29
+    "av": 46,
+    "p": 32
    },
    {
     "sira": 4,
@@ -4691,13 +4691,13 @@
    {
     "sira": 9,
     "takim": "Yenicami AK",
-    "o": 13,
+    "o": 14,
     "g": 6,
     "b": 0,
-    "m": 7,
-    "a": 30,
-    "y": 39,
-    "av": -9,
+    "m": 8,
+    "a": 31,
+    "y": 45,
+    "av": -14,
     "p": 18
    },
    {
@@ -4714,27 +4714,27 @@
    },
    {
     "sira": 11,
-    "takim": "Alsancak Yeşilova SK",
-    "o": 13,
-    "g": 4,
-    "b": 2,
-    "m": 7,
-    "a": 23,
-    "y": 26,
-    "av": -3,
-    "p": 14
+    "takim": "Değirmenlik SK",
+    "o": 14,
+    "g": 5,
+    "b": 1,
+    "m": 8,
+    "a": 37,
+    "y": 33,
+    "av": 4,
+    "p": 16
    },
    {
     "sira": 12,
-    "takim": "Değirmenlik SK",
-    "o": 13,
+    "takim": "Alsancak Yeşilova SK",
+    "o": 14,
     "g": 4,
-    "b": 1,
+    "b": 2,
     "m": 8,
-    "a": 31,
-    "y": 32,
-    "av": -1,
-    "p": 13
+    "a": 23,
+    "y": 31,
+    "av": -8,
+    "p": 14
    },
    {
     "sira": 13,
