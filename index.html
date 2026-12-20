@@ -5857,7 +5857,7 @@
       .mp-detail-team img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto 6px; }
       .mp-detail-team .mp-dt-name { font-weight: 900; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
       .mp-detail-score { flex: 0 0 auto; text-align: center; min-width: 86px; }
-      .mp-detail-score .mp-ds-num { font-size: 2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; }
+      .mp-detail-score .mp-ds-num { font-size: 2.2rem; font-weight: 900; color: var(--primary-dark); line-height: 1.1; }
       .mp-detail-score .mp-ds-vs { font-size: 1.3rem; font-weight: 900; color: var(--ink-soft); }
       .mp-detail-venue { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-weight: 700; color: var(--ink-soft); }
       .mp-detail-venue svg { flex: 0 0 auto; color: var(--primary); }
@@ -5883,7 +5883,7 @@
         .mp-card-head .mp-detail-score { min-width: 72px; }
         .mp-card-head .mp-detail-team img { width: 44px; height: 44px; }
         .mp-card-head .mp-detail-team .mp-dt-name { font-size: .92rem; }
-        .mp-card-head .mp-detail-score .mp-ds-num { font-size: 1.6rem; }
+        .mp-card-head .mp-detail-score .mp-ds-num { font-size: 1.75rem; }
       }
       .mp-rbt {
         display: flex; gap: 12px; align-items: flex-start;
@@ -6192,16 +6192,132 @@
       }
       .mp-pop-overlay { align-items: center; z-index: 1500; }
       .mp-sheet-overlay[hidden], .mp-pop-overlay[hidden] { display: none; }
+      /* Takip paneli (v71, Caner 2026-12-20): başlık ve
+         alt düğmeler sabit, yalnızca maç listesi kayar.
+         Sağ üstte kırmızı kayan kapat (X) düğmesi panel
+         kaydırılsa da aynı yerde kalır; sağ ortada Başa
+         Dön düğmesi liste kaydırılınca belirir; en altta
+         Tümünü Temizle ve Kapat düğmeleri durur. Başa Dön
+         için listenin sağında sabit bir şerit ayrılır,
+         düğme kartların üstüne binmez; çok maçta da az
+         maçta da düzen aynıdır. */
       .mp-sheet {
-        width: min(560px, 100%); max-height: 82vh; overflow-y: auto; background: var(--card);
-        border-radius: 18px 18px 0 0; padding: 14px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+        position: relative;
+        width: min(560px, 100%); max-height: 82vh; background: var(--card);
+        border-radius: 18px 18px 0 0; padding: 14px 14px 0;
         box-shadow: 0 -8px 30px rgba(0,0,0,.3);
+        display: flex; flex-direction: column; overflow: hidden;
       }
-      .mp-sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+      .mp-sheet-head {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+        margin-bottom: 10px; padding-right: 56px;
+      }
       .mp-sheet-head h3 { margin: 0; flex: 1 1 auto; color: var(--primary-dark); }
       .mp-sheet-close {
-        width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line);
-        background: var(--card); color: var(--ink); font-size: 1.05rem; cursor: pointer;
+        position: absolute; top: 10px; right: 12px; z-index: 6;
+        width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+        border-radius: 50%; border: 1.5px solid #8f1d17;
+        background: linear-gradient(180deg, #e53935, #b3261e);
+        color: #ffffff; font-size: 1.35rem; font-weight: 900; line-height: 1;
+        cursor: pointer; box-shadow: 0 4px 12px rgba(179, 38, 30, .4);
+        display: inline-flex; align-items: center; justify-content: center;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mp-sheet-close:active { filter: brightness(.92); }
+      .mp-sheet-close:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      #mpFollowList {
+        flex: 1 1 auto; min-height: 0; overflow-y: auto;
+        overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        padding-right: 50px; padding-bottom: 2px;
+      }
+      .mp-sheet-top {
+        position: absolute; right: 3px; top: 50%; z-index: 5;
+        transform: translateY(-50%);
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        width: 44px; min-width: 44px; min-height: 64px; padding: 6px 2px;
+        border: 1.5px solid rgba(17, 17, 17, .5); border-radius: 16px; cursor: pointer;
+        background: linear-gradient(180deg, #039be5 0%, #0277bd 55%, #01579b 100%);
+        color: #ffffff; box-shadow: 0 4px 14px rgba(2, 71, 110, .3);
+        font: inherit; font-size: .68rem; font-weight: 900; line-height: 1.15; text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        transition: opacity .22s ease, visibility .22s ease;
+      }
+      .mp-sheet-top[hidden] { display: none !important; }
+      .mp-sheet-top:not([hidden]) { animation: mp-sheet-top-in .22s ease; }
+      @keyframes mp-sheet-top-in {
+        from { opacity: 0; transform: translateY(-50%) scale(.96); }
+        to { opacity: 1; transform: translateY(-50%) scale(1); }
+      }
+      .mp-sheet-top:active { filter: brightness(.93); }
+      .mp-sheet-top:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+      .mp-sheet-top svg { flex: 0 0 auto; display: block; }
+      @media (prefers-reduced-motion: reduce) {
+        .mp-sheet-top { transition: none; }
+        .mp-sheet-top:not([hidden]) { animation: none; }
+      }
+      .mp-sheet-foot {
+        flex: 0 0 auto; display: flex; gap: 10px; align-items: stretch;
+        border-top: 1px solid var(--line); background: var(--card);
+        padding: 10px 0 calc(12px + env(safe-area-inset-bottom, 0px));
+      }
+      .mp-sheet-clear, .mp-sheet-done {
+        flex: 1 1 0; min-width: 0; min-height: 48px; padding: 10px 12px;
+        border-radius: 12px; font: inherit; font-weight: 900; font-size: .92rem;
+        line-height: 1.25; cursor: pointer; overflow-wrap: anywhere;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mp-sheet-clear {
+        border: 1.5px solid #b3261e; background: var(--card); color: #b3261e;
+      }
+      .mp-sheet-clear:active { background: #fdecea; }
+      .mp-sheet-clear:disabled { opacity: .45; cursor: default; }
+      .mp-sheet-clear:disabled:active { background: var(--card); }
+      .mp-sheet-done {
+        border: 1.5px solid #b07d00; color: #0a2a5e;
+        background: linear-gradient(180deg, #f6dc8a, #e8a812);
+        box-shadow: 0 3px 10px rgba(201, 147, 10, .3);
+      }
+      .mp-sheet-done:active { filter: brightness(.95); }
+      .mp-sheet-clear:focus-visible, .mp-sheet-done:focus-visible {
+        outline: 3px solid var(--primary); outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .mp-sheet-clear { border-color: #ff9d97; color: #ff9d97; }
+        .mp-sheet-clear:active { background: #3a2321; }
+        .mp-sheet-clear:disabled:active { background: var(--card); }
+      }
+      /* Tümünü Temizle onayı: panelin üstünde ortada açılır;
+         Evet tüm takipleri siler, Vazgeç hiçbir şeyi silmez */
+      .mp-confirm-overlay {
+        position: absolute; inset: 0; z-index: 20;
+        background: rgba(8, 20, 45, .55);
+        display: flex; align-items: center; justify-content: center;
+        padding: 16px;
+      }
+      .mp-confirm-overlay[hidden] { display: none; }
+      .mp-confirm-card {
+        width: min(380px, 100%); background: var(--card); border-radius: 16px;
+        padding: 18px 16px; text-align: center;
+        box-shadow: 0 14px 40px rgba(0,0,0,.4); border: 2px solid #b3261e;
+      }
+      .mp-confirm-title { margin: 0 0 6px; font-size: 1.12rem; font-weight: 900; color: var(--primary-dark); }
+      .mp-confirm-text { margin: 0 0 14px; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+      .mp-confirm-actions { display: flex; gap: 10px; }
+      .mp-confirm-yes, .mp-confirm-no {
+        flex: 1 1 0; min-width: 0; min-height: 48px; padding: 10px 12px;
+        border-radius: 12px; font: inherit; font-weight: 900; font-size: .92rem;
+        cursor: pointer; overflow-wrap: anywhere;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mp-confirm-yes {
+        border: 1.5px solid #8f1d17; color: #ffffff;
+        background: linear-gradient(180deg, #e53935, #b3261e);
+      }
+      .mp-confirm-yes:active { filter: brightness(.92); }
+      .mp-confirm-no { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+      .mp-confirm-no:active { filter: brightness(.95); }
+      .mp-confirm-yes:focus-visible, .mp-confirm-no:focus-visible {
+        outline: 3px solid var(--primary); outline-offset: 2px;
       }
       .mp-follow-item {
         border: 1px solid var(--line);
@@ -6210,8 +6326,64 @@
         background: var(--card);
         cursor: pointer;
       }
-      .mp-fi-top { font-size: .8rem; font-weight: 700; color: var(--ink-soft); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-      .mp-fi-teams { font-weight: 800; margin: 4px 0; }
+      /* Takip kartı düzeni (Caner'in ekran görüntüsü,
+         2026-12-20): 1) lig rozeti, 2) solda tarih/saat,
+         sağda hoparlör + durum rozeti, 3) canlıda dakika
+         yazısı, 4) takımlar, 5) bildirim kutusu,
+         6) alt düğmeler. Hoparlör ve rozet her kartta
+         aynı sağ konumda durur; tarih/lig uzunluğu ve
+         kutu varlığı konumları değiştirmez. */
+      .mp-fi-league { display: flex; align-items: flex-start; }
+      .mp-fi-league .mp-lig-name {
+        font-size: clamp(.62rem, 2.9vw, .8rem); white-space: nowrap;
+        max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+      }
+      .mp-fi-headrow {
+        margin-top: 6px; min-height: 48px;
+        display: grid; grid-template-columns: minmax(0, 1fr) 48px 124px;
+        align-items: center; column-gap: 10px;
+      }
+      .mp-fi-headrow .mp-lig-meta {
+        font-size: .85rem; font-weight: 700; overflow-wrap: anywhere;
+      }
+      .mp-fi-headrow .ai-voice-btn {
+        width: 48px; height: 48px; min-height: 48px; justify-self: end;
+      }
+      .mp-fi-headrow .mp-live, .mp-fi-headrow .mp-fi-state {
+        justify-self: stretch; justify-content: center; min-height: 32px;
+      }
+      .mp-fi-state {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 3px 10px; border-radius: 999px;
+        border: 1.5px solid var(--line); background: var(--card);
+        font-size: .78rem; font-weight: 800; color: var(--ink-soft);
+        white-space: nowrap;
+      }
+      /* Dar ekranda (360px) Başa Dön şeridiyle birlikte
+         tarih sütunu ezilmesin: hoparlör ve rozet sütunları
+         daralır, tarih en çok üç satıra sarar; hoparlör
+         dokunma alanı 44px kalır (v71). */
+      @media (max-width: 380px) {
+        .mp-fi-headrow {
+          grid-template-columns: minmax(0, 1fr) 44px 104px;
+          column-gap: 8px;
+        }
+        .mp-fi-headrow .ai-voice-btn { width: 44px; height: 44px; min-height: 44px; }
+        .mp-fi-headrow .mp-live, .mp-fi-headrow .mp-fi-state { font-size: .72rem; padding: 3px 6px; }
+        .mp-fi-headrow .mp-lig-meta { font-size: .8rem; }
+      }
+      .mp-fi-minrow {
+        margin-top: 2px; font-size: .85rem; font-weight: 700;
+        color: var(--ink-soft); overflow-wrap: anywhere;
+      }
+      .mp-fi-teams { font-weight: 800; font-size: 1rem; margin: 4px 0; }
+      /* Skor belirgin: büyük ve kalın (Caner, 2026-12-20);
+         maç kartındaki skorla aynı belirginlikte. */
+      .mp-fi-score {
+        font-size: 1.5rem; font-weight: 900; color: var(--primary-dark);
+        padding: 0 3px; white-space: nowrap;
+      }
+      .mp-fi-vs { font-size: .95rem; font-weight: 700; color: var(--ink-soft); padding: 0 2px; }
       .mp-fi-events { font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
       .mp-fi-voice { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--ink); }
       .mp-fi-voice p { margin: 0; }
@@ -6229,11 +6401,11 @@
       @media (prefers-color-scheme: dark) {
         .mp-fi-notice { background: rgba(159, 211, 245, .12); }
       }
-      .mp-fi-top .ai-voice-btn { margin-left: auto; }
       .mp-follow-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .mp-fi-go {
-        margin-top: 6px; font-size: .8rem; font-weight: 700; color: var(--primary-dark);
+        margin-top: 6px; font-size: .78rem; font-weight: 700; color: var(--primary-dark);
         display: flex; align-items: center; gap: 4px;
+        min-height: 44px; padding: 0 4px;
       }
       .mp-fi-go svg { flex: 0 0 auto; }
       /* Takip kartının alt satırı: solda Takibi Bırak,
@@ -6245,11 +6417,11 @@
       }
       .mp-fi-actions .mp-fi-go { margin-top: 0; }
       .mp-unfollow-btn {
-        display: inline-flex; align-items: center; gap: 6px;
-        min-height: 44px; padding: 10px 14px;
+        display: inline-flex; align-items: center; gap: 5px;
+        min-height: 44px; padding: 7px 12px;
         border-radius: 999px; border: 1.5px solid #b3261e;
         background: var(--card); color: #b3261e;
-        font: inherit; font-weight: 800; font-size: .9rem; cursor: pointer;
+        font: inherit; font-weight: 800; font-size: .82rem; cursor: pointer;
       }
       .mp-unfollow-btn:active { background: #fdecea; }
       .mp-unfollow-btn svg { flex: 0 0 auto; }
@@ -6352,7 +6524,7 @@
         overflow-wrap: anywhere; word-break: break-word;
       }
       .mp-detail-score { min-width: 72px; }
-      .mp-detail-score .mp-ds-num { font-size: clamp(1.5rem, 6vw, 2rem); }
+      .mp-detail-score .mp-ds-num { font-size: clamp(1.7rem, 6.5vw, 2.2rem); }
       .mp-detail-score .mp-ds-vs { font-size: clamp(1.05rem, 4.5vw, 1.3rem); overflow-wrap: anywhere; }
       .mp-team span, .mp-fi-teams, .mp-fi-events, .mp-fi-voice,
       .mp-ev-team, .mp-pop-lines, .mp-pop-score,
@@ -7138,8 +7310,27 @@
       </button>
       <div class="mp-sheet-overlay" id="mpFollowSheet" hidden role="dialog" aria-modal="true" aria-label="Takip ettiğim maçlar">
         <div class="mp-sheet">
-          <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3><button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button></div>
+          <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3></div>
+          <button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button>
           <div id="mpFollowList"></div>
+          <button type="button" class="mp-sheet-top" id="mpFollowTopBtn" hidden aria-label="Başa Dön">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+            <span>Başa Dön</span>
+          </button>
+          <div class="mp-sheet-foot">
+            <button type="button" class="mp-sheet-clear" id="mpFollowClearBtn">Tümünü Temizle</button>
+            <button type="button" class="mp-sheet-done" id="mpFollowDoneBtn">Kapat</button>
+          </div>
+          <div class="mp-confirm-overlay" id="mpClearConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="mpClearConfirmTitle">
+            <div class="mp-confirm-card">
+              <p class="mp-confirm-title" id="mpClearConfirmTitle">Tüm takipler kaldırılsın mı?</p>
+              <p class="mp-confirm-text">Takip ettiğiniz tüm maçlar kaldırılır; bildirim yazıları ve skor takipleri de silinir.</p>
+              <div class="mp-confirm-actions">
+                <button type="button" class="mp-confirm-yes" id="mpClearYesBtn">Evet</button>
+                <button type="button" class="mp-confirm-no" id="mpClearNoBtn">Vazgeç</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="mp-pop-overlay" id="mpEventPop" hidden role="alertdialog" aria-modal="true" aria-label="Maç olayı">
@@ -38445,8 +38636,22 @@
         }
         return parts.join(" ");
       }
+      /* Panel Başa Dön düğmesi: liste aşağı kaydırılınca
+         belirir, en üstteyken gizlenir; yeri sağ ortada
+         sabittir (Caner, 2026-12-20). */
+      function mpUpdateFollowTopBtn() {
+        var box = document.getElementById("mpFollowList");
+        var btn = document.getElementById("mpFollowTopBtn");
+        if (!box || !btn) return;
+        btn.hidden = box.scrollTop < 200;
+      }
       function mpOpenFollowSheet() {
         var box = document.getElementById("mpFollowList");
+        var sheetEl = document.getElementById("mpFollowSheet");
+        /* Panel açıkken liste yenilenirse kaydırma yeri
+           korunur; panel yeni açılıyorsa liste baştan
+           başlar. */
+        var keepScroll = sheetEl && !sheetEl.hidden ? box.scrollTop : 0;
         var list = mpFollowedMatches();
         if (!list.length) {
           box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
@@ -38462,12 +38667,29 @@
               if (el >= 0 && el <= 130) liveMin = " · yaklaşık " + Math.min(el, 90) + ". dakika";
             }
             var notice = mpNoticeOf(m);
+            /* Görüntüdeki düzen: lig rozeti üstte; tarih
+               solda, hoparlör ve durum rozeti sağda sabit;
+               dakika yazısı yalnızca canlıda (Caner'in
+               ekran görüntüsü, 2026-12-20). */
+            var statusBadge, minText = "";
+            if (live) {
+              statusBadge = "<span class='mp-live'>CANLI</span>";
+              minText = liveMin.replace(/^\s+/, "");
+            } else if (m.durum === "oynandi" || scored) {
+              statusBadge = "<span class='mp-fi-state'>Maç Sonucu</span>";
+            } else {
+              statusBadge = "<span class='mp-fi-state'>" + (m.saat ? "Saat " + esc(m.saat.replace(":", ".")) : "Oynanacak") + "</span>";
+            }
             return "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
-              "<div class='mp-fi-top'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
-              (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "") +
-              (live ? "<span class='mp-live'>CANLI</span><span>" + esc(liveMin) + "</span>" : "") + "</div>" +
-              "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored ? m.skorEv + " - " + m.skorDep : (live ? "0 - 0" : "vs")) + " " + esc(m.dep) + "</div>" +
+              "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span></div>" +
+              "<div class='mp-fi-headrow'><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
+              (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "<span></span>") +
+              statusBadge + "</div>" +
+              (minText ? "<div class='mp-fi-minrow'>" + esc(minText) + "</div>" : "") +
+              "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored || live
+                ? "<span class='mp-fi-score'>" + (scored ? m.skorEv + " - " + m.skorDep : "0 - 0") + "</span>"
+                : "<span class='mp-fi-vs'>vs</span>") + " " + esc(m.dep) + "</div>" +
               (notice ? "<div class='mp-fi-notice' data-mp-notice='" + m.id + "'><span>Son bildirim</span>" +
                 "<p class='mp-fi-notice-speech'>" + esc(notice.speech) + "</p>" +
                 (notice.detail && notice.detail !== notice.speech
@@ -38483,8 +38705,35 @@
           }).join("");
         }
         document.getElementById("mpFollowSheet").hidden = false;
+        box.scrollTop = keepScroll;
+        var clearBtn = document.getElementById("mpFollowClearBtn");
+        if (clearBtn) clearBtn.disabled = !list.length;
+        mpUpdateFollowTopBtn();
       }
-      function mpCloseFollowSheet() { document.getElementById("mpFollowSheet").hidden = true; }
+      function mpCloseFollowSheet() {
+        var confirmEl = document.getElementById("mpClearConfirm");
+        if (confirmEl) confirmEl.hidden = true;
+        document.getElementById("mpFollowSheet").hidden = true;
+      }
+      /* Tümünü Temizle (onaydan sonra): tüm takipler
+         kaldırılır; bildirim yazıları ve skor takipleri
+         de silinir, Maç Skor sekmesi gizlenir ve panelde
+         boş durum yazısı görünür (Caner, 2026-12-20). */
+      function mpClearAllFollows() {
+        mpFollowSet = {};
+        mpNoticeSet = {};
+        mpScoreSet = {};
+        mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
+        mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
+        mpSaveJson(MP_SCORE_KEY, mpScoreSet);
+        var confirmEl = document.getElementById("mpClearConfirm");
+        if (confirmEl) confirmEl.hidden = true;
+        mpRenderList();
+        mpUpdateFab();
+        var box = document.getElementById("mpFollowList");
+        if (box) box.scrollTop = 0;
+        mpOpenFollowSheet();
+      }
       /* Takip kartındaki Takibi Bırak: maç takipten çıkar,
          kart listeden kalkar, maç kartındaki düğme Takip
          Et hâline döner, takip kalmazsa Maç Skor sekmesi
@@ -38522,6 +38771,40 @@
         }
         var fc = document.getElementById("mpFollowClose");
         if (fc) fc.addEventListener("click", mpCloseFollowSheet);
+        /* Panel alt düğmeleri ve Başa Dön (v71): Kapat
+           paneli kapatır; Tümünü Temizle önce onay sorar,
+           onayda tüm takipler silinir; Başa Dön listeyi
+           en üste kaydırır. */
+        var doneBtn = document.getElementById("mpFollowDoneBtn");
+        if (doneBtn) doneBtn.addEventListener("click", mpCloseFollowSheet);
+        var clearBtn = document.getElementById("mpFollowClearBtn");
+        if (clearBtn) clearBtn.addEventListener("click", function () {
+          if (clearBtn.disabled) return;
+          var confirmEl = document.getElementById("mpClearConfirm");
+          if (confirmEl) confirmEl.hidden = false;
+          var noBtn = document.getElementById("mpClearNoBtn");
+          if (noBtn) noBtn.focus();
+        });
+        var clearYes = document.getElementById("mpClearYesBtn");
+        if (clearYes) clearYes.addEventListener("click", mpClearAllFollows);
+        var clearNo = document.getElementById("mpClearNoBtn");
+        if (clearNo) clearNo.addEventListener("click", function () {
+          var confirmEl = document.getElementById("mpClearConfirm");
+          if (confirmEl) confirmEl.hidden = true;
+        });
+        var confirmEl = document.getElementById("mpClearConfirm");
+        if (confirmEl) confirmEl.addEventListener("click", function (ev) {
+          if (ev.target === confirmEl) confirmEl.hidden = true;
+        });
+        var followList = document.getElementById("mpFollowList");
+        if (followList) followList.addEventListener("scroll", mpUpdateFollowTopBtn, { passive: true });
+        var topBtn = document.getElementById("mpFollowTopBtn");
+        if (topBtn) topBtn.addEventListener("click", function () {
+          var box = document.getElementById("mpFollowList");
+          if (!box) return;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          box.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
         var sheet = document.getElementById("mpFollowSheet");
         var goToMatch = function (item) {
           if (!item) return;
