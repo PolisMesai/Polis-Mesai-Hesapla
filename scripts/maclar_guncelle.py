@@ -1,6 +1,26 @@
 # -*- coding: utf-8 -*-
 """KTFF fikstür sayfalarından maclar.json üretir.
 
+Radyo Futbol ikinci skor kaynağı (v43): KTFF birincil
+kaynaktır; Radyo Futbol (radyofutbol.net/canli-skor)
+yalnızca KTFF'de eksik olanı doldurur: skor yoksa RF
+skoru yazılır, KTFF durumu canlı/skorsuz ama RF "bitti"
+ise maç oynandı olur. Skor çelişirse KTFF kazanır ve
+çelişki günlüğe yazılır. Gol dakikaları ve kartlar
+yalnızca KTFF'den alınır; RF olayları kullanılmaz.
+RF çekimi başarısız olursa çalışma düşmez, KTFF
+verisiyle devam edilir.
+
+Bitmiş maç durumu (v42): KTFF kartında bitmiş maç
+"saat + skor" biçiminde durur, canlı maçta saatin yerinde
+dakika/durum yazısı olur. Son durum finalize_status ile
+belirlenir: canlı işaretli maç 210 dakikaya kadar canlı,
+canlı işaretsiz skorlu maç 100 dakikadan sonra oynandı,
+skorsuz başlamış maç 150 dakikadan sonra oynandı sayılır.
+Eski kural bitmiş kartı da 150 dakika dolana kadar canlı
+gösteriyordu (14.30 U17 maçları 17.00 güncellemesinde
+skorlu ama canlı görünüyordu).
+
 Takım armaları depoya indirilir (v41): KTFF resim
 adresleri telefonda doğrudan açılmadığı (403) için her
 takımın arması armalar/ klasörüne indirilir ve
@@ -630,6 +650,37 @@ def parse_fixture(html):
             window = " ".join(chunks[max(0, i - 1):j])
             if "CANLI" in window:
                 live = True
+            # Bitiş işareti ("Maç Sonucu"/"MS") çapada olmayabilir:
+            # kartın kendi parçalarında ve hemen sonrasındaki
+            # parçalarda da aranır. İşaret deplasmandan sonra
+            # duruyorsa saha sayılmadığı için pencere dışında
+            # kalır (v42). Sonraki kartın işareti bu maça
+            # karışmasın diye ikinci parçadaki işaret ancak
+            # ilk parça takım adı değilse kabul edilir.
+            tail = chunks[j:j + 2]
+            marker_at = None
+            if tail and tail[0].lower() in ("maç sonucu", "ms"):
+                marker_at = 0
+            elif (len(tail) > 1
+                    and tail[1].lower() in ("maç sonucu", "ms")
+                    and not _valid_team_name(tail[0])):
+                marker_at = 1
+            if marker_at is not None:
+                finished = True
+                # İşaret (ve önündeki parça) tüketilir; yoksa
+                # işaret sonraki turda çapa olup sahte maç
+                # üretir. İşaretten sonra saha parçası gelebilir.
+                j += marker_at + 1
+                if not venue and j < n:
+                    nxt = chunks[j]
+                    if (not TIME_RE.match(nxt) and not DATE_RE.search(nxt)
+                            and not STATUS_RE.match(nxt) and not SCORE_RE.match(nxt)
+                            and "bay geçen" not in nxt.lower()):
+                        venue = nxt
+                        j += 1
+            if any(t.lower() in ("maç sonucu", "ms")
+                   for t in chunks[max(0, i - 1):j]):
+                finished = True
             if "HÜKMEN" in window:
                 note = (note + " · Hükmen").strip(" ·")
             if finished or (score_ev is not None and not live):
@@ -1280,6 +1331,44 @@ def match_start_dt(match):
         return d.replace(hour=int(hh), minute=int(mm), tzinfo=KKTC_TZ)
     except Exception:
         return None
+
+
+def finalize_status(match, now):
+    """Başlamış maçın son durumunu fikstür işareti + süreyle belirler.
+
+    KTFF fikstür kartında bitmiş maç "saat + skor" biçiminde
+    durur; canlı maçta saatin yerinde dakika/durum yazısı
+    ("67'", "İkinci Yarı") olur ve parse_fixture maçı canlı
+    işaretler. Bu yüzden (v42):
+    - Fikstür canlı işaretliyse maç canlıdır; ancak başlama
+      saatinden 210 dakika geçmişse işaret bayat sayılır ve
+      maç oynandı yazılır (gecikmeli başlama + uzatma +
+      penaltılar bile 210 dakikanın altında kalır).
+    - Fikstür canlı işaretsiz ve skorluysa (bitmiş kart
+      biçimi) 100 dakikadan sonra maç oynandıdır; hiçbir
+      maç 100 dakikadan önce bitmez (U17: 80 dk + devre
+      arası, büyükler: 90 dk + devre arası). 100 dakikadan
+      önce skor canlı girilmiş olabilir; maç canlı sayılır.
+    - Skorsuz başlamış maç 150 dakikaya kadar canlı, sonra
+      oynandıdır (skor KTFF'ye geç girilse bile maç
+      "oynanacak" kalmaz).
+    Başlamamış maçta (veya saati bilinmeyende) fikstür
+    durumu korunur.
+    """
+    start = match_start_dt(match)
+    if start is None or start > now:
+        return match.get("durum") or "oynanacak"
+    elapsed = now - start
+    if elapsed >= timedelta(minutes=210):
+        return "oynandi"
+    if match.get("durum") == "canli":
+        return "canli"
+    if (match.get("skorEv") is not None
+            and elapsed >= timedelta(minutes=100)):
+        return "oynandi"
+    if elapsed >= timedelta(minutes=150):
+        return "oynandi"
+    return "canli"
 
 
 def _norm_name(s):
@@ -2333,6 +2422,360 @@ def load_old_puanlar():
         return {}
 
 
+# --- Radyo Futbol ikinci skor kaynağı (v43) ---
+# Sayfa skorları WordPress AJAX ucundan alır:
+# POST /wp-admin/admin-ajax.php  action=get_live_scores
+# Sayfadaki canli_skor_ajax nesnesi ajax_url + nonce taşır;
+# nonce olmadan uç "-1" döndürür. Yanıt JSON'dur:
+# {"success": true, "data": [ {lig_id, lig_adi,
+# ev_sahibi_takim, deplasman_takim, ev_sahibi_skor,
+# deplasman_skor, mac_tarihi ("20/12"), mac_saati,
+# mac_durumu ("bitti"/"1_yari"/...), ...} ]}.
+# KTFF birincildir; RF yalnızca eksik skor/bitiş doldurur.
+
+RF_PAGE = "https://radyofutbol.net/canli-skor/"
+RF_AJAX = "https://radyofutbol.net/wp-admin/admin-ajax.php"
+# RF lig_id -> bizim lig slugı (2026-12-20 canlı veriden).
+RF_LIG_SLUG = {
+    "51": "aksa-super-lig-163",
+    "52": "aksa-1lig-164",
+    "54": "aksa-a2-super-lig-165",
+    "53": "aksa-a2-1lig-166",
+    "58": "digiturk-kibris-btm-1lig-kirmizi-grup",
+    "57": "digiturk-kibris-btm-1lig-beyaz-grup",
+    "56": "u17-elit-lig-245",
+    "59": "u17-bolgesel-lig-1grup",
+    "60": "u17-bolgesel-lig-2grup",
+    "61": "u17-bolgesel-lig-3grup",
+    "62": "u17-bolgesel-lig-4grup",
+    "63": "digiturk-kibris-u17-bolgesel-lig-5grup",
+}
+RF_CANLI_DURUMLAR = {
+    "1_yari", "2_yari", "uzatma_1_yari", "uzatma_2_yari",
+    "devre_arasi", "uzatma_devre_arasi", "uzatmalara_gidiyor",
+    "penaltilar",
+}
+# Takım adı eşlemesinde atılan ek/kısaltma parçaları.
+_RF_ATILAN = {
+    "sk", "tsk", "gsk", "ask", "dsk", "ysk", "kskk", "gsd",
+    "gbsk", "iysk", "tcbsk", "ak", "u17", "u21", "a2",
+    "spor", "kulubu", "kulup",
+}
+
+
+def _rf_core(name):
+    """Takım adının ayırt edici parçaları (küme).
+
+    Türkçe duyarsız normalleştirilir; kulüp eki kısaltmaları
+    ve yaş grubu ekleri atılır. Sponsor öneki gibi fazladan
+    parçalar kalır; eşleme alt-küme kuralıyla yapılır."""
+    return {t for t in _norm_name(name).split()
+            if t not in _RF_ATILAN}
+
+
+def _rf_token_eq(a, b):
+    if a == b:
+        return True
+    # Tek harf kısaltma: "i" ~ "iskele"
+    if len(a) == 1 and b.startswith(a):
+        return True
+    if len(b) == 1 and a.startswith(b):
+        return True
+    return False
+
+
+def _rf_name_score(rf_name, our_name):
+    """RF adı ile bizim adın eşleşme gücü; 0 = eşleşme yok.
+
+    Kural: bir tarafın ayırt edici parçaları diğer tarafın
+    parçalarıyla (tek harf kısaltma toleransıyla) karşılanmalı
+    ve en az bir ayırt edici parça (4+ harf ya da sayı)
+    ortak olmalı. Skor, ortak ayırt edici parça sayısıdır."""
+    rf = _rf_core(rf_name)
+    our = _rf_core(our_name)
+    if not rf or not our:
+        return 0
+
+    def covered(src, dst):
+        return all(any(_rf_token_eq(s, d) for d in dst)
+                   for s in src)
+
+    if not (covered(rf, our) or covered(our, rf)):
+        return 0
+    shared = 0
+    for s in rf:
+        if any(_rf_token_eq(s, d) for d in our) \
+                and (len(s) >= 4 or s.isdigit()):
+            shared += 1
+    return shared
+
+
+def _rf_date(row, now):
+    """RF "20/12" tarihini YYYY-MM-DD yapar (yıl, yayın
+    aralığından ya da bugüne yakınlıktan bulunur)."""
+    m = re.match(r"^(\d{1,2})/(\d{1,2})$",
+                 (row.get("mac_tarihi") or "").strip())
+    if not m:
+        return None
+    day, mon = int(m.group(1)), int(m.group(2))
+    year = None
+    for key in ("mac_baslangic_zamani", "yayin_baslangic_tarihi"):
+        v = row.get(key) or ""
+        ym = re.match(r"^(\d{4})-", v)
+        if ym:
+            year = int(ym.group(1))
+            break
+    if year is None:
+        year = now.year
+        try:
+            cand = datetime(year, mon, day, tzinfo=KKTC_TZ)
+        except ValueError:
+            return None
+        if cand - now > timedelta(days=60):
+            year -= 1
+        elif now - cand > timedelta(days=300):
+            year += 1
+    try:
+        return datetime(year, mon, day).strftime("%Y-%m-%d")
+    except ValueError:
+        return None
+
+
+def _rf_parse(payload, now):
+    """RF yanıtını (JSON metni ya da çözülmüş nesne) maç
+    listesine çevirir; bozuksa boş liste."""
+    try:
+        data = json.loads(payload) if isinstance(payload, str) \
+            else payload
+    except Exception:
+        return []
+    rows = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return []
+    out = []
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        slug = RF_LIG_SLUG.get(str(r.get("lig_id") or ""))
+        tarih = _rf_date(r, now)
+        ev = (r.get("ev_sahibi_takim") or "").strip()
+        dep = (r.get("deplasman_takim") or "").strip()
+        if not slug or not tarih or not ev or not dep:
+            continue
+
+        def _int(v):
+            try:
+                return int(str(v).strip())
+            except Exception:
+                return None
+
+        out.append({
+            "slug": slug,
+            "tarih": tarih,
+            "ev": ev,
+            "dep": dep,
+            "skorEv": _int(r.get("ev_sahibi_skor")),
+            "skorDep": _int(r.get("deplasman_skor")),
+            "durum": (r.get("mac_durumu") or "").strip(),
+        })
+    return out
+
+
+def _rf_nonce_from_page(html):
+    m = re.search(
+        r"canli_skor_ajax\s*=\s*\{[^}]*\"nonce\"\s*:\s*\"([^\"]+)\"",
+        html or "")
+    if m:
+        return m.group(1)
+    m = re.search(r"\"nonce\"\s*:\s*\"([0-9a-f]{6,})\"", html or "")
+    return m.group(1) if m else None
+
+
+def _rf_ajax_url_from_page(html):
+    m = re.search(
+        r"canli_skor_ajax\s*=\s*\{[^}]*\"ajax_url\"\s*:\s*\"([^\"]+)\"",
+        html or "")
+    if m:
+        return m.group(1).replace("\\/", "/")
+    return RF_AJAX
+
+
+def _rf_fetch_urllib():
+    """Sayfayı çekip nonce ile ucu çağırır; JSON metni ya da
+    None döndürür. Kendi çerez kavanozunu kullanır."""
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(
+        urllib.request.HTTPCookieProcessor(jar))
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Accept-Encoding": "gzip",
+    }
+
+    def get(url, data=None, extra=None):
+        h = dict(headers)
+        if extra:
+            h.update(extra)
+        req = urllib.request.Request(url, data=data, headers=h)
+        with opener.open(req, timeout=12) as resp:
+            raw = resp.read()
+            enc = (resp.headers.get("Content-Encoding") or "").lower()
+        if enc == "gzip" or raw[:2] == b"\x1f\x8b":
+            try:
+                raw = gzip.decompress(raw)
+            except Exception:
+                pass
+        return raw.decode("utf-8", errors="replace")
+
+    for attempt in (1, 2):
+        page = get(RF_PAGE)
+        nonce = _rf_nonce_from_page(page)
+        if not nonce:
+            print("Radyo Futbol: nonce bulunamadı.")
+            return None
+        ajax = _rf_ajax_url_from_page(page)
+        body = urllib.parse.urlencode(
+            {"action": "get_live_scores", "nonce": nonce}
+        ).encode("utf-8")
+        text = get(ajax, data=body, extra={
+            "Content-Type":
+                "application/x-www-form-urlencoded; charset=UTF-8",
+            "X-Requested-With": "XMLHttpRequest",
+            "Referer": RF_PAGE,
+        })
+        if text.strip() in ("-1", "0", ""):
+            if attempt == 1:
+                print("Radyo Futbol: nonce reddedildi, "
+                      "sayfa yenilenip yeniden denenecek.")
+                continue
+            return None
+        return text
+    return None
+
+
+def _rf_fetch_curlcffi():
+    if _curl_requests is None:
+        return None
+    sess = _curl_requests.Session(impersonate="chrome131")
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+    }
+    page = sess.get(RF_PAGE, headers=headers, timeout=15).text
+    nonce = _rf_nonce_from_page(page)
+    if not nonce:
+        return None
+    resp = sess.post(
+        _rf_ajax_url_from_page(page),
+        data={"action": "get_live_scores", "nonce": nonce},
+        headers=dict(headers, Referer=RF_PAGE,
+                     **{"X-Requested-With": "XMLHttpRequest"}),
+        timeout=15)
+    if resp.status_code != 200 or resp.text.strip() in ("-1", "0", ""):
+        return None
+    return resp.text
+
+
+def fetch_radyo_futbol(now):
+    """RF maç listesini döndürür; alınamazsa boş liste
+    (çalışma KTFF verisiyle sürer)."""
+    if time_left() < 25:
+        print("Radyo Futbol alınamadı (süre bütçesi).")
+        return []
+    text = None
+    try:
+        text = _rf_fetch_urllib()
+    except Exception as e:
+        print("Radyo Futbol urllib çekimi olmadı (%s); "
+              "curl_cffi deneniyor." % _err_text(e))
+    if not text:
+        try:
+            text = _rf_fetch_curlcffi()
+        except Exception as e:
+            print("Radyo Futbol curl_cffi çekimi olmadı (%s)."
+                  % _err_text(e))
+    if not text:
+        print("Radyo Futbol alınamadı.")
+        return []
+    rows = _rf_parse(text, now)
+    if not rows:
+        print("Radyo Futbol alınamadı (yanıt ayrıştırılamadı).")
+        return []
+    print("Radyo Futbol: %d maç alındı." % len(rows))
+    return rows
+
+
+def apply_radyo_futbol(leagues, league_matches, rf_rows):
+    """RF verisini KTFF maçlarına eksik doldurma olarak
+    uygular. Döndürür: (eşleşen, doldurulan, çelişki)."""
+    matched = filled = conflicts = 0
+    by_slug = {}
+    for name, slug in leagues:
+        by_slug[slug] = league_matches.get(slug) or []
+    used = set()
+    for rf in rf_rows:
+        cands = []
+        for idx, m in enumerate(by_slug.get(rf["slug"], [])):
+            if m.get("tarih") != rf["tarih"]:
+                continue
+            s_ev = _rf_name_score(rf["ev"], m.get("ev"))
+            s_dep = _rf_name_score(rf["dep"], m.get("dep"))
+            if s_ev and s_dep:
+                cands.append((s_ev + s_dep, idx, m))
+        if not cands:
+            print("Radyo Futbol eşleşmedi: %s %s - %s (%s)"
+                  % (rf["tarih"], rf["ev"], rf["dep"], rf["slug"]))
+            continue
+        cands.sort(key=lambda c: -c[0])
+        if len(cands) > 1 and cands[0][0] == cands[1][0]:
+            print("Radyo Futbol eşleşmesi belirsiz, atlandı: "
+                  "%s %s - %s" % (rf["tarih"], rf["ev"], rf["dep"]))
+            continue
+        _score, idx, m = cands[0]
+        key = (rf["slug"], idx)
+        if key in used:
+            print("Radyo Futbol yinelenen eşleşme, atlandı: "
+                  "%s %s - %s" % (rf["tarih"], rf["ev"], rf["dep"]))
+            continue
+        used.add(key)
+        matched += 1
+        rf_live = rf["durum"] in RF_CANLI_DURUMLAR
+        rf_done = rf["durum"] == "bitti"
+        if not (rf_live or rf_done):
+            continue  # beklemede vb.: skor doldurulmaz
+        if rf["skorEv"] is None or rf["skorDep"] is None:
+            continue
+        changed = False
+        if m.get("skorEv") is None:
+            m["skorEv"] = rf["skorEv"]
+            m["skorDep"] = rf["skorDep"]
+            changed = True
+            print("Radyo Futbol skoru doldurdu: %s - %s %d-%d"
+                  % (m.get("ev"), m.get("dep"),
+                     rf["skorEv"], rf["skorDep"]))
+        elif (m.get("skorEv"), m.get("skorDep")) != \
+                (rf["skorEv"], rf["skorDep"]):
+            conflicts += 1
+            print("Radyo Futbol çelişkisi (KTFF korundu): "
+                  "%s - %s KTFF %s-%s / RF %d-%d"
+                  % (m.get("ev"), m.get("dep"),
+                     m.get("skorEv"), m.get("skorDep"),
+                     rf["skorEv"], rf["skorDep"]))
+        if rf_done and m.get("durum") != "oynandi":
+            # Bitiş işareti finalize_status sonrası da korunsun.
+            m["_rf_bitti"] = True
+            if m.get("skorEv") is not None:
+                changed = True
+                print("Radyo Futbol bitişi doldurdu: %s - %s"
+                      % (m.get("ev"), m.get("dep")))
+        if changed:
+            filled += 1
+    print("Radyo Futbol özeti: %d eşleşti, %d dolduruldu, "
+          "%d çelişki" % (matched, filled, conflicts))
+    return matched, filled, conflicts
+
+
 def main():
     old = load_old()
     try:
@@ -2511,7 +2954,24 @@ def main():
     finally:
         close_browser()
 
+    # 4c) Radyo Futbol ikinci kaynağı (v43): KTFF'de eksik
+    # skor/bitiş doldurulur; KTFF skoru çelişirse korunur.
+    # Hata maç verisinin yazılmasını engellemez.
+    try:
+        rf_rows = fetch_radyo_futbol(datetime.now(KKTC_TZ))
+        if rf_rows:
+            apply_radyo_futbol(leagues, league_matches, rf_rows)
+    except Exception as e:
+        print("Radyo Futbol uygulanamadı (%s); KTFF verisiyle "
+              "devam ediliyor." % _err_text(e))
+
     # 5) Durum hesabı ve sonuç (lig sırası korunur).
+    # "şimdi" burada tazelenir: detay/puan çekimi dakikalar
+    # sürebilir; durum hesabı yazım anına yakın saatle
+    # yapılır (v42; eski hâliyle 14.30 maçı 17.00
+    # güncellemesinde 150 dakika sınırının hemen altında
+    # kalıp canlı görünüyordu).
+    now = datetime.now(KKTC_TZ)
     result = []
     for name, slug in leagues:
         matches = league_matches.get(slug) or []
@@ -2521,24 +2981,19 @@ def main():
                 print("Eski kayıt korundu: %s" % name)
             continue
         for match in matches:
-            fixture_live = match.get("durum") == "canli"
             match.pop("_href", None)
             old_evs = match.pop("_old_evs", None)
             if "olaylar" not in match and old_evs:
                 match["olaylar"] = old_evs
-            start = match_start_dt(match)
-            started = start is not None and start <= now
-            # Başlamış maçta durum saate ve skora göre yazılır:
-            # ilk 150 dakika canlı; skor varsa ve süre dolmuşsa oynandı.
-            if started:
-                if fixture_live or (now - start) < timedelta(minutes=150):
-                    match["durum"] = "canli"
-                else:
-                    # 150 dakika dolmuşsa maç bitmiştir; skor
-                    # KTFF'ye geç girilse bile "oynanacak" kalmaz
-                    match["durum"] = "oynandi"
-            elif fixture_live:
-                match["durum"] = "canli"
+            # Son durum: fikstür işareti + geçen süre
+            # (finalize_status; bitmiş kart 100 dakikadan
+            # sonra oynandı, canlı işaret 210 dakikada bayatlar).
+            match["durum"] = finalize_status(match, now)
+            # Radyo Futbol maçı bitmiş diyorsa süre hesabı
+            # canlı dese bile maç oynandıdır (v43).
+            if match.pop("_rf_bitti", None) \
+                    and match["durum"] == "canli":
+                match["durum"] = "oynandi"
         result.append({"ad": name, "slug": slug,
                        "hafta": league_week.get(slug), "maclar": matches})
         print("OK: %s — %d maç" % (name, len(matches)))
@@ -2553,7 +3008,7 @@ def main():
 
     data = {
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
-        "kaynak": "KTFF (ktff.org)",
+        "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor yedeği)",
         "ligler": result,
         "puanlar": puanlar,
     }
