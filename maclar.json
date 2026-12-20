@@ -1,6 +1,6 @@
 {
- "guncelleme": "2026-12-20T17:29:32+02:00",
- "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor yedeği)",
+ "guncelleme": "2026-12-20T17:34:57+02:00",
+ "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
    "ad": "AKSA Süper Lig",
@@ -225,7 +225,37 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
-     "depLogo": "armalar/yenicami-ak.webp"
+     "depLogo": "armalar/yenicami-ak.webp",
+     "olaylar": [
+      {
+       "dk": "1",
+       "tur": "gol",
+       "oyuncu": "Yusuf Adekunle Ibrahim",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "3",
+       "tur": "gol",
+       "oyuncu": "Oğulcan Şengül (kendi kalesine)",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Miracle Nwaorisa",
+       "takim": "Yenicami AK",
+       "_rf": 1
+      },
+      {
+       "dk": "70",
+       "tur": "kirmizi",
+       "oyuncu": "Miracle Nwaorisa (İkinci sarı)",
+       "takim": "Yenicami AK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -237,7 +267,23 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/karsiyaka-sk.webp",
-     "depLogo": "armalar/dumlupinar-tsk.webp"
+     "depLogo": "armalar/dumlupinar-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "6",
+       "tur": "kirmizi",
+       "oyuncu": "Arda Yatman",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "69",
+       "tur": "gol",
+       "oyuncu": "Mert Güçlücan",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -249,7 +295,58 @@
      "skorDep": 6,
      "durum": "oynandi",
      "evLogo": "armalar/mesarya-sk.webp",
-     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
+     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "5",
+       "tur": "gol",
+       "oyuncu": "Mustafa Sakalli",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "17",
+       "tur": "gol",
+       "oyuncu": "Uzor Akannoh",
+       "takim": "Mesarya SK",
+       "_rf": 1
+      },
+      {
+       "dk": "53",
+       "tur": "gol",
+       "oyuncu": "Farouk Dadzie",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "54",
+       "tur": "gol",
+       "oyuncu": "Mehmet Altin",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "62",
+       "tur": "gol",
+       "oyuncu": "Semih Ünaldı",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "72",
+       "tur": "gol",
+       "oyuncu": "Issiaka Bamba",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Mehmet Altin",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -261,7 +358,37 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
-     "depLogo": "armalar/alsancak-yesilova-sk.webp"
+     "depLogo": "armalar/alsancak-yesilova-sk.webp",
+     "olaylar": [
+      {
+       "dk": "32",
+       "tur": "gol",
+       "oyuncu": "Emmanuel Ernest",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "74",
+       "tur": "gol",
+       "oyuncu": "Kenan Özerinç",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "80",
+       "tur": "gol",
+       "oyuncu": "Emmanuel Ernest",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "89",
+       "tur": "gol",
+       "oyuncu": "Kenan Özerinç",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -273,7 +400,51 @@
      "skorDep": 4,
      "durum": "oynandi",
      "evLogo": "armalar/cetinkaya-tsk.webp",
-     "depLogo": "armalar/cihangir-gsk.webp"
+     "depLogo": "armalar/cihangir-gsk.webp",
+     "olaylar": [
+      {
+       "dk": "5",
+       "tur": "gol",
+       "oyuncu": "Christopher Josue Fourmy (Penaltı)",
+       "takim": "Çetinkaya TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "51",
+       "tur": "gol",
+       "oyuncu": "Jonathan Weston",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "54",
+       "tur": "gol",
+       "oyuncu": "Eray Vudali",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "65",
+       "tur": "kirmizi",
+       "oyuncu": "Gime Toure",
+       "takim": "Çetinkaya TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "75",
+       "tur": "gol",
+       "oyuncu": "Ndong Meye",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "90",
+       "tur": "gol",
+       "oyuncu": "Eray Vudali",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      }
+     ]
     }
    ]
   },
@@ -790,7 +961,44 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/yenibogazici-dsk.webp",
-     "depLogo": "armalar/cello-dikmen-gucu-sk.webp"
+     "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "olaylar": [
+      {
+       "dk": "6",
+       "tur": "gol",
+       "oyuncu": "Onur Kinay",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      },
+      {
+       "dk": "16",
+       "tur": "gol",
+       "oyuncu": "Ahmet Can Temel (kendi kalesine)",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      },
+      {
+       "dk": "40",
+       "tur": "gol",
+       "oyuncu": "Gazi Çıra",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      },
+      {
+       "dk": "50",
+       "tur": "gol",
+       "oyuncu": "Baran Derin",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      },
+      {
+       "dk": "82",
+       "tur": "gol",
+       "oyuncu": "Baran Derin",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      }
+     ]
     }
    ]
   },
@@ -881,7 +1089,30 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
-     "depLogo": "armalar/baf-ulku-yurdu.webp"
+     "depLogo": "armalar/baf-ulku-yurdu.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Küçük Kaymaklı TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -893,7 +1124,37 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/esentepe-kskk.webp",
-     "depLogo": "armalar/aslankoy-gsd.webp"
+     "depLogo": "armalar/aslankoy-gsd.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Esentepe KSKK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Esentepe KSKK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Esentepe KSKK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Aslanköy GSD",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -905,7 +1166,58 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
-     "depLogo": "armalar/yenicami-ak.webp"
+     "depLogo": "armalar/yenicami-ak.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yenicami AK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -917,7 +1229,58 @@
      "skorDep": 7,
      "durum": "oynandi",
      "evLogo": "armalar/karsiyaka-sk.webp",
-     "depLogo": "armalar/dumlupinar-tsk.webp"
+     "depLogo": "armalar/dumlupinar-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -929,7 +1292,100 @@
      "skorDep": 13,
      "durum": "oynandi",
      "evLogo": "armalar/mesarya-sk.webp",
-     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
+     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -941,7 +1397,44 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
-     "depLogo": "armalar/alsancak-yesilova-sk.webp"
+     "depLogo": "armalar/alsancak-yesilova-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -953,7 +1446,44 @@
      "skorDep": 5,
      "durum": "oynandi",
      "evLogo": "armalar/cetinkaya-tsk.webp",
-     "depLogo": "armalar/cihangir-gsk.webp"
+     "depLogo": "armalar/cihangir-gsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Cihangir GSK",
+       "_rf": 1
+      }
+     ]
     }
    ]
   },
@@ -1300,7 +1830,16 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
-     "depLogo": "armalar/gonyeli-sk.webp"
+     "depLogo": "armalar/gonyeli-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "M. Hacıali Yılmazköy SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1502,7 +2041,30 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/yenibogazici-dsk.webp",
-     "depLogo": "armalar/cello-dikmen-gucu-sk.webp"
+     "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
+      }
+     ]
     }
    ]
   },
@@ -1715,7 +2277,44 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp",
-     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
+     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Evleksiz Uni. Güvercinlik İYSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Evleksiz Uni. Güvercinlik İYSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Evleksiz Uni. Güvercinlik İYSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Alacan Group Türkmenköy ASK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Alacan Group Türkmenköy ASK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-19",
@@ -1994,7 +2593,30 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/akdeniz-kvsd.webp",
-     "depLogo": "armalar/camlibel-skd.webp"
+     "depLogo": "armalar/camlibel-skd.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Akdeniz KVSD",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Akdeniz KVSD",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çamlıbel SKD",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -2018,7 +2640,58 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/ortakoy-sk.webp",
-     "depLogo": "armalar/ysabel-pinarbasi-csk.webp"
+     "depLogo": "armalar/ysabel-pinarbasi-csk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ortaköy SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ysabel Pınarbaşı ÇSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -2030,7 +2703,107 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/binatli-ysk.webp",
-     "depLogo": "armalar/denizli-sk.webp"
+     "depLogo": "armalar/denizli-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Binatlı YSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Denizli SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Denizli SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -2042,7 +2815,30 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/gaziveren-sk.webp",
-     "depLogo": "armalar/t-ersalici-tepebasi-sk.webp"
+     "depLogo": "armalar/t-ersalici-tepebasi-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gaziveren SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gaziveren SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gaziveren SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2371,7 +3167,30 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/gocmenkoy-i-ysk.webp",
-     "depLogo": "armalar/gonyeli-sk.webp"
+     "depLogo": "armalar/gonyeli-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Göçmenköy İYSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gönyeli SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gönyeli SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -2383,7 +3202,37 @@
      "skorDep": 3,
      "durum": "oynandi",
      "evLogo": "armalar/dogan-turk-birligi.webp",
-     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Doğan Türk Birliği",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "DND L. Gençler Birliği SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "DND L. Gençler Birliği SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "DND L. Gençler Birliği SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -2395,7 +3244,65 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
-     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Türk Ocağı Limasol SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2590,7 +3497,58 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/yalova-sk.webp",
-     "depLogo": "armalar/alaykoy-genclik-sk.webp"
+     "depLogo": "armalar/alaykoy-genclik-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yalova SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Alayköy Gençlik SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2773,7 +3731,37 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/taskent-tsk.webp",
-     "depLogo": "armalar/yenikent-percinci-sk.webp"
+     "depLogo": "armalar/yenikent-percinci-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Taşkent TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Taşkent TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Taşkent TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Taşkent TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
@@ -3216,40 +4204,25 @@
      "depLogo": "armalar/vadili-tcbsk.webp",
      "olaylar": [
       {
-       "dk": "38",
-       "tur": "degisiklik",
-       "oyuncu": "Kamil Özer → Çınar Çavuş",
-       "takim": "Vadili TÇBSK"
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
       },
       {
-       "dk": "40",
-       "tur": "degisiklik",
-       "oyuncu": "Taha Günel → Murat Çağmel",
-       "takim": "Vadili TÇBSK"
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yeniboğaziçi DSK",
+       "_rf": 1
       },
       {
-       "dk": "49",
-       "tur": "degisiklik",
-       "oyuncu": "Mehmet Yıldız → Abdullah Coşkun",
-       "takim": "Yeniboğaziçi DSK"
-      },
-      {
-       "dk": "49",
-       "tur": "degisiklik",
-       "oyuncu": "Aral Konyalı → Atakan Cumhur Bacaksız",
-       "takim": "Yeniboğaziçi DSK"
-      },
-      {
-       "dk": "58",
-       "tur": "degisiklik",
-       "oyuncu": "Ayaz Zorlu Güzel → Arda Burhan",
-       "takim": "Vadili TÇBSK"
-      },
-      {
-       "dk": "64",
-       "tur": "degisiklik",
-       "oyuncu": "Ayaz Acar → Aren Sirhan",
-       "takim": "Yeniboğaziçi DSK"
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Vadili TÇBSK",
+       "_rf": 1
       }
      ]
     },
@@ -3263,7 +4236,79 @@
      "skorDep": 9,
      "durum": "oynandi",
      "evLogo": "armalar/sinde-ask.webp",
-     "depLogo": "armalar/degirmenlik-sk.webp"
+     "depLogo": "armalar/degirmenlik-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Sinde ASK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Değirmenlik SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -3354,7 +4399,37 @@
      "skorDep": 3,
      "durum": "oynandi",
      "evLogo": "armalar/mutluyaka-hsk.webp",
-     "depLogo": "armalar/maras-gsk.webp"
+     "depLogo": "armalar/maras-gsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mutluyaka HSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -3366,7 +4441,37 @@
      "skorDep": 3,
      "durum": "oynandi",
      "evLogo": "armalar/tuzlaspor.webp",
-     "depLogo": "armalar/civisil-sk.webp"
+     "depLogo": "armalar/civisil-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Civisil SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Civisil SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Civisil SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-20",
@@ -3378,7 +4483,23 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/mehmetcik-tcbsk.webp",
-     "depLogo": "armalar/1461-i-skele-trabzonspor.webp"
+     "depLogo": "armalar/1461-i-skele-trabzonspor.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mehmetçik TÇBSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "1461 İskele Trabzonspor",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
