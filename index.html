@@ -5513,6 +5513,56 @@
         font-weight: 700; background: var(--primary-dark);
         color: #ffffff; cursor: pointer;
       }
+      /* Bildirim sesi: Takip Ettiğim Maçlar panelinin
+         üstünde kompakt satır; seçim yalnızca Değiştir'e
+         basınca açılır, kendiliğinden sorulmaz */
+      .notify-bar {
+        flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-width: 0;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 6px 8px 6px 12px; background: var(--primary-soft); margin-bottom: 8px;
+      }
+      .notify-bar-label { flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); }
+      .notify-bar-name {
+        flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-weight: 700; color: var(--ink);
+      }
+      .notify-change-btn {
+        flex: 0 0 auto; min-height: 44px; min-width: 44px;
+        border: 1.5px solid var(--primary); border-radius: 10px; padding: 6px 14px;
+        font: inherit; font-weight: 700; background: var(--primary); color: #ffffff; cursor: pointer;
+      }
+      .notify-change-btn:active { background: var(--primary-dark); }
+      .notify-sound-panel {
+        flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch; margin-bottom: 8px; padding-bottom: 2px;
+      }
+      .notify-sound-panel[hidden] { display: none !important; }
+      .notify-sound-note { margin: 2px 0 0; font-size: .9rem; line-height: 1.5; color: var(--ink-soft); }
+      .notify-sound-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+      .notify-sound-row {
+        display: flex; align-items: center; gap: 8px; min-width: 0;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 6px 8px 6px 12px; background: var(--card);
+      }
+      .notify-sound-row.selected { border-color: var(--primary); background: var(--primary-soft); }
+      .notify-sound-pick {
+        flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 10px;
+        min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink);
+      }
+      .notify-sound-pick input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: var(--primary); }
+      .notify-sound-name { min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+      .notify-sound-sub { display: block; font-size: .85rem; font-weight: 600; color: var(--ink-soft); overflow-wrap: anywhere; }
+      .notify-listen-btn {
+        flex: 0 0 auto; min-height: 44px; min-width: 44px;
+        border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 14px;
+        font: inherit; font-weight: 700; background: var(--card); color: var(--primary-dark); cursor: pointer;
+      }
+      .notify-listen-btn:active { background: var(--primary-soft); }
+      .notify-listen-btn:disabled { opacity: .5; cursor: default; }
+      .notify-custom-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .notify-custom-actions .btn { flex: 1 1 150px; min-height: 44px; }
+      .notify-remove-btn.confirming { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+      #notifySoundMsg { margin-top: 8px; }
       .greeting-close {
         flex: 0 0 auto;
         width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
@@ -6149,7 +6199,7 @@
       .mp-select-btn .mp-sel-check { opacity: 0; }
       .mp-select-btn.on { background: var(--primary); color: #f2c94c; }
       .mp-select-btn.on .mp-sel-check { opacity: 1; }
-      /* Maç kartı satırı: Takip Et | tik seçim kutusu |
+      /* Maç kartı satırı: takip yıldızı | tik seçim kutusu |
          yazısız WhatsApp simgesi; Görev olarak ekle altta
          tam genişlikte kalır (Caner, 2026-12-19) */
       .mp-match.open .mp-actions { display: flex; }
@@ -6462,6 +6512,23 @@
         justify-content: space-between; gap: 10px; flex-wrap: wrap;
       }
       .mp-fi-actions .mp-fi-go { margin-top: 0; }
+      /* Takip yıldızı: maç kartında boş/dolu yıldız
+         denetimi; panel kartında dolu altın yıldız.
+         Dokunma alanı en az 44px (Caner, 2026-12-20) */
+      .mp-actions .mp-star-btn {
+        flex: 0 0 auto; width: 48px; min-width: 48px; height: 48px; min-height: 48px;
+        padding: 0; justify-content: center; border-radius: 14px;
+      }
+      .mp-star-btn.on { background: #fdf6e0; border-color: #b07d00; color: #b07d00; }
+      .mp-fi-league { align-items: center; gap: 8px; }
+      .mp-fi-star {
+        margin-left: auto; flex: 0 0 auto; width: 44px; min-width: 44px; height: 44px; min-height: 44px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border-radius: 12px; border: 1.5px solid #b07d00; background: #fdf6e0; color: #b07d00;
+        cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent;
+      }
+      .mp-fi-star:active { background: #f6dc8a; }
+      .mp-fi-star:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .mp-unfollow-btn {
         display: inline-flex; align-items: center; gap: 5px;
         min-height: 44px; padding: 7px 12px;
@@ -7358,6 +7425,22 @@
         <div class="mp-sheet">
           <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3></div>
           <button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button>
+          <div class="notify-bar" id="notifyBar">
+            <span class="notify-bar-label">Bildirim Sesi</span>
+            <span class="notify-bar-name" id="notifyBarName">Çift ton yükselen</span>
+            <button type="button" class="notify-change-btn" id="notifyChangeBtn" aria-expanded="false" aria-controls="notifySoundPanel">Değiştir</button>
+          </div>
+          <div class="notify-sound-panel" id="notifySoundPanel" hidden>
+            <p class="notify-sound-note">Takip ettiğin maçlarda gol, kart ve penaltı olunca bu ses çalar. Hazır seslerden birini seçebilir ya da telefondaki kendi ses dosyanı bildirim sesi yapabilirsin. Seçimin yalnızca bu telefonda saklanır ve yedek dosyasına da girer.</p>
+            <div class="notify-sound-list" id="notifySoundList" role="radiogroup" aria-label="Bildirim sesi"></div>
+            <div class="notify-custom-actions">
+              <button class="btn" id="notifyPickBtn" type="button">Telefondan ses seç</button>
+              <button class="btn secondary notify-remove-btn" id="notifyRemoveBtn" type="button" hidden>Kaldır</button>
+            </div>
+            <input id="notifyFileInput" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.wav,.aac,.flac,.opus" hidden>
+            <p class="hint" id="notifySoundHint">Kendi sesin en çok 2 MB olabilir. Sesin 3 saniyeden uzunsa bildirimde ilk 3 saniyesi çalar, ardından sesli okuma başlar.</p>
+            <div class="msg" id="notifySoundMsg" role="status"></div>
+          </div>
           <p class="mp-swipe-hint">Kartı sağa kaydır: paylaş · sola kaydır: takibi bırak</p>
           <div id="mpFollowList"></div>
           <button type="button" class="mp-sheet-top" id="mpFollowTopBtn" hidden aria-label="Başa Dön">
@@ -7607,7 +7690,7 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="backupBody" hidden>
-          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini, notlarını, maaşlarını, takvim işaretlerini ve şarkı adlarını bu telefonda kendiliğinden yedekler; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin. Şarkıların kendisi yalnızca indirdiğin yedek dosyasına girer; dosya şarkılarla birlikte büyür.</p>
+          <p class="hint">Yedekleme otomatiktir: uygulama görevlerini, notlarını, maaşlarını, takvim işaretlerini, şarkı adlarını ve bildirim sesi seçimini bu telefonda kendiliğinden yedekler; yanlışlıkla bir şey silersen aşağıdaki otomatik yedeklerden geri dönebilirsin. Şarkıların kendisi ve kendi bildirim sesin yalnızca indirdiğin yedek dosyasına girer; dosya şarkılarla birlikte büyür.</p>
           <p class="hint"><strong>Yedek yeni telefona kendiliğinden geçmez.</strong> Telefon değişince yedek dosyası yeni telefona taşınıp geri yüklenmelidir. Yedek, seçtiğin "Polis Mesai" klasörüne kaydedilir; klasör seçimi desteklenmeyen telefonda İndirilenler klasörüne iner. Uyarının ne kadar sürede bir çıkacağını aşağıdaki aralıktan seçebilirsin.</p>
           <div class="backup-status" id="backupStatus" role="status"></div>
           <div class="backup-settings">
@@ -9585,6 +9668,909 @@
         });
       })();
 
+      /* ---------- Bildirim sesi ----------
+         Takip edilen maçlarda gol, kart ve penaltı olunca
+         çalan bildirim sesi kullanıcı tarafından seçilir:
+         hazır sesler WebAudio ile telefonda üretilir
+         (dosya yok, internetsiz çalışır); kullanıcı
+         telefondan kendi ses dosyasını (MP3 vb.) seçerse
+         dosya IndexedDB'de bu telefonda saklanır ve
+         bildirimlerde o ses çalar. Web uygulaması
+         telefonun sistem bildirim sesini doğrudan
+         çalamadığı için kendi ses, telefondan seçilen
+         dosyayla olur. Seçim telefonda saklanır; yedek
+         dosyasına kendi ses verisiyle girer, otomatik
+         yedeklerde yalnızca sesin adı durur. Sesli okuma
+         bildirim sesi bitince başlar; kendi ses 3
+         saniyeden uzunsa okuma en çok 3 saniye bekler. */
+      var NOTIFY_SOUND_KEY = "mesai-hesabi-bildirim-sesi-v1";
+      var NOTIFY_DB_NAME = "polis-mesai-bildirim-sesi-v1";
+      var NOTIFY_STORE = "notifySound";
+      var NOTIFY_CUSTOM_ID = "custom";
+      var NOTIFY_MAX_BYTES = 2 * 1024 * 1024;
+      var NOTIFY_MAX_WAIT_MS = 3000;
+      var NOTIFY_PRESETS = [
+        { id: "tek", label: "Tek ton", ms: 280 },
+        { id: "cift-yukselen", label: "Çift ton yükselen", ms: 360 },
+        { id: "uclu", label: "Üçlü ton", ms: 500 },
+        { id: "cift-alcalan", label: "Çift ton alçalan", ms: 360 },
+        { id: "yumusak-zil", label: "Yumuşak zil", ms: 680 },
+        { id: "diii-dit", label: "Diii dit", ms: 580 },
+        { id: "diii-dit-yukselen", label: "Diii dit yükselen", ms: 580 }
+      ];
+      var NOTIFY_DEFAULT_PRESET = "cift-yukselen";
+      var notifySoundState = notifyLoadState();
+      var notifyCustomBlob = null;
+      var notifyCustomUrl = "";
+      var notifyCustomBuffer = null;
+      var notifyDecodeTried = false;
+      var notifyAudio = null;
+      var notifyAudioIsPreview = false;
+      var notifyPlayToken = 0;
+      var notifyStopTimer = null;
+      var notifyDbCache = null;
+      var notifyDbWaiters = null;
+      var notifyMsgTimer = null;
+      var notifyRemoveConfirmTimer = null;
+      var notifyCurrentWaitMs = 360;
+      var notifyCustomLoadDone = false;
+      var notifyGateSince = 0;
+      /* Uygulama açılışında kendi ses telefondan yüklenmeden
+         bildirim gelirse pencere kısa süre bekler: hazır
+         sese düşülmez, kendi ses çalar. Yükleme 2 saniyeyi
+         aşarsa pencere yine de gösterilir. */
+      function notifySoundReadyForPop() {
+        if (!notifySoundState.useCustom || notifyCustomLoadDone) {
+          notifyGateSince = 0;
+          return true;
+        }
+        if (!notifyGateSince) notifyGateSince = Date.now();
+        if (Date.now() - notifyGateSince > 2000) {
+          notifyGateSince = 0;
+          return true;
+        }
+        return false;
+      }
+      /* Sesli okuma, kendi ses erken biterse beklemeden
+         başlar: okuma fonksiyonu buraya kendini yazar,
+         ses bitince çağrılır (en çok 3 saniye bekleme) */
+      var notifySpeechFire = null;
+
+      function notifyPresetById(id) {
+        for (var i = 0; i < NOTIFY_PRESETS.length; i++) {
+          if (NOTIFY_PRESETS[i].id === id) return NOTIFY_PRESETS[i];
+        }
+        return null;
+      }
+      function notifyLoadState() {
+        var out = {
+          preset: NOTIFY_DEFAULT_PRESET, useCustom: false,
+          customName: "", customSize: 0, customType: "", customDuration: null
+        };
+        try {
+          var raw = localStorage.getItem(NOTIFY_SOUND_KEY);
+          if (!raw) return out;
+          var d = JSON.parse(raw);
+          if (!d || typeof d !== "object") return out;
+          if (notifyPresetById(d.preset)) out.preset = d.preset;
+          out.useCustom = !!d.useCustom;
+          if (typeof d.customName === "string") out.customName = d.customName.slice(0, 300);
+          if (typeof d.customSize === "number" && isFinite(d.customSize)) out.customSize = d.customSize;
+          if (typeof d.customType === "string") out.customType = d.customType;
+          if (typeof d.customDuration === "number" && isFinite(d.customDuration) && d.customDuration > 0) {
+            out.customDuration = d.customDuration;
+          }
+          if (!out.customName) out.useCustom = false;
+        } catch (e) { /* okunamazsa hazır sesle devam */ }
+        return out;
+      }
+      function notifySaveState() {
+        try {
+          localStorage.setItem(NOTIFY_SOUND_KEY, JSON.stringify(notifySoundState));
+        } catch (e) {}
+      }
+      function notifyMsg(text, ok) {
+        var el = document.getElementById("notifySoundMsg");
+        if (!el) return;
+        el.className = "msg" + (ok ? " ok" : " err");
+        el.textContent = text;
+        if (notifyMsgTimer) clearTimeout(notifyMsgTimer);
+        notifyMsgTimer = setTimeout(function () {
+          el.textContent = "";
+          notifyMsgTimer = null;
+        }, 15000);
+      }
+      /* Yedek ve otomatik yedek imzası için seçim özeti:
+         hazır ses + kendi sesin adı/boyutu; ses verisi
+         imzaya girmez */
+      function notifySoundMeta() {
+        return {
+          preset: notifySoundState.preset,
+          useCustom: !!notifySoundState.useCustom,
+          customName: notifySoundState.customName || "",
+          customSize: notifySoundState.customSize || 0,
+          customType: notifySoundState.customType || "",
+          customDuration: notifySoundState.customDuration || null
+        };
+      }
+      function notifySoundSig() {
+        var m = notifySoundMeta();
+        return hashStr(m.preset + "|" + (m.useCustom ? "1" : "0") + "|" +
+          m.customName + ":" + m.customSize);
+      }
+      function notifySoundLabel() {
+        if (notifySoundState.useCustom && notifySoundState.customName) {
+          return "Kendi sesin (" + notifySoundState.customName + ")";
+        }
+        var p = notifyPresetById(notifySoundState.preset);
+        return p ? p.label : "Çift ton yükselen";
+      }
+      function notifyCustomReady() {
+        return !!notifySoundState.useCustom && !!notifyCustomBlob;
+      }
+
+      /* ---------- IndexedDB: kendi ses telefonda kalıcı ---------- */
+      function notifyDbOpen(cb) {
+        if (notifyDbCache) { cb(notifyDbCache); return; }
+        if (notifyDbWaiters) { notifyDbWaiters.push(cb); return; }
+        notifyDbWaiters = [cb];
+        function done(db) {
+          var waiters = notifyDbWaiters || [];
+          notifyDbWaiters = null;
+          if (db) notifyDbCache = db;
+          waiters.forEach(function (w) { w(db); });
+        }
+        if (!window.indexedDB) { done(null); return; }
+        var req;
+        try { req = window.indexedDB.open(NOTIFY_DB_NAME, 1); }
+        catch (e) { done(null); return; }
+        req.onupgradeneeded = function () {
+          var db = req.result;
+          if (!db.objectStoreNames.contains(NOTIFY_STORE)) {
+            db.createObjectStore(NOTIFY_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = function () { done(req.result); };
+        req.onerror = function () { done(null); };
+        req.onblocked = function () { done(null); };
+      }
+      function notifyStoreGet(cb) {
+        notifyDbOpen(function (db) {
+          if (!db) { cb(null); return; }
+          var tx;
+          try { tx = db.transaction(NOTIFY_STORE, "readonly"); }
+          catch (e) { cb(null); return; }
+          var req = tx.objectStore(NOTIFY_STORE).get(NOTIFY_CUSTOM_ID);
+          req.onsuccess = function () { cb(req.result || null); };
+          req.onerror = function () { cb(null); };
+        });
+      }
+      function notifyStorePut(record, cb) {
+        notifyDbOpen(function (db) {
+          if (!db) { cb(false, null); return; }
+          var tx;
+          try { tx = db.transaction(NOTIFY_STORE, "readwrite"); }
+          catch (e) { cb(false, e); return; }
+          var req = tx.objectStore(NOTIFY_STORE).put(record);
+          var failed = null;
+          req.onerror = function () { failed = req.error; };
+          tx.oncomplete = function () { cb(true, null); };
+          tx.onerror = function () { cb(false, failed || tx.error); };
+          tx.onabort = function () { cb(false, failed || tx.error); };
+        });
+      }
+      function notifyStoreDelete(cb) {
+        notifyDbOpen(function (db) {
+          if (!db) { cb(false); return; }
+          var tx;
+          try { tx = db.transaction(NOTIFY_STORE, "readwrite"); }
+          catch (e) { cb(false); return; }
+          tx.objectStore(NOTIFY_STORE).delete(NOTIFY_CUSTOM_ID);
+          tx.oncomplete = function () { cb(true); };
+          tx.onerror = function () { cb(false); };
+          tx.onabort = function () { cb(false); };
+        });
+      }
+
+      /* Kendi ses çalınırken müzik duraklar; ses bitince
+         (bildirimde sesli okuma başlar, okuma bitince)
+         müzik kaldığı yerden sürer */
+      function notifyEnsureAudio() {
+        if (notifyAudio) return notifyAudio;
+        var audio = document.createElement("audio");
+        audio.preload = "metadata";
+        audio.addEventListener("loadedmetadata", function () {
+          if (isFinite(audio.duration) && audio.duration > 0 &&
+              (!notifySoundState.customDuration ||
+               Math.abs(notifySoundState.customDuration - audio.duration) > 0.5)) {
+            notifySoundState.customDuration = audio.duration;
+            notifySaveState();
+            notifyRenderSound();
+          }
+        });
+        audio.addEventListener("ended", function () {
+          notifyCustomEnded(notifyAudioIsPreview);
+        });
+        audio.addEventListener("error", function () {
+          if (notifyAudioIsPreview) {
+            notifyMsg("Bu ses çalınamadı; dosya bozuk veya bu telefonda " +
+              "desteklenmeyen bir biçimde olabilir.", false);
+          }
+          notifyCustomEnded(notifyAudioIsPreview);
+        });
+        notifyAudio = audio;
+        return audio;
+      }
+      function notifySetCustomBlob(blob) {
+        notifyCustomLoadDone = true;
+        notifyStopCustom();
+        notifyCustomBlob = blob || null;
+        notifyCustomBuffer = null;
+        notifyDecodeTried = false;
+        if (notifyCustomUrl) {
+          try { URL.revokeObjectURL(notifyCustomUrl); } catch (e) {}
+          notifyCustomUrl = "";
+        }
+        if (notifyCustomBlob) {
+          try {
+            notifyCustomUrl = URL.createObjectURL(notifyCustomBlob);
+            var audio = notifyEnsureAudio();
+            audio.src = notifyCustomUrl;
+            audio.load();
+          } catch (e) {}
+        } else if (notifyAudio) {
+          try {
+            notifyAudio.removeAttribute("src");
+            notifyAudio.load();
+          } catch (e) {}
+        }
+      }
+      /* Kendi ses, ses bağlamı açıldığında çözülür ve
+         bildirimde bağlam üzerinden çalar: dokunuş
+         olmadan gelen bildirimde de ses çıkar. Çözülemezse
+         ses öğesiyle çalınır. */
+      function notifyDecodeCustom() {
+        if (!notifyCustomBlob || notifyCustomBuffer || notifyDecodeTried) return;
+        /* Bayrak ses bağlamı açılmadan önce konur: bağlamı
+           açan fonksiyon buraya geri çağırır, özyineleme
+           olmaz */
+        notifyDecodeTried = true;
+        if (typeof mpPrimeAudio !== "function") return;
+        mpPrimeAudio();
+        if (!mpAudioCtx || typeof mpAudioCtx.decodeAudioData !== "function") return;
+        var blob = notifyCustomBlob;
+        function onDecoded(buffer) {
+          if (notifyCustomBlob !== blob || !buffer) return;
+          notifyCustomBuffer = buffer;
+          if (isFinite(buffer.duration) && buffer.duration > 0) {
+            notifySoundState.customDuration = buffer.duration;
+            notifySaveState();
+            notifyRenderSound();
+          }
+        }
+        function onFail() { /* çözülemezse ses öğesiyle çalınır */ }
+        try {
+          if (blob.arrayBuffer) {
+            blob.arrayBuffer().then(function (ab) {
+              try {
+                var p = mpAudioCtx.decodeAudioData(ab, onDecoded, onFail);
+                if (p && p.then) p.then(onDecoded, onFail);
+              } catch (e) { onFail(); }
+            }, onFail);
+          } else {
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var p = mpAudioCtx.decodeAudioData(reader.result, onDecoded, onFail);
+                if (p && p.then) p.then(onDecoded, onFail);
+              } catch (e) { onFail(); }
+            };
+            reader.onerror = onFail;
+            reader.readAsArrayBuffer(blob);
+          }
+        } catch (e) { onFail(); }
+      }
+      function notifyFireSpeech() {
+        if (!notifySpeechFire) return false;
+        var fire = notifySpeechFire;
+        notifySpeechFire = null;
+        fire();
+        return true;
+      }
+      function notifyCustomEnded(preview) {
+        if (notifyStopTimer) { clearTimeout(notifyStopTimer); notifyStopTimer = null; }
+        notifyAudioIsPreview = false;
+        if (preview) {
+          if (typeof resumeMusicAfterVoice === "function") resumeMusicAfterVoice();
+          return;
+        }
+        if (!notifyFireSpeech() &&
+            typeof resumeMusicAfterVoice === "function") {
+          resumeMusicAfterVoice();
+        }
+      }
+      function notifyStopCustom() {
+        notifyPlayToken++;
+        if (notifyStopTimer) { clearTimeout(notifyStopTimer); notifyStopTimer = null; }
+        notifyAudioIsPreview = false;
+        if (notifyAudio && !notifyAudio.paused) {
+          try { notifyAudio.pause(); } catch (e) {}
+          try { notifyAudio.currentTime = 0; } catch (e) {}
+        }
+      }
+      function notifyLogSound(detail, preview) {
+        window.__mpLastSoundDetail = detail;
+        if (!window.__mpSoundLog) window.__mpSoundLog = [];
+        window.__mpSoundLog.push({
+          type: preview ? "bildirim-onizleme" : "bildirim",
+          detail: detail, at: Date.now()
+        });
+        if (preview) window.__mpLastPreview = detail;
+      }
+      /* Hazır sesler WebAudio ile üretilir; dönen değer
+         sesin milisaniye cinsinden süresidir */
+      function notifyPlayPreset(id, preview) {
+        var preset = notifyPresetById(id) || notifyPresetById(NOTIFY_DEFAULT_PRESET);
+        notifyLogSound(preset.id, preview);
+        if (typeof mpPrimeAudio === "function") mpPrimeAudio();
+        if (typeof mpStopNotify === "function") mpStopNotify();
+        if (!mpAudioCtx) return preset.ms;
+        try {
+          var ctx = mpAudioCtx, t = ctx.currentTime + 0.01;
+          var master = ctx.createGain();
+          master.gain.value = 0.9;
+          master.connect(ctx.destination);
+          mpNotifyNodes.push(master);
+          function tone(start, freq, dur, gain, attack) {
+            var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+            o.type = "sine";
+            o.frequency.setValueAtTime(freq, start);
+            lp.type = "lowpass"; lp.frequency.value = 3200; lp.Q.value = 0.5;
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.exponentialRampToValueAtTime(gain || 0.18, start + (attack || 0.012));
+            g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+            o.connect(lp); lp.connect(g); g.connect(master);
+            o.start(start); o.stop(start + dur + 0.03);
+            mpNotifyNodes.push(o, g, lp);
+          }
+          if (preset.id === "tek") {
+            tone(t, 1046.5, 0.24);
+          } else if (preset.id === "uclu") {
+            tone(t, 1046.5, 0.11);
+            tone(t + 0.13, 1318.5, 0.11);
+            tone(t + 0.26, 1568, 0.22);
+          } else if (preset.id === "cift-alcalan") {
+            tone(t, 1318.5, 0.11);
+            tone(t + 0.13, 1046.5, 0.22);
+          } else if (preset.id === "yumusak-zil") {
+            tone(t, 1046.5, 0.62, 0.12, 0.03);
+            tone(t + 0.02, 2093, 0.42, 0.04, 0.02);
+            tone(t + 0.04, 1568, 0.5, 0.05, 0.025);
+          } else if (preset.id === "diii-dit") {
+            tone(t, 1046.5, 0.34);
+            tone(t + 0.42, 1046.5, 0.1);
+          } else if (preset.id === "diii-dit-yukselen") {
+            tone(t, 1046.5, 0.34);
+            tone(t + 0.42, 1568, 0.1);
+          } else {
+            tone(t, 1046.5, 0.11);
+            tone(t + 0.13, 1318.5, 0.22);
+          }
+        } catch (e) {}
+        return preset.ms;
+      }
+      /* Kendi ses: bildirimde en çok 3 saniyesi çalar,
+         sesli okuma ses bitince (en geç 3 saniyede) başlar.
+         Önizlemede sesin tamamı çalar. Dönen değer okumanın
+         bekleyeceği süredir. */
+      function notifyPlayCustom(preview) {
+        if (!notifyCustomBlob) return null;
+        notifyLogSound("custom", preview);
+        if (typeof mpPrimeAudio === "function") mpPrimeAudio();
+        notifyDecodeCustom();
+        if (typeof mpStopNotify === "function") mpStopNotify();
+        if (typeof pauseMusicForVoice === "function") pauseMusicForVoice();
+        var token = ++notifyPlayToken;
+        var durSec = null;
+        if (notifyCustomBuffer && isFinite(notifyCustomBuffer.duration)) {
+          durSec = notifyCustomBuffer.duration;
+        } else if (notifySoundState.customDuration) {
+          durSec = notifySoundState.customDuration;
+        }
+        var waitMs = durSec
+          ? Math.min(Math.ceil(durSec * 1000), NOTIFY_MAX_WAIT_MS)
+          : NOTIFY_MAX_WAIT_MS;
+        if (preview) waitMs = durSec ? Math.ceil(durSec * 1000) : NOTIFY_MAX_WAIT_MS;
+        var played = false;
+        if (notifyCustomBuffer && mpAudioCtx) {
+          try {
+            var src = mpAudioCtx.createBufferSource();
+            src.buffer = notifyCustomBuffer;
+            var g = mpAudioCtx.createGain();
+            g.gain.value = 1;
+            src.connect(g); g.connect(mpAudioCtx.destination);
+            mpNotifyNodes.push(src, g);
+            src.onended = function () {
+              if (token !== notifyPlayToken) return;
+              notifyCustomEnded(preview);
+            };
+            if (preview) src.start(0);
+            else src.start(0, 0, NOTIFY_MAX_WAIT_MS / 1000);
+            played = true;
+          } catch (e) { played = false; }
+        }
+        if (!played) {
+          try {
+            var audio = notifyEnsureAudio();
+            if (notifyCustomUrl && audio.src !== notifyCustomUrl) {
+              audio.src = notifyCustomUrl;
+            }
+            notifyAudioIsPreview = !!preview;
+            try { audio.currentTime = 0; } catch (e) {}
+            if (!preview) {
+              notifyStopTimer = setTimeout(function () {
+                if (token !== notifyPlayToken) return;
+                try { audio.pause(); } catch (e) {}
+                try { audio.currentTime = 0; } catch (e) {}
+                notifyCustomEnded(false);
+              }, NOTIFY_MAX_WAIT_MS);
+            }
+            var p = audio.play();
+            if (p && p.catch) {
+              p.catch(function () {
+                if (token !== notifyPlayToken) return;
+                if (preview) {
+                  notifyMsg("Ses çalınamadı; tekrar dener misin?", false);
+                }
+                notifyCustomEnded(preview);
+              });
+            }
+            played = true;
+          } catch (e) { played = false; }
+        }
+        if (!played) {
+          if (typeof resumeMusicAfterVoice === "function") resumeMusicAfterVoice();
+          return null;
+        }
+        return waitMs;
+      }
+      /* Seçili sesi çalar; kendi ses çalınamazsa hazır
+         sese düşer. Dönen değer sesli okumanın
+         bekleyeceği süredir. */
+      function notifyPlaySelected(preview) {
+        if (notifyCustomReady()) {
+          var wait = notifyPlayCustom(preview);
+          if (wait !== null) {
+            notifyCurrentWaitMs = wait;
+            return wait;
+          }
+        }
+        var ms = notifyPlayPreset(notifySoundState.preset, preview);
+        notifyCurrentWaitMs = ms;
+        return ms;
+      }
+      function notifyPreviewPreset(id) {
+        notifyPlayPreset(id, true);
+      }
+      function notifyPreviewCustom() {
+        if (!notifyCustomBlob) {
+          notifyMsg("Kendi ses dosyan bu telefonda bulunamadı; yeniden seçer misin?", false);
+          return;
+        }
+        if (notifyPlayCustom(true) === null) {
+          notifyMsg("Ses çalınamadı; tekrar dener misin?", false);
+        }
+      }
+
+      /* ---------- Bildirim sesi ekranı ---------- */
+      function notifyCustomSubText() {
+        var parts = [];
+        if (notifySoundState.customSize) parts.push(musicFmtSize(notifySoundState.customSize));
+        if (notifySoundState.customDuration) parts.push(musicFmtTime(notifySoundState.customDuration));
+        if (!notifyCustomBlob) parts.push("Dosya bulunamadı; yeniden seç");
+        return parts.join(" · ");
+      }
+      function notifyRenderSound() {
+        var barName = document.getElementById("notifyBarName");
+        if (barName) {
+          barName.textContent = notifySoundLabel();
+          barName.title = notifySoundLabel();
+        }
+        var list = document.getElementById("notifySoundList");
+        if (!list) return;
+        var html = "";
+        NOTIFY_PRESETS.forEach(function (p) {
+          var selected = !notifySoundState.useCustom && notifySoundState.preset === p.id;
+          html += "<div class=\"notify-sound-row" + (selected ? " selected" : "") +
+            "\" data-notify-row=\"" + p.id + "\">" +
+            "<label class=\"notify-sound-pick\">" +
+            "<input type=\"radio\" name=\"notifySound\" value=\"" + p.id + "\"" +
+            (selected ? " checked" : "") + ">" +
+            "<span class=\"notify-sound-name\">" + esc(p.label) + "</span></label>" +
+            "<button class=\"notify-listen-btn\" type=\"button\" data-notify-listen=\"" + p.id +
+            "\" aria-label=\"" + esc(p.label) + " sesini dinle\">Dinle</button></div>";
+        });
+        if (notifySoundState.customName) {
+          var cSelected = !!notifySoundState.useCustom;
+          html += "<div class=\"notify-sound-row" + (cSelected ? " selected" : "") +
+            "\" data-notify-row=\"custom\">" +
+            "<label class=\"notify-sound-pick\">" +
+            "<input type=\"radio\" name=\"notifySound\" value=\"custom\"" +
+            (cSelected ? " checked" : "") + ">" +
+            "<span class=\"notify-sound-name\">Kendi sesim" +
+            "<span class=\"notify-sound-sub\">" + esc(notifySoundState.customName) +
+            (notifyCustomSubText() ? " · " + esc(notifyCustomSubText()) : "") +
+            "</span></span></label>" +
+            "<button class=\"notify-listen-btn\" type=\"button\" data-notify-listen=\"custom\"" +
+            (notifyCustomBlob ? "" : " disabled") +
+            " aria-label=\"Kendi sesini dinle\">Dinle</button></div>";
+        }
+        list.innerHTML = html;
+        var removeBtn = document.getElementById("notifyRemoveBtn");
+        if (removeBtn) removeBtn.hidden = !notifySoundState.customName;
+      }
+      function notifySyncSelection() {
+        var barName = document.getElementById("notifyBarName");
+        if (barName) {
+          barName.textContent = notifySoundLabel();
+          barName.title = notifySoundLabel();
+        }
+        var list = document.getElementById("notifySoundList");
+        if (!list) return;
+        var rows = list.querySelectorAll("[data-notify-row]");
+        rows.forEach(function (row) {
+          var v = row.getAttribute("data-notify-row");
+          var selected = v === "custom"
+            ? !!notifySoundState.useCustom
+            : (!notifySoundState.useCustom && notifySoundState.preset === v);
+          row.classList.toggle("selected", selected);
+          var radio = row.querySelector("input[type=\"radio\"]");
+          if (radio) radio.checked = selected;
+        });
+      }
+      function notifySelectionChanged() {
+        notifySaveState();
+        notifySyncSelection();
+        if (typeof maybeAutoSnapshot === "function") maybeAutoSnapshot(false);
+        if (typeof updateBackupInfo === "function") updateBackupInfo();
+      }
+      function notifySelectPreset(id) {
+        if (!notifyPresetById(id)) return;
+        notifySoundState.preset = id;
+        notifySoundState.useCustom = false;
+        notifySelectionChanged();
+        notifyPreviewPreset(id);
+      }
+      function notifySelectCustom() {
+        if (!notifySoundState.customName) return;
+        if (!notifyCustomBlob) {
+          notifyMsg("Kendi ses dosyan bu telefonda bulunamadı; yeniden seçer misin?", false);
+          notifySyncSelection();
+          return;
+        }
+        notifySoundState.useCustom = true;
+        notifySelectionChanged();
+        notifyPreviewCustom();
+      }
+      /* Dosyanın çalınabilir olduğunu ve süresini öğrenir:
+         çalınamazsa kabul edilmez; süre öğrenilemezse ses
+         yine kabul edilir, süresi çalarken öğrenilir */
+      function notifyProbeFile(file, cb) {
+        var url = "";
+        var done = false;
+        var probe = document.createElement("audio");
+        function finish(ok, dur) {
+          if (done) return;
+          done = true;
+          try { probe.removeAttribute("src"); probe.load(); } catch (e) {}
+          if (url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+          cb(ok, dur);
+        }
+        var timer = setTimeout(function () { finish(true, null); }, 6000);
+        probe.preload = "metadata";
+        probe.addEventListener("loadedmetadata", function () {
+          clearTimeout(timer);
+          finish(true, isFinite(probe.duration) && probe.duration > 0 ? probe.duration : null);
+        });
+        probe.addEventListener("error", function () {
+          clearTimeout(timer);
+          finish(false, null);
+        });
+        try {
+          url = URL.createObjectURL(file);
+          probe.src = url;
+        } catch (e) {
+          clearTimeout(timer);
+          finish(false, null);
+        }
+      }
+      function notifyHandleFile(file) {
+        if (!file) return;
+        if (typeof mpPrimeAudio === "function") mpPrimeAudio();
+        if (!musicIsAudioFile(file)) {
+          notifyMsg("Seçtiğin dosya ses dosyası değil. MP3, m4a, ogg veya wav gibi bir ses seçer misin?", false);
+          return;
+        }
+        if (file.size > NOTIFY_MAX_BYTES) {
+          notifyMsg("Bu ses dosyası 2 MB'dan büyük (" + musicFmtSize(file.size) +
+            "). Daha kısa bir ses seçer misin?", false);
+          return;
+        }
+        notifyProbeFile(file, function (ok, dur) {
+          if (!ok) {
+            notifyMsg("Bu ses dosyası çalınamadı; başka bir ses dener misin?", false);
+            return;
+          }
+          var record = {
+            id: NOTIFY_CUSTOM_ID, name: file.name, type: file.type || "",
+            size: file.size, duration: dur, addedAt: Date.now(), blob: file
+          };
+          notifyStorePut(record, function (stored, err) {
+            if (!stored) {
+              if (musicIsQuotaError(err)) {
+                notifyMsg("Telefonun saklama alanı doldu; ses kaydedilemedi. " +
+                  "Bazı dosyaları silip tekrar dener misin?", false);
+              } else {
+                notifyMsg("Ses bu telefona kaydedilemedi; tekrar dener misin?", false);
+              }
+              return;
+            }
+            notifySoundState.customName = file.name;
+            notifySoundState.customSize = file.size;
+            notifySoundState.customType = file.type || "";
+            notifySoundState.customDuration = dur;
+            notifySoundState.useCustom = true;
+            notifySetCustomBlob(file);
+            notifySaveState();
+            notifyDecodeCustom();
+            notifyRenderSound();
+            if (typeof maybeAutoSnapshot === "function") maybeAutoSnapshot(false);
+            if (typeof updateBackupInfo === "function") updateBackupInfo();
+            notifyMsg("Kendi sesin bildirim sesi oldu: " + file.name, true);
+            notifyPreviewCustom();
+          });
+        });
+      }
+      function notifyRemoveCustom() {
+        notifyStoreDelete(function (ok) {
+          if (!ok) {
+            notifyMsg("Kendi sesin kaldırılamadı; tekrar dener misin?", false);
+            return;
+          }
+          notifySetCustomBlob(null);
+          notifySoundState.useCustom = false;
+          notifySoundState.customName = "";
+          notifySoundState.customSize = 0;
+          notifySoundState.customType = "";
+          notifySoundState.customDuration = null;
+          notifySaveState();
+          notifyRenderSound();
+          if (typeof maybeAutoSnapshot === "function") maybeAutoSnapshot(false);
+          if (typeof updateBackupInfo === "function") updateBackupInfo();
+          var p = notifyPresetById(notifySoundState.preset);
+          notifyMsg("Kendi sesin kaldırıldı; bildirimlerde hazır ses çalacak: " +
+            (p ? p.label : "Çift ton yükselen") + ".", true);
+          notifyPreviewPreset(notifySoundState.preset);
+        });
+      }
+      function notifyLoadCustom() {
+        notifyStoreGet(function (record) {
+          notifyCustomLoadDone = true;
+          if (record && record.blob && typeof record.name === "string" && record.name) {
+            notifySoundState.customName = record.name;
+            notifySoundState.customSize = typeof record.size === "number"
+              ? record.size : (record.blob.size || 0);
+            notifySoundState.customType = record.type || "";
+            if (typeof record.duration === "number" && isFinite(record.duration) && record.duration > 0) {
+              notifySoundState.customDuration = record.duration;
+            }
+            notifySetCustomBlob(record.blob);
+            notifySaveState();
+          } else if (notifySoundState.customName) {
+            /* Seçim kayıtlı ama dosya yok: hazır sese dönülür */
+            notifySoundState.useCustom = false;
+            notifySaveState();
+            notifyRenderSound();
+            notifyMsg("Kendi ses dosyan bu telefonda bulunamadı; hazır ses çalacak. " +
+              "İstersen yeniden seçebilirsin.", false);
+            return;
+          }
+          notifyRenderSound();
+        });
+      }
+
+      /* ---------- Yedek: bildirim sesi ---------- */
+      function notifyExportData(cb) {
+        if (!notifyCustomBlob) { cb(null); return; }
+        var reader = new FileReader();
+        reader.onload = function () {
+          cb({
+            name: notifySoundState.customName || "bildirim-sesi",
+            type: notifySoundState.customType || "audio/mpeg",
+            size: notifySoundState.customSize || notifyCustomBlob.size || 0,
+            duration: notifySoundState.customDuration || null,
+            dataUrl: String(reader.result || "")
+          });
+        };
+        reader.onerror = function () { cb(null); };
+        try { reader.readAsDataURL(notifyCustomBlob); }
+        catch (e) { cb(null); }
+      }
+      function sanitizeNotifyMeta(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        return {
+          preset: notifyPresetById(raw.preset) ? raw.preset : NOTIFY_DEFAULT_PRESET,
+          useCustom: !!raw.useCustom,
+          customName: typeof raw.customName === "string" ? raw.customName.trim().slice(0, 300) : "",
+          customSize: typeof raw.customSize === "number" && isFinite(raw.customSize) ? raw.customSize : 0,
+          customType: (typeof raw.customType === "string" &&
+            raw.customType.indexOf("audio/") === 0) ? raw.customType : "",
+          customDuration: (typeof raw.customDuration === "number" &&
+            isFinite(raw.customDuration) && raw.customDuration > 0) ? raw.customDuration : null
+        };
+      }
+      function sanitizeNotifyCustom(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        if (typeof raw.name !== "string" || !raw.name.trim()) return null;
+        if (!isSafeDataUrl(raw.dataUrl)) return null;
+        if (raw.dataUrl.indexOf("data:audio/") !== 0 &&
+            raw.dataUrl.indexOf("data:application/octet-stream") !== 0) return null;
+        var comma = raw.dataUrl.indexOf(",");
+        var approxBytes = Math.floor((raw.dataUrl.length - comma - 1) * 3 / 4);
+        if (approxBytes > NOTIFY_MAX_BYTES + 1024) return null;
+        return {
+          name: raw.name.trim().slice(0, 300),
+          type: (typeof raw.type === "string" &&
+            raw.type.indexOf("audio/") === 0) ? raw.type : "audio/mpeg",
+          size: typeof raw.size === "number" ? raw.size : approxBytes,
+          duration: (typeof raw.duration === "number" &&
+            isFinite(raw.duration) && raw.duration > 0) ? raw.duration : null,
+          dataUrl: raw.dataUrl
+        };
+      }
+      /* Geri yükleme: seçim yedekteki hâline döner. Yedek
+         dosyasında kendi ses verisiyle varsa dosya da
+         değişir (yedekte ses yoksa bu telefondaki kaldırılır);
+         otomatik yedekte ses verisi yoktur, bu telefondaki
+         dosya aynen kalır, yalnızca seçim döner. */
+      function notifyApplyRestored(meta, hasCustomField, customEntry, cb) {
+        if (meta) notifySoundState.preset = meta.preset;
+        function finish(ok) {
+          notifySaveState();
+          notifyRenderSound();
+          cb(ok);
+        }
+        if (hasCustomField) {
+          if (customEntry) {
+            var blob = musicDataUrlToBlob(customEntry.dataUrl, customEntry.type);
+            if (!blob) { finish(false); return; }
+            var record = {
+              id: NOTIFY_CUSTOM_ID, name: customEntry.name, type: customEntry.type || "",
+              size: blob.size, duration: customEntry.duration || null,
+              addedAt: Date.now(), blob: blob
+            };
+            notifyStorePut(record, function (stored) {
+              if (!stored) { finish(false); return; }
+              notifySoundState.customName = customEntry.name;
+              notifySoundState.customSize = blob.size;
+              notifySoundState.customType = customEntry.type || "";
+              notifySoundState.customDuration = customEntry.duration || null;
+              notifySoundState.useCustom = meta ? !!meta.useCustom : true;
+              notifySetCustomBlob(blob);
+              notifyDecodeCustom();
+              finish(true);
+            });
+            return;
+          }
+          notifyStoreDelete(function () {
+            notifySetCustomBlob(null);
+            notifySoundState.useCustom = false;
+            notifySoundState.customName = "";
+            notifySoundState.customSize = 0;
+            notifySoundState.customType = "";
+            notifySoundState.customDuration = null;
+            finish(true);
+          });
+          return;
+        }
+        /* Otomatik yedek: dosya bu telefonda aynen kalır */
+        if (meta) {
+          notifySoundState.useCustom = !!meta.useCustom && !!notifyCustomBlob;
+          if (!notifyCustomBlob) {
+            notifySoundState.customName = "";
+            notifySoundState.customSize = 0;
+            notifySoundState.customType = "";
+            notifySoundState.customDuration = null;
+          }
+        }
+        finish(true);
+      }
+
+      /* Seçim alanı yalnızca Değiştir'e basınca açılır;
+         panel her açılışında kapalı başlar, seçim
+         kendiliğinden sorulmaz */
+      function notifyClosePicker() {
+        var panel = document.getElementById("notifySoundPanel");
+        var btn = document.getElementById("notifyChangeBtn");
+        if (panel) panel.hidden = true;
+        if (btn) {
+          btn.setAttribute("aria-expanded", "false");
+          btn.textContent = "Değiştir";
+        }
+      }
+      function notifyTogglePicker() {
+        var panel = document.getElementById("notifySoundPanel");
+        var btn = document.getElementById("notifyChangeBtn");
+        if (!panel || !btn) return;
+        if (panel.hidden) {
+          if (typeof mpPrimeAudio === "function") mpPrimeAudio();
+          notifyRenderSound();
+          panel.hidden = false;
+          btn.setAttribute("aria-expanded", "true");
+          btn.textContent = "Kapat";
+        } else {
+          notifyClosePicker();
+        }
+      }
+
+      (function wireNotifySound() {
+        var list = document.getElementById("notifySoundList");
+        var pickBtn = document.getElementById("notifyPickBtn");
+        var input = document.getElementById("notifyFileInput");
+        var removeBtn = document.getElementById("notifyRemoveBtn");
+        var changeBtn = document.getElementById("notifyChangeBtn");
+        notifyRenderSound();
+        notifyLoadCustom();
+        if (changeBtn) changeBtn.addEventListener("click", notifyTogglePicker);
+        if (list) {
+          list.addEventListener("change", function (ev) {
+            var target = ev.target;
+            if (!target || target.name !== "notifySound") return;
+            if (target.value === "custom") notifySelectCustom();
+            else notifySelectPreset(target.value);
+          });
+          list.addEventListener("click", function (ev) {
+            var btn = ev.target && ev.target.closest
+              ? ev.target.closest("[data-notify-listen]") : null;
+            if (!btn || btn.disabled) return;
+            var v = btn.getAttribute("data-notify-listen");
+            if (v === "custom") notifyPreviewCustom();
+            else notifyPreviewPreset(v);
+          });
+        }
+        if (pickBtn && input) {
+          pickBtn.addEventListener("click", function () {
+            if (typeof mpPrimeAudio === "function") mpPrimeAudio();
+            input.click();
+          });
+          input.addEventListener("change", function () {
+            var files = Array.prototype.slice.call(input.files || []);
+            input.value = "";
+            if (files.length) notifyHandleFile(files[0]);
+          });
+        }
+        if (removeBtn) {
+          removeBtn.addEventListener("click", function () {
+            if (!removeBtn.classList.contains("confirming")) {
+              removeBtn.classList.add("confirming");
+              removeBtn.textContent = "Kaldırılsın mı?";
+              if (notifyRemoveConfirmTimer) clearTimeout(notifyRemoveConfirmTimer);
+              notifyRemoveConfirmTimer = setTimeout(function () {
+                removeBtn.classList.remove("confirming");
+                removeBtn.textContent = "Kaldır";
+                notifyRemoveConfirmTimer = null;
+              }, 4000);
+              return;
+            }
+            if (notifyRemoveConfirmTimer) clearTimeout(notifyRemoveConfirmTimer);
+            notifyRemoveConfirmTimer = null;
+            removeBtn.classList.remove("confirming");
+            removeBtn.textContent = "Kaldır";
+            notifyRemoveCustom();
+          });
+        }
+      })();
+
       /* ---------- Otomatik yedekleme ----------
          Yedek telefonda otomatik yenilenir: veriler değiştikçe uygulama
          kendiliğinden yedek alır (son 5 yedek saklanır), yanlışlıkla
@@ -9631,7 +10617,7 @@
       }
       function currentExportSig() {
         return dataSignature(state.duties, state.notes) + "#" + musicSig() +
-          "#" + shareAttachSig() + "#" + shareTeamSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig();
       }
       function loadSnapshots() {
         if (snapshotsCache) return snapshotsCache;
@@ -9697,10 +10683,10 @@
          silinen bir kayıt hemen yedeğin üstüne yazılmasın. */
       function maybeAutoSnapshot(force) {
         if (!state.duties.length && !state.notes.length && !calMarksHasContent() &&
-            !musicSongs.length) return;
+            !musicSongs.length && !notifySoundState.customName) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
           "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig() +
-          "#" + shareAttachSig() + "#" + shareTeamSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig();
         var snaps = loadSnapshots();
         if (snaps.length && snaps[0].sig === sig) return;
         if (!force && snaps.length) {
@@ -9717,6 +10703,9 @@
              girmez: yedek şişmez, hangi şarkıların olduğu
              yine de kayıtlı kalır */
           musicNames: musicNamesMeta(),
+          /* Otomatik yedekte bildirim sesi seçimi ve kendi
+             sesin yalnızca adı durur, ses verisi girmez */
+          notifySound: notifySoundMeta(),
           /* Otomatik yedekte paylaşım eklerinin yalnızca
              adları durur, ek verisi girmez */
           shareAttachNames: shareAttachNamesMeta(),
@@ -9753,7 +10742,8 @@
             ? ", <strong>" + shareAttachCount() + " paylaşım eki</strong> saklanıyor"
             : "") + ".<br>" +
           "Son otomatik yedek: <strong>" + (snaps.length ? esc(formatBackupWhen(snaps[0].savedAt)) : "henüz yok") + "</strong><br>" +
-          "Son yedek dosyası: <strong>" + (meta.lastExportAt ? esc(formatBackupWhen(meta.lastExportAt)) : "henüz indirilmedi") + "</strong>";
+          "Son yedek dosyası: <strong>" + (meta.lastExportAt ? esc(formatBackupWhen(meta.lastExportAt)) : "henüz indirilmedi") + "</strong><br>" +
+          "Bildirim sesi: <strong>" + esc(notifySoundLabel()) + "</strong>";
         if (autoBackupFailed) html += "<br>Otomatik yedek bu telefonda saklanamadı; yedek dosyasını indirip saklaman iyi olur.";
         status.innerHTML = html;
         var curInterval = getBackupInterval();
@@ -9783,14 +10773,15 @@
               (s.musicNames && s.musicNames.length
                 ? " · " + s.musicNames.length + " şarkı" : "") +
               (s.shareAttachNames && s.shareAttachNames.length
-                ? " · " + s.shareAttachNames.length + " paylaşım eki" : "");
+                ? " · " + s.shareAttachNames.length + " paylaşım eki" : "") +
+              (s.notifySound && s.notifySound.useCustom
+                ? " · kendi bildirim sesi" : "");
             info.appendChild(when); info.appendChild(what);
             var btn = document.createElement("button");
             btn.className = "btn secondary small"; btn.type = "button";
             btn.textContent = "Bu Yedeğe Dön";
             btn.addEventListener("click", function () {
-              askRestore(
-                { duties: s.duties, notes: s.notes, nextId: s.nextId,
+              var rawRestore = { duties: s.duties, notes: s.notes, nextId: s.nextId,
                   calMarks: s.calMarks, shareReminders: s.shareReminders,
                   shareTeams: s.shareTeams,
                   /* Otomatik yedekte ses verisi yoktur; şarkılar
@@ -9801,7 +10792,15 @@
                   shareAttachNamesOnly: s.shareAttachNames || [],
                   salaryEra: s.salaryEra, salaryCalibrations: s.salaryCalibrations,
                   salaryCalibration: s.salaryCalibration,
-                  backupInterval: s.backupInterval },
+                  backupInterval: s.backupInterval };
+              /* Otomatik yedekte bildirim sesi verisi yoktur;
+                 seçim geri gelir, kendi ses dosyası bu
+                 telefonda aynen kalır. Eski otomatik
+                 yedeklerde seçim alanı yoktur; o durumda bu
+                 telefondaki seçim aynen kalır */
+              if (s.notifySound) rawRestore.notifySound = s.notifySound;
+              askRestore(
+                rawRestore,
                 formatBackupWhen(s.savedAt) + " tarihli otomatik yedekte " +
                   s.duties.length + " görev ve " + s.notes.length + " not var."
               );
@@ -9907,6 +10906,9 @@
              yeni telefonda klasör yeniden seçilir. */
           backupInterval: getBackupInterval(),
           backupFolderName: loadBackupMeta().backupFolderName || "",
+          /* Bildirim sesi seçimi de yedeğe girer: telefon
+             değişince aynı sesle devam edilir */
+          notifySound: notifySoundMeta(),
           nextId: state.nextId
         };
       }
@@ -9920,18 +10922,27 @@
         var data = buildBackupData();
         musicExportData(function (music) {
           data.music = music;
-          /* Yedek dosyası paylaşım eklerini de verisiyle
-             içerir; geri yüklemede ekler geri gelir, süresi
-             geçmiş görevin ekleri elenir */
-          shareAttachExportData(function (shareAttachments) {
-            data.shareAttachments = shareAttachments;
-            cb(data);
+          /* Yedek dosyası kendi bildirim sesini de
+             verisiyle içerir; kendi ses yoksa alan boş
+             (null) olur, geri yüklemede bu telefondaki
+             kendi ses kaldırılır. Eski yedeklerde alan
+             yoktur; o durumda kendi ses aynen kalır */
+          notifyExportData(function (notifyCustom) {
+            data.notifySoundCustom = notifyCustom;
+            /* Yedek dosyası paylaşım eklerini de verisiyle
+               içerir; geri yüklemede ekler geri gelir, süresi
+               geçmiş görevin ekleri elenir */
+            shareAttachExportData(function (shareAttachments) {
+              data.shareAttachments = shareAttachments;
+              cb(data);
+            });
           });
         });
       }
       function backupHasContent() {
         return !!(state.duties.length || state.notes.length ||
-          calMarksHasContent() || musicSongs.length);
+          calMarksHasContent() || musicSongs.length ||
+          notifySoundState.customName);
       }
       function backupFileName() {
         var n = new Date();
@@ -10192,6 +11203,9 @@
               : "") +
             (shareAttachCount()
               ? " " + shareAttachCount() + " paylaşım eki de yedeğin içinde."
+              : "") +
+            (notifyCustomBlob
+              ? " Kendi bildirim sesin de yedeğin içinde."
               : "");
         }
         function prepare(cb) {
@@ -10423,7 +11437,17 @@
           hasShareAttachments: Object.prototype.hasOwnProperty.call(raw, "shareAttachments"),
           shareAttachments: sanitizeShareAttachments(raw.shareAttachments),
           shareAttachNamesOnly: Object.prototype.toString.call(raw.shareAttachNamesOnly) ===
-            "[object Array]" ? raw.shareAttachNamesOnly : null };
+            "[object Array]" ? raw.shareAttachNamesOnly : null,
+          /* Bildirim sesi seçimi yedekte varsa o da geri
+             yüklenir; eski yedeklerde alan yoktur, bu
+             telefondaki seçim aynen kalır. Kendi ses
+             verisi yalnızca yedek dosyasında olur;
+             otomatik yedekte alan yoktur, dosya aynen kalır */
+          hasNotifySound: Object.prototype.hasOwnProperty.call(raw, "notifySound") ||
+            Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
+          notifySound: sanitizeNotifyMeta(raw.notifySound),
+          hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
+          notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom) };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
@@ -10438,6 +11462,13 @@
               " ekle değişecek; süresi geçmiş görevlerin ekleri elenir. "
             : (shareAttachCount()
               ? "Saklanan paylaşım ekleri, görevlerin yeni hâline göre temizlenir. " : "")) +
+          (pendingRestore.hasNotifySound
+            ? (pendingRestore.notifySoundCustom
+              ? "Bildirim sesi de yedekteki kendi sesinle değişecek. "
+              : (pendingRestore.hasNotifySoundCustom
+                ? "Bildirim sesi hazır sese dönecek. "
+                : "Bildirim sesi seçimi de geri gelecek. "))
+            : "") +
           "Geri yüklemeden önce bu telefondaki hâlin de otomatik yedeği alınır.";
         var panel = document.getElementById("restoreConfirm");
         panel.hidden = false;
@@ -10513,6 +11544,11 @@
         var restoreMusic = pendingRestore.hasMusic ? pendingRestore.music : null;
         var restoreAttach = pendingRestore.hasShareAttachments
           ? pendingRestore.shareAttachments : null;
+        var restoreNotify = pendingRestore.hasNotifySound ? {
+          meta: pendingRestore.notifySound,
+          hasCustomField: pendingRestore.hasNotifySoundCustom,
+          custom: pendingRestore.notifySoundCustom
+        } : null;
         pendingRestore = null;
         document.getElementById("restoreConfirm").hidden = true;
         editingId = null;
@@ -10539,6 +11575,18 @@
           });
         } else {
           shareAttachCleanup(true);
+        }
+        if (restoreNotify) {
+          attachJobs.push(function (done) {
+            notifyApplyRestored(restoreNotify.meta, restoreNotify.hasCustomField,
+              restoreNotify.custom, function (ok) {
+                done(ok
+                  ? (restoreNotify.custom
+                    ? " Kendi bildirim sesin de geri geldi."
+                    : " Bildirim sesi seçimi de geri geldi.")
+                  : " Ancak bildirim sesi geri yüklenemedi.", ok);
+              });
+          });
         }
         if (restoreMusic) {
           attachJobs.push(function (done) {
@@ -10592,14 +11640,16 @@
           var hasCal = data && data.calMarks && typeof data.calMarks === "object";
           var hasMusic = data && Object.prototype.toString.call(data.music) === "[object Array]";
           var hasAttach = data && Object.prototype.toString.call(data.shareAttachments) === "[object Array]";
-          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal && !hasMusic && !hasAttach)) {
+          var hasNotifyCustom = !!(data && sanitizeNotifyCustom(data.notifySoundCustom));
+          if (!data || typeof data !== "object" || (!hasDuties && !hasNotes && !hasCal && !hasMusic && !hasAttach && !hasNotifyCustom)) {
             backupMsg("Bu dosya Polis Mesai Hesapla yedeği değil. İndirdiğin polis-mesai-yedek dosyasını seç.", false);
             return;
           }
           var label = "Seçtiğin yedek dosyasında " + (hasDuties ? data.duties.length : 0) +
             " görev, " + (hasNotes ? data.notes.length : 0) + " not" +
             (hasMusic ? " ve " + sanitizeMusic(data.music).length + " şarkı" : "") +
-            (hasAttach ? " ve " + sanitizeShareAttachments(data.shareAttachments).length + " paylaşım eki" : "") + " var" +
+            (hasAttach ? " ve " + sanitizeShareAttachments(data.shareAttachments).length + " paylaşım eki" : "") +
+            (hasNotifyCustom ? " ve kendi bildirim sesi" : "") + " var" +
             (typeof data.exportedAt === "string" && formatBackupWhen(data.exportedAt)
               ? " (" + formatBackupWhen(data.exportedAt) + " tarihinde alınmış)." : ".");
           askRestore(data, label);
@@ -36796,6 +37846,17 @@
       var MP_NOTICE_KEY = "polis-mesai-mac-bildirim-v1";
       var MP_PENDING_POP_KEY = "polis-mesai-mac-bekleyen-bildirim-v1";
       var MP_STAR_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
+      /* Takip yıldızı (Caner, 2026-12-20): takip edilmeyen
+         maçta boş yıldız, takip edilen maçta dolu altın
+         yıldız. Yıldıza dokununca takip açılır/kapanır. */
+      function mpStarSvg(on, size) {
+        var s = size || 17;
+        return "<svg class='mp-star-icon' data-filled='" + (on ? "true" : "false") +
+          "' width='" + s + "' height='" + s + "' viewBox='0 0 24 24' fill='" +
+          (on ? "#f2c94c" : "none") + "' stroke='" + (on ? "#b07d00" : "currentColor") +
+          "' stroke-width='" + (on ? "1.6" : "2") +
+          "' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
+      }
       function mpLoadJson(key, fallback) {
         try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
       }
@@ -36916,8 +37977,11 @@
       }
       function mpFollowBtnHtml(m) {
         var on = mpIsFollowed(m);
-        return "<button type='button' class='mp-follow-btn" + (on ? " on" : "") + "' data-mp-follow='" + m.id + "' aria-pressed='" + (on ? "true" : "false") + "'>" +
-          MP_STAR_SVG + (on ? "Takipte" : "Takip Et") + "</button>";
+        var label = on ? "Takibi Bırak" : "Takip Et";
+        return "<button type='button' class='mp-follow-btn mp-star-btn" + (on ? " on" : "") +
+          "' data-mp-follow='" + m.id + "' aria-pressed='" + (on ? "true" : "false") +
+          "' aria-label='" + label + "' title='" + label + "'>" +
+          mpStarSvg(on, 26) + "</button>";
       }
       function mpEventId(m, e) {
         return mpFollowKeyOf(m) + "|" + (e.dk || "") + "|" + (e.tur || "") + "|" + (e.oyuncu || "") + "|" + (e.takim || "");
@@ -38077,52 +39141,37 @@
           }
           if (mpAudioCtx && mpAudioCtx.state === "suspended") mpAudioCtx.resume();
         } catch (e) {}
+        if (typeof notifyDecodeCustom === "function") notifyDecodeCustom();
       }
       var MP_NOTIFY_MS = 360;
       var mpNotifyNodes = [];
       function mpStopNotify() {
+        notifySpeechFire = null;
+        if (typeof notifyStopCustom === "function") notifyStopCustom();
         mpNotifyNodes.forEach(function (n) {
           try { if (n && typeof n.stop === "function") n.stop(); } catch (e) {}
           try { if (n && typeof n.disconnect === "function") n.disconnect(); } catch (e) {}
         });
         mpNotifyNodes = [];
       }
-      /* Bildirim sesi kısa mesaj bildirim tonudur (Caner,
-         2026-12-20): hakem düdüğü beğenilmediği için
-         kaldırıldı. Gol, kart ve penaltıda aynı kısa
-         çift ton çalar; sesli okuma ton bittikten sonra
-         başlar. Ses WebAudio ile telefonda üretilir
-         (dosya yok, internetsiz çalışır). */
+      /* Bildirim sesi kullanıcının seçtiği sestir (Caner,
+         2026-12-20): Takip Ettiğim Maçlar panelinin
+         üstündeki Bildirim Sesi seçiminden hazır ses ya da telefondan
+         seçilen kendi ses çalar; varsayılan hazır ses
+         kısa çift ton yükselen sestir. Sesli okuma ses
+         bittikten sonra başlar; kendi ses uzunsa okuma
+         en çok 3 saniye bekler. Dönen değer okumanın
+         bekleyeceği süredir. */
       function mpNotifySound() {
         window.__mpLastSound = "bildirim";
         window.__mpLastSoundAt = Date.now();
+        var waitMs = notifyPlaySelected(false);
         if (!window.__mpSoundLog) window.__mpSoundLog = [];
-        window.__mpSoundLog.push({ type: "bildirim", at: window.__mpLastSoundAt });
-        mpPrimeAudio();
-        if (!mpAudioCtx) return MP_NOTIFY_MS;
-        mpStopNotify();
-        try {
-          var ctx = mpAudioCtx, t = ctx.currentTime + 0.01;
-          var master = ctx.createGain();
-          master.gain.value = 0.9;
-          master.connect(ctx.destination);
-          mpNotifyNodes.push(master);
-          function tone(start, freq, dur) {
-            var o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
-            o.type = "sine";
-            o.frequency.setValueAtTime(freq, start);
-            lp.type = "lowpass"; lp.frequency.value = 3200; lp.Q.value = 0.5;
-            g.gain.setValueAtTime(0.0001, start);
-            g.gain.exponentialRampToValueAtTime(0.18, start + 0.012);
-            g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-            o.connect(lp); lp.connect(g); g.connect(master);
-            o.start(start); o.stop(start + dur + 0.03);
-            mpNotifyNodes.push(o, g, lp);
-          }
-          tone(t, 1046.5, 0.11);
-          tone(t + 0.13, 1318.5, 0.22);
-        } catch (e) {}
-        return MP_NOTIFY_MS;
+        window.__mpSoundLog.push({
+          type: "bildirim", detail: window.__mpLastSoundDetail || "",
+          at: window.__mpLastSoundAt
+        });
+        return waitMs;
       }
       function mpGoalSound() { return mpNotifySound(); }
       var mpPopQueue = [];
@@ -38632,6 +39681,7 @@
       var mpSpeechTimers = [];
       var mpSpeechGeneration = 0;
       function mpCancelPopSpeech() {
+        notifySpeechFire = null;
         mpSpeechGeneration++;
         mpSpeechTimers.forEach(function (t) { clearTimeout(t); });
         mpSpeechTimers = [];
@@ -38656,7 +39706,11 @@
         mpSpeechTimers.forEach(function (t) { clearTimeout(t); });
         mpSpeechTimers = [];
         var generation = ++mpSpeechGeneration;
-        var timer = setTimeout(function () {
+        var speechFired = false;
+        function speakNow() {
+          if (speechFired) return;
+          speechFired = true;
+          notifySpeechFire = null;
           if (generation !== mpSpeechGeneration) return;
           try {
             if (!("speechSynthesis" in window) ||
@@ -38696,11 +39750,30 @@
             if (synth.speaking || synth.pending) synth.cancel();
             synth.speak(utter);
           } catch (e) { /* ses yoksa pencere yine görünür */ }
-        }, delayMs || (MP_NOTIFY_MS + 80));
+        }
+        var timer = setTimeout(speakNow, delayMs || (MP_NOTIFY_MS + 80));
         mpSpeechTimers.push(timer);
+        /* Kendi ses süresi bilinmeden çaldıysa ve erken
+           bittiyse okuma beklemeden başlar; bekleme en çok
+           ses süresi (en çok 3 saniye) kadardır */
+        notifySpeechFire = function () {
+          clearTimeout(timer);
+          speakNow();
+        };
       }
+      /* Bildirim pencerelerinin üstündeki simgeler eski
+         hâliyle durur (Caner amblem resminden vazgeçti,
+         2026-12-20): golde sarı top, penaltıda hedef,
+         kartta kart dikdörtgeni. */
       function mpShowNextPop(replace) {
         if (mpPopShowing && !replace) return;
+        if (!mpPopQueue.length) return;
+        /* Kendi ses açılışta henüz yüklenmediyse pencere
+           kısa süre bekler; hazır sese düşülmez */
+        if (typeof notifySoundReadyForPop === "function" && !notifySoundReadyForPop()) {
+          setTimeout(function () { mpShowNextPop(replace); }, 100);
+          return;
+        }
         var item = mpPopQueue.shift();
         if (!item) return;
         if (mpPopShowing) { mpCancelPopSpeech(); mpStopNotify(); }
@@ -38736,7 +39809,7 @@
                 (ownGoal ? " kendi kalesine" : "") : "") + dkPart;
           }
           mpNotifySound();
-          mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+          mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
         } else if (isPenalty) {
           var outcome = mpPenaltyOutcome(e);
           var shootout = mpIsShootoutPenalty(e);
@@ -38750,30 +39823,30 @@
               lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
                 (player ? "<br>" + esc(team) : "") + shootLine;
               mpNotifySound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+              mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
             } else if (outcome === "kacirdi") {
               title.textContent = "Penaltı Kaçtı";
               lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
                 (player ? "<br>" + esc(team) : "") + shootLine;
               mpNotifySound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+              mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
             } else {
               lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
                 (player ? "<br>" + esc(player) : "") + shootLine;
               mpNotifySound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+              mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
             }
           } else if (outcome === "kacirdi") {
             title.textContent = "Penaltı Kaçtı";
             lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
               (player ? "<br>" + esc(team) : "") + dkPart;
             mpNotifySound();
-            mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+            mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
           } else {
             lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
               (player ? "<br>" + esc(player) : "") + dkPart;
             mpNotifySound();
-            mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+            mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
           }
         } else {
           var red = e.tur === "kirmizi";
@@ -38783,7 +39856,7 @@
             (player && team ? "<br>" + esc(team) : "") +
             (mpIsSecondYellow(e) ? "<br>İkinci sarı" : "");
           mpNotifySound();
-          mpSpeakPop(mpPopSpeechText(m, e, item), MP_NOTIFY_MS + 80, m, mpNoticeDetailText(m, e, item));
+          mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
         }
         score.textContent = mpPopScoreText(m, item);
         queue.textContent = "";
@@ -38805,9 +39878,26 @@
         if (mpData) mpCheckFollowEvents();
       });
       window.addEventListener("pageshow", function () { mpShowPendingPop(); });
+      /* Takip edilen maçlar başlangıç saatine göre
+         sıralanır (Caner, 2026-12-20): tarih + başlangıç
+         saati artan, erken başlayan üstte. Saatler KKTC
+         saatidir; başlangıç anı mpStartMs ile bulunur.
+         Aynı saatte başlayanlarda listedeki mevcut sıra
+         korunur. */
       function mpFollowedMatches() {
         return mpFlatten().filter(function (m) { return mpIsFollowed(m); })
-          .sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
+          .map(function (m, i) { return { m: m, i: i, s: mpStartMs(m) }; })
+          .sort(function (a, b) {
+            if (a.s !== null && b.s !== null && a.s !== b.s) return a.s - b.s;
+            if (a.s !== null && b.s === null) return -1;
+            if (a.s === null && b.s !== null) return 1;
+            if (a.s === null && b.s === null) {
+              var c = (a.m.tarih + a.m.saat).localeCompare(b.m.tarih + b.m.saat);
+              if (c) return c;
+            }
+            return a.i - b.i;
+          })
+          .map(function (x) { return x.m; });
       }
       function mpUpdateFab() {
         var fab = document.getElementById("mpScoreFab");
@@ -38859,6 +39949,11 @@
         btn.hidden = box.scrollTop < 200;
       }
       function mpOpenFollowSheet() {
+        /* Bildirim sesi satırı panelin üstünde durur;
+           seçim alanı her açılışta kapalıdır, yalnızca
+           Değiştir'e basınca açılır */
+        if (typeof notifyClosePicker === "function") notifyClosePicker();
+        if (typeof notifyRenderSound === "function") notifyRenderSound();
         var box = document.getElementById("mpFollowList");
         var sheetEl = document.getElementById("mpFollowSheet");
         /* Panel açıkken liste yenilenirse kaydırma yeri
@@ -38867,7 +39962,7 @@
         var keepScroll = sheetEl && !sheetEl.hidden ? box.scrollTop : 0;
         var list = mpFollowedMatches();
         if (!list.length) {
-          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
+          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki yıldıza dokunarak maç takip edebilirsiniz.</p>";
         } else {
           box.innerHTML = list.map(function (m) {
             var live = mpIsLive(m, Date.now());
@@ -38895,10 +39990,13 @@
             }
             return "<div class='mp-swipe-wrap' data-mp-swipe='" + m.id + "'>" +
               "<div class='mp-swipe-bg mp-swipe-share' aria-hidden='true'>" + MP_WA_SVG + "Paylaş</div>" +
-              "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak" + MP_STAR_SVG + "</div>" +
+              "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak" + mpStarSvg(true, 17) + "</div>" +
               "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
-              "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span></div>" +
+              "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span>" +
+              "<button type='button' class='mp-fi-star on' data-mp-unfollow='" + m.id +
+              "' aria-pressed='true' aria-label='" + esc(m.ev + " - " + m.dep) +
+              " maçının takibini bırak' title='Takibi Bırak'>" + mpStarSvg(true, 24) + "</button></div>" +
               "<div class='mp-fi-headrow'><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
               (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "<span></span>") +
               statusBadge + "</div>" +
@@ -38914,7 +40012,7 @@
               "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
               "<div class='mp-fi-actions'>" +
               "<button type='button' class='mp-unfollow-btn' data-mp-unfollow='" + m.id +
-              "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>" + MP_STAR_SVG + "Takibi Bırak</button>" +
+              "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>" + mpStarSvg(true, 17) + "Takibi Bırak</button>" +
               "<div class='mp-fi-go'>Maçın olduğu yere git" +
               "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div></div>" +
               "</div></div>";
@@ -38927,6 +40025,7 @@
         mpUpdateFollowTopBtn();
       }
       function mpCloseFollowSheet() {
+        if (typeof notifyClosePicker === "function") notifyClosePicker();
         var confirmEl = document.getElementById("mpClearConfirm");
         if (confirmEl) confirmEl.hidden = true;
         document.getElementById("mpFollowSheet").hidden = true;
@@ -39377,7 +40476,7 @@ function mpAddAsDuty(id) {
             return;
           }
           /* Aç/kapa yalnızca kartın ana alanıyla olur:
-             detay içeriği ve düğme satırı (Takip Et, tik
+             detay içeriği ve düğme satırı (takip yıldızı, tik
              kutusu, WhatsApp simgesi, Görev olarak ekle)
              aç/kapayı tetiklemez (Caner, 2026-12-19). */
           if (ev.target.closest(".mp-inline")) return;
