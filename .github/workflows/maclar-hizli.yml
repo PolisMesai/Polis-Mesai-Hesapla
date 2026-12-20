@@ -1,0 +1,75 @@
+name: Maç Skorları Hızlı Güncelle
+
+# Yalnızca dış zamanlayıcıyla (cron-job.org, 1 dakikada bir)
+# başlatılır: Radyo Futbol skor/dakikasını maclar.json'a
+# hızlıca işler. KTFF tam güncellemesi (maclar.yml) 5
+# dakikada bir sürmeye devam eder. GitHub'ın kendi
+# zamanlayıcısı en sık 5 dakika olduğu için burada
+# schedule yoktur.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Ana güncellemeyle aynı grup: iki kaydetme üst üste
+# binmez. Bekleyen çalışma yenisi gelince iptal olur;
+# etkin aralık çalışma süresine göre 1-2 dakikadır.
+concurrency:
+  group: maclar-guncelle
+  cancel-in-progress: false
+
+jobs:
+  hizli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Radyo Futbol çekiminde Chrome parmak izi kanalı;
+      # kurulum başarısız olursa betik urllib kanalını dener.
+      - name: curl_cffi kur (isteğe bağlı)
+        run: |
+          pip install curl_cffi || echo "curl_cffi kurulamadı; kanal atlanacak."
+
+      - name: Radyo Futbol skorlarını işle
+        env:
+          MACLAR_BUDGET_S: "55"
+        run: python3 scripts/rf_hizli.py
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Ana güncellemedeki çakışmasız düzenin aynısı
+          # (v42): üretilen maclar.json güncel main üstüne
+          # yeniden commit edilir; push hızlı ileri olur,
+          # rebase çakışması yaşanmaz. Yalnızca maclar.json
+          # eklenir; diğer dosyalar güncel main'deki hâliyle
+          # korunur.
+          for deneme in 1 2 3; do
+            git fetch origin main
+            git reset origin/main
+            git add maclar.json
+            if git diff --cached --quiet; then
+              echo "maclar.json değişmedi."
+              exit 0
+            fi
+            git commit -m "Maç skorları hızlı güncellendi (Radyo Futbol)"
+            if git push origin HEAD:main; then
+              echo "Kaydedildi (deneme $deneme)."
+              exit 0
+            fi
+            echo "Push olmadı; güncel main üstüne yeniden deneniyor ($deneme)."
+            sleep 5
+          done
+          echo "Kaydetme başarısız oldu."
+          exit 1
