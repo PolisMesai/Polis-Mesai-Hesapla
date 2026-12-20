@@ -15595,12 +15595,36 @@
          hesaplanan saat her yerde 0 olur. Böylece çalışılan
          saat, %25,00 kotası, ilerleme, kazanç ve saat grafikleri
          bu görevlerden etkilenmez. */
+      /* Gün parçaları önbelleği: parçalar yalnızca görevin
+         tarih, başlık, saat, başlangıç, bitiş, bitiş tarihi ve
+         Maç göç işaretine bağlıdır; aynı alanlarla yeniden
+         hesap yapılmaz. Liste, kazanç, grafik, PDF ve Excel
+         aynı görevin parçalarını defalarca istediği için bu
+         önbellek bütün ekranları hızlandırır. Dönen parçalar
+         kopyadır; çağıran taraf önbellekteki kaydı değiştiremez. */
+      var segCache = {}, segCacheCount = 0;
       function dutySegments(d) {
+        if (!d) return [];
+        var key = (d.date || "") + "|" + (d.title || "") + "|" +
+          (d.hours === null || d.hours === undefined ? "" : d.hours) + "|" +
+          (d.start || "") + "|" + (d.end || "") + "|" + (d.endDate || "") +
+          "|" + (d.macV2 ? 1 : 0);
+        var hit = segCache[key];
+        if (hit) {
+          return hit.map(function (x) {
+            return { date: x.date, raw: x.raw, mult: x.mult, computed: x.computed };
+          });
+        }
         var segs = dutySegmentsRaw(d);
-        if (d && dutyKind(d.title) !== "normal") {
+        if (dutyKind(d.title) !== "normal") {
           segs.forEach(function (x) { x.computed = 0; });
         }
-        return segs;
+        if (segCacheCount > 4000) { segCache = {}; segCacheCount = 0; }
+        segCache[key] = segs;
+        segCacheCount++;
+        return segs.map(function (x) {
+          return { date: x.date, raw: x.raw, mult: x.mult, computed: x.computed };
+        });
       }
       /* Görev, kapsadığı her günde görünür: saati belli görevde
          gün parçalarından, bitişi henüz girilmemiş görevde
@@ -35161,8 +35185,9 @@
           var dayText = DAY_NAMES[new Date(d.date + "T12:00:00").getDay()] +
             (holidayName(d.date) ? " (resmî tatil)" : "");
           var titleText = d.title + (kind !== "normal" && kind !== "fixed" ? " (mesaiye dahil değil)" : "");
-          var rangeText = dutyRangeText(d)
-            ? (d.end || isMatchDuty(d.title) ? dutyRangeText(d)
+          var rangeOnce = dutyRangeText(d);
+          var rangeText = rangeOnce
+            ? (d.end || isMatchDuty(d.title) ? rangeOnce
               : d.start.replace(":", ".") + " - (bitiş bekleniyor)")
             : "(bitiş bekleniyor)";
           var cells = "";
@@ -35290,27 +35315,37 @@
       document.getElementById("excelBtn").addEventListener("click", function () {
         var msg = document.getElementById("pdfMsg");
         var btn = document.getElementById("excelBtn");
+        if (btn.disabled) return;
         var ym = monthOf();
         msg.className = "msg"; msg.textContent = "Excel raporu hazırlanıyor…";
         btn.disabled = true;
-        try {
-          var blob = buildExcelReport(ym);
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = "polis-mesai-" + ym.y + "-" + pad(ym.m) + ".xlsx";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-          btn.disabled = false;
-          msg.className = "msg ok";
-          msg.textContent = "Excel raporu indirildi. Dosyayı Excel veya Google E-Tablolar ile açabilirsin.";
-        } catch (e) {
-          btn.disabled = false;
-          msg.className = "msg err";
-          msg.textContent = "Excel raporu oluşturulamadı. Sayfayı yenileyip tekrar dener misin?";
-        }
+        /* Hazırlanıyor yazısı ekrana çizildikten sonra üretime
+           başlanır; üretim aynı dokunuş içinde çalışırsa yazı
+           hiç görünmeden iş biter ve ekran donmuş gibi kalır */
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            setTimeout(function () {
+              try {
+                var blob = buildExcelReport(ym);
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "polis-mesai-" + ym.y + "-" + pad(ym.m) + ".xlsx";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+                btn.disabled = false;
+                msg.className = "msg ok";
+                msg.textContent = "Excel raporu indirildi. Dosyayı Excel veya Google E-Tablolar ile açabilirsin.";
+              } catch (e) {
+                btn.disabled = false;
+                msg.className = "msg err";
+                msg.textContent = "Excel raporu oluşturulamadı. Sayfayı yenileyip tekrar dener misin?";
+              }
+            }, 0);
+          });
+        });
       });
 
       /* ---------- Ay kontrolleri ---------- */
