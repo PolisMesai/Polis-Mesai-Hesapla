@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T15:15:07+02:00",
+ "guncelleme": "2026-12-20T15:19:25+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -162,7 +162,7 @@
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 1,
-     "skorDep": 1,
+     "skorDep": 3,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
@@ -186,7 +186,7 @@
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": 1,
-     "skorDep": 1,
+     "skorDep": 2,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
@@ -1186,8 +1186,8 @@
      "ev": "Yeniboğaziçi DSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 3,
+     "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
