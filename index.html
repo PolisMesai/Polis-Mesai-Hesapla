@@ -5959,14 +5959,16 @@
         .mp-card-head .mp-detail-team .mp-dt-name { font-size: .92rem; }
         .mp-card-head .mp-detail-score .mp-ds-num { font-size: 1.75rem; }
       }
+      /* v82 (Caner, 2026-12-21): anlatım yazısı logonun
+         altında da tam genişlikte akar; logo yalnızca
+         başlık satırında durur. */
       .mp-rbt {
-        display: flex; gap: 12px; align-items: flex-start;
         border: 1.5px solid var(--line); border-radius: 16px;
-        background: var(--card); padding: 12px; margin-bottom: 12px;
+        background: var(--card); padding: 10px 12px; margin-bottom: 12px;
       }
-      .mp-rbt-img { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; border-radius: 12px; }
-      .mp-rbt-main { flex: 1 1 auto; min-width: 0; }
-      .mp-rbt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .mp-rbt-img { width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto; border-radius: 10px; }
+      .mp-rbt-head { display: flex; align-items: center; gap: 8px; }
+      .mp-rbt-body { margin-top: 6px; }
       .mp-rbt-head h3 { margin: 0; font-size: 1rem; color: var(--primary-dark); flex: 1 1 auto; }
       .mp-rbt-body p { margin: 0 0 6px; line-height: 1.55; font-size: .98rem; }
       /* Satır içi maç detayı: kartın içinde açılır; açılış ve
@@ -5984,6 +5986,14 @@
       .mp-rbt-body[hidden] { display: none !important; }
       .mp-events { border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); padding: 6px 14px; margin-bottom: 12px; }
       .mp-events h3 { margin: 10px 0 6px; font-size: 1rem; color: var(--primary-dark); }
+      .mp-events-toggle {
+        display: flex; align-items: center; gap: 8px; width: 100%;
+        min-height: 44px; padding: 6px 0; background: none; border: 0;
+        font: inherit; cursor: pointer; text-align: left; color: inherit;
+      }
+      .mp-events-title { font-size: 1rem; font-weight: 800; color: var(--primary-dark); flex: 1 1 auto; }
+      .mp-events-toggle[aria-expanded="false"] .mp-rbt-chev { transform: rotate(-90deg); }
+      .mp-events-body[hidden] { display: none !important; }
       .mp-event { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
       .mp-event:first-of-type { border-top: none; }
       .mp-ev-dk { flex: 0 0 auto; min-width: 46px; text-align: center; font-weight: 900; color: var(--primary-dark); background: var(--primary-soft, rgba(2,119,189,.12)); border-radius: 10px; padding: 4px 6px; font-size: .85rem; }
@@ -6129,16 +6139,16 @@
       @media (prefers-color-scheme: dark) {
         .mp-share-overlay .share-actions { background: #0b141a; }
       }
-      /* Maç Skor düğmesi: ekranın sağ orta kenarında yarı
-         gizli duran sekme; üzerine gelince/dokununca açılır,
-         dokununca takip edilen maçları açar. Alt köşelerdeki
-         Görev Ekle ve Grup düğmelerinden uzaktadır, sayfa
-         boyutunu etkilemez: şerit ayrılmaz, içerik daralmaz
-         (Caner, 2026-12-19). */
+      /* Maç Skor düğmesi: ekranın sağ orta kenarında
+         topun yarısı görünür (v82, Caner 2026-12-21:
+         "topun yarısı gözüksün, parmağım değdiği zaman
+         açılsın"); parmak değince sekme açılır, dokununca
+         takip edilen maçları açar. Sayfa boyutunu
+         etkilemez: şerit ayrılmaz, içerik daralmaz. */
       #mpScoreFab {
         position: fixed; right: 0; top: 50%; z-index: 1200;
-        transform: translateY(-50%) translateX(calc(100% - 52px));
-        transition: transform .25s ease, top .25s ease;
+        transform: translateY(-50%) translateX(calc(100% - 28px));
+        transition: transform .38s cubic-bezier(.22,1.25,.36,1), top .25s ease;
         display: flex; align-items: center; gap: 8px;
         min-height: 56px; padding: 6px calc(12px + env(safe-area-inset-right, 0px)) 6px 6px;
         background: linear-gradient(180deg, #0d47a1, #08306b);
@@ -6148,7 +6158,7 @@
         cursor: pointer; font: inherit;
         -webkit-tap-highlight-color: transparent;
       }
-      #mpScoreFab.expanded, #mpScoreFab:hover, #mpScoreFab:focus-visible {
+      #mpScoreFab.expanded, #mpScoreFab:hover, #mpScoreFab:focus-visible, #mpScoreFab:active {
         transform: translateY(-50%) translateX(0);
       }
       #mpScoreFab:focus-visible { outline: 3px solid #f2c94c; outline-offset: -3px; }
@@ -6163,9 +6173,23 @@
         background: transparent; border: 0;
         display: flex; align-items: center; justify-content: center;
       }
-      .mp-fab-ball img { display: block; width: 44px; height: 44px; object-fit: contain; }
+      .mp-fab-ball img {
+        display: block; width: 44px; height: 44px; object-fit: contain;
+        transition: transform .38s cubic-bezier(.22,1.25,.36,1);
+      }
+      /* v82 (Caner, 2026-12-21): sekme sağdan sola açılırken
+         top yuvarlanarak döner. */
+      #mpScoreFab.expanded .mp-fab-ball img,
+      #mpScoreFab:active .mp-fab-ball img {
+        transform: rotate(-160deg) scale(1.06);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mp-fab-ball img { transition: none; }
+        #mpScoreFab.expanded .mp-fab-ball img,
+        #mpScoreFab:active .mp-fab-ball img { transform: none; }
+      }
       .mp-fab-live {
-        position: absolute; top: -2px; right: -2px; width: 13px; height: 13px; border-radius: 50%;
+        position: absolute; top: -2px; left: -2px; width: 13px; height: 13px; border-radius: 50%;
         background: #d32f2f; border: 2px solid #ffffff; display: none;
       }
       #mpScoreFab.live .mp-fab-live { display: block; }
@@ -6281,11 +6305,24 @@
          bırakılır. Çok maçta da az maçta da düzen aynı. */
       .mp-sheet {
         position: relative;
-        width: min(560px, 100%); max-height: 82vh; background: var(--card);
+        width: min(560px, 100%); height: var(--mp-sheet-h, 82vh); max-height: 96vh; background: var(--card);
         border-radius: 18px 18px 0 0; padding: 14px 14px 0;
         box-shadow: 0 -8px 30px rgba(0,0,0,.3);
         display: flex; flex-direction: column; overflow: hidden;
       }
+      /* v82 (Caner, 2026-12-21): panel üstünden sürüklenerek
+         boyutu ayarlanır; seçilen yükseklik telefonda saklanır. */
+      .mp-sheet-grip {
+        flex: 0 0 auto; min-height: 34px; margin: -6px -14px 2px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: ns-resize; touch-action: none; user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .mp-sheet-grip::before {
+        content: ""; width: 64px; height: 6px; border-radius: 999px;
+        background: var(--line);
+      }
+      .mp-sheet-grip:active::before { background: var(--primary); }
       .mp-sheet-head {
         flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
         margin-bottom: 10px; padding-right: 56px;
@@ -6595,7 +6632,12 @@
          (bölge, tarih, lig ve kartlar) aynı kalır. */
       #matchesBody {
         background: #e9f7ec; border: 1.5px solid #bfe3c8;
-        border-radius: 14px; padding: 10px 10px 12px;
+        border-radius: 14px; padding: 8px 4px 10px;
+      }
+      /* v82 (Caner, 2026-12-21): maçlar bölümünde kenar
+         boşlukları azaltıldı; içerik genişledi. */
+      @media (max-width: 560px) {
+        #matchesEntryCard { padding-left: 4px; padding-right: 4px; }
       }
       .mp-cal {
         background: #ffffff; color: #0d2f47;
@@ -6718,8 +6760,12 @@
       }
       /* v79: takip panelinde arma, uzun takım adında alt
          satıra düşmeden adın yanında üstte durur. */
-      .mp-fi-home, .mp-fi-away { display: flex; align-items: flex-start; gap: 4px; }
-      .mp-fi-home { justify-content: flex-end; }
+      .mp-fi-home, .mp-fi-away {
+        display: grid; align-items: center; gap: 4px; min-width: 0;
+      }
+      .mp-fi-home { grid-template-columns: minmax(0, 1fr) auto; }
+      .mp-fi-away { grid-template-columns: auto minmax(0, 1fr); }
+      .mp-fi-home { justify-items: end; }
       .mp-fi-arma { flex: none; }
       .mp-fi-home, .mp-pop-home { text-align: right; }
       .mp-fi-away, .mp-pop-away { text-align: left; }
@@ -6735,8 +6781,8 @@
          Takip panelinde arma takım adının yanında küçüktür. */
       .mp-arma { opacity: 0; transition: opacity .15s ease; }
       .mp-arma.ok { opacity: 1; }
-      .mp-fi-arma { width: 22px; height: 22px; object-fit: contain;
-        vertical-align: -6px; margin: 0 4px; }
+      .mp-fi-arma { width: 34px; height: 34px; object-fit: contain;
+        vertical-align: -10px; margin: 0 5px; }
       .mp-st-arma { width: 22px; height: 22px; object-fit: contain;
         vertical-align: -6px; margin-right: 6px; }
 
@@ -7479,7 +7525,7 @@
           <div class="mp-cal-weekinfo" id="mpCalWeekInfo" aria-live="polite"></div>
           <div class="mp-cal-week"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
           <div class="mp-cal-grid" id="mpCalGrid"></div>
-          <button class="mp-cal-clear" id="mpCalClear" type="button" hidden>Tüm Günleri Göster</button>
+          <button class="mp-cal-clear" id="mpCalClear" type="button">Tüm Ayın Maçları</button>
         </div>
         <div id="mpList"></div>
         <div class="mp-detail" id="mpDetail" hidden></div>
@@ -7499,6 +7545,7 @@
       </button>
       <div class="mp-sheet-overlay" id="mpFollowSheet" hidden role="dialog" aria-modal="true" aria-label="Takip ettiğim maçlar">
         <div class="mp-sheet">
+          <div class="mp-sheet-grip" id="mpSheetGrip" role="slider" aria-label="Panel boyutu: sürükleyerek ayarla" aria-valuemin="40" aria-valuemax="96" aria-valuenow="82" tabindex="0"></div>
           <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3></div>
           <button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button>
           <div class="notify-bar" id="notifyBar">
@@ -7515,7 +7562,6 @@
             <p class="hint" id="notifySoundHint">Kendi sesin en çok 2 MB olabilir. Sesin 3 saniyeden uzunsa bildirimde ilk 3 saniyesi çalar, ardından sesli okuma başlar.</p>
             <div class="msg" id="notifySoundMsg" role="status"></div>
           </div>
-          <div id="mpGaugeFollow"></div>
           <p class="mp-swipe-hint">Kartı sağa kaydır: paylaş · sola kaydır: takibi bırak</p>
           <div id="mpFollowList"></div>
           <button type="button" class="mp-sheet-top" id="mpFollowTopBtn" hidden aria-label="Başa Dön">
@@ -24522,8 +24568,8 @@
           "<th class='num'>Çalışılan</th><th class='num'>Fazla</th>" +
           "<th class='num'>Ek<br />Mesai</th>" +
           "</tr></thead><tbody>" + mesaiRows + "</tbody></table></div>" +
-          "<h3 class='year-fx-title'>Döviz Kurları Ay Ay: Ay Başı " +
-          "ve Ay Sonu Alış-Satış</h3>" +
+          "<h3 class='year-fx-title'>TÜM DÖVİZLERİN AY BAŞI " +
+          "VE AY SONU ALIŞ/SATIŞ ARŞİVİ</h3>" +
           "<p class='year-table-desc'>Her ay için dolar, euro ve " +
           "sterlinin ay başı ile ay sonundaki (içinde bulunulan " +
           "ayda bugünkü) alış-satış TL değerleri ve ay içindeki " +
@@ -26583,10 +26629,27 @@
            kayar; sağ kenarda çakışma olmaz */
         document.body.classList.toggle("btt-visible", !btn.hidden);
       }
+      /* v82 (Caner, 2026-12-21): bir başlık açılınca daha
+         önce açılan başlık kapanır; aynı anda yalnızca bir
+         başlık açık kalır. Maaş kartı ve içindeki döviz
+         bu kuralın dışındadır. */
+      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody",
+        "planBodyWrap", "donutBody", "monthlyBody", "aiBodyWrap", "rulesBody",
+        "notesBody", "musicBody", "backupBody", "shareBody", "infoBody"];
       function setCollapsible(toggle, open) {
         if (!toggle) return;
         var bodyId = toggle.getAttribute("aria-controls");
         var body = bodyId ? document.getElementById(bodyId) : null;
+        if (open && ACCORDION_BODIES.indexOf(bodyId) >= 0) {
+          ACCORDION_BODIES.forEach(function (id) {
+            if (id === bodyId) return;
+            var other = document.querySelector(
+              '.collapse-toggle[aria-controls="' + id + '"]');
+            if (other && other.getAttribute("aria-expanded") === "true") {
+              setCollapsible(other, false);
+            }
+          });
+        }
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         if (body) body.hidden = !open;
         if (bodyId === "salaryBody") {
@@ -36590,6 +36653,10 @@
       var mpData = null;
       var mpFilter = { q: "", lig: "", hafta: "", gun: "" };
       var mpCalCursor = null;
+      /* v82 (Caner, 2026-12-21): takvimde seçili günün
+         maçları takvimin altında doğrudan sıralanır;
+         "Tüm Ayın Maçları" düğmesi ay görünümüne geçer. */
+      var mpMonthMode = false;
       var mpTimer = null;
       /* Bölge başlıkları kapalı başlar; kullanıcı dokunduğu
          bölgeyi açar. Arama/filtre değişince de kapalı
@@ -37329,7 +37396,12 @@
             "</button>";
         }
         grid.innerHTML = html;
-        if (clear) clear.hidden = !mpFilter.gun;
+        if (clear) {
+          var gunMacSayisi = mpFilter.gun
+            ? mpFiltered(true).filter(function (m) { return m.tarih === mpFilter.gun; }).length : 0;
+          clear.hidden = false;
+          clear.textContent = (mpFilter.gun && gunMacSayisi > 0) ? "Tüm Ayın Maçları" : "Bugünün Maçları";
+        }
         mpRenderCalWeekInfo();
       }
       /* Takvimin üstündeki hafta satırı: seçilen günün
@@ -37514,7 +37586,8 @@
          değiştirmez (Caner, 2026-12-19). Yapay Zeka anlatımı
          başlığına basınca anlatım gövdesi yerinde açılır/
          kapanır; kapanınca sesli okuma durur. */
-      var mpRbtOpen = true;
+      var mpRbtOpen = false; /* v82 (Caner, 2026-12-21): anlatım karta dokununca kendiliğinden açılmaz */
+      var mpEventsOpen = false; /* v82 (Caner, 2026-12-21): maç olayları da kapalı gelir, başlığa dokununca açılır */
       function mpScrollSnapshot() {
         var b = document.getElementById("mpBody");
         return { y: window.scrollY || 0, bt: b ? b.scrollTop : 0 };
@@ -37591,6 +37664,16 @@
         if (mpDetailId === id && mpDetailInLive === inLive) { mpCloseDetail(); return; }
         mpOpenDetailById(id, false, inLive);
       }
+      function mpToggleEvents() {
+        var body = document.getElementById("mpEventsBody");
+        if (!body) return;
+        var snap = mpScrollSnapshot();
+        body.hidden = !body.hidden;
+        mpEventsOpen = !body.hidden;
+        var btn = document.querySelector("[data-mp-events-toggle]");
+        if (btn) btn.setAttribute("aria-expanded", body.hidden ? "false" : "true");
+        mpScrollRestore(snap);
+      }
       function mpToggleAiNarration() {
         var body = document.getElementById("mpAiBody");
         if (!body) return;
@@ -37642,17 +37725,21 @@
             "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 15l6-6 6 6'/></svg>" +
             "Kapat</button>" +
           "<div class='mp-rbt'>" +
+            "<div class='mp-rbt-head'>" +
             (aiSrc ? "<img class='mp-rbt-img' src='" + aiSrc + "' alt='Polis Mesai yapay zekâsı'>" : "") +
-            "<div class='mp-rbt-main'><div class='mp-rbt-head'>" +
             "<button type='button' class='mp-rbt-toggle' data-mp-rbt-toggle aria-expanded='" + (mpRbtOpen ? "true" : "false") + "' aria-controls='mpAiBody'>" +
             "<span class='mp-rbt-title'>Yapay Zeka Anlatımı</span>" +
             "<span class='mp-rbt-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
             speaker + "</div>" +
-            "<div class='mp-rbt-body' id='mpAiBody'" + (mpRbtOpen ? "" : " hidden") + ">" + paras + "</div></div>" +
+            "<div class='mp-rbt-body' id='mpAiBody'" + (mpRbtOpen ? "" : " hidden") + ">" + paras + "</div>" +
           "</div>" +
-          "<div class='mp-events'><h3>Maç Olayları</h3>" +
+          "<div class='mp-events'>" +
+          "<button type='button' class='mp-events-toggle' data-mp-events-toggle aria-expanded='" + (mpEventsOpen ? "true" : "false") + "' aria-controls='mpEventsBody'>" +
+          "<span class='mp-events-title'>Maç Olayları</span>" +
+          "<span class='mp-rbt-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+          "<div class='mp-events-body' id='mpEventsBody'" + (mpEventsOpen ? "" : " hidden") + ">" +
           (mpPhoneBusy[mpPhoneKeyOf(m)] ? "<div class='mp-events-empty'>Bilgiler alınıyor…</div>" : "") +
-          eventsHtml + "</div>" +
+          eventsHtml + "</div></div>" +
           mpLineupsHtml(m) +
           "<button class='mp-detail-close-bottom' type='button' data-mp-close-detail data-mp-close-detail-bottom aria-label='Maç detayını kapat'>" +
             "<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 15l6-6 6 6'/></svg>" +
@@ -37676,7 +37763,11 @@
         mpDetailId = m.id;
         mpOpenMatchId = m.id;
         mpDetailInLive = !!inLive;
-        mpRbtOpen = true;
+        /* v82 (Caner, 2026-12-21): Yapay Zeka Anlatımı
+           karta dokununca otomatik açılmaz; yalnızca
+           başlığına (veya hoparlörüne) dokununca açılır. */
+        mpRbtOpen = false;
+        mpEventsOpen = false;
         mpRenderInlineDetail(m);
         mpPhoneFetch(m, false);
         mpSetDetailVisible(true);
@@ -37864,8 +37955,21 @@
           mpCloseAllRegions();
           mpLastFilterSig = filterSig;
         }
+        /* v82 (Caner, 2026-12-21): seçili günde maç yoksa
+           tüm ayın maçları kendiliğinden açılır; maç varsa
+           yalnızca o günün maçları görünür. */
+        var mpAutoMonth = false;
+        if (mpFilter.gun && !list.length) {
+          mpAutoMonth = true;
+          list = mpFiltered(true);
+          MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = false; });
+          list.forEach(function (m) {
+            mpOpenRegionDays[(m.bolge || "") + "|" + (m.tarih || "")] = true;
+          });
+        }
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
+          (mpAutoMonth ? "<p class='mp-count'>Bu gün maç yok; tüm ayın maçları gösteriliyor.</p>" : "") +
           "<p class='mp-count'>" + list.length + " maç listeleniyor" +
           (mpFilter.lig ? " · <span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(mpFilter.lig) + "'>" + esc(mpFilter.lig) + "</span>" : "") + "</p>" +
           "<p class='mp-multi-hint'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M8.5 12.5l2.4 2.4L15.6 9.6'/></svg>Birden çok maç seçip tek mesajda gönderebilirsin.</p>";
@@ -37890,6 +37994,36 @@
         /* KKTC Tüm Lig Fikstürleri: bölgelerin üstünde tek
            başlık; açılınca yalnızca lig sıralamaları görünür
            (Caner, 2026-12-19). */
+        if (mpFilter.gun && !mpAutoMonth) {
+          /* Gün görünümü (v82): seçili günün maçları
+             takvimin altında lig lig, saat sırasıyla
+             doğrudan sıralanır; bölge/gün dokunması
+             gerekmez. */
+          if (!list.length) {
+            html += "<p class='mp-empty'>Bu gün maç yok.</p>";
+          } else {
+            html += mpGroupByLeague(mpSortMatches(list)).map(function (lg) {
+              var haftaText = lg.matches.length ? mpHaftaText(lg.matches[0]) : "";
+              return "<div class='mp-league-group' data-mp-league-group='" + esc(lg.lig) +
+                "' style='--mp-lg:" + mpLeagueColor(lg.lig) + "'>" +
+                "<h4 class='mp-league-title'>" + esc(lg.lig) +
+                (haftaText ? " · " + esc(haftaText) : "") +
+                "<span>" + lg.matches.length + " maç</span></h4>" +
+                mpSortMatches(lg.matches).map(function (m) { return mpMatchCardHtml(m, nowMs); }).join("") +
+                "</div>";
+            }).join("");
+          }
+          html += mpStandingsHtml();
+          wrap.innerHTML = html;
+          if (mpDetailId) {
+            var openDayM = mpFlatten().filter(function (x) { return x.id === mpDetailId; })[0];
+            if (openDayM) mpRenderInlineDetail(openDayM);
+          }
+          if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
+          mpUpdateSelectBar();
+          mpRestoreOrNavScroll(snap);
+          return;
+        }
         html += mpStandingsHtml();
         if (!list.length) {
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
@@ -40110,7 +40244,59 @@
         if (!box || !btn) return;
         btn.hidden = box.scrollTop < 200;
       }
+      function mpSheetApplyHeight() {
+        var sheet = document.querySelector("#mpFollowSheet .mp-sheet");
+        var grip = document.getElementById("mpSheetGrip");
+        if (!sheet) return;
+        var vh = 82;
+        try {
+          var saved = parseFloat(localStorage.getItem("polis-mesai-panel-yukseklik-v1"));
+          if (isFinite(saved) && saved >= 40 && saved <= 96) vh = saved;
+        } catch (e) { /* varsayılan */ }
+        sheet.style.setProperty("--mp-sheet-h", vh + "vh");
+        if (grip) grip.setAttribute("aria-valuenow", String(Math.round(vh)));
+      }
+      function mpSheetResizeInit() {
+        var grip = document.getElementById("mpSheetGrip");
+        var sheet = document.querySelector("#mpFollowSheet .mp-sheet");
+        if (!grip || !sheet || grip.dataset.mpResizeWired) return;
+        grip.dataset.mpResizeWired = "1";
+        var dragging = false;
+        function setFromY(clientY) {
+          var vh = (window.innerHeight - clientY) / window.innerHeight * 100;
+          vh = Math.max(40, Math.min(96, vh));
+          sheet.style.setProperty("--mp-sheet-h", vh + "vh");
+          grip.setAttribute("aria-valuenow", String(Math.round(vh)));
+          try { localStorage.setItem("polis-mesai-panel-yukseklik-v1", String(Math.round(vh))); } catch (e) { /* saklanamadı */ }
+        }
+        grip.addEventListener("pointerdown", function (ev) {
+          dragging = true;
+          try { grip.setPointerCapture(ev.pointerId); } catch (e) { /* yok */ }
+          ev.preventDefault();
+        });
+        grip.addEventListener("pointermove", function (ev) {
+          if (dragging) setFromY(ev.clientY);
+        });
+        function stop(ev) {
+          if (!dragging) return;
+          dragging = false;
+          try { grip.releasePointerCapture(ev.pointerId); } catch (e) { /* yok */ }
+        }
+        grip.addEventListener("pointerup", stop);
+        grip.addEventListener("pointercancel", stop);
+        grip.addEventListener("dblclick", function () {
+          var now = parseFloat(getComputedStyle(sheet).getPropertyValue("--mp-sheet-h")) || 82;
+          setFromY(now >= 95 ? window.innerHeight * 0.18 : window.innerHeight * 0.04);
+        });
+        grip.addEventListener("keydown", function (ev) {
+          var now = parseFloat(getComputedStyle(sheet).getPropertyValue("--mp-sheet-h")) || 82;
+          if (ev.key === "ArrowUp") { setFromY(window.innerHeight * (1 - Math.min(96, now + 4) / 100)); ev.preventDefault(); }
+          if (ev.key === "ArrowDown") { setFromY(window.innerHeight * (1 - Math.max(40, now - 4) / 100)); ev.preventDefault(); }
+        });
+      }
       function mpOpenFollowSheet() {
+        mpSheetResizeInit();
+        mpSheetApplyHeight();
         /* Bildirim sesi satırı panelin üstünde durur;
            seçim alanı her açılışta kapalıdır, yalnızca
            Değiştir'e basınca açılır */
@@ -40340,13 +40526,42 @@
         window.__mpFollowWired = 1;
         var fab = document.getElementById("mpScoreFab");
         if (fab) {
-          /* Sekme yarı gizli durur; üzerine gelince/odaklanınca
-             açılır, dokununca takip edilen maçları açar */
-          fab.addEventListener("pointerenter", function () { fab.classList.add("expanded"); });
-          fab.addEventListener("pointerleave", function () { fab.classList.remove("expanded"); });
-          fab.addEventListener("focus", function () { fab.classList.add("expanded"); });
+          /* v82 (Caner, 2026-12-21): topun yarısı görünür;
+             parmak değince topun tamamı açılır, sonra
+             tıklayınca takip edilen maçlar açılır. Açılan
+             sekme dokunulmazsa 3,5 saniyede geri kapanır. */
+          var fabTimer = null;
+          var fabJustOpened = false;
+          function fabExpand() {
+            fab.classList.add("expanded");
+            if (fabTimer) window.clearTimeout(fabTimer);
+            fabTimer = window.setTimeout(function () {
+              fab.classList.remove("expanded");
+            }, 3500);
+          }
+          fab.addEventListener("pointerdown", function () {
+            if (!fab.classList.contains("expanded")) {
+              fabJustOpened = true;
+              fabExpand();
+            }
+          });
+          fab.addEventListener("pointerenter", function (ev) {
+            if (ev.pointerType === "mouse") fabExpand();
+          });
+          fab.addEventListener("pointerleave", function (ev) {
+            if (ev.pointerType === "mouse") fab.classList.remove("expanded");
+          });
+          fab.addEventListener("focus", function () { fabExpand(); });
           fab.addEventListener("blur", function () { fab.classList.remove("expanded"); });
-          fab.addEventListener("click", function () {
+          fab.addEventListener("click", function (ev) {
+            if (fabJustOpened && ev.detail > 0) {
+              /* İlk dokunuş yalnızca sekmeyi açtı; panel
+                 ikinci dokunuşta açılır. */
+              fabJustOpened = false;
+              return;
+            }
+            fabJustOpened = false;
+            if (fabTimer) window.clearTimeout(fabTimer);
             fab.classList.remove("expanded");
             mpPrimeAudio(); mpOpenFollowSheet();
           });
@@ -40665,8 +40880,8 @@
           "</div>";
       }
       function mpGaugeRender() {
-        var follow = document.getElementById("mpGaugeFollow");
-        if (follow) follow.innerHTML = mpGaugeHtml();
+        // v82 (Caner, 2026-12-21): gösterge yalnızca Canlı
+        // Maçlar üstünde durur; takip panelinden kaldırıldı.
         var liveBox = document.querySelector("#mpList .mp-gauge-card");
         if (liveBox) {
           var tmp = document.createElement("div");
@@ -41020,6 +41235,7 @@
           if (!mpLoadCached()) mpSetData(MACLAR_YEDEK, false);
         }
         mpWireFollow();
+        if (!mpFilter.gun && !mpMonthMode) mpFilter.gun = mpTodayKey();
         mpRenderAll();
         mpFetchData();
         mpScheduleRefresh();
@@ -41114,12 +41330,29 @@ function mpAddAsDuty(id) {
           if (!mpCalCursor) { var n = new Date(); mpCalCursor = { y: n.getFullYear(), m: n.getMonth() }; }
           var d = new Date(mpCalCursor.y, mpCalCursor.m + delta, 1);
           mpCalCursor = { y: d.getFullYear(), m: d.getMonth() };
+          mpMonthMode = false;
+          var prefix = mpCalCursor.y + "-" + String(mpCalCursor.m + 1).padStart(2, "0") + "-";
+          var days = mpFiltered(true).map(function (m) { return m.tarih || ""; })
+            .filter(function (t) { return t.indexOf(prefix) === 0; }).sort();
+          var today = mpTodayKey();
+          mpFilter.gun = (today.indexOf(prefix) === 0) ? today : (days[0] || "");
           mpRenderCalendar();
+          mpRenderList();
         }
         if (prev) prev.addEventListener("click", function () { shiftMonth(-1); });
         if (next) next.addEventListener("click", function () { shiftMonth(1); });
         if (clear) clear.addEventListener("click", function () {
-          mpFilter.gun = "";
+          var gunMacSayisi = mpFilter.gun
+            ? mpFiltered(true).filter(function (m) { return m.tarih === mpFilter.gun; }).length : 0;
+          if (mpFilter.gun && gunMacSayisi > 0) {
+            mpFilter.gun = "";
+            mpMonthMode = true;
+          } else {
+            mpMonthMode = false;
+            mpFilter.gun = mpTodayKey();
+            var t = new Date();
+            mpCalCursor = { y: t.getFullYear(), m: t.getMonth() };
+          }
           mpRenderCalendar();
           mpRenderList();
         });
@@ -41129,6 +41362,7 @@ function mpAddAsDuty(id) {
           if (!btn) return;
           var key = btn.getAttribute("data-mp-day");
           mpFilter.gun = (mpFilter.gun === key) ? "" : key;
+          mpMonthMode = !mpFilter.gun;
           mpRenderCalendar();
           mpRenderList();
         });
@@ -41149,6 +41383,8 @@ function mpAddAsDuty(id) {
           }
           var rbtBtn = ev.target.closest("[data-mp-rbt-toggle]");
           if (rbtBtn) { mpToggleAiNarration(); return; }
+          var evBtn = ev.target.closest("[data-mp-events-toggle]");
+          if (evBtn) { mpToggleEvents(); return; }
           var liveBtn = ev.target.closest("[data-mp-live-toggle]");
           if (liveBtn) {
             mpLiveClosed = !mpLiveClosed;
@@ -41164,7 +41400,9 @@ function mpAddAsDuty(id) {
           var standingsLigBtn = ev.target.closest("[data-mp-standings-lig]");
           if (standingsLigBtn) {
             var slig = standingsLigBtn.getAttribute("data-mp-standings-lig");
-            mpOpenStandings[slig] = !mpOpenStandings[slig];
+            var sWasOpen = !!mpOpenStandings[slig];
+            mpOpenStandings = {};
+            if (!sWasOpen) mpOpenStandings[slig] = true;
             mpRenderList();
             return;
           }
@@ -41172,7 +41410,11 @@ function mpAddAsDuty(id) {
           if (dateBtn) {
             var dk = dateBtn.getAttribute("data-mp-date");
             var dParts = dk.split("|");
-            mpOpenRegionDays[dk] = !mpDayIsOpen(dParts[0], dParts[1] || "");
+            var dWasOpen = mpDayIsOpen(dParts[0], dParts[1] || "");
+            Object.keys(mpOpenRegionDays).forEach(function (k) {
+              if (k.indexOf(dParts[0] + "|") === 0) mpOpenRegionDays[k] = false;
+            });
+            mpOpenRegionDays[dk] = !dWasOpen;
             mpRenderList();
             return;
           }
@@ -41180,7 +41422,12 @@ function mpAddAsDuty(id) {
           if (regionBtn) {
             var r = regionBtn.getAttribute("data-mp-region");
             var wasClosed = !!mpClosedRegions[r];
-            mpClosedRegions[r] = !wasClosed;
+            if (wasClosed) {
+              /* v82: bir bölge açılınca öbür bölgeler kapanır */
+              MP_REGIONS.forEach(function (rr) { mpClosedRegions[rr] = rr !== r; });
+            } else {
+              mpClosedRegions[r] = true;
+            }
             if (wasClosed) {
               Object.keys(mpOpenRegionDays).forEach(function (k) {
                 if (k.indexOf(r + "|") === 0) delete mpOpenRegionDays[k];
