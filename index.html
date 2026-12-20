@@ -6215,6 +6215,20 @@
       .mp-fi-events { font-size: .86rem; color: var(--ink-soft); line-height: 1.5; }
       .mp-fi-voice { margin-top: 6px; font-size: .9rem; line-height: 1.5; color: var(--ink); }
       .mp-fi-voice p { margin: 0; }
+      .mp-fi-notice {
+        margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+        border: 1.5px solid var(--line); border-left: 4px solid var(--accent, #0a2a5e);
+        background: rgba(10, 42, 94, .06); overflow-wrap: anywhere;
+      }
+      .mp-fi-notice span {
+        display: block; font-size: .72rem; font-weight: 800;
+        letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft);
+      }
+      .mp-fi-notice p { margin: 2px 0 0; font-size: .9rem; font-weight: 700; line-height: 1.45; color: var(--ink); }
+      .mp-fi-notice-detail { font-size: .82rem !important; font-weight: 600 !important; color: var(--ink-soft) !important; margin-top: 4px !important; }
+      @media (prefers-color-scheme: dark) {
+        .mp-fi-notice { background: rgba(159, 211, 245, .12); }
+      }
       .mp-fi-top .ai-voice-btn { margin-left: auto; }
       .mp-follow-item:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
       .mp-fi-go {
@@ -6249,11 +6263,13 @@
         border: 3px solid #0a2a5e;
       }
       .mp-pop-card.gol { border-color: #c9930a; }
+      .mp-pop-card.penalti { border-color: #0a7a42; }
       .mp-pop-icon { display: flex; justify-content: center; margin-bottom: 8px; color: #0a2a5e; }
       .mp-pop-title { font-size: 1.6rem; font-weight: 900; margin: 0 0 6px; color: var(--primary-dark); }
       .mp-pop-card.gol .mp-pop-title { color: #b07d00; }
-      .mp-pop-lines { font-size: 1rem; line-height: 1.55; margin-bottom: 6px; }
-      .mp-pop-score { font-size: 1.3rem; font-weight: 900; margin-bottom: 12px; }
+      .mp-pop-card.penalti .mp-pop-title { color: #0a7a42; }
+      .mp-pop-lines { font-size: 1rem; line-height: 1.55; margin-bottom: 6px; overflow-wrap: anywhere; }
+      .mp-pop-score { font-size: 1.3rem; font-weight: 900; margin-bottom: 12px; overflow-wrap: anywhere; }
       .mp-pop-close {
         min-height: 44px; padding: 10px 26px; border-radius: 999px; border: none; cursor: pointer;
         background: #0a2a5e; color: #f2c94c; font-weight: 800; font-size: 1rem;
@@ -36538,6 +36554,8 @@
       /* ---------- Maç takibi: tik, gol/kart penceresi ve sesler ---------- */
       var MP_FOLLOW_KEY = "polis-mesai-mac-takip-v1";
       var MP_SEEN_KEY = "polis-mesai-mac-olay-v1";
+      var MP_SCORE_KEY = "polis-mesai-mac-skor-v1";
+      var MP_NOTICE_KEY = "polis-mesai-mac-bildirim-v1";
       var MP_STAR_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
       function mpLoadJson(key, fallback) {
         try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -36545,8 +36563,57 @@
       function mpSaveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
       var mpFollowSet = mpLoadJson(MP_FOLLOW_KEY, {});
       var mpSeenSet = mpLoadJson(MP_SEEN_KEY, null);
+      /* Skor durumu: takip edilen maçta son bilinen skor (s)
+         ve penceresi gösterilmiş gol sayısı (a) saklanır.
+         Dakika olayı olmasa bile skor artışı GOL penceresi
+         tetikler; aynı gol iki kez gösterilmez (v65). */
+      var mpScoreSet = mpLoadJson(MP_SCORE_KEY, {});
+      if (!mpScoreSet || typeof mpScoreSet !== "object" || Array.isArray(mpScoreSet)) mpScoreSet = {};
+      /* Son bildirim maç başına saklanır; Takip Ettiğim
+         Maçlar panelinde maçın altında küçük kutuda
+         görünür, sayfa yenilenince kalır (Caner,
+         2026-12-20). Kutuda yalnızca son olayın bilgisi
+         durur: kısa ses metni ve yazılı ayrıntı (dakika,
+         futbolcu, kart rengi, penaltı bilgisi, güncel
+         skor). Yeni olay gelince kutu son olayla
+         güncellenir; eski olaylar listelenmez. Takibi
+         bırakınca silinir. */
+      var mpNoticeSet = mpLoadJson(MP_NOTICE_KEY, {});
+      if (!mpNoticeSet || typeof mpNoticeSet !== "object" || Array.isArray(mpNoticeSet)) mpNoticeSet = {};
       function mpFollowKeyOf(m) { return (m.slug || m.lig || "") + "|" + m.tarih + "|" + m.ev + "|" + m.dep; }
       function mpIsFollowed(m) { return !!mpFollowSet[mpFollowKeyOf(m)]; }
+      function mpNoticeOf(m) {
+        var v = mpNoticeSet[mpFollowKeyOf(m)];
+        if (!v) return null;
+        if (typeof v === "string") return v ? { speech: v, detail: v } : null;
+        if (!v.speech) return null;
+        return { speech: v.speech, detail: v.detail || v.speech };
+      }
+      function mpStoreNotice(m, speech, detail) {
+        if (!m || !speech) return;
+        mpNoticeSet[mpFollowKeyOf(m)] = {
+          speech: speech,
+          detail: detail || speech
+        };
+        mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
+      }
+      function mpSaveNotice(m, speech, detail) {
+        if (!m || !speech) return;
+        mpStoreNotice(m, speech, detail);
+        window.__mpLastNoticeText = speech;
+        window.__mpLastNoticeDetail = detail || speech;
+        var sheet = document.getElementById("mpFollowSheet");
+        if (sheet && !sheet.hidden && typeof mpOpenFollowSheet === "function") {
+          mpOpenFollowSheet();
+        }
+      }
+      function mpClearMatchTracking(m) {
+        var key = mpFollowKeyOf(m);
+        delete mpNoticeSet[key];
+        mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
+        delete mpScoreSet[key];
+        mpSaveJson(MP_SCORE_KEY, mpScoreSet);
+      }
       /* Çoklu seçim: kartlardaki seçim kutusuyla maçlar
          işaretlenir; seçim varken altta "Seçilenleri Paylaş
          (N)" çubuğu belirir (Caner, 2026-12-19). Seçim
@@ -36615,21 +36682,113 @@
       function mpEventId(m, e) {
         return mpFollowKeyOf(m) + "|" + (e.dk || "") + "|" + (e.tur || "") + "|" + (e.oyuncu || "") + "|" + (e.takim || "");
       }
+      function mpEventRawText(e) {
+        if (!e) return "";
+        return [e.oyuncu, e.sonuc, e.not, e.aciklama, e.detay, e.karar]
+          .filter(function (x) {
+            return x !== null && x !== undefined && String(x).trim();
+          }).join(" ");
+      }
+      function mpCleanPlayerName(e) {
+        return String((e && e.oyuncu) || "")
+          .replace(/\s*\((?:Penaltı|penaltı|kendi kalesine|Gol|gol|Kaçırdı|kaçırdı|İkinci sarı|ikinci sarı|İkinci sarı kart|ikinci sarı kart|2\. sarı)\)/g, "")
+          .replace(/\s+/g, " ").trim();
+      }
+      function mpPenaltyOutcome(e) {
+        if (!e) return "";
+        var sonuc = norm(e.sonuc || "");
+        var raw = norm(mpEventRawText(e));
+        if (sonuc === "gol" || /\(gol\)/.test(raw)) return "gol";
+        if (sonuc.indexOf("kacir") !== -1 || sonuc.indexOf("miss") !== -1 ||
+            /\(kacirdi\)/.test(raw)) return "kacirdi";
+        return "";
+      }
+      function mpIsShootoutPenalty(e) {
+        if (!e || e.tur !== "penalti") return false;
+        return norm(e.dk || "") === "penalti" || e.seri === true ||
+          e.shootout === true;
+      }
+      function mpIsPenaltyGoal(e) {
+        if (!e) return false;
+        if (e.tur === "gol") {
+          return e.penalti === true ||
+            /\(penalti\)/.test(norm(mpEventRawText(e)));
+        }
+        return e.tur === "penalti" && !mpIsShootoutPenalty(e) &&
+          mpPenaltyOutcome(e) === "gol";
+      }
       function mpPopWorthy(e) {
-        return e.tur === "gol" || e.tur === "sari" || e.tur === "kirmizi" ||
-          (e.tur === "penalti" && e.sonuc === "gol");
+        return !!e && (e.tur === "gol" || e.tur === "sari" ||
+          e.tur === "kirmizi" || e.tur === "penalti");
+      }
+      function mpIsGoalEvent(e) {
+        return !!e && (e.tur === "gol" || mpIsPenaltyGoal(e));
+      }
+      function mpEventTeam(m, e) {
+        var side = mpGoalSide(m, e);
+        if (side === 0) return m.ev || "";
+        if (side === 1) return m.dep || "";
+        return (e && e.takim) || "";
+      }
+      function mpIsSecondYellow(e) {
+        if (!e || e.tur !== "kirmizi") return false;
+        return /(ikinci sari|2\. sari|saridan kirmizi|sari karttan kirmizi)/
+          .test(norm(mpEventRawText(e)));
+      }
+      function mpShortTeamName(name) {
+        var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        var suffixes = ["SK", "S.K.", "GSK", "TSK", "ASK", "İYSK", "IYSK",
+          "KSKK", "TÇBSK", "TCBSK", "GSD", "DSK", "AK", "KVSD", "SKD",
+          "ÇSK", "CSK", "YSK"];
+        while (parts.length > 1 &&
+            suffixes.indexOf(parts[parts.length - 1]) !== -1) {
+          parts.pop();
+        }
+        return parts.join(" ") || String(name || "");
+      }
+      function mpShootoutScore(m, e) {
+        var evs = (m && m.olaylar) || [];
+        var idx = evs.indexOf(e);
+        if (idx < 0) idx = evs.length - 1;
+        var score = [0, 0];
+        for (var i = 0; i <= idx; i++) {
+          var x = evs[i];
+          if (!mpIsShootoutPenalty(x) || mpPenaltyOutcome(x) !== "gol") continue;
+          var side = mpGoalSide(m, x);
+          if (side >= 0) score[side]++;
+        }
+        return score;
+      }
+      function mpGoalSide(m, e) {
+        var t = norm(e.takim || "");
+        if (t && t === norm(m.ev || "")) return 0;
+        if (t && t === norm(m.dep || "")) return 1;
+        return -1;
+      }
+      function mpScoreStateOf(m) {
+        var st = mpScoreSet[mpFollowKeyOf(m)];
+        return (st && Array.isArray(st.s) && Array.isArray(st.a)) ? st : null;
+      }
+      function mpSeedMatchScore(m) {
+        var cur = mpHasScore(m) ? [Number(m.skorEv) || 0, Number(m.skorDep) || 0] : [0, 0];
+        mpScoreSet[mpFollowKeyOf(m)] = { s: cur.slice(), a: cur.slice() };
+        mpSaveJson(MP_SCORE_KEY, mpScoreSet);
       }
       function mpSeedMatchEvents(m) {
         if (!mpSeenSet) mpSeenSet = {};
         (m.olaylar || []).forEach(function (e) { mpSeenSet[mpEventId(m, e)] = 1; });
         mpSaveJson(MP_SEEN_KEY, mpSeenSet);
+        mpSeedMatchScore(m);
       }
       function mpToggleFollow(id) {
         var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
         if (!m) return;
         mpPrimeAudio();
         var key = mpFollowKeyOf(m);
-        if (mpFollowSet[key]) { delete mpFollowSet[key]; }
+        if (mpFollowSet[key]) {
+          delete mpFollowSet[key];
+          mpClearMatchTracking(m);
+        }
         else { mpFollowSet[key] = 1; mpSeedMatchEvents(m); }
         mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
         mpRenderList();
@@ -37736,23 +37895,418 @@
         var firstSeed = !mpSeenSet;
         if (firstSeed) mpSeenSet = {};
         var fresh = [];
+        var scorePops = [];
+        var suppressedByKey = {};
         mpFlatten().forEach(function (m) {
           if (!mpIsFollowed(m)) return;
+          var key = mpFollowKeyOf(m);
+          var cur = mpHasScore(m) ? [Number(m.skorEv) || 0, Number(m.skorDep) || 0] : null;
+          var st = mpScoreStateOf(m);
+          if (!st) {
+            /* İlk görülen skor gol sayılmaz: temel skor o anki
+               skordur. Daha önce görülmüş gol olayları gösterilmiş
+               sayılır ki olay penceresi davranışı değişmesin. */
+            var seenGoals = [0, 0];
+            (m.olaylar || []).forEach(function (e) {
+              if (!mpIsGoalEvent(e) || !mpSeenSet[mpEventId(m, e)]) return;
+              var sd0 = mpGoalSide(m, e);
+              if (sd0 >= 0) seenGoals[sd0]++;
+            });
+            st = {
+              s: cur ? cur.slice() : [0, 0],
+              a: cur ? [Math.min(seenGoals[0], cur[0]), Math.min(seenGoals[1], cur[1])] : seenGoals
+            };
+            mpScoreSet[key] = st;
+          }
+          var baseline = st.s.slice();
+          var announced = st.a.slice();
+          var announcedBefore = announced.slice();
+          var freshGoals = [];
+          var suppressedGoals = [];
+          var freshCards = [];
+          var freshPenalties = [];
           (m.olaylar || []).forEach(function (e) {
             if (!mpPopWorthy(e)) return;
             var id = mpEventId(m, e);
             if (!mpSeenSet[id]) {
               mpSeenSet[id] = 1;
-              if (!firstSeed) fresh.push({ m: m, e: e });
+              if (!firstSeed) {
+                if (mpIsGoalEvent(e)) freshGoals.push(e);
+                else if (e.tur === "penalti") freshPenalties.push(e);
+                else freshCards.push(e);
+              }
             }
           });
+          if (firstSeed) {
+            st.s = cur ? cur.slice() : [0, 0];
+            st.a = st.s.slice();
+            return;
+          }
+          /* Gol olayları: bilinen gol sayısı, penceresi gösterilmiş
+             gol sayısını aşıyorsa aşanlar (dakika sırasıyla son
+             gelenler) gösterilir. Skor artışıyla gösterilmiş
+             golün olayı sonradan gelse bile aynı gol ikinci kez
+             gösterilmez. */
+          var knownGoals = [0, 0];
+          var knownUnknown = 0;
+          (m.olaylar || []).forEach(function (e) {
+            if (!mpIsGoalEvent(e)) return;
+            var sd = mpGoalSide(m, e);
+            if (sd >= 0) knownGoals[sd]++;
+            else knownUnknown++;
+          });
+          freshGoals.sort(function (a, b) { return mpDkNum(a.dk) - mpDkNum(b.dk); });
+          [0, 1].forEach(function (side) {
+            var excess = knownGoals[side] - announced[side];
+            var sideFresh = freshGoals.filter(function (e) { return mpGoalSide(m, e) === side; });
+            var shown = excess > 0
+              ? sideFresh.slice(Math.max(0, sideFresh.length - excess)) : [];
+            sideFresh.slice(0, sideFresh.length - shown.length)
+              .forEach(function (e) { suppressedGoals.push(e); });
+            shown.forEach(function (e) {
+              fresh.push({ m: m, e: e });
+              announced[side]++;
+            });
+          });
+          var excessUnknown = (knownGoals[0] + knownGoals[1] + knownUnknown) - (announced[0] + announced[1]);
+          var unknownFresh = freshGoals.filter(function (e) { return mpGoalSide(m, e) < 0; });
+          var shownUnknown = excessUnknown > 0
+            ? unknownFresh.slice(Math.max(0, unknownFresh.length - excessUnknown)) : [];
+          unknownFresh.slice(0, unknownFresh.length - shownUnknown.length)
+            .forEach(function (e) { suppressedGoals.push(e); });
+          if (shownUnknown.length) {
+            shownUnknown.forEach(function (e) {
+              fresh.push({ m: m, e: e });
+              if (cur) {
+                var d0 = cur[0] - announced[0], d1 = cur[1] - announced[1];
+                if (d0 > 0 || d1 > 0) announced[d0 >= d1 ? 0 : 1]++;
+              }
+            });
+          }
+          /* Olaylı gollerin skor satırı, golün olduğu andaki
+             skoru gösterir; sesli okuma da aynı skoru söyler. */
+          var runningScore = [
+            Math.min(announcedBefore[0], baseline[0]),
+            Math.min(announcedBefore[1], baseline[1])
+          ];
+          fresh.filter(function (x) { return x.m === m && mpIsGoalEvent(x.e); })
+            .sort(function (a, b) { return mpDkNum(a.e.dk) - mpDkNum(b.e.dk); })
+            .forEach(function (x) {
+              var side = mpGoalSide(m, x.e);
+              if (side < 0 && cur) {
+                side = (cur[0] - runningScore[0]) >=
+                  (cur[1] - runningScore[1]) ? 0 : 1;
+              }
+              if (side >= 0) {
+                runningScore[side]++;
+                x.scoreEv = runningScore[0];
+                x.scoreDep = runningScore[1];
+              }
+            });
+          freshCards.forEach(function (e) { fresh.push({ m: m, e: e }); });
+          /* Aynı anda penaltı golü de geldiyse karar ayrıca
+             tekrarlanmaz; gol penceresi kararı da söyler. */
+          freshPenalties.filter(function (pe) {
+            if (mpIsShootoutPenalty(pe) || mpPenaltyOutcome(pe)) return true;
+            return !freshGoals.some(function (ge) {
+              return mpIsPenaltyGoal(ge) &&
+                String(ge.dk || "") === String(pe.dk || "") &&
+                mpGoalSide(m, ge) === mpGoalSide(m, pe);
+            });
+          }).forEach(function (e) { fresh.push({ m: m, e: e }); });
+          /* Skor artışı: dakika olayı olmasa bile GOL penceresi
+             gelir. Olayla gösterilen goller artıştan düşülür. */
+          if (cur) {
+            var snap = baseline.slice();
+            snap[0] += Math.max(0, announced[0] - announcedBefore[0]);
+            snap[1] += Math.max(0, announced[1] - announcedBefore[1]);
+            [0, 1].forEach(function (side) {
+              if (cur[side] < baseline[side]) announced[side] = Math.min(announced[side], cur[side]);
+              while (announced[side] < cur[side] && cur[side] > baseline[side]) {
+                announced[side]++;
+                snap[side]++;
+                scorePops.push({
+                  m: m,
+                  e: { tur: "gol", dk: "", oyuncu: "", takim: side === 0 ? m.ev : m.dep, skorOnly: true },
+                  scoreEv: snap[0], scoreDep: snap[1]
+                });
+              }
+            });
+            st.s = cur.slice();
+          }
+          st.a = announced;
+          suppressedByKey[key] = suppressedGoals;
         });
         mpSaveJson(MP_SEEN_KEY, mpSeenSet);
-        if (fresh.length) {
+        mpSaveJson(MP_SCORE_KEY, mpScoreSet);
+        /* Son bildirim kutusu: skorla gösterilmiş golün
+           dakika olayı sonradan geldiyse kutu sessizce
+           zenginleştirilir; bildirimi olmayan takipte son
+           olay sessizce kutuya yazılır (ses/pencere yok). */
+        mpFollowedMatches().forEach(function (m) {
+          mpEnrichScoreNotice(m, suppressedByKey[mpFollowKeyOf(m)] || []);
+          mpSeedLastNotice(m);
+        });
+        var followSheet = document.getElementById("mpFollowSheet");
+        if (followSheet && !followSheet.hidden) mpOpenFollowSheet();
+        if (fresh.length || scorePops.length) {
           fresh.sort(function (a, b) { return mpDkNum(a.e.dk) - mpDkNum(b.e.dk); });
           fresh.forEach(function (x) { mpPopQueue.push(x); });
+          scorePops.forEach(function (x) { mpPopQueue.push(x); });
           mpShowNextPop();
         }
+      }
+      function mpPopScoreParts(m, item) {
+        return [
+          item && item.scoreEv !== undefined ? item.scoreEv :
+            (m.skorEv === null || m.skorEv === undefined ? 0 : m.skorEv),
+          item && item.scoreDep !== undefined ? item.scoreDep :
+            (m.skorDep === null || m.skorDep === undefined ? 0 : m.skorDep)
+        ];
+      }
+      function mpPopScoreText(m, item) {
+        var p = mpPopScoreParts(m, item);
+        return mpShortTeamName(m.ev) + " " + p[0] + " - " + p[1] + " " +
+          mpShortTeamName(m.dep);
+      }
+      function mpShortScoreSpeech(m, item) {
+        var p = mpPopScoreParts(m, item);
+        return mpShortTeamName(m.ev) + " " + p[0] + ", " +
+          mpShortTeamName(m.dep) + " " + p[1] + ".";
+      }
+      function mpPopSpeechText(m, e, item) {
+        var team = mpEventTeam(m, e);
+        var player = mpCleanPlayerName(e);
+        var score = mpShortScoreSpeech(m, item);
+        if (mpIsGoalEvent(e)) {
+          if (mpIsPenaltyGoal(e)) {
+            return "Penaltı golü. " + (player || team) + ". " + score;
+          }
+          var ownGoal = /kendi kalesine/.test(norm(mpEventRawText(e)));
+          return "Gol. " + team + "." +
+            (player ? " " + player + (ownGoal ? " kendi kalesine" : "") + "." : "") +
+            " " + score;
+        }
+        if (e.tur === "sari" || e.tur === "kirmizi") {
+          var label = e.tur === "kirmizi" ? "Kırmızı kart" : "Sarı kart";
+          return label + ". " + (player || team) + "." +
+            (mpIsSecondYellow(e) ? " İkinci sarı." : "");
+        }
+        if (e.tur === "penalti") {
+          var outcome = mpPenaltyOutcome(e);
+          if (mpIsShootoutPenalty(e)) {
+            var ss = mpShootoutScore(m, e);
+            var shootScore = "Penaltılar " + mpShortTeamName(m.ev) + " " +
+              ss[0] + ", " + mpShortTeamName(m.dep) + " " + ss[1] + ".";
+            if (outcome === "gol") {
+              return "Penaltı golü. " + (player || team) + ". " + shootScore;
+            }
+            if (outcome === "kacirdi") {
+              return "Penaltı kaçtı. " + (player || team) + ". " + shootScore;
+            }
+            return "Penaltı. " + team + "." +
+              (player ? " " + player + "." : "") + " " + shootScore;
+          }
+          if (outcome === "gol") {
+            return "Penaltı golü. " + (player || team) + ". " + score;
+          }
+          if (outcome === "kacirdi") {
+            return "Penaltı kaçtı. " + (player || team) + ".";
+          }
+          return "Penaltı. " + team + "." +
+            (player ? " " + player + "." : "");
+        }
+        return "";
+      }
+      /* Panel kutusundaki yazılı ayrıntı: ses kısa kalır,
+         yazıda dakika, oyuncu, kart rengi, penaltı bilgisi
+         ve güncel skor görünür (Caner, 2026-12-20). */
+      function mpNoticeDetailText(m, e, item) {
+        var team = mpEventTeam(m, e);
+        var player = mpCleanPlayerName(e);
+        var p = mpPopScoreParts(m, item);
+        var score = "Skor: " + m.ev + " " + p[0] + " - " + p[1] + " " + m.dep + ".";
+        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk) + "' " : "";
+        if (mpIsGoalEvent(e)) {
+          if (mpIsPenaltyGoal(e)) {
+            return dk + "Penaltı golü — " + team + ". " +
+              (player ? "Golü atan: " + player + ". " : "") +
+              "Penaltı kararı: " + team + " penaltı kazandı. " + score;
+          }
+          var ownGoal = /kendi kalesine/.test(norm(mpEventRawText(e)));
+          if (e.skorOnly) {
+            return "Gol — " + team + ". Gol dakikası henüz gelmedi. " + score;
+          }
+          return dk + "Gol — " + team + ". " +
+            (player ? "Golü atan: " + player + (ownGoal ? " (kendi kalesine)" : "") + ". " : "") + score;
+        }
+        if (e.tur === "sari" || e.tur === "kirmizi") {
+          var label = e.tur === "kirmizi" ? "Kırmızı kart" : "Sarı kart";
+          if (mpIsSecondYellow(e)) label += " (ikinci sarı)";
+          return dk + label + " — " + team + ". " +
+            (player ? "Kart gören: " + player + ". " : "") + score;
+        }
+        if (e.tur === "penalti") {
+          var outcome = mpPenaltyOutcome(e);
+          if (mpIsShootoutPenalty(e)) {
+            var ss = mpShootoutScore(m, e);
+            var shoot = "Penaltılar: " + m.ev + " " + ss[0] + " - " + ss[1] + " " + m.dep + ".";
+            var matchScore = "Maç skoru: " + m.ev + " " + p[0] + " - " + p[1] + " " + m.dep + ".";
+            if (outcome === "gol") {
+              return "Penaltı atışları — " + (player ? player + " (" + team + ") penaltıdan gol attı. " : team + " penaltıdan gol attı. ") + shoot + " " + matchScore;
+            }
+            if (outcome === "kacirdi") {
+              return "Penaltı atışları — " + (player ? player + " (" + team + ") penaltıyı kaçırdı. " : team + " penaltıyı kaçırdı. ") + shoot + " " + matchScore;
+            }
+            return "Penaltı atışları — " + team + ". " + (player ? "Oyuncu: " + player + ". " : "") + shoot + " " + matchScore;
+          }
+          if (outcome === "gol") {
+            return dk + "Penaltı golü — " + team + ". " +
+              (player ? "Golü atan: " + player + ". " : "") +
+              "Penaltı kararı: " + team + " penaltı kazandı. " + score;
+          }
+          if (outcome === "kacirdi") {
+            return dk + "Penaltı kaçtı — " + team + ". " +
+              (player ? "Penaltıyı kaçıran: " + player + ". " : "") + score;
+          }
+          return dk + "Penaltı kararı — " + team + " penaltı kazandı. " +
+            (player ? "Oyuncu: " + player + ". " : "") + score;
+        }
+        return "";
+      }
+      /* Golün olduğu andaki skor: bilinen gol olayları
+         skoru tam karşılıyorsa o ana kadar sayılır;
+         karşılamıyorsa güncel skor kullanılır. */
+      function mpGoalItemFor(m, e) {
+        var evs = mpSortedEvents(m).filter(mpIsGoalEvent);
+        var idx = evs.indexOf(e);
+        var cur = mpHasScore(m)
+          ? [Number(m.skorEv) || 0, Number(m.skorDep) || 0] : null;
+        if (!cur || (cur[0] + cur[1]) !== evs.length || idx < 0) return undefined;
+        var run = [0, 0];
+        for (var i = 0; i <= idx; i++) {
+          var sd = mpGoalSide(m, evs[i]);
+          if (sd >= 0) run[sd]++;
+        }
+        return { scoreEv: run[0], scoreDep: run[1] };
+      }
+      function mpNoticeSpeechOf(m, e, item) {
+        var raw = mpPopSpeechText(m, e, item);
+        if (!raw) return "";
+        return typeof aiVoiceSpeechText === "function"
+          ? aiVoiceSpeechText(raw) : raw;
+      }
+      /* Skorla gösterilmiş golün dakika olayı sonradan
+         geldiyse aynı gol yeniden duyurulmaz; kutudaki
+         "henüz gelmedi" bilgisi sessizce dakika ve
+         futbolcuyla zenginleştirilir. */
+      function mpEnrichScoreNotice(m, suppressed) {
+        if (!m || !suppressed || !suppressed.length) return;
+        var notice = mpNoticeOf(m);
+        if (!notice || notice.detail.indexOf("henüz gelmedi") === -1) return;
+        var pick = null;
+        suppressed.slice()
+          .sort(function (a, b) { return mpDkNum(a.dk) - mpDkNum(b.dk); })
+          .forEach(function (e) {
+            var team = mpEventTeam(m, e);
+            if (team && notice.detail.indexOf(team) !== -1) pick = e;
+          });
+        if (!pick) return;
+        var item = mpGoalItemFor(m, pick);
+        var spoken = mpNoticeSpeechOf(m, pick, item);
+        if (!spoken) return;
+        mpStoreNotice(m, spoken, mpNoticeDetailText(m, pick, item) || spoken);
+      }
+      /* Bildirimi olmayan takipte son olay sessizce
+         kutuya yazılır (ses ve pencere gelmez): dakika
+         sırasıyla son gol/kart/penaltı; dakika olayı
+         olmayan gol yalnızca tek tarafta eksikse ve
+         takımı belliyse yazılır, bilgi uydurulmaz. */
+      function mpSeedLastNotice(m) {
+        if (!m || mpNoticeOf(m)) return;
+        var evs = mpSortedEvents(m).filter(mpPopWorthy);
+        var cur = mpHasScore(m)
+          ? [Number(m.skorEv) || 0, Number(m.skorDep) || 0] : null;
+        var knownSide = [0, 0], knownGoals = 0;
+        evs.forEach(function (e) {
+          if (!mpIsGoalEvent(e)) return;
+          knownGoals++;
+          var sd = mpGoalSide(m, e);
+          if (sd >= 0) knownSide[sd]++;
+        });
+        var e = null, item;
+        if (cur) {
+          var miss = [
+            Math.max(0, cur[0] - knownSide[0]),
+            Math.max(0, cur[1] - knownSide[1])
+          ];
+          var missTotal = Math.max(0, (cur[0] + cur[1]) - knownGoals);
+          if (missTotal > 0 && ((miss[0] > 0) !== (miss[1] > 0))) {
+            var side = miss[0] > 0 ? 0 : 1;
+            e = { tur: "gol", dk: "", oyuncu: "",
+              takim: side === 0 ? m.ev : m.dep, skorOnly: true };
+            item = { scoreEv: cur[0], scoreDep: cur[1] };
+          }
+        }
+        if (!e && evs.length) {
+          e = evs[evs.length - 1];
+          item = mpIsGoalEvent(e) ? mpGoalItemFor(m, e) : undefined;
+        }
+        if (!e) return;
+        var spoken = mpNoticeSpeechOf(m, e, item);
+        if (!spoken) return;
+        mpStoreNotice(m, spoken, mpNoticeDetailText(m, e, item) || spoken);
+      }
+      var mpSpeechTimers = [];
+      function mpSpeakPop(text, delayMs, m, detailText) {
+        if (!text) return;
+        var spoken = typeof aiVoiceSpeechText === "function" ?
+          aiVoiceSpeechText(text) : text;
+        window.__mpLastSpeechRaw = text;
+        window.__mpLastSpeechText = spoken;
+        if (!window.__mpSpeechLog) window.__mpSpeechLog = [];
+        window.__mpSpeechLog.push(spoken);
+        if (m) mpSaveNotice(m, spoken, detailText || spoken);
+        var timer = setTimeout(function () {
+          try {
+            if (!("speechSynthesis" in window) ||
+                !window.SpeechSynthesisUtterance) return;
+            var synth = window.speechSynthesis;
+            if (!synth || typeof synth.speak !== "function") return;
+            if (typeof stopAiVoice === "function" &&
+                typeof aiVoiceState !== "undefined" && aiVoiceState) {
+              stopAiVoice(true);
+            }
+            var utter = new window.SpeechSynthesisUtterance(spoken);
+            if (typeof applyAnnouncerVoice === "function") {
+              applyAnnouncerVoice(utter, { exclaim: true });
+            } else {
+              utter.lang = "tr-TR";
+              utter.rate = 1.25;
+            }
+            if (typeof pauseMusicForVoice === "function") {
+              pauseMusicForVoice();
+            }
+            var resumed = false;
+            var resumeTimer = setTimeout(done,
+              Math.min(20000, Math.max(6000, spoken.length * 95)));
+            function done() {
+              if (resumed) return;
+              resumed = true;
+              clearTimeout(resumeTimer);
+              if (typeof resumeMusicAfterVoice === "function") {
+                resumeMusicAfterVoice();
+              }
+            }
+            utter.onend = done;
+            utter.onerror = done;
+            if (synth.paused && typeof synth.resume === "function") {
+              synth.resume();
+            }
+            synth.speak(utter);
+          } catch (e) { /* ses yoksa pencere yine görünür */ }
+        }, delayMs || 500);
+        mpSpeechTimers.push(timer);
       }
       function mpShowNextPop() {
         if (mpPopShowing) return;
@@ -37760,28 +38314,85 @@
         if (!item) return;
         mpPopShowing = true;
         var m = item.m, e = item.e;
-        var isGoal = e.tur === "gol" || (e.tur === "penalti" && e.sonuc === "gol");
+        var isGoal = mpIsGoalEvent(e);
+        var isPenaltyGoal = mpIsPenaltyGoal(e);
+        var isPenalty = e.tur === "penalti" && !isGoal;
+        var team = mpEventTeam(m, e);
+        var player = mpCleanPlayerName(e);
+        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk) : "";
+        var dkPart = dk ? " · " + esc(dk) + "'" : "";
         var card = document.getElementById("mpPopCard");
         var icon = document.getElementById("mpPopIcon");
         var title = document.getElementById("mpPopTitle");
         var lines = document.getElementById("mpPopLines");
         var score = document.getElementById("mpPopScore");
         var queue = document.getElementById("mpPopQueue");
-        card.className = "mp-pop-card" + (isGoal ? " gol" : "");
+        card.className = "mp-pop-card" + (isGoal ? " gol" : (isPenalty ? " penalti" : ""));
         if (isGoal) {
           icon.innerHTML = "<svg width='46' height='46' viewBox='0 0 24 24' fill='none' stroke='#b07d00' stroke-width='1.7' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 8.2 15.2 10.6 14 14.3H10L8.8 10.6Z' fill='#b07d00' stroke='none'/><path d='M12 3v5.2M20.6 9.2l-5.4 1.4M17.6 19.4 14 14.3M6.4 19.4 10 14.3M3.4 9.2l5.4 1.4'/></svg>";
-          title.textContent = "GOL!";
-          lines.innerHTML = "<strong>" + esc(e.oyuncu || "") + "</strong> · " + esc(e.dk || "") + ". dakika<br>" + esc(e.takim || "");
+          title.textContent = isPenaltyGoal ? "Penaltı Golü" : "GOL!";
+          if (e.skorOnly) {
+            lines.innerHTML = "<strong>" + esc(team) + "</strong><br>Dakika yok";
+          } else if (isPenaltyGoal) {
+            lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
+              (player ? "<br>" + esc(team) : "") + dkPart;
+          } else {
+            var ownGoal = /kendi kalesine/.test(norm(mpEventRawText(e)));
+            lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
+              (player ? "<br>" + esc(player) +
+                (ownGoal ? " kendi kalesine" : "") : "") + dkPart;
+          }
           mpGoalSound();
+          mpSpeakPop(mpPopSpeechText(m, e, item), 700, m, mpNoticeDetailText(m, e, item));
+        } else if (isPenalty) {
+          var outcome = mpPenaltyOutcome(e);
+          var shootout = mpIsShootoutPenalty(e);
+          icon.innerHTML = "<svg width='46' height='46' viewBox='0 0 24 24' fill='none' stroke='#0a7a42' stroke-width='1.8' aria-hidden='true'><circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4'/><circle cx='12' cy='12' r='1.2' fill='#0a7a42' stroke='none'/></svg>";
+          title.textContent = shootout && outcome === "gol" ? "Penaltı Golü" : "Penaltı";
+          if (shootout) {
+            var ss = mpShootoutScore(m, e);
+            var shootLine = "<br>Penaltılar " + esc(mpShortTeamName(m.ev)) + " " + ss[0] +
+              " - " + ss[1] + " " + esc(mpShortTeamName(m.dep));
+            if (outcome === "gol") {
+              lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
+                (player ? "<br>" + esc(team) : "") + shootLine;
+              mpGoalSound();
+              mpSpeakPop(mpPopSpeechText(m, e, item), 700, m, mpNoticeDetailText(m, e, item));
+            } else if (outcome === "kacirdi") {
+              title.textContent = "Penaltı Kaçtı";
+              lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
+                (player ? "<br>" + esc(team) : "") + shootLine;
+              mpWhistleSound();
+              mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+            } else {
+              lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
+                (player ? "<br>" + esc(player) : "") + shootLine;
+              mpWhistleSound();
+              mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+            }
+          } else if (outcome === "kacirdi") {
+            title.textContent = "Penaltı Kaçtı";
+            lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
+              (player ? "<br>" + esc(team) : "") + dkPart;
+            mpWhistleSound();
+            mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+          } else {
+            lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
+              (player ? "<br>" + esc(player) : "") + dkPart;
+            mpWhistleSound();
+            mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+          }
         } else {
           var red = e.tur === "kirmizi";
           icon.innerHTML = "<svg width='34' height='46' viewBox='0 0 24 32' aria-hidden='true'><rect x='3' y='2' width='18' height='28' rx='3' fill='" + (red ? "#d32f2f" : "#f2c94c") + "' stroke='#0a2a5e' stroke-width='1.5'/></svg>";
           title.textContent = red ? "Kırmızı Kart" : "Sarı Kart";
-          lines.innerHTML = "<strong>" + esc(e.oyuncu || "") + "</strong> · " + esc(e.dk || "") + ". dakika<br>" + esc(e.takim || "");
+          lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" + dkPart +
+            (player && team ? "<br>" + esc(team) : "") +
+            (mpIsSecondYellow(e) ? "<br>İkinci sarı" : "");
           mpWhistleSound();
+          mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
         }
-        score.textContent = m.ev + " " + (m.skorEv === null || m.skorEv === undefined ? 0 : m.skorEv) +
-          " - " + (m.skorDep === null || m.skorDep === undefined ? 0 : m.skorDep) + " " + m.dep;
+        score.textContent = mpPopScoreText(m, item);
         queue.textContent = mpPopQueue.length ? ("Sırada " + mpPopQueue.length + " olay daha var") : "";
         document.getElementById("mpEventPop").hidden = false;
       }
@@ -37843,29 +38454,25 @@
           box.innerHTML = list.map(function (m) {
             var live = mpIsLive(m, Date.now());
             var scored = mpHasScore(m);
-            var evsSorted = mpSortedEvents(m);
-            var goals = evsSorted.filter(function (e) { return e.tur === "gol" || (e.tur === "penalti" && e.sonuc === "gol"); })
-              .map(function (e) { return esc(e.dk || "") + "' " + esc(e.oyuncu || "") + " (" + esc(e.takim || "") + ")"; });
-            var cards = evsSorted.filter(function (e) { return e.tur === "sari" || e.tur === "kirmizi"; })
-              .map(function (e) { return esc(e.dk || "") + "' " + (e.tur === "kirmizi" ? "Kırmızı" : "Sarı") + ": " + esc(e.oyuncu || "") + " (" + esc(e.takim || "") + ")"; });
-            var evs = (goals.length ? "<strong>Goller:</strong> " + goals.join(" · ") : "") +
-              (cards.length ? (goals.length ? "<br>" : "") + "<strong>Kartlar:</strong> " + cards.join(" · ") : "");
-            if (mpGoalMinutesPending(m)) {
-              evs = evs ? evs + "<br>Gol dakikaları henüz gelmedi." : "Gol dakikaları henüz gelmedi.";
-            }
+            mpSeedLastNotice(m);
             var liveMin = "";
             if (live && m.saat) {
               var kick = mpStartMs(m);
               var el = kick === null ? -1 : Math.floor((Date.now() - kick) / 60000);
               if (el >= 0 && el <= 130) liveMin = " · yaklaşık " + Math.min(el, 90) + ". dakika";
             }
+            var notice = mpNoticeOf(m);
             return "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
               "<div class='mp-fi-top'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
               (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "") +
               (live ? "<span class='mp-live'>CANLI</span><span>" + esc(liveMin) + "</span>" : "") + "</div>" +
               "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored ? m.skorEv + " - " + m.skorDep : (live ? "0 - 0" : "vs")) + " " + esc(m.dep) + "</div>" +
-              (evs ? "<div class='mp-fi-events'>" + evs + "</div>" : "<div class='mp-fi-events'>Henüz gol veya kart yok.</div>") +
+              (notice ? "<div class='mp-fi-notice' data-mp-notice='" + m.id + "'><span>Son bildirim</span>" +
+                "<p class='mp-fi-notice-speech'>" + esc(notice.speech) + "</p>" +
+                (notice.detail && notice.detail !== notice.speech
+                  ? "<p class='mp-fi-notice-detail'>" + esc(notice.detail) + "</p>" : "") +
+                "</div>" : "") +
               "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
               "<div class='mp-fi-actions'>" +
               "<button type='button' class='mp-unfollow-btn' data-mp-unfollow='" + m.id +
@@ -37890,6 +38497,9 @@
         if (!mpFollowSet[key]) return;
         delete mpFollowSet[key];
         mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
+        /* Takibi bırakınca maçın bildirim yazısı ve skor
+           takibi de silinir (Caner, 2026-12-20). */
+        mpClearMatchTracking(m);
         mpRenderList();
         mpUpdateFab();
         mpOpenFollowSheet();
