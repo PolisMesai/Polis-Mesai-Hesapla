@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T10:45:21+02:00",
+ "guncelleme": "2026-12-20T10:55:05+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -1992,7 +1992,7 @@
      "saha": "Akdeniz Mustafa Güneralp Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
     },
@@ -2004,7 +2004,7 @@
      "saha": "Girne 20 Temmuz Mete Adanır Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp"
     },
@@ -2016,7 +2016,7 @@
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp"
     },
@@ -2028,7 +2028,7 @@
      "saha": "Güzelyurt Üner Berkalp Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp"
     },
@@ -2040,7 +2040,7 @@
      "saha": "Gaziveren Hüseyin Özkorkut Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp"
     },
@@ -2367,8 +2367,8 @@
      "ev": "Göçmenköy İYSK",
      "dep": "Gönyeli SK",
      "saha": "Göçmenköy Sentetik Sahası",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 2,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
@@ -5250,6 +5250,18 @@
    },
    {
     "sira": 4,
+    "takim": "Gönyeli SK",
+    "o": 12,
+    "g": 6,
+    "b": 2,
+    "m": 4,
+    "a": 18,
+    "y": 15,
+    "av": 3,
+    "p": 20
+   },
+   {
+    "sira": 5,
     "takim": "Türk Ocağı Limasol SK",
     "o": 11,
     "g": 6,
@@ -5259,18 +5271,6 @@
     "y": 16,
     "av": -1,
     "p": 19
-   },
-   {
-    "sira": 5,
-    "takim": "Gönyeli SK",
-    "o": 11,
-    "g": 5,
-    "b": 2,
-    "m": 4,
-    "a": 16,
-    "y": 14,
-    "av": 2,
-    "p": 17
    },
    {
     "sira": 6,
@@ -5299,13 +5299,13 @@
    {
     "sira": 8,
     "takim": "Göçmenköy İYSK",
-    "o": 11,
+    "o": 12,
     "g": 4,
     "b": 1,
-    "m": 6,
-    "a": 15,
-    "y": 20,
-    "av": -5,
+    "m": 7,
+    "a": 16,
+    "y": 22,
+    "av": -6,
     "p": 13
    },
    {
