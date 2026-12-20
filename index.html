@@ -4537,10 +4537,10 @@
         padding: 10px 8px 14px; counter-reset: info-sec;
         overflow-wrap: break-word;
       }
-      #infoBody .info-sec { margin-top: 34px; counter-increment: info-sec; }
-      #infoBody .info-sec:first-of-type { margin-top: 14px; }
+      #infoBody .info-sec { margin-top: 20px; counter-increment: info-sec; }
+      #infoBody .info-sec:first-of-type { margin-top: 8px; }
       #infoBody h3 {
-        margin: 0 0 14px; padding-bottom: 9px;
+        margin: 0 0 8px; padding-bottom: 6px;
         border-bottom: 1px solid var(--line);
         font-family: Georgia, "Times New Roman", serif;
         font-size: 1.3rem; line-height: 1.3; font-weight: 700;
@@ -4553,20 +4553,20 @@
         color: var(--primary); vertical-align: .18em;
       }
       #infoBody .info-sec p {
-        margin: 0; font-size: 1.02rem; line-height: 1.8;
+        margin: 0; font-size: 1rem; line-height: 1.62;
         text-indent: 1.6em; text-align: left;
         overflow-wrap: break-word;
       }
       #infoBody .approval-stamp,
       #infoBody .approval-pending {
-        margin-top: 34px; padding: 14px 16px;
+        margin-top: 20px; padding: 11px 13px;
         font-size: .95rem; line-height: 1.65;
       }
       @media (max-width: 560px) {
         #infoBody { padding: 8px 2px 12px; }
-        #infoBody .info-sec { margin-top: 30px; }
-        #infoBody h3 { font-size: 1.2rem; margin-bottom: 12px; }
-        #infoBody .info-sec p { font-size: 1rem; line-height: 1.76; text-indent: 1.3em; }
+        #infoBody .info-sec { margin-top: 18px; }
+        #infoBody h3 { font-size: 1.12rem; margin-bottom: 8px; }
+        #infoBody .info-sec p { font-size: .98rem; line-height: 1.58; text-indent: 1.2em; }
       }
 
       input.invalid { border-color: var(--danger); outline: 3px solid var(--danger); outline-offset: 1px; background: var(--warn-soft); }
@@ -6525,8 +6525,8 @@
     <div class="gate" id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-card">
         <h2 id="gateTitle">Bilgilendirme ve Sorumluluk Reddi</h2>
-        <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız geliştirici PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
-        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>
+        <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
+        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
         <p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
@@ -7421,11 +7421,11 @@
         <div class="collapse-body" id="infoBody" hidden>
           <section class="info-sec">
             <h3>Resmî Bağlantı Yoktur</h3>
-            <p>Bu uygulama bağımsız geliştirici PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
+            <p>Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
           </section>
           <section class="info-sec">
             <h3>Kişisel Mesai Takip Amaçlıdır</h3>
-            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>
+            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
           </section>
           <section class="info-sec">
             <h3>Resmî Geçerlilik</h3>
@@ -7462,6 +7462,7 @@
       </footer>
 
       <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
+      <p class="disclaimer-small bottom-disclaimer">Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
 
     </div>
 
@@ -34250,8 +34251,8 @@
         }
         html += "<div class='report-disclaimer'>" +
           "<p class='rd-title'>Bilgilendirme ve Sorumluluk</p>" +
-          "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız geliştirici PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
-          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>" +
+          "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
+          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>" +
           "<p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>" +
           "<p>Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>" +
           "</div>";
@@ -34366,6 +34367,7 @@
           ".sheet .note-block img{max-width:120px;max-height:80px;border-radius:6px;margin-top:4px;display:block}" +
           ".sheet .report-disclaimer{margin-top:12px;border-top:1px solid #b9d9ee;padding-top:6px;font-size:7.8px;line-height:1.45;color:#5a7486}" +
           ".sheet .report-disclaimer p{font-size:7.8px;line-height:1.45;margin:2px 0;color:#5a7486}" +
+          
           ".sheet .report-disclaimer .rd-title{font-size:8.5px;font-weight:800;color:#3d6076;margin:0 0 3px}" +
           "@media print{body{margin:0}.sheet{margin:0}}";
         var fitScript = "<script>window.addEventListener('load',function(){var inner=document.querySelector('.report-inner');if(!inner)return;var availW=726,availH=1063;var s=Math.min(1,availW/inner.offsetWidth,availH/inner.offsetHeight);if(s<1){inner.style.width=Math.ceil(availW/s)+'px';s=Math.min(s,availW/inner.offsetWidth,availH/inner.offsetHeight);inner.style.transform='scale('+s+')';}});<\/script>";
@@ -34473,8 +34475,8 @@
       }
 
       var REPORT_DISCLAIMER = [
-        ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız geliştirici PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
-        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır."],
+        ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
+        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez."],
         ["Resmî Geçerlilik: ", "Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir."],
         ["", "Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır."]
       ];
