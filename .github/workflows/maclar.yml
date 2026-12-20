@@ -69,21 +69,33 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add maclar.json armalar
-          if git diff --cached --quiet; then
-            echo "maclar.json ve armalar değişmedi."
-            exit 0
-          fi
-          git commit -m "Maç verileri güncellendi (KTFF)"
-          # Çalışma sürerken depoya başka commit girdiyse push
-          # reddedilir; rebase yapıp yeniden denenir.
+          # Üretilen dosyalar (maclar.json, armalar/) her zaman
+          # kazanır: önce güncel main alınır, üretilen dosyalar
+          # onun üstüne yeniden commit edilir; push hızlı ileri
+          # olur, rebase çakışması yaşanmaz (v42; eski hâliyle
+          # çalışma sürerken elle yüklenen maclar.json rebase'de
+          # çakışıp adımı düşürüyordu). Push yine reddedilirse
+          # (arada yeni commit girdiyse) aynı işlem tekrarlanır.
+          # git reset (mixed) dizini güncel main'e sıfırlar ama
+          # çalışma ağacındaki üretilen dosyalara dokunmaz;
+          # yalnızca üretilen iki yol eklenir, diğer dosyalar
+          # (index.html vb.) güncel main'deki hâliyle korunur.
+          # (--soft kullanılmaz: dizin eski hâliyle kalırsa
+          # arada yüklenen dosyalar eski hâline döner.)
           for deneme in 1 2 3; do
-            if git pull --rebase origin main && git push; then
+            git fetch origin main
+            git reset origin/main
+            git add maclar.json armalar
+            if git diff --cached --quiet; then
+              echo "maclar.json ve armalar değişmedi."
+              exit 0
+            fi
+            git commit -m "Maç verileri güncellendi (KTFF)"
+            if git push origin HEAD:main; then
               echo "Kaydedildi (deneme $deneme)."
               exit 0
             fi
-            echo "Push olmadı; rebase ile yeniden deneniyor ($deneme)."
-            git rebase --abort 2>/dev/null || true
+            echo "Push olmadı; güncel main üstüne yeniden deneniyor ($deneme)."
             sleep 5
           done
           echo "Kaydetme başarısız oldu."
