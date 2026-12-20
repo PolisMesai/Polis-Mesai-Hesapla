@@ -4953,12 +4953,7 @@
 
       /* PDF rapor düğmesi */
       .pdf-row { margin-top: 16px; }
-      .pdf-row .btn { width: 100%; font-size: 1rem; padding: 13px 16px; }
-      .pdf-row .report-btn-row { display: flex; gap: 10px; }
-      .pdf-row .report-btn-row .btn { flex: 1 1 0; min-height: 52px; line-height: 1.25; }
-      @media (max-width: 420px) {
-        .pdf-row .report-btn-row .btn { font-size: .92rem; padding: 12px 8px; }
-      }
+      .pdf-row .btn { width: 100%; font-size: 1rem; padding: 13px 16px; min-height: 52px; }
 
       /* PDF rapor alanı: ekranda gizli, yalnızca rapor üretilirken kullanılır */
       /* Rapor alanı tam A4 yaprağıdır: 794×1123px (96dpi'de A4).
@@ -7457,10 +7452,7 @@
       </section>
 
       <div class="pdf-row app-only">
-        <div class="report-btn-row">
           <button class="btn" id="pdfBtn" type="button">Aylık Mesai Raporunu PDF Olarak Al</button>
-          <button class="btn" id="excelBtn" type="button">Aylık Mesai Raporunu Excel Olarak Al</button>
-        </div>
         <div class="msg" id="pdfMsg" role="status"></div>
       </div>
 
@@ -11040,7 +11032,7 @@
         var secs = [];
         try { secs = shareTeamSelectedSections(d) || []; } catch (e) { secs = []; }
         /* Paylaşım penceresi kapalıyken bölümler kalıcı
-           kayıttan okunur (liste/PDF/Excel de pencereyi bulur) */
+           kayıttan okunur (liste/PDF de pencereyi bulur) */
         if (!secs.length || !secs.some(function (x) { return x && (x.time || x.start); })) {
           try {
             var entry = shareTeamEntry(d.id);
@@ -11072,7 +11064,7 @@
         }
         if (w && !sN) {
           /* Saatsiz eski kayıt: pencere kayda yazılır, böylece
-             liste, paylaşım, PDF ve Excel aynı aralığı gösterir */
+             liste, paylaşım ve PDF aynı aralığı gösterir */
           d.date = w.date;
           d.start = w.start;
           d.end = w.end;
@@ -11308,7 +11300,7 @@
       /* Başlangıç-bitiş saat aralığı: tek günlü görevde
          "13.30 - 16.30", çok günlü görevde iki tarihli
          "20 Aralık 17.00 - 21 Aralık 07.30" yazılır. Liste,
-         PDF ve Excel aynı yazıyı kullanır. */
+         PDF aynı yazıyı kullanır. */
       function fmtDayMonth(dateKey) {
         var dt = parseDateStr(dateKey);
         return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()];
@@ -15598,7 +15590,7 @@
       /* Gün parçaları önbelleği: parçalar yalnızca görevin
          tarih, başlık, saat, başlangıç, bitiş, bitiş tarihi ve
          Maç göç işaretine bağlıdır; aynı alanlarla yeniden
-         hesap yapılmaz. Liste, kazanç, grafik, PDF ve Excel
+         hesap yapılmaz. Liste, kazanç, grafik ve PDF
          aynı görevin parçalarını defalarca istediği için bu
          önbellek bütün ekranları hızlandırır. Dönen parçalar
          kopyadır; çağıran taraf önbellekteki kaydı değiştiremez. */
@@ -35076,275 +35068,6 @@
           msg.textContent = "Rapor tek sayfa PDF olarak indirildi. Telefonda dosyayı açıp paylaşabilir veya yazdırabilirsin.";
         }).catch(function () {
           downloadHtmlReport(ym, msg, btn);
-        });
-      });
-
-      /* ---------- Excel raporu (.xlsx, internetsiz) ----------
-         PDF raporuyla aynı veriden üretilir: sayılar ekran ve
-         PDF ile birebir aynıdır. Dosya, kütüphanesiz, sıkıştır-
-         masız (stored) zip + SpreadsheetML ile yazılır. */
-      var xlsxCrcTable = null;
-      function xlsxCrc32(bytes) {
-        if (!xlsxCrcTable) {
-          xlsxCrcTable = [];
-          for (var n = 0; n < 256; n++) {
-            var c = n;
-            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
-            xlsxCrcTable[n] = c >>> 0;
-          }
-        }
-        var crc = 0xFFFFFFFF;
-        for (var i = 0; i < bytes.length; i++) {
-          crc = xlsxCrcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
-        }
-        return (crc ^ 0xFFFFFFFF) >>> 0;
-      }
-      function xlsxZipStored(files) {
-        var enc = new TextEncoder();
-        var chunks = [], central = [], offset = 0;
-        function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
-        function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
-        files.forEach(function (f) {
-          var name = enc.encode(f.name), data = enc.encode(f.text);
-          var crc = xlsxCrc32(data);
-          var local = [].concat(u32(0x04034b50), u16(20), u16(0x0800), u16(0),
-            u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length),
-            u16(name.length), u16(0));
-          chunks.push(new Uint8Array(local), name, data);
-          central.push({ name: name, crc: crc, size: data.length, offset: offset });
-          offset += local.length + name.length + data.length;
-        });
-        var centralStart = offset;
-        central.forEach(function (c) {
-          var head = [].concat(u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0),
-            u16(0), u16(0x21), u32(c.crc), u32(c.size), u32(c.size),
-            u16(c.name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(c.offset));
-          chunks.push(new Uint8Array(head), c.name);
-          offset += head.length + c.name.length;
-        });
-        var end = [].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length),
-          u16(files.length), u32(offset - centralStart), u32(centralStart), u16(0));
-        chunks.push(new Uint8Array(end));
-        var total = 0;
-        chunks.forEach(function (c) { total += c.length; });
-        var out = new Uint8Array(total), pos = 0;
-        chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
-        return out;
-      }
-      function xlsxEsc(s) {
-        return String(s == null ? "" : s)
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-      function buildExcelReport(ym) {
-        var ymKey = ymKeyOf(ym);
-        var total = monthMesai(ym.y, ym.m);
-        var target = total * 0.25;
-        var monthDuties = dutiesInMonth(ym)
-          .slice().sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id; });
-        var worked = monthWorkedHours(ymKey);
-        var remaining = target - worked;
-        var earnings = monthEarnings(ym, monthDuties);
-        var hide = salaryState.hide;
-        var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
-        var cols = ["A", "B", "C", "D", "E", "F", "G", "H"];
-        function cStr(ref, text, style) {
-          return '<c r="' + ref + '" t="inlineStr"' + (style ? ' s="' + style + '"' : "") +
-            '><is><t xml:space="preserve">' + xlsxEsc(text) + "</t></is></c>";
-        }
-        function cNum(ref, val, style) {
-          return '<c r="' + ref + '"' + (style ? ' s="' + style + '"' : "") +
-            "><v>" + String(Math.round(val * 1000) / 1000) + "</v></c>";
-        }
-        var rows = [], r = 0;
-        function row(cells, ht) {
-          r++;
-          rows.push('<row r="' + r + '"' + (ht ? ' ht="' + ht + '" customHeight="1"' : "") + ">" + cells + "</row>");
-          return r;
-        }
-        row(cStr("A1", "Polis Mesai Hesapla — " + monthLabel + " Aylık Mesai Raporu", 1), 24);
-        row(cStr("A2", "Normal mesai: " + fmt(total) + " saat · %25 kota (ödenecek): " + fmt(target) + " saat", 9));
-        row("");
-        var heads = ["Tarih", "Gün", "Görev", "Saat Aralığı", "Saat", "Çarpan", "Sonuç (saat)", "Kazanç (₺)"];
-        row(heads.map(function (h, i) { return cStr(cols[i] + "4", h, 2); }).join(""), 20);
-        var rawTotal = 0, grandTotal = 0;
-        monthDuties.forEach(function (d) {
-          var kind = dutyKind(d.title);
-          var portion = dutyMonthPortion(d, ymKey);
-          var split = dutyQuotaSplit(d, earnings);
-          var hasAmt = earnings && typeof earnings.byId[d.id] === "number";
-          var isFixed = earnings && Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id);
-          var dateText = (function (ds) {
-            var p = ds.split("-");
-            return (+p[2]) + " " + MONTH_NAMES[+p[1] - 1] + " " + p[0];
-          })(d.date) +
-            (d.endDate && d.endDate !== d.date ? " → " + (function (ds) {
-              var p = ds.split("-");
-              return (+p[2]) + " " + MONTH_NAMES[+p[1] - 1] + " " + p[0];
-            })(d.endDate) : "");
-          var dayText = DAY_NAMES[new Date(d.date + "T12:00:00").getDay()] +
-            (holidayName(d.date) ? " (resmî tatil)" : "");
-          var titleText = d.title + (kind !== "normal" && kind !== "fixed" ? " (mesaiye dahil değil)" : "");
-          var rangeOnce = dutyRangeText(d);
-          var rangeText = rangeOnce
-            ? (d.end || isMatchDuty(d.title) ? rangeOnce
-              : d.start.replace(":", ".") + " - (bitiş bekleniyor)")
-            : "(bitiş bekleniyor)";
-          var cells = "";
-          var rn = r + 1;
-          cells += cStr("A" + rn, dateText, 8);
-          cells += cStr("B" + rn, dayText, 8);
-          cells += cStr("C" + rn, titleText, 8);
-          cells += cStr("D" + rn, rangeText, 8);
-          if (d.hours === null) cells += cStr("E" + rn, "Bitiş bekleniyor", 8);
-          else cells += cNum("E" + rn, portion.raw, 3);
-          cells += cStr("F" + rn, kind !== "normal" ? "—" : multiplierLabel(d, ymKey), 8);
-          if (kind === "normal") cells += cNum("G" + rn, portion.computed, 3);
-          else cells += cStr("G" + rn, "—", 8);
-          if (hide) cells += cStr("H" + rn, "*****", 8);
-          else if (isFixed) {
-            var fAmt = earnings.fixedById[d.id];
-            cells += fAmt === null ? cStr("H" + rn, "—", 8) : cNum("H" + rn, fAmt, 4);
-          } else if (split && split.partial && kind === "normal") {
-            cells += cStr("H" + rn, reportDutyEarningText(d, earnings), 8);
-          } else if (hasAmt && split && split.quotaFull) {
-            cells += cStr("H" + rn, "₺0,00 (Kota doldu)", 8);
-          } else if (hasAmt) cells += cNum("H" + rn, earnings.byId[d.id], 4);
-          else cells += cStr("H" + rn, "—", 8);
-          rawTotal += kind === "normal" ? portion.raw : 0;
-          grandTotal += portion.computed;
-          row(cells);
-        });
-        if (!monthDuties.length) row(cStr("A" + (r + 1), "Bu ayda görev yok.", 8));
-        var trn = r + 1;
-        var totCells = cStr("A" + trn, "TOPLAM", 5) + cStr("B" + trn, "", 5) +
-          cStr("C" + trn, "", 5) + cStr("D" + trn, "", 5) +
-          cNum("E" + trn, rawTotal, 6) + cStr("F" + trn, "", 5) +
-          cNum("G" + trn, grandTotal, 6) +
-          (hide ? cStr("H" + trn, "*****", 5)
-            : earnings && earnings.salary ? cNum("H" + trn, earnings.total, 7)
-            : cStr("H" + trn, "—", 5));
-        row(totCells, 20);
-        row("");
-        var summary = [];
-        if (remaining < -0.001) {
-          summary.push("Çalışılan (seçili görevler): " + fmt(worked) + " saat · Ödenecek " +
-            fmt(target) + " saat tamamlandı · " + fmt(Math.max(0, worked - target)) + " saat ödenmez");
-        } else {
-          summary.push("Çalışılan (seçili görevler): " + fmt(worked) + " saat · Kalan: " +
-            fmt(Math.max(0, remaining)) + " saat");
-        }
-        summary.push(monthlyStatsLine(ym, monthDuties));
-        reportEarningSummaryLines(earnings).forEach(function (line) { summary.push(line); });
-        summary.forEach(function (line) { row(cStr("A" + (r + 1), line, 9)); });
-        var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-          "<cols>" +
-          '<col min="1" max="1" width="30" customWidth="1"/>' +
-          '<col min="2" max="2" width="20" customWidth="1"/>' +
-          '<col min="3" max="3" width="28" customWidth="1"/>' +
-          '<col min="4" max="4" width="20" customWidth="1"/>' +
-          '<col min="5" max="5" width="10" customWidth="1"/>' +
-          '<col min="6" max="6" width="11" customWidth="1"/>' +
-          '<col min="7" max="7" width="13" customWidth="1"/>' +
-          '<col min="8" max="8" width="34" customWidth="1"/>' +
-          "</cols><sheetData>" + rows.join("") + "</sheetData>" +
-          '<mergeCells count="2"><mergeCell ref="A1:H1"/><mergeCell ref="A2:H2"/></mergeCells>' +
-          "</worksheet>";
-        var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
-          '<numFmts count="2">' +
-          '<numFmt numFmtId="164" formatCode="#,##0.00"/>' +
-          '<numFmt numFmtId="165" formatCode="&quot;₺&quot;#,##0.00"/>' +
-          "</numFmts>" +
-          '<fonts count="4">' +
-          '<font><sz val="11"/><name val="Calibri"/></font>' +
-          '<font><b/><sz val="11"/><name val="Calibri"/></font>' +
-          '<font><b/><sz val="15"/><color rgb="FF0A2A5E"/><name val="Calibri"/></font>' +
-          '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>' +
-          "</fonts>" +
-          '<fills count="4"><fill><patternFill patternType="none"/></fill>' +
-          '<fill><patternFill patternType="gray125"/></fill>' +
-          '<fill><patternFill patternType="solid"><fgColor rgb="FF0A2A5E"/></patternFill></fill>' +
-          '<fill><patternFill patternType="solid"><fgColor rgb="FFDCE9F8"/></patternFill></fill></fills>' +
-          '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
-          '<border><left style="thin"><color rgb="FFB9CDEA"/></left><right style="thin"><color rgb="FFB9CDEA"/></right>' +
-          '<top style="thin"><color rgb="FFB9CDEA"/></top><bottom style="thin"><color rgb="FFB9CDEA"/></bottom><diagonal/></border></borders>' +
-          '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-          '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
-          '<cellXfs count="10">' +
-          '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-          '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-          '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
-          '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' +
-          '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>' +
-          '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>' +
-          '<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>' +
-          '<xf numFmtId="165" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>' +
-          '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"/>' +
-          '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
-          "</cellXfs></styleSheet>";
-        var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
-          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-          '<sheets><sheet name="Mesai Raporu" sheetId="1" r:id="rId1"/></sheets></workbook>';
-        var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-          '<Default Extension="xml" ContentType="application/xml"/>' +
-          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
-          '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
-          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
-        var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
-        var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
-          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-          '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
-        var bytes = xlsxZipStored([
-          { name: "[Content_Types].xml", text: contentTypes },
-          { name: "_rels/.rels", text: rels },
-          { name: "xl/workbook.xml", text: workbook },
-          { name: "xl/_rels/workbook.xml.rels", text: wbRels },
-          { name: "xl/styles.xml", text: styles },
-          { name: "xl/worksheets/sheet1.xml", text: sheet }
-        ]);
-        return new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-      }
-      document.getElementById("excelBtn").addEventListener("click", function () {
-        var msg = document.getElementById("pdfMsg");
-        var btn = document.getElementById("excelBtn");
-        if (btn.disabled) return;
-        var ym = monthOf();
-        msg.className = "msg"; msg.textContent = "Excel raporu hazırlanıyor…";
-        btn.disabled = true;
-        /* Hazırlanıyor yazısı ekrana çizildikten sonra üretime
-           başlanır; üretim aynı dokunuş içinde çalışırsa yazı
-           hiç görünmeden iş biter ve ekran donmuş gibi kalır */
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            setTimeout(function () {
-              try {
-                var blob = buildExcelReport(ym);
-                var url = URL.createObjectURL(blob);
-                var a = document.createElement("a");
-                a.href = url;
-                a.download = "polis-mesai-" + ym.y + "-" + pad(ym.m) + ".xlsx";
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-                btn.disabled = false;
-                msg.className = "msg ok";
-                msg.textContent = "Excel raporu indirildi. Dosyayı Excel veya Google E-Tablolar ile açabilirsin.";
-              } catch (e) {
-                btn.disabled = false;
-                msg.className = "msg err";
-                msg.textContent = "Excel raporu oluşturulamadı. Sayfayı yenileyip tekrar dener misin?";
-              }
-            }, 0);
-          });
         });
       });
 
