@@ -69,9 +69,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add maclar.json
+          git add maclar.json armalar
           if git diff --cached --quiet; then
-            echo "maclar.json değişmedi."
+            echo "maclar.json ve armalar değişmedi."
             exit 0
           fi
           git commit -m "Maç verileri güncellendi (KTFF)"
