@@ -6192,15 +6192,17 @@
       }
       .mp-pop-overlay { align-items: center; z-index: 1500; }
       .mp-sheet-overlay[hidden], .mp-pop-overlay[hidden] { display: none; }
-      /* Takip paneli (v71, Caner 2026-12-20): başlık ve
-         alt düğmeler sabit, yalnızca maç listesi kayar.
+      /* Takip paneli (v71-v72, Caner 2026-12-20): başlık
+         ve alt düğmeler sabit, yalnızca maç listesi kayar.
          Sağ üstte kırmızı kayan kapat (X) düğmesi panel
          kaydırılsa da aynı yerde kalır; sağ ortada Başa
          Dön düğmesi liste kaydırılınca belirir; en altta
-         Tümünü Temizle ve Kapat düğmeleri durur. Başa Dön
-         için listenin sağında sabit bir şerit ayrılır,
-         düğme kartların üstüne binmez; çok maçta da az
-         maçta da düzen aynıdır. */
+         Tümünü Temizle ve Kapat düğmeleri durur. v72:
+         X ve Başa Dön yüzen düğmelerdir, yerleşimde yer
+         kaplamaz ve sayfayı daraltmaz; kartlar tam
+         genişliktedir, kart içeriği düğmelerin altında
+         kalmasın diye kartın sağında küçük iç boşluk
+         bırakılır. Çok maçta da az maçta da düzen aynı. */
       .mp-sheet {
         position: relative;
         width: min(560px, 100%); max-height: 82vh; background: var(--card);
@@ -6228,10 +6230,14 @@
       #mpFollowList {
         flex: 1 1 auto; min-height: 0; overflow-y: auto;
         overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-        padding-right: 50px; padding-bottom: 2px;
+        padding-bottom: 2px;
+      }
+      .mp-swipe-hint {
+        flex: 0 0 auto; margin: 0 0 8px; font-size: .78rem; font-weight: 700;
+        color: var(--ink-soft); line-height: 1.4;
       }
       .mp-sheet-top {
-        position: absolute; right: 3px; top: 50%; z-index: 5;
+        position: absolute; right: 2px; top: 50%; z-index: 5;
         transform: translateY(-50%);
         display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
         width: 44px; min-width: 44px; min-height: 64px; padding: 6px 2px;
@@ -6319,12 +6325,44 @@
       .mp-confirm-yes:focus-visible, .mp-confirm-no:focus-visible {
         outline: 3px solid var(--primary); outline-offset: 2px;
       }
+      /* Kaydırma kabı (v72): kart sağa kaydırılınca
+         paylaş (yeşil), sola kaydırılınca takibi bırak
+         (kırmızı) arka planı görünür. Kap tam
+         genişliktedir; kart kabın içinde kayar. */
+      .mp-swipe-wrap {
+        position: relative; border-radius: 12px; margin-bottom: 8px;
+        overflow: hidden;
+      }
+      .mp-swipe-bg {
+        position: absolute; inset: 0; display: flex; align-items: center;
+        gap: 7px; padding: 0 16px; font-weight: 900; font-size: .9rem;
+        color: #ffffff; opacity: 0; pointer-events: none;
+      }
+      .mp-swipe-bg svg { flex: 0 0 auto; }
+      .mp-swipe-share { background: #128c7e; justify-content: flex-start; }
+      .mp-swipe-del { background: #b3261e; justify-content: flex-end; }
       .mp-follow-item {
+        position: relative; z-index: 1;
         border: 1px solid var(--line);
         border-left: 5px solid var(--mp-lg, var(--line));
-        border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+        border-radius: 12px; padding: 10px 56px 10px 12px;
         background: var(--card);
         cursor: pointer;
+        touch-action: pan-y;
+        will-change: transform;
+      }
+      .mp-follow-item.swiping { cursor: grabbing; }
+      .mp-follow-item.swipe-snap { transition: transform .2s ease; }
+      .mp-follow-item.swipe-out {
+        transition: transform .24s ease, opacity .24s ease;
+        transform: translateX(-105%); opacity: .35;
+      }
+      .mp-swipe-wrap.swipe-collapse {
+        transition: height .25s ease, margin-bottom .25s ease, opacity .25s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mp-follow-item.swipe-snap, .mp-follow-item.swipe-out,
+        .mp-swipe-wrap.swipe-collapse { transition: none; }
       }
       /* Takip kartı düzeni (Caner'in ekran görüntüsü,
          2026-12-20): 1) lig rozeti, 2) solda tarih/saat,
@@ -6339,37 +6377,45 @@
         max-width: 100%; overflow: hidden; text-overflow: ellipsis;
       }
       .mp-fi-headrow {
-        margin-top: 6px; min-height: 48px;
-        display: grid; grid-template-columns: minmax(0, 1fr) 48px 124px;
-        align-items: center; column-gap: 10px;
+        margin-top: 6px; min-height: 44px;
+        display: grid; grid-template-columns: minmax(0, 1fr) 44px 96px;
+        align-items: center; column-gap: 8px;
       }
       .mp-fi-headrow .mp-lig-meta {
         font-size: .85rem; font-weight: 700; overflow-wrap: anywhere;
       }
+      /* Hoparlör simgesi ve CANLI rozeti kompakt (v72,
+         Caner): simge küçüldü, dokunma alanı 44px kaldı;
+         rozet daha küçük yazı ve dolguyla. */
       .mp-fi-headrow .ai-voice-btn {
-        width: 48px; height: 48px; min-height: 48px; justify-self: end;
+        width: 44px; height: 44px; min-height: 44px; justify-self: end;
+        border-width: 1.5px;
       }
+      .mp-fi-headrow .ai-voice-btn svg { width: 18px; height: 18px; }
       .mp-fi-headrow .mp-live, .mp-fi-headrow .mp-fi-state {
-        justify-self: stretch; justify-content: center; min-height: 32px;
+        justify-self: stretch; justify-content: center; min-height: 24px;
       }
+      .mp-fi-headrow .mp-live {
+        font-size: .66rem; padding: 2px 7px; gap: 4px; letter-spacing: .04em;
+      }
+      .mp-fi-headrow .mp-live::before { width: 5px; height: 5px; }
       .mp-fi-state {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 3px 10px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 2px 8px; border-radius: 999px;
         border: 1.5px solid var(--line); background: var(--card);
-        font-size: .78rem; font-weight: 800; color: var(--ink-soft);
+        font-size: .72rem; font-weight: 800; color: var(--ink-soft);
         white-space: nowrap;
       }
-      /* Dar ekranda (360px) Başa Dön şeridiyle birlikte
-         tarih sütunu ezilmesin: hoparlör ve rozet sütunları
-         daralır, tarih en çok üç satıra sarar; hoparlör
-         dokunma alanı 44px kalır (v71). */
+      /* Dar ekranda (360px) tarih sütunu ezilmesin:
+         rozet sütunu daralır, tarih en çok üç satıra
+         sarar; hoparlör dokunma alanı 44px kalır. */
       @media (max-width: 380px) {
         .mp-fi-headrow {
-          grid-template-columns: minmax(0, 1fr) 44px 104px;
-          column-gap: 8px;
+          grid-template-columns: minmax(0, 1fr) 44px 86px;
+          column-gap: 7px;
         }
-        .mp-fi-headrow .ai-voice-btn { width: 44px; height: 44px; min-height: 44px; }
-        .mp-fi-headrow .mp-live, .mp-fi-headrow .mp-fi-state { font-size: .72rem; padding: 3px 6px; }
+        .mp-fi-headrow .mp-live { font-size: .62rem; padding: 2px 6px; }
+        .mp-fi-headrow .mp-fi-state { font-size: .68rem; padding: 2px 6px; }
         .mp-fi-headrow .mp-lig-meta { font-size: .8rem; }
       }
       .mp-fi-minrow {
@@ -7312,6 +7358,7 @@
         <div class="mp-sheet">
           <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3></div>
           <button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button>
+          <p class="mp-swipe-hint">Kartı sağa kaydır: paylaş · sola kaydır: takibi bırak</p>
           <div id="mpFollowList"></div>
           <button type="button" class="mp-sheet-top" id="mpFollowTopBtn" hidden aria-label="Başa Dön">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -38680,7 +38727,10 @@
             } else {
               statusBadge = "<span class='mp-fi-state'>" + (m.saat ? "Saat " + esc(m.saat.replace(":", ".")) : "Oynanacak") + "</span>";
             }
-            return "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
+            return "<div class='mp-swipe-wrap' data-mp-swipe='" + m.id + "'>" +
+              "<div class='mp-swipe-bg mp-swipe-share' aria-hidden='true'>" + MP_WA_SVG + "Paylaş</div>" +
+              "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak" + MP_STAR_SVG + "</div>" +
+              "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
               "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span></div>" +
               "<div class='mp-fi-headrow'><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
@@ -38701,7 +38751,7 @@
               "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>" + MP_STAR_SVG + "Takibi Bırak</button>" +
               "<div class='mp-fi-go'>Maçın olduğu yere git" +
               "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div></div>" +
-              "</div>";
+              "</div></div>";
           }).join("");
         }
         document.getElementById("mpFollowSheet").hidden = false;
@@ -38753,6 +38803,104 @@
         mpUpdateFab();
         mpOpenFollowSheet();
       }
+      /* Kaydırma hareketleri (v72, Caner 2026-12-20):
+         takip kartı sağa kaydırılırsa Maçı Paylaş
+         açılır, sola kaydırılırsa takibi bırakılır
+         (Takibi Bırak düğmesiyle aynı davranış, onaysız;
+         yanlışlıkla silmeye karşı eşik kart genişliğinin
+         %35'idir). Eşik aşılmadan bırakılırsa kart
+         yerine döner. Yatay hareket dikeyden belirginse
+         yatay sayılır; dikey liste kaydırma bozulmaz
+         (touch-action: pan-y). Yalnızca takip kartlarında
+         çalışır, maç kartlarında yoktur. */
+      var mpSwipeSuppressUntil = 0;
+      function mpWireSwipe(listEl) {
+        if (!listEl || listEl.__mpSwipeWired) return;
+        listEl.__mpSwipeWired = 1;
+        var st = null;
+        function snapBack() {
+          if (!st) return;
+          var item = st.item, shareBg = st.shareBg, delBg = st.delBg;
+          item.classList.remove("swiping");
+          item.classList.add("swipe-snap");
+          item.style.transform = "";
+          if (shareBg) shareBg.style.opacity = "0";
+          if (delBg) delBg.style.opacity = "0";
+          window.setTimeout(function () { item.classList.remove("swipe-snap"); }, 230);
+        }
+        listEl.addEventListener("pointerdown", function (ev) {
+          if (ev.pointerType === "mouse" && ev.button !== 0) return;
+          var item = ev.target.closest ? ev.target.closest(".mp-follow-item") : null;
+          if (!item) return;
+          if (ev.target.closest("[data-mp-unfollow]") || ev.target.closest("[data-ai-voice]")) return;
+          var wrap = item.closest(".mp-swipe-wrap");
+          if (!wrap) return;
+          st = {
+            id: wrap.getAttribute("data-mp-swipe"), item: item, wrap: wrap,
+            shareBg: wrap.querySelector(".mp-swipe-share"),
+            delBg: wrap.querySelector(".mp-swipe-del"),
+            startX: ev.clientX, startY: ev.clientY, dx: 0, mode: null,
+            pointerId: ev.pointerId,
+            threshold: Math.max(70, wrap.offsetWidth * 0.35)
+          };
+          try { item.setPointerCapture(ev.pointerId); } catch (e) {}
+        });
+        listEl.addEventListener("pointermove", function (ev) {
+          if (!st || ev.pointerId !== st.pointerId) return;
+          var dx = ev.clientX - st.startX, dy = ev.clientY - st.startY;
+          if (!st.mode) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            st.mode = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
+            if (st.mode === "v") { st = null; return; }
+            st.item.classList.remove("swipe-snap");
+            st.item.classList.add("swiping");
+          }
+          st.dx = dx;
+          var limit = st.wrap.offsetWidth * 0.55;
+          var cdx = Math.max(-limit, Math.min(limit, dx));
+          st.item.style.transform = "translateX(" + cdx + "px)";
+          if (st.shareBg) st.shareBg.style.opacity = cdx > 0 ? String(Math.min(1, cdx / st.threshold)) : "0";
+          if (st.delBg) st.delBg.style.opacity = cdx < 0 ? String(Math.min(1, -cdx / st.threshold)) : "0";
+        });
+        function finish(cancelled) {
+          if (!st) return;
+          var cur = st; st = null;
+          if (cur.mode !== "h") return;
+          if (Math.abs(cur.dx) > 10) mpSwipeSuppressUntil = Date.now() + 350;
+          if (!cancelled && cur.dx >= cur.threshold) {
+            st = cur; snapBack(); st = null;
+            mpOpenShare(cur.id);
+            return;
+          }
+          if (!cancelled && cur.dx <= -cur.threshold) {
+            var item = cur.item, wrap = cur.wrap;
+            item.classList.remove("swiping");
+            item.classList.add("swipe-out");
+            item.style.transform = "";
+            if (cur.delBg) cur.delBg.style.opacity = "1";
+            window.setTimeout(function () {
+              wrap.style.height = wrap.offsetHeight + "px";
+              wrap.classList.add("swipe-collapse");
+              window.requestAnimationFrame(function () {
+                wrap.style.height = "0px";
+                wrap.style.marginBottom = "0px";
+                wrap.style.opacity = "0";
+              });
+            }, 190);
+            window.setTimeout(function () { mpUnfollow(cur.id); }, 450);
+            return;
+          }
+          st = cur; snapBack(); st = null;
+        }
+        listEl.addEventListener("pointerup", function (ev) {
+          if (st && ev.pointerId !== st.pointerId) return;
+          finish(false);
+        });
+        listEl.addEventListener("pointercancel", function (ev) {
+          if (st && ev.pointerId !== st.pointerId) return;
+          finish(true);
+        });
+      }
       function mpWireFollow() {
         if (window.__mpFollowWired) { mpUpdateFab(); return; }
         window.__mpFollowWired = 1;
@@ -38798,6 +38946,7 @@
         });
         var followList = document.getElementById("mpFollowList");
         if (followList) followList.addEventListener("scroll", mpUpdateFollowTopBtn, { passive: true });
+        mpWireSwipe(followList);
         var topBtn = document.getElementById("mpFollowTopBtn");
         if (topBtn) topBtn.addEventListener("click", function () {
           var box = document.getElementById("mpFollowList");
@@ -38816,6 +38965,8 @@
         };
         if (sheet) sheet.addEventListener("click", function (ev) {
           if (ev.target === sheet) { mpCloseFollowSheet(); return; }
+          /* Kaydırma sonrası gelen tıklama maça götürmez */
+          if (Date.now() < mpSwipeSuppressUntil) return;
           /* Takibi Bırak maça götürmez; yalnızca takibi
              kaldırır (Caner, 2026-12-19). */
           var unfollowBtn = ev.target.closest("[data-mp-unfollow]");
