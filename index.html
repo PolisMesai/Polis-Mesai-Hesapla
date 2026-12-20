@@ -6525,8 +6525,8 @@
     <div class="gate" id="disclaimerGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
       <div class="gate-card">
         <h2 id="gateTitle">Bilgilendirme ve Sorumluluk Reddi</h2>
-        <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
-        <p><strong>Kişisel Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel takip aracıdır.</p>
+        <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici ile PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
+        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>
         <p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
@@ -6975,7 +6975,7 @@
             <li><strong>Yapay zekâ analizi</strong> aylarını ve görevlerini karşılaştırır; hangi görevin daha kazançlı olduğunu, kotayı nasıl tamamlayacağını ve fazla çalışma durumunu telefonda, sunucusuz anlatır.</li>
             <li>Notlarını tarih ve saatiyle ekle; görevlerin ve notların bu cihazda saklanır, sen silmedikçe silinmez.</li>
           </ul>
-          <p>Bu uygulama resmî bir kurum uygulaması değildir; hesaplamalar yalnızca kişisel takip amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
+          <p>Bu uygulama resmî bir kurum uygulaması değildir; hesaplamalar yalnızca kişisel mesai takip amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
         </div>
         <button class="about-toggle" id="aboutToggle" type="button" aria-expanded="false" aria-controls="aboutMore">
           <span id="aboutToggleText">Devamını oku</span><span class="chev" aria-hidden="true">▾</span>
@@ -7028,7 +7028,7 @@
           <div class="progress-sub" id="progressSub"></div>
           <p class="excess-praise" id="excessPraise" role="status" aria-live="polite" hidden>“Sınır tanımayan görev bilincinizin karşılığı maddi olarak ödenemez, manevi değeri ise paha biçilemez.”</p>
         </div>
-        <p class="disclaimer-small">Bu uygulama resmî bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmî çizelgeler esas alınmalıdır.</p>
+        <p class="disclaimer-small">Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
       </section>
 
       <div class="backup-reminder app-only" id="backupReminder" hidden>
@@ -7421,11 +7421,11 @@
         <div class="collapse-body" id="infoBody" hidden>
           <section class="info-sec">
             <h3>Resmî Bağlantı Yoktur</h3>
-            <p>Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
+            <p>Bu uygulama bağımsız bir geliştirici ile PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
           </section>
           <section class="info-sec">
-            <h3>Kişisel Takip Amaçlıdır</h3>
-            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel takip aracıdır.</p>
+            <h3>Kişisel Mesai Takip Amaçlıdır</h3>
+            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>
           </section>
           <section class="info-sec">
             <h3>Resmî Geçerlilik</h3>
@@ -7445,7 +7445,7 @@
             </div>
             <label class="greeting-never" style="margin-top:8px"><input type="checkbox" id="settingsGreetOn"> Karşılama mesaj kutusunu göster</label>
           </section>
-          <div class="approval-stamp" id="approvalStamp" hidden>Okudum ve onaylıyorum — <span class="approval-when" id="approvalWhen"></span></div>
+          <div class="approval-stamp" id="approvalStamp" hidden>Okudum ve onaylıyorum — <span id="approvalNameWrap" hidden><span id="approvalName"></span></span><span class="approval-when" id="approvalWhen"></span></div>
           <div class="approval-pending" id="approvalPending" hidden>Bu bilgilendirme henüz onaylanmadı. Uygulama ilk açıldığında onay vermen gerekir; onay bir kez verilir ve bu cihazda saklanır.</div>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="infoBody" aria-controls="infoBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
@@ -7461,7 +7461,7 @@
         <div>Sürüm 16.12.2026</div>
       </footer>
 
-      <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmî çizelgeler esas alınmalıdır.</p>
+      <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
 
     </div>
 
@@ -12883,6 +12883,9 @@
           var el = document.getElementById(id);
           if (el) el.value = name;
         });
+        if (typeof renderApprovalStamp === "function") {
+          renderApprovalStamp();
+        }
       }
       function userNameConfirmClose() {
         var ov = document.getElementById("nameConfirmOverlay");
@@ -34247,10 +34250,10 @@
         }
         html += "<div class='report-disclaimer'>" +
           "<p class='rd-title'>Bilgilendirme ve Sorumluluk</p>" +
-          "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
-          "<p><strong>Kişisel Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel takip aracıdır.</p>" +
+          "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici ile PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
+          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır.</p>" +
           "<p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>" +
-          "<p>Bu uygulama resmî bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmî çizelgeler esas alınmalıdır.</p>" +
+          "<p>Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>" +
           "</div>";
         return html;
       }
@@ -34470,10 +34473,10 @@
       }
 
       var REPORT_DISCLAIMER = [
-        ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
-        ["Kişisel Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel takip aracıdır."],
+        ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici ile PM Caner DEMİR tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
+        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm bilgiler kullanıcının kendi telefonunda saklanır."],
         ["Resmî Geçerlilik: ", "Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir."],
-        ["", "Bu uygulama resmî bir kurum uygulaması değildir. Hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır; resmî çizelgeler esas alınmalıdır."]
+        ["", "Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır."]
       ];
 
       function disclaimerHeight(ctx, w) {
@@ -35108,12 +35111,25 @@
         return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
       function renderApprovalStamp() {
+        if (typeof APPROVAL_KEY !== "string") return;
         var stamp = document.getElementById("approvalStamp");
         var pending = document.getElementById("approvalPending");
         var whenEl = document.getElementById("approvalWhen");
         if (!stamp || !pending || !whenEl) return;
         var rec = loadApproval();
         if (rec) {
+          /* Ad soyad uygulamanın herhangi bir yerinde
+             eklendiyse onay yazısında da görünür; ad
+             sonradan değişirse yazı güncellenir, onay
+             tarihi/saati değişmez */
+          var nameWrap = document.getElementById("approvalNameWrap");
+          var nameEl = document.getElementById("approvalName");
+          var savedName = (typeof userNameSaved === "function")
+            ? userNameSaved() : "";
+          if (nameWrap && nameEl) {
+            nameEl.textContent = savedName ? savedName + " — " : "";
+            nameWrap.hidden = !savedName;
+          }
           whenEl.textContent = formatApprovalWhen(rec.at);
           stamp.hidden = false;
           pending.hidden = true;
@@ -39423,6 +39439,9 @@ function mpAddAsDuty(id) {
           } else {
             storageSet(NAME_KEY, name);
             storageSet(NAME_SUGGEST_KEY, "1");
+            if (typeof renderApprovalStamp === "function") {
+              renderApprovalStamp();
+            }
             if (onDone) onDone(name);
           }
         }
