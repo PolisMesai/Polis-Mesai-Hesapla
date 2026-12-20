@@ -1901,6 +1901,15 @@
       .count-fill { height: 100%; min-width: 6px; border-radius: 999px; }
       .count-empty { text-align: center; color: var(--ink-soft); font-size: .88rem; margin: 6px 0; }
 
+      /* Aylık istatistik: ay özeti satırları */
+      .mstats-rows { max-width: 520px; margin: 4px auto 2px; display: grid; gap: 6px; }
+      .mstats-row {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+        padding: 6px 8px; border-radius: 8px; background: var(--card);
+      }
+      .mstats-k { font-weight: 600; min-width: 0; overflow-wrap: break-word; }
+      .mstats-v { flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+
       /* Saat grafiği: akrep-yelkovansız analog kadran. Dış halka
          24-12, iç halka 12-24 saatleri; her saate bir kutu.
          Renkler açık tonda, en fazla 4 renk: beyaz (çalışılmayan),
@@ -7172,6 +7181,54 @@
 
       
 
+      <section class="card collapsible app-only" aria-label="Aylık Görev Saatleri Grafikleri" id="donutCard">
+        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="donutBody">
+          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" opacity=".45"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor" opacity=".7"/><rect x="17" y="3" width="4" height="17" rx="1" fill="currentColor"/></svg></span>AYLIK GÖREV SAATLERİ GRAFİKLERİ</span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
+        </button>
+        <div class="collapse-body" id="donutBody" hidden>
+          <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği ve hangi saatlerde çalışıldığı gösterilir.</p>
+          <div class="donut-grid">
+            <div class="donut-panel">
+              <h3>Ay Özeti</h3>
+              <p class="donut-sub">Seçili ve bitişi geçmiş görevlerin toplamı</p>
+              <div class="mstats-rows" id="monthlyStatsSummary"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Görevlere Göre Saatler</h3>
+              <p class="donut-sub">Sonuç saatleri (çarpan sonrası), çoktan aza</p>
+              <div id="monthlyStatsBars"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Hangi Göreve Kaç Kez Gidildi</h3>
+              <p class="donut-sub">Seçili ayda seçili görevlerin sayısı</p>
+              <div id="dutyCounts"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Hangi Saatlerde Çalışıldı</h3>
+              <div id="clockChart"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Hafta İçi · Hafta Sonu · Resmî Tatil</h3>
+              <p class="donut-sub">Görev saatlerinin gün türüne göre dağılımı</p>
+              <div id="donutDayType"></div>
+            </div>
+            <div class="donut-panel">
+              <h3>Gündüz · Gece</h3>
+              <p class="donut-sub">Güneşin doğuş ve batış saatlerine göre dağılım</p>
+              <div id="donutDayNight"></div>
+            </div>
+            <div class="donut-panel weekly-panel">
+              <h3>Haftalık Çalışma Saatleri</h3>
+              <p class="donut-sub">Haftalar Pazartesi-Pazar; gece yarısını aşan kısım ertesi güne yazılır (bilgi amaçlıdır)</p>
+              <div id="weeklyWorkedChart"></div>
+            </div>
+          </div>
+          <p class="hint donut-note" id="donutNote"></p>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="donutBody" aria-controls="donutBody">Kapat <span aria-hidden="true">▴</span></button>
+        </div>
+      </section>
+
       <section class="card collapsible app-only" aria-label="Yıllık Çalışma Saatleri Grafiği" id="monthlyCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="monthlyBody">
           <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="12" width="4" height="8" rx="1" fill="currentColor" opacity=".45"/><rect x="10" y="7" width="4" height="13" rx="1" fill="currentColor" opacity=".7"/><rect x="17" y="3" width="4" height="17" rx="1" fill="currentColor"/></svg></span>YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ</span>
@@ -7496,7 +7553,7 @@
         <div class="shift-hours-row">
           <input type="text" id="shiftStartInput" readonly autocomplete="off" aria-label="Vardiya başlangıç saati, dokununca saat seçici açılır">
         </div>
-        <p class="hint">24 saatlik vardiyada saat başlangıç saatinden başlar; gece yarısını aşan kısım ertesi güne yazılır. Örn. 08.00 + 24 saat: ilk güne 16, ertesi güne 8.</p>
+        <p class="hint">24 saatlik vardiyada saat başlangıç saatinden başlar; gece yarısını aşan kısım ertesi güne yazılır. Örn. Pazar 08.00 + 24 saat: Pazar 16, Pazartesi 8; haftalık grafikte 8 saat ertesi haftaya geçer.</p>
         <p class="hint">Vardiya düzeninde işaretli günler bu saati alır; haftalık toplam kendiliğinden hesaplanır. Mesai düzeninde saatler kendiliğinden gelir (Perşembe 9, diğer günler 7,5). Herhangi bir günün saatini değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun; yazdığın saat o gün için korunur. Saatler yalnızca bilgi amaçlıdır; mesai hesabını ve %25 kotayı değiştirmez.</p>
         <label>Çalışılan gün rengi</label>
         <div class="calset-colors" id="workedColors" role="group" aria-label="Çalışılan gün rengi">
@@ -7593,7 +7650,7 @@
         <input type="text" id="workedDayHoursInput" inputmode="decimal" autocomplete="off" aria-label="Bu günün çalışma saati">
         <label for="workedDayStartInput">Başlangıç saati (isteğe bağlı)</label>
         <input type="text" id="workedDayStartInput" readonly autocomplete="off" placeholder="Başlangıç yok" aria-label="Başlangıç saati, dokununca saat seçici açılır">
-        <p class="hint">Başlangıç saati girersen saat o saatten başlar; gece yarısını aşan kısım ertesi güne yazılır. Örn. 08.00 + 24 saat: bu güne 16, ertesi güne 8. Başlangıç yoksa saat bu güne sayılır.</p>
+        <p class="hint">Başlangıç saati girersen saat o saatten başlar; gece yarısını aşan kısım ertesi güne yazılır. Örn. Pazar 08.00 + 24 saat: Pazar 16, Pazartesi 8. 24 saat yazarsan başlangıç boşsa vardiya başlangıç saati kullanılır; diğer saatlerde başlangıç yoksa saat bu güne sayılır.</p>
         <p class="hint" id="workedDaySplitInfo" aria-live="polite"></p>
         <div class="calinfo-actions">
           <button class="btn" id="workedDaySaveBtn" type="button">Kaydet</button>
@@ -20682,6 +20739,91 @@
         }
       }
 
+      /* ---------- Aylık istatistik ----------
+         Seçili ayın mavi tikli ve bitişi geçmiş normal görevleri:
+         görev türüne göre sonuç saatleri (çarpan sonrası; Maç
+         sabit 3/4,5), toplam, ödenecek, kalan ve görev sayısı.
+         Saatler görünüşte iki basamakla, hesap tam değerle. */
+      function monthlyStatsData(ym, monthDuties) {
+        var ymKey = ymKeyOf(ym);
+        var now = Date.now();
+        var eligible = (monthDuties || []).filter(function (d) {
+          return dutyKind(d.title) === "normal" && d.selected &&
+            isDutyCompleted(d, now) &&
+            dutyMonthPortion(d, ymKey).computed > 0.000001;
+        });
+        var map = {}, order = [], total = 0;
+        eligible.forEach(function (d) {
+          var portion = dutyMonthPortion(d, ymKey).computed;
+          total += portion;
+          var key = norm(d.title).trim();
+          if (!map[key]) { map[key] = { title: d.title, hours: 0, count: 0, last: "" }; order.push(key); }
+          map[key].hours += portion;
+          map[key].count++;
+          if (d.date >= map[key].last) { map[key].last = d.date; map[key].title = d.title; }
+        });
+        var byType = order.map(function (k) { return map[k]; }).sort(function (a, b) {
+          return b.hours - a.hours || a.title.localeCompare(b.title, "tr-TR");
+        });
+        var quota = monthMesai(ym.y, ym.m) * 0.25;
+        var paid = Math.min(total, quota);
+        var unpaid = Math.max(0, total - paid);
+        var remaining = Math.max(0, quota - total);
+        return { eligible: eligible, byType: byType, total: total, quota: quota,
+          paid: paid, unpaid: unpaid, remaining: remaining, count: eligible.length };
+      }
+      function monthlyStatsLine(ym, monthDuties) {
+        var s = monthlyStatsData(ym, monthDuties);
+        var line = "Aylık istatistik: toplam görev saati " + fmt(s.total) +
+          " saat · ödenecek " + fmt(s.paid) + " saat · kalan " +
+          fmt(s.remaining) + " saat · görev sayısı " + s.count;
+        if (s.unpaid > 0.001) line += " · " + fmt(s.unpaid) + " saat ödenmez";
+        return line;
+      }
+      function renderMonthlyStats(ym, monthDuties) {
+        var sumBox = document.getElementById("monthlyStatsSummary");
+        var barBox = document.getElementById("monthlyStatsBars");
+        if (!sumBox && !barBox) return;
+        var s = monthlyStatsData(ym, monthDuties);
+        if (sumBox) {
+          var rows = [
+            ["Toplam görev saati", fmt(s.total) + " saat"],
+            ["Ödenecek saat", fmt(s.paid) + " saat"],
+            ["Kalan saat", fmt(s.remaining) + " saat"],
+            ["Görev sayısı", String(s.count)]
+          ];
+          var html = rows.map(function (r) {
+            return "<div class='mstats-row'><span class='mstats-k'>" + r[0] +
+              "</span><span class='mstats-v'>" + r[1] + "</span></div>";
+          }).join("");
+          if (s.unpaid > 0.001) {
+            html += "<div class='mstats-row'><span class='mstats-k'>Kota fazlası</span>" +
+              "<span class='mstats-v'><span class='unpaid-hours'>" + fmt(s.unpaid) +
+              "</span> saat ödenmez</span></div>";
+          }
+          sumBox.innerHTML = html;
+        }
+        if (barBox) {
+          if (!s.byType.length) {
+            barBox.innerHTML = "<p class='count-empty'>Bu ayda seçili görev yok.</p>";
+          } else {
+            var palette = ["#0288d1", "#fb8c00", "#8e24aa", "#00897b", "#c2185b", "#5e35b1", "#7cb342", "#3949ab"];
+            var maxH = s.byType[0].hours;
+            barBox.innerHTML = "<div class='count-list'>" + s.byType.map(function (b, i) {
+              var pctW = Math.round(b.hours / maxH * 1000) / 10;
+              var pct = s.total > 0 ? b.hours / s.total * 100 : 0;
+              return "<div class='count-row'>" +
+                "<div class='count-head'><span class='count-name'>" + esc(b.title) + "</span>" +
+                "<span class='count-val'>" + fmt(b.hours) + " saat · %" + fmtPct(pct) + "</span></div>" +
+                "<div class='count-track' role='img' aria-label='" +
+                esc(b.title + " " + fmt(b.hours) + " saat, oran %" + fmtPct(pct)) + "'>" +
+                "<div class='count-fill' style='width:" + pctW + "%;background:" + palette[i % palette.length] + "'></div>" +
+                "</div></div>";
+            }).join("") + "</div>";
+          }
+        }
+      }
+
       function renderDonuts(ym, monthDuties) {
         var hint = document.getElementById("donutHint");
         var typeBox = document.getElementById("donutDayType");
@@ -20689,8 +20831,10 @@
         var note = document.getElementById("donutNote");
         if (!typeBox || !nightBox) return;
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
-        if (hint) hint.textContent = monthLabel + " ayında seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği, hangi saatlerde çalışıldığı ve haftalık çalışma saatleri gösterilir.";
-        var selected = monthDuties.filter(function (d) { return d.selected; });
+        if (hint) hint.textContent = monthLabel + " ayında seçili ve bitişi geçmiş görevlerin hesaplanan saatleri, ay özeti, görev saatleri, hangi göreve kaç kez gidildiği, hangi saatlerde çalışıldığı ve haftalık çalışma saatleri gösterilir.";
+        var selected = monthDuties.filter(function (d) {
+          return d.selected && isDutyCompleted(d);
+        });
         var weekday = 0, weekend = 0, holiday = 0;
         var dayH = 0, nightH = 0, excludedH = 0;
         selected.forEach(function (d) {
@@ -20754,6 +20898,7 @@
             }).join("") + "</div>";
           }
         }
+        renderMonthlyStats(ym, monthDuties);
         /* Saat grafiği: hangi görevlerin altında, aynı seçili
            görevlerle; görev değişince kutular ve oranlar yenilenir */
         renderClockChart(ym, selected);
@@ -21055,9 +21200,10 @@
          08.00 + 24 saat: Pazar 16, Pazartesi 8; haftalık
          toplamda 16 eski haftaya, 8 yeni haftaya sayılır).
          Vardiya düzeninde başlangıç vardiya ayarından gelir
-         (varsayılan 08.00); elle saat yazılmış günde başlangıç
-         yalnızca o güne girilmişse uygulanır, girilmemişse
-         saat yazıldığı güne sayılır (eski davranış). Bölünen
+         (varsayılan 08.00); elle 24 saat yazılmış günde
+         başlangıç boşsa yine vardiya başlangıcı uygulanır.
+         Diğer elle saatlerde başlangıç girilmemişse saat
+         yazıldığı güne sayılır. Bölünen
          saat ertesi güne aittir: ay sınırında kendi ayının
          grafiğinde görünür. Mesai hesabı değişmez. */
       function shiftStartOf() {
@@ -21067,8 +21213,17 @@
       function workedDayStart(s) {
         if (!isWorkedDay(s)) return "";
         var own = (calMarks.workedStarts || {})[s];
+        var ownHours = (calMarks.workedHours || {})[s];
+        /* 24 saatlik günün başlangıcı boş bırakılmışsa vardiya
+           başlangıcı kullanılır. Böylece Pazar elle 24 saat
+           yazılsa bile gece yarısından sonrası Pazartesi'ye
+           geçer; başlangıç özellikle seçilmişse o geçerlidir. */
+        if (typeof ownHours === "number" && ownHours >= 24 &&
+            (typeof own !== "string" || own === "")) {
+          return shiftStartOf();
+        }
         if (typeof own === "string") return own; /* "" = bölme istenmiyor */
-        if (typeof (calMarks.workedHours || {})[s] === "number") return "";
+        if (typeof ownHours === "number") return "";
         var pattern = workedPatternOf(s);
         if (pattern === "v1" || pattern === "v2" || pattern === "v3") return shiftStartOf();
         return "";
@@ -21078,47 +21233,71 @@
         if (!h) return { same: 0, next: 0 };
         var st = workedDayStart(s);
         if (!st) return { same: h, next: 0 };
-        var startH = (+st.slice(0, 2)) + (+st.slice(3, 5)) / 60;
-        var same = Math.round(Math.min(h, Math.max(0, 24 - startH)) * 100) / 100;
-        return { same: same, next: Math.round((h - same) * 100) / 100 };
+        /* Dakika hesabı toplamı korur: 24 saat, başlangıç
+           08.00 ise aynı güne 16, ertesi güne 8 olur. */
+        var totalMinutes = h * 60;
+        var startMinutes = (+st.slice(0, 2)) * 60 + (+st.slice(3, 5));
+        var sameMinutes = Math.min(totalMinutes, Math.max(0, 1440 - startMinutes));
+        return {
+          same: sameMinutes / 60,
+          next: (totalMinutes - sameMinutes) / 60
+        };
       }
       /* Haftalar Pazartesi-Pazar; ay sınırındaki haftalar
-         yalnızca ayın günleriyle hesaplanır. Gece yarısı
-         bölmesinde saat, ait olduğu takvim gününün haftasına
-         sayılır: önceki ayın son gününden sarkan kısım bu
-         ayın ilk haftasında görünür, bu ayın son gününden
-         sarkan kısım sonraki ayın grafiğine gider. */
+         yalnızca ayın günleriyle hesaplanır. Her saat parçası,
+         ait olduğu takvim gününün Pazartesi haftasına yazılır:
+         Pazar başlayan vardiyanın gece yarısından sonrası
+         Pazartesi'ye ve ertesi haftaya geçer. Ay sınırında
+         parça kendi ayının grafiğinde görünür. */
+      function mondayKeyOf(s) {
+        var g = new Date(s + "T12:00:00").getDay(); /* 0=Pazar */
+        return addDaysKey(s, -((g + 6) % 7));
+      }
       function weeklyWorkedHours(ym) {
         var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
-        var weeks = [], cur = null, dayWeek = {};
-        for (var d = 1; d <= daysInMonth; d++) {
-          var s = dateStr(ym.y, ym.m, d);
-          var g = new Date(s + "T12:00:00").getDay(); /* 0=Pazar */
-          if (!cur || g === 1) {
-            cur = { start: d, end: d, total: 0 };
-            weeks.push(cur);
+        var first = dateStr(ym.y, ym.m, 1);
+        var last = dateStr(ym.y, ym.m, daysInMonth);
+        var ymKey = first.slice(0, 7);
+        var weeks = [], byMonday = {};
+        function weekFor(target) {
+          if (target.slice(0, 7) !== ymKey) return null;
+          var monday = mondayKeyOf(target);
+          if (!byMonday[monday]) {
+            var sunday = addDaysKey(monday, 6);
+            var startKey = monday < first ? first : monday;
+            var endKey = sunday > last ? last : sunday;
+            byMonday[monday] = {
+              monday: monday,
+              start: +startKey.slice(8, 10),
+              end: +endKey.slice(8, 10),
+              total: 0
+            };
+            weeks.push(byMonday[monday]);
           }
-          cur.end = d;
-          dayWeek[d] = cur;
+          return byMonday[monday];
         }
-        var ymKey = dateStr(ym.y, ym.m, 1).slice(0, 7);
-        var src = addDaysKey(dateStr(ym.y, ym.m, 1), -1);
+        function addPortion(target, hours) {
+          if (!hours) return;
+          var w = weekFor(target);
+          if (w) w.total += hours;
+        }
+        var d, s;
+        for (d = 1; d <= daysInMonth; d++) {
+          s = dateStr(ym.y, ym.m, d);
+          weekFor(s); /* boş haftalar da çubuk olarak görünür */
+        }
+        /* Kaynak günler: önceki ayın son günü (bu aya sarkan
+           parça için) + bu ayın bütün günleri. */
+        var src = addDaysKey(first, -1);
         for (var i = 0; i <= daysInMonth; i++) {
           var sp = workedDaySplit(src);
-          if (sp.same && src.slice(0, 7) === ymKey) {
-            dayWeek[+src.slice(8, 10)].total += sp.same;
-          }
-          if (sp.next) {
-            var tgt = addDaysKey(src, 1);
-            if (tgt.slice(0, 7) === ymKey) {
-              dayWeek[+tgt.slice(8, 10)].total += sp.next;
-            }
-          }
+          addPortion(src, sp.same);
+          addPortion(addDaysKey(src, 1), sp.next);
           src = addDaysKey(src, 1);
         }
+        weeks.sort(function (a, b) { return a.start - b.start; });
         weeks.forEach(function (w) {
           w.total = Math.round(w.total * 100) / 100;
-          w.over = w.total > 60;
           w.label = w.start === w.end
             ? w.start + " " + MONTH_NAMES[ym.m - 1].slice(0, 3)
             : w.start + "-" + w.end + " " + MONTH_NAMES[ym.m - 1].slice(0, 3);
@@ -21168,13 +21347,22 @@
         if (!info || !hoursInput || !startInput) return;
         var v = parseDayHoursInput(hoursInput.value);
         var st = startInput.value || "";
+        /* 24 saatte başlangıç boşsa vardiya başlangıcı devreye
+           girer; Pazar örneğinde 16 saat Pazar'a, 8 saat
+           Pazartesi'ye yazılır. */
+        if (v !== null && v >= 24 && !/^([01]\d|2[0-3]):[0-5]\d$/.test(st)) {
+          st = shiftStartOf();
+          startInput.value = st;
+        }
         if (v === null || !/^([01]\d|2[0-3]):[0-5]\d$/.test(st)) {
           info.textContent = "";
           return;
         }
-        var startH = (+st.slice(0, 2)) + (+st.slice(3, 5)) / 60;
-        var same = Math.round(Math.min(v, Math.max(0, 24 - startH)) * 100) / 100;
-        var next = Math.round((v - same) * 100) / 100;
+        var totalMinutes = v * 60;
+        var startMinutes = (+st.slice(0, 2)) * 60 + (+st.slice(3, 5));
+        var sameMinutes = Math.min(totalMinutes, Math.max(0, 1440 - startMinutes));
+        var same = sameMinutes / 60;
+        var next = (totalMinutes - sameMinutes) / 60;
         info.textContent = next > 0
           ? "Bu güne " + fmt(same) + " saat, ertesi güne " + fmt(next) + " saat yazılır."
           : "Saat tamamı bu güne yazılır.";
@@ -21197,6 +21385,10 @@
           }
           var startInput = document.getElementById("workedDayStartInput");
           var st = startInput ? (startInput.value || "") : "";
+          if (v >= 24 && st === "") {
+            st = shiftStartOf();
+            if (startInput) startInput.value = st;
+          }
           if (st !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(st)) {
             if (msg) { msg.className = "msg err"; msg.textContent = "Başlangıç saati geçersiz."; }
             return;
@@ -33927,6 +34119,7 @@
           "<h2>Görevler</h2>";
         if (!monthDuties.length) {
           html += "<p>Bu ay için girilmiş görev yok.</p>" +
+            "<p>" + esc(monthlyStatsLine(ym, monthDuties)) + "</p>" +
             reportEarningSummaryLines(summaryEarnings).map(function (line) {
               return "<p class='r-month-earning'>" + esc(line) + "</p>";
             }).join("");
@@ -33966,6 +34159,7 @@
                 "<span class='r-unpaid'>" + fmt(reportEarnings.unpaidHours) +
                 "</span> saat ödenmez"
               : "") + "</p>" +
+            "<p>" + esc(monthlyStatsLine(ym, monthDuties)) + "</p>" +
             reportEarningSummaryLines(reportEarnings).map(function (line) {
               return "<p class='r-month-earning'>" + esc(line) + "</p>";
             }).join("");
@@ -34374,6 +34568,9 @@
                 { t: fmt(reportEarnings.unpaidHours), color: "#b3261e" },
                 { t: " saat ödenmez" } ] });
             }
+            wrapReportText(mctx, monthlyStatsLine(ym, monthDuties), CW).forEach(function (l) {
+              totalsLines.push(l);
+            });
             var earningLines = [];
             reportEarningSummaryLines(reportEarnings).forEach(function (line) {
               wrapReportText(mctx, line, CW).forEach(function (l) { earningLines.push(l); });
@@ -34467,7 +34664,7 @@
               30 + (monthDuties.length
                 ? 22 + dutyRows.reduce(function (s, r) { return s + r.h; }, 0) + 24 +
                   (totalsLines.length + earningLines.length) * 15 + 8
-                : 18 + earningLines.length * 15 + 4) +        /* görevler + kazanç toplamı */
+                : 18 + (totalsLines.length + earningLines.length) * 15 + 4) +        /* görevler + kazanç toplamı */
               30 + (calInfoLines.length + calHolidayLines.length) * 15 + 4 + 18 +
                 calRowH.slice(0, calWeeks).reduce(function (s, h) { return s + h; }, 0) + /* takvim */
               30 + (noteBlocks.length
@@ -34572,6 +34769,7 @@
             h2("Görevler");
             if (!monthDuties.length) {
               para(["Bu ay için girilmiş görev yok."], reportFont(400, 11.5), "#10222f", 18);
+              para(totalsLines, reportFont(400, 11.5), "#10222f", 15);
               para(earningLines, reportFont(800, 12), "#01579b", 15);
               y += 4;
             } else {
@@ -35000,6 +35198,7 @@
           summary.push("Çalışılan (seçili görevler): " + fmt(worked) + " saat · Kalan: " +
             fmt(Math.max(0, remaining)) + " saat");
         }
+        summary.push(monthlyStatsLine(ym, monthDuties));
         reportEarningSummaryLines(earnings).forEach(function (line) { summary.push(line); });
         summary.forEach(function (line) { row(cStr("A" + (r + 1), line, 9)); });
         var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
