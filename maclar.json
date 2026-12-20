@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T12:36:03+02:00",
+ "guncelleme": "2026-12-20T12:44:24+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2014,8 +2014,8 @@
      "ev": "Ortaköy SK",
      "dep": "Ysabel Pınarbaşı ÇSK",
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 6,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp"
@@ -2026,8 +2026,8 @@
      "ev": "Binatlı YSK",
      "dep": "Denizli SK",
      "saha": "Güzelyurt Üner Berkalp Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 12,
+     "skorDep": 2,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp"
@@ -5081,29 +5081,53 @@
    {
     "sira": 1,
     "takim": "T. Ersalıcı Tepebaşı SK",
-    "o": 8,
+    "o": 9,
     "g": 6,
     "b": 2,
-    "m": 0,
+    "m": 1,
     "a": 27,
-    "y": 8,
-    "av": 19,
+    "y": 11,
+    "av": 16,
     "p": 20
    },
    {
     "sira": 2,
     "takim": "Ortaköy SK",
-    "o": 8,
-    "g": 4,
+    "o": 9,
+    "g": 5,
     "b": 2,
     "m": 2,
-    "a": 24,
-    "y": 14,
-    "av": 10,
-    "p": 14
+    "a": 30,
+    "y": 15,
+    "av": 15,
+    "p": 17
    },
    {
     "sira": 3,
+    "takim": "Binatlı YSK",
+    "o": 9,
+    "g": 4,
+    "b": 3,
+    "m": 2,
+    "a": 27,
+    "y": 15,
+    "av": 12,
+    "p": 15
+   },
+   {
+    "sira": 4,
+    "takim": "Gaziveren SK",
+    "o": 9,
+    "g": 4,
+    "b": 3,
+    "m": 2,
+    "a": 14,
+    "y": 6,
+    "av": 8,
+    "p": 15
+   },
+   {
+    "sira": 5,
     "takim": "Girne Halk Evi SK",
     "o": 8,
     "g": 4,
@@ -5115,7 +5139,7 @@
     "p": 14
    },
    {
-    "sira": 4,
+    "sira": 6,
     "takim": "Ağırdağ Boğaz TSK",
     "o": 9,
     "g": 3,
@@ -5127,19 +5151,7 @@
     "p": 13
    },
    {
-    "sira": 5,
-    "takim": "Ysabel Pınarbaşı ÇSK",
-    "o": 8,
-    "g": 4,
-    "b": 1,
-    "m": 3,
-    "a": 16,
-    "y": 15,
-    "av": 1,
-    "p": 13
-   },
-   {
-    "sira": 6,
+    "sira": 7,
     "takim": "Yalova SK",
     "o": 8,
     "g": 4,
@@ -5151,39 +5163,27 @@
     "p": 13
    },
    {
-    "sira": 7,
-    "takim": "Gaziveren SK",
-    "o": 8,
-    "g": 3,
-    "b": 3,
-    "m": 2,
-    "a": 11,
-    "y": 6,
-    "av": 5,
-    "p": 12
-   },
-   {
     "sira": 8,
-    "takim": "Binatlı YSK",
-    "o": 8,
-    "g": 3,
-    "b": 3,
-    "m": 2,
-    "a": 15,
-    "y": 13,
-    "av": 2,
-    "p": 12
+    "takim": "Ysabel Pınarbaşı ÇSK",
+    "o": 9,
+    "g": 4,
+    "b": 1,
+    "m": 4,
+    "a": 17,
+    "y": 21,
+    "av": -4,
+    "p": 13
    },
    {
     "sira": 9,
     "takim": "Denizli SK",
-    "o": 8,
+    "o": 9,
     "g": 1,
     "b": 3,
-    "m": 4,
-    "a": 10,
-    "y": 21,
-    "av": -11,
+    "m": 5,
+    "a": 12,
+    "y": 33,
+    "av": -21,
     "p": 6
    },
    {
