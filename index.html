@@ -5641,6 +5641,21 @@
         color: var(--ink); font-size: 1rem; min-height: 46px;
       }
       .mp-search input::placeholder { color: var(--ink-soft); }
+      .mp-rf-aktarim { margin-top: 10px; }
+      .mp-rf-aktarim label { display: block; font-size: .85rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+      .mp-rf-row { display: flex; gap: 8px; align-items: stretch; }
+      .mp-rf-row input {
+        flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 0 12px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+        color: var(--ink); font-size: 1rem; outline: 0;
+      }
+      .mp-rf-row input::placeholder { color: var(--ink-soft); font-size: .88rem; }
+      .mp-rf-row button {
+        flex: 0 0 auto; min-height: 46px; padding: 0 16px; border-radius: 12px;
+        border: 1px solid #0a2a5e; background: #0a2a5e; color: #f2c94c;
+        font-size: .92rem; font-weight: 700; cursor: pointer;
+      }
+      .mp-rf-status { margin: 6px 2px 0; font-size: .8rem; color: var(--ink-soft); }
       .mp-chips {
         display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -7440,6 +7455,14 @@
               <div class="mp-head-title" id="matchesPageTitle">KKTC Tüm Lig Maçları</div>
               <div class="mp-updated" id="mpUpdated">Maçlar yükleniyor…</div>
             </div>
+          </div>
+          <div class="mp-rf-aktarim">
+            <label for="mpRfAddress">Hızlı Skor Aktarımı</label>
+            <div class="mp-rf-row">
+              <input type="url" id="mpRfAddress" placeholder="Aktarım adresi (https://…)" autocomplete="off" autocapitalize="off" spellcheck="false" />
+              <button type="button" id="mpRfSave">Kaydet</button>
+            </div>
+            <p class="mp-rf-status" id="mpRfStatus" aria-live="polite"></p>
           </div>
           <div class="mp-body" id="mpBody">
         <p class="mp-follow-note">Takip ettiğiniz maçlarda gol veya kart olunca, uygulama açıkken pencere ve sesle haber verilir. Uygulama kapalıyken bildirim gönderilemez.</p>
@@ -10668,7 +10691,8 @@
       }
       function currentExportSig() {
         return dataSignature(state.duties, state.notes) + "#" + musicSig() +
-          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig() +
+          "#" + mpRfAddress();
       }
       function loadSnapshots() {
         if (snapshotsCache) return snapshotsCache;
@@ -10737,7 +10761,8 @@
             !musicSongs.length && !notifySoundState.customName) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
           "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig() +
-          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig();
+          "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig() +
+          "#" + mpRfAddress();
         var snaps = loadSnapshots();
         if (snaps.length && snaps[0].sig === sig) return;
         if (!force && snaps.length) {
@@ -10757,6 +10782,7 @@
           /* Otomatik yedekte bildirim sesi seçimi ve kendi
              sesin yalnızca adı durur, ses verisi girmez */
           notifySound: notifySoundMeta(),
+          rfAktarimAdres: mpRfAddress(),
           /* Otomatik yedekte paylaşım eklerinin yalnızca
              adları durur, ek verisi girmez */
           shareAttachNames: shareAttachNamesMeta(),
@@ -10843,7 +10869,8 @@
                   shareAttachNamesOnly: s.shareAttachNames || [],
                   salaryEra: s.salaryEra, salaryCalibrations: s.salaryCalibrations,
                   salaryCalibration: s.salaryCalibration,
-                  backupInterval: s.backupInterval };
+                  backupInterval: s.backupInterval,
+                  rfAktarimAdres: s.rfAktarimAdres };
               /* Otomatik yedekte bildirim sesi verisi yoktur;
                  seçim geri gelir, kendi ses dosyası bu
                  telefonda aynen kalır. Eski otomatik
@@ -10960,6 +10987,9 @@
           /* Bildirim sesi seçimi de yedeğe girer: telefon
              değişince aynı sesle devam edilir */
           notifySound: notifySoundMeta(),
+          /* Hızlı skor aktarımı adresi de yedeğe girer:
+             telefon değişince adres yeniden yazılmaz */
+          rfAktarimAdres: mpRfAddress(),
           nextId: state.nextId
         };
       }
@@ -11497,6 +11527,8 @@
           hasNotifySound: Object.prototype.hasOwnProperty.call(raw, "notifySound") ||
             Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
           notifySound: sanitizeNotifyMeta(raw.notifySound),
+          hasRfAktarim: Object.prototype.hasOwnProperty.call(raw, "rfAktarimAdres"),
+          rfAktarimAdres: sanitizeRfAddress(raw.rfAktarimAdres),
           hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
           notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom) };
         document.getElementById("restoreConfirmText").textContent =
@@ -11520,6 +11552,8 @@
                 ? "Bildirim sesi hazır sese dönecek. "
                 : "Bildirim sesi seçimi de geri gelecek. "))
             : "") +
+          (pendingRestore.hasRfAktarim
+            ? "Hızlı skor aktarımı adresi de geri gelecek. " : "") +
           "Geri yüklemeden önce bu telefondaki hâlin de otomatik yedeği alınır.";
         var panel = document.getElementById("restoreConfirm");
         panel.hidden = false;
@@ -11586,6 +11620,14 @@
         if (pendingRestore.hasShareTeams) {
           shareTeamState = pendingRestore.shareTeams;
           saveShareTeams();
+        }
+        if (pendingRestore.hasRfAktarim) {
+          mpRfSetAddress(pendingRestore.rfAktarimAdres || "");
+          mpRfRows = null;
+          mpRfLastOkText = "";
+          mpRfSyncUi();
+          mpRfSchedule();
+          if (pendingRestore.rfAktarimAdres && mpRfHasLive()) mpRfFetch();
         }
         if (pendingRestore.hasBackupInterval && pendingRestore.backupInterval) {
           var bmeta = loadBackupMeta();
@@ -40412,6 +40454,29 @@
       function mpSaveValidators() {
         try { localStorage.setItem(MP_ETAG_KEY, JSON.stringify(mpValidators)); } catch (e) {}
       }
+      /* Uyarlanabilir yenileme (v80): canlı maç varken
+         15 saniyede bir, yokken 60 saniyede bir yenilenir.
+         Koşullu yenileme (ETag/304) sayesinde veri
+         değişmedikçe dosya inmez; arka planda yenileme
+         yine durur. Zamanlayıcı her veri gelişinde ve
+         her çalışmada canlı duruma göre yeniden kurulur. */
+      function mpRefreshMs() {
+        try {
+          var now = Date.now();
+          var list = mpFlatten();
+          for (var i = 0; i < list.length; i++) {
+            if (mpIsLive(list[i], now)) return 15000;
+          }
+        } catch (e) {}
+        return 60000;
+      }
+      function mpScheduleRefresh() {
+        if (mpTimer) clearTimeout(mpTimer);
+        mpTimer = setTimeout(function () {
+          mpFetchData();
+          mpScheduleRefresh();
+        }, mpRefreshMs());
+      }
       function mpFetchData() {
         mpPhoneTick();
         if (!window.fetch) return;
@@ -40429,9 +40494,347 @@
             return r.json();
           })
           .then(function (data) {
-            if (data && mpSetData(data, true)) mpRenderAll();
+            if (data && mpSetData(data, true)) {
+              if (mpRfRows) mpRfApply(mpRfRows);
+              mpRenderAll();
+              mpScheduleRefresh();
+              mpRfSchedule();
+            }
           })
           .catch(function () { /* ağ yoksa elde olan veri gösterilir */ });
+      }
+
+      /* ---------- Hızlı skor aktarımı (v80) ----------
+         Canlı maç varken kullanıcının aktarım adresi
+         15 saniyede bir yoklanır; aktarım Radyo Futbol
+         skor/dakika JSON'unu döndürür (get_live_scores
+         yanıtının aynısı). Birleştirme betikteki kurallarla
+         aynıdır: KTFF birincildir; RF yalnızca eksik
+         skor/bitiş/dakikayı doldurur; skor/dakika
+         çelişirse KTFF korunur; RF gol sayısı skoru
+         aşıyorsa RF olayları alınmaz. Adres yoksa yoklama
+         yapılmaz. Aktarım hata verirse sessizce
+         maclar.json akışına dönülür. */
+      var MP_RF_KEY = "polis-mesai-rf-aktarim-v1";
+      var MP_RF_LIG_SLUG = {
+        "51": "aksa-super-lig-163", "52": "aksa-1lig-164",
+        "54": "aksa-a2-super-lig-165", "53": "aksa-a2-1lig-166",
+        "58": "digiturk-kibris-btm-1lig-kirmizi-grup",
+        "57": "digiturk-kibris-btm-1lig-beyaz-grup",
+        "56": "u17-elit-lig-245", "59": "u17-bolgesel-lig-1grup",
+        "60": "u17-bolgesel-lig-2grup", "61": "u17-bolgesel-lig-3grup",
+        "62": "u17-bolgesel-lig-4grup",
+        "63": "digiturk-kibris-u17-bolgesel-lig-5grup"
+      };
+      var MP_RF_CANLI = { "1_yari": 1, "2_yari": 1, "uzatma_1_yari": 1,
+        "uzatma_2_yari": 1, "devre_arasi": 1, "uzatma_devre_arasi": 1,
+        "uzatmalara_gidiyor": 1, "penaltilar": 1 };
+      var MP_RF_ATILAN = { "sk": 1, "tsk": 1, "gsk": 1, "ask": 1, "dsk": 1,
+        "ysk": 1, "kskk": 1, "gsd": 1, "gbsk": 1, "iysk": 1, "tcbsk": 1,
+        "ak": 1, "u17": 1, "u21": 1, "a2": 1, "spor": 1, "kulubu": 1,
+        "kulup": 1, "kvsd": 1, "skd": 1, "csk": 1, "shsk": 1 };
+      var mpRfTimer = null;
+      var mpRfRows = null;
+      var mpRfLastOkText = "";
+      function mpRfAddress() {
+        try { return (localStorage.getItem(MP_RF_KEY) || "").trim(); }
+        catch (e) { return ""; }
+      }
+      function sanitizeRfAddress(v) {
+        var t = String(v || "").trim().slice(0, 500);
+        return /^https?:\/\//i.test(t) ? t : "";
+      }
+      function mpRfSetAddress(v) {
+        try {
+          if (v) localStorage.setItem(MP_RF_KEY, v);
+          else localStorage.removeItem(MP_RF_KEY);
+        } catch (e) {}
+      }
+      function mpRfStatus(text) {
+        var el = document.getElementById("mpRfStatus");
+        if (el) el.textContent = text || "";
+      }
+      function mpRfSyncUi() {
+        var input = document.getElementById("mpRfAddress");
+        if (input && document.activeElement !== input) {
+          input.value = mpRfAddress();
+        }
+        if (!mpRfAddress()) {
+          mpRfStatus("Aktarım adresi yok; skorlar normal güncellemeyle gelir.");
+        } else if (mpRfLastOkText) {
+          mpRfStatus(mpRfLastOkText);
+        }
+      }
+      function mpRfNorm(s) {
+        var t = String(s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
+        t = t.replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g")
+             .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c");
+        return t.replace(/[^a-z0-9]+/g, " ").trim();
+      }
+      function mpRfCore(name) {
+        var out = {};
+        mpRfNorm(name).split(" ").forEach(function (w) {
+          if (w && !MP_RF_ATILAN[w]) out[w] = 1;
+        });
+        return out;
+      }
+      function mpRfTokenEq(a, b) {
+        if (a === b) return true;
+        if (a.length === 1 && b.indexOf(a) === 0) return true;
+        if (b.length === 1 && a.indexOf(b) === 0) return true;
+        return false;
+      }
+      function mpRfNameScore(rfName, ourName) {
+        var rf = mpRfCore(rfName), our = mpRfCore(ourName);
+        var rfKeys = Object.keys(rf), ourKeys = Object.keys(our);
+        if (!rfKeys.length || !ourKeys.length) return 0;
+        function covered(src, dst) {
+          return src.every(function (w) {
+            return dst.some(function (d) { return mpRfTokenEq(w, d); });
+          });
+        }
+        if (!covered(rfKeys, ourKeys) && !covered(ourKeys, rfKeys)) return 0;
+        var shared = 0;
+        rfKeys.forEach(function (w) {
+          var hit = ourKeys.some(function (d) { return mpRfTokenEq(w, d); });
+          if (hit && (w.length >= 4 || /^\d+$/.test(w))) shared++;
+        });
+        return shared;
+      }
+      function mpRfDate(row) {
+        var m = /^(\d{1,2})\/(\d{1,2})$/.exec(String(row.mac_tarihi || "").trim());
+        if (!m) return null;
+        var day = +m[1], mon = +m[2], year = null;
+        ["mac_baslangic_zamani", "yayin_baslangic_tarihi"].forEach(function (k) {
+          if (year) return;
+          var ym = /^(\d{4})-/.exec(String(row[k] || ""));
+          if (ym) year = +ym[1];
+        });
+        var now = Date.now();
+        if (!year) {
+          var shifted = new Date(now + mpKktcOffsetMs(now));
+          year = shifted.getUTCFullYear();
+          var cand = Date.UTC(year, mon - 1, day);
+          var nowUtc = Date.UTC(shifted.getUTCFullYear(), shifted.getUTCMonth(),
+                                shifted.getUTCDate());
+          if (cand - nowUtc > 60 * 86400000) year -= 1;
+          else if (nowUtc - cand > 300 * 86400000) year += 1;
+        }
+        var d = new Date(Date.UTC(year, mon - 1, day));
+        if (isNaN(d.getTime()) || d.getUTCMonth() !== mon - 1) return null;
+        return year + "-" + (mon < 10 ? "0" : "") + mon + "-" +
+               (day < 10 ? "0" : "") + day;
+      }
+      function mpRfRawEvents(raw) {
+        var out = [];
+        if (!Array.isArray(raw)) return out;
+        raw.forEach(function (o) {
+          if (!o || typeof o !== "object") return;
+          out.push({ tur: String(o.tur || "").trim(),
+                     isim: String(o.isim || "").trim(),
+                     dakika: o.dakika,
+                     takim: String(o.takim || "").trim() });
+        });
+        return out;
+      }
+      function mpRfParse(payload) {
+        var rows = null;
+        if (payload && Array.isArray(payload.data)) rows = payload.data;
+        else if (Array.isArray(payload)) rows = payload;
+        if (!rows) return [];
+        var out = [];
+        rows.forEach(function (r) {
+          if (!r || typeof r !== "object") return;
+          var slug = MP_RF_LIG_SLUG[String(r.lig_id || "")];
+          var tarih = mpRfDate(r);
+          var ev = String(r.ev_sahibi_takim || "").trim();
+          var dep = String(r.deplasman_takim || "").trim();
+          if (!slug || !tarih || !ev || !dep) return;
+          function toInt(v) {
+            var n = parseInt(String(v == null ? "" : v).trim(), 10);
+            return isNaN(n) ? null : n;
+          }
+          out.push({ slug: slug, tarih: tarih, ev: ev, dep: dep,
+                     skorEv: toInt(r.ev_sahibi_skor),
+                     skorDep: toInt(r.deplasman_skor),
+                     durum: String(r.mac_durumu || "").trim(),
+                     olaylar: mpRfRawEvents(r.olaylar) });
+        });
+        return out;
+      }
+      function mpRfDk(dk) {
+        var t = dk == null ? "" : String(dk).trim();
+        return /^\d{1,3}(\+\d{1,2})?$/.test(t) ? t : "";
+      }
+      function mpRfDkNum(e) {
+        if (e.dk === "Penaltı") return 999;
+        var m = /^(\d+)(?:\+(\d+))?/.exec(e.dk || "");
+        if (!m) return 500;
+        return (+m[1]) * 10 + (+(m[2] || 0));
+      }
+      function mpRfCleanIsim(isim) {
+        var second = (String(isim).match(/🟨/g) || []).length >= 2;
+        var name = String(isim).replace(/\([^)]*\)/g, " ")
+          .replace(/[^\p{L}\p{N}\s.\-']/gu, " ")
+          .replace(/\s+/g, " ").trim();
+        return { name: name, second: second };
+      }
+      function mpRfTrTitle(name) {
+        return name.split(" ").filter(Boolean).map(function (w) {
+          if (/[ÇĞİÖŞÜçğışöü]/.test(w)) {
+            var first = w[0].replace("I", "ı").replace("İ", "i").toLowerCase();
+            first = first === "i" ? "İ" : (first === "ı" ? "I" : first.toUpperCase());
+            var rest = w.slice(1).replace(/I/g, "ı").replace(/İ/g, "i").toLowerCase();
+            return first + rest;
+          }
+          return w[0].toUpperCase() + w.slice(1).toLowerCase();
+        }).join(" ");
+      }
+      function mpRfConvertEvents(rfEvents, evName, depName) {
+        var out = [];
+        (rfEvents || []).forEach(function (o) {
+          var side = o.takim;
+          if (side !== "1" && side !== "2") return;
+          var takim = side === "1" ? evName : depName;
+          var cleaned = mpRfCleanIsim(o.isim || "");
+          var oyuncu = cleaned.name ? mpRfTrTitle(cleaned.name) : "";
+          var tur;
+          if (o.tur === "gol") tur = "gol";
+          else if (o.tur === "penalti_gol") {
+            tur = "gol"; oyuncu = (oyuncu + " (Penaltı)").trim();
+          } else if (o.tur === "kendi_kalesine_gol") {
+            tur = "gol"; takim = side === "1" ? depName : evName;
+            oyuncu = (oyuncu + " (kendi kalesine)").trim();
+          } else if (o.tur === "kirmizi_kart") {
+            tur = "kirmizi";
+            if (cleaned.second) oyuncu = (oyuncu + " (İkinci sarı)").trim();
+          } else if (o.tur === "sari_kart") tur = "sari";
+          else if (o.tur === "penalti_kacti") {
+            tur = "penalti"; oyuncu = (oyuncu + " (Kaçırdı)").trim();
+          } else if (o.tur === "penalti") tur = "penalti";
+          else if (o.tur === "degisiklik") tur = "degisiklik";
+          else return;
+          out.push({ dk: mpRfDk(o.dakika), tur: tur, oyuncu: oyuncu,
+                     takim: takim, _rf: 1 });
+        });
+        out.sort(function (a, b) { return mpRfDkNum(a) - mpRfDkNum(b); });
+        return out.slice(0, 80);
+      }
+      function mpRfGoalCoverage(evs) {
+        return (evs || []).filter(function (e) { return e.tur === "gol"; }).length;
+      }
+      function mpRfApply(rows) {
+        if (!mpData || !Array.isArray(mpData.ligler) || !rows) return false;
+        var changed = false;
+        var bySlug = {};
+        mpData.ligler.forEach(function (lig) { bySlug[lig.slug] = lig.maclar || []; });
+        var used = {};
+        rows.forEach(function (rf) {
+          var cands = [];
+          (bySlug[rf.slug] || []).forEach(function (m, idx) {
+            if (m.tarih !== rf.tarih) return;
+            var sEv = mpRfNameScore(rf.ev, m.ev);
+            var sDep = mpRfNameScore(rf.dep, m.dep);
+            if (sEv && sDep) cands.push({ s: sEv + sDep, idx: idx, m: m });
+          });
+          if (!cands.length) return;
+          cands.sort(function (a, b) { return b.s - a.s; });
+          if (cands.length > 1 && cands[0].s === cands[1].s) return;
+          var m = cands[0].m;
+          var key = rf.slug + "|" + cands[0].idx;
+          if (used[key]) return;
+          used[key] = 1;
+          var rfLive = !!MP_RF_CANLI[rf.durum];
+          var rfDone = rf.durum === "bitti";
+          if (!rfLive && !rfDone) return;
+          if (rf.skorEv === null || rf.skorDep === null) return;
+          if (m.skorEv === null || m.skorEv === undefined) {
+            m.skorEv = rf.skorEv; m.skorDep = rf.skorDep; changed = true;
+          }
+          if (rfDone && m.durum !== "oynandi") m._rfBitti = true;
+          if (rfLive) m._rfCanli = true;
+          m._rfEvs = mpRfConvertEvents(rf.olaylar, m.ev, m.dep);
+        });
+        mpData.ligler.forEach(function (lig) {
+          (lig.maclar || []).forEach(function (m) {
+            var cur = Array.isArray(m.olaylar) ? m.olaylar : [];
+            var ktffEvs = cur.filter(function (e) { return !e._rf; });
+            var rfEvs = m._rfEvs;
+            if (rfEvs === undefined || rfEvs === null) {
+              rfEvs = cur.filter(function (e) { return e._rf; });
+            }
+            if (rfEvs && rfEvs.length && m.skorEv !== null &&
+                m.skorEv !== undefined) {
+              var total = (m.skorEv || 0) + (m.skorDep || 0);
+              var rfGoals = mpRfGoalCoverage(rfEvs);
+              if (rfGoals <= total) {
+                var ktffGoals = mpRfGoalCoverage(ktffEvs);
+                var ktffCovers = ktffGoals >= total &&
+                  (total > 0 || ktffEvs.length > 0);
+                var rfCovers = rfGoals >= total;
+                if (ktffCovers) {
+                  if (ktffEvs.length &&
+                      JSON.stringify(cur) !== JSON.stringify(ktffEvs)) {
+                    m.olaylar = ktffEvs; changed = true;
+                  }
+                } else if (rfCovers) {
+                  if (JSON.stringify(cur) !== JSON.stringify(rfEvs)) {
+                    m.olaylar = rfEvs; changed = true;
+                  }
+                }
+              }
+            }
+            var oldDurum = m.durum;
+            if (m._rfBitti) {
+              if (m.durum !== "oynandi") { m.durum = "oynandi"; changed = true; }
+            } else if (oldDurum !== "oynandi" && m._rfCanli) {
+              var s = mpStartMs(m);
+              if (s !== null && Date.now() >= s && m.durum !== "canli") {
+                m.durum = "canli"; changed = true;
+              }
+            }
+            delete m._rfEvs; delete m._rfBitti; delete m._rfCanli;
+          });
+        });
+        return changed;
+      }
+      function mpRfHasLive() {
+        try {
+          var now = Date.now();
+          return mpFlatten().some(function (m) { return mpIsLive(m, now); });
+        } catch (e) { return false; }
+      }
+      function mpRfFetch() {
+        var addr = mpRfAddress();
+        if (!addr || !window.fetch || document.hidden) return;
+        fetch(addr, { cache: "no-cache" })
+          .then(function (r) {
+            if (!r.ok) throw new Error("http");
+            return r.json();
+          })
+          .then(function (payload) {
+            var rows = mpRfParse(payload);
+            if (!rows.length) throw new Error("empty");
+            mpRfRows = rows;
+            var n = new Date();
+            mpRfLastOkText = "Aktarım çalışıyor · Son veri " +
+              ("0" + n.getHours()).slice(-2) + ":" +
+              ("0" + n.getMinutes()).slice(-2) + ":" +
+              ("0" + n.getSeconds()).slice(-2);
+            mpRfStatus(mpRfLastOkText);
+            if (mpRfApply(rows)) mpRenderAll();
+          })
+          .catch(function () {
+            mpRfStatus("Aktarıma ulaşılamadı; skorlar normal güncellemeyle geliyor.");
+          });
+      }
+      function mpRfSchedule() {
+        if (mpRfTimer) clearTimeout(mpRfTimer);
+        if (!mpRfAddress()) return;
+        mpRfTimer = setTimeout(function () {
+          if (!document.hidden && mpRfHasLive()) mpRfFetch();
+          mpRfSchedule();
+        }, mpRfHasLive() ? 15000 : 60000);
       }
       function mpSectionOpened() {
         var mpEmblem = document.getElementById("mpEmblemImg");
@@ -40446,8 +40849,10 @@
         mpWireFollow();
         mpRenderAll();
         mpFetchData();
-        if (mpTimer) clearInterval(mpTimer);
-        mpTimer = setInterval(mpFetchData, 60000);
+        mpScheduleRefresh();
+        mpRfSyncUi();
+        mpRfSchedule();
+        if (mpRfAddress() && mpRfHasLive()) mpRfFetch();
       }
       function mpSectionClosed() {
         mpStopVoice();
@@ -40486,8 +40891,30 @@ function mpAddAsDuty(id) {
         mpWireFollow();
         mpRenderAll();
         mpFetchData();
-        if (mpTimer) clearInterval(mpTimer);
-        mpTimer = setInterval(mpFetchData, 60000);
+        mpScheduleRefresh();
+        mpRfSyncUi();
+        mpRfSchedule();
+        if (mpRfAddress() && mpRfHasLive()) mpRfFetch();
+        var rfSave = document.getElementById("mpRfSave");
+        if (rfSave) rfSave.addEventListener("click", function () {
+          var input = document.getElementById("mpRfAddress");
+          var raw = input ? input.value.trim() : "";
+          var clean = raw ? sanitizeRfAddress(raw) : "";
+          if (raw && !clean) {
+            mpRfStatus("Adres https:// ile başlamalı.");
+            return;
+          }
+          mpRfSetAddress(clean);
+          mpRfRows = null;
+          mpRfLastOkText = "";
+          mpRfSyncUi();
+          mpRfSchedule();
+          if (clean) {
+            mpRfStatus("Adres kaydedildi; canlı maçta 15 saniyede bir yoklanacak.");
+            if (mpRfHasLive()) mpRfFetch();
+          }
+          maybeAutoSnapshot(true);
+        });
         var entry = document.getElementById("matchesEntryBtn");
         if (entry) entry.addEventListener("click", function () {
           var body = document.getElementById("matchesBody");
