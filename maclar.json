@@ -1,96 +1,12 @@
 {
- "guncelleme": "2026-12-20T16:37:15+02:00",
+ "guncelleme": "2026-12-20T15:29:45+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
    "ad": "AKSA Süper Lig",
    "slug": "aksa-super-lig-163",
-   "hafta": 15,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-11",
-     "saat": "18:00",
-     "ev": "China Bazaar Gençlik Gücü TSK",
-     "dep": "Karşıyaka SK",
-     "saha": "Lefkoşa Atatürk Stadı",
-     "skorEv": 5,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Aslanköy GSD",
-     "dep": "Mesarya SK",
-     "saha": "Gaziköy Şenol Stadı",
-     "skorEv": 7,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Alsancak Yeşilova SK",
-     "dep": "Esentepe KSKK",
-     "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
-     "skorEv": 1,
-     "skorDep": 5,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/a3407883-fcae-4768-8910-af8e1a907457-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Cihangir GSK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Cihangir Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Doğan Türk Birliği",
-     "dep": "Çetinkaya TSK",
-     "saha": "Girne 20 Temmuz Mete Adanır Stadı",
-     "skorEv": 3,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Yenicami AK",
-     "dep": "Küçük Kaymaklı TSK",
-     "saha": "Lefkoşa Atatürk Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-14",
-     "saat": "18:00",
-     "ev": "Dumlupınar TSK",
-     "dep": "Değirmenlik SK",
-     "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": 5,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "14:00",
@@ -100,8 +16,8 @@
      "skorEv": 4,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp",
+     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
+     "depLogo": "armalar/baf-ulku-yurdu.webp",
      "olaylar": [
       {
        "dk": "19",
@@ -198,8 +114,8 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/a3407883-fcae-4768-8910-af8e1a907457-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp",
+     "evLogo": "armalar/esentepe-kskk.webp",
+     "depLogo": "armalar/aslankoy-gsd.webp",
      "olaylar": [
       {
        "dk": "49",
@@ -217,155 +133,71 @@
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Değirmenlik SK",
      "dep": "Yenicami AK",
      "saha": "Cihangir Stadı",
      "skorEv": 1,
      "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
+     "durum": "canli",
+     "evLogo": "armalar/degirmenlik-sk.webp",
+     "depLogo": "armalar/yenicami-ak.webp"
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Karşıyaka SK",
      "dep": "Dumlupınar TSK",
      "saha": "Karşıyaka Şampiyon Melekler Stadı",
      "skorEv": 0,
      "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
+     "durum": "canli",
+     "evLogo": "armalar/karsiyaka-sk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp"
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Mesarya SK",
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 1,
-     "skorDep": 6,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
+     "skorDep": 4,
+     "durum": "canli",
+     "evLogo": "armalar/mesarya-sk.webp",
+     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": 4,
+     "skorEv": 1,
      "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
+     "durum": "canli",
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/alsancak-yesilova-sk.webp"
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Çetinkaya TSK",
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": 1,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
+     "skorDep": 2,
+     "durum": "canli",
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/cihangir-gsk.webp"
     }
    ]
   },
   {
    "ad": "AKSA 1.Lig",
    "slug": "aksa-1lig-164",
-   "hafta": 15,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-11",
-     "saat": "18:00",
-     "ev": "Türk Ocağı Limasol SK",
-     "dep": "Lefke TSK",
-     "saha": "Girne 20 Temmuz Mete Adanır Stadı",
-     "skorEv": 3,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Mormenekşe GBSK",
-     "dep": "Geçitkale GSK",
-     "saha": "Mormenekşe Cemal Balses Stadı",
-     "skorEv": 11,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Gönyeli SK",
-     "dep": "Düzkaya KOSK",
-     "saha": "Gönyeli Stadı",
-     "skorEv": 4,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/77/236f6946-1346-4793-b1a7-c6e9ec1faa76-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "Çello Dikmen Gücü SK",
-     "dep": "M. Hacıali Yılmazköy SK",
-     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
-     "skorEv": 0,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "DND L. Gençler Birliği SK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "İskele Cumhuriyet Stadı",
-     "skorEv": 0,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Lapta Türk Birliği SK",
-     "dep": "Yeniboğaziçi DSK",
-     "saha": "Lapta Şht. Şevket Kadir Stadı",
-     "skorEv": 3,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Maraş GSK",
-     "dep": "Karaoğlanoğlu SK",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d8/1134fb64-723c-4f54-a991-0cf181b1a15d-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "14:00",
@@ -375,8 +207,8 @@
      "skorEv": 2,
      "skorDep": 3,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
+     "evLogo": "armalar/lefke-tsk.webp",
+     "depLogo": "armalar/gocmenkoy-i-ysk.webp",
      "olaylar": [
       {
        "dk": "17",
@@ -419,8 +251,8 @@
      "skorEv": 3,
      "skorDep": 12,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
+     "evLogo": "armalar/gecitkale-gsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "olaylar": [
       {
        "dk": "3",
@@ -523,8 +355,8 @@
      "skorEv": 3,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp",
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse-gbsk.webp",
      "olaylar": [
       {
        "dk": "14",
@@ -561,8 +393,8 @@
      "skorEv": 5,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
+     "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
+     "depLogo": "armalar/gonyeli-sk.webp",
      "olaylar": [
       {
        "dk": "29",
@@ -605,8 +437,8 @@
      "skorEv": 2,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d8/1134fb64-723c-4f54-a991-0cf181b1a15d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
+     "evLogo": "armalar/karaoglanoglu-sk.webp",
+     "depLogo": "armalar/lapta-turk-birligi-sk.webp",
      "olaylar": [
       {
        "dk": "7",
@@ -739,8 +571,8 @@
      "skorEv": 1,
      "skorDep": 5,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
+     "evLogo": "armalar/maras-gsk.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "olaylar": [
       {
        "dk": "15",
@@ -782,95 +614,23 @@
     },
     {
      "tarih": "2026-12-20",
-     "saat": "14:00",
+     "saat": "",
      "ev": "Yeniboğaziçi DSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": 4,
+     "skorEv": 3,
      "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
+     "durum": "canli",
+     "evLogo": "armalar/yenibogazici-dsk.webp",
+     "depLogo": "armalar/cello-dikmen-gucu-sk.webp"
     }
    ]
   },
   {
    "ad": "AKSA A2 Süper Lig",
    "slug": "aksa-a2-super-lig-165",
-   "hafta": 15,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Alsancak Yeşilova SK",
-     "dep": "Esentepe KSKK",
-     "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
-     "skorEv": 1,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Cihangir GSK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Cihangir Antrenman Sahası",
-     "skorEv": 2,
-     "skorDep": 5,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/a3407883-fcae-4768-8910-af8e1a907457-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Doğan Türk Birliği",
-     "dep": "Çetinkaya TSK",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 3,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:00",
-     "ev": "China Bazaar Gençlik Gücü TSK",
-     "dep": "Karşıyaka SK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": 7,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "11:30",
-     "ev": "Yenicami AK",
-     "dep": "Küçük Kaymaklı TSK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": 0,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Dumlupınar TSK",
-     "dep": "Değirmenlik SK",
-     "saha": "Güvercinlik Bay Therma Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "11:30",
@@ -880,8 +640,8 @@
      "skorEv": 1,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp"
+     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
+     "depLogo": "armalar/baf-ulku-yurdu.webp"
     },
     {
      "tarih": "2026-12-19",
@@ -892,8 +652,8 @@
      "skorEv": 3,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/a3407883-fcae-4768-8910-af8e1a907457-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/c2/1f49fe74-ff89-4e8b-b4a2-14d516a8ab5e-canonical.webp"
+     "evLogo": "armalar/esentepe-kskk.webp",
+     "depLogo": "armalar/aslankoy-gsd.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -904,8 +664,8 @@
      "skorEv": 6,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
+     "evLogo": "armalar/degirmenlik-sk.webp",
+     "depLogo": "armalar/yenicami-ak.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -916,8 +676,8 @@
      "skorEv": 0,
      "skorDep": 7,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
+     "evLogo": "armalar/karsiyaka-sk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -928,8 +688,8 @@
      "skorEv": 0,
      "skorDep": 13,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
+     "evLogo": "armalar/mesarya-sk.webp",
+     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -940,8 +700,8 @@
      "skorEv": 5,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/alsancak-yesilova-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -952,88 +712,16 @@
      "skorEv": 0,
      "skorDep": 5,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/cihangir-gsk.webp"
     }
    ]
   },
   {
    "ad": "AKSA A2 1.Lig",
    "slug": "aksa-a2-1lig-166",
-   "hafta": 15,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Türk Ocağı Limasol SK",
-     "dep": "Lefke TSK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": 4,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Gönyeli SK",
-     "dep": "Düzkaya KOSK",
-     "saha": "Gönyeli Stadı",
-     "skorEv": 2,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Çello Dikmen Gücü SK",
-     "dep": "M. Hacıali Yılmazköy SK",
-     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
-     "skorEv": 1,
-     "skorDep": 6,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/77/236f6946-1346-4793-b1a7-c6e9ec1faa76-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "11:30",
-     "ev": "DND L. Gençler Birliği SK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "Civisil Zehra Çırakoğlu Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "11:30",
-     "ev": "Lapta Türk Birliği SK",
-     "dep": "Yeniboğaziçi DSK",
-     "saha": "Lapta Şht. Şevket Kadir Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "11:30",
-     "ev": "Maraş GSK",
-     "dep": "Karaoğlanoğlu SK",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 2,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "11:30",
@@ -1043,8 +731,8 @@
      "skorEv": 0,
      "skorDep": 5,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
+     "evLogo": "armalar/lefke-tsk.webp",
+     "depLogo": "armalar/gocmenkoy-i-ysk.webp",
      "olaylar": [
       {
        "dk": "13",
@@ -1183,8 +871,8 @@
      "skorEv": 0,
      "skorDep": 10,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/03/84eda797-ca2d-47b5-80ee-163a8d831bcf-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
+     "evLogo": "armalar/gecitkale-gsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "olaylar": [
       {
        "dk": "4",
@@ -1287,8 +975,8 @@
      "skorEv": 0,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3d/9e65dc72-ad93-41b3-8c88-58296f6e747a-canonical.webp"
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse-gbsk.webp"
     },
     {
      "tarih": "2026-12-19",
@@ -1299,8 +987,8 @@
      "skorEv": 1,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
+     "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
+     "depLogo": "armalar/gonyeli-sk.webp"
     },
     {
      "tarih": "2026-12-19",
@@ -1311,8 +999,8 @@
      "skorEv": 0,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d8/1134fb64-723c-4f54-a991-0cf181b1a15d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
+     "evLogo": "armalar/karaoglanoglu-sk.webp",
+     "depLogo": "armalar/lapta-turk-birligi-sk.webp",
      "olaylar": [
       {
        "dk": "21",
@@ -1421,8 +1109,8 @@
      "skorEv": 0,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/19/db44374c-c80c-4ff7-aa98-39a4195c59bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
+     "evLogo": "armalar/maras-gsk.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "olaylar": [
       {
        "dk": "39",
@@ -1501,76 +1189,16 @@
      "skorEv": 3,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
+     "evLogo": "armalar/yenibogazici-dsk.webp",
+     "depLogo": "armalar/cello-dikmen-gucu-sk.webp"
     }
    ]
   },
   {
    "ad": "BTM 1.Lig Kırmızı Grup",
    "slug": "digiturk-kibris-btm-1lig-kirmizi-grup",
-   "hafta": 8,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "10:45",
-     "ev": "Alacan Group Türkmenköy ASK",
-     "dep": "Kaplıca Karadeniz 61 SK",
-     "saha": "Türkmenköy Suma Zafer Stadı",
-     "skorEv": 3,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/4bb045b6-68ab-4d0f-8d8b-8775b6be4bc0-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/43/7f259d39-fdef-45e8-a8b4-74973532cf84-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Boğaziçi SK",
-     "dep": "Hamitköy ŞHSK",
-     "saha": "Akova Eray Vudalı Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e3/2a559851-9515-4a45-8f27-9257e56574f5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/fb8a78cd-55a4-4c5c-b3ef-fb19f5c05dc4-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Tuzlaspor",
-     "dep": "Dörtyol SK",
-     "saha": "Tuzla Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b5/9050e02c-6168-47d9-8317-86a9b0284d64-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b0/dff361cd-6a5b-4a2d-b3bb-dfd043389cb1-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Vadili TÇBSK",
-     "dep": "Evleksiz Uni. Güvercinlik İYSK",
-     "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": 4,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/56/c9becb33-641a-4ebd-85a6-297c88646aad-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Dipkarpaz SK",
-     "dep": "Dika SK",
-     "saha": "Dipkarpaz Stadı",
-     "skorEv": 0,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/3d0b26ae-7abe-4875-b70e-1b82d4aead96-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "10:45",
@@ -1580,8 +1208,8 @@
      "skorEv": 5,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/43/7f259d39-fdef-45e8-a8b4-74973532cf84-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp",
+     "evLogo": "armalar/kaplica-karadeniz-61-sk.webp",
+     "depLogo": "armalar/dipkarpaz-sk.webp",
      "olaylar": [
       {
        "dk": "10",
@@ -1714,8 +1342,8 @@
      "skorEv": 3,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/56/c9becb33-641a-4ebd-85a6-297c88646aad-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/4bb045b6-68ab-4d0f-8d8b-8775b6be4bc0-canonical.webp"
+     "evLogo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp",
+     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
     },
     {
      "tarih": "2026-12-19",
@@ -1726,8 +1354,8 @@
      "skorEv": 0,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/3d0b26ae-7abe-4875-b70e-1b82d4aead96-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e3/2a559851-9515-4a45-8f27-9257e56574f5-canonical.webp"
+     "evLogo": "armalar/dika-sk.webp",
+     "depLogo": "armalar/bogazici-sk.webp"
     },
     {
      "tarih": "2026-12-19",
@@ -1738,8 +1366,8 @@
      "skorEv": 2,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b0/dff361cd-6a5b-4a2d-b3bb-dfd043389cb1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
+     "evLogo": "armalar/dortyol-sk.webp",
+     "depLogo": "armalar/vadili-tcbsk.webp",
      "olaylar": [
       {
        "dk": "19",
@@ -1854,136 +1482,16 @@
      "skorEv": 0,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/fb8a78cd-55a4-4c5c-b3ef-fb19f5c05dc4-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b5/9050e02c-6168-47d9-8317-86a9b0284d64-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Boğaziçi SK",
-     "dep": "Kaplıca Karadeniz 61 SK",
-     "saha": "Akova Eray Vudalı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e3/2a559851-9515-4a45-8f27-9257e56574f5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/43/7f259d39-fdef-45e8-a8b4-74973532cf84-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Tuzlaspor",
-     "dep": "Dika SK",
-     "saha": "Tuzla Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b5/9050e02c-6168-47d9-8317-86a9b0284d64-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/3d0b26ae-7abe-4875-b70e-1b82d4aead96-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:00",
-     "ev": "Dipkarpaz SK",
-     "dep": "Alacan Group Türkmenköy ASK",
-     "saha": "Dipkarpaz Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/16/5f943e93-265c-433a-84f2-32f3c8d5e88b-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/4bb045b6-68ab-4d0f-8d8b-8775b6be4bc0-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "10:45",
-     "ev": "Vadili TÇBSK",
-     "dep": "Hamitköy ŞHSK",
-     "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/fb8a78cd-55a4-4c5c-b3ef-fb19f5c05dc4-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "10:45",
-     "ev": "Dörtyol SK",
-     "dep": "Evleksiz Uni. Güvercinlik İYSK",
-     "saha": "Dörtyol Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b0/dff361cd-6a5b-4a2d-b3bb-dfd043389cb1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/56/c9becb33-641a-4ebd-85a6-297c88646aad-canonical.webp"
+     "evLogo": "armalar/hamitkoy-shsk.webp",
+     "depLogo": "armalar/tuzlaspor.webp"
     }
    ]
   },
   {
    "ad": "BTM 1.Lig Beyaz Grup",
    "slug": "digiturk-kibris-btm-1lig-beyaz-grup",
-   "hafta": 10,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "Ağırdağ Boğaz TSK",
-     "dep": "Akdeniz KVSD",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 4,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "T. Ersalıcı Tepebaşı SK",
-     "dep": "Binatlı YSK",
-     "saha": "Çamlıbel Ahmet Ratip Okkan Stadı",
-     "skorEv": 6,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "Yalova SK",
-     "dep": "Çamlıbel SKD",
-     "saha": "Bostancı Tahsin Mertekçi Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-16",
-     "saat": "14:00",
-     "ev": "Denizli SK",
-     "dep": "Ortaköy SK",
-     "saha": "Denizli Bilal İyigün Stadı",
-     "skorEv": 2,
-     "skorDep": 7,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-16",
-     "saat": "14:00",
-     "ev": "Ysabel Pınarbaşı ÇSK",
-     "dep": "Girne Halk Evi SK",
-     "saha": "Pınarbaşı Stadı",
-     "skorEv": 4,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp"
-    },
     {
      "tarih": "2026-12-20",
      "saat": "10:45",
@@ -1993,8 +1501,8 @@
      "skorEv": 2,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
+     "evLogo": "armalar/akdeniz-kvsd.webp",
+     "depLogo": "armalar/camlibel-skd.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2005,8 +1513,8 @@
      "skorEv": 0,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp"
+     "evLogo": "armalar/girne-halk-evi-sk.webp",
+     "depLogo": "armalar/yalova-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2017,8 +1525,8 @@
      "skorEv": 6,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp"
+     "evLogo": "armalar/ortakoy-sk.webp",
+     "depLogo": "armalar/ysabel-pinarbasi-csk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2029,8 +1537,8 @@
      "skorEv": 12,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp"
+     "evLogo": "armalar/binatli-ysk.webp",
+     "depLogo": "armalar/denizli-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2041,136 +1549,16 @@
      "skorEv": 3,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Denizli SK",
-     "dep": "Gaziveren SK",
-     "saha": "Denizli Bilal İyigün Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7f/82b6ba17-da52-4f38-94b1-8c2e0a2ca5e8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/61/c3bf8d13-b741-4ae1-a900-1893460ae89d-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Ysabel Pınarbaşı ÇSK",
-     "dep": "Binatlı YSK",
-     "saha": "Pınarbaşı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Çamlıbel SKD",
-     "dep": "Girne Halk Evi SK",
-     "saha": "Çamlıbel Ahmet Ratip Okkan Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "10:45",
-     "ev": "T. Ersalıcı Tepebaşı SK",
-     "dep": "Ağırdağ Boğaz TSK",
-     "saha": "Tepebaşı Turgay Ersalıcı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "10:45",
-     "ev": "Yalova SK",
-     "dep": "Ortaköy SK",
-     "saha": "Bostancı Tahsin Mertekçi Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/db/bf4989b5-cc90-49d4-976f-7f2e3503e2c3-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp"
+     "evLogo": "armalar/gaziveren-sk.webp",
+     "depLogo": "armalar/t-ersalici-tepebasi-sk.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Elit Lig",
    "slug": "u17-elit-lig-245",
-   "hafta": 12,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Dumlupınar TSK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 2,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Yenicami AK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": 1,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Binatlı YSK",
-     "dep": "Doğan Türk Birliği",
-     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Gönyeli SK",
-     "dep": "DND L. Gençler Birliği SK",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Türk Ocağı Limasol SK",
-     "dep": "Çetinkaya TSK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": 1,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "14:30",
@@ -2180,8 +1568,8 @@
      "skorEv": 1,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp",
+     "evLogo": "armalar/binatli-ysk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp",
      "olaylar": [
       {
        "dk": "8",
@@ -2260,8 +1648,8 @@
      "skorEv": 4,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/yenicami-ak.webp",
      "olaylar": [
       {
        "dk": "12",
@@ -2370,8 +1758,8 @@
      "skorEv": 1,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
+     "evLogo": "armalar/gocmenkoy-i-ysk.webp",
+     "depLogo": "armalar/gonyeli-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2379,11 +1767,11 @@
      "ev": "Doğan Türk Birliği",
      "dep": "DND L. Gençler Birliği SK",
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 1,
-     "skorDep": 3,
+     "skorEv": null,
+     "skorDep": null,
      "durum": "canli",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -2391,103 +1779,19 @@
      "ev": "Mağusa Türk Gücü",
      "dep": "Türk Ocağı Limasol SK",
      "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": 7,
-     "skorDep": 1,
+     "skorEv": null,
+     "skorDep": null,
      "durum": "canli",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "11:30",
-     "ev": "Gönyeli SK",
-     "dep": "Çetinkaya TSK",
-     "saha": "Gönyeli Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:30",
-     "ev": "Dumlupınar TSK",
-     "dep": "Doğan Türk Birliği",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Türk Ocağı Limasol SK",
-     "dep": "Binatlı YSK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a9/b84e8038-e070-4c0b-9cb4-7d06612f7cd8-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "14:30",
-     "ev": "DND L. Gençler Birliği SK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "İskele Cumhuriyet Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "14:30",
-     "ev": "Yenicami AK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp"
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup",
    "slug": "u17-bolgesel-lig-1grup",
-   "hafta": 6,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Alayköy Gençlik SK",
-     "dep": "M. Hacıali Yılmazköy SK",
-     "saha": "Yılmazköy Mustafa Üçöz Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d2/4a23a841-2723-4510-84d1-759fb856df64-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Yalova SK",
-     "dep": "Lefke TSK",
-     "saha": "Güzelyurt Besim Erdenay Sahası",
-     "skorEv": 4,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -2497,8 +1801,8 @@
      "skorEv": 3,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
+     "evLogo": "armalar/baf-ulku-yurdu.webp",
+     "depLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "olaylar": [
       {
        "dk": "10",
@@ -2589,64 +1893,16 @@
      "skorEv": 6,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d2/4a23a841-2723-4510-84d1-759fb856df64-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "11:30",
-     "ev": "Alayköy Gençlik SK",
-     "dep": "Baf Ülkü Yurdu",
-     "saha": "SAHASI BELLİ DEĞİL",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d2/4a23a841-2723-4510-84d1-759fb856df64-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a0/228e0367-b1df-4b19-b16e-afac348438e5-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:30",
-     "ev": "M. Hacıali Yılmazköy SK",
-     "dep": "Lefke TSK",
-     "saha": "Yılmazköy Mustafa Üçöz Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/54/c685259b-aa6c-4c23-94a3-878e8de53603-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/25/8ec7f32c-ea65-4bf8-b2c7-b6c7dc9ab87d-canonical.webp"
+     "evLogo": "armalar/yalova-sk.webp",
+     "depLogo": "armalar/alaykoy-genclik-sk.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 2.Grup",
    "slug": "u17-bolgesel-lig-2grup",
-   "hafta": 6,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Yenikent Perçinci SK",
-     "dep": "Küçük Kaymaklı TSK",
-     "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": 2,
-     "skorDep": 5,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/1990303d-8db4-4b80-a620-4ac8561607c8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Çello Dikmen Gücü SK",
-     "dep": "China Bazaar Gençlik Gücü TSK",
-     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -2656,8 +1912,8 @@
      "skorEv": 1,
      "skorDep": 4,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/74/86c08796-1a2e-4c51-974f-eb3728abb7f6-canonical.webp",
+     "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "depLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "olaylar": [
       {
        "dk": "28",
@@ -2772,64 +2028,16 @@
      "skorEv": 4,
      "skorDep": 0,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/eb/0b374d0c-fd0b-440c-9c94-00eaf8b61745-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/1990303d-8db4-4b80-a620-4ac8561607c8-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "09:00",
-     "ev": "China Bazaar Gençlik Gücü TSK",
-     "dep": "Taşkent TSK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/eb/0b374d0c-fd0b-440c-9c94-00eaf8b61745-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Yenikent Perçinci SK",
-     "dep": "Çello Dikmen Gücü SK",
-     "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/1990303d-8db4-4b80-a620-4ac8561607c8-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
+     "evLogo": "armalar/taskent-tsk.webp",
+     "depLogo": "armalar/yenikent-percinci-sk.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 3.Grup",
    "slug": "u17-bolgesel-lig-3grup",
-   "hafta": 6,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Lapta Türk Birliği SK",
-     "dep": "Düzkaya KOSK",
-     "saha": "Lapta Şht. Şevket Kadir Stadı",
-     "skorEv": 3,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/77/236f6946-1346-4793-b1a7-c6e9ec1faa76-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Girne Halk Evi SK",
-     "dep": "Alsancak Yeşilova SK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": 0,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -2839,8 +2047,8 @@
      "skorEv": 0,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp",
+     "evLogo": "armalar/lapta-turk-birligi-sk.webp",
+     "depLogo": "armalar/alsancak-yesilova-sk.webp",
      "olaylar": [
       {
        "dk": "9",
@@ -2949,8 +2157,8 @@
      "skorEv": 3,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/fd/c48f6aa8-9391-4163-a24f-9739fc3fc5f9-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
+     "evLogo": "armalar/akdeniz-spor-birligi.webp",
+     "depLogo": "armalar/girne-halk-evi-sk.webp",
      "olaylar": [
       {
        "dk": "9",
@@ -3073,74 +2281,14 @@
        "takim": "Akdeniz Spor Birliği"
       }
      ]
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Düzkaya KOSK",
-     "dep": "Akdeniz Spor Birliği",
-     "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/77/236f6946-1346-4793-b1a7-c6e9ec1faa76-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/fd/c48f6aa8-9391-4163-a24f-9739fc3fc5f9-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "14:30",
-     "ev": "Girne Halk Evi SK",
-     "dep": "Lapta Türk Birliği SK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/2a/56df217b-c0db-49d5-b27c-8c980dc62e18-canonical.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 4.Grup",
    "slug": "u17-bolgesel-lig-4grup",
-   "hafta": 6,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Akdoğan SK",
-     "dep": "Sinde ASK",
-     "saha": "Akdoğan Özgürlük Stadı",
-     "skorEv": 3,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/09b3dfc6-7f8d-460c-96da-f3853518f60e-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Yeniboğaziçi DSK",
-     "dep": "Değirmenlik SK",
-     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": 2,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Cihangir GSK",
-     "dep": "Vadili TÇBSK",
-     "saha": "Cihangir Antrenman Sahası",
-     "skorEv": 1,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -3150,8 +2298,8 @@
      "skorEv": 1,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/cihangir-gsk.webp",
      "olaylar": [
       {
        "dk": "4",
@@ -3212,8 +2360,8 @@
      "skorEv": 2,
      "skorDep": 1,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
+     "evLogo": "armalar/yenibogazici-dsk.webp",
+     "depLogo": "armalar/vadili-tcbsk.webp",
      "olaylar": [
       {
        "dk": "38",
@@ -3262,82 +2410,16 @@
      "skorEv": 1,
      "skorDep": 9,
      "durum": "oynandi",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/09b3dfc6-7f8d-460c-96da-f3853518f60e-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "11:30",
-     "ev": "Değirmenlik SK",
-     "dep": "Akdoğan SK",
-     "saha": "Değirmenlik Sadık Cemil Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/b8/91833327-b2cc-42ec-9c6f-92b4225b87bc-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:30",
-     "ev": "Cihangir GSK",
-     "dep": "Yeniboğaziçi DSK",
-     "saha": "Cihangir Antrenman Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Vadili TÇBSK",
-     "dep": "Sinde ASK",
-     "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/38/1d5f47aa-2fb7-48c0-9b6e-7a448b7aa4c4-canonical.webp",
-     "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e5/09b3dfc6-7f8d-460c-96da-f3853518f60e-canonical.webp"
+     "evLogo": "armalar/sinde-ask.webp",
+     "depLogo": "armalar/degirmenlik-sk.webp"
     }
    ]
   },
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup",
    "slug": "digiturk-kibris-u17-bolgesel-lig-5grup",
-   "hafta": 6,
+   "hafta": null,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Maraş GSK",
-     "dep": "Civisil SK",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 5,
-     "skorDep": 0,
-     "durum": "oynandi"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Mutluyaka HSK",
-     "dep": "Mehmetçik TÇBSK",
-     "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Tuzlaspor",
-     "dep": "1461 İskele Trabzonspor",
-     "saha": "Tuzla Stadı",
-     "skorEv": 0,
-     "skorDep": 5,
-     "durum": "oynandi"
-    },
     {
      "tarih": "2026-12-20",
      "saat": "09:00",
@@ -3346,7 +2428,9 @@
      "saha": "Gazimağusa Canbulat Stadı",
      "skorEv": 1,
      "skorDep": 3,
-     "durum": "oynandi"
+     "durum": "oynandi",
+     "depLogo": "armalar/maras-gsk.webp",
+     "evLogo": "armalar/mutluyaka-hsk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -3356,7 +2440,9 @@
      "saha": "Tuzla Stadı",
      "skorEv": 1,
      "skorDep": 3,
-     "durum": "oynandi"
+     "durum": "oynandi",
+     "evLogo": "armalar/tuzlaspor.webp",
+     "depLogo": "armalar/civisil-sk.webp"
     },
     {
      "tarih": "2026-12-20",
@@ -3364,39 +2450,11 @@
      "ev": "Mehmetçik TÇBSK",
      "dep": "1461 İskele Trabzonspor",
      "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "canli"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Civisil SK",
-     "dep": "Mehmetçik TÇBSK",
-     "saha": "Civisil Zehra Çırakoğlu Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "11:30",
-     "ev": "Maraş GSK",
-     "dep": "Tuzlaspor",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "14:30",
-     "ev": "1461 İskele Trabzonspor",
-     "dep": "Mutluyaka HSK",
-     "saha": "İskele Şht. Eren Bülbül Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak"
+     "durum": "canli",
+     "evLogo": "armalar/mehmetcik-tcbsk.webp",
+     "depLogo": "armalar/1461-i-skele-trabzonspor.webp"
     }
    ]
   },
@@ -3440,7 +2498,9 @@
        "oyuncu": "Frederic Koloto Vivien",
        "takim": "Esentepe KSKK"
       }
-     ]
+     ],
+     "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "depLogo": "armalar/esentepe-kskk.webp"
     },
     {
      "tarih": "2026-12-01",
@@ -3561,7 +2621,9 @@
        "oyuncu": "Emre Nazik → Mehmet Öztürk",
        "takim": "Küçük Kaymaklı TSK"
       }
-     ]
+     ],
+     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
+     "depLogo": "armalar/cetinkaya-tsk.webp"
     },
     {
      "tarih": "2026-12-02",
@@ -3634,7 +2696,9 @@
        "oyuncu": "Abdullah Erol",
        "takim": "Mesarya SK"
       }
-     ]
+     ],
+     "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "depLogo": "armalar/mesarya-sk.webp"
     },
     {
      "tarih": "2026-12-02",
@@ -3737,7 +2801,9 @@
        "oyuncu": "Mehmet Fatih Atılğan → Gökhan Gök",
        "takim": "Değirmenlik SK"
       }
-     ]
+     ],
+     "evLogo": "armalar/aslankoy-gsd.webp",
+     "depLogo": "armalar/degirmenlik-sk.webp"
     },
     {
      "tarih": "2026-12-02",
@@ -3882,7 +2948,9 @@
        "oyuncu": "Ufuk Şimşek",
        "takim": "Karşıyaka SK"
       }
-     ]
+     ],
+     "evLogo": "armalar/baf-ulku-yurdu.webp",
+     "depLogo": "armalar/karsiyaka-sk.webp"
     },
     {
      "tarih": "2026-12-02",
@@ -4087,7 +3155,9 @@
        "oyuncu": "Olcay Mahmut Aykut (Kaçırdı)",
        "takim": "Dumlupınar TSK"
       }
-     ]
+     ],
+     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp"
     },
     {
      "tarih": "2026-12-16",
@@ -4166,7 +3236,9 @@
        "oyuncu": "Arda Eren Metin (Gol)",
        "takim": "Doğan Türk Birliği"
       }
-     ]
+     ],
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/cihangir-gsk.webp"
     },
     {
      "tarih": "2026-12-16",
@@ -4197,7 +3269,9 @@
        "oyuncu": "Emmanuel Ernest",
        "takim": "Mağusa Türk Gücü"
       }
-     ]
+     ],
+     "evLogo": "armalar/alsancak-yesilova-sk.webp",
+     "depLogo": "armalar/magusa-turk-gucu.webp"
     }
    ]
   },
@@ -4215,7 +3289,9 @@
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
-     "not": "Final"
+     "not": "Final",
+     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "depLogo": "armalar/cihangir-gsk.webp"
     }
    ]
   },
@@ -4230,18 +3306,6 @@
   "AKSA Süper Lig": [
    {
     "sira": 1,
-    "takim": "Mağusa Türk Gücü",
-    "o": 14,
-    "g": 12,
-    "b": 1,
-    "m": 1,
-    "a": 44,
-    "y": 11,
-    "av": 33,
-    "p": 37
-   },
-   {
-    "sira": 2,
     "takim": "Doğan Türk Birliği",
     "o": 14,
     "g": 11,
@@ -4250,19 +3314,34 @@
     "a": 43,
     "y": 13,
     "av": 30,
-    "p": 35
+    "p": 35,
+    "logo": "armalar/dogan-turk-birligi.webp"
+   },
+   {
+    "sira": 2,
+    "takim": "Mağusa Türk Gücü",
+    "o": 13,
+    "g": 11,
+    "b": 1,
+    "m": 1,
+    "a": 40,
+    "y": 11,
+    "av": 29,
+    "p": 34,
+    "logo": "armalar/magusa-turk-gucu.webp"
    },
    {
     "sira": 3,
     "takim": "China Bazaar Gençlik Gücü TSK",
-    "o": 14,
-    "g": 11,
+    "o": 13,
+    "g": 10,
     "b": 1,
     "m": 2,
-    "a": 47,
-    "y": 16,
-    "av": 31,
-    "p": 34
+    "a": 41,
+    "y": 15,
+    "av": 26,
+    "p": 31,
+    "logo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
    },
    {
     "sira": 4,
@@ -4274,58 +3353,76 @@
     "a": 40,
     "y": 17,
     "av": 23,
-    "p": 26
+    "p": 26,
+    "logo": "armalar/aslankoy-gsd.webp"
    },
    {
     "sira": 5,
-    "takim": "Cihangir GSK",
-    "o": 14,
+    "takim": "Karşıyaka SK",
+    "o": 13,
     "g": 6,
-    "b": 5,
-    "m": 3,
-    "a": 20,
-    "y": 17,
-    "av": 3,
-    "p": 23
+    "b": 2,
+    "m": 5,
+    "a": 32,
+    "y": 24,
+    "av": 8,
+    "p": 20,
+    "logo": "armalar/karsiyaka-sk.webp"
    },
    {
     "sira": 6,
-    "takim": "Dumlupınar TSK",
-    "o": 14,
-    "g": 6,
-    "b": 3,
-    "m": 5,
-    "a": 26,
-    "y": 22,
-    "av": 4,
-    "p": 21
+    "takim": "Cihangir GSK",
+    "o": 13,
+    "g": 5,
+    "b": 5,
+    "m": 3,
+    "a": 16,
+    "y": 16,
+    "av": 0,
+    "p": 20,
+    "logo": "armalar/cihangir-gsk.webp"
    },
    {
     "sira": 7,
-    "takim": "Karşıyaka SK",
-    "o": 14,
-    "g": 6,
-    "b": 2,
-    "m": 6,
-    "a": 32,
-    "y": 25,
-    "av": 7,
-    "p": 20
+    "takim": "Dumlupınar TSK",
+    "o": 13,
+    "g": 5,
+    "b": 3,
+    "m": 5,
+    "a": 25,
+    "y": 22,
+    "av": 3,
+    "p": 18,
+    "logo": "armalar/dumlupinar-tsk.webp"
    },
    {
     "sira": 8,
     "takim": "Yenicami AK",
-    "o": 14,
-    "g": 6,
+    "o": 13,
+    "g": 5,
     "b": 1,
     "m": 7,
-    "a": 16,
-    "y": 24,
-    "av": -8,
-    "p": 19
+    "a": 14,
+    "y": 23,
+    "av": -9,
+    "p": 16,
+    "logo": "armalar/yenicami-ak.webp"
    },
    {
     "sira": 9,
+    "takim": "Alsancak Yeşilova SK",
+    "o": 13,
+    "g": 4,
+    "b": 3,
+    "m": 6,
+    "a": 21,
+    "y": 26,
+    "av": -5,
+    "p": 15,
+    "logo": "armalar/alsancak-yesilova-sk.webp"
+   },
+   {
+    "sira": 10,
     "takim": "Küçük Kaymaklı TSK",
     "o": 14,
     "g": 4,
@@ -4334,43 +3431,34 @@
     "a": 23,
     "y": 31,
     "av": -8,
-    "p": 15
-   },
-   {
-    "sira": 10,
-    "takim": "Alsancak Yeşilova SK",
-    "o": 14,
-    "g": 4,
-    "b": 3,
-    "m": 7,
-    "a": 21,
-    "y": 30,
-    "av": -9,
-    "p": 15
+    "p": 15,
+    "logo": "armalar/kucuk-kaymakli-tsk.webp"
    },
    {
     "sira": 11,
     "takim": "Çetinkaya TSK",
-    "o": 14,
+    "o": 13,
     "g": 3,
     "b": 5,
-    "m": 6,
-    "a": 27,
-    "y": 32,
-    "av": -5,
-    "p": 14
+    "m": 5,
+    "a": 26,
+    "y": 28,
+    "av": -2,
+    "p": 14,
+    "logo": "armalar/cetinkaya-tsk.webp"
    },
    {
     "sira": 12,
     "takim": "Mesarya SK",
-    "o": 14,
+    "o": 13,
     "g": 3,
     "b": 2,
-    "m": 9,
-    "a": 25,
-    "y": 55,
-    "av": -30,
-    "p": 11
+    "m": 8,
+    "a": 24,
+    "y": 49,
+    "av": -25,
+    "p": 11,
+    "logo": "armalar/mesarya-sk.webp"
    },
    {
     "sira": 13,
@@ -4382,7 +3470,8 @@
     "a": 17,
     "y": 32,
     "av": -15,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/esentepe-kskk.webp"
    },
    {
     "sira": 14,
@@ -4394,19 +3483,21 @@
     "a": 17,
     "y": 57,
     "av": -40,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/baf-ulku-yurdu.webp"
    },
    {
     "sira": 15,
     "takim": "Değirmenlik SK",
-    "o": 14,
+    "o": 13,
     "g": 2,
     "b": 1,
-    "m": 11,
-    "a": 22,
-    "y": 38,
-    "av": -16,
-    "p": 7
+    "m": 10,
+    "a": 21,
+    "y": 36,
+    "av": -15,
+    "p": 7,
+    "logo": "armalar/degirmenlik-sk.webp"
    }
   ],
   "AKSA 1.Lig": [
@@ -4420,7 +3511,8 @@
     "a": 45,
     "y": 18,
     "av": 27,
-    "p": 33
+    "p": 33,
+    "logo": "armalar/turk-ocagi-limasol-sk.webp"
    },
    {
     "sira": 2,
@@ -4432,7 +3524,8 @@
     "a": 29,
     "y": 8,
     "av": 21,
-    "p": 32
+    "p": 32,
+    "logo": "armalar/dnd-l-gencler-birligi-sk.webp"
    },
    {
     "sira": 3,
@@ -4444,7 +3537,8 @@
     "a": 33,
     "y": 19,
     "av": 14,
-    "p": 30
+    "p": 30,
+    "logo": "armalar/gocmenkoy-i-ysk.webp"
    },
    {
     "sira": 4,
@@ -4456,7 +3550,8 @@
     "a": 31,
     "y": 13,
     "av": 18,
-    "p": 28
+    "p": 28,
+    "logo": "armalar/m-haciali-yilmazkoy-sk.webp"
    },
    {
     "sira": 5,
@@ -4468,7 +3563,8 @@
     "a": 27,
     "y": 15,
     "av": 12,
-    "p": 26
+    "p": 26,
+    "logo": "armalar/karaoglanoglu-sk.webp"
    },
    {
     "sira": 6,
@@ -4480,7 +3576,8 @@
     "a": 36,
     "y": 17,
     "av": 19,
-    "p": 25
+    "p": 25,
+    "logo": "armalar/lapta-turk-birligi-sk.webp"
    },
    {
     "sira": 7,
@@ -4492,7 +3589,8 @@
     "a": 25,
     "y": 22,
     "av": 3,
-    "p": 19
+    "p": 19,
+    "logo": "armalar/lefke-tsk.webp"
    },
    {
     "sira": 8,
@@ -4504,7 +3602,8 @@
     "a": 34,
     "y": 29,
     "av": 5,
-    "p": 18
+    "p": 18,
+    "logo": "armalar/mormenekse-gbsk.webp"
    },
    {
     "sira": 9,
@@ -4516,7 +3615,8 @@
     "a": 21,
     "y": 32,
     "av": -11,
-    "p": 18
+    "p": 18,
+    "logo": "armalar/maras-gsk.webp"
    },
    {
     "sira": 10,
@@ -4528,7 +3628,8 @@
     "a": 26,
     "y": 24,
     "av": 2,
-    "p": 16
+    "p": 16,
+    "logo": "armalar/duzkaya-kosk.webp"
    },
    {
     "sira": 11,
@@ -4540,7 +3641,8 @@
     "a": 33,
     "y": 36,
     "av": -3,
-    "p": 16
+    "p": 16,
+    "logo": "armalar/gonyeli-sk.webp"
    },
    {
     "sira": 12,
@@ -4552,31 +3654,34 @@
     "a": 25,
     "y": 39,
     "av": -14,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/akdogan-sk.webp"
    },
    {
     "sira": 13,
     "takim": "Yeniboğaziçi DSK",
-    "o": 14,
-    "g": 4,
+    "o": 13,
+    "g": 3,
     "b": 0,
     "m": 10,
-    "a": 19,
-    "y": 32,
-    "av": -13,
-    "p": 12
+    "a": 15,
+    "y": 31,
+    "av": -16,
+    "p": 9,
+    "logo": "armalar/yenibogazici-dsk.webp"
    },
    {
     "sira": 14,
     "takim": "Çello Dikmen Gücü SK",
-    "o": 14,
+    "o": 13,
     "g": 1,
     "b": 4,
-    "m": 9,
-    "a": 14,
-    "y": 34,
-    "av": -20,
-    "p": 7
+    "m": 8,
+    "a": 13,
+    "y": 30,
+    "av": -17,
+    "p": 7,
+    "logo": "armalar/cello-dikmen-gucu-sk.webp"
    },
    {
     "sira": 15,
@@ -4588,7 +3693,8 @@
     "a": 18,
     "y": 78,
     "av": -60,
-    "p": 3
+    "p": 3,
+    "logo": "armalar/gecitkale-gsk.webp"
    }
   ],
   "AKSA A2 Süper Lig": [
@@ -4602,7 +3708,8 @@
     "a": 70,
     "y": 9,
     "av": 61,
-    "p": 38
+    "p": 38,
+    "logo": "armalar/dumlupinar-tsk.webp"
    },
    {
     "sira": 2,
@@ -4614,7 +3721,8 @@
     "a": 65,
     "y": 6,
     "av": 59,
-    "p": 36
+    "p": 36,
+    "logo": "armalar/dogan-turk-birligi.webp"
    },
    {
     "sira": 3,
@@ -4626,7 +3734,8 @@
     "a": 60,
     "y": 14,
     "av": 46,
-    "p": 32
+    "p": 32,
+    "logo": "armalar/magusa-turk-gucu.webp"
    },
    {
     "sira": 4,
@@ -4638,7 +3747,8 @@
     "a": 54,
     "y": 20,
     "av": 34,
-    "p": 25
+    "p": 25,
+    "logo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
    },
    {
     "sira": 5,
@@ -4650,7 +3760,8 @@
     "a": 34,
     "y": 28,
     "av": 6,
-    "p": 25
+    "p": 25,
+    "logo": "armalar/baf-ulku-yurdu.webp"
    },
    {
     "sira": 6,
@@ -4662,7 +3773,8 @@
     "a": 34,
     "y": 42,
     "av": -8,
-    "p": 22
+    "p": 22,
+    "logo": "armalar/aslankoy-gsd.webp"
    },
    {
     "sira": 7,
@@ -4674,7 +3786,8 @@
     "a": 25,
     "y": 17,
     "av": 8,
-    "p": 21
+    "p": 21,
+    "logo": "armalar/esentepe-kskk.webp"
    },
    {
     "sira": 8,
@@ -4686,7 +3799,8 @@
     "a": 33,
     "y": 29,
     "av": 4,
-    "p": 20
+    "p": 20,
+    "logo": "armalar/cihangir-gsk.webp"
    },
    {
     "sira": 9,
@@ -4698,7 +3812,8 @@
     "a": 34,
     "y": 30,
     "av": 4,
-    "p": 18
+    "p": 18,
+    "logo": "armalar/kucuk-kaymakli-tsk.webp"
    },
    {
     "sira": 10,
@@ -4710,7 +3825,8 @@
     "a": 31,
     "y": 45,
     "av": -14,
-    "p": 18
+    "p": 18,
+    "logo": "armalar/yenicami-ak.webp"
    },
    {
     "sira": 11,
@@ -4722,7 +3838,8 @@
     "a": 37,
     "y": 33,
     "av": 4,
-    "p": 16
+    "p": 16,
+    "logo": "armalar/degirmenlik-sk.webp"
    },
    {
     "sira": 12,
@@ -4734,7 +3851,8 @@
     "a": 23,
     "y": 31,
     "av": -8,
-    "p": 14
+    "p": 14,
+    "logo": "armalar/alsancak-yesilova-sk.webp"
    },
    {
     "sira": 13,
@@ -4746,7 +3864,8 @@
     "a": 15,
     "y": 32,
     "av": -17,
-    "p": 8
+    "p": 8,
+    "logo": "armalar/cetinkaya-tsk.webp"
    },
    {
     "sira": 14,
@@ -4758,7 +3877,8 @@
     "a": 16,
     "y": 77,
     "av": -61,
-    "p": 6
+    "p": 6,
+    "logo": "armalar/karsiyaka-sk.webp"
    },
    {
     "sira": 15,
@@ -4770,7 +3890,8 @@
     "a": 11,
     "y": 129,
     "av": -118,
-    "p": 3
+    "p": 3,
+    "logo": "armalar/mesarya-sk.webp"
    }
   ],
   "AKSA A2 1.Lig": [
@@ -4784,7 +3905,8 @@
     "a": 57,
     "y": 9,
     "av": 48,
-    "p": 34
+    "p": 34,
+    "logo": "armalar/gocmenkoy-i-ysk.webp"
    },
    {
     "sira": 2,
@@ -4796,7 +3918,8 @@
     "a": 53,
     "y": 9,
     "av": 44,
-    "p": 34
+    "p": 34,
+    "logo": "armalar/turk-ocagi-limasol-sk.webp"
    },
    {
     "sira": 3,
@@ -4808,7 +3931,8 @@
     "a": 48,
     "y": 12,
     "av": 36,
-    "p": 34
+    "p": 34,
+    "logo": "armalar/m-haciali-yilmazkoy-sk.webp"
    },
    {
     "sira": 4,
@@ -4820,7 +3944,8 @@
     "a": 39,
     "y": 19,
     "av": 20,
-    "p": 27
+    "p": 27,
+    "logo": "armalar/gonyeli-sk.webp"
    },
    {
     "sira": 5,
@@ -4832,7 +3957,8 @@
     "a": 35,
     "y": 12,
     "av": 23,
-    "p": 25
+    "p": 25,
+    "logo": "armalar/yenibogazici-dsk.webp"
    },
    {
     "sira": 6,
@@ -4844,7 +3970,8 @@
     "a": 35,
     "y": 21,
     "av": 14,
-    "p": 24
+    "p": 24,
+    "logo": "armalar/dnd-l-gencler-birligi-sk.webp"
    },
    {
     "sira": 7,
@@ -4856,7 +3983,8 @@
     "a": 33,
     "y": 10,
     "av": 23,
-    "p": 23
+    "p": 23,
+    "logo": "armalar/duzkaya-kosk.webp"
    },
    {
     "sira": 8,
@@ -4868,7 +3996,8 @@
     "a": 30,
     "y": 20,
     "av": 10,
-    "p": 23
+    "p": 23,
+    "logo": "armalar/lapta-turk-birligi-sk.webp"
    },
    {
     "sira": 9,
@@ -4880,7 +4009,8 @@
     "a": 21,
     "y": 22,
     "av": -1,
-    "p": 18
+    "p": 18,
+    "logo": "armalar/karaoglanoglu-sk.webp"
    },
    {
     "sira": 10,
@@ -4892,7 +4022,8 @@
     "a": 13,
     "y": 19,
     "av": -6,
-    "p": 17
+    "p": 17,
+    "logo": "armalar/mormenekse-gbsk.webp"
    },
    {
     "sira": 11,
@@ -4904,7 +4035,8 @@
     "a": 22,
     "y": 48,
     "av": -26,
-    "p": 12
+    "p": 12,
+    "logo": "armalar/maras-gsk.webp"
    },
    {
     "sira": 12,
@@ -4916,7 +4048,8 @@
     "a": 15,
     "y": 35,
     "av": -20,
-    "p": 11
+    "p": 11,
+    "logo": "armalar/lefke-tsk.webp"
    },
    {
     "sira": 13,
@@ -4928,7 +4061,8 @@
     "a": 10,
     "y": 40,
     "av": -30,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/akdogan-sk.webp"
    },
    {
     "sira": 14,
@@ -4940,7 +4074,8 @@
     "a": 22,
     "y": 45,
     "av": -23,
-    "p": 5
+    "p": 5,
+    "logo": "armalar/cello-dikmen-gucu-sk.webp"
    },
    {
     "sira": 15,
@@ -4952,7 +4087,8 @@
     "a": 4,
     "y": 116,
     "av": -112,
-    "p": 0
+    "p": 0,
+    "logo": "armalar/gecitkale-gsk.webp"
    }
   ],
   "BTM 1.Lig Kırmızı Grup": [
@@ -4966,7 +4102,8 @@
     "a": 16,
     "y": 7,
     "av": 9,
-    "p": 19
+    "p": 19,
+    "logo": "armalar/tuzlaspor.webp"
    },
    {
     "sira": 2,
@@ -4978,7 +4115,8 @@
     "a": 11,
     "y": 5,
     "av": 6,
-    "p": 17
+    "p": 17,
+    "logo": "armalar/bogazici-sk.webp"
    },
    {
     "sira": 3,
@@ -4990,7 +4128,8 @@
     "a": 18,
     "y": 13,
     "av": 5,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp"
    },
    {
     "sira": 4,
@@ -5002,7 +4141,8 @@
     "a": 7,
     "y": 8,
     "av": -1,
-    "p": 12
+    "p": 12,
+    "logo": "armalar/dika-sk.webp"
    },
    {
     "sira": 5,
@@ -5014,7 +4154,8 @@
     "a": 17,
     "y": 15,
     "av": 2,
-    "p": 11
+    "p": 11,
+    "logo": "armalar/vadili-tcbsk.webp"
    },
    {
     "sira": 6,
@@ -5026,7 +4167,8 @@
     "a": 11,
     "y": 10,
     "av": 1,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/hamitkoy-shsk.webp"
    },
    {
     "sira": 7,
@@ -5038,7 +4180,8 @@
     "a": 14,
     "y": 17,
     "av": -3,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/alacan-group-turkmenkoy-ask.webp"
    },
    {
     "sira": 8,
@@ -5050,7 +4193,8 @@
     "a": 15,
     "y": 17,
     "av": -2,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/dortyol-sk.webp"
    },
    {
     "sira": 9,
@@ -5062,7 +4206,8 @@
     "a": 17,
     "y": 23,
     "av": -6,
-    "p": 6
+    "p": 6,
+    "logo": "armalar/kaplica-karadeniz-61-sk.webp"
    },
    {
     "sira": 10,
@@ -5074,7 +4219,8 @@
     "a": 10,
     "y": 21,
     "av": -11,
-    "p": 6
+    "p": 6,
+    "logo": "armalar/dipkarpaz-sk.webp"
    }
   ],
   "BTM 1.Lig Beyaz Grup": [
@@ -5088,7 +4234,8 @@
     "a": 27,
     "y": 11,
     "av": 16,
-    "p": 20
+    "p": 20,
+    "logo": "armalar/t-ersalici-tepebasi-sk.webp"
    },
    {
     "sira": 2,
@@ -5100,7 +4247,8 @@
     "a": 30,
     "y": 15,
     "av": 15,
-    "p": 17
+    "p": 17,
+    "logo": "armalar/ortakoy-sk.webp"
    },
    {
     "sira": 3,
@@ -5112,7 +4260,8 @@
     "a": 27,
     "y": 15,
     "av": 12,
-    "p": 15
+    "p": 15,
+    "logo": "armalar/binatli-ysk.webp"
    },
    {
     "sira": 4,
@@ -5124,7 +4273,8 @@
     "a": 14,
     "y": 6,
     "av": 8,
-    "p": 15
+    "p": 15,
+    "logo": "armalar/gaziveren-sk.webp"
    },
    {
     "sira": 5,
@@ -5136,7 +4286,8 @@
     "a": 16,
     "y": 10,
     "av": 6,
-    "p": 15
+    "p": 15,
+    "logo": "armalar/girne-halk-evi-sk.webp"
    },
    {
     "sira": 6,
@@ -5148,7 +4299,8 @@
     "a": 16,
     "y": 17,
     "av": -1,
-    "p": 14
+    "p": 14,
+    "logo": "armalar/yalova-sk.webp"
    },
    {
     "sira": 7,
@@ -5160,7 +4312,8 @@
     "a": 16,
     "y": 12,
     "av": 4,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/agirdag-bogaz-tsk.webp"
    },
    {
     "sira": 8,
@@ -5172,7 +4325,8 @@
     "a": 17,
     "y": 21,
     "av": -4,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/ysabel-pinarbasi-csk.webp"
    },
    {
     "sira": 9,
@@ -5184,7 +4338,8 @@
     "a": 12,
     "y": 33,
     "av": -21,
-    "p": 6
+    "p": 6,
+    "logo": "armalar/denizli-sk.webp"
    },
    {
     "sira": 10,
@@ -5196,7 +4351,8 @@
     "a": 8,
     "y": 21,
     "av": -13,
-    "p": 4
+    "p": 4,
+    "logo": "armalar/camlibel-skd.webp"
    },
    {
     "sira": 11,
@@ -5208,21 +4364,23 @@
     "a": 11,
     "y": 33,
     "av": -22,
-    "p": 4
+    "p": 4,
+    "logo": "armalar/akdeniz-kvsd.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Elit Lig": [
    {
     "sira": 1,
     "takim": "Mağusa Türk Gücü",
-    "o": 12,
-    "g": 11,
+    "o": 11,
+    "g": 10,
     "b": 1,
     "m": 0,
-    "a": 48,
-    "y": 8,
-    "av": 40,
-    "p": 34
+    "a": 41,
+    "y": 7,
+    "av": 34,
+    "p": 31,
+    "logo": "armalar/magusa-turk-gucu.webp"
    },
    {
     "sira": 2,
@@ -5234,19 +4392,21 @@
     "a": 30,
     "y": 13,
     "av": 17,
-    "p": 24
+    "p": 24,
+    "logo": "armalar/cetinkaya-tsk.webp"
    },
    {
     "sira": 3,
     "takim": "Doğan Türk Birliği",
-    "o": 12,
+    "o": 11,
     "g": 6,
     "b": 5,
-    "m": 1,
-    "a": 24,
-    "y": 11,
-    "av": 13,
-    "p": 23
+    "m": 0,
+    "a": 23,
+    "y": 8,
+    "av": 15,
+    "p": 23,
+    "logo": "armalar/dogan-turk-birligi.webp"
    },
    {
     "sira": 4,
@@ -5258,31 +4418,34 @@
     "a": 18,
     "y": 15,
     "av": 3,
-    "p": 20
+    "p": 20,
+    "logo": "armalar/gonyeli-sk.webp"
    },
    {
     "sira": 5,
     "takim": "Türk Ocağı Limasol SK",
-    "o": 12,
+    "o": 11,
     "g": 6,
     "b": 1,
-    "m": 5,
-    "a": 16,
-    "y": 23,
-    "av": -7,
-    "p": 19
+    "m": 4,
+    "a": 15,
+    "y": 16,
+    "av": -1,
+    "p": 19,
+    "logo": "armalar/turk-ocagi-limasol-sk.webp"
    },
    {
     "sira": 6,
     "takim": "DND L. Gençler Birliği SK",
-    "o": 12,
-    "g": 5,
+    "o": 11,
+    "g": 4,
     "b": 2,
     "m": 5,
-    "a": 28,
-    "y": 18,
-    "av": 10,
-    "p": 17
+    "a": 25,
+    "y": 17,
+    "av": 8,
+    "p": 14,
+    "logo": "armalar/dnd-l-gencler-birligi-sk.webp"
    },
    {
     "sira": 7,
@@ -5294,7 +4457,8 @@
     "a": 20,
     "y": 24,
     "av": -4,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/dumlupinar-tsk.webp"
    },
    {
     "sira": 8,
@@ -5306,7 +4470,8 @@
     "a": 16,
     "y": 22,
     "av": -6,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/gocmenkoy-i-ysk.webp"
    },
    {
     "sira": 9,
@@ -5318,7 +4483,8 @@
     "a": 14,
     "y": 41,
     "av": -27,
-    "p": 7
+    "p": 7,
+    "logo": "armalar/binatli-ysk.webp"
    },
    {
     "sira": 10,
@@ -5330,7 +4496,8 @@
     "a": 8,
     "y": 47,
     "av": -39,
-    "p": 3
+    "p": 3,
+    "logo": "armalar/yenicami-ak.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup": [
@@ -5344,7 +4511,8 @@
     "a": 25,
     "y": 10,
     "av": 15,
-    "p": 12
+    "p": 12,
+    "logo": "armalar/yalova-sk.webp"
    },
    {
     "sira": 2,
@@ -5356,7 +4524,8 @@
     "a": 7,
     "y": 2,
     "av": 5,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/baf-ulku-yurdu.webp"
    },
    {
     "sira": 3,
@@ -5368,7 +4537,8 @@
     "a": 7,
     "y": 5,
     "av": 2,
-    "p": 6
+    "p": 6,
+    "logo": "armalar/lefke-tsk.webp"
    },
    {
     "sira": 4,
@@ -5380,7 +4550,8 @@
     "a": 9,
     "y": 18,
     "av": -9,
-    "p": 4
+    "p": 4,
+    "logo": "armalar/alaykoy-genclik-sk.webp"
    },
    {
     "sira": 5,
@@ -5392,7 +4563,8 @@
     "a": 3,
     "y": 16,
     "av": -13,
-    "p": 0
+    "p": 0,
+    "logo": "armalar/m-haciali-yilmazkoy-sk.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Bölgesel Lig 2.Grup": [
@@ -5406,7 +4578,8 @@
     "a": 17,
     "y": 4,
     "av": 13,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/kucuk-kaymakli-tsk.webp"
    },
    {
     "sira": 2,
@@ -5418,7 +4591,8 @@
     "a": 18,
     "y": 10,
     "av": 8,
-    "p": 8
+    "p": 8,
+    "logo": "armalar/taskent-tsk.webp"
    },
    {
     "sira": 3,
@@ -5430,7 +4604,8 @@
     "a": 10,
     "y": 12,
     "av": -2,
-    "p": 7
+    "p": 7,
+    "logo": "armalar/cello-dikmen-gucu-sk.webp"
    },
    {
     "sira": 4,
@@ -5442,7 +4617,8 @@
     "a": 10,
     "y": 11,
     "av": -1,
-    "p": 5
+    "p": 5,
+    "logo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
    },
    {
     "sira": 5,
@@ -5454,7 +4630,8 @@
     "a": 6,
     "y": 24,
     "av": -18,
-    "p": 0
+    "p": 0,
+    "logo": "armalar/yenikent-percinci-sk.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Bölgesel Lig 3.Grup": [
@@ -5468,7 +4645,8 @@
     "a": 9,
     "y": 5,
     "av": 4,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/duzkaya-kosk.webp"
    },
    {
     "sira": 2,
@@ -5480,7 +4658,8 @@
     "a": 5,
     "y": 6,
     "av": -1,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/alsancak-yesilova-sk.webp"
    },
    {
     "sira": 3,
@@ -5492,7 +4671,8 @@
     "a": 9,
     "y": 6,
     "av": 3,
-    "p": 7
+    "p": 7,
+    "logo": "armalar/lapta-turk-birligi-sk.webp"
    },
    {
     "sira": 4,
@@ -5504,7 +4684,8 @@
     "a": 7,
     "y": 6,
     "av": 1,
-    "p": 7
+    "p": 7,
+    "logo": "armalar/akdeniz-spor-birligi.webp"
    },
    {
     "sira": 5,
@@ -5516,7 +4697,8 @@
     "a": 3,
     "y": 10,
     "av": -7,
-    "p": 0
+    "p": 0,
+    "logo": "armalar/girne-halk-evi-sk.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Bölgesel Lig 4.Grup": [
@@ -5530,7 +4712,8 @@
     "a": 27,
     "y": 8,
     "av": 19,
-    "p": 15
+    "p": 15,
+    "logo": "armalar/degirmenlik-sk.webp"
    },
    {
     "sira": 2,
@@ -5542,7 +4725,8 @@
     "a": 17,
     "y": 6,
     "av": 11,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/cihangir-gsk.webp"
    },
    {
     "sira": 3,
@@ -5554,7 +4738,8 @@
     "a": 22,
     "y": 11,
     "av": 11,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/vadili-tcbsk.webp"
    },
    {
     "sira": 4,
@@ -5566,7 +4751,8 @@
     "a": 19,
     "y": 11,
     "av": 8,
-    "p": 10
+    "p": 10,
+    "logo": "armalar/yenibogazici-dsk.webp"
    },
    {
     "sira": 5,
@@ -5578,7 +4764,8 @@
     "a": 6,
     "y": 21,
     "av": -15,
-    "p": 4
+    "p": 4,
+    "logo": "armalar/akdogan-sk.webp"
    },
    {
     "sira": 6,
@@ -5590,24 +4777,13 @@
     "a": 7,
     "y": 41,
     "av": -34,
-    "p": 0
+    "p": 0,
+    "logo": "armalar/sinde-ask.webp"
    }
   ],
   "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup": [
    {
     "sira": 1,
-    "takim": "1461 İskele Trabzonspor",
-    "o": 6,
-    "g": 4,
-    "b": 1,
-    "m": 1,
-    "a": 17,
-    "y": 7,
-    "av": 10,
-    "p": 13
-   },
-   {
-    "sira": 2,
     "takim": "Maraş GSK",
     "o": 6,
     "g": 4,
@@ -5616,19 +4792,34 @@
     "a": 14,
     "y": 7,
     "av": 7,
-    "p": 13
+    "p": 13,
+    "logo": "armalar/maras-gsk.webp"
+   },
+   {
+    "sira": 2,
+    "takim": "1461 İskele Trabzonspor",
+    "o": 5,
+    "g": 4,
+    "b": 0,
+    "m": 1,
+    "a": 16,
+    "y": 6,
+    "av": 10,
+    "p": 12,
+    "logo": "armalar/1461-i-skele-trabzonspor.webp"
    },
    {
     "sira": 3,
     "takim": "Mehmetçik TÇBSK",
-    "o": 6,
+    "o": 5,
     "g": 3,
-    "b": 2,
+    "b": 1,
     "m": 1,
-    "a": 14,
-    "y": 9,
+    "a": 13,
+    "y": 8,
     "av": 5,
-    "p": 11
+    "p": 10,
+    "logo": "armalar/mehmetcik-tcbsk.webp"
    },
    {
     "sira": 4,
@@ -5640,7 +4831,8 @@
     "a": 8,
     "y": 16,
     "av": -8,
-    "p": 9
+    "p": 9,
+    "logo": "armalar/civisil-sk.webp"
    },
    {
     "sira": 5,
@@ -5652,7 +4844,8 @@
     "a": 8,
     "y": 11,
     "av": -3,
-    "p": 4
+    "p": 4,
+    "logo": "armalar/mutluyaka-hsk.webp"
    },
    {
     "sira": 6,
@@ -5664,7 +4857,8 @@
     "a": 6,
     "y": 17,
     "av": -11,
-    "p": 1
+    "p": 1,
+    "logo": "armalar/tuzlaspor.webp"
    }
   ]
  }
