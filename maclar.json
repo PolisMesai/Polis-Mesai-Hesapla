@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T12:44:24+02:00",
+ "guncelleme": "2026-12-20T12:50:04+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2038,8 +2038,8 @@
      "ev": "Gaziveren SK",
      "dep": "T. Ersalıcı Tepebaşı SK",
      "saha": "Gaziveren Hüseyin Özkorkut Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 3,
+     "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/9c/1e1d15b0-4af2-4f03-8d07-044aed1a4a79-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/e1/7f71f535-14f7-41f5-8b8b-ce741e521814-canonical.webp"
