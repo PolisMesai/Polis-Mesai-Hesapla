@@ -6199,9 +6199,11 @@
       .mp-select-btn .mp-sel-check { opacity: 0; }
       .mp-select-btn.on { background: var(--primary); color: #f2c94c; }
       .mp-select-btn.on .mp-sel-check { opacity: 1; }
-      /* Maç kartı satırı: takip yıldızı | tik seçim kutusu |
-         yazısız WhatsApp simgesi; Görev olarak ekle altta
-         tam genişlikte kalır (Caner, 2026-12-19) */
+      /* Maç kartı satırı: Takip Et düğmesi | tik seçim
+         kutusu | yazısız WhatsApp simgesi; Görev olarak
+         ekle altta tam genişlikte kalır (Caner,
+         2026-12-19; Takip Et düğmesi 2026-12-20'de eski
+         yerine geri geldi) */
       .mp-match.open .mp-actions { display: flex; }
       .mp-actions { align-items: center; }
       .mp-actions .mp-follow-btn { min-height: 44px; }
@@ -6512,22 +6514,23 @@
         justify-content: space-between; gap: 10px; flex-wrap: wrap;
       }
       .mp-fi-actions .mp-fi-go { margin-top: 0; }
-      /* Takip yıldızı: maç kartında boş/dolu yıldız
-         denetimi; panel kartında dolu altın yıldız.
-         Dokunma alanı en az 44px (Caner, 2026-12-20) */
-      .mp-actions .mp-star-btn {
-        flex: 0 0 auto; width: 48px; min-width: 48px; height: 48px; min-height: 48px;
-        padding: 0; justify-content: center; border-radius: 14px;
-      }
-      .mp-star-btn.on { background: #fdf6e0; border-color: #b07d00; color: #b07d00; }
+      /* Sıralama yıldızı (Caner, 2026-12-20): yalnızca
+         takip edilen maçların panel kartlarında sağ üstte
+         durur. Sönükken renksizdir; tıklanınca sarı olur
+         ve maç panelde başlangıç saatine göre üst gruba
+         geçer. Takip denetimi değildir; takip maç
+         kartındaki Takip Et düğmesiyle yapılır. Dokunma
+         alanı en az 44px. */
       .mp-fi-league { align-items: center; gap: 8px; }
       .mp-fi-star {
         margin-left: auto; flex: 0 0 auto; width: 44px; min-width: 44px; height: 44px; min-height: 44px;
         display: inline-flex; align-items: center; justify-content: center;
-        border-radius: 12px; border: 1.5px solid #b07d00; background: #fdf6e0; color: #b07d00;
+        border-radius: 12px; border: 1.5px solid var(--line); background: transparent; color: var(--ink-soft);
         cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent;
       }
-      .mp-fi-star:active { background: #f6dc8a; }
+      .mp-fi-star.on { border-color: #b07d00; background: #fdf6e0; color: #b07d00; }
+      .mp-fi-star:active { filter: brightness(.94); }
+      .mp-fi-star.on:active { background: #f6dc8a; }
       .mp-fi-star:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
       .mp-unfollow-btn {
         display: inline-flex; align-items: center; gap: 5px;
@@ -6662,6 +6665,40 @@
         .mp-detail-back { background: #fdf6e0; color: #7a5b00; }
         .mp-select-btn { background: #fdf6e0; color: #7a5b00; }
         .mp-chip { border-color: #c9930a; }
+      }
+
+      /* v78 (Caner, 2026-12-20): takım isimleri kendi
+         tarafında kalır. Ev sahibi sol yarıda, konuk sağ
+         yarıda; skor ortada sabit. Uzun isim kendi
+         sütunu içinde alt satıra geçer, karşı tarafa
+         taşmaz. Düzen maç kartında, takip panelinde ve
+         bildirim penceresinde aynıdır. */
+      .mp-detail-teams, .mp-teams, .mp-fi-teams, .mp-pop-score {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: start; column-gap: 8px;
+      }
+      .mp-detail-teams { align-items: start; }
+      .mp-detail-team { min-width: 0; }
+      .mp-detail-team .mp-dt-name {
+        overflow-wrap: anywhere; word-break: break-word; hyphens: none;
+      }
+      .mp-detail-score { justify-self: center; }
+      .mp-team { min-width: 0; }
+      .mp-team span { min-width: 0; overflow-wrap: anywhere; }
+      .mp-fi-teams {
+        font-size: clamp(.82rem, 3.6vw, 1rem); line-height: 1.3;
+      }
+      .mp-fi-home, .mp-fi-away, .mp-pop-home, .mp-pop-away {
+        min-width: 0; overflow-wrap: anywhere; word-break: break-word; hyphens: none;
+      }
+      .mp-fi-home, .mp-pop-home { text-align: right; }
+      .mp-fi-away, .mp-pop-away { text-align: left; }
+      .mp-fi-score, .mp-fi-vs, .mp-pop-num {
+        justify-self: center; text-align: center; white-space: nowrap;
+      }
+      .mp-pop-score {
+        font-size: clamp(1rem, 4.6vw, 1.3rem); align-items: start;
       }
 
       /* v39 (Caner, 2026-12-19): KKTC Tüm Lig Fikstürleri
@@ -37845,10 +37882,15 @@
       var MP_SCORE_KEY = "polis-mesai-mac-skor-v1";
       var MP_NOTICE_KEY = "polis-mesai-mac-bildirim-v1";
       var MP_PENDING_POP_KEY = "polis-mesai-mac-bekleyen-bildirim-v1";
+      var MP_STAR_KEY = "polis-mesai-mac-yildiz-v1";
       var MP_STAR_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
-      /* Takip yıldızı (Caner, 2026-12-20): takip edilmeyen
-         maçta boş yıldız, takip edilen maçta dolu altın
-         yıldız. Yıldıza dokununca takip açılır/kapanır. */
+      /* Sıralama yıldızı (Caner, 2026-12-20): takip
+         denetimi değildir. Yalnızca takip edilen maçların
+         panel kartlarında sağ üstte görünür; sönükken
+         renksiz, tıklanınca sarı olur. Sarı yıldızlı
+         maçlar panelde başlangıç saatine göre üstte
+         sıralanır. Takip, maç kartındaki Takip Et
+         düğmesiyle yapılır. */
       function mpStarSvg(on, size) {
         var s = size || 17;
         return "<svg class='mp-star-icon' data-filled='" + (on ? "true" : "false") +
@@ -37862,6 +37904,12 @@
       }
       function mpSaveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
       var mpFollowSet = mpLoadJson(MP_FOLLOW_KEY, {});
+      if (!mpFollowSet || typeof mpFollowSet !== "object" || Array.isArray(mpFollowSet)) mpFollowSet = {};
+      /* Yıldız durumu maç başına telefonda saklanır;
+         yalnızca takip edilen maçlarda anlamlıdır, takibi
+         bırakınca silinir (Caner, 2026-12-20). */
+      var mpStarSet = mpLoadJson(MP_STAR_KEY, {});
+      if (!mpStarSet || typeof mpStarSet !== "object" || Array.isArray(mpStarSet)) mpStarSet = {};
       var mpSeenSet = mpLoadJson(MP_SEEN_KEY, null);
       /* Skor durumu: takip edilen maçta son bilinen skor (s)
          ve penceresi gösterilmiş gol sayısı (a) saklanır.
@@ -37882,6 +37930,7 @@
       if (!mpNoticeSet || typeof mpNoticeSet !== "object" || Array.isArray(mpNoticeSet)) mpNoticeSet = {};
       function mpFollowKeyOf(m) { return (m.slug || m.lig || "") + "|" + m.tarih + "|" + m.ev + "|" + m.dep; }
       function mpIsFollowed(m) { return !!mpFollowSet[mpFollowKeyOf(m)]; }
+      function mpIsStarred(m) { return !!mpStarSet[mpFollowKeyOf(m)]; }
       function mpNoticeOf(m) {
         var v = mpNoticeSet[mpFollowKeyOf(m)];
         if (!v) return null;
@@ -37910,6 +37959,9 @@
       function mpClearMatchTracking(m) {
         var key = mpFollowKeyOf(m);
         mpDropPopForMatch(m);
+        /* Takibi bırakınca yıldız durumu da silinir. */
+        delete mpStarSet[key];
+        mpSaveJson(MP_STAR_KEY, mpStarSet);
         delete mpNoticeSet[key];
         mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
         delete mpScoreSet[key];
@@ -37975,13 +38027,26 @@
         mpRenderList();
         mpUpdateSelectBar();
       }
+      /* Takip Et düğmesi eski yerinde (maç kartı satırının
+         başında): takip bu düğmeyle açılır/kapanır; yıldız
+         takip denetimi değildir (Caner, 2026-12-20). */
       function mpFollowBtnHtml(m) {
         var on = mpIsFollowed(m);
         var label = on ? "Takibi Bırak" : "Takip Et";
-        return "<button type='button' class='mp-follow-btn mp-star-btn" + (on ? " on" : "") +
+        return "<button type='button' class='mp-follow-btn" + (on ? " on" : "") +
           "' data-mp-follow='" + m.id + "' aria-pressed='" + (on ? "true" : "false") +
-          "' aria-label='" + label + "' title='" + label + "'>" +
-          mpStarSvg(on, 26) + "</button>";
+          "' aria-label='" + label + "' title='" + label + "'>" + label + "</button>";
+      }
+      /* Panel kartındaki yıldıza tıklanınca yıldız durumu
+         değişir ve panel yeni sırayla yenilenir. */
+      function mpToggleStar(id) {
+        var m = mpFlatten().filter(function (x) { return x.id === id; })[0];
+        if (!m || !mpIsFollowed(m)) return;
+        var key = mpFollowKeyOf(m);
+        if (mpStarSet[key]) delete mpStarSet[key];
+        else mpStarSet[key] = 1;
+        mpSaveJson(MP_STAR_KEY, mpStarSet);
+        mpOpenFollowSheet();
       }
       function mpEventId(m, e) {
         return mpFollowKeyOf(m) + "|" + (e.dk || "") + "|" + (e.tur || "") + "|" + (e.oyuncu || "") + "|" + (e.takim || "");
@@ -39482,6 +39547,15 @@
         return mpShortTeamName(m.ev) + " " + p[0] + " - " + p[1] + " " +
           mpShortTeamName(m.dep);
       }
+      /* Bildirim penceresinde skor satırı: ev sahibi sol
+         yarıda, skor ortada, konuk sağ yarıda; uzun isim
+         kendi tarafında sarar (Caner, 2026-12-20) */
+      function mpPopScoreHtml(m, item) {
+        var p = mpPopScoreParts(m, item);
+        return "<span class='mp-pop-home'>" + esc(mpShortTeamName(m.ev)) + "</span>" +
+          "<span class='mp-pop-num'>" + p[0] + " - " + p[1] + "</span>" +
+          "<span class='mp-pop-away'>" + esc(mpShortTeamName(m.dep)) + "</span>";
+      }
       function mpShortScoreSpeech(m, item) {
         var p = mpPopScoreParts(m, item);
         return mpShortTeamName(m.ev) + " " + p[0] + ", " +
@@ -39858,7 +39932,7 @@
           mpNotifySound();
           mpSpeakPop(mpPopSpeechText(m, e, item), notifyCurrentWaitMs + 80, m, mpNoticeDetailText(m, e, item));
         }
-        score.textContent = mpPopScoreText(m, item);
+        score.innerHTML = mpPopScoreHtml(m, item);
         queue.textContent = "";
         queue.hidden = true;
         document.getElementById("mpEventPop").hidden = false;
@@ -39878,16 +39952,18 @@
         if (mpData) mpCheckFollowEvents();
       });
       window.addEventListener("pageshow", function () { mpShowPendingPop(); });
-      /* Takip edilen maçlar başlangıç saatine göre
-         sıralanır (Caner, 2026-12-20): tarih + başlangıç
-         saati artan, erken başlayan üstte. Saatler KKTC
-         saatidir; başlangıç anı mpStartMs ile bulunur.
-         Aynı saatte başlayanlarda listedeki mevcut sıra
-         korunur. */
+      /* Takip edilen maçlar panelde önce sarı yıldızlılar
+         başlangıç saatine göre, sonra yıldızsızlar
+         başlangıç saatine göre sıralanır (Caner,
+         2026-12-20): tarih + başlangıç saati artan, erken
+         başlayan üstte. Saatler KKTC saatidir; başlangıç
+         anı mpStartMs ile bulunur. Aynı saatte
+         başlayanlarda listedeki mevcut sıra korunur. */
       function mpFollowedMatches() {
         return mpFlatten().filter(function (m) { return mpIsFollowed(m); })
-          .map(function (m, i) { return { m: m, i: i, s: mpStartMs(m) }; })
+          .map(function (m, i) { return { m: m, i: i, s: mpStartMs(m), y: mpIsStarred(m) ? 0 : 1 }; })
           .sort(function (a, b) {
+            if (a.y !== b.y) return a.y - b.y;
             if (a.s !== null && b.s !== null && a.s !== b.s) return a.s - b.s;
             if (a.s !== null && b.s === null) return -1;
             if (a.s === null && b.s !== null) return 1;
@@ -39962,7 +40038,7 @@
         var keepScroll = sheetEl && !sheetEl.hidden ? box.scrollTop : 0;
         var list = mpFollowedMatches();
         if (!list.length) {
-          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki yıldıza dokunarak maç takip edebilirsiniz.</p>";
+          box.innerHTML = "<p class='mp-follow-note'>Takip ettiğiniz maç yok. Maç kartındaki Takip Et düğmesiyle maç takip edebilirsiniz.</p>";
         } else {
           box.innerHTML = list.map(function (m) {
             var live = mpIsLive(m, Date.now());
@@ -39988,22 +40064,24 @@
             } else {
               statusBadge = "<span class='mp-fi-state'>" + (m.saat ? "Saat " + esc(m.saat.replace(":", ".")) : "Oynanacak") + "</span>";
             }
+            var starred = mpIsStarred(m);
             return "<div class='mp-swipe-wrap' data-mp-swipe='" + m.id + "'>" +
               "<div class='mp-swipe-bg mp-swipe-share' aria-hidden='true'>" + MP_WA_SVG + "Paylaş</div>" +
-              "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak" + mpStarSvg(true, 17) + "</div>" +
+              "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak</div>" +
               "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
               "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span>" +
-              "<button type='button' class='mp-fi-star on' data-mp-unfollow='" + m.id +
-              "' aria-pressed='true' aria-label='" + esc(m.ev + " - " + m.dep) +
-              " maçının takibini bırak' title='Takibi Bırak'>" + mpStarSvg(true, 24) + "</button></div>" +
+              "<button type='button' class='mp-fi-star" + (starred ? " on" : "") + "' data-mp-star='" + m.id +
+              "' aria-pressed='" + (starred ? "true" : "false") + "' aria-label='" + esc(m.ev + " - " + m.dep) +
+              (starred ? " maçının yıldızını kaldır" : " maçını yıldızla öne al") +
+              "' title='" + (starred ? "Yıldızı kaldır" : "Yıldızla öne al") + "'>" + mpStarSvg(starred, 24) + "</button></div>" +
               "<div class='mp-fi-headrow'><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(mpDateText(m.tarih)) + (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>" +
               (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "<span></span>") +
               statusBadge + "</div>" +
               (minText ? "<div class='mp-fi-minrow'>" + esc(minText) + "</div>" : "") +
-              "<div class='mp-fi-teams'>" + esc(m.ev) + " " + (scored || live
+              "<div class='mp-fi-teams'><span class='mp-fi-home'>" + esc(m.ev) + "</span>" + (scored || live
                 ? "<span class='mp-fi-score'>" + (scored ? m.skorEv + " - " + m.skorDep : "0 - 0") + "</span>"
-                : "<span class='mp-fi-vs'>vs</span>") + " " + esc(m.dep) + "</div>" +
+                : "<span class='mp-fi-vs'>vs</span>") + "<span class='mp-fi-away'>" + esc(m.dep) + "</span></div>" +
               (notice ? "<div class='mp-fi-notice' data-mp-notice='" + m.id + "'><span>Son bildirim</span>" +
                 "<p class='mp-fi-notice-speech'>" + esc(notice.speech) + "</p>" +
                 (notice.detail && notice.detail !== notice.speech
@@ -40012,7 +40090,7 @@
               "<div class='mp-fi-voice' data-mp-voice-body='macskor-" + m.id + "' hidden><p>" + esc(mpScoreSpeechText(m)) + "</p></div>" +
               "<div class='mp-fi-actions'>" +
               "<button type='button' class='mp-unfollow-btn' data-mp-unfollow='" + m.id +
-              "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>" + mpStarSvg(true, 17) + "Takibi Bırak</button>" +
+              "' aria-label='" + esc(m.ev + " - " + m.dep) + " maçının takibini bırak'>Takibi Bırak</button>" +
               "<div class='mp-fi-go'>Maçın olduğu yere git" +
               "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></div></div>" +
               "</div></div>";
@@ -40037,9 +40115,11 @@
       function mpClearAllFollows() {
         mpDropAllPops();
         mpFollowSet = {};
+        mpStarSet = {};
         mpNoticeSet = {};
         mpScoreSet = {};
         mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
+        mpSaveJson(MP_STAR_KEY, mpStarSet);
         mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
         mpSaveJson(MP_SCORE_KEY, mpScoreSet);
         var confirmEl = document.getElementById("mpClearConfirm");
@@ -40098,7 +40178,7 @@
           if (ev.pointerType === "mouse" && ev.button !== 0) return;
           var item = ev.target.closest ? ev.target.closest(".mp-follow-item") : null;
           if (!item) return;
-          if (ev.target.closest("[data-mp-unfollow]") || ev.target.closest("[data-ai-voice]")) return;
+          if (ev.target.closest("[data-mp-unfollow]") || ev.target.closest("[data-ai-voice]") || ev.target.closest("[data-mp-star]")) return;
           var wrap = item.closest(".mp-swipe-wrap");
           if (!wrap) return;
           st = {
@@ -40233,6 +40313,11 @@
           if (ev.target === sheet) { mpCloseFollowSheet(); return; }
           /* Kaydırma sonrası gelen tıklama maça götürmez */
           if (Date.now() < mpSwipeSuppressUntil) return;
+          /* Yıldız maça götürmez; yalnızca yıldız durumunu
+             değiştirir ve paneli yeni sırayla yeniler
+             (Caner, 2026-12-20). */
+          var starBtn = ev.target.closest("[data-mp-star]");
+          if (starBtn) { mpToggleStar(starBtn.getAttribute("data-mp-star")); return; }
           /* Takibi Bırak maça götürmez; yalnızca takibi
              kaldırır (Caner, 2026-12-19). */
           var unfollowBtn = ev.target.closest("[data-mp-unfollow]");
@@ -40245,7 +40330,7 @@
         if (sheet) sheet.addEventListener("keydown", function (ev) {
           if (ev.key !== "Enter" && ev.key !== " ") return;
           var item = ev.target.closest ? ev.target.closest("[data-mp-open]") : null;
-          if (!item || ev.target.closest("[data-ai-voice]") || ev.target.closest("[data-mp-unfollow]")) return;
+          if (!item || ev.target.closest("[data-ai-voice]") || ev.target.closest("[data-mp-unfollow]") || ev.target.closest("[data-mp-star]")) return;
           ev.preventDefault();
           goToMatch(item);
         });
@@ -40476,7 +40561,7 @@ function mpAddAsDuty(id) {
             return;
           }
           /* Aç/kapa yalnızca kartın ana alanıyla olur:
-             detay içeriği ve düğme satırı (takip yıldızı, tik
+             detay içeriği ve düğme satırı (Takip Et düğmesi, tik
              kutusu, WhatsApp simgesi, Görev olarak ekle)
              aç/kapayı tetiklemez (Caner, 2026-12-19). */
           if (ev.target.closest(".mp-inline")) return;
