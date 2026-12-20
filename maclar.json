@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T16:18:35+02:00",
+ "guncelleme": "2026-12-20T16:27:59+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2379,8 +2379,8 @@
      "ev": "Doğan Türk Birliği",
      "dep": "DND L. Gençler Birliği SK",
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 3,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
