@@ -1882,6 +1882,8 @@
         color: var(--excess-red); background: var(--primary-soft); padding: 0 3px;
       }
       .weekly-empty { text-align: center; color: var(--ink-soft); font-size: .88rem; padding: 10px 0; }
+      .weekly-month-total { text-align: center; color: var(--ink-soft); font-size: .84rem; font-weight: 700; margin: 8px 0 0; }
+      .weekly-month-total b { color: var(--ink); }
       .donut-svg { display: block; width: min(190px, 62vw); height: auto; margin: 0 auto; }
       .donut-center-total { font-size: 1.05rem; font-weight: 800; fill: var(--ink); }
       .donut-center-label { font-size: .62rem; font-weight: 700; fill: var(--ink-soft); }
@@ -5438,9 +5440,10 @@
       .dp-actions .btn { flex: 1 1 100px; min-height: 3.25rem; font-size: 1rem; }
       @media print { .date-picker-overlay { display: none !important; } }
 
-      /* Karşılama mesajı: sabah 08.00–12.00 arasında ilk açılışta
-         bir kez "Günaydın İyi Görevler Dilerim", gece 21.00–04.00
-         arasında uygulama kapatılırken bir kez "İyi Geceler" üstte
+      /* Karşılama mesajı: sabah 08.00–11.00 "Günaydın", gündüz
+         11.01–15.00 "İyi Günler", akşam 22.00–00.00 "İyi akşamlar"
+         ilk açılışta birer kez; gece 21.00–04.00 arasında uygulama
+         kapatılırken bir kez "İyi Geceler" üstte
          belirir; ekranda gerçekten göründükten sonra 15 saniye durup
          kendiliğinden silinir, dokununca da kapanır. Süre dolmadan
          uygulama arka plana alınırsa mesaj gösterilmiş sayılmaz;
@@ -6598,12 +6601,15 @@
           </div>
           <label class="greeting-never"><input type="checkbox" id="greetingNever"> Bir daha gösterme</label>
           <div class="greeting-never-confirm" id="greetingNeverConfirm" hidden>
-            <p>Bu mesajı bir daha görmeyeceksiniz</p>
+            <p>Mesaj kutusu bir daha gösterilmeyecek. Sesli karşılama gelmeye devam edecek.</p>
             <div class="greeting-name-row">
               <button id="greetingNeverOk" type="button">Tamam</button>
               <button id="greetingNeverNo" type="button">Hayır</button>
             </div>
           </div>
+        </div>
+        <div class="greeting-name-row">
+          <button id="greetingOkBtn" type="button">Tamam</button>
         </div>
       </div>
       <button class="greeting-close" id="greetingClose" type="button" aria-label="Mesajı kapat">&times;</button>
@@ -7442,7 +7448,7 @@
               <button id="settingsVoiceOn" type="button">Sesli</button>
               <button id="settingsVoiceOff" type="button">Sessiz</button>
             </div>
-            <label class="greeting-never" style="margin-top:8px"><input type="checkbox" id="settingsGreetOn"> Karşılama mesajlarını göster</label>
+            <label class="greeting-never" style="margin-top:8px"><input type="checkbox" id="settingsGreetOn"> Karşılama mesaj kutusunu göster</label>
           </section>
           <div class="approval-stamp" id="approvalStamp" hidden>Okudum ve onaylıyorum — <span class="approval-when" id="approvalWhen"></span></div>
           <div class="approval-pending" id="approvalPending" hidden>Bu bilgilendirme henüz onaylanmadı. Uygulama ilk açıldığında onay vermen gerekir; onay bir kez verilir ve bu cihazda saklanır.</div>
@@ -20919,7 +20925,8 @@
       function renderWeeklyWorkedChart(ym) {
         var box = document.getElementById("weeklyWorkedChart");
         if (!box) return;
-        var weeks = weeklyWorkedHours(ym);
+        var weekly = weeklyWorkedHours(ym);
+        var weeks = weekly.weeks;
         var maxTotal = 1;
         weeks.forEach(function (w) { if (w.total > maxTotal) maxTotal = w.total; });
         var barArea = 128;
@@ -20949,7 +20956,8 @@
         box.innerHTML = "<div class='weekly-chart'>" +
           "<div class='weekly-bars'>" + bars + "</div>" +
           "<div class='weekly-axis'></div>" +
-          "<div class='weekly-labels'>" + labels + "</div></div>";
+          "<div class='weekly-labels'>" + labels + "</div></div>" +
+          "<p class='weekly-month-total'>Bu ayın toplamı: <b>" + fmt(weekly.monthTotal) + " sa</b></p>";
       }
 
       function renderCalendar(ym, monthDuties) {
@@ -21243,12 +21251,18 @@
           next: (totalMinutes - sameMinutes) / 60
         };
       }
-      /* Haftalar Pazartesi-Pazar; ay sınırındaki haftalar
-         yalnızca ayın günleriyle hesaplanır. Her saat parçası,
-         ait olduğu takvim gününün Pazartesi haftasına yazılır:
-         Pazar başlayan vardiyanın gece yarısından sonrası
-         Pazartesi'ye ve ertesi haftaya geçer. Ay sınırında
-         parça kendi ayının grafiğinde görünür. */
+      /* Haftalar Pazartesi-Pazar ve hafta hafta hesaplanır:
+         ay sınırını aşan hafta, başladığı ayın grafiğinde
+         eksiksiz (Pazartesi-Pazar tam) görünür; örn. Aralık
+         grafiğinde 28 Ara-3 Oca çubuğu Ocak günlerine düşen
+         saatleri de içerir. Bakılan ayla kesişen her hafta
+         tam gösterilir. Ay toplamı ise saat parçasının ait
+         olduğu takvim ayına göre hesaplanır; haftalık çubuk
+         haftanın tamamını gösterdiği için ay toplamında
+         çift sayım olmaz. Her saat parçası, ait olduğu
+         takvim gününün Pazartesi haftasına yazılır: Pazar
+         başlayan vardiyanın gece yarısından sonrası
+         Pazartesi'ye ve ertesi haftaya geçer. */
       function mondayKeyOf(s) {
         var g = new Date(s + "T12:00:00").getDay(); /* 0=Pazar */
         return addDaysKey(s, -((g + 6) % 7));
@@ -21258,51 +21272,48 @@
         var first = dateStr(ym.y, ym.m, 1);
         var last = dateStr(ym.y, ym.m, daysInMonth);
         var ymKey = first.slice(0, 7);
+        var firstMonday = mondayKeyOf(first);
+        var lastMonday = mondayKeyOf(last);
+        var lastSunday = addDaysKey(lastMonday, 6);
         var weeks = [], byMonday = {};
-        function weekFor(target) {
-          if (target.slice(0, 7) !== ymKey) return null;
-          var monday = mondayKeyOf(target);
-          if (!byMonday[monday]) {
-            var sunday = addDaysKey(monday, 6);
-            var startKey = monday < first ? first : monday;
-            var endKey = sunday > last ? last : sunday;
-            byMonday[monday] = {
-              monday: monday,
-              start: +startKey.slice(8, 10),
-              end: +endKey.slice(8, 10),
-              total: 0
-            };
-            weeks.push(byMonday[monday]);
-          }
-          return byMonday[monday];
+        var monday;
+        for (monday = firstMonday; monday <= lastMonday; monday = addDaysKey(monday, 7)) {
+          byMonday[monday] = { monday: monday, total: 0 };
+          weeks.push(byMonday[monday]);
         }
+        var monthTotal = 0;
         function addPortion(target, hours) {
           if (!hours) return;
-          var w = weekFor(target);
+          var w = byMonday[mondayKeyOf(target)];
           if (w) w.total += hours;
+          if (target.slice(0, 7) === ymKey) monthTotal += hours;
         }
-        var d, s;
-        for (d = 1; d <= daysInMonth; d++) {
-          s = dateStr(ym.y, ym.m, d);
-          weekFor(s); /* boş haftalar da çubuk olarak görünür */
-        }
-        /* Kaynak günler: önceki ayın son günü (bu aya sarkan
-           parça için) + bu ayın bütün günleri. */
-        var src = addDaysKey(first, -1);
-        for (var i = 0; i <= daysInMonth; i++) {
+        /* Kaynak günler: ilk haftanın Pazartesi'sinden bir gün
+           öncesi (haftaya sarkan parça için) ile son haftanın
+           Pazar'ı arası. Ertesi ay hiç işlenmemiş olsa bile
+           hesap kaynak günden yapılır; ay sınırındaki parça
+           kendi haftasında ve kendi ayında görünür. */
+        var src = addDaysKey(firstMonday, -1);
+        while (src <= lastSunday) {
           var sp = workedDaySplit(src);
           addPortion(src, sp.same);
           addPortion(addDaysKey(src, 1), sp.next);
           src = addDaysKey(src, 1);
         }
-        weeks.sort(function (a, b) { return a.start - b.start; });
+        function dayLabel(key) {
+          return (+key.slice(8, 10)) + " " + MONTH_NAMES[+key.slice(5, 7) - 1].slice(0, 3);
+        }
         weeks.forEach(function (w) {
           w.total = Math.round(w.total * 100) / 100;
-          w.label = w.start === w.end
-            ? w.start + " " + MONTH_NAMES[ym.m - 1].slice(0, 3)
-            : w.start + "-" + w.end + " " + MONTH_NAMES[ym.m - 1].slice(0, 3);
+          var sunday = addDaysKey(w.monday, 6);
+          w.label = w.monday.slice(0, 7) === sunday.slice(0, 7)
+            ? (+w.monday.slice(8, 10)) + "-" + dayLabel(sunday)
+            : dayLabel(w.monday) + "-" + dayLabel(sunday);
         });
-        return weeks;
+        return {
+          weeks: weeks,
+          monthTotal: Math.round(monthTotal * 100) / 100
+        };
       }
       /* ---------- Gün saati penceresi ----------
          İşaretleme modunda güne dokununca açılır: işaret yoksa
@@ -39002,11 +39013,15 @@ function mpAddAsDuty(id) {
       "use strict";
 
       /* ---------- Karşılama mesajı ----------
-         Yalnızca iki mesaj vardır ve her biri sadece 1 kez görünür:
-         1) Gündüz 08.00–12.00 arasında uygulama ilk açıldığında
-            "Günaydın İyi Görevler Dilerim" (günde bir kez).
-         2) Akşam 21.00–04.00 arasında uygulama kapatılırken
-            "İyi Geceler" (o gece bir kez).
+         Üç karşılama penceresi vardır, her biri günde bir kez:
+         1) Sabah 08.00–11.00 arasında uygulama ilk açıldığında
+            "Günaydın <Ad>, iyi görevler dilerim."
+         2) Gündüz 11.01–15.00 arasında ilk açılışta
+            "İyi Günler <Ad>."
+         3) Akşam 22.00–00.00 arasında ilk açılışta
+            "İyi akşamlar <Ad>."
+         Ayrıca akşam 21.00–04.00 arasında uygulama kapatılırken
+         "İyi Geceler" (o gece bir kez).
          İki mesaj da ekranda gerçekten göründükten sonra 15 saniye
          durup kendiliğinden silinir; dokununca hemen kapanır.
          Süre dolmadan uygulama arka plana alınırsa mesaj gösterilmiş
@@ -39033,14 +39048,21 @@ function mpAddAsDuty(id) {
         var MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';
 
         var MORNING_KEY = "mesai-hesabi-gunaydin-gosterildi-v1";
+        var MIDDAY_KEY = "mesai-hesabi-iyi-gunler-gosterildi-v1";
         var EVENING_KEY = "mesai-hesabi-iyi-aksamlar-gosterildi-v1";
         var NAME_KEY = "mesai-hesabi-paylasim-adi-v1";
         var NAME_SUGGEST_KEY = "mesai-hesabi-ad-oneri-gosterildi-v1";
         var VOICE_KEY = "mesai-hesabi-karsilama-ses-v1";
         /* "Bir daha gösterme" tek seçimdir: Tamam denirse
-           sabah ve akşam karşılamalarının ikisi de bir daha
-           gösterilmez; Hayır denirse ikisi de sürer */
-        var GREET_OFF_KEY = "mesai-hesabi-karsilama-kapatildi-v1";
+           yalnızca mesaj kutusu gösterilmez; sesli karşılama
+           (Sesli seçiliyse) sabah, gündüz ve akşam
+           pencerelerinde günde birer kez gelmeye devam eder.
+           Hayır denirse
+           kutu günlük görünmeye devam eder. Kutu ayarlardan
+           geri açılabilir */
+        var GREET_BOX_HIDDEN_KEY = "mesai-hesabi-karsilama-kutu-gizli-v1";
+        var GREET_OFF_KEY = "mesai-hesabi-karsilama-kapatildi-v1"; /* eski kayıt */
+        var GREET_MONTHLY_KEY = "mesai-hesabi-karsilama-ayda-bir-v1"; /* eski kayıt */
         var NIGHT_KEY = "mesai-hesabi-iyi-geceler-gosterildi-v1";
         var NIGHT_PENDING_KEY = "mesai-hesabi-iyi-geceler-bekliyor-v1";
         var SHOW_MS = 15000;
@@ -39068,19 +39090,44 @@ function mpAddAsDuty(id) {
               ? "Günaydın " + name + ", iyi görevler dilerim."
               : "Günaydın, iyi görevler dilerim.";
           }
+          if (kind === "midday") {
+            return name ? "İyi Günler " + name + "." : "İyi Günler.";
+          }
           if (kind === "evening") {
             return name ? "İyi akşamlar " + name + "." : "İyi akşamlar.";
           }
           return "İyi Geceler";
         }
-        /* Sesli karşılama: sabit 1,25 hız; ses bitince pencere
-           kendiliğinden kapanır. Ses yoksa/izin yoksa yazı
-           yine görünür, süre dolunca kapanır */
+        /* Sesli karşılama: sabit 1,25 hız; ses bitse bile pencere
+           kapanmaz, 15 saniye ekranda kalır. Ses yoksa/izin yoksa
+           yazı yine görünür, süre dolunca kapanır */
         function greetingVoiceOn() {
           return storageGet(VOICE_KEY) !== "sessiz";
         }
-        function greetingOffKey() {
-          return GREET_OFF_KEY;
+        /* Eski kapatma/ayda-bir kayıtları varsa kutu gizli
+           sayılır; ses kuralı değişmez */
+        function migrateGreetingBoxHidden() {
+          if (storageGet(GREET_BOX_HIDDEN_KEY) === "1") {
+            storageRemove(GREET_OFF_KEY);
+            storageRemove(GREET_MONTHLY_KEY);
+            return;
+          }
+          if (storageGet(GREET_OFF_KEY) === "1" ||
+              storageGet(GREET_MONTHLY_KEY)) {
+            storageSet(GREET_BOX_HIDDEN_KEY, "1");
+            storageRemove(GREET_OFF_KEY);
+            storageRemove(GREET_MONTHLY_KEY);
+          }
+        }
+        function greetingBoxHidden() {
+          migrateGreetingBoxHidden();
+          return storageGet(GREET_BOX_HIDDEN_KEY) === "1";
+        }
+        function setGreetingBoxHidden(hidden) {
+          if (hidden) storageSet(GREET_BOX_HIDDEN_KEY, "1");
+          else storageRemove(GREET_BOX_HIDDEN_KEY);
+          storageRemove(GREET_OFF_KEY);
+          storageRemove(GREET_MONTHLY_KEY);
         }
         function speakGreeting(msg) {
           if (!greetingVoiceOn()) return;
@@ -39107,16 +39154,9 @@ function mpAddAsDuty(id) {
                 resumeMusicAfterVoice();
               }
             }
-            utter.onend = function () {
-              done();
-              if (activeMessage === msg && !msg.voiceHold) {
-                window.setTimeout(function () {
-                  if (activeMessage === msg && !msg.voiceHold) {
-                    completeActiveMessage();
-                  }
-                }, 500);
-              }
-            };
+            /* Ses bitince pencere kapanmaz: 15 saniyelik süre
+               dolunca kapanır; dokunmak da kapatır. */
+            utter.onend = done;
             utter.onerror = done;
             if (synth.paused && typeof synth.resume === "function") {
               synth.resume();
@@ -39129,7 +39169,6 @@ function mpAddAsDuty(id) {
           var day = d.getDate();
           return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
         }
-
         /* 21.00–04.00 arası tek gece sayılır: gece yarısından sonra
            kapanış da bir önceki akşam başlayan geceye yazılır. */
         function nightKeyFor(d) {
@@ -39206,19 +39245,27 @@ function mpAddAsDuty(id) {
 
         /* Bekleyen mesaj, gösterileceği ana kadar hâlâ geçerli mi?
            (Örn. kapı açıkken öğlen olduysa günaydın gösterilmez.) */
+        function minutesOfDay(d) {
+          return d.getHours() * 60 + d.getMinutes();
+        }
         function messageStillValid(msg) {
           if (msg.kind === "morning") {
             var now = new Date();
-            var h = now.getHours();
-            return h >= 8 && h < 11 && dateKey(now) === msg.key &&
-              storageGet(MORNING_KEY) !== msg.key &&
-              storageGet(GREET_OFF_KEY) !== "1";
+            var mins = minutesOfDay(now);
+            return mins >= 480 && mins <= 660 && dateKey(now) === msg.key &&
+              storageGet(MORNING_KEY) !== msg.key;
+          }
+          if (msg.kind === "midday") {
+            var nowM = new Date();
+            var minsM = minutesOfDay(nowM);
+            return minsM >= 661 && minsM <= 900 &&
+              dateKey(nowM) === msg.key &&
+              storageGet(MIDDAY_KEY) !== msg.key;
           }
           if (msg.kind === "evening") {
             var nowE = new Date();
             return nowE.getHours() >= 22 && dateKey(nowE) === msg.key &&
-              storageGet(EVENING_KEY) !== msg.key &&
-              storageGet(GREET_OFF_KEY) !== "1";
+              storageGet(EVENING_KEY) !== msg.key;
           }
           if (msg.kind === "night") {
             return nightKeyFor(new Date()) === msg.key &&
@@ -39256,6 +39303,17 @@ function mpAddAsDuty(id) {
           if (document.visibilityState === "hidden" || gateOpen()) {
             queuedMessage = msg;
             attachGateListener();
+            return true;
+          }
+          /* Kutu gizliyse sabah/gündüz/akşam karşılaması yalnızca
+             sesle gelir (Sessizde hiç gelmez); gün işareti
+             yine bir kez konur */
+          if ((msg.kind === "morning" || msg.kind === "midday" ||
+               msg.kind === "evening") &&
+              greetingBoxHidden()) {
+            queuedMessage = null;
+            speakGreeting(msg);
+            if (msg.onComplete) msg.onComplete();
             return true;
           }
           queuedMessage = null;
@@ -39317,21 +39375,44 @@ function mpAddAsDuty(id) {
 
         toast.addEventListener("click", dismissByTap);
         if (closeBtn) closeBtn.addEventListener("click", dismissByTap);
+        /* Tamam düğmesi: 15 saniye beklemeden kutuyu kapatır */
+        var greetingOkBtn = document.getElementById("greetingOkBtn");
+        if (greetingOkBtn) {
+          greetingOkBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            dismissByTap();
+          });
+        }
 
         /* Sabah 08.00–11.00: o gün ilk açılışta sesli olarak
            adıyla hitap edilir, sadece 1 kez */
         function maybeShowMorning() {
           var now = new Date();
-          var h = now.getHours();
-          if (h < 8 || h >= 11) return false;
+          var mins = minutesOfDay(now);
+          if (mins < 480 || mins > 660) return false;
           if (document.visibilityState === "hidden") return false;
           var today = dateKey(now);
-          if (storageGet(GREET_OFF_KEY) === "1") return false;
           if (storageGet(MORNING_KEY) === today) return false;
           return showMessage({
             kind: "morning", key: today,
             text: greetingText("morning"), icon: SUN,
             onComplete: function () { storageSet(MORNING_KEY, today); }
+          });
+        }
+
+        /* Gündüz 11.01–15.00: o gün ilk açılışta sesli olarak
+           adıyla hitap edilir, sadece 1 kez */
+        function maybeShowMidday() {
+          var now = new Date();
+          var mins = minutesOfDay(now);
+          if (mins < 661 || mins > 900) return false;
+          if (document.visibilityState === "hidden") return false;
+          var today = dateKey(now);
+          if (storageGet(MIDDAY_KEY) === today) return false;
+          return showMessage({
+            kind: "midday", key: today,
+            text: greetingText("midday"), icon: SUN,
+            onComplete: function () { storageSet(MIDDAY_KEY, today); }
           });
         }
 
@@ -39342,7 +39423,6 @@ function mpAddAsDuty(id) {
           if (now.getHours() < 22) return false;
           if (document.visibilityState === "hidden") return false;
           var today = dateKey(now);
-          if (storageGet(GREET_OFF_KEY) === "1") return false;
           if (storageGet(EVENING_KEY) === today) return false;
           return showMessage({
             kind: "evening", key: today,
@@ -39424,6 +39504,7 @@ function mpAddAsDuty(id) {
             hideToastNow();
           }
           if (maybeShowEvening()) return;
+          if (maybeShowMidday()) return;
           maybeShowMorning();
         }
 
@@ -39447,9 +39528,10 @@ function mpAddAsDuty(id) {
 
         /* Sesli/Sessiz seçimi ve "Bir daha gösterme" tiki:
            seçim telefonda saklanır; sessizde ses çıkmaz, yazı
-           görünür. Tik konulursa onay yazısı çıkar; Tamam o
-           karşılamayı bir daha göstermez, Hayır tiki kaldırır
-           ve mesaj gösterilmeye devam eder */
+           görünür. Tik konulursa onay yazısı çıkar; Tamam
+           yalnızca mesaj kutusunu gizler, sesli karşılama
+           gelmeye devam eder. Hayır tiki kaldırır ve kutu
+           günlük görünmeye devam eder */
         function renderGreetingOpts(msg) {
           var opts = document.getElementById("greetingOpts");
           if (!opts) return;
@@ -39469,8 +39551,7 @@ function mpAddAsDuty(id) {
           }
           var never = document.getElementById("greetingNever");
           if (never) {
-            never.checked =
-              storageGet(GREET_OFF_KEY) === "1";
+            never.checked = greetingBoxHidden();
           }
           var confirm = document.getElementById("greetingNeverConfirm");
           if (confirm) confirm.hidden = true;
@@ -39499,7 +39580,7 @@ function mpAddAsDuty(id) {
           if (onBtn) onBtn.classList.toggle("selected", voiceOn);
           if (offBtn) offBtn.classList.toggle("selected", !voiceOn);
           var gOn = document.getElementById("settingsGreetOn");
-          if (gOn) gOn.checked = storageGet(GREET_OFF_KEY) !== "1";
+          if (gOn) gOn.checked = !greetingBoxHidden();
         }
         (function wireGreetingOpts() {
           var opts = document.getElementById("greetingOpts");
@@ -39532,7 +39613,7 @@ function mpAddAsDuty(id) {
                 } catch (e) {}
                 if (confirm) confirm.hidden = false;
               } else {
-                storageRemove(GREET_OFF_KEY);
+                setGreetingBoxHidden(false);
                 if (confirm) confirm.hidden = true;
                 renderSettingsGreeting();
               }
@@ -39542,14 +39623,14 @@ function mpAddAsDuty(id) {
           var noBtn = document.getElementById("greetingNeverNo");
           if (okBtn) okBtn.addEventListener("click", function () {
             if (!activeMessage) return;
-            storageSet(GREET_OFF_KEY, "1");
+            setGreetingBoxHidden(true);
             renderSettingsGreeting();
             completeActiveMessage();
           });
           if (noBtn) noBtn.addEventListener("click", function () {
             if (!activeMessage) return;
             if (never) never.checked = false;
-            storageRemove(GREET_OFF_KEY);
+            setGreetingBoxHidden(false);
             if (confirm) confirm.hidden = true;
             renderSettingsGreeting();
             completeActiveMessage();
@@ -39564,8 +39645,7 @@ function mpAddAsDuty(id) {
           });
           var gOn = document.getElementById("settingsGreetOn");
           if (gOn) gOn.addEventListener("change", function () {
-            if (gOn.checked) storageRemove(GREET_OFF_KEY);
-            else storageSet(GREET_OFF_KEY, "1");
+            setGreetingBoxHidden(!gOn.checked);
           });
           renderSettingsGreeting();
         })();
@@ -39664,7 +39744,7 @@ function mpAddAsDuty(id) {
         }
 
         /* İlk açılış: bekleyen gece mesajı varsa o, yoksa
-           akşam/sabah karşılaması gösterilir. */
+           akşam/gündüz/sabah karşılaması gösterilir. */
         window.setTimeout(handleReturn, 600);
       })();
     </script>
