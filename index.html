@@ -5641,21 +5641,27 @@
         color: var(--ink); font-size: 1rem; min-height: 46px;
       }
       .mp-search input::placeholder { color: var(--ink-soft); }
-      .mp-rf-aktarim { margin-top: 10px; }
-      .mp-rf-aktarim label { display: block; font-size: .85rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-      .mp-rf-row { display: flex; gap: 8px; align-items: stretch; }
-      .mp-rf-row input {
-        flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 0 12px;
-        background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-        color: var(--ink); font-size: 1rem; outline: 0;
+      /* Canlı Skor Göstergesi (v81): maç kartlarıyla aynı
+         genişlik ve yükseklikte kart; içi lacivert
+         kadran, altın ibre (Caner, 2026-12-20). */
+      .mp-gauge-card {
+        margin: 8px 0; padding: 7px 9px; border-radius: 12px;
+        border: 1px solid #f2c14e; border-left: 5px solid #f2c14e;
+        background: linear-gradient(180deg, #0d2b52, #081a33);
+        color: #bfe3ff; min-height: 96px;
+        box-shadow: 0 3px 10px rgba(10,35,66,.22);
       }
-      .mp-rf-row input::placeholder { color: var(--ink-soft); font-size: .88rem; }
-      .mp-rf-row button {
-        flex: 0 0 auto; min-height: 46px; padding: 0 16px; border-radius: 12px;
-        border: 1px solid #0a2a5e; background: #0a2a5e; color: #f2c94c;
-        font-size: .92rem; font-weight: 700; cursor: pointer;
-      }
-      .mp-rf-status { margin: 6px 2px 0; font-size: .8rem; color: var(--ink-soft); }
+      .mp-gauge-card.dim { filter: saturate(.45); opacity: .82; }
+      .mp-gauge-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .78rem; font-weight: 900; color: #ffffff; }
+      .mp-gauge-state { color: #2dd4bf; font-size: .72rem; white-space: nowrap; }
+      .mp-gauge-card.dim .mp-gauge-state { color: #bfe3ff; }
+      .mp-gauge-mid { display: grid; grid-template-columns: 88px 1fr; gap: 8px; align-items: center; margin-top: 2px; }
+      .mp-gauge-speed { font-size: 1.19rem; font-weight: 900; color: #f2c14e; line-height: 1; }
+      .mp-gauge-sub { font-size: .72rem; margin-top: 2px; }
+      .mp-gauge-stats { display: flex; gap: 6px; margin-top: 5px; }
+      .mp-gauge-stat { flex: 1 1 0; min-width: 0; background: rgba(255,255,255,.08); border: 1px solid rgba(191,227,255,.35); border-radius: 8px; padding: 3px 6px; font-size: .72rem; }
+      .mp-gauge-stat b { color: #ffffff; font-size: .82rem; }
+      .mp-gauge-note { margin: 4px 2px 0; font-size: .72rem; color: #bfe3ff; }
       .mp-chips {
         display: flex; gap: 8px; overflow-x: auto; padding: 10px 2px 4px;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -6897,7 +6903,7 @@
       <div class="gate-card">
         <h2 id="gateTitle">Bilgilendirme ve Sorumluluk Reddi</h2>
         <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
-        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
+        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
         <p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
@@ -7456,14 +7462,6 @@
               <div class="mp-updated" id="mpUpdated">Maçlar yükleniyor…</div>
             </div>
           </div>
-          <div class="mp-rf-aktarim">
-            <label for="mpRfAddress">Hızlı Skor Aktarımı</label>
-            <div class="mp-rf-row">
-              <input type="url" id="mpRfAddress" placeholder="Aktarım adresi (https://…)" autocomplete="off" autocapitalize="off" spellcheck="false" />
-              <button type="button" id="mpRfSave">Kaydet</button>
-            </div>
-            <p class="mp-rf-status" id="mpRfStatus" aria-live="polite"></p>
-          </div>
           <div class="mp-body" id="mpBody">
         <p class="mp-follow-note">Takip ettiğiniz maçlarda gol veya kart olunca, uygulama açıkken pencere ve sesle haber verilir. Uygulama kapalıyken bildirim gönderilemez.</p>
           <div class="mp-search">
@@ -7517,6 +7515,7 @@
             <p class="hint" id="notifySoundHint">Kendi sesin en çok 2 MB olabilir. Sesin 3 saniyeden uzunsa bildirimde ilk 3 saniyesi çalar, ardından sesli okuma başlar.</p>
             <div class="msg" id="notifySoundMsg" role="status"></div>
           </div>
+          <div id="mpGaugeFollow"></div>
           <p class="mp-swipe-hint">Kartı sağa kaydır: paylaş · sola kaydır: takibi bırak</p>
           <div id="mpFollowList"></div>
           <button type="button" class="mp-sheet-top" id="mpFollowTopBtn" hidden aria-label="Başa Dön">
@@ -7838,7 +7837,7 @@
           </section>
           <section class="info-sec">
             <h3>Kişisel Mesai Takip Amaçlıdır</h3>
-            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
+            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
           </section>
           <section class="info-sec">
             <h3>Resmî Geçerlilik</h3>
@@ -7875,7 +7874,7 @@
       </footer>
 
       <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
-      <p class="disclaimer-small bottom-disclaimer">Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>
+      <p class="disclaimer-small bottom-disclaimer">Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
 
     </div>
 
@@ -11622,12 +11621,11 @@
           saveShareTeams();
         }
         if (pendingRestore.hasRfAktarim) {
-          mpRfSetAddress(pendingRestore.rfAktarimAdres || "");
+          /* Adres gömülüdür; yedekteki eski adres kullanılmaz. */
+          mpRfSetAddress("");
           mpRfRows = null;
           mpRfLastOkText = "";
-          mpRfSyncUi();
-          mpRfSchedule();
-          if (pendingRestore.rfAktarimAdres && mpRfHasLive()) mpRfFetch();
+          mpRfKick();
         }
         if (pendingRestore.hasBackupInterval && pendingRestore.backupInterval) {
           var bmeta = loadBackupMeta();
@@ -35649,7 +35647,7 @@
         html += "<div class='report-disclaimer'>" +
           "<p class='rd-title'>Bilgilendirme ve Sorumluluk</p>" +
           "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
-          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez.</p>" +
+          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>" +
           "<p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>" +
           "<p>Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>" +
           "</div>";
@@ -35873,7 +35871,7 @@
 
       var REPORT_DISCLAIMER = [
         ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
-        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Tüm verileriniz yalnızca kendi telefonunuzda saklanır. Hiçbir veriniz telefonunuz dışında saklanmaz veya bir sunucuya gönderilmez."],
+        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz."],
         ["Resmî Geçerlilik: ", "Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir."],
         ["", "Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır."]
       ];
@@ -37877,6 +37875,7 @@
            saniyelik veri yenilemesiyle güncellenir
            (Caner, 2026-12-19). */
         var liveList = mpSortMatches(list.filter(function (m) { return mpIsLive(m, nowMs); }));
+        html += mpGaugeHtml();
         html += "<section class='mp-live-section" + (mpLiveClosed ? " closed" : "") + "' id='mpLiveList'>" +
           "<button type='button' class='mp-live-head' data-mp-live-toggle" +
           " aria-expanded='" + (mpLiveClosed ? "false" : "true") + "'>" +
@@ -38248,6 +38247,7 @@
         mpSaveJson(MP_FOLLOW_KEY, mpFollowSet);
         mpRenderList();
         mpUpdateFab();
+        mpRfKick();
       }
 
       /* ---------- Maçı Paylaş: görev eklemeden WhatsApp paylaşımı ---------- */
@@ -40121,6 +40121,8 @@
         /* Panel açıkken liste yenilenirse kaydırma yeri
            korunur; panel yeni açılıyorsa liste baştan
            başlar. */
+        mpGaugeFetchDownloads();
+        mpGaugeRender();
         var keepScroll = sheetEl && !sheetEl.hidden ? box.scrollTop : 0;
         var list = mpFollowedMatches();
         if (!list.length) {
@@ -40504,7 +40506,7 @@
           .catch(function () { /* ağ yoksa elde olan veri gösterilir */ });
       }
 
-      /* ---------- Hızlı skor aktarımı (v80) ----------
+      /* ---------- Hızlı skor aktarımı + gösterge (v81) ----------
          Canlı maç varken kullanıcının aktarım adresi
          15 saniyede bir yoklanır; aktarım Radyo Futbol
          skor/dakika JSON'unu döndürür (get_live_scores
@@ -40515,7 +40517,10 @@
          aşıyorsa RF olayları alınmaz. Adres yoksa yoklama
          yapılmaz. Aktarım hata verirse sessizce
          maclar.json akışına dönülür. */
+      var MP_RF_ADRES = "https://polis-mesai-skor.pmcanerdemir.workers.dev";
       var MP_RF_KEY = "polis-mesai-rf-aktarim-v1";
+      var MP_CIHAS_KEY = "polis-mesai-cihaz-kimlik-v1";
+      var MP_INDIRME_KEY = "polis-mesai-indirme-sayisi-v1";
       var MP_RF_LIG_SLUG = {
         "51": "aksa-super-lig-163", "52": "aksa-1lig-164",
         "54": "aksa-a2-super-lig-165", "53": "aksa-a2-1lig-166",
@@ -40536,35 +40541,160 @@
       var mpRfTimer = null;
       var mpRfRows = null;
       var mpRfLastOkText = "";
-      function mpRfAddress() {
-        try { return (localStorage.getItem(MP_RF_KEY) || "").trim(); }
-        catch (e) { return ""; }
-      }
-      function sanitizeRfAddress(v) {
-        var t = String(v || "").trim().slice(0, 500);
-        return /^https?:\/\//i.test(t) ? t : "";
-      }
+      var mpRfSectionOpen = false;
+      var mpRfNextAt = 0;
+      var mpRfPollCache = { at: 0, live: false, followedLive: false };
+      var mpGaugeState = {
+        active: null, downloads: null, interval: 15,
+        kota: "acik", lastOkAt: 0, downloadsAt: 0,
+        statusText: "Aktif bilgi bekleniyor."
+      };
+      try {
+        var mpStoredDownloads = parseInt(localStorage.getItem(MP_INDIRME_KEY) || "", 10);
+        if (!isNaN(mpStoredDownloads) && mpStoredDownloads > 0) mpGaugeState.downloads = mpStoredDownloads;
+      } catch (e) {}
+      function mpRfAddress() { return MP_RF_ADRES; }
       function mpRfSetAddress(v) {
+        /* Adres gömülüdür; eski kayıt ve yedekteki adres
+           kullanılmaz, saklı eski adres temizlenir. */
+        try { localStorage.removeItem(MP_RF_KEY); } catch (e) {}
+      }
+      function mpRfDeviceId() {
         try {
-          if (v) localStorage.setItem(MP_RF_KEY, v);
-          else localStorage.removeItem(MP_RF_KEY);
-        } catch (e) {}
+          var id = localStorage.getItem(MP_CIHAS_KEY) || "";
+          if (!/^[A-Za-z0-9-]{16,80}$/.test(id)) {
+            id = "";
+            var bytes = new Uint8Array(16);
+            if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+            else for (var i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+            bytes.forEach(function (b) { id += ("0" + b.toString(16)).slice(-2); });
+            localStorage.setItem(MP_CIHAS_KEY, id);
+          }
+          return id;
+        } catch (e) { return ""; }
+      }
+      function mpGaugeBand(active) {
+        var a = (typeof active === "number" && isFinite(active)) ? active : 0;
+        if (a <= 200) return 10;
+        if (a <= 500) return 15;
+        if (a <= 1000) return 30;
+        if (a <= 2000) return 45;
+        return 60;
+      }
+      function mpGaugeAngle(active, max) {
+        var m = (typeof max === "number" && isFinite(max) && max > 0) ? max : 1;
+        var a = (typeof active === "number" && isFinite(active) && active > 0) ? active : 0;
+        var ratio = Math.min(a / m, 1);
+        return -90 + ratio * 180;
+      }
+      function mpGaugeFmt(n) {
+        if (typeof n !== "number" || !isFinite(n)) return "—";
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+      function mpGaugeMax() {
+        var d = mpGaugeState.downloads;
+        if (typeof d === "number" && isFinite(d) && d > 0) return d;
+        var a = mpGaugeState.active;
+        return Math.max((typeof a === "number" && isFinite(a)) ? a : 0, 200);
+      }
+      function mpGaugeArcPath(fromRatio, toRatio) {
+        function pt(ratio) {
+          var ang = Math.PI * (1 - ratio);
+          return [110 + 85 * Math.cos(ang), 100 - 85 * Math.sin(ang)];
+        }
+        var p1 = pt(fromRatio), p2 = pt(toRatio);
+        return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+          " A85 85 0 0 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+      }
+      function mpGaugeHtml() {
+        var max = mpGaugeMax();
+        var active = mpGaugeState.active;
+        var angle = mpGaugeAngle(active, max);
+        var rad = angle * Math.PI / 180;
+        var nx = 110 + 62 * Math.sin(rad), ny = 100 - 62 * Math.cos(rad);
+        var zones = [
+          [0, 200, "#2dd4bf"], [200, 500, "#38bdf8"],
+          [500, 1000, "#f2c14e"], [1000, 2000, "#fb923c"],
+          [2000, Infinity, "#ef4444"]
+        ];
+        var arcs = zones.map(function (z) {
+          var from = Math.min(z[0] / max, 1), to = Math.min(z[1] / max, 1);
+          if (to <= from) return "";
+          return "<path d='" + mpGaugeArcPath(from, to) +
+            "' fill='none' stroke='" + z[2] + "' stroke-width='13'/>";
+        }).join("");
+        var live = mpRfPollCache.live;
+        var relayOk = mpGaugeState.lastOkAt && (Date.now() - mpGaugeState.lastOkAt < 180000);
+        var interval = mpGaugeState.interval;
+        var stateText, dim = false;
+        if (!live) { stateText = "Canlı maç yok"; dim = true; }
+        else if (mpGaugeState.kota === "normal") { stateText = "Normal yol"; dim = true; }
+        else if (!relayOk) { stateText = "Normal yol"; dim = true; }
+        else if (interval <= 10) stateText = "Hızlı yol açık";
+        else if (interval <= 15) stateText = "Kontrollü hız";
+        else if (interval <= 30) stateText = "Yavaşlatıldı";
+        else stateText = "Yoğunluk yüksek";
+        var remain = "";
+        if (live && mpRfShouldPoll()) {
+          var left = Math.max(0, Math.ceil((mpRfNextAt - Date.now()) / 1000));
+          remain = "sonraki yenileme " + left + " sn";
+        } else if (!live) remain = "canlı maç başlayınca yenilenir";
+        else remain = "bölüm açılınca ya da takip edilen maç canlı olunca yenilenir";
+        var speedText = (!live || mpGaugeState.kota === "normal" || !relayOk)
+          ? "120 sn" : (interval + " sn");
+        return "<div class='mp-gauge-card" + (dim ? " dim" : "") +
+          "' role='img' aria-label='Canlı skor göstergesi: aktif telefon " +
+          mpGaugeFmt(active) + ", indiren " + mpGaugeFmt(mpGaugeState.downloads) +
+          ", yenileme " + speedText + "'>" +
+          "<div class='mp-gauge-top'>Canlı Skor Göstergesi <span class='mp-gauge-state'>" +
+          stateText + "</span></div>" +
+          "<div class='mp-gauge-mid'>" +
+          "<svg viewBox='0 0 220 118' width='88' height='48' aria-hidden='true'>" + arcs +
+          "<line x1='110' y1='100' x2='" + nx.toFixed(1) + "' y2='" + ny.toFixed(1) +
+          "' stroke='#f2c14e' stroke-width='5' stroke-linecap='round'/>" +
+          "<circle cx='110' cy='100' r='8' fill='#f2c14e'/>" +
+          "<text x='16' y='116' fill='#bfe3ff' font-size='12'>0</text>" +
+          "<text x='176' y='116' fill='#bfe3ff' font-size='12'>" + mpGaugeFmt(max) + "</text></svg>" +
+          "<div><div class='mp-gauge-speed'>" + speedText + "</div>" +
+          "<div class='mp-gauge-sub'>" + remain + "</div>" +
+          "<div class='mp-gauge-stats'>" +
+          "<div class='mp-gauge-stat'>Aktif <b>≈" + mpGaugeFmt(active) + "</b></div>" +
+          "<div class='mp-gauge-stat'>İndiren <b>≈" + mpGaugeFmt(mpGaugeState.downloads) + "</b></div>" +
+          "</div></div></div>" +
+          ((!relayOk || active === null) && mpGaugeState.statusText ? "<p class='mp-gauge-note'>" + mpGaugeState.statusText + "</p>" : "") +
+          "</div>";
+      }
+      function mpGaugeRender() {
+        var follow = document.getElementById("mpGaugeFollow");
+        if (follow) follow.innerHTML = mpGaugeHtml();
+        var liveBox = document.querySelector("#mpList .mp-gauge-card");
+        if (liveBox) {
+          var tmp = document.createElement("div");
+          tmp.innerHTML = mpGaugeHtml();
+          liveBox.replaceWith(tmp.firstChild);
+        }
+      }
+      function mpGaugeFetchDownloads() {
+        if (!window.fetch || document.hidden) return;
+        if (Date.now() - mpGaugeState.downloadsAt < 300000) return;
+        mpGaugeState.downloadsAt = Date.now();
+        fetch("https://abacus.jasoncameron.dev/get/polismesai-polis-mesai/indirme-sayisi",
+          { cache: "no-store", credentials: "omit" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var v = data ? data.value : NaN;
+            if (typeof v === "number" && isFinite(v) && v > 0) {
+              mpGaugeState.downloads = v;
+              try { localStorage.setItem(MP_INDIRME_KEY, String(Math.round(v))); } catch (e) {}
+              mpGaugeRender();
+            }
+          }).catch(function () {});
       }
       function mpRfStatus(text) {
-        var el = document.getElementById("mpRfStatus");
-        if (el) el.textContent = text || "";
+        mpGaugeState.statusText = text || "";
+        mpGaugeRender();
       }
-      function mpRfSyncUi() {
-        var input = document.getElementById("mpRfAddress");
-        if (input && document.activeElement !== input) {
-          input.value = mpRfAddress();
-        }
-        if (!mpRfAddress()) {
-          mpRfStatus("Aktarım adresi yok; skorlar normal güncellemeyle gelir.");
-        } else if (mpRfLastOkText) {
-          mpRfStatus(mpRfLastOkText);
-        }
-      }
+      function mpRfSyncUi() { mpGaugeRender(); }
       function mpRfNorm(s) {
         var t = String(s || "").replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase();
         t = t.replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g")
@@ -40798,16 +40928,35 @@
         });
         return changed;
       }
-      function mpRfHasLive() {
+      function mpRfRefreshPollState() {
         try {
           var now = Date.now();
-          return mpFlatten().some(function (m) { return mpIsLive(m, now); });
-        } catch (e) { return false; }
+          var list = mpFlatten();
+          mpRfPollCache = {
+            at: now,
+            live: list.some(function (m) { return mpIsLive(m, now); }),
+            followedLive: list.some(function (m) {
+              return mpIsFollowed(m) && mpIsLive(m, now);
+            })
+          };
+        } catch (e) {
+          mpRfPollCache = { at: Date.now(), live: false, followedLive: false };
+        }
+        return mpRfPollCache;
+      }
+      function mpRfHasLive() { return mpRfRefreshPollState().live; }
+      function mpRfShouldPoll() {
+        if (document.hidden) return false;
+        var st = mpRfPollCache;
+        if (!st.live) return false;
+        return mpRfSectionOpen || st.followedLive;
       }
       function mpRfFetch() {
-        var addr = mpRfAddress();
-        if (!addr || !window.fetch || document.hidden) return;
-        fetch(addr, { cache: "no-cache" })
+        if (!window.fetch || document.hidden || !mpRfShouldPoll()) return;
+        var headers = {};
+        var cihaz = mpRfDeviceId();
+        if (cihaz) headers["X-Cihaz-Kimlik"] = cihaz;
+        fetch(mpRfAddress(), { cache: "no-cache", headers: headers })
           .then(function (r) {
             if (!r.ok) throw new Error("http");
             return r.json();
@@ -40816,25 +40965,49 @@
             var rows = mpRfParse(payload);
             if (!rows.length) throw new Error("empty");
             mpRfRows = rows;
+            mpGaugeState.lastOkAt = Date.now();
+            if (payload && typeof payload.aktifTahmin === "number") {
+              mpGaugeState.active = payload.aktifTahmin;
+            }
+            if (payload && typeof payload.kotaDurumu === "string") {
+              mpGaugeState.kota = payload.kotaDurumu;
+            }
+            var iv = payload ? parseInt(payload.yenilemeSaniye, 10) : NaN;
+            mpGaugeState.interval = (!isNaN(iv) && iv >= 5 && iv <= 120)
+              ? iv : mpGaugeBand(mpGaugeState.active);
             var n = new Date();
             mpRfLastOkText = "Aktarım çalışıyor · Son veri " +
               ("0" + n.getHours()).slice(-2) + ":" +
               ("0" + n.getMinutes()).slice(-2) + ":" +
               ("0" + n.getSeconds()).slice(-2);
-            mpRfStatus(mpRfLastOkText);
+            mpGaugeState.statusText = mpRfLastOkText;
             if (mpRfApply(rows)) mpRenderAll();
+            mpGaugeRender();
           })
           .catch(function () {
-            mpRfStatus("Aktarıma ulaşılamadı; skorlar normal güncellemeyle geliyor.");
+            mpGaugeState.statusText = "Aktarıma ulaşılamadı; skorlar normal güncellemeyle geliyor.";
+            mpGaugeRender();
           });
+      }
+      function mpRfKick() {
+        mpRfRefreshPollState();
+        mpRfNextAt = 0;
+        mpRfSchedule();
       }
       function mpRfSchedule() {
         if (mpRfTimer) clearTimeout(mpRfTimer);
-        if (!mpRfAddress()) return;
         mpRfTimer = setTimeout(function () {
-          if (!document.hidden && mpRfHasLive()) mpRfFetch();
+          if (!document.hidden) {
+            if (Date.now() - mpRfPollCache.at >= 5000) mpRfRefreshPollState();
+            if (mpRfShouldPoll() && Date.now() >= mpRfNextAt) {
+              mpRfNextAt = Date.now() + mpGaugeState.interval * 1000;
+              mpRfFetch();
+            }
+            var followSheet = document.getElementById("mpFollowSheet");
+            if (mpRfSectionOpen || (followSheet && !followSheet.hidden)) mpGaugeRender();
+          }
           mpRfSchedule();
-        }, mpRfHasLive() ? 15000 : 60000);
+        }, 1000);
       }
       function mpSectionOpened() {
         var mpEmblem = document.getElementById("mpEmblemImg");
@@ -40850,11 +41023,14 @@
         mpRenderAll();
         mpFetchData();
         mpScheduleRefresh();
-        mpRfSyncUi();
-        mpRfSchedule();
-        if (mpRfAddress() && mpRfHasLive()) mpRfFetch();
+        mpRfSectionOpen = true;
+        mpGaugeFetchDownloads();
+        mpRfKick();
       }
       function mpSectionClosed() {
+        mpRfSectionOpen = false;
+        mpRfRefreshPollState();
+        mpGaugeRender();
         mpStopVoice();
         mpDetailId = "";
         mpOpenMatchId = "";
@@ -40892,28 +41068,10 @@ function mpAddAsDuty(id) {
         mpRenderAll();
         mpFetchData();
         mpScheduleRefresh();
-        mpRfSyncUi();
-        mpRfSchedule();
-        if (mpRfAddress() && mpRfHasLive()) mpRfFetch();
-        var rfSave = document.getElementById("mpRfSave");
-        if (rfSave) rfSave.addEventListener("click", function () {
-          var input = document.getElementById("mpRfAddress");
-          var raw = input ? input.value.trim() : "";
-          var clean = raw ? sanitizeRfAddress(raw) : "";
-          if (raw && !clean) {
-            mpRfStatus("Adres https:// ile başlamalı.");
-            return;
-          }
-          mpRfSetAddress(clean);
-          mpRfRows = null;
-          mpRfLastOkText = "";
-          mpRfSyncUi();
-          mpRfSchedule();
-          if (clean) {
-            mpRfStatus("Adres kaydedildi; canlı maçta 15 saniyede bir yoklanacak.");
-            if (mpRfHasLive()) mpRfFetch();
-          }
-          maybeAutoSnapshot(true);
+        mpRfSetAddress("");
+        mpRfKick();
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) { mpGaugeFetchDownloads(); mpRfKick(); }
         });
         var entry = document.getElementById("matchesEntryBtn");
         if (entry) entry.addEventListener("click", function () {
