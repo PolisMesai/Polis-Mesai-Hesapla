@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """KTFF fikstür sayfalarından maclar.json üretir.
 
+Takım armaları depoya indirilir (v41): KTFF resim
+adresleri telefonda doğrudan açılmadığı (403) için her
+takımın arması armalar/ klasörüne indirilir ve
+maclar.json yerel yolu taşır. Takım->arma eşlemesi tüm
+liglerden ve puan tablolarından doldurulur; U17 gibi
+arma adresi çekilemeyen liglerdeki takımlar, büyükler
+liglerindeki maçlarından eşlenir.
+
 Puan durumları da çekilir (v40): her ligin puan durumu
 sayfası ayrıştırılır ve maclar.json'a "puanlar" alanıyla
 yazılır; çekilemeyen ligin eski tablosu korunur. Puan
@@ -43,6 +51,8 @@ except Exception:  # pragma: no cover - eski Python yedeği
 
 BASE = "https://ktff.org"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "maclar.json")
+# Takım armalarının indirildiği klasör (depo kökünde armalar/).
+ARMA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "armalar")
 # KTFF maç saatleri KKTC yerel saatidir; bütün "şimdi" ve durum
 # hesapları Asia/Famagusta saat dilimiyle yapılır (yaz saati
 # geçişlerini zoneinfo doğru ele alır; Caner, 2026-12-19).
@@ -477,8 +487,19 @@ class TextCollector(HTMLParser):
             self._heading_buf = []
         if tag == "img":
             src = a.get("src") or ""
-            if "/clubs/" in src:
-                self.logos.append(src if src.startswith("http") else BASE + src)
+            alt = (a.get("alt") or "").strip()
+            # Bazı kulüp armaları /clubs/ yerine /media/
+            # yolundadır (örn. Gaziveren, Mutluyaka); alt
+            # metni takım adı olan media resimleri de arma
+            # sayılır. Sponsor resimleri alt metni takım
+            # adıyla eşleşmediği için eşlemede elenir (v41).
+            if "/clubs/" in src or ("/uploads/media/" in src and alt):
+                # Konum: logodan önce toplanmış metin parçası
+                # sayısı; arma önce alt metniyle, olmazsa
+                # konumuna en yakın takım adına eşlenir.
+                self.logos.append((len(self.chunks),
+                                   src if src.startswith("http") else BASE + src,
+                                   alt))
         if tag == "a" and a.get("href"):
             self._link = [a["href"], []]
 
@@ -638,6 +659,8 @@ def parse_fixture(html):
             if venue and _bad_text(venue):
                 venue = ""
             match = {
+                "_ci": i - 1,
+                "_cj": j - 1,
                 "tarih": current_date,
                 "saat": saat,
                 "ev": home,
@@ -654,12 +677,59 @@ def parse_fixture(html):
             i = j
             continue
         i += 1
-    # Logolar: maç sayısının iki katıysa sırayla eşleştir
+    # Logolar (v41): önce konuma göre eşleştir. Her arma,
+    # metin akışındaki konumuna en yakın takım adına bağlanır;
+    # böylece bazı takımların arması olmayan sayfalarda
+    # (örn. U17 Bölgesel) eşleme kaymaz ve var olan armalar
+    # yine de alınır. Konum eşlemesi sonuç vermezse ve arma
+    # sayısı maç sayısının iki katıysa eski sıralı eşleme
+    # yedek olarak kullanılır.
     logos = parser.logos
-    if matches and len(logos) >= 2 * len(matches):
+    if matches and logos:
+        sides = []
         for k, match in enumerate(matches):
-            match["evLogo"] = logos[2 * k]
-            match["depLogo"] = logos[2 * k + 1]
+            sides.append((match.get("_ci", 0), k, "evLogo", match.get("ev")))
+            sides.append((match.get("_cj", 0), k, "depLogo", match.get("dep")))
+        used_side = set()
+        # 1) Alt metni takım adıyla eşleşen armalar kesin
+        # eşlenir (media yolundaki armalar böyle bulunur).
+        rest = []
+        for pos, src, alt in logos:
+            na = _norm_name(alt)
+            hit = None
+            if na:
+                for spos, k, key, team in sides:
+                    if (k, key) in used_side:
+                        continue
+                    nt = _norm_name(team)
+                    if nt and (na == nt or na in nt or nt in na):
+                        hit = (k, key)
+                        break
+            if hit:
+                matches[hit[0]][hit[1]] = src
+                used_side.add(hit)
+            else:
+                rest.append((pos, src))
+        # 2) Kalanlar konuma en yakın takım adına eşlenir.
+        for pos, src in rest:
+            best = None
+            for spos, k, key, _team in sides:
+                if (k, key) in used_side:
+                    continue
+                dist = abs(spos - pos)
+                if dist <= 8 and (best is None or dist < best[0]):
+                    best = (dist, k, key)
+            if best:
+                _dist, k, key = best
+                matches[k][key] = src
+                used_side.add((k, key))
+        if not used_side and len(logos) >= 2 * len(matches):
+            for k, match in enumerate(matches):
+                match["evLogo"] = logos[2 * k][1]
+                match["depLogo"] = logos[2 * k + 1][1]
+    for match in matches:
+        match.pop("_ci", None)
+        match.pop("_cj", None)
     # href yedeği: kart çevresinde bağlantı yakalanamazsa,
     # sayfadaki /maclar/ bağlantılarından takım adlarıyla
     # eşleşeni bul (v32). Eşleşme yoksa _href boş kalır ve
@@ -1739,6 +1809,342 @@ def fetch_detail_updates(match, href, referer=None):
     raise RuntimeError("; ".join(errors) or "kanal yok")
 
 
+# --- Takım armaları (v41) ---
+# KTFF resim adresleri telefonda doğrudan istekte 403
+# veriyor; armalar depoya indirilip yerel yoldan sunulur.
+# Takım->arma eşlemesi tüm liglerden ve puan tablolarından
+# doldurulur: U17 Bölgesel gibi fikstür sayfasından arma
+# adresi çekilemeyen liglerdeki takımlar, büyükler
+# liglerindeki maçlarından eşlenir. Kaynak adres değişirse
+# arma yeniden indirilir; indirilemezse eski yerel dosya
+# korunur ve durum günlüğe yazılır. Kaynak eşlemesi
+# armalar/kaynak.json dosyasında saklanır.
+
+
+def _team_slug(name):
+    return _norm_name(name).replace(" ", "-") or "takim"
+
+
+def _img_ext(data, url="", content_type=""):
+    """Resim baytlarından uzantı çıkarır; resim değilse None."""
+    if not data or len(data) < 200:
+        return None
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return ".webp"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    if data[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return ".gif"
+    head = data[:512].lstrip().lower()
+    if head.startswith(b"<?xml") or head.startswith(b"<svg"):
+        return ".svg"
+    ct = (content_type or "").lower()
+    for ext, key in ((".webp", "webp"), (".png", "png"),
+                     (".jpg", "jpeg"), (".gif", "gif"),
+                     (".svg", "svg")):
+        if key in ct:
+            return ext
+    m = re.search(r"\.(webp|png|jpe?g|gif|svg)(?:\?|$)",
+                  (url or "").lower())
+    if m:
+        return "." + ("jpg" if m.group(1).startswith("jp") else m.group(1))
+    return None
+
+
+def _http_get_bytes(url, headers=None, timeout=25):
+    _throttle()
+    hdrs = {"User-Agent": HEADERS["User-Agent"], "Accept": "*/*"}
+    if headers:
+        hdrs.update(headers)
+    req = urllib.request.Request(url, headers=hdrs)
+    try:
+        with _opener_lock:
+            resp = _opener.open(req, timeout=timeout)
+        with resp:
+            return resp.status, resp.read(), \
+                resp.headers.get("Content-Type") or ""
+    except urllib.error.HTTPError as e:
+        return e.code, b"", ""
+    except Exception:
+        return 0, b"", ""
+
+
+_ARMA_HEADERS = {
+    "Accept": "image/avif,image/webp,image/png,image/*,*/*;q=0.8",
+    "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+    "Referer": "https://ktff.org/",
+    "Sec-Fetch-Dest": "image",
+    "Sec-Fetch-Mode": "no-cors",
+    "Sec-Fetch-Site": "same-origin",
+}
+
+_arma_fail = {}
+_arma_off = set()
+_curl_lock = threading.Lock()
+
+
+def _arma_urllib(url):
+    return _http_get_bytes(url, headers=_ARMA_HEADERS)
+
+
+def _arma_curl(url):
+    if _curl_requests is None:
+        return 0, b"", ""
+    _throttle()
+    headers = dict(_ARMA_HEADERS)
+    headers["User-Agent"] = HEADERS["User-Agent"]
+    try:
+        with _curl_lock:
+            resp = _curl_session().get(url, headers=headers,
+                                       timeout=25, allow_redirects=True)
+        return resp.status_code, resp.content, \
+            resp.headers.get("content-type") or ""
+    except Exception:
+        return 0, b"", ""
+
+
+def _arma_wsrv(url):
+    # wsrv.nl görüntü aracısı: KTFF resmini kendi adresinden
+    # getirir; doğrudan istek 403 alırken bu yol çalıştı
+    # (2026-12-20 denemesi).
+    # w=200: arma en çok 200px genişliğe indirilir
+    # (media yolundaki büyük resimler depoyu şişirmesin).
+    return _http_get_bytes(
+        "https://wsrv.nl/?w=200&url=" + urllib.parse.quote(url, safe=""))
+
+
+def _arma_proxy(url, proxy_url):
+    return _http_get_bytes(proxy_url)
+
+
+def _arma_browser(url):
+    if os.environ.get("MACLAR_BROWSER", "on").lower() == "off":
+        return 0, b"", ""
+    _detail_throttle()
+    try:
+        page = _browser_page()
+        resp = page.goto(url, wait_until="load", timeout=25000,
+                         referer=BASE + "/")
+        if resp is None:
+            return 0, b"", ""
+        return resp.status, resp.body(), \
+            resp.headers.get("content-type") or ""
+    except Exception:
+        return 0, b"", ""
+
+
+def _arma_channels(url):
+    return [
+        ("urllib", lambda: _arma_urllib(url)),
+        ("curl_cffi", lambda: _arma_curl(url)),
+        ("wsrv", lambda: _arma_wsrv(url)),
+        ("allorigins", lambda: _arma_proxy(
+            url, "https://api.allorigins.win/raw?url="
+            + urllib.parse.quote(url, safe=""))),
+        ("codetabs", lambda: _arma_proxy(
+            url, "https://api.codetabs.com/v1/proxy?quest=" + url)),
+        ("corsproxy", lambda: _arma_proxy(
+            url, "https://corsproxy.io/?url="
+            + urllib.parse.quote(url, safe=""))),
+        ("tarayıcı", lambda: _arma_browser(url)),
+    ]
+
+
+def _download_logo(url, team):
+    """Armayı kanal zinciriyle indirir: (bayt, uzantı) veya
+    (None, None). Bir kanal üst üste 5 armada başarısız
+    olursa bu çalışmada atlanır."""
+    for name, fn in _arma_channels(url):
+        if name in _arma_off:
+            continue
+        need = 30 if name == "tarayıcı" else 10
+        if time_left() < need:
+            print("Süre bütçesi arma kanalına yetmiyor; "
+                  "sonraki çalışmaya bırakıldı: %s" % team)
+            return None, None
+        code, data, ctype = fn()
+        ext = _img_ext(data, url, ctype) if code == 200 else None
+        print("Arma kanalı %s: HTTP %s / bayt %d (%s)"
+              % (name, code, len(data or b""), team))
+        if ext:
+            _arma_fail[name] = 0
+            return data, ext
+        _arma_fail[name] = _arma_fail.get(name, 0) + 1
+        if _arma_fail[name] >= 5:
+            _arma_off.add(name)
+            print("Arma kanalı %s bu çalışmada atlanıyor "
+                  "(5 başarısızlık)" % name)
+    return None, None
+
+
+def _load_kaynak():
+    path = os.path.join(ARMA_DIR, "kaynak.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _existing_local(slug):
+    for ext in (".webp", ".png", ".jpg", ".gif", ".svg"):
+        rel = "armalar/%s%s" % (slug, ext)
+        if os.path.isfile(os.path.join(ARMA_DIR, slug + ext)):
+            return rel
+    return None
+
+
+def process_logos(result, puanlar, old):
+    """Armaları indirir ve maclar.json alanlarını yerel
+    yola çevirir. Hata olursa maç verisi yine yazılır."""
+    os.makedirs(ARMA_DIR, exist_ok=True)
+    kaynak = _load_kaynak()
+    mapping = {}
+
+    def note(team, logo):
+        if not team or not logo:
+            return
+        key = _norm_name(team)
+        if not key:
+            return
+        entry = mapping.setdefault(
+            key, {"takim": team, "url": None, "local": None})
+        if logo.startswith("http"):
+            if not entry["url"]:
+                entry["url"] = logo
+        elif logo.startswith("armalar/"):
+            entry["local"] = logo
+
+    # 1) Eşleme: taze maçlar, taze puan tabloları, eski
+    # kayıtlar ve kaynak dosyası (sırayla; ilk adres kazanır).
+    for lig in result:
+        for m in lig.get("maclar", []):
+            note(m.get("ev"), m.get("evLogo"))
+            note(m.get("dep"), m.get("depLogo"))
+    for rows in (puanlar or {}).values():
+        for r in rows or []:
+            note(r.get("takim"), r.get("logo"))
+    for lig in (old or {}).values():
+        for m in lig.get("maclar", []):
+            note(m.get("ev"), m.get("evLogo"))
+            note(m.get("dep"), m.get("depLogo"))
+    for rows in load_old_puanlar().values():
+        for r in rows or []:
+            note(r.get("takim"), r.get("logo"))
+    for slug, info in kaynak.items():
+        if isinstance(info, dict) and info.get("takim"):
+            note(info.get("takim"), info.get("url"))
+            note(info.get("takim"), info.get("dosya"))
+
+    # 2) İndirme: kaynak adres aynıysa ve dosya varsa
+    # indirilmez; adres değişmişse ya da dosya yoksa indirilir.
+    todo = []
+    for key, entry in mapping.items():
+        slug = _team_slug(entry["takim"])
+        entry["slug"] = slug
+        local = entry["local"] or _existing_local(slug)
+        entry["local"] = local
+        kinfo = kaynak.get(slug) or {}
+        if entry["url"] and not (local and kinfo.get("url") == entry["url"]):
+            todo.append(entry)
+    if todo:
+        print("Arma indirilecek: %d takım" % len(todo))
+
+    def fetch_one(entry):
+        data, ext = _download_logo(entry["url"], entry["takim"])
+        if not data:
+            return entry, False
+        slug = entry["slug"]
+        for old_ext in (".webp", ".png", ".jpg", ".gif", ".svg"):
+            old_path = os.path.join(ARMA_DIR, slug + old_ext)
+            if old_ext != ext and os.path.isfile(old_path):
+                try:
+                    os.remove(old_path)
+                except Exception:
+                    pass
+        path = os.path.join(ARMA_DIR, slug + ext)
+        tmp = path + ".tmp"
+        with open(tmp, "wb") as f:
+            f.write(data)
+        os.replace(tmp, path)
+        entry["local"] = "armalar/%s%s" % (slug, ext)
+        return entry, True
+
+    if todo:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            futs = {ex.submit(fetch_one, e): e for e in todo}
+            for fut in as_completed(futs):
+                entry = futs[fut]
+                try:
+                    _e, ok = fut.result()
+                except Exception as e:
+                    ok = False
+                    print("Arma indirilemedi: %s (%s)"
+                          % (entry["takim"], _err_text(e)))
+                if ok:
+                    print("Arma indi: %s -> %s"
+                          % (entry["takim"], entry["local"]))
+                elif entry["local"]:
+                    print("Arma indirilemedi, eski dosya korundu: %s"
+                          % entry["takim"])
+                else:
+                    print("Arma indirilemedi: %s" % entry["takim"])
+
+    # 3) Kaynak eşlemesini yaz (indirilemeyen adres de
+    # saklanır; sonraki çalışmada yeniden denenir).
+    new_kaynak = {}
+    for entry in mapping.values():
+        new_kaynak[entry["slug"]] = {
+            "takim": entry["takim"],
+            "url": entry["url"] or "",
+            "dosya": entry["local"] or "",
+        }
+    kpath = os.path.join(ARMA_DIR, "kaynak.json")
+    ktmp = kpath + ".tmp"
+    with open(ktmp, "w", encoding="utf-8") as f:
+        json.dump(new_kaynak, f, ensure_ascii=False, indent=1,
+                  sort_keys=True)
+    os.replace(ktmp, kpath)
+
+    # 4) Alanları yerel yola çevir; yerel dosyası olmayan
+    # takımın alanı kaldırılır (uygulama boş çerçeve
+    # göstermez), eksikler günlüğe yazılır.
+    def local_for(team):
+        entry = mapping.get(_norm_name(team))
+        return entry["local"] if entry else None
+
+    missing = set()
+    for lig in result:
+        for m in lig.get("maclar", []):
+            for side, key in (("ev", "evLogo"), ("dep", "depLogo")):
+                local = local_for(m.get(side))
+                if local:
+                    m[key] = local
+                else:
+                    m.pop(key, None)
+                    if m.get(side):
+                        missing.add(m[side])
+    for rows in (puanlar or {}).values():
+        for r in rows or []:
+            local = local_for(r.get("takim"))
+            if local:
+                r["logo"] = local
+            else:
+                r.pop("logo", None)
+                if r.get("takim"):
+                    missing.add(r["takim"])
+    have = sum(1 for e in mapping.values() if e["local"])
+    print("Arma özeti: %d takım eşlendi, %d armalı, %d eksik"
+          % (len(mapping), have, len(missing)))
+    if missing:
+        print("Arması eksik takımlar: %s"
+              % ", ".join(sorted(missing)))
+    return have, len(missing)
+
+
 # --- Puan durumu çekimi (v40) ---
 # Puan sayfası fikstür gibi nazik yolla çekilir; 403/engel
 # alınırsa detaylardaki kanal zinciri (curl_cffi, aktarım,
@@ -2136,6 +2542,14 @@ def main():
         result.append({"ad": name, "slug": slug,
                        "hafta": league_week.get(slug), "maclar": matches})
         print("OK: %s — %d maç" % (name, len(matches)))
+
+    # 5b) Armalar: indirilir ve alanlar yerel yola çevrilir
+    # (v41). Hata maç verisinin yazılmasını engellemez.
+    try:
+        process_logos(result, puanlar, old)
+    except Exception as e:
+        print("Arma işlemi tamamlanamadı (%s); maç verisi "
+              "yine de yazılıyor." % _err_text(e))
 
     data = {
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
