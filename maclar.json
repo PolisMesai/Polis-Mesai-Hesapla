@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T14:32:13+02:00",
+ "guncelleme": "2026-12-20T14:41:23+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -173,7 +173,7 @@
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": 0,
+     "skorEv": 1,
      "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
@@ -1769,7 +1769,7 @@
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/168c2fc2-74b7-4034-928a-38a6e9dcc738-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7e/ebadbfc3-c081-44fe-8885-d90fb09c8485-canonical.webp"
     },
@@ -1781,7 +1781,7 @@
      "saha": "Gazimağusa Canbulat Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/26/bd39f69f-480d-4cd0-b77d-8030685d93a1-canonical.webp"
     }
@@ -2448,7 +2448,7 @@
      "saha": "Maraş Necip Halil Kartal Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak"
+     "durum": "canli"
     }
    ]
   },
