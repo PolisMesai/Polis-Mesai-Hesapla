@@ -5516,22 +5516,25 @@
       /* Bildirim sesi: Takip Ettiğim Maçlar panelinin
          üstünde kompakt satır; seçim yalnızca Değiştir'e
          basınca açılır, kendiliğinden sorulmaz */
+      /* Kutusuz satır (Caner, 2026-12-20): yalnızca çark +
+         "Bildirim" yazısı; dokununca ses seçimi açılır.
+         Değiştir düğmesi yok, dokunma alanı en az 44px. */
       .notify-bar {
-        flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-width: 0;
-        border: 1.5px solid var(--line); border-radius: 12px;
-        padding: 6px 8px 6px 12px; background: var(--primary-soft); margin-bottom: 8px;
+        flex: 0 0 auto; display: flex; align-items: center; min-width: 0;
+        margin-bottom: 2px;
       }
-      .notify-bar-label { flex: 0 0 auto; font-weight: 800; color: var(--primary-dark); }
+      .notify-open-btn {
+        display: inline-flex; align-items: center; gap: 6px;
+        min-height: 44px; min-width: 44px; padding: 6px 8px 6px 2px;
+        border: 0; background: none; cursor: pointer;
+        font: inherit; color: var(--primary-dark);
+      }
+      .notify-bar-label { flex: 0 0 auto; font-weight: 800; }
+      .notify-gear { flex: 0 0 auto; }
       .notify-bar-name {
-        flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-        font-weight: 700; color: var(--ink);
+        min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        font-size: .85rem; font-weight: 600; color: var(--ink-soft);
       }
-      .notify-change-btn {
-        flex: 0 0 auto; min-height: 44px; min-width: 44px;
-        border: 1.5px solid var(--primary); border-radius: 10px; padding: 6px 14px;
-        font: inherit; font-weight: 700; background: var(--primary); color: #ffffff; cursor: pointer;
-      }
-      .notify-change-btn:active { background: var(--primary-dark); }
       .notify-sound-panel {
         flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
         -webkit-overflow-scrolling: touch; margin-bottom: 8px; padding-bottom: 2px;
@@ -6692,6 +6695,11 @@
       .mp-fi-home, .mp-fi-away, .mp-pop-home, .mp-pop-away {
         min-width: 0; overflow-wrap: anywhere; word-break: break-word; hyphens: none;
       }
+      /* v79: takip panelinde arma, uzun takım adında alt
+         satıra düşmeden adın yanında üstte durur. */
+      .mp-fi-home, .mp-fi-away { display: flex; align-items: flex-start; gap: 4px; }
+      .mp-fi-home { justify-content: flex-end; }
+      .mp-fi-arma { flex: none; }
       .mp-fi-home, .mp-pop-home { text-align: right; }
       .mp-fi-away, .mp-pop-away { text-align: left; }
       .mp-fi-score, .mp-fi-vs, .mp-pop-num {
@@ -6700,6 +6708,16 @@
       .mp-pop-score {
         font-size: clamp(1rem, 4.6vw, 1.3rem); align-items: start;
       }
+
+      /* v79: armalar yerel dosyadan gelir; yüklenene kadar
+         görünmez, yüklenemezse kaldırılır (boş çerçeve yok).
+         Takip panelinde arma takım adının yanında küçüktür. */
+      .mp-arma { opacity: 0; transition: opacity .15s ease; }
+      .mp-arma.ok { opacity: 1; }
+      .mp-fi-arma { width: 22px; height: 22px; object-fit: contain;
+        vertical-align: -6px; margin: 0 4px; }
+      .mp-st-arma { width: 22px; height: 22px; object-fit: contain;
+        vertical-align: -6px; margin-right: 6px; }
 
       /* v39 (Caner, 2026-12-19): KKTC Tüm Lig Fikstürleri
          başlığı bölgelerin üstünde durur; açılınca yalnızca
@@ -7463,9 +7481,7 @@
           <div class="mp-sheet-head"><h3>Takip Ettiğim Maçlar</h3></div>
           <button type="button" class="mp-sheet-close" id="mpFollowClose" aria-label="Kapat">×</button>
           <div class="notify-bar" id="notifyBar">
-            <span class="notify-bar-label">Bildirim Sesi</span>
-            <span class="notify-bar-name" id="notifyBarName">Çift ton yükselen</span>
-            <button type="button" class="notify-change-btn" id="notifyChangeBtn" aria-expanded="false" aria-controls="notifySoundPanel">Değiştir</button>
+            <button type="button" class="notify-open-btn" id="notifyChangeBtn" aria-expanded="false" aria-controls="notifySoundPanel" aria-label="Bildirim sesi seçimi"><svg class="notify-gear" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="notify-bar-label">Bildirim</span><span class="notify-bar-name" id="notifyBarName">Çift ton yükselen</span></button>
           </div>
           <div class="notify-sound-panel" id="notifySoundPanel" hidden>
             <p class="notify-sound-note">Takip ettiğin maçlarda gol, kart ve penaltı olunca bu ses çalar. Hazır seslerden birini seçebilir ya da telefondaki kendi ses dosyanı bildirim sesi yapabilirsin. Seçimin yalnızca bu telefonda saklanır ve yedek dosyasına da girer.</p>
@@ -10523,7 +10539,7 @@
         finish(true);
       }
 
-      /* Seçim alanı yalnızca Değiştir'e basınca açılır;
+      /* Seçim alanı yalnızca çark + "Bildirim" yazısına basınca açılır;
          panel her açılışında kapalı başlar, seçim
          kendiliğinden sorulmaz */
       function notifyClosePicker() {
@@ -10532,7 +10548,6 @@
         if (panel) panel.hidden = true;
         if (btn) {
           btn.setAttribute("aria-expanded", "false");
-          btn.textContent = "Değiştir";
         }
       }
       function notifyTogglePicker() {
@@ -10544,7 +10559,6 @@
           notifyRenderSound();
           panel.hidden = false;
           btn.setAttribute("aria-expanded", "true");
-          btn.textContent = "Kapat";
         } else {
           notifyClosePicker();
         }
@@ -36593,6 +36607,36 @@
         if (!d) return "Tarih bekleniyor";
         return d.getDate() + " " + MONTH_NAMES[d.getMonth()] + " " + d.getFullYear() + " " + MP_DAY_NAMES[d.getDay()];
       }
+      /* Takım armaları yerel dosyadan yüklenir (v79):
+         KTFF resim adresleri telefonda 403 verdiği için
+         armalar depodaki armalar/ klasöründen gelir.
+         Eski/gömülü verideki KTFF adresi de takım adından
+         yerel yola çevrilir. Arma yüklenene kadar görünmez;
+         yüklenemezse öğe kaldırılır, boş çerçeve kalmaz. */
+      function mpTeamSlug(name) {
+        return String(name || "").toLowerCase()
+          .replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g")
+          .replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c")
+          .replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, "-");
+      }
+      function mpLocalLogo(url, team) {
+        url = String(url || "");
+        if (!url) return "";
+        if (url.indexOf("armalar/") === 0) return url;
+        if (url.indexOf("/clubs/") >= 0) {
+          var m = url.toLowerCase().match(/\.(webp|png|jpe?g|gif|svg)(\?|$)/);
+          var ext = m ? (m[1].indexOf("jp") === 0 ? ".jpg" : "." + m[1]) : ".webp";
+          var slug = mpTeamSlug(team);
+          return slug ? "armalar/" + slug + ext : "";
+        }
+        return url;
+      }
+      function mpLogoHtml(url, cls) {
+        if (!url) return "";
+        return "<img class='mp-arma" + (cls ? " " + cls : "") +
+          "' src='" + esc(url) + "' alt='' loading='lazy' " +
+          "onload=\"this.classList.add('ok')\" onerror=\"this.remove()\">";
+      }
       function mpFlatten() {
         var out = [];
         if (!mpData || !Array.isArray(mpData.ligler)) return out;
@@ -36608,7 +36652,7 @@
               skorDep: (m.skorDep === null || m.skorDep === undefined) ? null : m.skorDep,
               durum: m.durum || "oynanacak",
               not: m.not || "",
-              evLogo: m.evLogo || "", depLogo: m.depLogo || "",
+              evLogo: mpLocalLogo(m.evLogo, m.ev), depLogo: mpLocalLogo(m.depLogo, m.dep),
               olaylar: mpEffEvents(m, lig),
               kadro: mpPhoneKadro(m, lig),
               bolge: mpRegionOf(m.saha)
@@ -37307,10 +37351,10 @@
           "<div class='mp-card-head'>" +
             "<div class='mp-detail-meta'>" + metaText + "</div>" +
             "<div class='mp-detail-teams'>" +
-              "<div class='mp-detail-team'>" + (m.evLogo ? "<img src='" + esc(m.evLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+              "<div class='mp-detail-team'>" + mpLogoHtml(m.evLogo) +
                 "<div class='mp-dt-name'>" + esc(m.ev) + "</div></div>" +
               "<div class='mp-detail-score'>" + scoreHtml + "</div>" +
-              "<div class='mp-detail-team'>" + (m.depLogo ? "<img src='" + esc(m.depLogo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+              "<div class='mp-detail-team'>" + mpLogoHtml(m.depLogo) +
                 "<div class='mp-dt-name'>" + esc(m.dep) + "</div></div>" +
             "</div>" +
             "<div class='mp-detail-venue'>" + MP_PITCH_SVG + "<span>" + esc(m.saha || "Saha bekleniyor") + "</span></div>" +
@@ -37711,7 +37755,7 @@
           return "<tr class='" + cls.trim() + "'>" +
             "<td class='mp-st-num'>" + esc(r.sira) + "</td>" +
             "<td class='mp-st-team'><span class='mp-st-team-in'>" +
-              (r.logo ? "<img src='" + esc(r.logo) + "' alt='' loading='lazy' onerror=\"this.style.display='none'\">" : "") +
+              mpLogoHtml(mpLocalLogo(r.logo, r.takim), "mp-st-arma") +
               "<span>" + esc(r.takim) + "</span></span></td>" +
             "<td>" + esc(r.o) + "</td><td>" + esc(r.g) + "</td>" +
             "<td>" + esc(r.b) + "</td><td>" + esc(r.m) + "</td>" +
@@ -40079,9 +40123,9 @@
               (typeof aiVoiceBtnHtml === "function" ? aiVoiceBtnHtml("macskor-" + m.id, "Skoru sesli oku") : "<span></span>") +
               statusBadge + "</div>" +
               (minText ? "<div class='mp-fi-minrow'>" + esc(minText) + "</div>" : "") +
-              "<div class='mp-fi-teams'><span class='mp-fi-home'>" + esc(m.ev) + "</span>" + (scored || live
+              "<div class='mp-fi-teams'><span class='mp-fi-home'>" + esc(m.ev) + mpLogoHtml(m.evLogo, "mp-fi-arma") + "</span>" + (scored || live
                 ? "<span class='mp-fi-score'>" + (scored ? m.skorEv + " - " + m.skorDep : "0 - 0") + "</span>"
-                : "<span class='mp-fi-vs'>vs</span>") + "<span class='mp-fi-away'>" + esc(m.dep) + "</span></div>" +
+                : "<span class='mp-fi-vs'>vs</span>") + "<span class='mp-fi-away'>" + mpLogoHtml(m.depLogo, "mp-fi-arma") + esc(m.dep) + "</span></div>" +
               (notice ? "<div class='mp-fi-notice' data-mp-notice='" + m.id + "'><span>Son bildirim</span>" +
                 "<p class='mp-fi-notice-speech'>" + esc(notice.speech) + "</p>" +
                 (notice.detail && notice.detail !== notice.speech
