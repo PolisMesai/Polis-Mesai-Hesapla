@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T12:50:04+02:00",
+ "guncelleme": "2026-12-20T12:59:23+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2002,8 +2002,8 @@
      "ev": "Girne Halk Evi SK",
      "dep": "Yalova SK",
      "saha": "Girne 20 Temmuz Mete Adanır Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/27/4f5c35ec-367e-4b79-92ea-141fb4feed7e-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/7a/668cf696-318b-486e-b94d-507b4527e96c-canonical.webp"
@@ -5129,17 +5129,29 @@
    {
     "sira": 5,
     "takim": "Girne Halk Evi SK",
-    "o": 8,
+    "o": 9,
     "g": 4,
-    "b": 2,
+    "b": 3,
     "m": 2,
     "a": 16,
     "y": 10,
     "av": 6,
-    "p": 14
+    "p": 15
    },
    {
     "sira": 6,
+    "takim": "Yalova SK",
+    "o": 9,
+    "g": 4,
+    "b": 2,
+    "m": 3,
+    "a": 16,
+    "y": 17,
+    "av": -1,
+    "p": 14
+   },
+   {
+    "sira": 7,
     "takim": "Ağırdağ Boğaz TSK",
     "o": 9,
     "g": 3,
@@ -5148,18 +5160,6 @@
     "a": 16,
     "y": 12,
     "av": 4,
-    "p": 13
-   },
-   {
-    "sira": 7,
-    "takim": "Yalova SK",
-    "o": 8,
-    "g": 4,
-    "b": 1,
-    "m": 3,
-    "a": 16,
-    "y": 17,
-    "av": -1,
     "p": 13
    },
    {
