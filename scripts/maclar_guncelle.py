@@ -2459,8 +2459,18 @@ RF_CANLI_DURUMLAR = {
 _RF_ATILAN = {
     "sk", "tsk", "gsk", "ask", "dsk", "ysk", "kskk", "gsd",
     "gbsk", "iysk", "tcbsk", "ak", "u17", "u21", "a2",
-    "spor", "kulubu", "kulup",
+    "spor", "kulubu", "kulup", "kvsd", "skd", "csk", "shsk",
 }
+
+
+def _rf_norm(s):
+    """Türkçe güvenli normalleştirme: "İ" Python lower()
+    ile birleşik noktalı i'ye dönüşüp parçalanır; önce
+    elle çevrilir (RF adları büyük harflidir)."""
+    s = (s or "").replace("İ", "i").replace("I", "ı").lower()
+    s = s.replace("ı", "i").replace("ş", "s").replace("ğ", "g")
+    s = s.replace("ü", "u").replace("ö", "o").replace("ç", "c")
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
 
 def _rf_core(name):
@@ -2469,7 +2479,7 @@ def _rf_core(name):
     Türkçe duyarsız normalleştirilir; kulüp eki kısaltmaları
     ve yaş grubu ekleri atılır. Sponsor öneki gibi fazladan
     parçalar kalır; eşleme alt-küme kuralıyla yapılır."""
-    return {t for t in _norm_name(name).split()
+    return {t for t in _rf_norm(name).split()
             if t not in _RF_ATILAN}
 
 
@@ -2610,23 +2620,40 @@ def _rf_fetch_urllib():
         "User-Agent": HEADERS["User-Agent"],
         "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
         "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
-        "Accept-Encoding": "gzip",
+        "Accept-Encoding": "identity",
+        "Connection": "close",
     }
 
     def get(url, data=None, extra=None):
-        h = dict(headers)
-        if extra:
-            h.update(extra)
-        req = urllib.request.Request(url, data=data, headers=h)
-        with opener.open(req, timeout=12) as resp:
-            raw = resp.read()
-            enc = (resp.headers.get("Content-Encoding") or "").lower()
-        if enc == "gzip" or raw[:2] == b"\x1f\x8b":
+        last = None
+        for gz in (False, True):
+            h = dict(headers)
+            if gz:
+                h["Accept-Encoding"] = "gzip"
+            if extra:
+                h.update(extra)
+            req = urllib.request.Request(url, data=data, headers=h)
             try:
-                raw = gzip.decompress(raw)
-            except Exception:
-                pass
-        return raw.decode("utf-8", errors="replace")
+                with opener.open(req, timeout=12) as resp:
+                    raw = resp.read()
+                    enc = (resp.headers.get(
+                        "Content-Encoding") or "").lower()
+            except Exception as e:
+                # Yarım inen gövde (IncompleteRead) nonce/JSON
+                # için yeterli olabilir; değilse sıkıştırmasız
+                # yeniden denenir.
+                raw = getattr(e, "partial", b"") or b""
+                enc = ""
+                if len(raw) < 1000:
+                    last = e
+                    continue
+            if enc == "gzip" or raw[:2] == b"\x1f\x8b":
+                try:
+                    raw = gzip.decompress(raw)
+                except Exception:
+                    pass
+            return raw.decode("utf-8", errors="replace")
+        raise last if last else OSError("RF isteği başarısız")
 
     for attempt in (1, 2):
         page = get(RF_PAGE)
