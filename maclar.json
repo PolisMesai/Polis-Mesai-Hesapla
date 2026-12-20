@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T15:25:05+02:00",
+ "guncelleme": "2026-12-20T15:29:45+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -138,7 +138,7 @@
      "dep": "Yenicami AK",
      "saha": "Cihangir Stadı",
      "skorEv": 1,
-     "skorDep": 1,
+     "skorDep": 2,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
@@ -150,7 +150,7 @@
      "dep": "Dumlupınar TSK",
      "saha": "Karşıyaka Şampiyon Melekler Stadı",
      "skorEv": 0,
-     "skorDep": 0,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
@@ -162,7 +162,7 @@
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 1,
-     "skorDep": 3,
+     "skorDep": 4,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
