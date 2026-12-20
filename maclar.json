@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T08:59:42+02:00",
+ "guncelleme": "2026-12-20T09:05:05+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2369,7 +2369,7 @@
      "saha": "Göçmenköy Sentetik Sahası",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/3a/35a1f10d-a751-4807-9a40-b19cbab5af0a-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d9/9613c5cf-e436-494b-b519-29780500ae0e-canonical.webp"
     },
@@ -3346,7 +3346,7 @@
      "saha": "Gazimağusa Canbulat Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak"
+     "durum": "canli"
     },
     {
      "tarih": "2026-12-20",
