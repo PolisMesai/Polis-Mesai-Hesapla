@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T17:00:36+02:00",
+ "guncelleme": "2026-12-20T17:05:19+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -2381,7 +2381,7 @@
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
      "skorEv": 1,
      "skorDep": 3,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "armalar/dogan-turk-birligi.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
     },
@@ -2393,7 +2393,7 @@
      "saha": "Gazimağusa Canbulat Stadı",
      "skorEv": 7,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
      "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
     },
@@ -3376,7 +3376,7 @@
      "saha": "Maraş Necip Halil Kartal Stadı",
      "skorEv": 1,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "armalar/mehmetcik-tcbsk.webp",
      "depLogo": "armalar/1461-i-skele-trabzonspor.webp"
     },
