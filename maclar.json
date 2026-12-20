@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T12:59:23+02:00",
+ "guncelleme": "2026-12-20T13:09:25+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -1990,8 +1990,8 @@
      "ev": "Akdeniz KVSD",
      "dep": "Çamlıbel SKD",
      "saha": "Akdeniz Mustafa Güneralp Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 2,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/82/afbf1d61-dafa-4634-a7fe-bda0eccb97e6-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/8c/f78b0703-130a-4a2f-957d-af05129708a2-canonical.webp"
@@ -5189,26 +5189,26 @@
    {
     "sira": 10,
     "takim": "Çamlıbel SKD",
-    "o": 8,
+    "o": 9,
     "g": 0,
     "b": 4,
-    "m": 4,
-    "a": 7,
-    "y": 19,
-    "av": -12,
+    "m": 5,
+    "a": 8,
+    "y": 21,
+    "av": -13,
     "p": 4
    },
    {
     "sira": 11,
     "takim": "Akdeniz KVSD",
-    "o": 9,
-    "g": 0,
+    "o": 10,
+    "g": 1,
     "b": 1,
     "m": 8,
-    "a": 9,
-    "y": 32,
-    "av": -23,
-    "p": 1
+    "a": 11,
+    "y": 33,
+    "av": -22,
+    "p": 4
    }
   ],
   "DIGITURK KIBRIS U17 Elit Lig": [
