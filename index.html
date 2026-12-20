@@ -36794,6 +36794,7 @@
       var MP_SEEN_KEY = "polis-mesai-mac-olay-v1";
       var MP_SCORE_KEY = "polis-mesai-mac-skor-v1";
       var MP_NOTICE_KEY = "polis-mesai-mac-bildirim-v1";
+      var MP_PENDING_POP_KEY = "polis-mesai-mac-bekleyen-bildirim-v1";
       var MP_STAR_SVG = "<svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' aria-hidden='true'><path d='M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8Z'/></svg>";
       function mpLoadJson(key, fallback) {
         try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
@@ -36847,6 +36848,7 @@
       }
       function mpClearMatchTracking(m) {
         var key = mpFollowKeyOf(m);
+        mpDropPopForMatch(m);
         delete mpNoticeSet[key];
         mpSaveJson(MP_NOTICE_KEY, mpNoticeSet);
         delete mpScoreSet[key];
@@ -38076,58 +38078,188 @@
           if (mpAudioCtx && mpAudioCtx.state === "suspended") mpAudioCtx.resume();
         } catch (e) {}
       }
-      function mpGoalSound() {
-        window.__mpLastSound = "gol";
-        mpPrimeAudio();
-        if (!mpAudioCtx) return;
-        try {
-          var ctx = mpAudioCtx, t = ctx.currentTime;
-          [349.23, 466.16, 698.46].forEach(function (f) {
-            var o = ctx.createOscillator(), g = ctx.createGain(), flt = ctx.createBiquadFilter();
-            o.type = "sawtooth"; o.frequency.value = f;
-            flt.type = "lowpass"; flt.frequency.value = 1800;
-            g.gain.setValueAtTime(0.0001, t);
-            g.gain.exponentialRampToValueAtTime(0.16, t + 0.08);
-            g.gain.setValueAtTime(0.16, t + 0.55);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
-            o.connect(flt); flt.connect(g); g.connect(ctx.destination);
-            o.start(t); o.stop(t + 1.05);
-          });
-          var len = Math.floor(ctx.sampleRate * 1.2);
-          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
-          var d = buf.getChannelData(0);
-          for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-          var src = ctx.createBufferSource(); src.buffer = buf;
-          var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900; bp.Q.value = 0.6;
-          var ng = ctx.createGain();
-          ng.gain.setValueAtTime(0.0001, t);
-          ng.gain.exponentialRampToValueAtTime(0.20, t + 0.15);
-          ng.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
-          src.connect(bp); bp.connect(ng); ng.connect(ctx.destination);
-          src.start(t);
-        } catch (e) {}
+      var MP_WHISTLE_MS = 620;
+      var mpWhistleNodes = [];
+      function mpStopWhistle() {
+        mpWhistleNodes.forEach(function (n) {
+          try { if (n && typeof n.stop === "function") n.stop(); } catch (e) {}
+          try { if (n && typeof n.disconnect === "function") n.disconnect(); } catch (e) {}
+        });
+        mpWhistleNodes = [];
       }
+      /* Bildirim sesi hakem maç düdüğüdür (Caner,
+         2026-12-20): gol, kart ve penaltıda aynı düdük
+         çalar; sesli okuma düdük bittikten sonra başlar. */
       function mpWhistleSound() {
         window.__mpLastSound = "duduk";
+        window.__mpLastSoundAt = Date.now();
+        if (!window.__mpSoundLog) window.__mpSoundLog = [];
+        window.__mpSoundLog.push({ type: "duduk", at: window.__mpLastSoundAt });
         mpPrimeAudio();
-        if (!mpAudioCtx) return;
+        if (!mpAudioCtx) return MP_WHISTLE_MS;
+        mpStopWhistle();
         try {
-          var ctx = mpAudioCtx, t = ctx.currentTime;
-          var o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = "square"; o.frequency.value = 2350;
-          var lfo = ctx.createOscillator(), lg = ctx.createGain();
-          lfo.type = "sine"; lfo.frequency.value = 30; lg.gain.value = 0.09;
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
-          g.gain.setValueAtTime(0.14, t + 0.55);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
-          lfo.connect(lg); lg.connect(g.gain);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(t); lfo.start(t); o.stop(t + 0.8); lfo.stop(t + 0.8);
+          var ctx = mpAudioCtx, t = ctx.currentTime + 0.01;
+          var master = ctx.createGain();
+          master.gain.value = 0.95;
+          master.connect(ctx.destination);
+          mpWhistleNodes.push(master);
+          function blast(start, dur) {
+            var o = ctx.createOscillator(), g = ctx.createGain(), bp = ctx.createBiquadFilter();
+            o.type = "square";
+            o.frequency.setValueAtTime(2360, start);
+            o.frequency.linearRampToValueAtTime(2540, start + dur);
+            bp.type = "bandpass"; bp.frequency.value = 2460; bp.Q.value = 6;
+            var lfo = ctx.createOscillator(), lg = ctx.createGain();
+            lfo.type = "sine"; lfo.frequency.value = 39; lg.gain.value = 0.045;
+            g.gain.setValueAtTime(0.0001, start);
+            g.gain.exponentialRampToValueAtTime(0.15, start + 0.025);
+            g.gain.setValueAtTime(0.15, start + Math.max(0.03, dur - 0.045));
+            g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+            lfo.connect(lg); lg.connect(g.gain);
+            o.connect(bp); bp.connect(g); g.connect(master);
+            o.start(start); lfo.start(start);
+            o.stop(start + dur + 0.03); lfo.stop(start + dur + 0.03);
+            mpWhistleNodes.push(o, lfo, g, bp, lg);
+          }
+          blast(t, 0.16);
+          blast(t + 0.24, 0.38);
+          var len = Math.max(1, Math.floor(ctx.sampleRate * 0.62));
+          var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          var d = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          var src = ctx.createBufferSource(); src.buffer = buf;
+          var nbp = ctx.createBiquadFilter();
+          nbp.type = "bandpass"; nbp.frequency.value = 2500; nbp.Q.value = 1.1;
+          var ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.0001, t);
+          ng.gain.exponentialRampToValueAtTime(0.035, t + 0.03);
+          ng.gain.setValueAtTime(0.035, t + 0.14);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+          ng.gain.exponentialRampToValueAtTime(0.04, t + 0.27);
+          ng.gain.setValueAtTime(0.04, t + 0.57);
+          ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+          src.connect(nbp); nbp.connect(ng); ng.connect(master);
+          src.start(t); src.stop(t + 0.65);
+          mpWhistleNodes.push(src, nbp, ng);
         } catch (e) {}
+        return MP_WHISTLE_MS;
       }
+      function mpGoalSound() { return mpWhistleSound(); }
       var mpPopQueue = [];
       var mpPopShowing = false;
+      var mpCurrentPop = null;
+      var mpPopSeq = 0;
+      var mpPendingPop = mpLoadJson(MP_PENDING_POP_KEY, null);
+      if (!mpPendingPop || typeof mpPendingPop !== "object" || Array.isArray(mpPendingPop)) mpPendingPop = null;
+      if (mpPendingPop && mpPendingPop.seq) mpPopSeq = Math.max(mpPopSeq, mpPendingPop.seq);
+      function mpPopMatchStartMs(m) {
+        var start = (typeof mpStartMs === "function") ? mpStartMs(m) : null;
+        return start || 0;
+      }
+      function mpPopCandidateTime(item) {
+        if (!item || !item.m || !item.e) return 0;
+        if (item.e.skorOnly) return Date.now();
+        if (item.e.dk === "Penaltı") return mpPopMatchStartMs(item.m) + 180 * 60000;
+        var dm = /^(\d+)(?:\+(\d+))?/.exec(item.e.dk || "");
+        if (!dm) return Date.now();
+        return mpPopMatchStartMs(item.m) + parseInt(dm[1], 10) * 60000 +
+          parseInt(dm[2] || "0", 10) * 6000;
+      }
+      function mpPopCandidateAfter(a, b) {
+        var at = a && a.at || 0, bt = b && b.at || 0;
+        if (at !== bt) return at > bt;
+        return (a && a.seq || 0) > (b && b.seq || 0);
+      }
+      function mpLatestPopCandidate(list) {
+        var best = null;
+        (list || []).forEach(function (x) {
+          if (x && (!best || mpPopCandidateAfter(x, best))) best = x;
+        });
+        return best;
+      }
+      function mpStoreCandidateNotice(item) {
+        if (!item || !item.m || !item.e) return;
+        var speech = mpNoticeSpeechOf(item.m, item.e, item);
+        if (speech) mpStoreNotice(item.m, speech, mpNoticeDetailText(item.m, item.e, item) || speech);
+      }
+      function mpSerializePop(item) {
+        if (!item || !item.m || !item.e) return null;
+        var e = {};
+        try { e = JSON.parse(JSON.stringify(item.e || {})); } catch (err) { e = item.e; }
+        return {
+          key: mpFollowKeyOf(item.m), id: item.m.id, e: e,
+          scoreEv: item.scoreEv, scoreDep: item.scoreDep,
+          seq: item.seq || 0, at: item.at || 0, savedAt: Date.now()
+        };
+      }
+      function mpClearPendingPop() {
+        mpPendingPop = null;
+        try { localStorage.removeItem(MP_PENDING_POP_KEY); } catch (e) {}
+      }
+      function mpSavePendingPop(item) {
+        var saved = mpSerializePop(item);
+        if (!saved) return;
+        mpPendingPop = saved;
+        mpSaveJson(MP_PENDING_POP_KEY, mpPendingPop);
+      }
+      function mpRestorePendingPop() {
+        if (!mpPendingPop || !mpData) return null;
+        var saved = mpPendingPop;
+        var m = mpFlatten().filter(function (x) { return mpFollowKeyOf(x) === saved.key; })[0];
+        if (!m || !mpIsFollowed(m) || !saved.e) { mpClearPendingPop(); return null; }
+        return { m: m, e: saved.e, scoreEv: saved.scoreEv, scoreDep: saved.scoreDep, seq: saved.seq || 0, at: saved.at || 0 };
+      }
+      /* Bildirimler arka arkaya gelmez (Caner,
+         2026-12-20): aynı anda tek pencere olur; yeni
+         bildirim eski pencerenin yerini alır. Uygulama
+         arkadayken yalnızca son bildirim bekler ve öne
+         gelince o gösterilir. */
+      function mpPresentPop(item) {
+        if (!item) return;
+        if (!item.seq) item.seq = ++mpPopSeq;
+        if (!item.at) item.at = mpPopCandidateTime(item);
+        var pendingItem = mpRestorePendingPop();
+        var reference = mpLatestPopCandidate([pendingItem, mpCurrentPop].filter(Boolean));
+        if (reference && !mpPopCandidateAfter(item, reference)) {
+          if (!document.hidden && pendingItem && reference === pendingItem) {
+            mpClearPendingPop();
+            mpPopQueue = [pendingItem];
+            mpShowNextPop(true);
+          }
+          return;
+        }
+        if (document.hidden) { mpSavePendingPop(item); return; }
+        mpClearPendingPop();
+        mpPopQueue = [item];
+        mpShowNextPop(true);
+      }
+      function mpShowPendingPop() {
+        if (document.hidden) return;
+        var item = mpRestorePendingPop();
+        if (!item) return;
+        if (mpCurrentPop && !mpPopCandidateAfter(item, mpCurrentPop)) {
+          mpClearPendingPop();
+          return;
+        }
+        mpClearPendingPop();
+        mpPopQueue = [item];
+        mpShowNextPop(true);
+      }
+      function mpDropPopForMatch(m) {
+        if (!m) return;
+        var key = mpFollowKeyOf(m);
+        if (mpPendingPop && mpPendingPop.key === key) mpClearPendingPop();
+        mpPopQueue = mpPopQueue.filter(function (x) {
+          return !x || !x.m || mpFollowKeyOf(x.m) !== key;
+        });
+        if (mpCurrentPop && mpCurrentPop.m && mpFollowKeyOf(mpCurrentPop.m) === key) mpClosePop();
+      }
+      function mpDropAllPops() {
+        mpClearPendingPop();
+        mpPopQueue = [];
+        if (mpPopShowing) mpClosePop();
+      }
       function mpCheckFollowEvents() {
         if (!mpData) return;
         var firstSeed = !mpSeenSet;
@@ -38285,14 +38417,29 @@
           mpEnrichScoreNotice(m, suppressedByKey[mpFollowKeyOf(m)] || []);
           mpSeedLastNotice(m);
         });
-        var followSheet = document.getElementById("mpFollowSheet");
-        if (followSheet && !followSheet.hidden) mpOpenFollowSheet();
+        var candidates = [];
         if (fresh.length || scorePops.length) {
           fresh.sort(function (a, b) { return mpDkNum(a.e.dk) - mpDkNum(b.e.dk); });
-          fresh.forEach(function (x) { mpPopQueue.push(x); });
-          scorePops.forEach(function (x) { mpPopQueue.push(x); });
-          mpShowNextPop();
+          candidates = fresh.concat(scorePops);
+          candidates.forEach(function (x) {
+            x.seq = ++mpPopSeq;
+            x.at = mpPopCandidateTime(x);
+          });
+          /* Her maçın SON BİLDİRİM kutusu kendi son
+             olayıyla güncellenir; pencereye yalnızca en
+             son bildirim gider, eskiler tek tek
+             gösterilmez. */
+          var latestByKey = {};
+          candidates.forEach(function (x) {
+            var k = mpFollowKeyOf(x.m);
+            if (!latestByKey[k] || mpPopCandidateAfter(x, latestByKey[k])) latestByKey[k] = x;
+          });
+          Object.keys(latestByKey).forEach(function (k) { mpStoreCandidateNotice(latestByKey[k]); });
         }
+        var followSheet = document.getElementById("mpFollowSheet");
+        if (followSheet && !followSheet.hidden) mpOpenFollowSheet();
+        if (candidates.length) mpPresentPop(mpLatestPopCandidate(candidates));
+        else mpShowPendingPop();
       }
       function mpPopScoreParts(m, item) {
         return [
@@ -38454,6 +38601,14 @@
         var spoken = mpNoticeSpeechOf(m, pick, item);
         if (!spoken) return;
         mpStoreNotice(m, spoken, mpNoticeDetailText(m, pick, item) || spoken);
+        if (mpPendingPop && mpPendingPop.key === mpFollowKeyOf(m) &&
+            mpPendingPop.e && mpPendingPop.e.skorOnly) {
+          mpSavePendingPop({
+            m: m, e: pick,
+            scoreEv: item && item.scoreEv, scoreDep: item && item.scoreDep,
+            seq: mpPendingPop.seq || 0, at: mpPendingPop.at || 0
+          });
+        }
       }
       /* Bildirimi olmayan takipte son olay sessizce
          kutuya yazılır (ses ve pencere gelmez): dakika
@@ -38496,6 +38651,20 @@
         mpStoreNotice(m, spoken, mpNoticeDetailText(m, e, item) || spoken);
       }
       var mpSpeechTimers = [];
+      var mpSpeechGeneration = 0;
+      function mpCancelPopSpeech() {
+        mpSpeechGeneration++;
+        mpSpeechTimers.forEach(function (t) { clearTimeout(t); });
+        mpSpeechTimers = [];
+        try {
+          if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
+            window.speechSynthesis.cancel();
+          }
+        } catch (e) {}
+        if (typeof resumeMusicAfterVoice === "function") {
+          try { resumeMusicAfterVoice(); } catch (e) {}
+        }
+      }
       function mpSpeakPop(text, delayMs, m, detailText) {
         if (!text) return;
         var spoken = typeof aiVoiceSpeechText === "function" ?
@@ -38505,7 +38674,11 @@
         if (!window.__mpSpeechLog) window.__mpSpeechLog = [];
         window.__mpSpeechLog.push(spoken);
         if (m) mpSaveNotice(m, spoken, detailText || spoken);
+        mpSpeechTimers.forEach(function (t) { clearTimeout(t); });
+        mpSpeechTimers = [];
+        var generation = ++mpSpeechGeneration;
         var timer = setTimeout(function () {
+          if (generation !== mpSpeechGeneration) return;
           try {
             if (!("speechSynthesis" in window) ||
                 !window.SpeechSynthesisUtterance) return;
@@ -38541,16 +38714,19 @@
             if (synth.paused && typeof synth.resume === "function") {
               synth.resume();
             }
+            if (synth.speaking || synth.pending) synth.cancel();
             synth.speak(utter);
           } catch (e) { /* ses yoksa pencere yine görünür */ }
-        }, delayMs || 500);
+        }, delayMs || (MP_WHISTLE_MS + 80));
         mpSpeechTimers.push(timer);
       }
-      function mpShowNextPop() {
-        if (mpPopShowing) return;
+      function mpShowNextPop(replace) {
+        if (mpPopShowing && !replace) return;
         var item = mpPopQueue.shift();
         if (!item) return;
+        if (mpPopShowing) { mpCancelPopSpeech(); mpStopWhistle(); }
         mpPopShowing = true;
+        mpCurrentPop = item;
         var m = item.m, e = item.e;
         var isGoal = mpIsGoalEvent(e);
         var isPenaltyGoal = mpIsPenaltyGoal(e);
@@ -38580,8 +38756,8 @@
               (player ? "<br>" + esc(player) +
                 (ownGoal ? " kendi kalesine" : "") : "") + dkPart;
           }
-          mpGoalSound();
-          mpSpeakPop(mpPopSpeechText(m, e, item), 700, m, mpNoticeDetailText(m, e, item));
+          mpWhistleSound();
+          mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
         } else if (isPenalty) {
           var outcome = mpPenaltyOutcome(e);
           var shootout = mpIsShootoutPenalty(e);
@@ -38594,31 +38770,31 @@
             if (outcome === "gol") {
               lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
                 (player ? "<br>" + esc(team) : "") + shootLine;
-              mpGoalSound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), 700, m, mpNoticeDetailText(m, e, item));
+              mpWhistleSound();
+              mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
             } else if (outcome === "kacirdi") {
               title.textContent = "Penaltı Kaçtı";
               lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
                 (player ? "<br>" + esc(team) : "") + shootLine;
               mpWhistleSound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+              mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
             } else {
               lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
                 (player ? "<br>" + esc(player) : "") + shootLine;
               mpWhistleSound();
-              mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+              mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
             }
           } else if (outcome === "kacirdi") {
             title.textContent = "Penaltı Kaçtı";
             lines.innerHTML = "<strong>" + esc(player || team) + "</strong>" +
               (player ? "<br>" + esc(team) : "") + dkPart;
             mpWhistleSound();
-            mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+            mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
           } else {
             lines.innerHTML = "<strong>" + esc(team) + "</strong>" +
               (player ? "<br>" + esc(player) : "") + dkPart;
             mpWhistleSound();
-            mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+            mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
           }
         } else {
           var red = e.tur === "kirmizi";
@@ -38628,17 +38804,28 @@
             (player && team ? "<br>" + esc(team) : "") +
             (mpIsSecondYellow(e) ? "<br>İkinci sarı" : "");
           mpWhistleSound();
-          mpSpeakPop(mpPopSpeechText(m, e, item), 500, m, mpNoticeDetailText(m, e, item));
+          mpSpeakPop(mpPopSpeechText(m, e, item), MP_WHISTLE_MS + 80, m, mpNoticeDetailText(m, e, item));
         }
         score.textContent = mpPopScoreText(m, item);
-        queue.textContent = mpPopQueue.length ? ("Sırada " + mpPopQueue.length + " olay daha var") : "";
+        queue.textContent = "";
+        queue.hidden = true;
         document.getElementById("mpEventPop").hidden = false;
       }
       function mpClosePop() {
-        document.getElementById("mpEventPop").hidden = true;
+        var pop = document.getElementById("mpEventPop");
+        if (pop) pop.hidden = true;
+        mpCancelPopSpeech();
+        mpStopWhistle();
         mpPopShowing = false;
-        mpShowNextPop();
+        mpCurrentPop = null;
+        mpPopQueue = [];
       }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { mpCancelPopSpeech(); mpStopWhistle(); return; }
+        mpShowPendingPop();
+        if (mpData) mpCheckFollowEvents();
+      });
+      window.addEventListener("pageshow", function () { mpShowPendingPop(); });
       function mpFollowedMatches() {
         return mpFlatten().filter(function (m) { return mpIsFollowed(m); })
           .sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
@@ -38770,6 +38957,7 @@
          de silinir, Maç Skor sekmesi gizlenir ve panelde
          boş durum yazısı görünür (Caner, 2026-12-20). */
       function mpClearAllFollows() {
+        mpDropAllPops();
         mpFollowSet = {};
         mpNoticeSet = {};
         mpScoreSet = {};
