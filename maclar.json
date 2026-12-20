@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T23:50:13+02:00",
+ "guncelleme": "2026-12-21T01:06:44+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2903,7 +2903,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Elit Lig",
+   "ad": "Digiturk Kıbrıs U17 Elit Lig",
    "slug": "u17-elit-lig-245",
    "hafta": 12,
    "maclar": [
@@ -3367,7 +3367,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup",
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 1.Grup",
    "slug": "u17-bolgesel-lig-1grup",
    "hafta": 6,
    "maclar": [
@@ -3577,7 +3577,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 2.Grup",
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 2.Grup",
    "slug": "u17-bolgesel-lig-2grup",
    "hafta": 6,
    "maclar": [
@@ -3790,7 +3790,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 3.Grup",
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 3.Grup",
    "slug": "u17-bolgesel-lig-3grup",
    "hafta": 6,
    "maclar": [
@@ -4089,7 +4089,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 4.Grup",
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 4.Grup",
    "slug": "u17-bolgesel-lig-4grup",
    "hafta": 6,
    "maclar": [
@@ -4349,7 +4349,7 @@
    ]
   },
   {
-   "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup",
+   "ad": "Digiturk Kıbrıs U17 Bölgesel Lig 5.Grup",
    "slug": "digiturk-kibris-u17-bolgesel-lig-5grup",
    "hafta": 6,
    "maclar": [
@@ -6449,7 +6449,7 @@
     "logo": "armalar/akdeniz-kvsd.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Elit Lig": [
+  "Digiturk Kıbrıs U17 Elit Lig": [
    {
     "sira": 1,
     "takim": "Mağusa Türk Gücü",
@@ -6581,7 +6581,7 @@
     "logo": "armalar/yenicami-ak.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup": [
+  "Digiturk Kıbrıs U17 Bölgesel Lig 1.Grup": [
    {
     "sira": 1,
     "takim": "Yalova SK",
@@ -6648,7 +6648,7 @@
     "logo": "armalar/m-haciali-yilmazkoy-sk.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Bölgesel Lig 2.Grup": [
+  "Digiturk Kıbrıs U17 Bölgesel Lig 2.Grup": [
    {
     "sira": 1,
     "takim": "Küçük Kaymaklı TSK",
@@ -6715,7 +6715,7 @@
     "logo": "armalar/yenikent-percinci-sk.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Bölgesel Lig 3.Grup": [
+  "Digiturk Kıbrıs U17 Bölgesel Lig 3.Grup": [
    {
     "sira": 1,
     "takim": "Düzkaya KOSK",
@@ -6782,7 +6782,7 @@
     "logo": "armalar/girne-halk-evi-sk.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Bölgesel Lig 4.Grup": [
+  "Digiturk Kıbrıs U17 Bölgesel Lig 4.Grup": [
    {
     "sira": 1,
     "takim": "Değirmenlik SK",
@@ -6862,7 +6862,7 @@
     "logo": "armalar/sinde-ask.webp"
    }
   ],
-  "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup": [
+  "Digiturk Kıbrıs U17 Bölgesel Lig 5.Grup": [
    {
     "sira": 1,
     "takim": "1461 İskele Trabzonspor",
