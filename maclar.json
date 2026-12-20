@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T13:27:24+02:00",
+ "guncelleme": "2026-12-20T13:36:30+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -901,8 +901,8 @@
      "ev": "Değirmenlik SK",
      "dep": "Yenicami AK",
      "saha": "Demirhan Ramadan Yücel Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 6,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
@@ -913,8 +913,8 @@
      "ev": "Karşıyaka SK",
      "dep": "Dumlupınar TSK",
      "saha": "Karşıyaka Şampiyon Melekler Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 7,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
@@ -925,8 +925,8 @@
      "ev": "Mesarya SK",
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Turunçlu Hasan Bardakko Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 13,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
@@ -949,8 +949,8 @@
      "ev": "Çetinkaya TSK",
      "dep": "Cihangir GSK",
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 0,
+     "skorDep": 5,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
@@ -3354,8 +3354,8 @@
      "ev": "Tuzlaspor",
      "dep": "Civisil SK",
      "saha": "Tuzla Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 3,
      "durum": "canli"
     },
     {
@@ -4594,6 +4594,18 @@
   "AKSA A2 Süper Lig": [
    {
     "sira": 1,
+    "takim": "Dumlupınar TSK",
+    "o": 14,
+    "g": 12,
+    "b": 2,
+    "m": 0,
+    "a": 70,
+    "y": 9,
+    "av": 61,
+    "p": 38
+   },
+   {
+    "sira": 2,
     "takim": "Doğan Türk Birliği",
     "o": 14,
     "g": 11,
@@ -4603,18 +4615,6 @@
     "y": 6,
     "av": 59,
     "p": 36
-   },
-   {
-    "sira": 2,
-    "takim": "Dumlupınar TSK",
-    "o": 13,
-    "g": 11,
-    "b": 2,
-    "m": 0,
-    "a": 63,
-    "y": 9,
-    "av": 54,
-    "p": 35
    },
    {
     "sira": 3,
@@ -4630,6 +4630,18 @@
    },
    {
     "sira": 4,
+    "takim": "China Bazaar Gençlik Gücü TSK",
+    "o": 14,
+    "g": 8,
+    "b": 1,
+    "m": 5,
+    "a": 54,
+    "y": 20,
+    "av": 34,
+    "p": 25
+   },
+   {
+    "sira": 5,
     "takim": "Baf Ülkü Yurdu",
     "o": 14,
     "g": 8,
@@ -4639,18 +4651,6 @@
     "y": 28,
     "av": 6,
     "p": 25
-   },
-   {
-    "sira": 5,
-    "takim": "China Bazaar Gençlik Gücü TSK",
-    "o": 13,
-    "g": 7,
-    "b": 1,
-    "m": 5,
-    "a": 41,
-    "y": 20,
-    "av": 21,
-    "p": 22
    },
    {
     "sira": 6,
@@ -4678,6 +4678,18 @@
    },
    {
     "sira": 8,
+    "takim": "Cihangir GSK",
+    "o": 14,
+    "g": 6,
+    "b": 2,
+    "m": 6,
+    "a": 33,
+    "y": 29,
+    "av": 4,
+    "p": 20
+   },
+   {
+    "sira": 9,
     "takim": "Küçük Kaymaklı TSK",
     "o": 14,
     "g": 6,
@@ -4689,7 +4701,7 @@
     "p": 18
    },
    {
-    "sira": 9,
+    "sira": 10,
     "takim": "Yenicami AK",
     "o": 14,
     "g": 6,
@@ -4699,18 +4711,6 @@
     "y": 45,
     "av": -14,
     "p": 18
-   },
-   {
-    "sira": 10,
-    "takim": "Cihangir GSK",
-    "o": 13,
-    "g": 5,
-    "b": 2,
-    "m": 6,
-    "a": 28,
-    "y": 29,
-    "av": -1,
-    "p": 17
    },
    {
     "sira": 11,
@@ -4739,37 +4739,37 @@
    {
     "sira": 13,
     "takim": "Çetinkaya TSK",
-    "o": 13,
+    "o": 14,
     "g": 3,
     "b": 2,
-    "m": 8,
+    "m": 9,
     "a": 15,
-    "y": 27,
-    "av": -12,
+    "y": 32,
+    "av": -17,
     "p": 8
    },
    {
     "sira": 14,
     "takim": "Karşıyaka SK",
-    "o": 13,
+    "o": 14,
     "g": 2,
     "b": 0,
-    "m": 11,
+    "m": 12,
     "a": 16,
-    "y": 70,
-    "av": -54,
+    "y": 77,
+    "av": -61,
     "p": 6
    },
    {
     "sira": 15,
     "takim": "Mesarya SK",
-    "o": 13,
+    "o": 14,
     "g": 1,
     "b": 0,
-    "m": 12,
+    "m": 13,
     "a": 11,
-    "y": 116,
-    "av": -105,
+    "y": 129,
+    "av": -118,
     "p": 3
    }
   ],
@@ -5633,14 +5633,14 @@
    {
     "sira": 4,
     "takim": "Civisil SK",
-    "o": 5,
-    "g": 2,
+    "o": 6,
+    "g": 3,
     "b": 0,
     "m": 3,
-    "a": 5,
-    "y": 15,
-    "av": -10,
-    "p": 6
+    "a": 8,
+    "y": 16,
+    "av": -8,
+    "p": 9
    },
    {
     "sira": 5,
@@ -5657,13 +5657,13 @@
    {
     "sira": 6,
     "takim": "Tuzlaspor",
-    "o": 5,
+    "o": 6,
     "g": 0,
     "b": 1,
-    "m": 4,
-    "a": 5,
-    "y": 14,
-    "av": -9,
+    "m": 5,
+    "a": 6,
+    "y": 17,
+    "av": -11,
     "p": 1
    }
   ]
