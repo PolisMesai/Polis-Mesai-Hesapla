@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T10:59:27+02:00",
+ "guncelleme": "2026-12-20T11:08:50+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -3344,8 +3344,8 @@
      "ev": "Mutluyaka HSK",
      "dep": "Maraş GSK",
      "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 3,
      "durum": "canli"
     },
     {
