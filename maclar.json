@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T15:35:12+02:00",
+ "guncelleme": "2026-12-20T15:40:02+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -162,7 +162,7 @@
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 1,
-     "skorDep": 4,
+     "skorDep": 5,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
@@ -173,7 +173,7 @@
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": 1,
+     "skorEv": 2,
      "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
@@ -186,7 +186,7 @@
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": 1,
-     "skorDep": 2,
+     "skorDep": 3,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
