@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T16:27:59+02:00",
+ "guncelleme": "2026-12-20T16:37:15+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -223,7 +223,7 @@
      "saha": "Cihangir Stadı",
      "skorEv": 1,
      "skorDep": 2,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ed/3dd78c1d-e999-4d1c-b4a4-1a271e65ff83-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/1c/6aa0a907-2efd-4c64-98da-b0b775fcef04-canonical.webp"
     },
@@ -235,7 +235,7 @@
      "saha": "Karşıyaka Şampiyon Melekler Stadı",
      "skorEv": 0,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/32/767ffa6a-9f04-422c-80ed-e522bf199af9-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/07/0dd0cefa-6c84-4297-b592-4b17818b1a10-canonical.webp"
     },
@@ -247,7 +247,7 @@
      "saha": "Paşaköy Hasan Onalt Stadı",
      "skorEv": 1,
      "skorDep": 6,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/10/369384d5-a93d-41dd-b391-355f79fa8f6a-canonical.webp"
     },
@@ -259,7 +259,7 @@
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
      "skorEv": 4,
      "skorDep": 0,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/ce/2454ff84-9e40-4fed-beef-ec7eb6a5e4df-canonical.webp"
     },
@@ -271,7 +271,7 @@
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": 1,
      "skorDep": 4,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/d7/c84aaf44-d214-4b03-b966-63443a3e06f2-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/a1/025f6631-4531-4626-86a9-214f9898bfb5-canonical.webp"
     }
@@ -788,7 +788,7 @@
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
      "skorEv": 4,
      "skorDep": 1,
-     "durum": "canli",
+     "durum": "oynandi",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
     }
