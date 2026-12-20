@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T15:44:28+02:00",
+ "guncelleme": "2026-12-20T15:49:37+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -173,7 +173,7 @@
      "ev": "Mağusa Türk Gücü",
      "dep": "Alsancak Yeşilova SK",
      "saha": "Gazimağusa Dr. Fazıl Küçük Stadı",
-     "skorEv": 2,
+     "skorEv": 3,
      "skorDep": 0,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/72/e738569a-9c3e-47ea-801b-783105f6b341-canonical.webp",
@@ -618,7 +618,7 @@
      "ev": "Yeniboğaziçi DSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": 3,
+     "skorEv": 4,
      "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
@@ -3330,18 +3330,30 @@
    },
    {
     "sira": 5,
-    "takim": "Karşıyaka SK",
-    "o": 13,
+    "takim": "Dumlupınar TSK",
+    "o": 14,
     "g": 6,
-    "b": 2,
+    "b": 3,
     "m": 5,
-    "a": 32,
-    "y": 24,
-    "av": 8,
-    "p": 20
+    "a": 26,
+    "y": 22,
+    "av": 4,
+    "p": 21
    },
    {
     "sira": 6,
+    "takim": "Karşıyaka SK",
+    "o": 14,
+    "g": 6,
+    "b": 2,
+    "m": 6,
+    "a": 32,
+    "y": 25,
+    "av": 7,
+    "p": 20
+   },
+   {
+    "sira": 7,
     "takim": "Cihangir GSK",
     "o": 13,
     "g": 5,
@@ -3351,18 +3363,6 @@
     "y": 16,
     "av": 0,
     "p": 20
-   },
-   {
-    "sira": 7,
-    "takim": "Dumlupınar TSK",
-    "o": 13,
-    "g": 5,
-    "b": 3,
-    "m": 5,
-    "a": 25,
-    "y": 22,
-    "av": 3,
-    "p": 18
    },
    {
     "sira": 8,
