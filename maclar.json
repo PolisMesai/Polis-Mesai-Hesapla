@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-20T14:14:06+02:00",
+ "guncelleme": "2026-12-20T14:23:05+02:00",
  "kaynak": "KTFF (ktff.org)",
  "ligler": [
   {
@@ -161,7 +161,7 @@
      "ev": "Mesarya SK",
      "dep": "China Bazaar Gençlik Gücü TSK",
      "saha": "Paşaköy Hasan Onalt Stadı",
-     "skorEv": 0,
+     "skorEv": 1,
      "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/bd/7818375e-eb88-4e58-a501-5e85ef335039-canonical.webp",
@@ -619,7 +619,7 @@
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
      "skorEv": 0,
-     "skorDep": 0,
+     "skorDep": 1,
      "durum": "canli",
      "evLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/28/9232de10-233a-46b4-83dc-deda2de4d238-canonical.webp",
      "depLogo": "https://ktff.org/storage/uploads/clubs/legacy-mssql/22/6c41935a-1a53-41f6-92aa-0883e855a3bb-canonical.webp"
