@@ -1633,7 +1633,9 @@
         background: var(--primary-soft); padding: 12px 14px;
         font-size: .98rem; line-height: 1.55;
       }
-      .ocr-note-hint { margin-top: 10px; text-align: left; }
+            .ocr-pick-name-choice { display: flex; gap: 8px; margin: 10px 0 4px; }
+      .ocr-pick-name-choice .btn { flex: 1 1 0; min-height: 46px; }
+.ocr-note-hint { margin-top: 10px; text-align: left; }
       .ocr-note-hint label { display: block; font-size: 14px; font-weight: 700; color: #14509e; margin-bottom: 6px; }
       .ocr-note-hint-row { display: flex; gap: 8px; align-items: stretch; }
       .ocr-note-hint-row input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 10px 12px; border: 2px solid #bcd7f5; border-radius: 12px; font-size: 16px; color: #123a6e; background: #fff; }
@@ -7006,9 +7008,12 @@
           <button class="sheet-close" id="ocrPickClose" type="button" aria-label="Kapat">×</button>
         </div>
         <p class="ocr-pick-status" id="ocrPickStatus" role="status" hidden></p>
+        <div class="ocr-pick-name-choice" id="ocrPickNameChoice" hidden>
+          <button class="btn secondary" id="ocrPickOtherNameBtn" type="button">Başka isimle tara</button>
+        </div>
         <button class="ocr-change-name ocr-pick-change-name" id="ocrPickChangeNameBtn" type="button">Adı değiştir</button>
         <div class="ocr-pick-name-box" id="ocrPickNameBox" hidden>
-          <label for="ocrPickName">Adın belgede nasıl yazıyor?</label>
+          <label for="ocrPickName">Aramak istediğin adı yaz:</label>
           <div class="ocr-name-row">
             <input type="text" id="ocrPickName" placeholder="Adınızı soyadınızı yazın" autocomplete="name" maxlength="60">
             <button class="btn" id="ocrPickNameBtn" type="button">Ekle</button>
@@ -15516,6 +15521,17 @@
             return;
           }
           var ctx = ocrPickCtx;
+          /* Geçici arama (Caner, 2026-12-21): kayıtlı ad
+             varken başka ad yazılırsa yalnızca arama
+             yapılır, kayıtlı ad değişmez ve sitede kalmaz */
+          var saved = ocrSavedName();
+          if (saved && norm(saved) !== norm(name)) {
+            if (nameBox) nameBox.hidden = true;
+            if (ocrPickCtx === ctx) ctx.onNameChange(name);
+            ocrFormStatus("Geçici arama: " + name +
+              " arandı; kayıtlı adın (" + saved + ") değişmedi.");
+            return;
+          }
           userNameRequestSave(name, function (finalName) {
             if (!finalName) {
               if (nameInput) nameInput.value = ocrSavedName();
@@ -15527,6 +15543,13 @@
         }
         var nameBtn = document.getElementById("ocrPickNameBtn");
         if (nameBtn) nameBtn.addEventListener("click", savePickName);
+        /* Kendi adınla veya başka ad ile ara seçeneği
+           (Caner, 2026-12-21) */
+        var otherBtn = document.getElementById("ocrPickOtherNameBtn");
+        if (otherBtn) otherBtn.addEventListener("click", function () {
+          if (nameBox) nameBox.hidden = false;
+          if (nameInput) { nameInput.value = ""; nameInput.focus(); }
+        });
         if (nameInput) {
           nameInput.addEventListener("keydown", function (ev) {
             if (ev.key === "Enter") { ev.preventDefault(); savePickName(); }
@@ -15579,6 +15602,8 @@
         };
       }
       function ocrFormOpenPick(nameBoxOpen) {
+        var choiceRow = document.getElementById("ocrPickNameChoice");
+        if (choiceRow) choiceRow.hidden = false;
         ocrPickOpen(ocrFormPickCtx(nameBoxOpen));
         var titleEl = document.getElementById("dutyOcrPickTitle");
         if (titleEl) {
