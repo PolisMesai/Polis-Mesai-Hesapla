@@ -14795,11 +14795,27 @@
               ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
                (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev)));
           });
-          if (near.length === 1) {
-            cands = near;
+          /* Aynı takımlar aynı gün iki kez oynayabilir
+             (A2 11.30 + A takım 14.00): saat belliyse
+             önce saate göre daraltılır */
+          var nearPool = near;
+          if (timeStr) {
+            var byT = near.filter(function (m) { return m.saat === timeStr; });
+            if (byT.length) nearPool = byT;
+          }
+          if (nearPool.length === 1) {
+            cands = nearPool;
             /* Belgede okunan tarih maç günüyle uyuşmuyorsa
                fikstür tarihi geçerlidir */
-            cands[0] = Object.assign({}, near[0], { _dateOverride: true });
+            cands[0] = Object.assign({}, nearPool[0], { _dateOverride: true });
+          } else if (nearPool.length > 1) {
+            var sameDay = nearPool.every(function (m) {
+              return m.tarih === nearPool[0].tarih;
+            });
+            if (sameDay) {
+              cands = nearPool;
+              cands[0] = Object.assign({}, nearPool[0], { _dateOverride: true });
+            }
           }
         }
         if (!cands.length) return { saha: resolved, note: "" };
@@ -42396,7 +42412,9 @@
           if (!d || !isMatchDuty(d.title) || !d.saha) return;
           var matchDate = d.matchDate || d.date || "";
           var teams = dutyTakimlar(d);
-          var corr = teams ? fixtureSahaCorrection(matchDate, teams, d.saha, "")
+          var ms0 = matchStartOf(d);
+          var corr = teams ? fixtureSahaCorrection(matchDate, teams, d.saha,
+              ms0 ? ms0.time : "")
             : { saha: "", note: "" };
           if (!(corr.note && corr.saha)) {
             /* Takım bilgisi yoksa: aynı gün, sahanın köyünde
