@@ -15595,6 +15595,9 @@
         ocrPickCloseSilent();
       }
       function ocrFormReset() {
+        /* Yeni Görev Ekle açılışında önceki arama her
+           şeyiyle temizlenir (Caner, 2026-12-21) */
+        ocrClearSearchState(false);
         ocrFormReadToken++;
         ocrFormSections = [];
         ocrFormSelected = [];
@@ -15784,6 +15787,7 @@
         ocrFormStatus(ocrFormPickStatus, !found.length);
       }
       function ocrFormReadFile(file) {
+        ocrClearSearchState(true);
         var token = ++ocrFormReadToken;
         ocrFormHideBoxes();
         ocrFormStatus("Resim okunuyor…");
@@ -16168,6 +16172,18 @@
         }
         return prev[b.length] <= 2;
       }
+      /* Önceki arama temizliği (Caner, 2026-12-21): her
+         yeni kayıt, yeni arama ve Sil düğmesinde önceki
+         aranan kelime/rakam/cümle ve kutu temizlenir */
+      function ocrClearSearchState(keepFile) {
+        var input = document.getElementById("ocrHintInput");
+        if (input) input.value = "";
+        window.__ocrLastText = "";
+        window.__ocrWords = [];
+        window.__ocrCurrentSec = null;
+        if (!keepFile) window.__ocrLastFile = null;
+        ocrFormSections = [];
+      }
       function ocrApplyHint(hint) {
         var sec = window.__ocrCurrentSec;
         var body = document.getElementById("ocrNoteBody");
@@ -16291,6 +16307,8 @@
             }
           }
         });
+        var hintInput = document.getElementById("ocrHintInput");
+        if (hintInput) hintInput.value = "";
         if (changed) {
           ocrFormApplySection(sec);
         } else if (body) {
@@ -16302,6 +16320,8 @@
       }
       function showOcrNotePopup(sec, missing) {
         window.__ocrCurrentSec = sec;
+        var hintInput0 = document.getElementById("ocrHintInput");
+        if (hintInput0) hintInput0.value = "";
         var suggestion = ocrSuggestionText(sec);
         var needed = !!suggestion || !!sec.inferredEnd ||
           (missing && missing.length > 0) ||
@@ -27757,6 +27777,7 @@
       });
 
       function clearDutyForm() {
+        ocrClearSearchState(false);
         /* Form temizlenince tekerlekteki mavi seçim de kalkar;
            görev İleri ile hazırlanırken seçim yeniden yazılır */
         dutyWheelSelectedTitle = "";
