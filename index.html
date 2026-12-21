@@ -12959,6 +12959,7 @@
         });
       }
       ocrLearnLoad();
+      ocrScanDutyNames();
       (function wireOcrNote() {
         var ov = document.getElementById("ocrNoteOverlay");
         if (!ov) return;
@@ -13297,6 +13298,7 @@
       }
       function ocrTimeNorm(h, m) {
         h = +h; m = +m;
+        if (h === 24 && m === 0) h = 0;
         if (isNaN(h) || isNaN(m) || h > 23 || m > 59) return "";
         return pad(h) + ":" + pad(m);
       }
@@ -13378,6 +13380,230 @@
         return { kind: "shift", start: times[0].time, end: times[1].time,
           time: times[0].time, teams: "", saha: "", date: "", title: "",
           personnel: [] };
+      }
+      /* Görev adı tahmini (Caner, 2026-12-21): yazı
+         taranır; başlık eksik okunursa belgedeki
+         kelimelerden, saatlerden ve öğrenilen adlardan
+         görev adı bulunur; tahmin olduğu söylenir */
+      /* KKTC polis ve itfaiye görev adları sözlüğü
+         (Caner, 2026-12-21): belge okumada görev adı
+         bu adlarla eşleştirilir; adlar kullanıcıya hazır
+         liste olarak gösterilmez, yalnızca okuma ve
+         tahminde kullanılır */
+      var OCR_DUTY_NAMES = [
+        "Liman Sabah", "Liman Gece", "Liman Güvenlik Tedbiri",
+        "Mağusa Limanı", "Girne Limanı", "Ercan Havaalanı Güvenliği",
+        "Kapalı Maraş", "Maraş", "Pile Gündüz", "Pile Gece",
+        "Sınır Kapısı", "Metehan", "Lokmacı", "Beyarmudu", "Akyar",
+        "Yeşilırmak", "Derinya", "Pasaport Kontrol", "Muhaceret",
+        "Asayiş Devriyesi", "Nokta Görevi", "Bölge Devriyesi",
+        "Mahalle Polisi", "Okul Polisi", "Turizm Polisi",
+        "Çocuk Polisi", "Aile İçi Şiddet Birimi", "Gece Devriyesi",
+        "Motosikletli Devriye", "Atlı Polis", "K9 Köpekli Arama",
+        "Yol Kontrolü", "Kimlik Kontrolü", "Araç Arama", "Üst Arama",
+        "Bariyer Görevi", "Yol Kapama", "Çevre Kontrolü",
+        "Trafik Denetimi", "Trafik Kontrolü", "Radar",
+        "Alkol Denetimi", "Hız Denetimi", "Kaza İnceleme",
+        "Okul Önü Görevi", "Tören Görevi", "Konvoy",
+        "Ambulans Eskortu", "Plaj Devriyesi",
+        "Huzur Operasyonu", "Denetleme", "Alarm", "Eylem",
+        "Uyuşturucu Operasyonu", "Kaçakçılık", "Organize Suçlar",
+        "Siber Suçlar", "Mali Suçlar", "Göçmen Kaçakçılığı",
+        "Gözaltı", "İfade Alma", "Olay Yeri İnceleme", "Parmak İzi",
+        "Delil Taşıma", "Arama", "Mahkeme Görevi", "Nakil", "Sevk",
+        "Tutuklu Nakli", "Hükümlü Sevki", "Adli Tıp Sevk",
+        "Cezaevi Dış Güvenlik", "Adliye Güvenliği", "Duruşma Salonu",
+        "Karakol Nöbeti", "Merkez Nöbeti", "Nöbetçi Amirliği",
+        "Santral", "Kamera İzleme",
+        "Yakın Koruma", "Konut Koruma", "Kurum Koruma",
+        "Konsolosluk Güvenliği", "Banka Eskortu", "Karşılama Töreni",
+        "Bayrak Töreni", "Resmi Geçit", "Anma Töreni", "Şehit Cenazesi",
+        "Cenaze Töreni", "Ziyaretçi Karşılama",
+        "Maç Görevi", "Stadyum Güvenliği", "KTFF Maçı", "Süper Kupa",
+        "Kupa Maçı", "Derbi Tedbiri", "Taraftar Eskortu",
+        "Konser Güvenliği", "Festival Tedbiri", "Seçim",
+        "Seçim Sandık Güvenliği", "Referandum", "İhraç",
+        "Cumhuriyet Bayramı Tedbiri", "Barış Harekâtı Anma",
+        "Bayram Tedbiri", "Yılbaşı Tedbiri", "Maraton",
+        "Bisiklet Yarışı", "Ralli",
+        "Polis Özel Harekât", "Çevik Kuvvet", "Sahil Güvenlik",
+        "Deniz Devriyesi", "Gemi Arama", "Silah Ruhsat Denetimi",
+        "Avcılık Denetimi", "Balıkçılık Denetimi",
+        "Orman Yangını Devriyesi", "Gece Kulübü Denetimi",
+        "Kumarhane Denetimi", "İnşaat Denetimi", "Kaçak İşçi Denetimi",
+        "Öğrenci Güvenliği", "Üniversite Çevresi", "Kayıp Şahıs Arama",
+        "Deprem Görevi", "Sel Baskını", "Acil Müdahale", "Kurtarma Desteği",
+        "Yangın Söndürme", "Yangın İhbarı", "Orman Yangını",
+        "Araç Yangını", "Bina Yangını", "Kurtarma",
+        "Trafik Kazası Kurtarma", "Su Baskını", "Su Tahliyesi",
+        "Mahsur Kurtarma", "Asansörde Mahsur", "Kuyu Kurtarma",
+        "Hayvan Kurtarma", "Kimyasal Sızıntı", "Gaz Kaçağı",
+        "Baca Yangını", "Elektrik Yangını", "Yangın Önleme Denetimi",
+        "Tatbikat", "Nöbetçi İtfaiye", "Su Tankeri", "Merdivenli Araç",
+        "Arama Kurtarma",
+        "Liman Güvenlik Tedbiri Sabah", "Liman Güvenlik Tedbiri Gece",
+        "Maraş Sabah", "Maraş Akşam", "Maraş Gece",
+        "Kapalı Maraş Sabah", "Kapalı Maraş Akşam", "Kapalı Maraş Gece",
+        "Pile Sabah", "Pile Akşam", "Nokta Görevi Sabah",
+        "Nokta Görevi Akşam", "Nokta Görevi Gece",
+        "Karakol Nöbeti Sabah", "Karakol Nöbeti Akşam",
+        "Karakol Nöbeti Gece", "Trafik", "Maç"
+      ];
+      /* Kullanıcının önceden yazdığı görev adları da
+         taranıp siteye gömülür (Caner, 2026-12-21):
+         kayıtlı görevlerin adları ve öğrenilen adlar
+         sözlüğe katılır, telefonda saklanır */
+      function ocrAllDutyNames() {
+        ocrScanDutyNames();
+        var seen = {}, out = [];
+        var add = function (name) {
+          var t = String(name || "").trim();
+          if (!t) return;
+          var k = norm(t);
+          if (seen[k]) return;
+          seen[k] = 1; out.push(t);
+        };
+        OCR_DUTY_NAMES.forEach(add);
+        Object.keys(ocrLearnState.titles || {}).forEach(add);
+        (state.duties || []).forEach(function (d) { add(d.title); });
+        return out;
+      }
+      function ocrScanDutyNames() {
+        var changed = false;
+        (state.duties || []).forEach(function (d) {
+          var t = String(d.title || "").trim();
+          if (t && !ocrLearnState.titles[t]) {
+            ocrLearnState.titles[t] = 1;
+            changed = true;
+          }
+        });
+        if (changed) ocrLearnSave();
+      }
+      function ocrDutyNameMatch(text) {
+        var n = norm(text || "");
+        if (!n) return "";
+        var words = n.split(/\s+/).filter(Boolean);
+        var best = "", bestScore = 0;
+        ocrAllDutyNames().forEach(function (name) {
+          var nn = norm(name);
+          if (n.indexOf(nn) !== -1) {
+            if (nn.length > bestScore) { bestScore = nn.length; best = name; }
+            return;
+          }
+          var nw = nn.split(/\s+/).filter(Boolean);
+          var hit = nw.filter(function (w) {
+            return words.indexOf(w) !== -1;
+          }).length;
+          var score = nw.length ? hit / nw.length : 0;
+          if (score >= 0.6 && hit >= 2 && score * 10 > bestScore) {
+            bestScore = score * 10; best = name;
+          }
+        });
+        return best;
+      }
+      /* Başlık satırı bulma: görev adı her bölgede ve
+         belgede değişebilir (Caner, 2026-12-21). Bu
+         yüzden sabit kelime listesine bakılmaz; belgedeki
+         başlık görünümündeki satır (büyük harfli, çok
+         kelimeli, tarih/saat/personel olmayan) görev adı
+         sayılır */
+      function ocrFindHeaderTitle(lines, dateLineIdx) {
+        var best = "", bestScore = -1;
+        (lines || []).forEach(function (line, idx) {
+          var t = String(line || "").trim();
+          if (t.length < 6) return;
+          if (/^\d+\s*[.)]/.test(t)) return;
+          if (ocrFindTimes(t).length) return;
+          var words = t.split(/\s+/).filter(Boolean);
+          if (words.length < 2) return;
+          var letters = t.replace(/[^A-Za-zÇĞİÖŞÜçğışöü]/g, "");
+          if (letters.length < 6) return;
+          var upper = (t.match(/[A-ZÇĞİÖŞÜ]/g) || []).length;
+          var ratio = upper / letters.length;
+          if (ratio < 0.6) return;
+          var n = norm(t);
+          if (/^(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)/.test(n)) return;
+          var cleaned = t
+            .replace(/\d{1,2}\s*(OCAK|ŞUBAT|MART|NİSAN|MAYIS|HAZİRAN|TEMMUZ|AĞUSTOS|EYLÜL|EKİM|KASIM|ARALIK)\s+\d{4}/gi, "")
+            .replace(/\b(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)(?=\s|$)/gi, "")
+            .replace(/\s+/g, " ").trim();
+          if (cleaned.split(/\s+/).filter(Boolean).length < 2) return;
+          var dist = dateLineIdx >= 0 ? Math.abs(idx - dateLineIdx) : 5;
+          var score = ratio * 10 + Math.min(words.length, 6) - dist * 0.7;
+          if (score > bestScore) { bestScore = score; best = cleaned; }
+        });
+        return best ? ocrTitleCase(best) : "";
+      }
+      function ocrGuessDutyTitle(sec, lines) {
+        var title = (sec.title || "").trim();
+        var nt = norm(title);
+        var weak = !title || nt.split(/\s+/).filter(Boolean).length <= 1;
+        if (!weak) return title;
+        /* Önce belgedeki başlık satırı aranır */
+        var dateIdx = -1;
+        (lines || []).forEach(function (l, i) {
+          if (dateIdx === -1 && ocrParseDateHeader(l)) dateIdx = i;
+        });
+        var headerTitle = ocrFindHeaderTitle(lines, dateIdx);
+        if (headerTitle) {
+          var dictName = ocrDutyNameMatch(headerTitle);
+          if (dictName) headerTitle = dictName;
+        }
+        if (headerTitle && norm(headerTitle) !== nt) {
+          sec.titleGuessed = true;
+          return headerTitle;
+        }
+        /* Yazının tamamında sözlükteki görev adı aranır */
+        var dictScan = ocrDutyNameMatch((lines || []).join(" "));
+        if (dictScan && norm(dictScan) !== nt) {
+          sec.titleGuessed = true;
+          return dictScan;
+        }
+        var all = norm((lines || []).join(" "));
+        var places = ["liman", "maras", "kapali maras", "pile", "trafik"];
+        var place = "";
+        places.forEach(function (pl) {
+          if (!place && all.indexOf(pl) !== -1) place = pl;
+        });
+        if (nt && places.indexOf(nt) !== -1) place = nt;
+        var phrases = ["guvenlik tedbiri", "huzur operasyonu",
+          "denetleme", "eylem", "alarm", "secim", "ihrac", "tedbiri"];
+        var phrase = "";
+        phrases.forEach(function (ph) {
+          if (!phrase && all.indexOf(ph) !== -1) phrase = ph;
+        });
+        if (phrase === "tedbiri" && all.indexOf("guvenlik") !== -1) {
+          phrase = "guvenlik tedbiri";
+        }
+        var placeName = { "liman": "Liman", "maras": "Maraş",
+          "kapali maras": "Kapalı Maraş", "pile": "Pile",
+          "trafik": "Trafik" };
+        var phraseName = { "guvenlik tedbiri": "Güvenlik Tedbiri",
+          "huzur operasyonu": "Huzur Operasyonu",
+          "denetleme": "Denetleme", "eylem": "Eylem",
+          "alarm": "Alarm", "secim": "Seçim", "ihrac": "İhraç",
+          "tedbiri": "Tedbiri" };
+        var guess = "";
+        if (place && phrase) {
+          guess = placeName[place] + " " + phraseName[phrase];
+        } else if (phrase) {
+          guess = phraseName[phrase];
+        } else if (place === "liman" && sec.start) {
+          guess = sec.start === "08:00" ? "Liman Sabah"
+            : sec.start === "16:00" ? "Liman Gece" : "Liman";
+        } else if (place) {
+          guess = placeName[place];
+        }
+        if (!guess && title) {
+          var learned = Object.keys(ocrLearnState.titles || {});
+          for (var i = 0; i < learned.length; i++) {
+            if (norm(learned[i]).indexOf(nt) !== -1) {
+              guess = learned[i]; break;
+            }
+          }
+        }
+        if (guess && norm(guess) !== nt) sec.titleGuessed = true;
+        return guess || title;
       }
       function ocrParseSections(text) {
         var rawLines = String(text || "").split(/\r?\n/);
@@ -13463,6 +13689,11 @@
             if (sec.kind === "shift" && !sec.title && anyTitle) sec.title = anyTitle;
           });
         }
+        sections.forEach(function (sec) {
+          if (sec.kind !== "match") {
+            sec.title = ocrGuessDutyTitle(sec, lines);
+          }
+        });
         if (!sections.length) {
           /* v83 (Caner, 2026-12-21): her belge düzeni
              olabilir. Bölüm bulunamazsa görev başlıktan
@@ -15088,7 +15319,46 @@
           };
         }
         var title = ocrLearnApplyTitle(sec.title || "");
-        if (norm(title).indexOf("liman") !== -1) {
+        /* Aynı adlı görevin sabah/akşam/gece hâli başlangıç
+           saatinden eklenir (Caner, 2026-12-21):
+           05.00-11.59 Sabah, 12.00-19.59 Akşam,
+           diğer saatler Gece. Adında dönem varsa dokunulmaz */
+        if (title && sec.start) {
+          var nt0 = norm(title);
+          var hasPeriod = /(sabah|aksam|gece|gunduz)/.test(nt0);
+          var shiftTitles = ["liman", "maras", "kapali maras", "pile",
+            "nokta gorevi", "karakol nobeti", "merkez nobeti",
+            "asayis devriyesi", "bolge devriyesi", "nobetci itfaiye",
+            "santral", "kamera izleme", "sinir kapisi",
+            "pasaport kontrol", "muhaceret", "trafik denetimi",
+            "yol kontrolu", "liman guvenlik tedbiri"];
+          var userHasVariant = state.duties.some(function (x) {
+            var xn = norm(x.title || "");
+            return xn === nt0 + " sabah" || xn === nt0 + " aksam" ||
+              xn === nt0 + " gece" || xn === nt0 + " gunduz";
+          });
+          if (!hasPeriod && (shiftTitles.indexOf(nt0) !== -1 || userHasVariant)) {
+            var sm = timeToMinutes(sec.start);
+            if (sm !== null) {
+              var period;
+              if (nt0 === "liman" || nt0 === "liman guvenlik tedbiri") {
+                period = sm < 12 * 60 ? "Sabah" : "Gece";
+              } else if (nt0 === "pile") {
+                period = sm < 12 * 60 ? "Gündüz" : "Gece";
+              } else {
+                period = sm >= 5 * 60 && sm < 12 * 60 ? "Sabah"
+                  : sm >= 12 * 60 && sm < 20 * 60 ? "Akşam" : "Gece";
+              }
+              title = title + " " + period;
+              sec.titleGuessed = true;
+            }
+          }
+        }
+        var nt = norm(title);
+        if (nt === "liman" || nt === "liman sabah" || nt === "liman gece") {
+          /* Yalnızca "Liman" yazıyorsa başlangıca göre
+             Sabah/Gece olur; "Liman Güvenlik Tedbiri" gibi
+             tam görev adı korunur (Caner, 2026-12-21) */
           title = sec.start === "08:00" ? "Liman Sabah"
             : sec.start === "16:00" ? "Liman Gece" : "Liman";
         }
@@ -15324,6 +15594,9 @@
           }
           if (sec.inferredEnd) {
             out.push("Öneri: Bitiş saati görev süresinden tahmin edildi; gerçek bitiş farklıysa düzelt.");
+          }
+          if (sec.titleGuessed) {
+            out.push("Öneri: Görev adını yazıyı tarayarak tahmin ettim; farklıysa düzelt.");
           }
           if (sec.start && !sec.end && sec.kind !== "match") {
             out.push("Öneri: Bitiş belli olunca yaz; o zamana kadar görev ucu açık kalır ve aylık toplama katılmaz.");
