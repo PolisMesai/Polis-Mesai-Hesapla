@@ -13467,6 +13467,10 @@
           });
         var re = /(\d{1,2})\s*[.:;]\s*(\d{2})/g, m;
         while ((m = re.exec(line)) !== null) {
+          /* "PGM.2.05-519" gibi yazı numaralarındaki
+             sayı parçaları saat değildir */
+          var prevCh = m.index > 0 ? line.charAt(m.index - 1) : "";
+          if (/[A-Za-zÇĞİÖŞÜçğışöü.]/.test(prevCh)) continue;
           var t = ocrTimeNorm(m[1], m[2]);
           if (t) out.push({ time: t, index: m.index });
         }
@@ -13564,8 +13568,14 @@
         var hasParen = line.indexOf("(") !== -1;
         var dashTeams = /[A-Za-zÇĞİÖŞÜçğışöü]{2,}\s*[-–—]\s*[A-Za-zÇĞİÖŞÜçğışöü]{2,}/.test(line) &&
           times.length === 1;
-        var looksMatch = hasParen || n.indexOf("saha") !== -1 ||
-          /\blig\b/.test(n) || n.indexOf("saat") !== -1 || dashTeams;
+        /* "saat" kelimesi tek başına maç yapmaz: resmî
+           yazılardaki tören/görev satırları maç sanılmasın
+           (Caner, 2026-12-21). Takım tireti, saha/stad,
+           lig veya "maç" kanıtı gerekir */
+        var parenSaha = hasParen && /(saha|stad)/.test(n);
+        var looksMatch = dashTeams || parenSaha ||
+          /\b(saha|stadyum|stad)\b/.test(n) ||
+          /\blig\b/.test(n) || /\bmac/.test(n);
         if (!looksMatch) return null;
         var saatIdx = n.indexOf("saat");
         var chosen = times[times.length - 1];
@@ -13773,7 +13783,46 @@
          başlık görünümündeki satır (büyük harfli, çok
          kelimeli, tarih/saat/personel olmayan) görev adı
          sayılır */
+      /* Resmî yazı (üst yazı) görev adı: "Konu :" satırındaki
+         konu, görev adıdır; parantez içindeki tarih atılır */
+      /* Resmî yazıda görev tarihi: Konu parantezindeki ya da
+         "… tarihinde" cümlesindeki tarih; yazının kendi
+         tarihi (Sayı satırı) görev tarihi değildir */
+      function ocrEventDate(lines) {
+        var ls = lines || [];
+        var dateRe = /(\d{1,2})\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/;
+        for (var i = 0; i < ls.length; i++) {
+          var n = norm(ls[i]);
+          var m = dateRe.exec(n);
+          if (m && (n.indexOf("tarihinde") !== -1 || /^konu\s*:/.test(n) ||
+              n.indexOf("(") !== -1)) {
+            return dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]);
+          }
+        }
+        return "";
+      }
+      function ocrKonuTitle(lines) {
+        var ls = lines || [];
+        for (var i = 0; i < ls.length; i++) {
+          var t = String(ls[i] || "").trim();
+          var m = /^konu\s*:\s*(.+)$/i.exec(t);
+          if (!m) continue;
+          var title = m[1].replace(/\s+/g, " ").trim();
+          /* Konu iki satıra bölünebilir */
+          var next = String(ls[i + 1] || "").trim();
+          if (next && next.length < 60 && !/^(ilgi|sayi|dagitim)/i.test(norm(next)) &&
+              !/^\d+\s*[.)]/.test(next)) {
+            title = (title + " " + next).replace(/\s+/g, " ").trim();
+          }
+          title = title.replace(/\s*\([^)]*\)\s*$/, "")
+            .replace(/[.\s]+$/, "").trim();
+          if (title.length >= 6) return ocrTitleCase(title);
+        }
+        return "";
+      }
       function ocrFindHeaderTitle(lines, dateLineIdx) {
+        var konu = ocrKonuTitle(lines);
+        if (konu) return konu;
         var best = "", bestScore = -1;
         (lines || []).forEach(function (line, idx) {
           var t = String(line || "").trim();
@@ -13808,14 +13857,14 @@
         var t = String(title || "").trim();
         if (!t) return false;
         if (/[0-9]/.test(t)) return false;
-        if (/[^A-Za-zÇĞİÖŞÜçğışöü\s]/.test(t)) return false;
+        if (/[^A-Za-zÇĞİÖŞÜçğışöü\s'’]/.test(t)) return false;
         if (ocrDutyNameMatch(t)) return true;
         var words = t.split(/\s+/).filter(Boolean);
         if (!words.length || words.length > 6) return false;
         var vowels = "aeıioöuüAEIİOÖUÜ";
         for (var i = 0; i < words.length; i++) {
           var w = words[i];
-          if (!/^[A-Za-zÇĞİÖŞÜçğışöü]+$/.test(w)) return false;
+          if (!/^[A-Za-zÇĞİÖŞÜçğışöü]+(['’][A-Za-zÇĞİÖŞÜçğışöü]+)?$/.test(w)) return false;
           if (w.length < 3) return false;
           var hasVowel = false, consonants = 0, maxCons = 0;
           for (var j = 0; j < w.length; j++) {
@@ -14199,6 +14248,21 @@
           }
         });
         var seen = {}, out = [];
+        /* Resmî yazıda olay tarihi (Konu parantezi /
+           "tarihinde") yazı tarihinin yerine geçer */
+        var evDate = ocrEventDate(lines);
+        if (evDate) {
+          var letterDate = "";
+          lines.forEach(function (l) {
+            if (!letterDate && /^sayi\b/.test(norm(l))) {
+              var dh0 = ocrParseDateHeader(l);
+              if (dh0) letterDate = dh0.date;
+            }
+          });
+          sections.forEach(function (s2) {
+            if (!s2.date || s2.date === letterDate) s2.date = evDate;
+          });
+        }
         sections.forEach(function (s) {
           var key = s.kind + "|" + s.date + "|" + s.start + "|" +
             s.end + "|" + s.teams;
@@ -27988,6 +28052,21 @@
 
       function clearDutyForm() {
         ocrClearSearchState(false);
+        /* Sil tam sıfırlamadır: bitiş-sonra durumu, yeni
+           görev kutusu ve özet onayı da sıfırlanır
+           (Caner, 2026-12-21) */
+        wizardEndLater = false;
+        wizardConfirmedSig = "";
+        wizardNewDutyOpen = false;
+        var nwWrap = document.getElementById("newDutyWrap");
+        if (nwWrap) nwWrap.hidden = true;
+        var noteOv = document.getElementById("ocrNoteOverlay");
+        if (noteOv) noteOv.hidden = true;
+        if (typeof ocrNoteTimer !== "undefined" && ocrNoteTimer) {
+          clearTimeout(ocrNoteTimer); ocrNoteTimer = null;
+        }
+        var ghostEl = document.getElementById("titleGhost");
+        if (ghostEl) ghostEl.textContent = "";
         /* Form temizlenince tekerlekteki mavi seçim de kalkar;
            görev İleri ile hazırlanırken seçim yeniden yazılır */
         dutyWheelSelectedTitle = "";
