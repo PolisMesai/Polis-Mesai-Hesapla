@@ -13491,11 +13491,33 @@
             return;
           }
           var nw = nn.split(/\s+/).filter(Boolean);
+          var similar = function (a, b) {
+            if (a === b) return true;
+            if (a.length >= 4 && b.length > a.length &&
+                b.slice(b.length - a.length) === a) return true;
+            if (b.length >= 4 && a.length > b.length &&
+                a.slice(a.length - b.length) === b) return true;
+            var d = 0, i2 = 0, j2 = 0;
+            var la = a.length, lb = b.length;
+            if (Math.abs(la - lb) > 2) return false;
+            var prev = [];
+            for (j2 = 0; j2 <= lb; j2++) prev[j2] = j2;
+            for (i2 = 1; i2 <= la; i2++) {
+              var cur = [i2];
+              for (j2 = 1; j2 <= lb; j2++) {
+                cur[j2] = Math.min(prev[j2] + 1, cur[j2 - 1] + 1,
+                  prev[j2 - 1] + (a[i2 - 1] === b[j2 - 1] ? 0 : 1));
+              }
+              prev = cur;
+            }
+            d = prev[lb];
+            return d <= 2;
+          };
           var hit = nw.filter(function (w) {
-            return words.indexOf(w) !== -1;
+            return words.some(function (x) { return similar(x, w); });
           }).length;
           var score = nw.length ? hit / nw.length : 0;
-          if (score >= 0.6 && hit >= 2 && score * 10 > bestScore) {
+          if (score >= 0.5 && hit >= 1 && score * 10 > bestScore) {
             bestScore = score * 10; best = name;
           }
         });
@@ -13534,11 +13556,53 @@
         });
         return best ? ocrTitleCase(best) : "";
       }
+      /* Görev adı geçerlilik kapısı (Caner, 2026-12-21):
+         bulunan ad siteye gömülü görevlerle uyuşmuyorsa
+         ve yazım kurallarına uymuyorsa, mantıklı anlamı
+         yoksa görev adı olarak yazılmaz; boş bırakılır */
+      function ocrValidDutyTitle(title) {
+        var t = String(title || "").trim();
+        if (!t) return false;
+        if (/[0-9]/.test(t)) return false;
+        if (/[^A-Za-zÇĞİÖŞÜçğışöü\s]/.test(t)) return false;
+        if (ocrDutyNameMatch(t)) return true;
+        var words = t.split(/\s+/).filter(Boolean);
+        if (!words.length || words.length > 6) return false;
+        var vowels = "aeıioöuüAEIİOÖUÜ";
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i];
+          if (!/^[A-Za-zÇĞİÖŞÜçğışöü]+$/.test(w)) return false;
+          if (w.length < 3) return false;
+          var hasVowel = false, consonants = 0, maxCons = 0;
+          for (var j = 0; j < w.length; j++) {
+            if (vowels.indexOf(w[j]) !== -1) { hasVowel = true; consonants = 0; }
+            else { consonants++; if (consonants > maxCons) maxCons = consonants; }
+          }
+          if (!hasVowel || maxCons > 4) return false;
+        }
+        if (words.length === 1 && words[0].length < 4) return false;
+        return true;
+      }
       function ocrGuessDutyTitle(sec, lines) {
         var title = (sec.title || "").trim();
         var nt = norm(title);
         var weak = !title || nt.split(/\s+/).filter(Boolean).length <= 1;
-        if (!weak) return title;
+        if (!weak) {
+          /* Başlık bozuk okunmuş olabilir ('venlik Tedbiri'
+             gibi): sözlükte yakın ad varsa onarılır */
+          var repaired = ocrDutyNameMatch(title);
+          if (repaired && norm(repaired) !== nt) {
+            sec.titleGuessed = true;
+            return repaired;
+          }
+          var scanRepair = ocrDutyNameMatch((lines || []).join(" "));
+          if (scanRepair && norm(scanRepair) !== nt &&
+              norm(scanRepair).indexOf(nt.split(/\s+/).pop()) !== -1) {
+            sec.titleGuessed = true;
+            return scanRepair;
+          }
+          return title;
+        }
         /* Önce belgedeki başlık satırı aranır */
         var dateIdx = -1;
         (lines || []).forEach(function (l, i) {
@@ -13692,6 +13756,26 @@
         sections.forEach(function (sec) {
           if (sec.kind !== "match") {
             sec.title = ocrGuessDutyTitle(sec, lines);
+            if (!ocrValidDutyTitle(sec.title)) sec.title = "";
+          }
+          if (!sec.start) {
+            /* Saat kurtarma: satırlardaki saat aralıkları
+               taranır (başlık satırına karışmış olabilir) */
+            for (var li = 0; li < lines.length; li++) {
+              var sh = ocrParseShiftHeader(lines[li]);
+              if (sh && sh.start) {
+                sec.start = sh.start;
+                sec.end = sh.end || sec.end;
+                if (sh.start && !sh.end) sec.inferredEnd = true;
+                break;
+              }
+              var ts = ocrFindTimes(lines[li]);
+              if (ts.length >= 2) {
+                sec.start = ts[0].time;
+                sec.end = ts[1].time;
+                break;
+              }
+            }
           }
         });
         if (!sections.length) {
@@ -13799,6 +13883,30 @@
               inferredEnd: fbInferredEnd });
           }
         }
+        /* Yedek taramayla kurulan bölümlere de ad tahmini
+           ve saat kurtarma uygulanır */
+        sections.forEach(function (sec) {
+          if (sec.kind !== "match") {
+            sec.title = ocrGuessDutyTitle(sec, lines);
+            if (!ocrValidDutyTitle(sec.title)) sec.title = "";
+          }
+          if (!sec.start) {
+            for (var li2 = 0; li2 < lines.length; li2++) {
+              var sh2 = ocrParseShiftHeader(lines[li2]);
+              if (sh2 && sh2.start) {
+                sec.start = sh2.start;
+                sec.end = sh2.end || sec.end;
+                break;
+              }
+              var ts2 = ocrFindTimes(lines[li2]);
+              if (ts2.length >= 2) {
+                sec.start = ts2[0].time;
+                sec.end = ts2[1].time;
+                break;
+              }
+            }
+          }
+        });
         var seen = {}, out = [];
         sections.forEach(function (s) {
           var key = s.kind + "|" + s.date + "|" + s.start + "|" +
@@ -15864,11 +15972,10 @@
           ocrApplyFixtureSaha(sec);
           ocrFormApplySaha(sec.saha);
         } else {
-          var title = ocrLearnApplyTitle(sec.title || "");
-          if (norm(title).indexOf("liman") !== -1) {
-            title = sec.start === "08:00" ? "Liman Sabah"
-              : sec.start === "16:00" ? "Liman Gece" : "Liman";
-          }
+          var fields0 = ocrSectionFields(sec, dateEl.value || "");
+          var title = fields0 ? fields0.title
+            : ocrLearnApplyTitle(sec.title || "");
+          if (!ocrValidDutyTitle(title)) title = "";
           titleEl.value = title;
           formTakimlar = "";
           dateEl.value = sec.date || dateEl.value || "";
