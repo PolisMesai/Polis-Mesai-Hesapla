@@ -38413,7 +38413,7 @@
       /* Canlı Maçlar açılır kapanır; varsayılan açık başlar,
          başlığa dokununca liste ve bilgi yazısı kapanır
          (Caner, 2026-12-19). */
-      var mpLiveClosed = false;
+      var mpLiveClosed = true;
       /* KKTC Tüm Lig Fikstürleri başlığı (v39): bölgelerin
          üstünde durur, kapalı başlar; açılınca yalnızca lig
          sıralamaları görünür. Ligler de kapalı başlar, lige
@@ -38423,6 +38423,21 @@
       var mpOpenStandings = {};
       function mpCloseAllRegions() {
         MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = true; });
+      }
+      mpCloseAllRegions();
+      /* KKTC TÜM LİG MAÇLARI içindeki tüm açılır kapanır
+         başlıklar: sayfa/bölüm yenilenince hepsi kapalı;
+         biri açılınca öbürleri kapanır (Caner, 2026-12-21) */
+      function mpCloseAllHeadings(except) {
+        if (except !== "live") mpLiveClosed = true;
+        if (except !== "standings") {
+          mpStandingsClosed = true;
+          mpOpenStandings = {};
+        }
+        if (except !== "region") {
+          mpCloseAllRegions();
+          mpOpenRegionDays = {};
+        }
       }
       /* Bölge açılınca önce maçı olan günlerin tarihleri
          listelenir; tarihe dokununca o günün maçları açılır,
@@ -39709,10 +39724,8 @@
         if (mpFilter.gun && !list.length) {
           mpAutoMonth = true;
           list = mpFiltered(true);
-          MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = false; });
-          list.forEach(function (m) {
-            mpOpenRegionDays[(m.bolge || "") + "|" + (m.tarih || "")] = true;
-          });
+          /* Başlıklar kapalı gelir; kullanıcı dokunduğu
+             bölgeyi açar (Caner, 2026-12-21) */
         }
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
@@ -43050,6 +43063,7 @@
         }
         mpWireFollow();
         if (!mpFilter.gun && !mpMonthMode) mpFilter.gun = mpTodayKey();
+        mpCloseAllHeadings("");
         mpRenderAll();
         mpFetchData();
         mpScheduleRefresh();
@@ -43201,13 +43215,17 @@ function mpAddAsDuty(id) {
           if (evBtn) { mpToggleEvents(); return; }
           var liveBtn = ev.target.closest("[data-mp-live-toggle]");
           if (liveBtn) {
+            var liveWasClosed = mpLiveClosed;
             mpLiveClosed = !mpLiveClosed;
+            if (liveWasClosed) mpCloseAllHeadings("live");
             mpRenderList();
             return;
           }
           var standingsBtn = ev.target.closest("[data-mp-standings-toggle]");
           if (standingsBtn) {
+            var stWasClosed = mpStandingsClosed;
             mpStandingsClosed = !mpStandingsClosed;
+            if (stWasClosed) mpCloseAllHeadings("standings");
             mpRenderList();
             return;
           }
@@ -43237,7 +43255,8 @@ function mpAddAsDuty(id) {
             var r = regionBtn.getAttribute("data-mp-region");
             var wasClosed = !!mpClosedRegions[r];
             if (wasClosed) {
-              /* v82: bir bölge açılınca öbür bölgeler kapanır */
+              /* Bir başlık açılınca öbürleri kapanır */
+              mpCloseAllHeadings("region");
               MP_REGIONS.forEach(function (rr) { mpClosedRegions[rr] = rr !== r; });
             } else {
               mpClosedRegions[r] = true;
