@@ -12986,8 +12986,42 @@
                 px[i] = px[i + 1] = px[i + 2] = g;
               }
               ctx.putImageData(data, 0, 0);
+              /* v83: el yazısı için siyah-beyaz (eşiklenmiş)
+                 ikinci kopya da hazırlanır; okuma iki
+                 kopyayı da dener */
+              var binCanvas = null;
+              try {
+                var hist = new Array(256).fill(0);
+                for (var hi = 0; hi < px.length; hi += 4) hist[px[hi] | 0]++;
+                var total = canvas.width * canvas.height;
+                var sum = 0;
+                for (var t0 = 0; t0 < 256; t0++) sum += t0 * hist[t0];
+                var sumB = 0, wB = 0, maxVar = -1, threshold = 128;
+                for (var t1 = 0; t1 < 256; t1++) {
+                  wB += hist[t1];
+                  if (!wB) continue;
+                  var wF = total - wB;
+                  if (!wF) break;
+                  sumB += t1 * hist[t1];
+                  var mB = sumB / wB, mF = (sum - sumB) / wF;
+                  var between = wB * wF * (mB - mF) * (mB - mF);
+                  if (between > maxVar) { maxVar = between; threshold = t1; }
+                }
+                binCanvas = document.createElement("canvas");
+                binCanvas.width = canvas.width;
+                binCanvas.height = canvas.height;
+                var bctx = binCanvas.getContext("2d");
+                var bdata = bctx.createImageData(canvas.width, canvas.height);
+                var bpx = bdata.data;
+                for (var bi = 0; bi < px.length; bi += 4) {
+                  var bv = px[bi] > threshold ? 255 : 0;
+                  bpx[bi] = bpx[bi + 1] = bpx[bi + 2] = bv;
+                  bpx[bi + 3] = 255;
+                }
+                bctx.putImageData(bdata, 0, 0);
+              } catch (e4) { binCanvas = null; }
               try { URL.revokeObjectURL(url); } catch (e2) {}
-              resolve(canvas);
+              resolve(binCanvas ? [canvas, binCanvas] : [canvas]);
             } catch (e) {
               try { URL.revokeObjectURL(url); } catch (e3) {}
               resolve(file);
@@ -13000,16 +13034,64 @@
           img.src = url;
         });
       }
+      /* Birden çok okumanın satırları birleştirilir: aynı
+         satır bir kez kalır, öbür okumaların ek satırları
+         sona eklenir. El yazısında bir okumanın kaçırdığı
+         satırı öbürü yakalayabilir */
+      function ocrMergeTexts(texts) {
+        var seen = {}, out = [];
+        (texts || []).forEach(function (t) {
+          String(t || "").split(/\r?\n/).forEach(function (line) {
+            var clean = line.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var key = norm(clean);
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push(clean);
+          });
+        });
+        return out.join("\n");
+      }
       function ocrReadImage(file, onProgress) {
         ocrProgressCb = onProgress || null;
         return ocrGetWorker().then(function (worker) {
-          return ocrPrepareImage(file).then(function (img) {
-            return worker.recognize(img);
+          return ocrPrepareImage(file).then(function (imgs) {
+            var list = Array.isArray(imgs) ? imgs : [imgs];
+            /* v83 (Caner, 2026-12-21): el yazısı da olabilir.
+               Üç okuma yapılır: gri kopya otomatik düzen,
+               siyah-beyaz kopya blok düzen (6), gri kopya
+               dağınık düzen (11); satırlar birleştirilir */
+            var passes = [
+              { img: list[0], psm: "3" },
+              { img: list[1] || list[0], psm: "6" },
+              { img: list[0], psm: "11" }
+            ];
+            var texts = [];
+            var chain = Promise.resolve();
+            passes.forEach(function (pass, idx) {
+              chain = chain.then(function () {
+                var setP = (worker.setParameters)
+                  ? worker.setParameters({ tessedit_pageseg_mode: pass.psm })
+                      .catch(function () {})
+                  : Promise.resolve();
+                return setP.then(function () {
+                  return worker.recognize(pass.img);
+                }).then(function (res) {
+                  texts.push(res && res.data &&
+                    typeof res.data.text === "string" ? res.data.text : "");
+                  if (onProgress) {
+                    try { onProgress((idx + 1) / passes.length); } catch (e) {}
+                  }
+                }).catch(function () {
+                  texts.push("");
+                });
+              });
+            });
+            return chain.then(function () { return ocrMergeTexts(texts); });
           });
-        }).then(function (res) {
+        }).then(function (text) {
           ocrProgressCb = null;
-          return res && res.data && typeof res.data.text === "string"
-            ? res.data.text : "";
+          return text || "";
         }).catch(function (err) {
           ocrProgressCb = null;
           throw err;
@@ -13047,6 +13129,11 @@
       }
       function ocrFindTimes(line) {
         var out = [];
+        line = String(line || "").replace(
+          /([0-9oO]{1,2})\s*[.:]\s*([0-9oO]{2})/g,
+          function (m0, h, mi) {
+            return h.replace(/[oO]/g, "0") + ":" + mi.replace(/[oO]/g, "0");
+          });
         var re = /(\d{1,2})\s*[.:]\s*(\d{2})/g, m;
         while ((m = re.exec(line)) !== null) {
           var t = ocrTimeNorm(m[1], m[2]);
@@ -13063,7 +13150,7 @@
             .replace(/\s+/g, " ").trim();
           return { date: dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]), title: rest };
         }
-        var m2 = /(\d{1,2})[./](\d{1,2})[./](\d{4})/.exec(line);
+        var m2 = /(\d{1,2})[-./](\d{1,2})[-./](\d{4})/.exec(line);
         if (m2 && +m2[2] >= 1 && +m2[2] <= 12) {
           var rest2 = line.slice(m2.index + m2[0].length)
             .replace(/\s+/g, " ").trim();
@@ -13081,8 +13168,10 @@
         var n = norm(line);
         if (times.length >= 2 && /saatler/.test(n)) return null;
         var hasParen = line.indexOf("(") !== -1;
+        var dashTeams = /[A-Za-zÇĞİÖŞÜçğışöü]{2,}\s*[-–—]\s*[A-Za-zÇĞİÖŞÜçğışöü]{2,}/.test(line) &&
+          times.length === 1;
         var looksMatch = hasParen || n.indexOf("saha") !== -1 ||
-          /\blig\b/.test(n) || n.indexOf("saat") !== -1;
+          /\blig\b/.test(n) || n.indexOf("saat") !== -1 || dashTeams;
         if (!looksMatch) return null;
         var saatIdx = n.indexOf("saat");
         var chosen = times[times.length - 1];
@@ -13137,6 +13226,21 @@
             lines.push(rawLines[li]);
           }
         }
+        /* v83: tarih iki satıra bölünmüşse birleştirilir */
+        var joined = [];
+        for (var ji = 0; ji < lines.length; ji++) {
+          var jl = lines[ji].replace(/\s+/g, " ").trim();
+          var jn = ji + 1 < lines.length
+            ? lines[ji + 1].replace(/\s+/g, " ").trim() : "";
+          if (jl && jn && /(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)$/.test(norm(jl)) &&
+              /^\d{4}\b/.test(jn)) {
+            joined.push(jl + " " + jn);
+            ji++;
+          } else {
+            joined.push(lines[ji]);
+          }
+        }
+        lines = joined;
         var sections = [];
         var curDate = "", curTitle = "", cur = null;
         lines.forEach(function (rawLine) {
@@ -13158,8 +13262,126 @@
             sh.date = curDate; sh.title = curTitle;
             sections.push(sh); cur = sh; return;
           }
-          if (cur && /^\d+\s*[.)]/.test(line)) cur.personnel.push(line);
+          if (cur && (/^\d+\s*[.)]/.test(line) ||
+              /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line))) cur.personnel.push(line);
+          else if (cur && cur.personnel.length &&
+              /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
+              !ocrParseDateHeader(line)) {
+            /* Adın devam satırı (soyadı alt satırda) */
+            cur.personnel.push(line);
+          }
         });
+        /* v83: bilgiler karışık sırada olabilir. Bölümün
+           tarihi/başlığı eksikse belgenin herhangi bir
+           yerindeki tarih ve başlıkla tamamlanır */
+        if (sections.length) {
+          var anyDate = "", anyTitle = "";
+          lines.forEach(function (rawLine) {
+            var line = rawLine.replace(/\s+/g, " ").trim();
+            if (!line) return;
+            var dh = ocrParseDateHeader(line);
+            if (dh) {
+              if (!anyDate) anyDate = dh.date;
+              if (!anyTitle && dh.title) anyTitle = ocrTitleCase(dh.title);
+            }
+          });
+          sections.forEach(function (sec) {
+            if (!sec.date && anyDate) sec.date = anyDate;
+            if (sec.kind === "shift" && !sec.title && anyTitle) sec.title = anyTitle;
+          });
+        }
+        if (!sections.length) {
+          /* v83 (Caner, 2026-12-21): her belge düzeni
+             olabilir. Bölüm bulunamazsa görev başlıktan
+             kurulur: tarih belgenin herhangi bir yerinde,
+             görev adı başlıkta, saat aralığı başlıkta ya
+             da herhangi bir satırda aranır; personel
+             satırları bölüme bağlanır. Saat yoksa görev
+             adı ve tarih yine forma yazılır. */
+          var fbDate = "", fbTitle = "", fbStart = "", fbEnd = "";
+          var fbPersonnel = [];
+          var cleanTitle = function (t) {
+            return ocrTitleCase(String(t || "")
+              .replace(/(\d{1,2})\s+(OCAK|ŞUBAT|MART|NİSAN|MAYIS|HAZİRAN|TEMMUZ|AĞUSTOS|EYLÜL|EKİM|KASIM|ARALIK)\s+(\d{4})/i, " ")
+              .replace(/\d{1,2}[./]\d{1,2}[./]\d{4}/g, " ")
+              .replace(/(^|\s)(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)(\s|$)/gi, " ")
+              .replace(/[0-9oO]{1,2}\s*[.:]\s*[0-9oO]{2}\s*[-–—]\s*[0-9oO]{1,2}\s*[.:]\s*[0-9oO]{2}/g, " ")
+              .replace(/[0-9oO]{1,2}\s*[.:]\s*[0-9oO]{2}/g, " ")
+              .replace(/\bSAATLERİ\s+ARASI\b/gi, " ")
+              .replace(/\s\d{1,2}\s*[-–—]\s*\d{1,2}(?=\s|$)/g, " ")
+              .replace(/\bSAAT\b\s*:?/gi, " ")
+              .replace(/^\s*\d+\s*[-.)]?\s*/, "")
+              .replace(/\s+/g, " ").replace(/^[-–—:;\s]+|[-–—:;\s]+$/g, "").trim());
+          };
+          lines.forEach(function (rawLine) {
+            var line = rawLine.replace(/\s+/g, " ").trim();
+            if (!line) return;
+            var dh = ocrParseDateHeader(line);
+            if (dh) {
+              if (!fbDate) fbDate = dh.date;
+              if (!fbTitle && dh.title) fbTitle = cleanTitle(dh.title);
+            }
+            var times = ocrFindTimes(line);
+            if (!fbStart && times.length >= 2) {
+              var between = line.slice(times[0].index, times[1].index + 5);
+              if (/[-–—]/.test(between)) {
+                fbStart = times[0].time; fbEnd = times[1].time;
+              }
+            }
+            if (!fbStart && times.length === 1 &&
+                /\b(gorev|tedbir|nobet|saat)\b/.test(norm(line))) {
+              fbStart = times[0].time;
+            }
+            if (times.length === 1) {
+              var nl = norm(line);
+              if (!fbStart && /(baslangic|giris|baslama)/.test(nl)) fbStart = times[0].time;
+              if (!fbEnd && /(bitis|cikis|bitme)/.test(nl)) fbEnd = times[0].time;
+            }
+            if (!fbStart && !times.length) {
+              var hr = /(\d{1,2})\s*[-–—]\s*(\d{1,2})/.exec(line);
+              if (hr && +hr[1] <= 23 && +hr[2] <= 23 &&
+                  /(saat|gorev|tedbir|nobet)/.test(norm(line))) {
+                fbStart = ocrTimeNorm(hr[1], 0);
+                fbEnd = ocrTimeNorm(hr[2], 0);
+              }
+            }
+            if (!fbTitle) {
+              var kw = /(liman|maras|pile|eylem|denetleme|huzur|alarm|nobet|tedbir)/.exec(norm(line));
+              if (kw && !/^\d+\s*[.)]/.test(line)) fbTitle = cleanTitle(line);
+            }
+            if (!fbTitle && /\b(gorev|tedbir|nobet|ekip|operasyon)\b/.test(norm(line)) &&
+                !/^\d+\s*[.)]/.test(line)) {
+              fbTitle = cleanTitle(line);
+            }
+            if (/^\d+\s*[.)]/.test(line) ||
+                /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line)) fbPersonnel.push(line);
+            else if (fbPersonnel.length &&
+                /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
+                !ocrParseDateHeader(line)) fbPersonnel.push(line);
+          });
+          var fbInferredEnd = false;
+          if (fbStart && !fbEnd && fbTitle) {
+            var nt = norm(fbTitle);
+            var durMin = 0;
+            if (nt.indexOf("liman") !== -1) durMin = fbStart === "08:00" ? 480 : 420;
+            else if (nt.indexOf("maras") !== -1) durMin = 540;
+            else if (nt.indexOf("pile") !== -1) durMin = nt.indexOf("gece") !== -1 ? 870 : 540;
+            if (durMin) {
+              var sm = timeToMinutes(fbStart);
+              if (sm !== null) {
+                var em = (sm + durMin) % 1440;
+                fbEnd = pad(Math.floor(em / 60)) + ":" + pad(em % 60);
+                fbInferredEnd = true;
+              }
+            }
+          }
+          if (fbTitle || fbStart) {
+            sections.push({ kind: "shift", start: fbStart, end: fbEnd,
+              time: fbStart, teams: "", saha: "", date: fbDate,
+              title: fbTitle, personnel: fbPersonnel,
+              inferredEnd: fbInferredEnd });
+          }
+        }
         var seen = {}, out = [];
         sections.forEach(function (s) {
           var key = s.kind + "|" + s.date + "|" + s.start + "|" +
@@ -13214,9 +13436,17 @@
       }
       function ocrSectionsForName(sections, userName) {
         return sections.filter(function (s) {
-          return s.personnel.some(function (line) {
+          if (s.personnel.some(function (line) {
             return ocrNameInLine(line, userName);
-          });
+          })) return true;
+          /* Ad iki satıra bölünmüşse ardışık satırlar
+             birlikte de denenir */
+          for (var i = 0; i + 1 < s.personnel.length; i++) {
+            if (ocrNameInLine(s.personnel[i] + " " + s.personnel[i + 1], userName)) {
+              return true;
+            }
+          }
+          return false;
         });
       }
       /* Paylaşım pencerelerinde belge okuma: saklı ad
@@ -14853,7 +15083,7 @@
           }
           titleEl.value = title;
           formTakimlar = "";
-          dateEl.value = sec.date || "";
+          dateEl.value = sec.date || dateEl.value || "";
           startEl.value = sec.start || "";
           endEl.value = sec.end || "";
           endDateEl.value = sec.date
@@ -14879,6 +15109,7 @@
         if (!missing.length) {
           wizardGoStep(3);
           ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas." +
+            (sec.inferredEnd ? " Bitiş saati görev süresinden tahmin edildi, kontrol et." : "") +
             (sec.sahaNote ? " " + sec.sahaNote : ""));
           if (msg) {
             msg.className = "msg";
