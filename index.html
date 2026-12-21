@@ -1635,6 +1635,7 @@
       }
             .ocr-pick-name-choice { display: flex; gap: 8px; margin: 10px 0 4px; }
       .ocr-pick-name-choice .btn { flex: 1 1 0; min-height: 46px; }
+      .ocr-pick-note { margin: 6px 2px 0; font-size: 14px; color: var(--muted, #5b6b66); }
 .ocr-note-hint { margin-top: 10px; text-align: left; }
       .ocr-note-hint label { display: block; font-size: 14px; font-weight: 700; color: #14509e; margin-bottom: 6px; }
       .ocr-note-hint-row { display: flex; gap: 8px; align-items: stretch; }
@@ -7011,6 +7012,7 @@
         <div class="ocr-pick-name-choice" id="ocrPickNameChoice" hidden>
           <button class="btn secondary" id="ocrPickOtherNameBtn" type="button">Başka isimle tara</button>
         </div>
+        <p class="ocr-pick-note">Kimin yerine göreve gidiyorsan onun adını yaz. Görevini ekle.</p>
         <button class="ocr-change-name ocr-pick-change-name" id="ocrPickChangeNameBtn" type="button">Adı değiştir</button>
         <div class="ocr-pick-name-box" id="ocrPickNameBox" hidden>
           <label for="ocrPickName">Aramak istediğin adı yaz:</label>
@@ -14175,35 +14177,45 @@
         var d = ocrLev(a, b);
         return d <= 1 || (Math.max(a.length, b.length) >= 7 && d <= 2);
       }
-      function ocrNameInLine(line, userName) {
+      function ocrNameInLine(line, userName, exactOnly) {
         var userToks = norm(userName || "").split(/[^a-z0-9]+/)
           .filter(function (t) { return !!t; });
         if (!userToks.length) return false;
         var lineToks = norm(line).split(/[^a-z0-9]+/)
           .filter(function (t) { return !!t; });
+        var match = exactOnly
+          ? function (t, want) { return t === want; }
+          : ocrTokenMatch;
         var surname = userToks[userToks.length - 1];
         var surnameOk = lineToks.some(function (t) {
-          return ocrTokenMatch(t, surname);
+          return match(t, surname);
         });
         if (!surnameOk) return false;
         if (userToks.length === 1) return true;
         var first = userToks[0];
-        return lineToks.some(function (t) { return ocrTokenMatch(t, first); });
+        return lineToks.some(function (t) { return match(t, first); });
       }
       function ocrSectionsForName(sections, userName) {
-        return sections.filter(function (s) {
-          if (s.personnel.some(function (line) {
-            return ocrNameInLine(line, userName);
-          })) return true;
-          /* Ad iki satıra bölünmüşse ardışık satırlar
-             birlikte de denenir */
-          for (var i = 0; i + 1 < s.personnel.length; i++) {
-            if (ocrNameInLine(s.personnel[i] + " " + s.personnel[i + 1], userName)) {
-              return true;
+        function pick(exactOnly) {
+          return sections.filter(function (s) {
+            if (s.personnel.some(function (line) {
+              return ocrNameInLine(line, userName, exactOnly);
+            })) return true;
+            /* Ad iki satıra bölünmüşse ardışık satırlar
+               birlikte de denenir */
+            for (var i = 0; i + 1 < s.personnel.length; i++) {
+              if (ocrNameInLine(s.personnel[i] + " " + s.personnel[i + 1], userName, exactOnly)) {
+                return true;
+              }
             }
-          }
-          return false;
-        });
+            return false;
+          });
+        }
+        /* Birebir eşleşen bölüm varsa yalnızca o seçilir;
+           benzer adlar yanlış görevi seçtirmesin
+           (Caner, 2026-12-21) */
+        var exact = pick(true);
+        return exact.length ? exact : pick(false);
       }
       /* Paylaşım pencerelerinde belge okuma: saklı ad
          belgede bulunursa o bölümler aday olur; ad yoksa
@@ -15416,6 +15428,12 @@
         var ov = document.getElementById("ocrPickOverlay");
         if (ov) ov.hidden = true;
         ocrPickCtx = null;
+        if (window.__ocrTempSearch) {
+          window.__ocrTempSearch = false;
+          var pickName2 = document.getElementById("ocrPickName");
+          if (pickName2) pickName2.value = "";
+          ocrFormStatus("Geçici arama bitti; kendi adınla arama hazır.");
+        }
       }
       function ocrPickClose() {
         var ctx = ocrPickCtx;
@@ -15792,6 +15810,13 @@
         closeTemplateSheet();
       }
       function ocrFormSearch(name) {
+        /* Başkasının adıyla arama (Caner, 2026-12-21):
+           kullanıcının adı aramaya dahil edilmez;
+           arama bitince yeniden yalnızca kendi adıyla
+           aranır */
+        var savedName = ocrSavedName();
+        var tempSearch = !!savedName && norm(name || "") !== norm(savedName);
+        window.__ocrTempSearch = tempSearch;
         var found = ocrSectionsForName(ocrFormSections, name);
         if (found.length === 1) {
           ocrFormApplySection(found[0]);
@@ -15805,8 +15830,16 @@
             "bulunduğu için doldurdum. Kontrol edip Kaydet'e bas.", true);
           return;
         }
+        if (tempSearch && !found.length) {
+          ocrFormPickStatus = name + " belgede bulunamadı.";
+          renderOcrPick([], false);
+          ocrFormStatus(ocrFormPickStatus, true);
+          return;
+        }
         ocrFormPickStatus = found.length
-          ? "Adın " + found.length + " görevde geçti."
+          ? (tempSearch
+            ? name + " " + found.length + " görevde geçti."
+            : "Adın " + found.length + " görevde geçti.")
           : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.";
         renderOcrPick(found.length ? found : ocrFormSections, found.length > 0);
         ocrFormStatus(ocrFormPickStatus, !found.length);
@@ -16203,6 +16236,9 @@
       function ocrClearSearchState(keepFile) {
         var input = document.getElementById("ocrHintInput");
         if (input) input.value = "";
+        var pickName = document.getElementById("ocrPickName");
+        if (pickName) pickName.value = "";
+        window.__ocrTempSearch = false;
         window.__ocrLastText = "";
         window.__ocrWords = [];
         window.__ocrCurrentSec = null;
@@ -16374,6 +16410,12 @@
         if (okBtn) okBtn.focus({ preventScroll: true });
       }
       function ocrFormApplySection(sec) {
+        if (window.__ocrTempSearch) {
+          window.__ocrTempSearch = false;
+          var pickName3 = document.getElementById("ocrPickName");
+          if (pickName3) pickName3.value = "";
+          ocrFormStatus("Bu görev senin adına eklenecek; kontrol edip Kaydet'e bas.", true);
+        }
         ocrLearnRecordSection(sec);
         window.__ocrLastTitle = sec.kind === "match" ? "Maç" : (sec.title || "");
         manualFlowStop();
