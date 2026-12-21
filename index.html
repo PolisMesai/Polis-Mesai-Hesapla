@@ -13888,6 +13888,23 @@
         if (guess && norm(guess) !== nt) sec.titleGuessed = true;
         return guess || title;
       }
+      function ocrRelaxedMatchHeader(line) {
+        var times = ocrFindTimes(line);
+        if (!times.length) return null;
+        var m = line.match(/^(?:\d+\s*[-.)]\s*)?(.+?)\s*\(([^)]+)\)/);
+        var teams = "", saha = "";
+        if (m) { teams = m[1].trim(); saha = m[2].trim(); }
+        else {
+          var dash = line.split(/\s[-–]\s/);
+          if (dash.length >= 2) teams = dash.slice(0, 2).join(" - ").trim();
+        }
+        if (!teams) return null;
+        return {
+          kind: "match", date: "", time: times[0],
+          start: times[0], end: "", teams: teams,
+          saha: saha, personnel: []
+        };
+      }
       function ocrParseSections(text) {
         var rawLines = String(text || "").split(/\r?\n/);
         /* Başlık iki satıra bölünmüşse birleştirilir: saat
@@ -13925,6 +13942,7 @@
         lines = joined;
         var sections = [];
         var curDate = "", curTitle = "", cur = null;
+        var lastHeaderLine = "";
         lines.forEach(function (rawLine) {
           var line = rawLine.replace(/\s+/g, " ").trim();
           if (!line) return;
@@ -13937,12 +13955,27 @@
           var mh = ocrParseMatchHeader(line);
           if (mh) {
             mh.date = curDate;
-            sections.push(mh); cur = mh; return;
+            sections.push(mh); cur = mh; lastHeaderLine = ""; return;
           }
           var sh = ocrParseShiftHeader(line);
           if (sh) {
             sh.date = curDate; sh.title = curTitle;
-            sections.push(sh); cur = sh; return;
+            sections.push(sh); cur = sh; lastHeaderLine = ""; return;
+          }
+          /* Başlık bozuk okunmuş olabilir: saatli satır
+             saklanır; personel numarası 1'den yeniden
+             başlarsa yeni bölüm o başlıkla açılır
+             (Caner, 2026-12-21) */
+          if (ocrFindTimes(line).length &&
+              !/^\d+\s*[.)]/.test(line)) lastHeaderLine = line;
+          if (/^1\s*[.)]/.test(line) && cur && cur.personnel.length &&
+              lastHeaderLine) {
+            var relaxed = ocrRelaxedMatchHeader(lastHeaderLine);
+            if (relaxed) {
+              relaxed.date = curDate;
+              sections.push(relaxed); cur = relaxed;
+              lastHeaderLine = "";
+            }
           }
           if (cur && (/^\d+\s*[.)]/.test(line) ||
               /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line))) cur.personnel.push(line);
