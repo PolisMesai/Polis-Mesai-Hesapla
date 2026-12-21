@@ -14843,7 +14843,11 @@
           sec.saha = corr.saha;
           sec.sahaNote = corr.note;
         }
-        if (!sec.date && corr.date) sec.date = corr.date;
+        /* Tarih belgeden gelmediyse (formdaki tarih
+           kullanılıyorsa) fikstürdeki maç tarihi alınır */
+        if (corr.date && (!sec.date || sec.date === fallbackDate)) {
+          sec.date = corr.date;
+        }
       }
       function shareTeamAfterDutyUpdate(d) {
         if (remDutyExpired(d)) {
@@ -15784,6 +15788,11 @@
           if (!mw) return null;
           var corrF = fixtureSahaCorrection(date, sec.teams, sec.saha,
             sec.time || sec.start || "");
+          if (!sec.date && corrF.date && corrF.date !== date) {
+            date = corrF.date;
+            mw = matchWindow(date, sec.start);
+            if (!mw) return null;
+          }
           return {
             title: "Maç", date: mw.date, start: mw.start, end: mw.end,
             endDate: mw.endDate === mw.date ? "" : mw.endDate,
