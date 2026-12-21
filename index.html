@@ -13096,6 +13096,22 @@
         });
         return out.join("\n");
       }
+      function ocrRotateCanvas(src, deg) {
+        try {
+          var rad = deg * Math.PI / 180;
+          var cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+          var c = document.createElement("canvas");
+          c.width = Math.ceil(src.width * cos + src.height * sin);
+          c.height = Math.ceil(src.width * sin + src.height * cos);
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.translate(c.width / 2, c.height / 2);
+          ctx.rotate(rad);
+          ctx.drawImage(src, -src.width / 2, -src.height / 2);
+          return c;
+        } catch (e) { return null; }
+      }
       function ocrReadImage(file, onProgress) {
         ocrProgressCb = onProgress || null;
         return ocrGetWorker().then(function (worker) {
@@ -13131,7 +13147,41 @@
                 });
               });
             });
-            return chain.then(function () { return ocrMergeTexts(texts); });
+            return chain.then(function () {
+              var merged = ocrMergeTexts(texts);
+              if (ocrParseSections(merged).length) return merged;
+              /* Belge her yönden çekilmiş olabilir (Caner,
+                 2026-12-21): ters, yan ve çarpraz açılar da
+                 denenir; bölüm bulununca durulur. Kırışmış
+                 kağıtta siyah-beyaz kopya da denenir */
+              var rotChain = Promise.resolve();
+              var rotAttempts = [];
+              [180, 90, 270, -12, 12, -25, 25].forEach(function (deg) {
+                rotAttempts.push({ img: list[0], deg: deg });
+              });
+              [180, 90, 270].forEach(function (deg) {
+                rotAttempts.push({ img: list[1] || list[0], deg: deg });
+              });
+              rotAttempts.forEach(function (att) {
+                rotChain = rotChain.then(function () {
+                  if (ocrParseSections(merged).length) return null;
+                  var rotated = ocrRotateCanvas(att.img, att.deg);
+                  if (!rotated) return null;
+                  var setP = (worker.setParameters)
+                    ? worker.setParameters({ tessedit_pageseg_mode: "3" })
+                        .catch(function () {})
+                    : Promise.resolve();
+                  return setP.then(function () {
+                    return worker.recognize(rotated);
+                  }).then(function (res) {
+                    var t = res && res.data &&
+                      typeof res.data.text === "string" ? res.data.text : "";
+                    if (t) merged = ocrMergeTexts([merged, t]);
+                  }).catch(function () {});
+                });
+              });
+              return rotChain.then(function () { return merged; });
+            });
           });
         }).then(function (text) {
           ocrProgressCb = null;
@@ -13266,10 +13316,10 @@
       }
       function ocrParseDateHeader(line) {
         var n = norm(line);
-        var m = /(\d{1,2})\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
+        var m = /(\d{1,2})\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
         if (m) {
           var rest = line.slice(m.index + m[0].length)
-            .replace(/^\s*(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)\b/i, "")
+            .replace(/^\s*(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)(?=\s|$)/i, "")
             .replace(/\s+/g, " ").trim();
           return { date: dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]), title: rest };
         }
@@ -15113,6 +15163,14 @@
         var found = ocrSectionsForName(ocrFormSections, name);
         if (found.length === 1) {
           ocrFormApplySection(found[0]);
+          return;
+        }
+        if (!found.length && ocrFormSections.length === 1) {
+          /* Ad el yazısıyla yazılmış olabilir; tek bölüm
+             varsa görev yine doldurulur, kontrol istenir */
+          ocrFormApplySection(ocrFormSections[0]);
+          ocrFormStatus("Adın belgede net okunamadı; tek görev " +
+            "bulunduğu için doldurdum. Kontrol edip Kaydet'e bas.", true);
           return;
         }
         ocrFormPickStatus = found.length
