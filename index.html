@@ -1633,6 +1633,15 @@
         background: var(--primary-soft); padding: 12px 14px;
         font-size: .98rem; line-height: 1.55;
       }
+      .ocr-note-hint { margin-top: 10px; text-align: left; }
+      .ocr-note-hint label { display: block; font-size: 14px; font-weight: 700; color: #14509e; margin-bottom: 6px; }
+      .ocr-note-hint-row { display: flex; gap: 8px; align-items: stretch; }
+      .ocr-note-hint-row input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 10px 12px; border: 2px solid #bcd7f5; border-radius: 12px; font-size: 16px; color: #123a6e; background: #fff; }
+      .ocr-hint-mic { flex: 0 0 48px; min-height: 48px; border-radius: 12px; border: 2px solid #1faa55; background: #25d366; color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+      .ocr-hint-mic.listening { background: #d33; border-color: #b22; }
+      .ocr-note-hint-actions { display: flex; gap: 8px; margin-top: 8px; }
+      .ocr-hint-btn { flex: 1 1 0; min-height: 46px; }
+
       .ocr-note-block strong { color: var(--primary-dark); }
       .calinfo-overlay {
         position: fixed; inset: 0; z-index: 990;
@@ -8097,6 +8106,21 @@
         <button class="sheet-close" id="ocrNoteClose" type="button" aria-label="Kapat">×</button>
         <h2 id="ocrNoteTitle">Belge Yorumu</h2>
         <div class="ocr-note-body" id="ocrNoteBody"></div>
+        <div class="ocr-note-hint">
+          <label for="ocrHintInput">Belgede ne arayayım? Yaz ya da söyle:</label>
+          <div class="ocr-note-hint-row">
+            <input id="ocrHintInput" type="text" autocomplete="off"
+              placeholder="örn. sol alta bak · 2. paragraf · saat satırı">
+            <button class="ocr-hint-mic" id="ocrHintMic" type="button"
+              aria-label="Sesli söyle">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+            </button>
+          </div>
+          <div class="ocr-note-hint-actions">
+            <button class="btn ocr-hint-btn" id="ocrHintApply" type="button">Ara</button>
+            <button class="btn ocr-hint-btn" id="ocrRescanBtn" type="button">Tekrar Tara</button>
+          </div>
+        </div>
         <div class="calinfo-actions">
           <button class="btn" id="ocrNoteOkBtn" type="button">Tamam</button>
         </div>
@@ -12960,6 +12984,56 @@
       }
       ocrLearnLoad();
       ocrScanDutyNames();
+      (function wireOcrHint() {
+        var input = document.getElementById("ocrHintInput");
+        var mic = document.getElementById("ocrHintMic");
+        var applyBtn = document.getElementById("ocrHintApply");
+        var rescanBtn = document.getElementById("ocrRescanBtn");
+        if (!input) return;
+        var stopTimer = function () {
+          if (ocrNoteTimer) window.clearTimeout(ocrNoteTimer);
+        };
+        input.addEventListener("focus", stopTimer);
+        input.addEventListener("input", stopTimer);
+        input.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); ocrApplyHint(input.value); }
+        });
+        if (applyBtn) applyBtn.addEventListener("click", function () {
+          stopTimer();
+          ocrApplyHint(input.value);
+        });
+        if (rescanBtn) rescanBtn.addEventListener("click", function () {
+          stopTimer();
+          ocrNoteClose();
+          if (window.__ocrLastFile) ocrFormReadFile(window.__ocrLastFile);
+        });
+        if (mic) mic.addEventListener("click", function () {
+          stopTimer();
+          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            input.placeholder = "Sesli tarif bu telefonda yok; yazabilirsin.";
+            input.focus();
+            return;
+          }
+          var rec = new SR();
+          rec.lang = "tr-TR";
+          rec.interimResults = true;
+          mic.classList.add("listening");
+          rec.onresult = function (e) {
+            var txt = "";
+            for (var i = 0; i < e.results.length; i++) {
+              txt += e.results[i][0].transcript;
+            }
+            input.value = txt;
+          };
+          rec.onend = function () {
+            mic.classList.remove("listening");
+            if (input.value.trim()) ocrApplyHint(input.value);
+          };
+          rec.onerror = function () { mic.classList.remove("listening"); };
+          try { rec.start(); } catch (e) { mic.classList.remove("listening"); }
+        });
+      })();
       (function wireOcrNote() {
         var ov = document.getElementById("ocrNoteOverlay");
         if (!ov) return;
@@ -13114,6 +13188,7 @@
         } catch (e) { return null; }
       }
       function ocrReadImage(file, onProgress) {
+        window.__ocrLastFile = file;
         ocrProgressCb = onProgress || null;
         return ocrGetWorker().then(function (worker) {
           return ocrPrepareImage(file).then(function (imgs) {
@@ -13128,6 +13203,33 @@
               { img: list[0], psm: "11" }
             ];
             var texts = [];
+            var passWords = [];
+            var collectWords = function (res, img) {
+              try {
+                var ws = res && res.data && res.data.words;
+                if (!ws || !ws.length || !img || !img.width) return;
+                passWords.push(ws.map(function (w) {
+                  var b = w.bbox || {};
+                  return {
+                    t: String(w.text || ""),
+                    x: ((b.x0 || 0) + (b.x1 || 0)) / 2 / img.width,
+                    y: ((b.y0 || 0) + (b.y1 || 0)) / 2 / img.height
+                  };
+                }).filter(function (w) { return w.t; }));
+              } catch (e) {}
+            };
+            var pickWords = function () {
+              var best = null, bestScore = -1;
+              passWords.forEach(function (ws) {
+                var txt = ws.map(function (w) { return w.t; }).join(" ");
+                var secs = ocrParseSections(txt);
+                var score = secs.length * 10 +
+                  secs.filter(function (x) { return x.start; }).length * 5 +
+                  Math.min(ws.length, 200) / 100;
+                if (score > bestScore) { bestScore = score; best = ws; }
+              });
+              window.__ocrWords = best || [];
+            };
             var chain = Promise.resolve();
             passes.forEach(function (pass, idx) {
               chain = chain.then(function () {
@@ -13138,6 +13240,7 @@
                 return setP.then(function () {
                   return worker.recognize(pass.img);
                 }).then(function (res) {
+                  collectWords(res, pass.img);
                   texts.push(res && res.data &&
                     typeof res.data.text === "string" ? res.data.text : "");
                   if (onProgress) {
@@ -13148,9 +13251,52 @@
                 });
               });
             });
+            var digitsRescue = function (mergedText) {
+              var secs0 = ocrParseSections(mergedText);
+              var needTimes = secs0.length &&
+                secs0.every(function (x) { return !x.start; });
+              if (!needTimes) return Promise.resolve(mergedText);
+              var imgs2 = [list[0]];
+              [90, 270, 180].forEach(function (deg) {
+                var r = ocrRotateCanvas(list[0], deg);
+                if (r) imgs2.push(r);
+              });
+              var dchain = Promise.resolve();
+              var out = mergedText;
+              imgs2.forEach(function (img2) {
+                dchain = dchain.then(function () {
+                  var secs1 = ocrParseSections(out);
+                  if (secs1.some(function (x) { return x.start; })) return null;
+                  var setP = (worker.setParameters)
+                    ? worker.setParameters({
+                        tessedit_pageseg_mode: "6",
+                        tessedit_char_whitelist: "0123456789:.-/ "
+                      }).catch(function () {})
+                    : Promise.resolve();
+                  return setP.then(function () {
+                    return worker.recognize(img2);
+                  }).then(function (res) {
+                    var t = res && res.data &&
+                      typeof res.data.text === "string" ? res.data.text : "";
+                    if (t) out = ocrMergeTexts([out, t]);
+                  }).catch(function () {});
+                });
+              });
+              return dchain.then(function () {
+                pickWords();
+                if (worker.setParameters) {
+                  return worker.setParameters({
+                    tessedit_char_whitelist: ""
+                  }).catch(function () {}).then(function () { return out; });
+                }
+                return out;
+              });
+            };
             return chain.then(function () {
               var merged = ocrMergeTexts(texts);
-              if (ocrParseSections(merged).length) return merged;
+              if (ocrParseSections(merged).length) {
+                return digitsRescue(merged);
+              }
               /* Belge her yönden çekilmiş olabilir (Caner,
                  2026-12-21): ters, yan ve çarpraz açılar da
                  denenir; bölüm bulununca durulur. Kırışmış
@@ -13175,13 +13321,16 @@
                   return setP.then(function () {
                     return worker.recognize(rotated);
                   }).then(function (res) {
+                    collectWords(res, rotated);
                     var t = res && res.data &&
                       typeof res.data.text === "string" ? res.data.text : "";
                     if (t) merged = ocrMergeTexts([merged, t]);
                   }).catch(function () {});
                 });
               });
-              return rotChain.then(function () { return merged; });
+              return rotChain.then(function () {
+                return digitsRescue(merged);
+              });
             });
           });
         }).then(function (text) {
@@ -13305,14 +13454,77 @@
       function ocrFindTimes(line) {
         var out = [];
         line = String(line || "").replace(
-          /([0-9oO]{1,2})\s*[.:]\s*([0-9oO]{2})/g,
+          /([0-9oO]{1,2})\s*[.:;]\s*([0-9oO]{2})/g,
           function (m0, h, mi) {
             return h.replace(/[oO]/g, "0") + ":" + mi.replace(/[oO]/g, "0");
           });
-        var re = /(\d{1,2})\s*[.:]\s*(\d{2})/g, m;
+        var re = /(\d{1,2})\s*[.:;]\s*(\d{2})/g, m;
         while ((m = re.exec(line)) !== null) {
           var t = ocrTimeNorm(m[1], m[2]);
           if (t) out.push({ time: t, index: m.index });
+        }
+        if (!out.length) {
+          var re2 = /(\d{1,2})\s(\d{2})\b/g, cand = [];
+          while ((m = re2.exec(line)) !== null) {
+            var t2 = ocrTimeNorm(m[1], m[2]);
+            if (t2) cand.push({ time: t2, index: m.index, end: m.index + m[0].length });
+          }
+          if (cand.length >= 2) {
+            var between = line.slice(cand[0].end, cand[1].index);
+            if (/[-–—/]/.test(between) || /saat/i.test(line)) {
+              out = cand;
+            }
+          } else if (cand.length === 1 && /saat/i.test(line)) {
+            out = cand;
+          }
+        }
+        if (!out.length) {
+          /* v106 (Caner belgesi, 2026-12-21): iki nokta
+             kaybolursa saatler "0800-1600" ya da
+             "08-00-16-00" okunabilir; yalnızca tireli
+             çiftler kabul edilir, filigran/tarih sayıları
+             saat sayılmaz */
+          var m4 = /(^|[^\d])([01]\d|2[0-3])([0-5]\d)\s*[-–—]\s*([01]\d|2[0-3])([0-5]\d)(?!\d)/.exec(line);
+          if (m4) {
+            var t41 = ocrTimeNorm(m4[2], m4[3]);
+            var t42 = ocrTimeNorm(m4[4], m4[5]);
+            if (t41 && t42) {
+              var i41 = m4.index + m4[1].length;
+              out = [{ time: t41, index: i41 },
+                     { time: t42, index: line.indexOf(m4[4] + m4[5], i41 + 4) }];
+            }
+          }
+        }
+        if (!out.length) {
+          var m5 = /(^|[^\d])(\d{1,2})\s*[-–—]\s*(\d{2})\s*[-–—]\s*(\d{1,2})\s*[-–—]\s*(\d{2})(?!\d)/.exec(line);
+          if (m5) {
+            var t51 = ocrTimeNorm(m5[2], m5[3]);
+            var t52 = ocrTimeNorm(m5[4], m5[5]);
+            if (t51 && t52) {
+              var i51 = m5.index + m5[1].length;
+              out = [{ time: t51, index: i51 },
+                     { time: t52, index: line.indexOf(m5[4], i51 + 4) }];
+            }
+          }
+        }
+        if (!out.length) {
+          var trimmed = line.trim();
+          var m6 = /^(\d{1,2})\s*[-–—]\s*(\d{1,2})$/.exec(trimmed);
+          if (!m6 && /saat/i.test(line)) {
+            m6 = /(^|[^\d])(\d{1,2})\s*[-–—]\s*(\d{1,2})(?!\d)/.exec(line);
+            if (m6) m6 = [m6[0], m6[2], m6[3]];
+          }
+          if (m6) {
+            var t61 = ocrTimeNorm(m6[1], 0);
+            var t62 = ocrTimeNorm(m6[2], 0);
+            var h61 = +m6[1], h62 = +m6[2];
+            var plausible = (m6[1].length === 2 || m6[2].length === 2) &&
+              ((h62 > h61 && h62 - h61 >= 3) || (h62 < h61 && h61 >= 16));
+            if (t61 && t62 && h61 <= 23 && h62 <= 24 && plausible) {
+              out = [{ time: t61, index: line.indexOf(m6[1]) },
+                     { time: t62, index: line.indexOf(m6[2], line.indexOf(m6[1]) + m6[1].length) }];
+            }
+          }
         }
         return out;
       }
@@ -13591,8 +13803,8 @@
           /* Başlık bozuk okunmuş olabilir ('venlik Tedbiri'
              gibi): sözlükte yakın ad varsa onarılır */
           var repaired = ocrDutyNameMatch(title);
-          if (repaired && norm(repaired) !== nt) {
-            sec.titleGuessed = true;
+          if (repaired && repaired !== title) {
+            if (norm(repaired) !== nt) sec.titleGuessed = true;
             return repaired;
           }
           var scanRepair = ocrDutyNameMatch((lines || []).join(" "));
@@ -13889,6 +14101,20 @@
           if (sec.kind !== "match") {
             sec.title = ocrGuessDutyTitle(sec, lines);
             if (!ocrValidDutyTitle(sec.title)) sec.title = "";
+          }
+          if (!sec.start) {
+            var joined = lines.join(" ");
+            var hre = /(\d{1,2})\s*[-–—]\s*(\d{1,2})(?![\d:.])/g, hm;
+            while ((hm = hre.exec(joined)) !== null) {
+              var before = joined.slice(Math.max(0, hm.index - 4), hm.index);
+              if (/\d\s$/.test(before) || /\d$/.test(before)) continue;
+              if (+hm[1] <= 23 && +hm[2] <= 24 &&
+                  (norm(joined).indexOf("saat") !== -1 || +hm[2] > +hm[1])) {
+                sec.start = ocrTimeNorm(hm[1], 0);
+                sec.end = ocrTimeNorm(hm[2], 0);
+                break;
+              }
+            }
           }
           if (!sec.start) {
             for (var li2 = 0; li2 < lines.length; li2++) {
@@ -15568,6 +15794,7 @@
             (pct > 0 && pct < 100 ? " %" + pct : ""));
         }).then(function (text) {
           if (token !== ocrFormReadToken) return;
+          window.__ocrLastText = text;
           ocrFormSections = ocrParseSections(text);
           ocrFormSections.forEach(function (s) { ocrApplyFixtureSaha(s); });
           if (!ocrFormSections.length) {
@@ -15919,7 +16146,162 @@
          açılır pencerede gösterilir. Okuyunca Tamam ile
          kapanır; dokunulmazsa okuma süresi dolunca
          kendiliğinden kapanır */
+      /* Tarayıcıyı yönlendirme (Caner, 2026-12-21):
+         kullanıcı pencerede sesli veya yazılı tarif eder;
+         sistem belgede o yeri/kelimeyi/saati arar */
+      function ocrHintWordSimilar(a, b) {
+        if (a === b) return true;
+        if (a.length >= 4 && b.length > a.length &&
+            b.slice(b.length - a.length) === a) return true;
+        if (b.length >= 4 && a.length > b.length &&
+            a.slice(a.length - b.length) === b) return true;
+        if (Math.abs(a.length - b.length) > 2) return false;
+        var prev = [], i2, j2;
+        for (j2 = 0; j2 <= b.length; j2++) prev[j2] = j2;
+        for (i2 = 1; i2 <= a.length; i2++) {
+          var cur = [i2];
+          for (j2 = 1; j2 <= b.length; j2++) {
+            cur[j2] = Math.min(prev[j2] + 1, cur[j2 - 1] + 1,
+              prev[j2 - 1] + (a[i2 - 1] === b[j2 - 1] ? 0 : 1));
+          }
+          prev = cur;
+        }
+        return prev[b.length] <= 2;
+      }
+      function ocrApplyHint(hint) {
+        var sec = window.__ocrCurrentSec;
+        var body = document.getElementById("ocrNoteBody");
+        if (!sec) return;
+        var changed = false;
+        var times = ocrFindTimes(hint);
+        if (times.length >= 2) {
+          sec.start = times[0].time; sec.end = times[1].time; changed = true;
+        } else if (times.length === 1) {
+          sec.start = times[0].time; changed = true;
+        } else {
+          var hm = /(\d{1,2})\s*[-–—]\s*(\d{1,2})(?![\d:.])/.exec(hint);
+          if (hm && +hm[1] <= 23 && +hm[2] <= 24) {
+            sec.start = ocrTimeNorm(hm[1], 0);
+            sec.end = ocrTimeNorm(hm[2], 0);
+            changed = true;
+          }
+        }
+        /* Konum tarifleri (Caner, 2026-12-21): sol alt,
+           2. paragraf, cümlenin başı/sonu/üstü, başlık,
+           resim/grafik çevresi gibi her yer tarif edilebilir */
+        var nh = norm(hint);
+        var regionText = "";
+        var wordsAll = window.__ocrWords || [];
+        var regionWords = null;
+        var wantLeft = /\bsol\b/.test(nh), wantRight = /\bsag\b/.test(nh);
+        var wantTop = /\bust\b|yukar/.test(nh), wantBottom = /\balt\b|asag/.test(nh);
+        var wantMid = /\borta\b/.test(nh);
+        if ((wantLeft || wantRight || wantTop || wantBottom || wantMid) && wordsAll.length) {
+          regionWords = wordsAll.filter(function (w) {
+            if (wantLeft && w.x >= 0.5) return false;
+            if (wantRight && w.x < 0.5) return false;
+            if (wantTop && w.y >= 0.4) return false;
+            if (wantBottom && w.y < 0.6) return false;
+            if (wantMid && (w.y < 0.35 || w.y > 0.65)) return false;
+            return true;
+          });
+        }
+        var paraM = /(\d+)\s*\.?\s*paragraf/.exec(nh);
+        var lineM = /(\d+)\s*\.?\s*satir/.exec(nh);
+        var allLines = String(window.__ocrLastText || "").split(/\r?\n/)
+          .filter(function (l) { return l.trim(); });
+        var selLines = [];
+        if (paraM) {
+          var paras = String(window.__ocrLastText || "").split(/\n\s*\n/)
+            .filter(function (x) { return x.trim(); });
+          var pi = Math.min(+paraM[1] - 1, paras.length - 1);
+          if (pi >= 0) selLines = paras[pi].split(/\r?\n/);
+        } else if (lineM) {
+          var li3 = Math.min(+lineM[1] - 1, allLines.length - 1);
+          if (li3 >= 0) {
+            selLines = [allLines[li3]];
+            if (/ustu|ustunde|ustteki/.test(nh) && li3 > 0) {
+              selLines = [allLines[li3 - 1]];
+            }
+          }
+        }
+        if (/basli/.test(nh)) {
+          selLines = allLines.slice(0, 3);
+        }
+        if (regionWords && regionWords.length) {
+          regionText = regionWords.map(function (w) { return w.t; }).join(" ");
+        }
+        if (selLines.length) {
+          regionText = (regionText + " " + selLines.join(" ")).trim();
+        }
+        if (/cumlenin basi|baslangic/.test(nh) && selLines.length) {
+          regionText = selLines.map(function (l) {
+            return l.split(/\s+/).slice(0, 4).join(" ");
+          }).join(" ");
+        }
+        if (/cumlenin sonu|sonu/.test(nh) && selLines.length) {
+          regionText = selLines.map(function (l) {
+            var ws2 = l.split(/\s+/);
+            return ws2.slice(Math.max(0, ws2.length - 4)).join(" ");
+          }).join(" ");
+        }
+        if (regionText) {
+          var rts = ocrFindTimes(regionText);
+          if (rts.length >= 2) {
+            sec.start = rts[0].time; sec.end = rts[1].time; changed = true;
+          } else if (rts.length === 1 && !sec.start) {
+            sec.start = rts[0].time; changed = true;
+          }
+          var rdh = ocrParseDateHeader(regionText);
+          if (rdh && rdh.date) { sec.date = rdh.date; changed = true; }
+          if (!sec.title) {
+            var rt = ocrDutyNameMatch(regionText);
+            if (rt && ocrValidDutyTitle(rt)) { sec.title = rt; changed = true; }
+          }
+        }
+        var stop = ["saat", "saati", "saatler", "bak", "ara", "bul",
+          "satir", "satirina", "satirinda", "yaz", "gorev", "gorevi",
+          "adi", "belgede", "belgenin", "ustte", "altta", "yukarida",
+          "asagida", "sol", "sag", "orta", "tarih", "tarihi"];
+        var words = norm(hint).split(/\s+/).filter(function (w) {
+          return w.length >= 3 && stop.indexOf(w) === -1 && !/^\d+$/.test(w);
+        });
+        var lines = String(window.__ocrLastText || "").split(/\r?\n/);
+        var wantsTime = norm(hint).indexOf("saat") !== -1;
+        lines.forEach(function (line, li) {
+          var lw = norm(line).split(/\s+/).filter(Boolean);
+          var hitLine = words.some(function (w) {
+            return lw.some(function (x) { return ocrHintWordSimilar(x, w); });
+          });
+          if (!hitLine && !wantsTime) return;
+          var cand = [line, lines[li - 1] || "", lines[li + 1] || ""];
+          cand.forEach(function (cl) {
+            if (changed && sec.start && sec.end) return;
+            var ts = ocrFindTimes(cl);
+            if (ts.length >= 2) {
+              sec.start = ts[0].time; sec.end = ts[1].time; changed = true;
+            } else if (ts.length === 1 && !sec.start) {
+              sec.start = ts[0].time; changed = true;
+            }
+          });
+          if (hitLine && !sec.title) {
+            var candTitle = ocrDutyNameMatch(line) || ocrTitleCase(line.trim());
+            if (ocrValidDutyTitle(candTitle)) {
+              sec.title = candTitle; changed = true;
+            }
+          }
+        });
+        if (changed) {
+          ocrFormApplySection(sec);
+        } else if (body) {
+          body.innerHTML += "<div class='ocr-note-block'>Tarifine göre belgede " +
+            "yeni bilgi bulamadım. Saati yazarsan (örn. 08:00-16:00) " +
+            "doğrudan doldururum; istersen Tekrar Tara'ya bas.</div>";
+          if (ocrNoteTimer) window.clearTimeout(ocrNoteTimer);
+        }
+      }
       function showOcrNotePopup(sec, missing) {
+        window.__ocrCurrentSec = sec;
         var suggestion = ocrSuggestionText(sec);
         var needed = !!suggestion || !!sec.inferredEnd ||
           (missing && missing.length > 0) ||
