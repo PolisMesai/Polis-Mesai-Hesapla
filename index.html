@@ -13584,6 +13584,31 @@
         if (!before || before.length < 3) return null;
         var parts = before.split(/\s*[-–—]\s*/)
           .filter(function (p) { return p.trim().length >= 2; });
+        /* Parantez kaybolursa saha yazısı takım adına
+           karışır ("Mormenekşe Cçakdoğan Sahası"); saha
+           kelimesinden önceki bozuk köy kelimesiyle
+           birlikte atılır */
+        if (parts.length >= 2) {
+          var lastToks = parts[parts.length - 1].split(/\s+/).filter(Boolean);
+          var firstTok = norm(parts[0].split(/\s+/)[0] || "");
+          for (var ti = 1; ti < lastToks.length; ti++) {
+            var nt = norm(lastToks[ti]);
+            if (nt.indexOf("saha") === 0 || nt.indexOf("stad") === 0) {
+              var prevTok = norm(lastToks[ti - 1]);
+              var cut = ti;
+              if (prevTok && firstTok &&
+                  (prevTok.indexOf(firstTok) !== -1 ||
+                   firstTok.indexOf(prevTok) !== -1 ||
+                   ocrLev(prevTok, firstTok) <= 2)) {
+                cut = ti - 1;
+              }
+              if (cut >= 1) {
+                parts[parts.length - 1] = lastToks.slice(0, cut).join(" ");
+              }
+              break;
+            }
+          }
+        }
         var teams = parts.length >= 2
           ? ocrTitleCase(parts[0]) + " - " + ocrTitleCase(parts.slice(1).join("-"))
           : ocrTitleCase(before);
@@ -14744,9 +14769,10 @@
       }
       function fixtureSahaCorrection(dateStr, teamsText, docSaha, timeStr) {
         var resolved = docSaha ? shareTeamResolveSaha(docSaha) : "";
-        if (!resolved || !dateStr || !teamsText) {
+        if (!teamsText) {
           return { saha: resolved, note: "" };
         }
+        if (!dateStr) dateStr = "";
         var parts = String(teamsText).split(/\s+[-–—]\s+/);
         if (parts.length < 2) return { saha: resolved, note: "" };
         var ta = parts[0], tb = parts.slice(1).join(" - ");
@@ -14757,6 +14783,20 @@
             ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
              (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev)));
         });
+        if (!cands.length) {
+          /* Tarih birkaç gün kaymış olabilir: ±7 gün içinde
+             aynı takımların tek maçı varsa o alınır */
+          var base = dateStr ? Date.parse(dateStr + "T12:00:00") : NaN;
+          var near = all.filter(function (m) {
+            if (!m || !m.saha || !m.tarih) return false;
+            var diff = isNaN(base) ? 0 :
+              Math.abs(Date.parse(m.tarih + "T12:00:00") - base);
+            return diff <= 7 * 86400000 &&
+              ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
+               (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev)));
+          });
+          if (near.length === 1) cands = near;
+        }
         if (!cands.length) return { saha: resolved, note: "" };
         var fx = cands[0];
         if (timeStr) {
@@ -14764,11 +14804,12 @@
           if (byTime.length) fx = byTime[0];
         }
         var fxSaha = shareTeamResolveSaha(fx.saha) || fx.saha;
-        if (norm(resolved) === norm(fxSaha)) {
-          return { saha: resolved, note: "" };
+        if (resolved && norm(resolved) === norm(fxSaha)) {
+          return { saha: resolved, note: "", date: fx.tarih || "" };
         }
         return {
           saha: fxSaha,
+          date: fx.tarih || "",
           note: "Saha KTFF fikstürüne göre düzeltildi: " + fxSaha
         };
       }
@@ -14794,14 +14835,15 @@
           .catch(function () {});
       }
       function ocrApplyFixtureSaha(sec, fallbackDate) {
-        if (!sec || sec.kind !== "match" || !sec.saha) return;
+        if (!sec || sec.kind !== "match") return;
         var corr = fixtureSahaCorrection(
-          sec.date || fallbackDate || "", sec.teams, sec.saha,
+          sec.date || fallbackDate || "", sec.teams, sec.saha || "",
           sec.time || sec.start || "");
         if (corr.note) {
           sec.saha = corr.saha;
           sec.sahaNote = corr.note;
         }
+        if (!sec.date && corr.date) sec.date = corr.date;
       }
       function shareTeamAfterDutyUpdate(d) {
         if (remDutyExpired(d)) {
@@ -16009,6 +16051,9 @@
             endPart += " (aynı gün biter)";
           }
           parts.push(endPart);
+        } else if (sec.start && sec.kind === "match") {
+          parts.push("maç başlangıcı " + sec.start +
+            ", görev penceresi başlangıçtan 30 dakika önce ile 2,5 saat sonrası arası");
         } else if (sec.start) {
           parts.push("başlangıç " + sec.start +
             ", bitiş belli değil (ucu açık; bitiş tarih ve saati sonra yazılacak)");
@@ -16016,6 +16061,7 @@
           parts.push("saatler belli değil (sonra yazılacak)");
         }
         if (sec.kind === "match" && sec.teams) parts.push(sec.teams);
+        if (sec.kind === "match" && sec.saha) parts.push(sec.saha);
         return parts.length ? "Şöyle anladım: " + parts.join(", ") + "." : "";
       }
       /* Yorum ve öneri (v86, Caner 2026-12-21): sistem
@@ -42329,10 +42375,27 @@
         var changed = 0;
         state.duties.forEach(function (d) {
           if (!d || !isMatchDuty(d.title) || !d.saha) return;
-          var teams = dutyTakimlar(d);
-          if (!teams) return;
           var matchDate = d.matchDate || d.date || "";
-          var corr = fixtureSahaCorrection(matchDate, teams, d.saha, "");
+          var teams = dutyTakimlar(d);
+          var corr = teams ? fixtureSahaCorrection(matchDate, teams, d.saha, "")
+            : { saha: "", note: "" };
+          if (!(corr.note && corr.saha)) {
+            /* Takım bilgisi yoksa: aynı gün, sahanın köyünde
+               ev sahibi maçı varsa fikstür sahası alınır */
+            var village = norm(String(d.saha)).split(/[^a-z0-9]+/).filter(Boolean)[0] || "";
+            var allFx = [];
+            try { allFx = mpFlatten(); } catch (e) { allFx = []; }
+            var baseMs = Date.parse(matchDate + "T12:00:00");
+            var home = allFx.filter(function (m) {
+              return m && m.saha && m.tarih &&
+                Math.abs(Date.parse(m.tarih + "T12:00:00") - baseMs) <= 7 * 86400000 &&
+                norm(m.ev).indexOf(village) === 0 &&
+                norm(m.saha) !== norm(d.saha);
+            });
+            if (home.length === 1) {
+              corr = { saha: home[0].saha, note: "fikstür" };
+            }
+          }
           if (corr.note && corr.saha && norm(corr.saha) !== norm(d.saha)) {
             d.saha = corr.saha;
             changed++;

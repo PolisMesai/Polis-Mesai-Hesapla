@@ -1,5 +1,5 @@
 // Polis Mesai Hesapla - service worker
-const CACHE = 'polis-mesai-v20261221-120';
+const CACHE = 'polis-mesai-v20261221-123';
 // Resimden okuma (OCR) motor dosyaları ayrı önbellekte durur:
 // ilk okumada CDN'den alınır, sonraki okumalar internetsiz çalışır.
 // Bu önbellek sürüm geçişlerinde silinmez.
