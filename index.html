@@ -14277,6 +14277,7 @@
         return ocrReadImage(file, onProgress);
       }
       function shareOcrPrepareSections(text) {
+        try { if (typeof mpLoadCached === "function") mpLoadCached(); } catch (e) {}
         var secs = ocrParseSections(text);
         secs.forEach(function (sec) { ocrApplyFixtureSaha(sec); });
         return secs;
@@ -14770,6 +14771,27 @@
           saha: fxSaha,
           note: "Saha KTFF fikstürüne göre düzeltildi: " + fxSaha
         };
+      }
+      /* Fikstür verisi hazır değilse saha düzeltmesi
+         çalışmaz; belge okunurken veri önce yüklenir
+         (Caner, 2026-12-21) */
+      function ocrEnsureFixtureData() {
+        try {
+          if (typeof mpFlatten === "function" && mpFlatten().length) {
+            return Promise.resolve();
+          }
+          if (typeof mpLoadCached === "function") mpLoadCached();
+          if (typeof mpFlatten === "function" && mpFlatten().length) {
+            return Promise.resolve();
+          }
+        } catch (e) {}
+        if (!window.fetch) return Promise.resolve();
+        return fetch("maclar.json", { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && typeof mpSetData === "function") mpSetData(data, true);
+          })
+          .catch(function () {});
       }
       function ocrApplyFixtureSaha(sec, fallbackDate) {
         if (!sec || sec.kind !== "match" || !sec.saha) return;
@@ -15891,7 +15913,13 @@
           if (token !== ocrFormReadToken) return;
           window.__ocrLastText = text;
           ocrFormSections = ocrParseSections(text);
-          ocrFormSections.forEach(function (s) { ocrApplyFixtureSaha(s); });
+          ocrEnsureFixtureData().then(function () {
+            if (token !== ocrFormReadToken) return;
+            ocrFormSections.forEach(function (s) { ocrApplyFixtureSaha(s); });
+            ocrFormAfterParse();
+          });
+          return;
+          function ocrFormAfterParse() {
           if (!ocrFormSections.length) {
             ocrFormStatus("Belgede görev bölümü bulunamadı. " +
               "Daha net bir resimle tekrar dene ya da görevi elle yaz.", true);
@@ -15911,6 +15939,7 @@
             return;
           }
           ocrFormSearch(name);
+          }
         }).catch(function () {
           if (token !== ocrFormReadToken) return;
           ocrFormStatus("Resim okunamadı; istersen görevi elle " +
@@ -42285,7 +42314,41 @@
         if (fromFetch) {
           try { localStorage.setItem(MP_CACHE_KEY, JSON.stringify(data)); } catch (e) {}
         }
+        fixSavedMatchSahas();
         return true;
+      }
+      /* Kaydedilmiş Maç görevlerinin sahası KTFF
+         fikstürüyle çelişirse fikstür sahasına düzeltilir
+         (Caner, 2026-12-21: Akdoğan) */
+      var savedSahaFixDone = false;
+      function fixSavedMatchSahas() {
+        if (savedSahaFixDone) return;
+        if (typeof fixtureSahaCorrection !== "function") return;
+        if (!state || !Array.isArray(state.duties)) return;
+        savedSahaFixDone = true;
+        var changed = 0;
+        state.duties.forEach(function (d) {
+          if (!d || !isMatchDuty(d.title) || !d.saha) return;
+          var teams = dutyTakimlar(d);
+          if (!teams) return;
+          var matchDate = d.matchDate || d.date || "";
+          var corr = fixtureSahaCorrection(matchDate, teams, d.saha, "");
+          if (corr.note && corr.saha && norm(corr.saha) !== norm(d.saha)) {
+            d.saha = corr.saha;
+            changed++;
+          }
+        });
+        if (changed) {
+          saveState();
+          render();
+          try {
+            var fixMsg = document.getElementById("addMsg");
+            if (fixMsg) {
+              fixMsg.className = "msg ok";
+              fixMsg.textContent = changed + " Maç görevinin sahası KTFF fikstürüne göre düzeltildi.";
+            }
+          } catch (e) {}
+        }
       }
       function mpLoadCached() {
         try {
