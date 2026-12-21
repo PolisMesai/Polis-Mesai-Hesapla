@@ -13299,26 +13299,46 @@
                 return out;
               });
             };
+            /* Okuma puanı: bölüm + tarih + saat + personel +
+               geçerli görev adı. Belge her açıdan çekilmiş
+               olabilir; ilk açı zayıf sonuç verirse öbür
+               açılar denenir ve en yüksek puanlı okuma
+               seçilir (Caner, 2026-12-21) */
+            var ocrTextScore = function (text) {
+              var secs = ocrParseSections(text);
+              var score = secs.length * 10;
+              secs.forEach(function (x) {
+                if (x.date) score += 5;
+                if (x.start) score += 8;
+                if (x.end) score += 4;
+                if (x.title && ocrValidDutyTitle(x.title)) score += 5;
+                score += Math.min((x.personnel || []).length, 10) * 2;
+              });
+              return score;
+            };
+            var ocrStrong = function (text) {
+              var secs = ocrParseSections(text);
+              return secs.some(function (x) { return x.date && x.start; }) &&
+                (secs.some(function (x) { return (x.personnel || []).length; }) ||
+                 String(text || "").length < 400);
+            };
             return chain.then(function () {
               var merged = ocrMergeTexts(texts);
-              if (ocrParseSections(merged).length) {
+              if (ocrStrong(merged)) {
                 return digitsRescue(merged);
               }
-              /* Belge her yönden çekilmiş olabilir (Caner,
-                 2026-12-21): ters, yan ve çarpraz açılar da
-                 denenir; bölüm bulununca durulur. Kırışmış
-                 kağıtta siyah-beyaz kopya da denenir */
               var rotChain = Promise.resolve();
               var rotAttempts = [];
-              [180, 90, 270, -12, 12, -25, 25].forEach(function (deg) {
+              [180, 90, 270, -6, 6, -12, 12, -25, 25].forEach(function (deg) {
                 rotAttempts.push({ img: list[0], deg: deg });
               });
               [180, 90, 270].forEach(function (deg) {
                 rotAttempts.push({ img: list[1] || list[0], deg: deg });
               });
+              var bestScore = ocrTextScore(merged);
               rotAttempts.forEach(function (att) {
                 rotChain = rotChain.then(function () {
-                  if (ocrParseSections(merged).length) return null;
+                  if (ocrStrong(merged)) return null;
                   var rotated = ocrRotateCanvas(att.img, att.deg);
                   if (!rotated) return null;
                   var setP = (worker.setParameters)
@@ -13331,7 +13351,10 @@
                     collectWords(res, rotated);
                     var t = res && res.data &&
                       typeof res.data.text === "string" ? res.data.text : "";
-                    if (t) merged = ocrMergeTexts([merged, t]);
+                    if (!t) return;
+                    var cand = ocrMergeTexts([merged, t]);
+                    var sc = ocrTextScore(cand);
+                    if (sc >= bestScore) { merged = cand; bestScore = sc; }
                   }).catch(function () {});
                 });
               });
@@ -13462,7 +13485,15 @@
         var out = [];
         line = String(line || "").replace(
           /([0-9oO]{1,2})\s*[.:;]\s*([0-9oO]{2})/g,
-          function (m0, h, mi) {
+          function (m0, h, mi, off, whole) {
+            /* "1. 23.12.2026" liste numarası + tarih saat
+               değildir: eşleşme ".YYYY" ile sürüyorsa dokunulmaz */
+            var rest = whole.slice(off + m0.length);
+            if (/^[./-]\d{4}/.test(rest) || /^[./-]\d{1,2}[./-]\d{4}/.test(rest) ||
+                /^\d/.test(rest)) return m0;
+            /* Satır başındaki liste numarası ("1. 22 Aralık")
+               saat değildir */
+            if (off <= 2 && /^\s*\d{1,2}[.)]\s/.test(whole)) return m0;
             return h.replace(/[oO]/g, "0") + ":" + mi.replace(/[oO]/g, "0");
           });
         var re = /(\d{1,2})\s*[.:;]\s*(\d{2})/g, m;
@@ -13471,6 +13502,15 @@
              sayı parçaları saat değildir */
           var prevCh = m.index > 0 ? line.charAt(m.index - 1) : "";
           if (/[A-Za-zÇĞİÖŞÜçğışöü.]/.test(prevCh)) continue;
+          /* Satır başındaki liste numarası ("1. 22 Aralık")
+             saat değildir */
+          if (m.index <= 2 && /^\s*\d{1,2}[.)]\s/.test(line)) continue;
+          /* "23.12.2026" tarihindeki parçalar saat değildir:
+             eşleşme rakamla ya da ".YYYY" ile sürüyorsa atlanır */
+          var afterCh = line.charAt(m.index + m[0].length);
+          if (/\d/.test(afterCh)) continue;
+          var restT = line.slice(m.index + m[0].length);
+          if (/^[./-]\d{4}/.test(restT) || /^[./-]\d{1,2}[./-]\d{4}/.test(restT)) continue;
           var t = ocrTimeNorm(m[1], m[2]);
           if (t) out.push({ time: t, index: m.index });
         }
@@ -13541,12 +13581,31 @@
       }
       function ocrParseDateHeader(line) {
         var n = norm(line);
+        /* Tarih aralığında ("19 - 20 Aralık 2026") ilk gün
+           alınır */
+        var mr = /(\d{1,2})\s*[-–—]\s*(\d{1,2})\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
+        if (mr) {
+          return { date: dateStr(+mr[4], OCR_MONTHS[mr[3]], +mr[1]), title: "" };
+        }
         var m = /(\d{1,2})\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
         if (m) {
           var rest = line.slice(m.index + m[0].length)
             .replace(/^\s*(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)(?=\s|$)/i, "")
             .replace(/\s+/g, " ").trim();
           return { date: dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]), title: rest };
+        }
+        /* Yılsız tarih ("17 ARALIK PERŞEMBE ..."): yıl
+           çağıran tarafından belgedeki tarihlerden verilir */
+        var m3 = /(\d{1,2})\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b/.exec(n);
+        if (m3) {
+          var rest3 = line.slice(m3.index + m3[0].length)
+            .replace(/^\s*(PAZARTESİ|SALI|ÇARŞAMBA|PERŞEMBE|CUMA|CUMARTESİ|PAZAR)(?=\s|$)/i, "")
+            .replace(/\s+/g, " ").trim();
+          return { date: "", d: +m3[1], mo: OCR_MONTHS[m3[2]], title: rest3 };
+        }
+        var m2r = /(\d{1,2})\s*[-–—]\s*(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(line);
+        if (m2r && +m2r[3] >= 1 && +m2r[3] <= 12) {
+          return { date: dateStr(+m2r[4], +m2r[3], +m2r[1]), title: "" };
         }
         var m2 = /(\d{1,2})[-./](\d{1,2})[-./](\d{4})/.exec(line);
         if (m2 && +m2[2] >= 1 && +m2[2] <= 12) {
@@ -13630,7 +13689,11 @@
         var times = ocrFindTimes(line);
         if (times.length < 2) return null;
         var between = line.slice(times[0].index, times[1].index + 5);
-        if (!/[-–—]/.test(between)) return null;
+        /* Tabloda tire düşebilir: satır yalnızca iki saatten
+           oluşuyorsa da vardiyadır */
+        var restOnly = line.replace(/\d{1,2}[:.]\d{2}/g, "")
+          .replace(/[^A-Za-zÇĞİÖŞÜçğışöü]/g, "");
+        if (!/[-–—]/.test(between) && restOnly.length > 2) return null;
         return { kind: "shift", start: times[0].time, end: times[1].time,
           time: times[0].time, teams: "", saha: "", date: "", title: "",
           personnel: [] };
@@ -13747,9 +13810,9 @@
           var nw = nn.split(/\s+/).filter(Boolean);
           var similar = function (a, b) {
             if (a === b) return true;
-            if (a.length >= 4 && b.length > a.length &&
+            if (a.length >= 5 && b.length > a.length &&
                 b.slice(b.length - a.length) === a) return true;
-            if (b.length >= 4 && a.length > b.length &&
+            if (b.length >= 5 && a.length > b.length &&
                 a.slice(a.length - b.length) === b) return true;
             var d = 0, i2 = 0, j2 = 0;
             var la = a.length, lb = b.length;
@@ -13765,13 +13828,16 @@
               prev = cur;
             }
             d = prev[lb];
-            return d <= 2;
+            return d <= (Math.max(la, lb) <= 5 ? 1 : 2);
           };
           var hit = nw.filter(function (w) {
             return words.some(function (x) { return similar(x, w); });
           }).length;
           var score = nw.length ? hit / nw.length : 0;
-          if (score >= 0.5 && hit >= 1 && score * 10 > bestScore) {
+          var longText = words.length > 20;
+          if (((score >= 0.5 && hit >= 2) || score === 1) &&
+              (!longText || score === 1) &&
+              score * 10 > bestScore) {
             bestScore = score * 10; best = name;
           }
         });
@@ -13791,15 +13857,36 @@
       function ocrEventDate(lines) {
         var ls = lines || [];
         var dateRe = /(\d{1,2})\s+(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/;
+        var numRe = /(\d{1,2})[./-](\d{1,2})[./-](\d{4})/;
         for (var i = 0; i < ls.length; i++) {
           var n = norm(ls[i]);
+          if (n.indexOf("tarihinde") === -1 && !/^konu\s*:/.test(n) &&
+              n.indexOf("(") === -1 && n.indexOf("saat") === -1 &&
+              n.indexOf("gunu") === -1) continue;
+          /* Tarih aralığında ilk gün alınır */
+          var mr = /(\d{1,2})\s*[-–—]\s*(\d{1,2})\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\s+(\d{4})/.exec(n);
+          if (mr) return dateStr(+mr[4], OCR_MONTHS[mr[3]], +mr[1]);
           var m = dateRe.exec(n);
-          if (m && (n.indexOf("tarihinde") !== -1 || /^konu\s*:/.test(n) ||
-              n.indexOf("(") !== -1)) {
-            return dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]);
+          if (m) return dateStr(+m[3], OCR_MONTHS[m[2]], +m[1]);
+          var nrm = /(\d{1,2})\s*[-–—]\s*(\d{1,2})[./-](\d{1,2})[./-](\d{4})/.exec(ls[i]);
+          if (nrm && +nrm[3] >= 1 && +nrm[3] <= 12) {
+            return dateStr(+nrm[4], +nrm[3], +nrm[1]);
+          }
+          var nm = numRe.exec(ls[i]);
+          if (nm && +nm[2] >= 1 && +nm[2] <= 12) {
+            return dateStr(+nm[3], +nm[2], +nm[1]);
           }
         }
         return "";
+      }
+      /* Sabit ödemeli görevlerin adı kanoniktir:
+         "İhraç Görevi" -> "İhraç", "Seçim Görevi" -> "Seçim" */
+      function ocrCanonicalFixedTitle(title) {
+        var n = norm(title || "");
+        if (/^ihrac\b/.test(n)) return "İhraç";
+        if (/^secim\b/.test(n)) return "Seçim";
+        if (/\bdenetim\b/.test(n)) return "Denetleme";
+        return title;
       }
       function ocrKonuTitle(lines) {
         var ls = lines || [];
@@ -13816,7 +13903,7 @@
           }
           title = title.replace(/\s*\([^)]*\)\s*$/, "")
             .replace(/[.\s]+$/, "").trim();
-          if (title.length >= 6) return ocrTitleCase(title);
+          if (title.length >= 6) return ocrCanonicalFixedTitle(ocrTitleCase(title));
         }
         return "";
       }
@@ -13857,27 +13944,77 @@
         var t = String(title || "").trim();
         if (!t) return false;
         if (/[0-9]/.test(t)) return false;
-        if (/[^A-Za-zÇĞİÖŞÜçğışöü\s'’]/.test(t)) return false;
+        if (/[^A-Za-zÇĞİÖŞÜçğışöü\s'’.]/.test(t)) return false;
         if (ocrDutyNameMatch(t)) return true;
         var words = t.split(/\s+/).filter(Boolean);
-        if (!words.length || words.length > 6) return false;
+        if (!words.length || words.length > 8) return false;
         var vowels = "aeıioöuüAEIİOÖUÜ";
         for (var i = 0; i < words.length; i++) {
           var w = words[i];
-          if (!/^[A-Za-zÇĞİÖŞÜçğışöü]+(['’][A-Za-zÇĞİÖŞÜçğışöü]+)?$/.test(w)) return false;
-          if (w.length < 3) return false;
+          if (!/^[A-Za-zÇĞİÖŞÜçğışöü]+(['’][A-Za-zÇĞİÖŞÜçğışöü]+)?\.?$/.test(w)) return false;
+          var isAbbr = /\.$/.test(w) && w.length <= 4;
+          if (w.length < 2) return false;
           var hasVowel = false, consonants = 0, maxCons = 0;
           for (var j = 0; j < w.length; j++) {
             if (vowels.indexOf(w[j]) !== -1) { hasVowel = true; consonants = 0; }
             else { consonants++; if (consonants > maxCons) maxCons = consonants; }
           }
-          if (!hasVowel || maxCons > 4) return false;
+          if ((!hasVowel && !isAbbr) || maxCons > 4) return false;
         }
         if (words.length === 1 && words[0].length < 4) return false;
         return true;
       }
       function ocrGuessDutyTitle(sec, lines) {
+        /* Resmî yazıda Konu başlığı her tahminin önündedir */
+        var konuTitle = ocrKonuTitle(lines);
+        if (konuTitle) {
+          /* Konu yer adıyla başlıyorsa görev o yerdir:
+             "Pile - Yiğitler Yolu Güvenlik Tedbiri" → Pile */
+          var nk = norm(konuTitle);
+          var placeTitle = nk.indexOf("pile") === 0 ? "Pile"
+            : nk.indexOf("kapali maras") === 0 ? "Kapalı Maraş"
+            : nk.indexOf("maras") === 0 ? "Maraş"
+            : nk.indexOf("liman") === 0 ? "Liman" : "";
+          if (placeTitle) {
+            sec.titleGuessed = true;
+            return placeTitle;
+          }
+          if (nk.indexOf("avci kontrol") !== -1) {
+            sec.titleGuessed = true;
+            return "Avcı Kontrolü";
+          }
+          if (nk.indexOf("secim") !== -1) {
+            sec.titleGuessed = true;
+            return "Seçim";
+          }
+          if (norm(konuTitle) !== norm(sec.title || "")) sec.titleGuessed = true;
+          return konuTitle;
+        }
         var title = (sec.title || "").trim();
+        if (norm(title).indexOf("avci kontrol") !== -1 ||
+            norm((lines || []).join(" ")).indexOf("avci kontrol") !== -1) {
+          sec.titleGuessed = true;
+          return "Avcı Kontrolü";
+        }
+        /* Seçim görev dağılımında ekip başlıklarının görev
+           adı Seçim'dir (sabit ödeme) */
+        if (norm((lines || []).join(" ")).indexOf("secim") !== -1 &&
+            /(ekip|hazir|gorev basi|karakol)/.test(norm(title))) {
+          sec.titleGuessed = true;
+          return "Seçim";
+        }
+        /* Başlıkta saat kalıntısı varsa temizlenir; Pile
+           başlığında görev adı Pile olur, dönem saatten
+           eklenir */
+        if (/\d{1,2}[.:]\d{2}/.test(title)) {
+          title = title.replace(/\d{1,2}[.:]\d{2}('?[A-Za-zÇĞİÖŞÜçğışöü]{0,3})?/g, " ")
+            .replace(/\bSAAT\b/gi, " ")
+            .replace(/\s+/g, " ").trim();
+        }
+        if (/\bpile\b/.test(norm(title)) &&
+            title.split(/\s+/).length > 2) {
+          title = "Pile";
+        }
         var nt = norm(title);
         var weak = !title || nt.split(/\s+/).filter(Boolean).length <= 1;
         if (!weak) {
@@ -13896,12 +14033,29 @@
           }
           return title;
         }
+        /* Başlık sözlükteki adın kendisiyse aynen kalır;
+           belgenin tamamındaki başka bir adla değişmez */
+        var exactName = ocrDutyNameMatch(title);
+        if (exactName && norm(exactName) === nt) return title;
+        if (["pile", "maras", "liman", "kapali maras"].indexOf(nt) !== -1) {
+          return title;
+        }
         /* Önce belgedeki başlık satırı aranır */
         var dateIdx = -1;
         (lines || []).forEach(function (l, i) {
           if (dateIdx === -1 && ocrParseDateHeader(l)) dateIdx = i;
         });
+        if (title && /\bpile\b/.test(norm(title)) &&
+            title.split(/\s+/).length > 2) {
+          title = "Pile";
+        }
         var headerTitle = ocrFindHeaderTitle(lines, dateIdx);
+        if (headerTitle && ocrKonuTitle(lines)) {
+          /* Konu başlığı belgenin kendi görev adıdır;
+             sözlükteki kısa adla değiştirilmez */
+          sec.titleGuessed = true;
+          return headerTitle;
+        }
         if (headerTitle) {
           var dictName = ocrDutyNameMatch(headerTitle);
           if (dictName) headerTitle = dictName;
@@ -14017,24 +14171,80 @@
         var sections = [];
         var curDate = "", curTitle = "", cur = null;
         var lastHeaderLine = "";
-        lines.forEach(function (rawLine) {
+        lines.forEach(function (rawLine, lineIdx) {
           var line = rawLine.replace(/\s+/g, " ").trim();
           if (!line) return;
           var dh = ocrParseDateHeader(line);
           if (dh) {
+            if (!dh.date && dh.d) {
+              var yr = curDate ? +curDate.slice(0, 4) : 0;
+              if (!yr) {
+                var ym = /(20\d{2})/.exec(lines.join(" "));
+                yr = ym ? +ym[1] : new Date().getFullYear();
+              }
+              dh.date = dateStr(yr, dh.mo, dh.d);
+            }
             curDate = dh.date;
             if (dh.title) curTitle = ocrTitleCase(dh.title);
+            /* Tarih başlığında tek saat de varsa (örn.
+               "17 ARALIK 2026 ... SAAT 07:30'DA ... HAZIR
+               OLACAK PERSONEL") o satır vardiyanın
+               başlangıcıdır; yeni bölüm açılır */
+            var dhShift = ocrParseShiftHeader(line);
+            if (dhShift) {
+              /* Parantezdeki tarih ertesi günse (gece
+                 vardiyası) bölüm önceki güne yazılır */
+              var secDate = dh.date;
+              if (dhShift.end && dhShift.end <= dhShift.start &&
+                  line.indexOf("(") !== -1) {
+                secDate = addDaysStr(dh.date, -1);
+              }
+              dhShift.date = secDate; dhShift.title = curTitle;
+              dhShift.lineIdx = lineIdx;
+              sections.push(dhShift); cur = dhShift; lastHeaderLine = "";
+              return;
+            }
+            var dhTimes = ocrFindTimes(line);
+            /* Talimat cümleleri bölüm açmaz: bölüm başlığı
+               kısa satırdır */
+            if (line.length <= 110 &&
+                ((dhTimes.length === 1 &&
+                /(personel|hazir)/.test(norm(line))) ||
+                (dh.title && /\bgorev/.test(norm(dh.title))))) {
+              var dhSec = { kind: "shift",
+                start: dhTimes.length ? dhTimes[0].time : "",
+                end: "", time: dhTimes.length ? dhTimes[0].time : "",
+                teams: "", saha: "",
+                date: dh.date, title: curTitle, personnel: [] };
+              dhSec.lineIdx = lineIdx;
+              sections.push(dhSec); cur = dhSec; lastHeaderLine = "";
+            }
             return;
           }
           var mh = ocrParseMatchHeader(line);
           if (mh) {
-            mh.date = curDate;
+            mh.date = curDate; mh.lineIdx = lineIdx;
             sections.push(mh); cur = mh; lastHeaderLine = ""; return;
           }
           var sh = ocrParseShiftHeader(line);
           if (sh) {
-            sh.date = curDate; sh.title = curTitle;
+            sh.date = curDate; sh.title = curTitle; sh.lineIdx = lineIdx;
             sections.push(sh); cur = sh; lastHeaderLine = ""; return;
+          }
+          /* Tek saatli ekip başlığı ("MERKEZ KARAKOLUNDA
+             SAAT 13:00'DE HAZIR OLACAK EKİP") vardiyanın
+             başlangıcıdır; bölüm açılır. Tarih, belgenin
+             olay tarihinden tamamlanır */
+          var teamTimes = ocrFindTimes(line);
+          if (teamTimes.length === 1 &&
+              /(hazir|gorev basi|ekip|personel)/.test(norm(line)) &&
+              !/^\d+\s*[.)]/.test(line)) {
+            var teamSec = { kind: "shift", start: teamTimes[0].time,
+              end: "", time: teamTimes[0].time, teams: "", saha: "",
+              date: curDate, title: ocrTitleCase(line), personnel: [],
+              lineIdx: lineIdx };
+            sections.push(teamSec); cur = teamSec; lastHeaderLine = "";
+            return;
           }
           /* Başlık bozuk okunmuş olabilir: saatli satır
              saklanır; personel numarası 1'den yeniden
@@ -14052,7 +14262,10 @@
             }
           }
           if (cur && (/^\d+\s*[.)]/.test(line) ||
-              /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line))) cur.personnel.push(line);
+              /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line))) {
+            cur.personnel.push(line);
+            if (cur.firstPersonnelIdx === undefined) cur.firstPersonnelIdx = lineIdx;
+          }
           else if (cur && cur.personnel.length &&
               /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
               !ocrParseDateHeader(line)) {
@@ -14074,8 +14287,24 @@
               if (!anyTitle && dh.title) anyTitle = ocrTitleCase(dh.title);
             }
           });
+          var dateHeaders = [];
+          lines.forEach(function (rawLine, idx) {
+            var dh = ocrParseDateHeader(String(rawLine || "").replace(/\s+/g, " ").trim());
+            if (dh && dh.date) dateHeaders.push({ idx: idx, date: dh.date });
+          });
           sections.forEach(function (sec) {
-            if (!sec.date && anyDate) sec.date = anyDate;
+            if (!sec.date) {
+              /* Kullanıcının ismi hangi bölümdeyse o bölümün
+                 tarih ve saatlerine bakılır: bölüm başlığına
+                 en yakın önceki tarih başlığı geçerlidir */
+              var anchor = sec.lineIdx !== undefined ? sec.lineIdx
+                : (sec.firstPersonnelIdx !== undefined ? sec.firstPersonnelIdx : 0);
+              var best = "";
+              dateHeaders.forEach(function (h) {
+                if (h.idx <= anchor) best = h.date;
+              });
+              sec.date = best || anyDate;
+            }
             if (sec.kind === "shift" && !sec.title && anyTitle) sec.title = anyTitle;
           });
         }
@@ -14083,6 +14312,39 @@
           if (sec.kind !== "match") {
             sec.title = ocrGuessDutyTitle(sec, lines);
             if (!ocrValidDutyTitle(sec.title)) sec.title = "";
+            /* Üst yazıdaki hazır ve bitiş saatleri, saati
+               olmayan gün bölümlerine uygulanır */
+            if (!sec.start || !sec.end) {
+              lines.forEach(function (rawLine2) {
+                var ln = norm(rawLine2);
+                var lt = ocrFindTimes(rawLine2);
+                if (!lt.length) return;
+                if (!sec.start && /hazir/.test(ln)) sec.start = lt[0].time;
+                if (!sec.end && /kadar/.test(ln)) {
+                  var cand = lt[lt.length - 1].time;
+                  if (!sec.start || cand > sec.start) sec.end = cand;
+                }
+              });
+            }
+            /* Maraş görevi 08.00'de başlar; yazıdaki 07.45
+               toplanma saatidir (Caner, 2026-12-21) */
+            if (norm(sec.title || "").indexOf("maras") !== -1 &&
+                sec.start && sec.start < "08:00") {
+              sec.start = "08:00";
+            }
+            ocrEstimateTimes(sec);
+            if (sec.start && !sec.end) {
+              for (var li3 = 0; li3 < lines.length; li3++) {
+                var sh3 = ocrParseShiftHeader(lines[li3]);
+                if (sh3 && sh3.end &&
+                    timeToMinutes(sh3.end) > timeToMinutes(sec.start) &&
+                    /saatleri arasinda|arasinda/.test(norm(lines[li3]))) {
+                  sec.end = sh3.end;
+                  sec.inferredEnd = false;
+                  break;
+                }
+              }
+            }
           }
           if (!sec.start) {
             /* Saat kurtarma: satırlardaki saat aralıkları
@@ -14116,7 +14378,7 @@
              da herhangi bir satırda aranır; personel
              satırları bölüme bağlanır. Saat yoksa görev
              adı ve tarih yine forma yazılır. */
-          var fbDate = "", fbTitle = "", fbStart = "", fbEnd = "";
+          var fbDate = ocrEventDate(lines), fbTitle = "", fbStart = "", fbEnd = "";
           var fbPersonnel = [];
           var fbSingleTimes = [];
           var cleanTitle = function (t) {
@@ -14137,7 +14399,9 @@
             if (!line) return;
             var dh = ocrParseDateHeader(line);
             if (dh) {
-              if (!fbDate) fbDate = dh.date;
+              /* Yazının kendi tarihi (Sayı satırı) görev
+                 tarihi değildir */
+              if (!fbDate && !/^sayi\b/.test(norm(line))) fbDate = dh.date;
               if (!fbTitle && dh.title) fbTitle = cleanTitle(dh.title);
             }
             var times = ocrFindTimes(line);
@@ -14147,7 +14411,15 @@
                 fbStart = times[0].time; fbEnd = times[1].time;
               }
             }
-            if (times.length === 1 && /itibaren/.test(norm(line))) {
+            if (times.length >= 1 && /gorev basi/.test(norm(line))) {
+              /* "saat 06.30'da görev başı yapacak": satırdaki
+                 ilk saat görev başlangıcıdır */
+              fbStart = times[0].time;
+            } else if (times.length === 1 && /hazir/.test(norm(line))) {
+              /* Personelin hazır olma saati görev başlangıcıdır;
+                 olayın başlangıç saatini ezer */
+              fbStart = times[0].time;
+            } else if (times.length === 1 && /itibaren/.test(norm(line))) {
               fbStart = times[0].time;
             } else if (!fbStart && times.length === 1 &&
                 /\b(gorev|tedbir|nobet|saat)\b/.test(norm(line))) {
@@ -14161,6 +14433,9 @@
             }
             if (!fbStart && !times.length) {
               var hr = /(\d{1,2})\s*[-–—]\s*(\d{1,2})/.exec(line);
+              /* Tarih aralığı ("19 - 20 Aralık") saat aralığı
+                 değildir */
+              if (hr && /^\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b/.test(norm(line.slice(hr.index + hr[0].length)))) hr = null;
               if (hr && +hr[1] <= 23 && +hr[2] <= 23 &&
                   /(saat|gorev|tedbir|nobet)/.test(norm(line))) {
                 fbStart = ocrTimeNorm(hr[1], 0);
@@ -14179,7 +14454,8 @@
                 !/^\d+\s*[.)]/.test(line)) {
               fbTitle = cleanTitle(line);
             }
-            if (/^\d+\s*[.)]/.test(line) ||
+            if ((/^\d+\s*[.)]/.test(line) && line.length <= 70 &&
+                 ocrPersonnelName(line)) ||
                 /\b(PM|PÇ|İM|M\/Mv)\b/i.test(line)) fbPersonnel.push(line);
             else if (fbPersonnel.length &&
                 /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
@@ -14196,9 +14472,21 @@
           if (fbStart && !fbEnd && fbTitle) {
             var nt = norm(fbTitle);
             var durMin = 0;
-            if (nt.indexOf("liman") !== -1) durMin = fbStart === "08:00" ? 480 : 420;
-            else if (nt.indexOf("maras") !== -1) durMin = 540;
-            else if (nt.indexOf("pile") !== -1) durMin = nt.indexOf("gece") !== -1 ? 870 : 540;
+            var fbRec = null;
+            (state.duties || []).forEach(function (d) {
+              if (norm(d.title || "") === nt && d.start && d.end) {
+                if (!fbRec || String(d.date || "") > String(fbRec.date || "")) fbRec = d;
+              }
+            });
+            if (fbRec) {
+              var sm0 = timeToMinutes(fbRec.start), em0 = timeToMinutes(fbRec.end);
+              if (sm0 !== null && em0 !== null) {
+                durMin = em0 - sm0; if (durMin <= 0) durMin += 1440;
+              }
+            }
+            if (!durMin && nt.indexOf("liman") !== -1) durMin = fbStart === "08:00" ? 480 : 420;
+            else if (!durMin && nt.indexOf("maras") !== -1) durMin = 540;
+            else if (!durMin && nt.indexOf("pile") !== -1) durMin = nt.indexOf("gece") !== -1 ? 870 : 540;
             if (durMin) {
               var sm = timeToMinutes(fbStart);
               if (sm !== null) {
@@ -14228,6 +14516,8 @@
             while ((hm = hre.exec(joined)) !== null) {
               var before = joined.slice(Math.max(0, hm.index - 4), hm.index);
               if (/\d\s$/.test(before) || /\d$/.test(before)) continue;
+              /* Tarih aralığı ("19 - 20 Aralık") saat değildir */
+              if (/^\s*(ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik)\b/.test(norm(joined.slice(hm.index + hm[0].length)))) continue;
               if (+hm[1] <= 23 && +hm[2] <= 24 &&
                   (norm(joined).indexOf("saat") !== -1 || +hm[2] > +hm[1])) {
                 sec.start = ocrTimeNorm(hm[1], 0);
@@ -14304,6 +14594,22 @@
         if (Math.abs(a.length - b.length) > 2) return false;
         var d = ocrLev(a, b);
         return d <= 1 || (Math.max(a.length, b.length) >= 7 && d <= 2);
+      }
+      /* Personel satırından isim çıkarımı: baştaki numara,
+         rütbe ve birim kelimeleri atılır; en az iki isim
+         kelimesi kalırsa satır personel satırıdır */
+      function ocrPersonnelName(line) {
+        var t = String(line || "").replace(/^\s*\d+\s*[.)-]?\s*/, "")
+          .replace(/\b(PM|PÇ|İM|M\/Mv|Müf\.|B\/Müf\.)\b/gi, " ")
+          .replace(/\s+/g, " ").trim();
+        if (!t || t.length > 60) return "";
+        var words = t.split(" ").filter(function (w) {
+          return /^[A-Za-zÇĞİÖŞÜçğışöü'.-]+$/.test(w);
+        });
+        if (words.length < 2) return "";
+        var n = norm(t);
+        if (/(tarihinde|saat|gorev|tedbir|yapilacak|olacaktir|edilecektir)/.test(n)) return "";
+        return words.slice(0, 3).join(" ");
       }
       function ocrNameInLine(line, userName, exactOnly) {
         var userToks = norm(userName || "").split(/[^a-z0-9]+/)
@@ -15873,6 +16179,74 @@
           : [];
         ocrFormOpenPick(false);
       }
+      /* Saat tahmini: bitiş yıl içinde değişebilir
+         (Caner, 2026-12-21). Tahmin önce kullanıcının
+         aynı görevdeki en yeni kaydından alınır; kayıt
+         yoksa bilinen saatler kullanılır. Tahmin olduğu
+         işaretlenir, sessizce kesin sayılmaz */
+      function ocrEstimateTimes(sec) {
+        if (!sec || sec.kind === "match" || !sec.title) return;
+        if (sec.start && sec.end) return;
+        var nt = norm(sec.title);
+        var key = nt.indexOf("maras") !== -1 ? "maras"
+          : nt.indexOf("pile") !== -1 ? "pile"
+          : nt.indexOf("liman") !== -1 ? "liman" : "";
+        /* Geçmiş kayıtlardan benzer görev bulunur: birebir
+           ad, yer adı (Maraş/Pile/Liman) ya da ortak anlamlı
+           kelime benzerliği; eşitlikte en yeni kayıt kazanır */
+        var generic = { gorev: 1, gorevi: 1, nobet: 1, nobeti: 1,
+          tedbir: 1, tedbiri: 1, ekibi: 1, ekip: 1 };
+        var ntWords = nt.split(/[^a-z0-9]+/).filter(function (w) {
+          return w.length >= 4 && !generic[w];
+        });
+        var rec = null, recScore = 0;
+        (state.duties || []).forEach(function (d) {
+          if (!d.start || !d.end) return;
+          var dn = norm(d.title || "");
+          var score = 0;
+          if (dn === nt) score = 100;
+          else if (key && dn.indexOf(key) !== -1) score = 80;
+          else {
+            var dw = dn.split(/[^a-z0-9]+/);
+            var shared = ntWords.filter(function (w) {
+              return dw.indexOf(w) !== -1;
+            }).length;
+            if (shared) score = 50 + shared * 10;
+          }
+          if (!score) return;
+          if (sec.start && d.start === sec.start) score += 10;
+          /* Aynı görev ailesinde (örn. Maraş / Kapalı Maraş)
+             en yeni kayıt kazanır: bitiş yıl içinde
+             değişebilir */
+          var bucket = score >= 80 ? 80 : score;
+          var recBucket = recScore >= 80 ? 80 : recScore;
+          if (!rec || bucket > recBucket ||
+              (bucket === recBucket &&
+               String(d.date || "") > String(rec.date || ""))) {
+            rec = d; recScore = score;
+          }
+        });
+        if (rec) {
+          if (!sec.start) { sec.start = rec.start; sec.inferredStart = true; }
+          if (!sec.end) { sec.end = rec.end; sec.inferredEnd = true; }
+          sec.inferredFromRecord = true;
+          return;
+        }
+        if (key === "maras") {
+          if (!sec.start) { sec.start = "08:00"; sec.inferredStart = true; }
+          if (!sec.end) { sec.end = "17:00"; sec.inferredEnd = true; }
+        } else if (key === "pile") {
+          var gece = nt.indexOf("gece") !== -1 ||
+            (sec.start && timeToMinutes(sec.start) >= 12 * 60);
+          if (!sec.start) { sec.start = gece ? "17:00" : "08:00"; sec.inferredStart = true; }
+          if (!sec.end) { sec.end = gece ? "07:30" : "17:00"; sec.inferredEnd = true; }
+        } else if (key === "liman") {
+          var gece2 = nt.indexOf("gece") !== -1 ||
+            (sec.start && timeToMinutes(sec.start) >= 12 * 60);
+          if (!sec.start) { sec.start = gece2 ? "22:00" : "08:00"; sec.inferredStart = true; }
+          if (!sec.end) { sec.end = gece2 ? "05:00" : "16:00"; sec.inferredEnd = true; }
+        }
+      }
       function ocrSectionFields(sec, fallbackDate) {
         var date = sec.date || fallbackDate || "";
         if (!date || !sec.start) return null;
@@ -16203,7 +16577,9 @@
             }
           }
           if (sec.inferredEnd) {
-            out.push("Öneri: Bitiş saati görev süresinden tahmin edildi; gerçek bitiş farklıysa düzelt.");
+            out.push(sec.inferredFromRecord
+              ? "Öneri: Saatler geçmiş kaydındaki benzer görevden tahmin edildi; gerçek saatler farklıysa düzelt."
+              : "Öneri: Bitiş saati görev süresinden tahmin edildi; gerçek bitiş farklıysa düzelt.");
           }
           if (sec.titleGuessed) {
             out.push("Öneri: Görev adını yazıyı tarayarak tahmin ettim; farklıysa düzelt.");
