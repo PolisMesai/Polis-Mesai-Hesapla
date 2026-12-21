@@ -1624,6 +1624,16 @@
 
       /* Doğum günü / hatırlatma penceresi: amblem + yapay zekâ ve
          motive edici doğum günü mesajı, en altta Polis Mesai */
+      .ocr-note-overlay { z-index: 1600; }
+      .ocr-note-panel { text-align: left; }
+      .ocr-note-panel h2 { text-align: center; }
+      .ocr-note-body { display: grid; gap: 10px; margin-top: 10px; }
+      .ocr-note-block {
+        border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--primary-soft); padding: 12px 14px;
+        font-size: .98rem; line-height: 1.55;
+      }
+      .ocr-note-block strong { color: var(--primary-dark); }
       .calinfo-overlay {
         position: fixed; inset: 0; z-index: 990;
         background: rgba(8, 35, 56, .6);
@@ -8079,6 +8089,21 @@
 
     <!-- Doğum günü / hatırlatma penceresi: amblem + yapay zekâ ve
          motive edici doğum günü mesajı, en altta Polis Mesai -->
+    <!-- Belge yorumu penceresi: okuma sonrası yorum ve öneri
+         gerek duyulursa açılır pencerede gösterilir; okuyunca
+         Tamam ile ya da okuma süresi dolunca kendiliğinden kapanır -->
+    <div class="calinfo-overlay ocr-note-overlay app-only" id="ocrNoteOverlay" hidden>
+      <div class="calinfo-panel ocr-note-panel" role="dialog" aria-modal="true" aria-labelledby="ocrNoteTitle">
+        <button class="sheet-close" id="ocrNoteClose" type="button" aria-label="Kapat">×</button>
+        <h2 id="ocrNoteTitle">Belge Yorumu</h2>
+        <div class="ocr-note-body" id="ocrNoteBody"></div>
+        <div class="calinfo-actions">
+          <button class="btn" id="ocrNoteOkBtn" type="button">Tamam</button>
+        </div>
+        <div class="calinfo-sign">Polis Mesai</div>
+      </div>
+    </div>
+
     <div class="calinfo-overlay app-only" id="calInfoOverlay" hidden>
       <div class="calinfo-panel" role="dialog" aria-modal="true" aria-labelledby="calInfoTitle">
         <button class="sheet-close" id="calInfoClose" type="button" aria-label="Kapat">×</button>
@@ -12933,6 +12958,25 @@
           document.head.appendChild(s);
         });
       }
+      ocrLearnLoad();
+      (function wireOcrNote() {
+        var ov = document.getElementById("ocrNoteOverlay");
+        if (!ov) return;
+        var ok = document.getElementById("ocrNoteOkBtn");
+        var x = document.getElementById("ocrNoteClose");
+        if (ok) ok.addEventListener("click", ocrNoteClose);
+        if (x) x.addEventListener("click", ocrNoteClose);
+        ov.addEventListener("click", function (ev) {
+          if (ev.target === ov) ocrNoteClose();
+        });
+        ov.addEventListener("pointerdown", function () {
+          /* Okurken dokunulursa süre bir kez uzar */
+          if (ocrNoteTimer) {
+            window.clearTimeout(ocrNoteTimer);
+            ocrNoteTimer = window.setTimeout(ocrNoteClose, 20000);
+          }
+        });
+      })();
       function ocrGetWorker() {
         if (ocrWorkerPromise) return ocrWorkerPromise;
         ocrPrefetchAssets();
@@ -13096,6 +13140,85 @@
           ocrProgressCb = null;
           throw err;
         });
+      }
+
+      /* ---------- Esnek öğrenme (v83) ----------
+         Caner, 2026-12-21: her belge insan eliyle yapıldığı
+         için birebir aynı olamaz. Uygulama kalıp ezberlemez;
+         başarılı okumalardan ve kullanıcının düzeltmelerinden
+         yalnızca ipucu hatırlar: görülen görev adları ve
+         kelimeleri, saat biçimi ve başlık düzeltmeleri.
+         Belge resmi saklanmaz; ipuçları yalnızca telefonda
+         durur. Yeni belgede önce genel tarama çalışır,
+         ipuçları yalnızca başlık tahminini güçlendirir */
+      var OCR_LEARN_KEY = "polis-mesai-ocr-ogrenme-v1";
+      var ocrLearnState = { titles: {}, words: {}, corrections: {}, formats: {} };
+      function ocrLearnSave() {
+        try { localStorage.setItem(OCR_LEARN_KEY, JSON.stringify(ocrLearnState)); } catch (e) {}
+      }
+      function ocrLearnLoad() {
+        try {
+          var raw = localStorage.getItem(OCR_LEARN_KEY);
+          if (!raw) return;
+          var d = JSON.parse(raw);
+          if (d && typeof d === "object") {
+            ["titles", "words", "corrections", "formats"].forEach(function (k) {
+              if (d[k] && typeof d[k] === "object") ocrLearnState[k] = d[k];
+            });
+          }
+        } catch (e) {}
+      }
+      function ocrLearnRecordTitle(title, hasEnd) {
+        var t = String(title || "").trim();
+        if (!t) return;
+        var key = norm(t);
+        if (!key) return;
+        var rec = ocrLearnState.titles[key] || { title: t, count: 0 };
+        rec.title = t;
+        rec.count = (rec.count || 0) + 1;
+        ocrLearnState.titles[key] = rec;
+        key.split(/[^a-z0-9]+/).forEach(function (w) {
+          if (w.length >= 3) ocrLearnState.words[w] = (ocrLearnState.words[w] || 0) + 1;
+        });
+        var fmt = hasEnd ? "range" : "single";
+        ocrLearnState.formats[fmt] = (ocrLearnState.formats[fmt] || 0) + 1;
+        ocrLearnSave();
+      }
+      function ocrLearnRecordSection(sec) {
+        if (!sec) return;
+        ocrLearnRecordTitle(sec.kind === "match" ? "Maç" : sec.title, !!sec.end);
+      }
+      function ocrLearnCorrection(rawTitle, savedTitle) {
+        var raw = norm(rawTitle || "");
+        var saved = String(savedTitle || "").trim();
+        if (!raw || !saved || raw === norm(saved)) return;
+        ocrLearnState.corrections[raw] = saved;
+        ocrLearnSave();
+      }
+      function ocrLearnApplyTitle(title) {
+        var key = norm(title || "");
+        return (key && ocrLearnState.corrections[key]) || title || "";
+      }
+      /* Satır, öğrenilmiş bir görev adına benziyor mu?
+         Başlık kelimelerinin en az ikisi satırda geçerse
+         öğrenilmiş ad döner */
+      function ocrLearnTitleFromLine(line) {
+        var nl = " " + norm(line) + " ";
+        var best = "", bestScore = 1;
+        Object.keys(ocrLearnState.titles).forEach(function (key) {
+          var words = key.split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3; });
+          if (!words.length) return;
+          var hit = 0;
+          words.forEach(function (w) {
+            if (nl.indexOf(w) !== -1) hit++;
+          });
+          var score = words.length === 1 ? (hit ? 2 : 0) : hit;
+          if (score > bestScore) {
+            bestScore = score;
+            best = ocrLearnState.titles[key].title;
+          }
+        });
+        return best;
       }
 
       /* ---------- Belge bölümleri ----------
@@ -13300,6 +13423,7 @@
              adı ve tarih yine forma yazılır. */
           var fbDate = "", fbTitle = "", fbStart = "", fbEnd = "";
           var fbPersonnel = [];
+          var fbSingleTimes = [];
           var cleanTitle = function (t) {
             return ocrTitleCase(String(t || "")
               .replace(/(\d{1,2})\s+(OCAK|ŞUBAT|MART|NİSAN|MAYIS|HAZİRAN|TEMMUZ|AĞUSTOS|EYLÜL|EKİM|KASIM|ARALIK)\s+(\d{4})/i, " ")
@@ -13336,6 +13460,7 @@
               var nl = norm(line);
               if (!fbStart && /(baslangic|giris|baslama)/.test(nl)) fbStart = times[0].time;
               if (!fbEnd && /(bitis|cikis|bitme)/.test(nl)) fbEnd = times[0].time;
+              if (fbSingleTimes.indexOf(times[0].time) === -1) fbSingleTimes.push(times[0].time);
             }
             if (!fbStart && !times.length) {
               var hr = /(\d{1,2})\s*[-–—]\s*(\d{1,2})/.exec(line);
@@ -13349,6 +13474,10 @@
               var kw = /(liman|maras|pile|eylem|denetleme|huzur|alarm|nobet|tedbir)/.exec(norm(line));
               if (kw && !/^\d+\s*[.)]/.test(line)) fbTitle = cleanTitle(line);
             }
+            if (!fbTitle && !/^\d+\s*[.)]/.test(line)) {
+              var learnedTitle = ocrLearnTitleFromLine(line);
+              if (learnedTitle) fbTitle = learnedTitle;
+            }
             if (!fbTitle && /\b(gorev|tedbir|nobet|ekip|operasyon)\b/.test(norm(line)) &&
                 !/^\d+\s*[.)]/.test(line)) {
               fbTitle = cleanTitle(line);
@@ -13359,6 +13488,13 @@
                 /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
                 !ocrParseDateHeader(line)) fbPersonnel.push(line);
           });
+          if (!fbStart && fbSingleTimes.length >= 2) {
+            fbStart = fbSingleTimes[0];
+            fbEnd = fbSingleTimes[fbSingleTimes.length - 1];
+          } else if (fbStart && !fbEnd && fbSingleTimes.length >= 2) {
+            var others = fbSingleTimes.filter(function (t) { return t !== fbStart; });
+            if (others.length) fbEnd = others[others.length - 1];
+          }
           var fbInferredEnd = false;
           if (fbStart && !fbEnd && fbTitle) {
             var nt = norm(fbTitle);
@@ -14901,7 +15037,7 @@
             takimlar: (sec.teams || "").slice(0, 120)
           };
         }
-        var title = sec.title || "";
+        var title = ocrLearnApplyTitle(sec.title || "");
         if (norm(title).indexOf("liman") !== -1) {
           title = sec.start === "08:00" ? "Liman Sabah"
             : sec.start === "16:00" ? "Liman Gece" : "Liman";
@@ -14927,6 +15063,13 @@
           var sec = ocrFormSections[ocrFormSelected[i]];
           var f = sec ? ocrSectionFields(sec, fallbackDate) : null;
           if (!f) {
+            if (sec && sec.kind !== "match" && sec.start && !sec.end) {
+              ocrFormApplySection(sec);
+              ocrFormStatus("Bitiş belli değil; görev ucu açık. " +
+                "Bitiş tarih ve saatini sonra yazabilirsin. " +
+                ocrInterpretationText(sec), true);
+              return;
+            }
             ocrFormStatus("Belgede tarih yok; önce tarihi seç, " +
               "sonra Seçilenleri Ekle'ye bas.", true);
             wizardGoStep(2);
@@ -14943,6 +15086,7 @@
           addDuty(f.date, f.title, f.hours, f.start, f.end,
             f.endDate, f.period, null, f.saha, f.takimlar);
           addedIds.push(state.duties[state.duties.length - 1].id);
+          ocrLearnRecordTitle(f.title, !!f.end);
         });
         saveState();
         document.getElementById("monthInput").value =
@@ -15052,7 +15196,320 @@
         note.hidden = !show;
         if (show) tx.textContent = formTakimlar;
       }
+      function ocrInterpretationText(sec) {
+        var parts = [];
+        var title = sec.kind === "match" ? "Maç" : (sec.title || "");
+        if (title) parts.push(title);
+        if (sec.date) {
+          var d = parseDateStr(sec.date);
+          if (d) parts.push(d.getDate() + " " +
+            ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+             "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][d.getMonth()] +
+            " " + d.getFullYear());
+        }
+        if (sec.start && sec.end) {
+          var endDateStr = sec.date || "";
+          var overnight = sec.end <= sec.start;
+          if (overnight && endDateStr) endDateStr = addDaysStr(endDateStr, 1);
+          var endPart = sec.start + "-" + sec.end;
+          if (overnight && endDateStr) {
+            var ed = parseDateStr(endDateStr);
+            endPart += ", bitiş " + ed.getDate() + " " +
+              ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz",
+               "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][ed.getMonth()] +
+              " " + ed.getFullYear() + " (ertesi gün)";
+          } else {
+            endPart += " (aynı gün biter)";
+          }
+          parts.push(endPart);
+        } else if (sec.start) {
+          parts.push("başlangıç " + sec.start +
+            ", bitiş belli değil (ucu açık; bitiş tarih ve saati sonra yazılacak)");
+        } else {
+          parts.push("saatler belli değil (sonra yazılacak)");
+        }
+        if (sec.kind === "match" && sec.teams) parts.push(sec.teams);
+        return parts.length ? "Şöyle anladım: " + parts.join(", ") + "." : "";
+      }
+      /* Yorum ve öneri (v86, Caner 2026-12-21): sistem
+         yalnızca doldurmaz; görevin kotaya etkisini
+         yorumlar ve eksik/tahmini yerler için öneri verir */
+      function ocrSuggestionText(sec) {
+        var out = [];
+        try {
+          if (sec.date && sec.start && sec.end) {
+            var d = parseDateStr(sec.date);
+            var ymKey = sec.date.slice(0, 7);
+            var quota = monthMesai(d.getFullYear(), d.getMonth() + 1) * 0.25;
+            var worked = monthWorkedHours(ymKey);
+            var tmp = { date: sec.date,
+              title: sec.kind === "match" ? "Maç" : (sec.title || ""),
+              start: sec.start, end: sec.end,
+              endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
+              selected: true, hours: null, matchPeriod: "" };
+            var add = dutyMonthPortion(tmp, ymKey).computed;
+            var after = worked + add;
+            var monthName = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs",
+              "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
+              "Aralık"][d.getMonth()];
+            if (after >= quota) {
+              out.push("Yorum: Bu görev " + monthName + " kotanı doldurur (" +
+                fmt(quota) + " saat); kotayı aşan kısmı ödenmez.");
+            } else {
+              out.push("Yorum: Bu görev " + monthName + " kotana " + fmt(add) +
+                " saat ekler; kotan " + fmt(quota) + " saat, bu görevle " +
+                fmt(after) + " saat dolar, kalan " + fmt(quota - after) + " saat.");
+            }
+            if (sec.end <= sec.start) {
+              out.push("Ertesi güne sarkan kısım ertesi günün kuralıyla hesaplanır.");
+            }
+          }
+          if (sec.inferredEnd) {
+            out.push("Öneri: Bitiş saati görev süresinden tahmin edildi; gerçek bitiş farklıysa düzelt.");
+          }
+          if (sec.start && !sec.end && sec.kind !== "match") {
+            out.push("Öneri: Bitiş belli olunca yaz; o zamana kadar görev ucu açık kalır ve aylık toplama katılmaz.");
+          }
+          if (!sec.start) {
+            out.push("Öneri: Saatleri yazarsan görev aylık hesabına katılır.");
+          }
+          /* Doğal tavsiyeler (v88, Caner 2026-12-21):
+             yalnızca gerek duyulursa yazılır */
+          var advice = [];
+          if (sec.date && sec.start) {
+            var today = new Date();
+            var todayStr = dateStr(today.getFullYear(), today.getMonth() + 1, today.getDate());
+            var dayDiff = Math.round((parseDateStr(sec.date) - parseDateStr(todayStr)) / 86400000);
+            var startMin = timeToMinutes(sec.start);
+            var endMin = sec.end ? timeToMinutes(sec.end) : null;
+            var durMin = (startMin !== null && endMin !== null)
+              ? (endMin > startMin ? endMin - startMin : endMin - startMin + 1440) : 0;
+            var isNight = startMin !== null &&
+              (startMin >= 22 * 60 || startMin < 5 * 60 ||
+               (sec.end && sec.end <= sec.start));
+            if (dayDiff === 1) {
+              advice.push("Yarın görev var; alarmını kurmayı ve hazırlığını akşamdan yapmayı unutma.");
+            } else if (dayDiff === 0 && startMin !== null &&
+                startMin > today.getHours() * 60 + today.getMinutes()) {
+              advice.push("Görev bugün; alarmını kurmayı unutma.");
+            }
+            if (isNight) {
+              advice.push("Gece görevi görünüyor; görevden önce dinlenmeye çalış, uykusuz kalma, erken yat.");
+            } else if (startMin !== null && startMin < 6 * 60 && dayDiff >= 0) {
+              advice.push("Erken başlangıç; alarmını kur ve bir gece önce erken yat.");
+            }
+            if (durMin >= 12 * 60) {
+              advice.push("Uzun bir görev; suyunu ve yiyeceğini hazırla, molalarını planla.");
+            }
+            if (dayDiff < 0) {
+              advice.push("Geçmiş tarihli bir görev; kaydının doğru olduğundan emin ol.");
+            }
+            /* Dinlenme aralığı ve çakışma: görevler çok
+               yakınsa veya saatler çakışıyorsa uyarılır */
+            try {
+              var startTs = parseDateStr(sec.date).getTime() + startMin * 60000;
+              var endTs = sec.end
+                ? parseDateStr(sec.end <= sec.start ? addDaysStr(sec.date, 1) : sec.date).getTime() +
+                  timeToMinutes(sec.end) * 60000
+                : startTs;
+              var minGap = null, overlap = false;
+              state.duties.forEach(function (x) {
+                if (!x.date || !x.start || !x.end) return;
+                if (x.date === sec.date && x.start === sec.start) return;
+                var xStart = parseDateStr(x.date).getTime() +
+                  timeToMinutes(x.start) * 60000;
+                var xEnd = parseDateStr(x.endDate || x.date).getTime() +
+                  timeToMinutes(x.end) * 60000;
+                if (xStart < endTs && startTs < xEnd) overlap = true;
+                var gap = (startTs - xEnd) / 60000;
+                if (gap >= 0 && (minGap === null || gap < minGap)) minGap = gap;
+                var gapAfter = (xStart - endTs) / 60000;
+                if (gapAfter >= 0 && (minGap === null || gapAfter < minGap)) minGap = gapAfter;
+              });
+              if (overlap) {
+                advice.push("Bu saatlerde başka bir görevin daha var; saatler çakışıyor olabilir, kontrol et.");
+              } else if (minGap !== null && minGap < 4 * 60) {
+                advice.push("Görevler çok yakın arka arkaya; arada dinlenmeye zaman kalmıyor, birini başkasına devretmeyi düşün.");
+              } else if (minGap !== null && minGap < 8 * 60) {
+                advice.push("İki görev arasında az dinlenme var (" + fmt(minGap / 60) + " saat); kendine dikkat et, gerekirse birini devret.");
+              } else if (minGap !== null && minGap < 11 * 60) {
+                advice.push("Önceki görevle arasında az dinlenme var; kendine dikkat et, gerekirse görevi başkasına devretmeyi düşün.");
+              }
+            } catch (e2) {}
+            /* Kota durumu tavsiyesi */
+            try {
+              var d2 = parseDateStr(sec.date);
+              var quota2 = monthMesai(d2.getFullYear(), d2.getMonth() + 1) * 0.25;
+              var worked2 = monthWorkedHours(sec.date.slice(0, 7));
+              if (sec.end) {
+                var tmp2 = { date: sec.date,
+                  title: sec.kind === "match" ? "Maç" : (sec.title || ""),
+                  start: sec.start, end: sec.end,
+                  endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
+                  selected: true, hours: null, matchPeriod: "" };
+                var after2 = worked2 + dutyMonthPortion(tmp2, sec.date.slice(0, 7)).computed;
+                if (after2 >= quota2) {
+                  advice.push("Kotan bu görevle doluyor; istersen bu görevi başkasına devredebilirsin, fazlası ödenmez.");
+                } else if (quota2 - after2 <= 3) {
+                  advice.push("Kotana az kaldı; kalan saatleri küçük bir görevle tamamlayabilirsin.");
+                } else if (d2.getDate() >= 25 && after2 < quota2 * 0.5) {
+                  advice.push("Ay sonu yaklaşıyor ve kotan yarıdan az dolu; kalan saatleri planlamayı düşün.");
+                }
+              }
+            } catch (e3) {}
+          }
+          /* Yorgunluk ve dinlenme takibi (v89, Caner
+             2026-12-21): haftalık saat, üst üste görev
+             günleri, üst üste geceler ve dinlenme günleri
+             yalnızca gerek duyulursa söylenir */
+          try {
+            if (sec.date && sec.start && sec.end) {
+              var rawMin = function (d) {
+                var sm = timeToMinutes(d.start || "");
+                var em = timeToMinutes(d.end || "");
+                if (sm === null || em === null || !d.date) return 0;
+                var days = 0;
+                if (d.endDate && d.endDate > d.date) {
+                  days = Math.round((parseDateStr(d.endDate) - parseDateStr(d.date)) / 86400000);
+                } else if (em <= sm) days = 1;
+                return days * 1440 + em - sm;
+              };
+              var isNightDuty = function (d) {
+                var sm = timeToMinutes(d.start || "");
+                return sm !== null && (sm >= 22 * 60 || sm < 5 * 60 ||
+                  (d.end && d.end <= d.start));
+              };
+              var all = state.duties.filter(function (x) {
+                return x.date && x.start && x.end;
+              }).concat([{ date: sec.date, start: sec.start, end: sec.end,
+                endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
+                title: sec.title || "" }]);
+              var secDate = parseDateStr(sec.date);
+              var dow = (secDate.getDay() + 6) % 7;
+              var weekStart = new Date(secDate.getTime() - dow * 86400000);
+              var weekEnd = new Date(weekStart.getTime() + 6 * 86400000);
+              var weekMin = 0, last7Min = 0;
+              var dutyDays = {}, nightDays = {};
+              all.forEach(function (x) {
+                var xd = parseDateStr(x.date);
+                var mins = rawMin(x);
+                if (xd >= weekStart && xd <= weekEnd) weekMin += mins;
+                var diff = Math.round((secDate - xd) / 86400000);
+                if (diff >= 0 && diff < 7) last7Min += mins;
+                dutyDays[x.date] = true;
+                if (isNightDuty(x)) nightDays[x.date] = true;
+                if (x.endDate && x.endDate > x.date) dutyDays[x.endDate] = true;
+              });
+              var streak = 0, nightStreak = 0;
+              for (var si = 0; si < 30; si++) {
+                var sd = addDaysStr(sec.date, -si);
+                if (dutyDays[sd]) streak++; else break;
+              }
+              for (var ni = 0; ni < 30; ni++) {
+                var nd = addDaysStr(sec.date, -ni);
+                if (nightDays[nd]) nightStreak++; else break;
+              }
+              var rest7 = 0;
+              for (var ri = 0; ri < 7; ri++) {
+                if (!dutyDays[addDaysStr(sec.date, -ri)]) rest7++;
+              }
+              var weekH = weekMin / 60, last7H = last7Min / 60;
+              if (weekH > 60) {
+                advice.push("Bu hafta " + fmt(weekH) + " saate çıkıyorsun; dinlenmeye zaman ayır, gerekirse bir görevi başkasına devret.");
+              } else if (weekH >= 48) {
+                advice.push("Bu hafta yoğun geçiyor (" + fmt(weekH) + " saat); uyku ve dinlenmeyi ihmal etme.");
+              }
+              if (streak >= 6) {
+                advice.push("Üst üste " + streak + " gündür görevdesin; bir dinlenme günü planlamayı düşün.");
+              }
+              if (nightStreak >= 3) {
+                advice.push("Üst üste " + nightStreak + " gece görevi oluyor; gündüz uykusunu koru, gece sonrası dinlenmeden yeni göreve gitme.");
+              }
+              if (rest7 === 0 && streak >= 4) {
+                advice.push("Son 7 günde dinlenme günün yok.");
+              } else if (last7H >= 56 && weekH < 48) {
+                advice.push("Son 7 günde " + fmt(last7H) + " saat çalıştın; tempon yüksek, dinlenmeyi planla.");
+              }
+            }
+          } catch (e4) {}
+          if (advice.length > 3) {
+            /* Mesaj uzamasın: en önemli üç tavsiye kalır */
+            /* Öncelik (Caner, 2026-12-21): önce kota sınırı
+               ve saat durumu (çakışma, yakın görev, gece,
+               erken, yarın), sonra yorgunluk */
+            var prio = function (t) {
+              if (t.indexOf("Kotan bu görevle doluyor") !== -1) return 0;
+              if (t.indexOf("Kotana az kaldı") !== -1) return 0;
+              if (t.indexOf("çakışıyor") !== -1) return 1;
+              if (t.indexOf("çok yakın arka arkaya") !== -1) return 1;
+              if (t.indexOf("az dinlenme var") !== -1) return 2;
+              if (t.indexOf("Gece görevi") !== -1) return 3;
+              if (t.indexOf("Erken başlangıç") !== -1) return 3;
+              if (t.indexOf("alarm") !== -1) return 4;
+              if (t.indexOf("Üst üste") !== -1) return 5;
+              if (t.indexOf("saate çıkıyorsun") !== -1) return 5;
+              if (t.indexOf("yoğun geçiyor") !== -1) return 6;
+              if (t.indexOf("dinlenme günün yok") !== -1) return 6;
+              if (t.indexOf("tempon yüksek") !== -1) return 6;
+              return 7;
+            };
+            advice = advice.slice().sort(function (a, b) {
+              return prio(a) - prio(b);
+            }).slice(0, 3);
+          }
+          if (advice.length) out.push("Tavsiye: " + advice.join(" "));
+          var titleKey = norm(sec.kind === "match" ? "Maç" : (sec.title || ""));
+          if (titleKey && sec.start && sec.end) {
+            var same = state.duties.some(function (x) {
+              return norm(x.title || "") === titleKey &&
+                x.start === sec.start && x.end === sec.end;
+            });
+            if (same) out.push("Daha önce de aynı saatlerde bu görevden var; saatler tanıdık görünüyor.");
+          }
+        } catch (e) {}
+        return out.join(" ");
+      }
+      var ocrNoteTimer = null;
+      function ocrNoteClose() {
+        var ov = document.getElementById("ocrNoteOverlay");
+        if (ov) ov.hidden = true;
+        if (ocrNoteTimer) { window.clearTimeout(ocrNoteTimer); ocrNoteTimer = null; }
+      }
+      /* Yorum ve öneri penceresi (v87, Caner 2026-12-21):
+         gerek duyulursa (öneri, tahmin veya eksik varsa)
+         açılır pencerede gösterilir. Okuyunca Tamam ile
+         kapanır; dokunulmazsa okuma süresi dolunca
+         kendiliğinden kapanır */
+      function showOcrNotePopup(sec, missing) {
+        var suggestion = ocrSuggestionText(sec);
+        var needed = !!suggestion || !!sec.inferredEnd ||
+          (missing && missing.length > 0) ||
+          (sec.start && !sec.end && sec.kind !== "match");
+        if (!needed) return;
+        var ov = document.getElementById("ocrNoteOverlay");
+        var body = document.getElementById("ocrNoteBody");
+        if (!ov || !body) return;
+        var blocks = [];
+        var interp = ocrInterpretationText(sec);
+        if (interp) blocks.push("<div class='ocr-note-block'>" + esc(interp) + "</div>");
+        if (suggestion) blocks.push("<div class='ocr-note-block'>" + esc(suggestion) + "</div>");
+        if (missing && missing.length) {
+          blocks.push("<div class='ocr-note-block'><strong>Eksik:</strong> " +
+            esc(missing.map(function (f) { return f.name; }).join(", ")) +
+            " — tamamlayıp Kaydet'e bas.</div>");
+        }
+        body.innerHTML = blocks.join("");
+        ov.hidden = false;
+        var textLen = body.textContent.length;
+        var readMs = Math.min(30000, Math.max(9000, 6000 + textLen * 45));
+        if (ocrNoteTimer) window.clearTimeout(ocrNoteTimer);
+        ocrNoteTimer = window.setTimeout(ocrNoteClose, readMs);
+        var okBtn = document.getElementById("ocrNoteOkBtn");
+        if (okBtn) okBtn.focus({ preventScroll: true });
+      }
       function ocrFormApplySection(sec) {
+        ocrLearnRecordSection(sec);
+        window.__ocrLastTitle = sec.kind === "match" ? "Maç" : (sec.title || "");
         manualFlowStop();
         ocrFormHideBoxes();
         var titleEl = document.getElementById("dutyTitle");
@@ -15076,7 +15533,7 @@
           ocrApplyFixtureSaha(sec);
           ocrFormApplySaha(sec.saha);
         } else {
-          var title = sec.title || "";
+          var title = ocrLearnApplyTitle(sec.title || "");
           if (norm(title).indexOf("liman") !== -1) {
             title = sec.start === "08:00" ? "Liman Sabah"
               : sec.start === "16:00" ? "Liman Gece" : "Liman";
@@ -15094,7 +15551,9 @@
           setFormSaha("");
         }
         voiceEndExplicit = !!endEl.value;
-        wizardEndLater = false;
+        /* v85: belgede bitiş yoksa görev ucu açıktır;
+           bitiş tarih ve saati sonra yazılır */
+        wizardEndLater = sec.kind !== "match" && !endEl.value;
         formPreservedHours = null;
         refreshHoursField();
         if (sec.kind === "match" && sec.start && !dateEl.value) {
@@ -15108,8 +15567,8 @@
         var msg = document.getElementById("addMsg");
         if (!missing.length) {
           wizardGoStep(3);
-          ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas." +
-            (sec.inferredEnd ? " Bitiş saati görev süresinden tahmin edildi, kontrol et." : "") +
+          ocrFormStatus("Resimden dolduruldu; özeti kontrol edip Kaydet'e bas. " +
+            ocrInterpretationText(sec) + " " + ocrSuggestionText(sec) +
             (sec.sahaNote ? " " + sec.sahaNote : ""));
           if (msg) {
             msg.className = "msg";
@@ -15138,6 +15597,7 @@
              akışın sıradaki adımı olur */
           flowGoFirstMissing(true);
         }
+        showOcrNotePopup(sec, missing);
         noteDutyFormChanged();
       }
       (function wireOcrForm() {
@@ -27407,6 +27867,11 @@
           addDuty(saveDate, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha, saveTakimlar);
           addedIds.push(state.duties[state.duties.length - 1].id);
           dutySaved = true;
+          if (window.__ocrLastTitle) {
+            ocrLearnCorrection(window.__ocrLastTitle, title);
+            window.__ocrLastTitle = "";
+          }
+          ocrLearnRecordTitle(title, !!saveEnd);
           clearDutyForm();
         }
         /* Kaydedilen görevin ayına geç */
