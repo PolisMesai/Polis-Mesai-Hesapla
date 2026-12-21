@@ -14795,7 +14795,12 @@
               ((fixtureTeamMatch(ta, m.ev) && fixtureTeamMatch(tb, m.dep)) ||
                (fixtureTeamMatch(ta, m.dep) && fixtureTeamMatch(tb, m.ev)));
           });
-          if (near.length === 1) cands = near;
+          if (near.length === 1) {
+            cands = near;
+            /* Belgede okunan tarih maç günüyle uyuşmuyorsa
+               fikstür tarihi geçerlidir */
+            cands[0] = Object.assign({}, near[0], { _dateOverride: true });
+          }
         }
         if (!cands.length) return { saha: resolved, note: "" };
         var fx = cands[0];
@@ -14805,11 +14810,13 @@
         }
         var fxSaha = shareTeamResolveSaha(fx.saha) || fx.saha;
         if (resolved && norm(resolved) === norm(fxSaha)) {
-          return { saha: resolved, note: "", date: fx.tarih || "" };
+          return { saha: resolved, note: "", date: fx.tarih || "",
+            dateOverride: !!fx._dateOverride };
         }
         return {
           saha: fxSaha,
           date: fx.tarih || "",
+          dateOverride: !!fx._dateOverride,
           note: "Saha KTFF fikstürüne göre düzeltildi: " + fxSaha
         };
       }
@@ -14844,8 +14851,10 @@
           sec.sahaNote = corr.note;
         }
         /* Tarih belgeden gelmediyse (formdaki tarih
-           kullanılıyorsa) fikstürdeki maç tarihi alınır */
-        if (corr.date && (!sec.date || sec.date === fallbackDate)) {
+           kullanılıyorsa) veya maç günüyle uyuşmuyorsa
+           fikstürdeki maç tarihi alınır */
+        if (corr.date && (!sec.date || sec.date === fallbackDate ||
+            corr.dateOverride)) {
           sec.date = corr.date;
         }
       }
@@ -15788,7 +15797,8 @@
           if (!mw) return null;
           var corrF = fixtureSahaCorrection(date, sec.teams, sec.saha,
             sec.time || sec.start || "");
-          if (!sec.date && corrF.date && corrF.date !== date) {
+          if (corrF.date && corrF.date !== date &&
+              (!sec.date || corrF.dateOverride)) {
             date = corrF.date;
             mw = matchWindow(date, sec.start);
             if (!mw) return null;
@@ -42408,6 +42418,20 @@
           if (corr.note && corr.saha && norm(corr.saha) !== norm(d.saha)) {
             d.saha = corr.saha;
             changed++;
+          }
+          /* Yanlış güne işlenmiş Maç görevi fikstürdeki
+             maç gününe taşınır */
+          if (corr.date && corr.dateOverride && d.date !== corr.date) {
+            var ms = matchStartOf(d);
+            var mw2 = ms ? matchWindow(corr.date, ms.time) : null;
+            if (mw2) {
+              d.date = mw2.date;
+              d.start = mw2.start;
+              d.end = mw2.end;
+              d.endDate = mw2.endDate === mw2.date ? "" : mw2.endDate;
+              d.matchDate = corr.date;
+              changed++;
+            }
           }
         });
         if (changed) {
