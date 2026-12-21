@@ -14097,8 +14097,12 @@
               }
               var ts = ocrFindTimes(lines[li]);
               if (ts.length >= 2) {
+                var btw = lines[li].slice(ts[0].index, ts[1].index + 5);
                 sec.start = ts[0].time;
-                sec.end = ts[1].time;
+                /* Bitiş yalnızca saat aralığı (tire) varsa
+                   yazılır; tören saati gibi tek saatler
+                   bitiş sanılmaz (Caner, 2026-12-21) */
+                if (/[-–—]/.test(btw)) sec.end = ts[1].time;
                 break;
               }
             }
@@ -14143,7 +14147,9 @@
                 fbStart = times[0].time; fbEnd = times[1].time;
               }
             }
-            if (!fbStart && times.length === 1 &&
+            if (times.length === 1 && /itibaren/.test(norm(line))) {
+              fbStart = times[0].time;
+            } else if (!fbStart && times.length === 1 &&
                 /\b(gorev|tedbir|nobet|saat)\b/.test(norm(line))) {
               fbStart = times[0].time;
             }
@@ -14179,12 +14185,12 @@
                 /^[A-Za-zÇĞİÖŞÜçğışöü]+( [A-Za-zÇĞİÖŞÜçğışöü]+){0,2}$/.test(line) &&
                 !ocrParseDateHeader(line)) fbPersonnel.push(line);
           });
-          if (!fbStart && fbSingleTimes.length >= 2) {
+          /* Tek saatler başlangıç-bitiş diye eşleştirilmez:
+             resmî yazıda tören saati (09.55) bitiş sanılıyordu
+             (Caner, 2026-12-21). Bitiş yalnızca aralık ya da
+             açık bitiş sözüyle yazılır; yoksa ucu açık kalır */
+          if (!fbStart && fbSingleTimes.length) {
             fbStart = fbSingleTimes[0];
-            fbEnd = fbSingleTimes[fbSingleTimes.length - 1];
-          } else if (fbStart && !fbEnd && fbSingleTimes.length >= 2) {
-            var others = fbSingleTimes.filter(function (t) { return t !== fbStart; });
-            if (others.length) fbEnd = others[others.length - 1];
           }
           var fbInferredEnd = false;
           if (fbStart && !fbEnd && fbTitle) {
