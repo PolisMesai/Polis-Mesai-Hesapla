@@ -13987,6 +13987,14 @@
             sec.titleGuessed = true;
             return "Seçim";
           }
+          if (nk.indexOf("eylem") !== -1) {
+            sec.titleGuessed = true;
+            return "Eylem";
+          }
+          if (nk.indexOf("cumhuriyet bayrami") !== -1) {
+            sec.titleGuessed = true;
+            return "Cumhuriyet Bayramı Töreni";
+          }
           if (norm(konuTitle) !== norm(sec.title || "")) sec.titleGuessed = true;
           return konuTitle;
         }
@@ -14201,6 +14209,7 @@
               }
               dhShift.date = secDate; dhShift.title = curTitle;
               dhShift.lineIdx = lineIdx;
+              dhShift.fromLetter = line.length > 110;
               sections.push(dhShift); cur = dhShift; lastHeaderLine = "";
               return;
             }
@@ -14229,6 +14238,7 @@
           var sh = ocrParseShiftHeader(line);
           if (sh) {
             sh.date = curDate; sh.title = curTitle; sh.lineIdx = lineIdx;
+            sh.fromLetter = line.length > 110;
             sections.push(sh); cur = sh; lastHeaderLine = ""; return;
           }
           /* Tek saatli ekip başlığı ("MERKEZ KARAKOLUNDA
@@ -14313,19 +14323,33 @@
             sec.title = ocrGuessDutyTitle(sec, lines);
             if (!ocrValidDutyTitle(sec.title)) sec.title = "";
             /* Üst yazıdaki hazır ve bitiş saatleri, saati
-               olmayan gün bölümlerine uygulanır */
-            if (!sec.start || !sec.end) {
-              lines.forEach(function (rawLine2) {
-                var ln = norm(rawLine2);
-                var lt = ocrFindTimes(rawLine2);
-                if (!lt.length) return;
-                if (!sec.start && /hazir/.test(ln)) sec.start = lt[0].time;
-                if (!sec.end && /kadar/.test(ln)) {
-                  var cand = lt[lt.length - 1].time;
-                  if (!sec.start || cand > sec.start) sec.end = cand;
+               olmayan gün bölümlerine uygulanır; hazır saati
+               görev başlangıcından önceyse başlangıç hazır
+               saatidir */
+            lines.forEach(function (rawLine2) {
+              var ln = norm(rawLine2);
+              var lt = ocrFindTimes(rawLine2);
+              if (!lt.length) return;
+              if (/(hazir|itibaren|gorev basi)/.test(ln)) {
+                var cand2 = "";
+                ["gorev basi", "hazir", "itibaren"].forEach(function (kw) {
+                  var pos2 = ln.indexOf(kw);
+                  if (pos2 === -1) return;
+                  lt.forEach(function (tm) {
+                    if (tm.index <= pos2 + 12) cand2 = tm.time;
+                  });
+                });
+                if (cand2 &&
+                    (!sec.start ||
+                     (sec.fromLetter && cand2 < sec.start))) {
+                  sec.start = cand2;
                 }
-              });
-            }
+              }
+              if (!sec.end && /kadar/.test(ln)) {
+                var cand = lt[lt.length - 1].time;
+                if (!sec.start || cand > sec.start) sec.end = cand;
+              }
+            });
             /* Maraş görevi 08.00'de başlar; yazıdaki 07.45
                toplanma saatidir (Caner, 2026-12-21) */
             if (norm(sec.title || "").indexOf("maras") !== -1 &&
@@ -14411,16 +14435,24 @@
                 fbStart = times[0].time; fbEnd = times[1].time;
               }
             }
-            if (times.length >= 1 && /gorev basi/.test(norm(line))) {
-              /* "saat 06.30'da görev başı yapacak": satırdaki
-                 ilk saat görev başlangıcıdır */
-              fbStart = times[0].time;
-            } else if (times.length === 1 && /hazir/.test(norm(line))) {
-              /* Personelin hazır olma saati görev başlangıcıdır;
-                 olayın başlangıç saatini ezer */
-              fbStart = times[0].time;
-            } else if (times.length === 1 && /itibaren/.test(norm(line))) {
-              fbStart = times[0].time;
+            if (times.length >= 1 &&
+                /(gorev basi|hazir|itibaren)/.test(norm(line))) {
+              /* Görev başı / hazır / itibaren saatlerinden
+                 en erkeni görev başlangıcıdır: yazıda birden
+                 çok ekip saati varsa en erken görev alınır.
+                 Aday, anahtar kelimeye en yakın önceki
+                 saattir ("saat 07:00'de yapılacak... saat
+                 06.00'dan itibaren" → 06:00) */
+              var nl2 = norm(line);
+              ["gorev basi", "hazir", "itibaren"].forEach(function (kw) {
+                var pos = nl2.indexOf(kw);
+                if (pos === -1) return;
+                var cand = "";
+                times.forEach(function (tm) {
+                  if (tm.index <= pos + 12) cand = tm.time;
+                });
+                if (cand && (!fbStart || cand < fbStart)) fbStart = cand;
+              });
             } else if (!fbStart && times.length === 1 &&
                 /\b(gorev|tedbir|nobet|saat)\b/.test(norm(line))) {
               fbStart = times[0].time;
