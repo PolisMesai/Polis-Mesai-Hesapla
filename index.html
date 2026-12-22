@@ -40062,9 +40062,11 @@
         if (mpFilter.gun && !list.length) {
           mpAutoMonth = true;
           list = mpFiltered(true);
-          /* Başlıklar kapalı gelir; kullanıcı dokunduğu
-             bölgeyi açar (Caner, 2026-12-21) */
+          mpCloseAllRegions();
+          /* Başlıklar kapalı gelir; rozet o günün maç
+             sayısını gösterir (Caner, 2026-12-22) */
         }
+        if (mpFilter.gun) mpCloseAllRegions();
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
           (mpAutoMonth ? "<p class='mp-count'>Bu gün maç yok; tüm ayın maçları gösteriliyor.</p>" : "") +
@@ -40092,36 +40094,6 @@
         /* KKTC Tüm Lig Fikstürleri: bölgelerin üstünde tek
            başlık; açılınca yalnızca lig sıralamaları görünür
            (Caner, 2026-12-19). */
-        if (mpFilter.gun && !mpAutoMonth) {
-          /* Gün görünümü (v82): seçili günün maçları
-             takvimin altında lig lig, saat sırasıyla
-             doğrudan sıralanır; bölge/gün dokunması
-             gerekmez. */
-          if (!list.length) {
-            html += "<p class='mp-empty'>Bu gün maç yok.</p>";
-          } else {
-            html += mpGroupByLeague(mpSortMatches(list)).map(function (lg) {
-              var haftaText = lg.matches.length ? mpHaftaText(lg.matches[0]) : "";
-              return "<div class='mp-league-group' data-mp-league-group='" + esc(lg.lig) +
-                "' style='--mp-lg:" + mpLeagueColor(lg.lig) + "'>" +
-                "<h4 class='mp-league-title'>" + esc(lg.lig) +
-                (haftaText ? " · " + esc(haftaText) : "") +
-                "<span>" + lg.matches.length + " maç</span></h4>" +
-                mpSortMatches(lg.matches).map(function (m) { return mpMatchCardHtml(m, nowMs); }).join("") +
-                "</div>";
-            }).join("");
-          }
-          html += mpStandingsHtml();
-          wrap.innerHTML = html;
-          if (mpDetailId) {
-            var openDayM = mpFlatten().filter(function (x) { return x.id === mpDetailId; })[0];
-            if (openDayM) mpRenderInlineDetail(openDayM);
-          }
-          if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
-          mpUpdateSelectBar();
-          mpRestoreOrNavScroll(snap);
-          return;
-        }
         html += mpStandingsHtml();
         if (!list.length) {
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
