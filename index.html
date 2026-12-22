@@ -4067,6 +4067,14 @@
       /* Tarih ve saat adimi kaymaz, sabit durur
          (Caner, 2026-12-22) */
       #wizardStep2 { overflow: hidden !important; }
+      #wizardStep2 .end-date-bar .edb-sub { display: none; }
+      #wizardStep2 .end-date-bar { margin-top: 8px; padding: 8px 12px; }
+      /* Sayfa orantili: orta form kaymaz, yazilar binmez */
+      #wizardStep2 .datetime-grid { gap: 8px 12px; }
+      #wizardStep2 .datetime-grid input,
+      #wizardStep2 .datetime-grid button { min-height: 2.9rem; }
+      #wizardStep2 .quick-date-row { margin-top: 6px; }
+      #wizardStep2 .date-info { margin-top: 4px; }
       #dutyFormWrap .wizard-pane > * { flex: 0 0 auto; }
       #dutyFormWrap .new-duty-box { flex: 0 0 auto; }
       /* Tekerlek kalan alana göre kısalır; kendi içinde döner,
