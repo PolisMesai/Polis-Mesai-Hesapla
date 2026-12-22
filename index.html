@@ -3364,7 +3364,7 @@
       /* Eksik/uyarı yazısı alt çubukta tek ve sabit yerdedir:
          boşken de iki satırlık yeri korunur, yazı gelince ya da
          klavye açılıp kapanınca alt düğmeler sıçramaz */
-      .voice-status { margin: 0 2px 8px; min-height: 2.52rem; font-size: .9rem; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
+      .voice-status { margin: 10px 2px 8px; min-height: 1.4rem; height: auto; font-size: .9rem; font-weight: 700; color: var(--ink-soft); line-height: 1.45; background: var(--card); }
       .voice-status:empty { display: block; visibility: hidden; }
       .voice-unsupported {
         margin-top: 10px; padding: 10px 12px; border-radius: 12px;
@@ -4064,6 +4064,9 @@
         padding: 2px 2px 10px;
       }
       #dutyFormWrap .wizard-pane::-webkit-scrollbar { display: none; }
+      /* Tarih ve saat adimi kaymaz, sabit durur
+         (Caner, 2026-12-22) */
+      #wizardStep2 { overflow: hidden !important; }
       #dutyFormWrap .wizard-pane > * { flex: 0 0 auto; }
       #dutyFormWrap .new-duty-box { flex: 0 0 auto; }
       /* Tekerlek kalan alana göre kısalır; kendi içinde döner,
