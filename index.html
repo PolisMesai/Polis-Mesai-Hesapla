@@ -17911,6 +17911,18 @@
         }
         shareTeamInitDialog();
         refreshDutyShareText();
+        try {
+          var savedFmt2 = JSON.parse(localStorage.getItem("polis-mesai-paylasim-duzen-v1") || "null");
+          if (savedFmt2 && savedFmt2.text) {
+            var cur = dutyShareBlockLines(d);
+            var savedLines = String(savedFmt2.text).split("\n");
+            var rest = savedLines.filter(function (ln) {
+              return !/^(Görev|Tarih|Saat|Yer|Takımlar):/.test(ln.trim());
+            });
+            while (rest.length && !rest[0].trim()) rest.shift();
+            text.value = cur.join("\n") + (rest.length ? "\n\n" + rest.join("\n") : "");
+          }
+        } catch (e) {}
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
         overlay.hidden = false;
         /* Pencere görünür olunca kutu yüksekliği mesaja göre
@@ -17970,7 +17982,8 @@
             localStorage.setItem("polis-mesai-paylasim-duzen-v1", JSON.stringify({
               question: dutyShareState.question,
               swaps: dutyShareState.swaps,
-              name: dutyShareState.name
+              name: dutyShareState.name,
+              text: (document.getElementById("dutyShareText") || {}).value || ""
             }));
           } catch (e) {}
           var m = document.getElementById("dutyShareMsg");
