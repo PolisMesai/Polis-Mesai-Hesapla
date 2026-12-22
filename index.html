@@ -13460,6 +13460,11 @@
       }
       function ocrFindTimes(line) {
         var out = [];
+        /* Sayı satırındaki yazı numarası (örn.
+           PGM.2.05-849/04-26) saat değildir (Caner
+           belgesi, 2026-12-22: 02.05-04.26 uyduruldu) */
+        if (/^\s*say[iı]\b/i.test(String(line || "")) ||
+            /\bPGM[.:]/i.test(String(line || ""))) return out;
         line = String(line || "").replace(
           /([0-9oO]{1,2})\s*[.:;]\s*([0-9oO]{2})/g,
           function (m0, h, mi, off, whole) {
@@ -13837,6 +13842,11 @@
         var numRe = /(\d{1,2})[./-](\d{1,2})[./-](\d{4})/;
         for (var i = 0; i < ls.length; i++) {
           var n = norm(ls[i]);
+          /* Belge yayin tarihi gorev tarihi degildir
+             (Caner, 2026-12-22): Sayi satirindaki tarih
+             alinmaz, gorev tarihi Konu/tarihinde
+             cumlesinden alinir */
+          if (/^sayi\b/.test(n)) continue;
           if (n.indexOf("tarihinde") === -1 && !/^konu\s*:/.test(n) &&
               n.indexOf("(") === -1 && n.indexOf("saat") === -1 &&
               n.indexOf("gunu") === -1) continue;
