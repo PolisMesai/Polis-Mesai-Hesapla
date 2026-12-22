@@ -6856,6 +6856,22 @@
          lig sıralamaları (puan tabloları) görünür. Tablo
          altın çerçeveli, satırlar telefona sığar; üst sıra
          ve düşme hattı sade işaretlerle ayrışır. */
+      .mp-bolge-maclari { margin-top: 14px; background: var(--card); border: 2px solid #c9930a;
+        border-radius: 16px; padding: 14px; }
+      .mp-bolge-maclari h3 { margin: 0 0 10px; text-align: center; color: #0a2a5e; }
+      .mp-bm-row { display: flex; gap: 10px; align-items: stretch; }
+      .mp-bm-arrow { flex: 0 0 56px; min-height: 3.2rem; border: 0; border-radius: 14px;
+        background: #0a2a5e; color: #fff; font-size: 1.2rem; cursor: pointer; }
+      .mp-bm-week { flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+        background: #fdf6e0; border: 2px solid #d4af37; border-radius: 14px;
+        font-weight: 900; color: #0a2a5e; font-size: 1.05rem; }
+      .mp-bm-label { display: block; margin-top: 12px; font-weight: 800; color: #0a2a5e; }
+      .mp-bm-select { width: 100%; margin-top: 6px; min-height: 3.2rem; border-radius: 14px;
+        border: 1.5px solid var(--line); font: inherit; font-weight: 800; padding: 0 12px;
+        background: #eaf1fb; color: #0a2a5e; }
+      .mp-bm-download { width: 100%; margin-top: 12px; min-height: 3.4rem; border: 0;
+        border-radius: 14px; background: #2e7d32; color: #fff; font: inherit;
+        font-weight: 900; font-size: 1.05rem; cursor: pointer; }
       .mp-standings {
         margin-top: 10px; background: var(--card);
         border: 2px solid #c9930a; border-radius: 14px; overflow: hidden;
@@ -40040,6 +40056,72 @@
       }
       /* Hafta bilgisi gün görünümünde tekrarlanmaz;
          takvimin üstündeki satırda gösterilir. */
+      var mpBmWeekOffset = 0;
+      var mpBmRegion = "Gazimağusa";
+      function mpBmWeekRange() {
+        var now = new Date();
+        var day = (now.getDay() + 6) % 7;
+        var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - day + mpBmWeekOffset * 7);
+        var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+        function k(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+        var label = mon.getDate() + " - " + sun.getDate() + " " + aylar[sun.getMonth()];
+        return { start: k(mon), end: k(sun), label: label };
+      }
+      function mpBolgeMaclariHtml() {
+        var r = mpBmWeekRange();
+        var opts = MP_REGIONS.map(function (b) {
+          return "<option" + (b === mpBmRegion ? " selected" : "") + ">" + esc(b) + "</option>";
+        }).join("");
+        return "<section class='mp-bolge-maclari'>" +
+          "<h3>Bölge Maçları</h3>" +
+          "<div class='mp-bm-row'>" +
+          "<button type='button' class='mp-bm-arrow' data-mp-bm='prev' aria-label='Önceki hafta'>◀</button>" +
+          "<div class='mp-bm-week'>" + esc(r.label) + "</div>" +
+          "<button type='button' class='mp-bm-arrow' data-mp-bm='next' aria-label='Sonraki hafta'>▶</button></div>" +
+          "<label class='mp-bm-label'>Bölge Maçları" +
+          "<select class='mp-bm-select' data-mp-bm-region>" + opts + "</select></label>" +
+          "<button type='button' class='mp-bm-download' data-mp-bm='download'>Excel İndir</button>" +
+          "</section>";
+      }
+      function mpBmDownload() {
+        var r = mpBmWeekRange();
+        var rows = mpFlatten().filter(function (m) {
+          return m.bolge === mpBmRegion && m.tarih >= r.start && m.tarih <= r.end;
+        }).sort(function (a, b) {
+          return (a.tarih + a.saat).localeCompare(b.tarih + b.saat);
+        });
+        var head = "<tr><th>Bölge</th><th>Lig</th><th>Tarih</th><th>Saat</th><th>Ev Sahibi</th><th>Deplasman</th><th>Saha</th><th>Skor</th></tr>";
+        var body = rows.map(function (m) {
+          var c = mpLeagueColor(m.lig);
+          var skor = (m.skorEv != null && m.skorDep != null) ? m.skorEv + "-" + m.skorDep : "";
+          return "<tr><td>" + esc(m.bolge) + "</td><td style='background:" + c + ";color:#fff;font-weight:bold'>" +
+            esc(m.lig) + "</td><td>" + esc(m.tarih) + "</td><td>" + esc((m.saat || "").replace(":", ".")) +
+            "</td><td>" + esc(m.ev) + "</td><td>" + esc(m.dep) + "</td><td>" + esc(m.saha || "") +
+            "</td><td>" + skor + "</td></tr>";
+        }).join("");
+        var htmlDoc = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>" +
+          "<h2>" + esc(mpBmRegion) + " — " + esc(r.label) + " (" + rows.length + " maç)</h2>" +
+          "<table border='1'>" + head + body + "</table></body></html>";
+        var blob = new Blob(["\ufeff" + htmlDoc], { type: "application/vnd.ms-excel" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "bolge-maclari-" + mpBmRegion + "-" + r.start + ".xls";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-mp-bm]");
+        if (!btn) return;
+        var act = btn.getAttribute("data-mp-bm");
+        if (act === "prev") { mpBmWeekOffset--; mpRenderList(); }
+        else if (act === "next") { mpBmWeekOffset++; mpRenderList(); }
+        else if (act === "download") { mpBmDownload(); }
+      });
+      document.addEventListener("change", function (ev) {
+        var sel = ev.target.closest("[data-mp-bm-region]");
+        if (sel) { mpBmRegion = sel.value; }
+      });
       function mpRenderList() {
         var wrap = document.getElementById("mpList");
         if (!wrap) return;
@@ -40146,6 +40228,7 @@
             "<div class='mp-region-body'>" + bodyHtml +
             "</div></section>";
         });
+        html += mpBolgeMaclariHtml();
         wrap.innerHTML = html;
         if (mpDetailId) {
           var openM = mpFlatten().filter(function (x) { return x.id === mpDetailId; })[0];
