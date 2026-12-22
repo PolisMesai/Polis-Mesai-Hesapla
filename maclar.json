@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T11:05:57+02:00",
+ "guncelleme": "2026-12-22T11:34:24+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3792,32 +3792,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 3.Grup",
    "slug": "u17-bolgesel-lig-3grup",
-   "hafta": 6,
+   "hafta": 7,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Lapta Türk Birliği SK",
-     "dep": "Düzkaya KOSK",
-     "saha": "Lapta Şht. Şevket Kadir Stadı",
-     "skorEv": 3,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "armalar/lapta-turk-birligi-sk.webp",
-     "depLogo": "armalar/duzkaya-kosk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Girne Halk Evi SK",
-     "dep": "Alsancak Yeşilova SK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": 0,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "armalar/girne-halk-evi-sk.webp",
-     "depLogo": "armalar/alsancak-yesilova-sk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
