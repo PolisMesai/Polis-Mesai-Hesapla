@@ -14370,6 +14370,33 @@
             }
           }
         });
+        /* Ayni gorevin gruplari birbirini takip eder
+           (Caner, 2026-12-22): bitisi olmayan bolumun
+           bitisi, ayni gorevin bir sonraki grubunun
+           baslangicidir (07.30 grubu 17.00'de, 17.00
+           grubu ertesi gun 07.30'da biter). Tahmin
+           isaretlenir; gecmis kayit tahmininden once
+           belge ici zincir kullanilir. */
+        var chain = sections.filter(function (sec) {
+          return sec.kind === "shift" && sec.title && sec.date && sec.start;
+        }).slice().sort(function (a, b) {
+          var ka = a.date + " " + a.start, kb = b.date + " " + b.start;
+          return ka < kb ? -1 : ka > kb ? 1 : 0;
+        });
+        chain.forEach(function (sec, idx) {
+          /* Siralama (Caner, 2026-12-22): once adinin
+             gectigi bolum, sonra gecmis benzer gorev,
+             en son takip eden grup */
+          if (sec.end) return;
+          for (var k = idx + 1; k < chain.length; k++) {
+            var nxt = chain[k];
+            if (norm(nxt.title) !== norm(sec.title)) continue;
+            sec.end = nxt.start;
+            sec.inferredEnd = true;
+            if (nxt.date !== sec.date) sec.endDate = nxt.date;
+            break;
+          }
+        });
         if (!sections.length) {
           /* v83 (Caner, 2026-12-21): her belge düzeni
              olabilir. Bölüm bulunamazsa görev başlıktan
@@ -16236,7 +16263,16 @@
         });
         if (rec) {
           if (!sec.start) { sec.start = rec.start; sec.inferredStart = true; }
-          if (!sec.end) { sec.end = rec.end; sec.inferredEnd = true; }
+          if (!sec.end) {
+            /* Gece kaydının bitişi gündüz görevine
+               uygulanmaz; bitiş başlangıçla aynı ya da
+               sabah başlangıcından önceyse tahmin
+               yazılmaz, boş kalır (Caner belgesi,
+               2026-12-22: Pile 07.30-07.30) */
+            var badEnd = sec.start && (rec.end === sec.start ||
+              (rec.end <= sec.start && sec.start < "12:00"));
+            if (!badEnd) { sec.end = rec.end; sec.inferredEnd = true; }
+          }
           sec.inferredFromRecord = true;
           return;
         }
