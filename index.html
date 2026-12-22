@@ -14667,9 +14667,13 @@
       function ocrSectionsForName(sections, userName) {
         function pick(exactOnly) {
           return sections.filter(function (s) {
+            /* Yalnizca adinin gectigi bolumun saatleri
+               gosterilir (Caner, 2026-12-22): ad, bolumun
+               personel satirinda olmalidir */
             if (s.personnel.some(function (line) {
               return ocrNameInLine(line, userName, exactOnly);
             })) return true;
+            if (exactOnly) return false;
             /* Ad iki satıra bölünmüşse ardışık satırlar
                birlikte de denenir */
             for (var i = 0; i + 1 < s.personnel.length; i++) {
