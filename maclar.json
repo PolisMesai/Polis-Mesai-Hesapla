@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T14:25:25+02:00",
+ "guncelleme": "2026-12-22T14:35:01+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3309,32 +3309,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup",
    "slug": "u17-bolgesel-lig-1grup",
-   "hafta": 6,
+   "hafta": 7,
    "maclar": [
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Alayköy Gençlik SK",
-     "dep": "M. Hacıali Yılmazköy SK",
-     "saha": "Yılmazköy Mustafa Üçöz Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/alaykoy-genclik-sk.webp",
-     "depLogo": "armalar/m-haciali-yilmazkoy-sk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Yalova SK",
-     "dep": "Lefke TSK",
-     "saha": "Güzelyurt Besim Erdenay Sahası",
-     "skorEv": 4,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/yalova-sk.webp",
-     "depLogo": "armalar/lefke-tsk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -3519,32 +3495,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 2.Grup",
    "slug": "u17-bolgesel-lig-2grup",
-   "hafta": 6,
+   "hafta": 7,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Yenikent Perçinci SK",
-     "dep": "Küçük Kaymaklı TSK",
-     "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": 2,
-     "skorDep": 5,
-     "durum": "oynandi",
-     "evLogo": "armalar/yenikent-percinci-sk.webp",
-     "depLogo": "armalar/kucuk-kaymakli-tsk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Çello Dikmen Gücü SK",
-     "dep": "China Bazaar Gençlik Gücü TSK",
-     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
-     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
@@ -4007,44 +3959,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 4.Grup",
    "slug": "u17-bolgesel-lig-4grup",
-   "hafta": 6,
+   "hafta": 7,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Akdoğan SK",
-     "dep": "Sinde ASK",
-     "saha": "Akdoğan Özgürlük Stadı",
-     "skorEv": 3,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/akdogan-sk.webp",
-     "depLogo": "armalar/sinde-ask.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Yeniboğaziçi DSK",
-     "dep": "Değirmenlik SK",
-     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
-     "skorEv": 2,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "armalar/yenibogazici-dsk.webp",
-     "depLogo": "armalar/degirmenlik-sk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:30",
-     "ev": "Cihangir GSK",
-     "dep": "Vadili TÇBSK",
-     "saha": "Cihangir Antrenman Sahası",
-     "skorEv": 1,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/cihangir-gsk.webp",
-     "depLogo": "armalar/vadili-tcbsk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "09:00",
