@@ -40084,29 +40084,122 @@
           "<button type='button' class='mp-bm-download' data-mp-bm='download'>Excel İndir</button>" +
           "</section>";
       }
+      function mpBmCrc32(bytes) {
+        var table = mpBmCrc32.t;
+        if (!table) {
+          table = mpBmCrc32.t = [];
+          for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            table[n] = c >>> 0;
+          }
+        }
+        var crc = 0xFFFFFFFF;
+        for (var i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      function mpBmZip(files) {
+        var enc = new TextEncoder();
+        var chunks = [], central = [], offset = 0;
+        files.forEach(function (f) {
+          var name = enc.encode(f.name), data = enc.encode(f.data);
+          var crc = mpBmCrc32(data);
+          var head = new DataView(new ArrayBuffer(30));
+          head.setUint32(0, 0x04034b50, true); head.setUint16(4, 20, true);
+          head.setUint16(6, 0x0800, true); head.setUint16(8, 0, true);
+          head.setUint32(14, crc, true); head.setUint32(18, data.length, true);
+          head.setUint32(22, data.length, true); head.setUint16(26, name.length, true);
+          chunks.push(new Uint8Array(head.buffer), name, data);
+          var cen = new DataView(new ArrayBuffer(46));
+          cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
+          cen.setUint16(8, 0x0800, true); cen.setUint32(16, crc, true);
+          cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true);
+          cen.setUint16(28, name.length, true); cen.setUint32(42, offset, true);
+          central.push(new Uint8Array(cen.buffer), name);
+          offset += 30 + name.length + data.length;
+        });
+        var cenSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+        var endRec = new DataView(new ArrayBuffer(22));
+        endRec.setUint32(0, 0x06054b50, true);
+        endRec.setUint16(8, files.length, true); endRec.setUint16(10, files.length, true);
+        endRec.setUint32(12, cenSize, true); endRec.setUint32(16, offset, true);
+        return new Blob(chunks.concat(central, [new Uint8Array(endRec.buffer)]),
+          { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      }
       function mpBmDownload() {
         var r = mpBmWeekRange();
         var rows = mpFlatten().filter(function (m) {
           return m.bolge === mpBmRegion && m.tarih >= r.start && m.tarih <= r.end;
-        }).sort(function (a, b) {
-          return (a.tarih + a.saat).localeCompare(b.tarih + b.saat);
+        }).sort(function (a, b) { return (a.tarih + a.saat).localeCompare(b.tarih + b.saat); });
+        function xe(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+        var fills = ["none", "gray125", "FF0B2A4A", "FFC9930A"];
+        var fonts = ["<font><sz val='11'/><name val='Calibri'/></font>",
+          "<font><b/><sz val='14'/><color rgb='FFFFFFFF'/><name val='Calibri'/></font>",
+          "<font><b/><sz val='11'/><color rgb='FFFFFFFF'/><name val='Calibri'/></font>"];
+        var xfs = ["<xf numFmtId='0' fontId='0' fillId='0' borderId='0'/>",
+          "<xf numFmtId='0' fontId='1' fillId='2' borderId='1' applyFont='1' applyFill='1' applyBorder='1'/>",
+          "<xf numFmtId='0' fontId='2' fillId='3' borderId='1' applyFont='1' applyFill='1' applyBorder='1'/>"];
+        function styleFor(color) {
+          var fill = "FF" + color.replace("#", "").toUpperCase();
+          var fi = fills.indexOf(fill);
+          if (fi < 0) { fills.push(fill); fi = fills.length - 1; }
+          var key = "lig" + fi;
+          if (!styleFor[key]) {
+            xfs.push("<xf numFmtId='0' fontId='2' fillId='" + fi + "' borderId='1' applyFont='1' applyFill='1' applyBorder='1'/>");
+            styleFor[key] = xfs.length - 1;
+          }
+          return styleFor[key];
+        }
+        var cols = ["A", "B", "C", "D", "E"];
+        function cell(ref, val, style) {
+          return "<c r='" + ref + "'" + (style ? " s='" + style + "'" : "") +
+            " t='inlineStr'><is><t>" + xe(val) + "</t></is></c>";
+        }
+        var sheetRows = [];
+        sheetRows.push("<row r='1' ht='26' customHeight='1'>" +
+          cell("A1", mpBmRegion.toUpperCase() + " — " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
+        var heads = ["Tarih", "Saat", "Lig", "Maç", "Saha"];
+        sheetRows.push("<row r='2'>" + heads.map(function (h, i) { return cell(cols[i] + "2", h, 2); }).join("") + "</row>");
+        rows.forEach(function (m, idx) {
+          var rn = idx + 3;
+          var t = m.tarih || "";
+          var tarih = t.length === 10 ? t.slice(8, 10) + "." + t.slice(5, 7) + "." + t.slice(0, 4) : t;
+          var vals = [tarih, (m.saat || "").replace(":", "."), m.lig, m.ev + " - " + m.dep, m.saha || ""];
+          sheetRows.push("<row r='" + rn + "'>" + vals.map(function (v, i) {
+            return cell(cols[i] + rn, v, i === 2 ? styleFor(mpLeagueColor(m.lig)) : 0);
+          }).join("") + "</row>");
         });
-        var head = "<tr><th>Bölge</th><th>Lig</th><th>Tarih</th><th>Saat</th><th>Ev Sahibi</th><th>Deplasman</th><th>Saha</th><th>Skor</th></tr>";
-        var body = rows.map(function (m) {
-          var c = mpLeagueColor(m.lig);
-          var skor = (m.skorEv != null && m.skorDep != null) ? m.skorEv + "-" + m.skorDep : "";
-          return "<tr><td>" + esc(m.bolge) + "</td><td style='background:" + c + ";color:#fff;font-weight:bold'>" +
-            esc(m.lig) + "</td><td>" + esc(m.tarih) + "</td><td>" + esc((m.saat || "").replace(":", ".")) +
-            "</td><td>" + esc(m.ev) + "</td><td>" + esc(m.dep) + "</td><td>" + esc(m.saha || "") +
-            "</td><td>" + skor + "</td></tr>";
-        }).join("");
-        var htmlDoc = "<html xmlns:x='urn:schemas-microsoft-com:office:excel'><head><meta charset='utf-8'></head><body>" +
-          "<h2>" + esc(mpBmRegion) + " — " + esc(r.label) + " (" + rows.length + " maç)</h2>" +
-          "<table border='1'>" + head + body + "</table></body></html>";
-        var blob = new Blob(["\ufeff" + htmlDoc], { type: "application/vnd.ms-excel" });
+        var sheet = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
+          "<worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
+          "<cols><col min='1' max='1' width='12' customWidth='1'/><col min='2' max='2' width='8' customWidth='1'/>" +
+          "<col min='3' max='3' width='30' customWidth='1'/><col min='4' max='4' width='38' customWidth='1'/>" +
+          "<col min='5' max='5' width='30' customWidth='1'/></cols>" +
+          "<sheetData>" + sheetRows.join("") + "</sheetData>" +
+          "<mergeCells count='1'><mergeCell ref='A1:E1'/></mergeCells></worksheet>";
+        var styles = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
+          "<styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
+          "<fonts count='" + fonts.length + "'>" + fonts.join("") + "</fonts>" +
+          "<fills count='" + fills.length + "'>" + fills.map(function (f) {
+            return f === "none" || f === "gray125"
+              ? "<fill><patternFill patternType='" + f + "'/></fill>"
+              : "<fill><patternFill patternType='solid'><fgColor rgb='" + f + "'/></patternFill></fill>";
+          }).join("") + "</fills>" +
+          "<borders count='2'><border/><border>" +
+          "<left style='thin'><color rgb='FFB0BEC5'/></left><right style='thin'><color rgb='FFB0BEC5'/></right>" +
+          "<top style='thin'><color rgb='FFB0BEC5'/></top><bottom style='thin'><color rgb='FFB0BEC5'/></bottom></border></borders>" +
+          "<cellStyleXfs count='1'><xf numFmtId='0' fontId='0' fillId='0' borderId='0'/></cellStyleXfs>" +
+          "<cellXfs count='" + xfs.length + "'>" + xfs.join("") + "</cellXfs></styleSheet>";
+        var blob = mpBmZip([
+          { name: "[Content_Types].xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/xl/workbook.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'/><Override PartName='/xl/worksheets/sheet1.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'/><Override PartName='/xl/styles.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml'/></Types>" },
+          { name: "_rels/.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='xl/workbook.xml'/></Relationships>" },
+          { name: "xl/workbook.xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'><sheets><sheet name='" + xe(mpBmRegion) + "' sheetId='1' r:id='rId1'/></sheets></workbook>" },
+          { name: "xl/_rels/workbook.xml.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet' Target='worksheets/sheet1.xml'/><Relationship Id='rId2' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles' Target='styles.xml'/></Relationships>" },
+          { name: "xl/worksheets/sheet1.xml", data: sheet },
+          { name: "xl/styles.xml", data: styles }
+        ]);
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
-        a.download = "bolge-maclari-" + mpBmRegion + "-" + r.start + ".xls";
+        a.download = "bolge-maclari-" + mpBmRegion + "-" + r.start + ".xlsx";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
       }
