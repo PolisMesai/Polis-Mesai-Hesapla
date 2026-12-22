@@ -1640,10 +1640,12 @@
       /* Gorev secim penceresi logo renklerinde
          (Caner, 2026-12-22): WhatsApp yesili degil,
          lacivert-altin */
-      .ocr-pick-overlay .share-panel { background: #f4f6fb; }
-      .ocr-pick-overlay .sheet-head { background: linear-gradient(135deg, #0b2a4a, #123a63); color: #ffffff; border-bottom: 3px solid #c9a227; }
+      .ocr-pick-overlay .share-panel { background: #f4f6fb !important; }
+      .ocr-pick-overlay .sheet-head { background: linear-gradient(135deg, #0b2a4a, #123a63) !important; color: #ffffff !important; border-bottom: 3px solid #c9a227; }
+      .ocr-pick-overlay .sheet-head h2 { color: #ffffff !important; }
+      .ocr-pick-overlay .hint { color: #0b2a4a !important; }
       .ocr-pick-overlay .hint strong { color: #0b2a4a; }
-      .ocr-pick-overlay .btn { background: #0b2a4a; border-color: #0b2a4a; color: #f3d27a; }
+      .ocr-pick-overlay .btn { background: #0b2a4a !important; border-color: #0b2a4a !important; color: #f3d27a !important; }
       .ocr-pick-overlay .btn:active { background: #123a63; }
       .ocr-pick-overlay .share-team-card.selected { border-color: #c9a227; background: #fdf6e0; box-shadow: 0 0 0 1px #c9a227 inset; }
       .ocr-pick-overlay .share-team-check { background: #0b2a4a; border-color: #c9a227; }
@@ -6856,20 +6858,27 @@
          lig sıralamaları (puan tabloları) görünür. Tablo
          altın çerçeveli, satırlar telefona sığar; üst sıra
          ve düşme hattı sade işaretlerle ayrışır. */
-      .mp-bolge-maclari { margin-top: 14px; background: var(--card); border: 2px solid #c9930a;
-        border-radius: 16px; padding: 14px; }
-      .mp-bolge-maclari h3 { margin: 0 0 10px; text-align: center; color: #0a2a5e; }
+      .mp-bolge-maclari { margin-top: 10px; background: var(--card); border: 1.5px solid #c9930a;
+        border-radius: 12px; padding: 8px 10px; }
+      .mp-bolge-maclari h3 { margin: 0 0 6px; text-align: center; color: #0a2a5e; font-size: .95rem; }
+      .mp-bm-head { width: 100%; display: flex; align-items: center; justify-content: space-between;
+        border: 0; background: none; font: inherit; font-weight: 900; color: #0a2a5e;
+        font-size: .95rem; padding: 2px 0; cursor: pointer; }
+      .mp-bm-chev { display: inline-flex; transition: transform .2s; }
+      .mp-bolge-maclari.closed .mp-bm-chev { transform: rotate(-90deg); }
+      .mp-bolge-maclari.closed .mp-bm-body { display: none; }
+      .mp-bm-body { margin-top: 6px; }
       .mp-bm-row { display: flex; gap: 10px; align-items: stretch; }
-      .mp-bm-arrow { flex: 0 0 56px; min-height: 3.2rem; border: 0; border-radius: 14px;
+      .mp-bm-arrow { flex: 0 0 44px; min-height: 2.4rem; border: 0; border-radius: 14px;
         background: #0a2a5e; color: #fff; font-size: 1.2rem; cursor: pointer; }
       .mp-bm-week { flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
         background: #fdf6e0; border: 2px solid #d4af37; border-radius: 14px;
-        font-weight: 900; color: #0a2a5e; font-size: 1.05rem; }
-      .mp-bm-label { display: block; margin-top: 12px; font-weight: 800; color: #0a2a5e; }
-      .mp-bm-select { width: 100%; margin-top: 6px; min-height: 3.2rem; border-radius: 14px;
+        font-weight: 900; color: #0a2a5e; font-size: .95rem; }
+      .mp-bm-label { display: block; margin-top: 8px; font-weight: 800; color: #0a2a5e; }
+      .mp-bm-select { width: 100%; margin-top: 0; min-height: 2.4rem; border-radius: 14px;
         border: 1.5px solid var(--line); font: inherit; font-weight: 800; padding: 0 12px;
         background: #eaf1fb; color: #0a2a5e; }
-      .mp-bm-download { width: 100%; margin-top: 12px; min-height: 3.4rem; border: 0;
+      .mp-bm-download { width: 100%; margin-top: 8px; min-height: 2.6rem; border: 0;
         border-radius: 14px; background: #2e7d32; color: #fff; font: inherit;
         font-weight: 900; font-size: 1.05rem; cursor: pointer; }
       .mp-standings {
@@ -8457,8 +8466,8 @@
 
 
             <div class="ocr-btn-row">
-              <button class="ocr-camera-btn" id="dutyOcrCameraBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2h3.1l1.7-2.4a1.6 1.6 0 0 1 1.3-.7h4.8a1.6 1.6 0 0 1 1.3.7l1.7 2.4h3.1a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9h-17a1.9 1.9 0 0 1-1.9-1.9v-7.4a1.9 1.9 0 0 1 1.9-1.9Z"/><circle cx="12" cy="13.6" r="3.6"/><circle cx="12" cy="13.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.6" cy="10.6" r="0.95" fill="currentColor" stroke="none"/></svg>Fotoğraf Çek</button>
-              <button class="ocr-read-btn" id="dutyOcrBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor" stroke="none"/><path d="m4.6 17.8 4.6-4.6a1.2 1.2 0 0 1 1.7 0l2.4 2.4 2.2-2.2a1.2 1.2 0 0 1 1.7 0l2.2 2.2"/></svg>Resimden Ekle</button>
+              <button class="ocr-camera-btn" id="dutyOcrCameraBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2h3.1l1.7-2.4a1.6 1.6 0 0 1 1.3-.7h4.8a1.6 1.6 0 0 1 1.3.7l1.7 2.4h3.1a1.9 1.9 0 0 1 1.9 1.9v7.4a1.9 1.9 0 0 1-1.9 1.9h-17a1.9 1.9 0 0 1-1.9-1.9v-7.4a1.9 1.9 0 0 1 1.9-1.9Z"/><circle cx="12" cy="13.6" r="3.6"/><circle cx="12" cy="13.6" r="1.5" fill="currentColor" stroke="none"/><circle cx="18.6" cy="10.6" r="0.95" fill="currentColor" stroke="none"/></svg>Resim Çek/Tara</button>
+              <button class="ocr-read-btn" id="dutyOcrBtn" type="button"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor" stroke="none"/><path d="m4.6 17.8 4.6-4.6a1.2 1.2 0 0 1 1.7 0l2.4 2.4 2.2-2.2a1.2 1.2 0 0 1 1.7 0l2.2 2.2"/></svg>Belge Tara</button>
             </div>
             <input id="dutyOcrCameraInput" type="file" accept="image/*" capture="environment" hidden aria-label="Kamerayla görev belgesi fotoğrafı çek">
             <input id="dutyOcrInput" type="file" accept="image/*" hidden aria-label="Görev belgesi resmi seç">
@@ -17014,7 +17023,7 @@
                çekilen resim de galeriden seçilen gibi okunur
                ve saklanmaz */
             if (!("capture" in camInput) && input) {
-              ocrFormStatus("Kamera açılamadı; Resimden Ekle ile galeriden seçebilirsin.", true);
+              ocrFormStatus("Kamera açılamadı; Belge Tara ile galeriden seçebilirsin.", true);
               input.click();
               return;
             }
@@ -40052,12 +40061,14 @@
           "<span class='mp-standings-title'>KKTC Tüm Lig Fikstürleri</span>" +
           "<span class='mp-standings-count'>" + leagues.length + " lig</span>" +
           "<span class='mp-standings-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+          "<p class='mp-multi-hint'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M8.5 12.5l2.4 2.4L15.6 9.6'/></svg>Birden çok maç seçip tek mesajda gönderebilirsin.</p>" +
           "<div class='mp-standings-body'>" + body + "</div></section>";
       }
       /* Hafta bilgisi gün görünümünde tekrarlanmaz;
          takvimin üstündeki satırda gösterilir. */
       var mpBmWeekOffset = 0;
       var mpBmRegion = "Gazimağusa";
+      var mpBmOpen = false;
       function mpBmWeekRange() {
         var now = new Date();
         var day = (now.getDay() + 6) % 7;
@@ -40066,23 +40077,28 @@
         function k(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
         var aylar = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
         var label = mon.getDate() + " - " + sun.getDate() + " " + aylar[sun.getMonth()];
-        return { start: k(mon), end: k(sun), label: label };
+        var jan1 = new Date(mon.getFullYear(), 0, 1);
+        var haftaNo = Math.ceil(((mon - jan1) / 86400000 + jan1.getDay() + 1) / 7);
+        return { start: k(mon), end: k(sun), label: label, haftaNo: haftaNo };
       }
       function mpBolgeMaclariHtml() {
         var r = mpBmWeekRange();
         var opts = MP_REGIONS.map(function (b) {
           return "<option" + (b === mpBmRegion ? " selected" : "") + ">" + esc(b) + "</option>";
         }).join("");
-        return "<section class='mp-bolge-maclari'>" +
-          "<h3>Bölge Maçları</h3>" +
+        return "<section class='mp-bolge-maclari" + (mpBmOpen ? "" : " closed") + "'>" +
+          "<button type='button' class='mp-bm-head' data-mp-bm='toggle' aria-expanded='" +
+          (mpBmOpen ? "true" : "false") + "'>Excel Maç Listesi" +
+          "<span class='mp-bm-chev'>" + MP_CHEV_SVG + "</span></button>" +
+          "<div class='mp-bm-body'>" +
           "<div class='mp-bm-row'>" +
           "<button type='button' class='mp-bm-arrow' data-mp-bm='prev' aria-label='Önceki hafta'>◀</button>" +
-          "<div class='mp-bm-week'>" + esc(r.label) + "</div>" +
+          "<div class='mp-bm-week'>" + esc(r.haftaNo + ". Hafta · " + r.label) + "</div>" +
           "<button type='button' class='mp-bm-arrow' data-mp-bm='next' aria-label='Sonraki hafta'>▶</button></div>" +
-          "<label class='mp-bm-label'>Bölge Maçları" +
+          "<label class='mp-bm-label' aria-label='Bölge Maçları'>" +
           "<select class='mp-bm-select' data-mp-bm-region>" + opts + "</select></label>" +
           "<button type='button' class='mp-bm-download' data-mp-bm='download'>Excel İndir</button>" +
-          "</section>";
+          "</div></section>";
       }
       function mpBmCrc32(bytes) {
         var table = mpBmCrc32.t;
@@ -40157,7 +40173,7 @@
         }
         var sheetRows = [];
         sheetRows.push("<row r='1' ht='26' customHeight='1'>" +
-          cell("A1", mpBmRegion.toUpperCase() + " — " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
+          cell("A1", mpBmRegion.toUpperCase() + " — " + r.haftaNo + ". Hafta · " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
         var heads = ["Tarih", "Saat", "Lig", "Maç", "Saha", "Skor"];
         sheetRows.push("<row r='2'>" + heads.map(function (h, i) { return cell(cols[i] + "2", h, 2); }).join("") + "</row>");
         rows.forEach(function (m, idx) {
@@ -40208,7 +40224,8 @@
         var btn = ev.target.closest("[data-mp-bm]");
         if (!btn) return;
         var act = btn.getAttribute("data-mp-bm");
-        if (act === "prev") { mpBmWeekOffset--; mpRenderList(); }
+        if (act === "toggle") { mpBmOpen = !mpBmOpen; mpRenderList(); }
+        else if (act === "prev") { mpBmWeekOffset--; mpRenderList(); }
         else if (act === "next") { mpBmWeekOffset++; mpRenderList(); }
         else if (act === "download") { mpBmDownload(); }
       });
@@ -40247,8 +40264,7 @@
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
           (mpAutoMonth ? "<p class='mp-count'>Bu gün maç yok; tüm ayın maçları gösteriliyor.</p>" : "") +
           "<p class='mp-count'>" + list.length + " maç listeleniyor" +
-          (mpFilter.lig ? " · <span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(mpFilter.lig) + "'>" + esc(mpFilter.lig) + "</span>" : "") + "</p>" +
-          "<p class='mp-multi-hint'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect x='4' y='4' width='16' height='16' rx='3'/><path d='M8.5 12.5l2.4 2.4L15.6 9.6'/></svg>Birden çok maç seçip tek mesajda gönderebilirsin.</p>";
+          (mpFilter.lig ? " · <span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(mpFilter.lig) + "'>" + esc(mpFilter.lig) + "</span>" : "") + "</p>";
         /* Canlı Maçlar: bölgelerin üstünde, o an canlı olan
            bütün maçlar skorlarıyla listelenir; canlı maç
            yoksa "Şu an canlı maç yok" yazar. Liste 60
