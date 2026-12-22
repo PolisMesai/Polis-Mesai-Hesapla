@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T16:30:32+02:00",
+ "guncelleme": "2026-12-22T16:35:32+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2398,30 +2398,6 @@
     },
     {
      "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Boğaziçi SK",
-     "dep": "Kaplıca Karadeniz 61 SK",
-     "saha": "Akova Eray Vudalı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "armalar/bogazici-sk.webp",
-     "depLogo": "armalar/kaplica-karadeniz-61-sk.webp"
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "10:45",
-     "ev": "Tuzlaspor",
-     "dep": "Dika SK",
-     "saha": "Tuzla Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "armalar/tuzlaspor.webp",
-     "depLogo": "armalar/dika-sk.webp"
-    },
-    {
-     "tarih": "2026-12-26",
      "saat": "14:00",
      "ev": "Dipkarpaz SK",
      "dep": "Alacan Group Türkmenköy ASK",
@@ -2433,8 +2409,32 @@
      "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
     },
     {
+     "tarih": "2026-12-26",
+     "saat": "14:00",
+     "ev": "Boğaziçi SK",
+     "dep": "Kaplıca Karadeniz 61 SK",
+     "saha": "Akova Eray Vudalı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/bogazici-sk.webp",
+     "depLogo": "armalar/kaplica-karadeniz-61-sk.webp"
+    },
+    {
+     "tarih": "2026-12-26",
+     "saat": "14:00",
+     "ev": "Tuzlaspor",
+     "dep": "Dika SK",
+     "saha": "Tuzla Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/tuzlaspor.webp",
+     "depLogo": "armalar/dika-sk.webp"
+    },
+    {
      "tarih": "2026-12-27",
-     "saat": "10:45",
+     "saat": "14:00",
      "ev": "Vadili TÇBSK",
      "dep": "Hamitköy ŞHSK",
      "saha": "Vadili 14 Ağustos Stadı",
@@ -2446,7 +2446,7 @@
     },
     {
      "tarih": "2026-12-27",
-     "saat": "10:45",
+     "saat": "14:00",
      "ev": "Dörtyol SK",
      "dep": "Evleksiz Uni. Güvercinlik İYSK",
      "saha": "Dörtyol Stadı",
