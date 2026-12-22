@@ -8126,7 +8126,6 @@
         <div class="ocr-note-body" id="ocrNoteBody"></div>
         <!-- Belgede arama iptal (Caner, 2026-12-22):
              arama kutusu, Ara ve ses düğmesi kaldırıldı -->
-        <button class="summary-share-btn" id="ocrNoteShareBtn" type="button"><span class="summary-share-icon" id="ocrNoteShareIcon"></span><span>Yerime birini Bul / Değiştir</span></button>
         <div class="ocr-note-hint">
           <div class="ocr-note-hint-actions">
             <button class="btn ocr-hint-btn" id="ocrRescanBtn" type="button">Tekrar Tara</button>
@@ -8134,18 +8133,6 @@
         </div>
         <div class="calinfo-actions">
           <button class="btn" id="ocrNoteOkBtn" type="button">Tamam</button>
-        </div>
-        <div class="calinfo-sign">Polis Mesai</div>
-      </div>
-    </div>
-
-    <div class="calinfo-overlay app-only" id="endAskOverlay" hidden>
-      <div class="calinfo-panel" role="dialog" aria-modal="true" aria-labelledby="endAskTitle">
-        <h2 id="endAskTitle">Bitiş belli mi?</h2>
-        <p>Bu görevin bitiş tarih ve saati belli mi?</p>
-        <div class="calinfo-actions">
-          <button class="btn" id="endAskKnownBtn" type="button">Belli, yazacağım</button>
-          <button class="btn secondary" id="endAskUnknownBtn" type="button">Belli değil</button>
         </div>
         <div class="calinfo-sign">Polis Mesai</div>
       </div>
@@ -8507,7 +8494,6 @@
               <input type="text" id="dutyHours" readonly autocomplete="off" aria-label="Görevin kaç saat olduğu" hidden />
             </div>
             <button class="summary-edit-btn" id="summaryEditBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>Düzenle — tarih ve saati değiştir</span></button>
-            <button class="summary-share-btn" id="wizardShareBtn" type="button"><span class="summary-share-icon" id="wizardShareIcon"></span><span>Yerime birini Bul / Değiştir</span></button>
             <div class="wizard-warn" id="wizardWarn" role="alert" hidden>
               <span id="wizardWarnText"></span>
               <button class="btn" id="wizardWarnConfirmBtn" type="button">Evet, doğru — Kaydet</button>
@@ -13463,8 +13449,11 @@
         /* Sayı satırındaki yazı numarası (örn.
            PGM.2.05-849/04-26) saat değildir (Caner
            belgesi, 2026-12-22: 02.05-04.26 uyduruldu) */
-        if (/^\s*say[iı]\b/i.test(String(line || "")) ||
-            /\bPGM[.:]/i.test(String(line || ""))) return out;
+        var lineNorm = norm(String(line || ""));
+        if (/^sayi\b/.test(lineNorm) ||
+            lineNorm.indexOf("pgm") !== -1 ||
+            /\b[A-ZÇĞİÖŞÜ]{2,}[.:]\d/.test(String(line || "")) ||
+            /\d[.:]\d{2}\s*[-–—/]\s*\d{2,}/.test(String(line || ""))) return out;
         line = String(line || "").replace(
           /([0-9oO]{1,2})\s*[.:;]\s*([0-9oO]{2})/g,
           function (m0, h, mi, off, whole) {
@@ -17841,67 +17830,6 @@
         fitDutyShareTextHeight();
         shareAttachLoadIntoDialog();
       }
-      /* Ozet adimindan paylasim (Caner, 2026-12-22): dugme
-         once gorevi kaydeder, sonra paylasim penceresini
-         acar. Bitis yoksa kullaniciya sorulur; belli ise
-         yazmasi icin tarih-saat adimina donulur, belli
-         degilse gorev ucu acik kaydedilir ve mesajda
-         "bitis saati belli degil" yazar */
-      function wizardShareSaveAndOpen() {
-        var editId = editingId;
-        var before = {};
-        state.duties.forEach(function (x) { before[x.id] = true; });
-        if (!submitDuty()) return;
-        var duty = null;
-        state.duties.forEach(function (x) {
-          if (editId !== null ? x.id === editId : !before[x.id]) duty = x;
-        });
-        if (duty) openDutyShare(duty);
-      }
-      function wizardShareClick() {
-        var title = document.getElementById("dutyTitle").value.trim();
-        var end = document.getElementById("dutyEnd").value;
-        if (title && !isMatchDuty(title) && dutyKind(title) !== "fixed" &&
-            !end && !wizardEndLater) {
-          var ov = document.getElementById("endAskOverlay");
-          if (ov) { ov.hidden = false; return; }
-        }
-        wizardShareSaveAndOpen();
-      }
-      (function wireWizardShare() {
-        var btn = document.getElementById("wizardShareBtn");
-        var icon = document.getElementById("wizardShareIcon");
-        if (icon && typeof waIconSvg === "function") {
-          icon.innerHTML = waIconSvg(30);
-        }
-        if (btn) btn.addEventListener("click", wizardShareClick);
-        var noteBtn = document.getElementById("ocrNoteShareBtn");
-        var noteIcon = document.getElementById("ocrNoteShareIcon");
-        if (noteIcon && typeof waIconSvg === "function") {
-          noteIcon.innerHTML = waIconSvg(30);
-        }
-        if (noteBtn) noteBtn.addEventListener("click", function () {
-          ocrNoteClose();
-          wizardShareClick();
-        });
-        var ov = document.getElementById("endAskOverlay");
-        var known = document.getElementById("endAskKnownBtn");
-        var unknown = document.getElementById("endAskUnknownBtn");
-        if (known) known.addEventListener("click", function () {
-          if (ov) ov.hidden = true;
-          wizardGoStep(2);
-          var stg = flowStageForField("dutyEnd");
-          if (stg) manualFlowSetStage(stg, { openPicker: true });
-        });
-        if (unknown) unknown.addEventListener("click", function () {
-          if (ov) ov.hidden = true;
-          wizardEndLater = true;
-          wizardShareSaveAndOpen();
-        });
-        if (ov) ov.addEventListener("click", function (ev) {
-          if (ev.target === ov) ov.hidden = true;
-        });
-      })();
       function closeDutyShare() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (overlay) overlay.hidden = true;
