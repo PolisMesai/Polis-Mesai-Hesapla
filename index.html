@@ -1637,6 +1637,17 @@
             .ocr-pick-name-choice { display: flex; gap: 8px; margin: 10px 0 4px; }
       .ocr-pick-name-choice .btn { flex: 1 1 0; min-height: 46px; }
       .ocr-pick-note { margin: 6px 2px 0; font-size: 14px; color: var(--muted, #5b6b66); }
+      /* Gorev secim penceresi logo renklerinde
+         (Caner, 2026-12-22): WhatsApp yesili degil,
+         lacivert-altin */
+      .ocr-pick-overlay .share-panel { background: #f4f6fb; }
+      .ocr-pick-overlay .sheet-head { background: linear-gradient(135deg, #0b2a4a, #123a63); color: #ffffff; border-bottom: 3px solid #c9a227; }
+      .ocr-pick-overlay .hint strong { color: #0b2a4a; }
+      .ocr-pick-overlay .btn { background: #0b2a4a; border-color: #0b2a4a; color: #f3d27a; }
+      .ocr-pick-overlay .btn:active { background: #123a63; }
+      .ocr-pick-overlay .share-team-card.selected { border-color: #c9a227; background: #fdf6e0; box-shadow: 0 0 0 1px #c9a227 inset; }
+      .ocr-pick-overlay .share-team-check { background: #0b2a4a; border-color: #c9a227; }
+
 .ocr-note-hint { margin-top: 10px; text-align: left; }
       .ocr-note-hint label { display: block; font-size: 14px; font-weight: 700; color: #14509e; margin-bottom: 6px; }
       .ocr-note-hint-row { display: flex; gap: 8px; align-items: stretch; }
@@ -3217,7 +3228,7 @@
          tarih ve saat adımına gidilir, saatleri kullanıcı seçer;
          klavye yalnızca "Yeni görev yaz" ile açılır. Panel, klavye
          açılınca visualViewport ile klavyenin üstünde kalır. */
-      .wizard-steps { display: flex; gap: 8px; margin: 14px 0 0; }
+      .wizard-steps { display: flex; gap: 12px; margin: 18px 0 6px; }
       .wizard-step-dot {
         flex: 1 1 0; min-width: 0; font: inherit; cursor: pointer;
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft);
@@ -3576,7 +3587,13 @@
          yüksekliktedir; 2. adımda Geri de aynı sıraya aynı
          boyda katılır. Mikrofon bu sırada değildir, çubuğun
          üstünde ortada durur */
-      .wizard-nav { display: flex; gap: 6px; flex-wrap: nowrap; align-items: stretch; }
+      .wizard-nav { display: flex; gap: 10px; flex-wrap: nowrap; align-items: stretch; margin-top: 12px; }
+      /* Elle yazarken klavye acikken dugmeler sikismasin:
+         araliklar genis (Caner, 2026-12-22) */
+      .wizard-bottom { padding: 10px 4px 6px; }
+      .mic-row { margin: 14px 0 4px; }
+      .voice-status { margin: 8px 0; }
+      .undo-row { margin-top: 10px; }
       .wizard-nav .btn {
         flex: 1 1 0; min-width: 0; height: 4rem; min-height: 4rem;
         font-size: clamp(.8rem, 3.8vw, 1rem); font-weight: 800;
@@ -3854,7 +3871,7 @@
       /* Fotoğraf Çek (turuncu/mercan) ve Resimden Ekle (mavi)
          yan yana, dolu renkli ve modern; dokunma ≥48px */
       #templateSheet .ocr-btn-row {
-        display: flex; gap: 8px; margin-top: 10px;
+        display: flex; gap: 14px; margin-top: 16px;
       }
       #templateSheet .ocr-camera-btn,
       #templateSheet .ocr-read-btn {
@@ -7019,11 +7036,11 @@
           <button class="sheet-close" id="ocrPickClose" type="button" aria-label="Kapat">×</button>
         </div>
         <p class="ocr-pick-status" id="ocrPickStatus" role="status" hidden></p>
-        <div class="ocr-pick-name-choice" id="ocrPickNameChoice" hidden>
+        <div class="ocr-pick-name-choice" id="ocrPickNameChoice" hidden style="display:none">
           <button class="btn secondary" id="ocrPickOtherNameBtn" type="button">Başka isimle tara</button>
         </div>
-        <p class="ocr-pick-note">Kimin yerine göreve gidiyorsan onun adını yaz. Görevini ekle.</p>
-        <button class="ocr-change-name ocr-pick-change-name" id="ocrPickChangeNameBtn" type="button">Adı değiştir</button>
+        <p class="ocr-pick-note" style="display:none">Kimin yerine göreve gidiyorsan onun adını yaz. Görevini ekle.</p>
+        <button class="ocr-change-name ocr-pick-change-name" id="ocrPickChangeNameBtn" type="button" style="display:none">Adı değiştir</button>
         <div class="ocr-pick-name-box" id="ocrPickNameBox" hidden>
           <label for="ocrPickName">Aramak istediğin adı yaz:</label>
           <div class="ocr-name-row">
@@ -14665,8 +14682,25 @@
         return lineToks.some(function (t) { return match(t, first); });
       }
       function ocrSectionsForName(sections, userName) {
+        /* Ayni personel satiri birden cok bolume
+           karismissa yalnizca ilk bolumde sayilir:
+           isim hangi listede ise o listenin saatleri
+           gosterilir (Caner, 2026-12-22) */
+        var seenLines = {};
+        var cleaned = sections.map(function (s) {
+          var personnel = (s.personnel || []).filter(function (line) {
+            var key = norm(line);
+            if (seenLines[key]) return false;
+            seenLines[key] = 1;
+            return true;
+          });
+          var copy = {};
+          Object.keys(s).forEach(function (k) { copy[k] = s[k]; });
+          copy.personnel = personnel;
+          return copy;
+        });
         function pick(exactOnly) {
-          return sections.filter(function (s) {
+          return cleaned.filter(function (s) {
             /* Yalnizca adinin gectigi bolumun saatleri
                gosterilir (Caner, 2026-12-22): ad, bolumun
                personel satirinda olmalidir */
@@ -14723,10 +14757,9 @@
         return secs;
       }
       function shareOcrCandidates(sections, userName) {
-        var found = userName ? ocrSectionsForName(sections, userName) : [];
         return {
-          nameFound: found.length > 0,
-          candidates: found.length ? found : sections
+          nameFound: false,
+          candidates: sections
         };
       }
       function shareOcrSectionKey(sec) {
@@ -16424,39 +16457,20 @@
         closeTemplateSheet();
       }
       function ocrFormSearch(name) {
-        /* Başkasının adıyla arama (Caner, 2026-12-21):
-           kullanıcının adı aramaya dahil edilmez;
-           arama bitince yeniden yalnızca kendi adıyla
-           aranır */
-        var savedName = ocrSavedName();
-        var tempSearch = !!savedName && norm(name || "") !== norm(savedName);
-        window.__ocrTempSearch = tempSearch;
-        var found = ocrSectionsForName(ocrFormSections, name);
-        if (found.length === 1) {
-          ocrFormApplySection(found[0]);
-          return;
-        }
-        if (!found.length && ocrFormSections.length === 1) {
-          /* Ad el yazısıyla yazılmış olabilir; tek bölüm
-             varsa görev yine doldurulur, kontrol istenir */
+        /* Isim arama kaldirildi (Caner, 2026-12-22):
+           belgede isim aranmaz; tum gorevler listelenir,
+           kullanici kendi gorevini secer */
+        window.__ocrTempSearch = false;
+        if (ocrFormSections.length === 1) {
           ocrFormApplySection(ocrFormSections[0]);
-          ocrFormStatus("Adın belgede net okunamadı; tek görev " +
-            "bulunduğu için doldurdum. Kontrol edip Kaydet'e bas.", true);
           return;
         }
-        if (tempSearch && !found.length) {
-          ocrFormPickStatus = name + " belgede bulunamadı.";
-          renderOcrPick([], false);
-          ocrFormStatus(ocrFormPickStatus, true);
-          return;
-        }
-        ocrFormPickStatus = found.length
-          ? (tempSearch
-            ? name + " " + found.length + " görevde geçti."
-            : "Adın " + found.length + " görevde geçti.")
-          : "Adın belgede bulunamadı. Görevini listeden kendin seçebilirsin.";
-        renderOcrPick(found.length ? found : ocrFormSections, found.length > 0);
-        ocrFormStatus(ocrFormPickStatus, !found.length);
+        ocrFormPickStatus = ocrFormSections.length
+          ? "Belgede " + ocrFormSections.length +
+            " görev bulundu. Görevini listeden seç."
+          : "Belgede görev bulunamadı.";
+        renderOcrPick(ocrFormSections, false);
+        ocrFormStatus(ocrFormPickStatus, !ocrFormSections.length);
       }
       function ocrFormReadFile(file) {
         ocrClearSearchState(true);
