@@ -6805,9 +6805,9 @@
       .mp-detail-teams, .mp-teams, .mp-fi-teams, .mp-pop-score {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        align-items: start; column-gap: 8px;
+        align-items: center; column-gap: 8px;
       }
-      .mp-detail-teams { align-items: start; }
+      .mp-detail-teams { align-items: center; }
       .mp-detail-team { min-width: 0; }
       .mp-detail-team .mp-dt-name {
         overflow-wrap: anywhere; word-break: break-word; hyphens: none;
@@ -6817,9 +6817,11 @@
       .mp-team span { min-width: 0; overflow-wrap: anywhere; }
       .mp-fi-teams {
         font-size: clamp(.82rem, 3.6vw, 1rem); line-height: 1.3;
+        align-items: center;
       }
+      .mp-fi-vs, .mp-fi-score { align-self: center; }
       .mp-fi-home, .mp-fi-away, .mp-pop-home, .mp-pop-away {
-        min-width: 0; overflow-wrap: anywhere; word-break: break-word; hyphens: none;
+        min-width: 0; overflow-wrap: normal; word-break: normal; hyphens: none;
       }
       /* v79: takip panelinde arma, uzun takım adında alt
          satıra düşmeden adın yanında üstte durur. */
@@ -6836,7 +6838,7 @@
         justify-self: center; text-align: center; white-space: nowrap;
       }
       .mp-pop-score {
-        font-size: clamp(1rem, 4.6vw, 1.3rem); align-items: start;
+        font-size: clamp(1rem, 4.6vw, 1.3rem); align-items: center;
       }
 
       /* v79: armalar yerel dosyadan gelir; yüklenene kadar
@@ -6914,7 +6916,7 @@
       .mp-st-team-in img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; }
       .mp-st-team-in span {
         font-weight: 700; font-size: clamp(.68rem, 3vw, .8rem); line-height: 1.25;
-        overflow-wrap: anywhere; word-break: break-word; min-width: 0;
+        overflow-wrap: normal; word-break: normal; hyphens: none; min-width: 0;
       }
       .mp-standings-table tbody tr:last-child td { border-bottom: 0; }
       .mp-standings-table tbody tr.mp-st-leader td { background: #fdf0d5; }
@@ -40001,10 +40003,10 @@
           "<span class='mp-st-dot' style='background:#c62828'></span>Düşme hattı</p>" : "";
         return "<div class='mp-standings-table-wrap'><table class='mp-standings-table' aria-label='" +
           esc(lig) + " puan durumu'>" +
-          "<colgroup><col style='width:8%'><col style='width:31%'>" +
+          "<colgroup><col style='width:7%'><col style='width:36%'>" +
           "<col style='width:6.5%'><col style='width:6.5%'><col style='width:6.5%'>" +
           "<col style='width:6.5%'><col style='width:6.5%'><col style='width:6.5%'>" +
-          "<col style='width:9%'><col style='width:13%'></colgroup>" +
+          "<col style='width:8%'><col style='width:11%'></colgroup>" +
           "<thead><tr><th>#</th><th class='mp-st-team-h'>Takım</th>" +
           "<th>O</th><th>G</th><th>B</th><th>M</th><th>A</th><th>Y</th>" +
           "<th>AV</th><th>Puan</th></tr></thead><tbody>" + body +
