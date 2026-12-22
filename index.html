@@ -3660,6 +3660,7 @@
       }
       #templateSheet .sheet-head {
         position: relative; justify-content: center; margin-top: 2px;
+        min-height: 3.2rem;
       }
       #templateSheet .sheet-head h2 { text-align: center; }
       #templateSheet .sheet-head .sheet-close {
@@ -4151,7 +4152,7 @@
       /* Orta yükseklikte logo bir boy küçülür, 2. adım
          başlığı kalkar; alanlar tek ekrana tam sığar */
       @media (max-height: 820px) {
-        #templateSheet .sheet-logo-img { width: 80px; height: 80px; border-radius: 16px; }
+        #templateSheet .sheet-logo-img { width: 96px; height: 96px; border-radius: 18px; }
         #templateSheet .sheet-brand { font-size: .95rem; margin-top: 1px; }
         #templateSheet .sheet-head h2 { font-size: 1.08rem; }
         #dutyFormWrap .wizard-pane h3 { display: none; }
@@ -4172,10 +4173,10 @@
           max-height: calc(var(--vv-height, 100dvh) - 12px);
           padding-top: 5px;
         }
-        #templateSheet .sheet-logo-img { width: 56px; height: 56px; border-radius: 12px; }
+        #templateSheet .sheet-logo-img { width: 76px; height: 76px; border-radius: 14px; }
         #dutyFormWrap .duty-wheel-wrap { --dw-item: 60px; --dw-gap: 5px; }
         #dutyFormWrap .saha-input-wrap input { min-height: 2.75rem; }
-        #dutyFormWrap .ocr-btn-row { margin-top: 4px; }
+        #dutyFormWrap .ocr-btn-row { margin-top: 16px; }
         #dutyFormWrap .date-info { font-size: .78rem; line-height: 1.25; margin-top: 1px; }
         #templateSheet .sheet-head { margin-top: 0; }
         #templateSheet .sheet-logo { margin-top: 0; }
@@ -4192,7 +4193,7 @@
         #dutyFormWrap .new-duty-input { min-height: 3rem; padding: 8px 12px; }
         #dutyFormWrap .duty-wheel-wrap { --dw-item: 64px; --dw-gap: 5px; margin-top: 6px; }
         #dutyFormWrap .wizard-pane { padding-top: 0; padding-bottom: 0; }
-        #dutyFormWrap .ocr-btn-row { margin-top: 6px; }
+        #dutyFormWrap .ocr-btn-row { margin-top: 16px; }
         #templateSheet .ocr-camera-btn,
         #templateSheet .ocr-read-btn { font-size: .94rem; gap: 6px; padding: 6px 8px; }
         #templateSheet .ocr-camera-btn svg,
@@ -4319,7 +4320,7 @@
            kalır; yazı alanı, satırlar ve düğmeler
            çakışmadan tek ekrana sığar */
         #templateSheet .sheet-logo { display: flex; }
-        #templateSheet .sheet-logo-img { width: 44px; height: 44px; border-radius: 10px; }
+        #templateSheet .sheet-logo-img { width: 68px; height: 68px; border-radius: 14px; }
         #templateSheet .sheet-brand { font-size: .8rem; margin-top: 1px; }
         #templateSheet .sheet-brand::after { width: 36px; height: 2px; margin-top: 1px; }
         #templateSheet .sheet-head h2 { font-size: .9rem; }
@@ -4331,7 +4332,7 @@
         }
         #dutyFormWrap .saha-match-list:not([hidden]) { min-height: 0; }
         #dutyFormWrap .match-note { display: none; }
-        #dutyFormWrap .ocr-btn-row { margin-top: 3px; }
+        #dutyFormWrap .ocr-btn-row { margin-top: 16px; }
         #dutyFormWrap .new-duty-box { margin-top: 2px; }
         #dutyFormWrap .wheel-title { margin-top: 2px; font-size: .85rem; }
         #dutyFormWrap .wheel-sound-btn { margin-top: 0; }
