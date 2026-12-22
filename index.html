@@ -3228,7 +3228,7 @@
          tarih ve saat adımına gidilir, saatleri kullanıcı seçer;
          klavye yalnızca "Yeni görev yaz" ile açılır. Panel, klavye
          açılınca visualViewport ile klavyenin üstünde kalır. */
-      .wizard-steps { display: flex; gap: 12px; margin: 18px 0 6px; }
+      .wizard-steps { display: flex; gap: 8px; margin: 14px 0 0; }
       .wizard-step-dot {
         flex: 1 1 0; min-width: 0; font: inherit; cursor: pointer;
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft);
@@ -3587,13 +3587,7 @@
          yüksekliktedir; 2. adımda Geri de aynı sıraya aynı
          boyda katılır. Mikrofon bu sırada değildir, çubuğun
          üstünde ortada durur */
-      .wizard-nav { display: flex; gap: 10px; flex-wrap: nowrap; align-items: stretch; margin-top: 12px; }
-      /* Elle yazarken klavye acikken dugmeler sikismasin:
-         araliklar genis (Caner, 2026-12-22) */
-      .wizard-bottom { padding: 10px 4px 6px; }
-      .mic-row { margin: 14px 0 4px; }
-      .voice-status { margin: 8px 0; }
-      .undo-row { margin-top: 10px; }
+      .wizard-nav { display: flex; gap: 6px; flex-wrap: nowrap; align-items: stretch; }
       .wizard-nav .btn {
         flex: 1 1 0; min-width: 0; height: 4rem; min-height: 4rem;
         font-size: clamp(.8rem, 3.8vw, 1rem); font-weight: 800;
@@ -3650,8 +3644,8 @@
         display: flex; justify-content: center; margin-top: 0;
       }
       #templateSheet .sheet-logo-img {
-        width: 100px; height: 100px; object-fit: contain;
-        border-radius: 20px; display: block;
+        width: 124px; height: 124px; object-fit: contain;
+        border-radius: 24px; display: block;
       }
       /* Logonun altında Polis Mesai yazısı: lacivert belirgin
          yazı, altında altın çizgi; altında Görev Ekle başlığı */
@@ -3669,7 +3663,8 @@
       }
       #templateSheet .sheet-head h2 { text-align: center; }
       #templateSheet .sheet-head .sheet-close {
-        position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+        position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+        width: 2.6rem; height: 2.6rem; min-height: 2.6rem; z-index: 3;
         border-radius: 12px; border: 1px solid var(--line);
         background: var(--card); box-shadow: 0 2px 6px rgba(2, 71, 110, .10);
       }
@@ -3871,7 +3866,7 @@
       /* Fotoğraf Çek (turuncu/mercan) ve Resimden Ekle (mavi)
          yan yana, dolu renkli ve modern; dokunma ≥48px */
       #templateSheet .ocr-btn-row {
-        display: flex; gap: 14px; margin-top: 16px;
+        display: flex; gap: 8px; margin-top: 22px;
       }
       #templateSheet .ocr-camera-btn,
       #templateSheet .ocr-read-btn {
