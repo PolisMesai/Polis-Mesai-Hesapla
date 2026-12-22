@@ -40150,7 +40150,7 @@
           }
           return styleFor[key];
         }
-        var cols = ["A", "B", "C", "D", "E"];
+        var cols = ["A", "B", "C", "D", "E", "F"];
         function cell(ref, val, style) {
           return "<c r='" + ref + "'" + (style ? " s='" + style + "'" : "") +
             " t='inlineStr'><is><t>" + xe(val) + "</t></is></c>";
@@ -40158,13 +40158,14 @@
         var sheetRows = [];
         sheetRows.push("<row r='1' ht='26' customHeight='1'>" +
           cell("A1", mpBmRegion.toUpperCase() + " — " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
-        var heads = ["Tarih", "Saat", "Lig", "Maç", "Saha"];
+        var heads = ["Tarih", "Saat", "Lig", "Maç", "Saha", "Skor"];
         sheetRows.push("<row r='2'>" + heads.map(function (h, i) { return cell(cols[i] + "2", h, 2); }).join("") + "</row>");
         rows.forEach(function (m, idx) {
           var rn = idx + 3;
           var t = m.tarih || "";
           var tarih = t.length === 10 ? t.slice(8, 10) + "." + t.slice(5, 7) + "." + t.slice(0, 4) : t;
-          var vals = [tarih, (m.saat || "").replace(":", "."), m.lig, m.ev + " - " + m.dep, m.saha || ""];
+          var skor = (m.skorEv != null && m.skorDep != null) ? m.skorEv + "-" + m.skorDep : "";
+          var vals = [tarih, (m.saat || "").replace(":", "."), m.lig, m.ev + " - " + m.dep, m.saha || "", skor];
           sheetRows.push("<row r='" + rn + "'>" + vals.map(function (v, i) {
             return cell(cols[i] + rn, v, i === 2 ? styleFor(mpLeagueColor(m.lig)) : 0);
           }).join("") + "</row>");
@@ -40173,9 +40174,9 @@
           "<worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
           "<cols><col min='1' max='1' width='12' customWidth='1'/><col min='2' max='2' width='8' customWidth='1'/>" +
           "<col min='3' max='3' width='30' customWidth='1'/><col min='4' max='4' width='38' customWidth='1'/>" +
-          "<col min='5' max='5' width='30' customWidth='1'/></cols>" +
+          "<col min='5' max='5' width='30' customWidth='1'/><col min='6' max='6' width='8' customWidth='1'/></cols>" +
           "<sheetData>" + sheetRows.join("") + "</sheetData>" +
-          "<mergeCells count='1'><mergeCell ref='A1:E1'/></mergeCells></worksheet>";
+          "<mergeCells count='1'><mergeCell ref='A1:F1'/></mergeCells></worksheet>";
         var styles = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
           "<styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
           "<fonts count='" + fonts.length + "'>" + fonts.join("") + "</fonts>" +
