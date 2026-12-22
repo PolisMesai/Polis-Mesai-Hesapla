@@ -1450,6 +1450,7 @@
       }
       .cal-mark-banner[hidden] { display: none !important; }
       .cal-mark-banner .btn { flex: 0 0 auto; }
+      .cal-day.other-month { opacity: .45; }
       .cal-grid.mark-mode .cal-day:not(.empty) { outline: 1.5px dashed var(--accent); outline-offset: -2px; }
       /* Rakamın yazı tipi, boyutu ve kalınlığı eski hâliyle aynı
          kalır. Çalışılan günde sayı hücrenin üstünde ortada,
@@ -7039,7 +7040,7 @@
       <div class="gate-card">
         <h2 id="gateTitle">Bilgilendirme ve Sorumluluk Reddi</h2>
         <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
-        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
+        <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır.</p>
         <p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
@@ -7977,7 +7978,7 @@
           </section>
           <section class="info-sec">
             <h3>Kişisel Mesai Takip Amaçlıdır</h3>
-            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
+            <p>Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır.</p>
           </section>
           <section class="info-sec">
             <h3>Resmî Geçerlilik</h3>
@@ -8014,7 +8015,7 @@
       </footer>
 
       <p class="disclaimer-small bottom-disclaimer">Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>
-      <p class="disclaimer-small bottom-disclaimer">Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>
+      <p class="disclaimer-small bottom-disclaimer">Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır.</p>
 
     </div>
 
@@ -8131,19 +8132,19 @@
           <div><label for="leaveEnd">Bitiş tarihi</label><input type="date" id="leaveEnd" /></div>
         </div>
         <label for="leaveNote">Açıklama (isteğe bağlı)</label>
-        <input type="text" id="leaveNote" maxlength="120" placeholder="Örn. Yıllık izin" autocomplete="off" />
+        <input type="text" id="leaveNote" maxlength="120" autocomplete="off" />
         <div class="calset-actions"><button class="btn" id="leaveAddBtn" type="button">Yıllık İzin Ekle</button></div>
         <div class="calset-list" id="leaveList"></div>
 
         <h3>Doğum Günleri</h3>
         <label for="bdayName">Kişi adı</label>
-        <input type="text" id="bdayName" maxlength="80" placeholder="Örn. Ayşe Demir" autocomplete="off" />
+        <input type="text" id="bdayName" maxlength="80" autocomplete="off" />
         <div class="calset-grid3">
-          <div><label for="bdayDay">Gün</label><input type="number" id="bdayDay" min="1" max="31" inputmode="numeric" placeholder="17" /></div>
-          <div><label for="bdayMonth">Ay</label><input type="number" id="bdayMonth" min="1" max="12" inputmode="numeric" placeholder="12" /></div>
-          <div><label for="bdayYear">Yıl (isteğe bağlı)</label><input type="number" id="bdayYear" min="1900" max="2100" inputmode="numeric" placeholder="1990" /></div>
+          <div><label for="bdayDay">Gün</label><input type="number" id="bdayDay" min="1" max="31" inputmode="numeric" /></div>
+          <div><label for="bdayMonth">Ay</label><input type="number" id="bdayMonth" min="1" max="12" inputmode="numeric" /></div>
+          <div><label for="bdayYear">Yıl (isteğe bağlı)</label><input type="number" id="bdayYear" min="1900" max="2100" inputmode="numeric" /></div>
         </div>
-        <p class="hint">Yalnızca doğum gününde uygulama açılırsa amblem ve yapay zekâ resmimizle birlikte motive edici bir doğum günü mesajı penceresi çıkar; bir gün önce ve bir gün sonra pencere çıkmaz.</p>
+        
         <div class="calset-actions"><button class="btn" id="bdayAddBtn" type="button">Doğum Günü Ekle</button></div>
         <div class="calset-list" id="bdayList"></div>
 
@@ -8151,7 +8152,7 @@
         <label for="remDate">Tarih</label>
         <input type="date" id="remDate" />
         <label for="remText">Hatırlatma yazısı</label>
-        <input type="text" id="remText" maxlength="200" placeholder="Örn. Evlilik yıl dönümü" autocomplete="off" />
+        <input type="text" id="remText" maxlength="200" autocomplete="off" />
         <label>Renk</label>
         <div class="calset-colors" id="remColors" role="group" aria-label="Hatırlatma rengi">
           <button class="calset-color selected" type="button" data-color="#0277bd" style="background:#0277bd" aria-label="Mavi"></button>
@@ -24573,11 +24574,12 @@
         var days = new Date(ym.y, ym.m, 0).getDate();
         var today = new Date(), todayStr = dateStr(today.getFullYear(), today.getMonth() + 1, today.getDate());
         var i, cell;
-        for (i = 0; i < startBlank; i++) {
-          cell = document.createElement("div"); cell.className = "cal-day empty"; grid.appendChild(cell);
-        }
-        for (var d = 1; d <= days; d++) {
-          var s = dateStr(ym.y, ym.m, d);
+        var trailing = (7 - ((startBlank + days) % 7)) % 7;
+        for (var d = 1 - startBlank; d <= days + trailing; d++) {
+          var cellDate = new Date(ym.y, ym.m - 1, d);
+          var s = dateStr(cellDate.getFullYear(), cellDate.getMonth() + 1, cellDate.getDate());
+          var dnum = cellDate.getDate();
+          var otherMonth = d < 1 || d > days;
           cell = document.createElement("div");
           /* Bilgi işaretleri: çalışılan günde sayı, seçilen
              rengin açık tonundaki küçük dairenin üstünde aynı
@@ -24593,7 +24595,7 @@
           var leave = leaveOnDate(s);
           var bdays = birthdaysOnDate(s);
           var rems = remindersOnDate(s);
-          cell.className = "cal-day" + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "") + (leave ? " leave-day" : "");
+          cell.className = "cal-day" + (otherMonth ? " other-month" : "") + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "") + (leave ? " leave-day" : "");
           cell.setAttribute("data-date", s);
           var ringColor = bdays.length ? "#c2185b" : leave ? "#e65100" :
             rems.length ? rems[0].color : "";
@@ -24603,7 +24605,7 @@
             ? (ringColor ? " style='--worked-ring:" + ringColor + "'" : "")
             : (!bdays.length && !leave && rems.length)
               ? " style='color:" + rems[0].color + "'" : "";
-          var html = "<span class='dnum" + numClass + "'" + numStyle + ">" + d + "</span>";
+          var html = "<span class='dnum" + numClass + "'" + numStyle + ">" + dnum + "</span>";
           if (holidayName(s)) html += "<span class='hol'>" + esc(holidayName(s)) + "</span>";
           if (leave) {
             html += "<span class='tag info-leave' data-info-date='" + s + "' title='" +
@@ -37873,7 +37875,7 @@
         html += "<div class='report-disclaimer'>" +
           "<p class='rd-title'>Bilgilendirme ve Sorumluluk</p>" +
           "<p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>" +
-          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz.</p>" +
+          "<p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır.</p>" +
           "<p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>" +
           "<p>Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır.</p>" +
           "</div>";
@@ -38097,7 +38099,7 @@
 
       var REPORT_DISCLAIMER = [
         ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
-        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Maç skorlarının hızlı gelmesi için, uygulama açıkken anonim bir cihaz kimliği yalnızca aktif telefon sayısını tahmin etmek amacıyla aktarım sunucusuna gönderilir; isim, maaş veya görev bilgisi gönderilmez ve bu kimlik saklanmaz."],
+        ["Kişisel Mesai Takip Amaçlıdır: ", "Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır."],
         ["Resmî Geçerlilik: ", "Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir."],
         ["", "Bu uygulama resmî bir kurum uygulaması değildir. Kişisel Mesai Takip Amaçlıdır; hesaplamalar yalnızca kişisel takip ve bilgilendirme amaçlıdır, resmî çizelgeler esas alınmalıdır."]
       ];
