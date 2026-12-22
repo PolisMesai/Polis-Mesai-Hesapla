@@ -40062,11 +40062,9 @@
         if (mpFilter.gun && !list.length) {
           mpAutoMonth = true;
           list = mpFiltered(true);
-          mpCloseAllRegions();
           /* Başlıklar kapalı gelir; rozet o günün maç
              sayısını gösterir (Caner, 2026-12-22) */
         }
-        if (mpFilter.gun) mpCloseAllRegions();
         var dayTitle = mpFilter.gun ? mpDateText(mpFilter.gun) : "Tüm Maçlar";
         var html = "<h3 class='mp-day-title'>" + esc(dayTitle) + "</h3>" +
           (mpAutoMonth ? "<p class='mp-count'>Bu gün maç yok; tüm ayın maçları gösteriliyor.</p>" : "") +
