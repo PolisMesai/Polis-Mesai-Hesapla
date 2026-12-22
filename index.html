@@ -8298,6 +8298,10 @@
             <textarea id="dutyShareText" rows="1" aria-label="Paylaşılacak mesaj; üzerine dokunup klavyeyle düzenleyebilirsin"></textarea>
           </div>
         </div>
+        <div class="share-actions">
+          <button class="btn secondary" id="dutyShareSaveBtn" type="button">Kaydet</button>
+          <button class="btn secondary" id="dutyShareClearBtn" type="button">Temizle</button>
+        </div>
         <div class="share-team-info" id="dutyShareTeamInfo" hidden></div>
         <div class="share-question-row" role="group" aria-label="Mesajın son sorusu">
           <button class="share-q-btn" id="dutyShareQDegistir" type="button" data-question="Değiştirmek isteyen var mı?" aria-pressed="false">Değiştirmek isteyen var mı?</button>
@@ -17886,6 +17890,14 @@
         dutyShareState.question = null;
         dutyShareState.name = "";
         dutyShareState.swaps = [];
+        try {
+          var savedFmt = JSON.parse(localStorage.getItem("polis-mesai-paylasim-duzen-v1") || "null");
+          if (savedFmt) {
+            dutyShareState.question = savedFmt.question || null;
+            dutyShareState.swaps = Array.isArray(savedFmt.swaps) ? savedFmt.swaps : [];
+            dutyShareState.name = savedFmt.name || "";
+          }
+        } catch (e) {}
         setShareRemindSectionOpen(!!opts.remindOpen, false);
         resetShareRemFormMsg();
         renderShareRemindSection();
@@ -17952,6 +17964,28 @@
         if (!overlay) return;
         /* Mesaj elle düzenlenirken kutu yazıya göre büyüyüp
            küçülür; ekran genişliği değişince de yeniden uysun */
+        var saveFmtBtn = document.getElementById("dutyShareSaveBtn");
+        if (saveFmtBtn) saveFmtBtn.addEventListener("click", function () {
+          try {
+            localStorage.setItem("polis-mesai-paylasim-duzen-v1", JSON.stringify({
+              question: dutyShareState.question,
+              swaps: dutyShareState.swaps,
+              name: dutyShareState.name
+            }));
+          } catch (e) {}
+          var m = document.getElementById("dutyShareMsg");
+          if (m) { m.className = "msg ok"; m.textContent = "Düzen kaydedildi."; }
+        });
+        var clearFmtBtn = document.getElementById("dutyShareClearBtn");
+        if (clearFmtBtn) clearFmtBtn.addEventListener("click", function () {
+          try { localStorage.removeItem("polis-mesai-paylasim-duzen-v1"); } catch (e) {}
+          dutyShareState.question = null;
+          dutyShareState.swaps = [];
+          dutyShareState.name = "";
+          refreshDutyShareText();
+          var m2 = document.getElementById("dutyShareMsg");
+          if (m2) { m2.className = "msg ok"; m2.textContent = "Düzen temizlendi; eski hâline döndü."; }
+        });
         var shareTextEl = document.getElementById("dutyShareText");
         if (shareTextEl) {
           shareTextEl.addEventListener("input", fitDutyShareTextHeight);
