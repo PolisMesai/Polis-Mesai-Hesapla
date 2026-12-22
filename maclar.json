@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-22T13:50:02+02:00",
+ "guncelleme": "2026-12-22T14:05:43+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2071,68 +2071,8 @@
   {
    "ad": "BTM 1.Lig Kırmızı Grup",
    "slug": "digiturk-kibris-btm-1lig-kirmizi-grup",
-   "hafta": 8,
+   "hafta": 9,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "10:45",
-     "ev": "Alacan Group Türkmenköy ASK",
-     "dep": "Kaplıca Karadeniz 61 SK",
-     "saha": "Türkmenköy Suma Zafer Stadı",
-     "skorEv": 3,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/alacan-group-turkmenkoy-ask.webp",
-     "depLogo": "armalar/kaplica-karadeniz-61-sk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Boğaziçi SK",
-     "dep": "Hamitköy ŞHSK",
-     "saha": "Akova Eray Vudalı Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/bogazici-sk.webp",
-     "depLogo": "armalar/hamitkoy-shsk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Tuzlaspor",
-     "dep": "Dörtyol SK",
-     "saha": "Tuzla Stadı",
-     "skorEv": 2,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/tuzlaspor.webp",
-     "depLogo": "armalar/dortyol-sk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "10:45",
-     "ev": "Vadili TÇBSK",
-     "dep": "Evleksiz Uni. Güvercinlik İYSK",
-     "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": 4,
-     "skorDep": 4,
-     "durum": "oynandi",
-     "evLogo": "armalar/vadili-tcbsk.webp",
-     "depLogo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "14:00",
-     "ev": "Dipkarpaz SK",
-     "dep": "Dika SK",
-     "saha": "Dipkarpaz Stadı",
-     "skorEv": 0,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/dipkarpaz-sk.webp",
-     "depLogo": "armalar/dika-sk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "10:45",
