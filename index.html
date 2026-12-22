@@ -1632,6 +1632,7 @@
         border: 1.5px solid var(--line); border-radius: 14px;
         background: var(--primary-soft); padding: 12px 14px;
         font-size: .98rem; line-height: 1.55;
+        white-space: pre-line; text-align: left;
       }
             .ocr-pick-name-choice { display: flex; gap: 8px; margin: 10px 0 4px; }
       .ocr-pick-name-choice .btn { flex: 1 1 0; min-height: 46px; }
@@ -3549,6 +3550,15 @@
         background: var(--primary-soft); color: var(--primary-dark);
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
+      .summary-share-btn {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        width: 100%; margin-top: 10px; min-height: 3.4rem; padding: 12px 10px;
+        font: inherit; font-size: 1.05rem; font-weight: 900; line-height: 1.2;
+        border: 2px solid #1faa55; border-radius: 14px;
+        background: #e7f8ee; color: #0b6e39;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .summary-share-icon { display: inline-flex; color: #12a50f; }
       .summary-edit-btn svg { flex: 0 0 auto; }
       .summary-edit-btn:active { filter: brightness(.94); }
       .summary-edit-btn:focus-visible {
@@ -8111,25 +8121,31 @@
     <div class="calinfo-overlay ocr-note-overlay app-only" id="ocrNoteOverlay" hidden>
       <div class="calinfo-panel ocr-note-panel" role="dialog" aria-modal="true" aria-labelledby="ocrNoteTitle">
         <button class="sheet-close" id="ocrNoteClose" type="button" aria-label="Kapat">×</button>
-        <h2 id="ocrNoteTitle">Belge Yorumu</h2>
+        <img class="calinfo-logo" id="ocrNoteLogo" alt="">
+        <h2 id="ocrNoteTitle">EK MESAİ GÖREVİNİZ</h2>
         <div class="ocr-note-body" id="ocrNoteBody"></div>
+        <!-- Belgede arama iptal (Caner, 2026-12-22):
+             arama kutusu, Ara ve ses düğmesi kaldırıldı -->
+        <button class="summary-share-btn" id="ocrNoteShareBtn" type="button"><span class="summary-share-icon" id="ocrNoteShareIcon"></span><span>Yerime birini Bul / Değiştir</span></button>
         <div class="ocr-note-hint">
-          <label for="ocrHintInput">Belgede ne arayayım? Yaz ya da söyle:</label>
-          <div class="ocr-note-hint-row">
-            <input id="ocrHintInput" type="text" autocomplete="off"
-              placeholder="örn. sol alta bak · 2. paragraf · saat satırı">
-            <button class="ocr-hint-mic" id="ocrHintMic" type="button"
-              aria-label="Sesli söyle">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
-            </button>
-          </div>
           <div class="ocr-note-hint-actions">
-            <button class="btn ocr-hint-btn" id="ocrHintApply" type="button">Ara</button>
             <button class="btn ocr-hint-btn" id="ocrRescanBtn" type="button">Tekrar Tara</button>
           </div>
         </div>
         <div class="calinfo-actions">
           <button class="btn" id="ocrNoteOkBtn" type="button">Tamam</button>
+        </div>
+        <div class="calinfo-sign">Polis Mesai</div>
+      </div>
+    </div>
+
+    <div class="calinfo-overlay app-only" id="endAskOverlay" hidden>
+      <div class="calinfo-panel" role="dialog" aria-modal="true" aria-labelledby="endAskTitle">
+        <h2 id="endAskTitle">Bitiş belli mi?</h2>
+        <p>Bu görevin bitiş tarih ve saati belli mi?</p>
+        <div class="calinfo-actions">
+          <button class="btn" id="endAskKnownBtn" type="button">Belli, yazacağım</button>
+          <button class="btn secondary" id="endAskUnknownBtn" type="button">Belli değil</button>
         </div>
         <div class="calinfo-sign">Polis Mesai</div>
       </div>
@@ -8491,6 +8507,7 @@
               <input type="text" id="dutyHours" readonly autocomplete="off" aria-label="Görevin kaç saat olduğu" hidden />
             </div>
             <button class="summary-edit-btn" id="summaryEditBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg><span>Düzenle — tarih ve saati değiştir</span></button>
+            <button class="summary-share-btn" id="wizardShareBtn" type="button"><span class="summary-share-icon" id="wizardShareIcon"></span><span>Yerime birini Bul / Değiştir</span></button>
             <div class="wizard-warn" id="wizardWarn" role="alert" hidden>
               <span id="wizardWarnText"></span>
               <button class="btn" id="wizardWarnConfirmBtn" type="button">Evet, doğru — Kaydet</button>
@@ -12992,53 +13009,13 @@
       ocrLearnLoad();
       ocrScanDutyNames();
       (function wireOcrHint() {
-        var input = document.getElementById("ocrHintInput");
-        var mic = document.getElementById("ocrHintMic");
-        var applyBtn = document.getElementById("ocrHintApply");
+        /* Belgede arama iptal (Caner, 2026-12-22); yalnızca
+           Tekrar Tara kaldı */
         var rescanBtn = document.getElementById("ocrRescanBtn");
-        if (!input) return;
-        var stopTimer = function () {
-          if (ocrNoteTimer) window.clearTimeout(ocrNoteTimer);
-        };
-        input.addEventListener("focus", stopTimer);
-        input.addEventListener("input", stopTimer);
-        input.addEventListener("keydown", function (e) {
-          if (e.key === "Enter") { e.preventDefault(); ocrApplyHint(input.value); }
-        });
-        if (applyBtn) applyBtn.addEventListener("click", function () {
-          stopTimer();
-          ocrApplyHint(input.value);
-        });
         if (rescanBtn) rescanBtn.addEventListener("click", function () {
-          stopTimer();
+          if (ocrNoteTimer) window.clearTimeout(ocrNoteTimer);
           ocrNoteClose();
           if (window.__ocrLastFile) ocrFormReadFile(window.__ocrLastFile);
-        });
-        if (mic) mic.addEventListener("click", function () {
-          stopTimer();
-          var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) {
-            input.placeholder = "Sesli tarif bu telefonda yok; yazabilirsin.";
-            input.focus();
-            return;
-          }
-          var rec = new SR();
-          rec.lang = "tr-TR";
-          rec.interimResults = true;
-          mic.classList.add("listening");
-          rec.onresult = function (e) {
-            var txt = "";
-            for (var i = 0; i < e.results.length; i++) {
-              txt += e.results[i][0].transcript;
-            }
-            input.value = txt;
-          };
-          rec.onend = function () {
-            mic.classList.remove("listening");
-            if (input.value.trim()) ocrApplyHint(input.value);
-          };
-          rec.onerror = function () { mic.classList.remove("listening"); };
-          try { rec.start(); } catch (e) { mic.classList.remove("listening"); }
         });
       })();
       (function wireOcrNote() {
@@ -16264,20 +16241,10 @@
           sec.inferredFromRecord = true;
           return;
         }
-        if (key === "maras") {
-          if (!sec.start) { sec.start = "08:00"; sec.inferredStart = true; }
-          if (!sec.end) { sec.end = "17:00"; sec.inferredEnd = true; }
-        } else if (key === "pile") {
-          var gece = nt.indexOf("gece") !== -1 ||
-            (sec.start && timeToMinutes(sec.start) >= 12 * 60);
-          if (!sec.start) { sec.start = gece ? "17:00" : "08:00"; sec.inferredStart = true; }
-          if (!sec.end) { sec.end = gece ? "07:30" : "17:00"; sec.inferredEnd = true; }
-        } else if (key === "liman") {
-          var gece2 = nt.indexOf("gece") !== -1 ||
-            (sec.start && timeToMinutes(sec.start) >= 12 * 60);
-          if (!sec.start) { sec.start = gece2 ? "22:00" : "08:00"; sec.inferredStart = true; }
-          if (!sec.end) { sec.end = gece2 ? "05:00" : "16:00"; sec.inferredEnd = true; }
-        }
+        /* Tanımlı saat yok (Caner, 2026-12-22): görev adı
+           ve saati yıllar içinde değişebilir; tahmin
+           yalnızca geçmiş kayıttan gelir, kayıt yoksa
+           saatler boş kalır ve kullanıcı yazar */
       }
       function ocrSectionFields(sec, fallbackDate) {
         var date = sec.date || fallbackDate || "";
@@ -16573,12 +16540,14 @@
         }
         if (sec.kind === "match" && sec.teams) parts.push(sec.teams);
         if (sec.kind === "match" && sec.saha) parts.push(sec.saha);
-        return parts.length ? "Şöyle anladım: " + parts.join(", ") + "." : "";
+        return parts.length ? parts.join(", ") + "." : "";
       }
       /* Yorum ve öneri (v86, Caner 2026-12-21): sistem
          yalnızca doldurmaz; görevin kotaya etkisini
          yorumlar ve eksik/tahmini yerler için öneri verir */
       function ocrSuggestionText(sec) {
+        /* Yalnizca kota ve saat yorumu (Caner, 2026-12-22):
+           oneri ve tavsiyeler iptal, bir daha olmasin */
         var out = [];
         try {
           if (sec.date && sec.start && sec.end) {
@@ -16586,237 +16555,39 @@
             var ymKey = sec.date.slice(0, 7);
             var quota = monthMesai(d.getFullYear(), d.getMonth() + 1) * 0.25;
             var worked = monthWorkedHours(ymKey);
+            var durMin2 = timeToMinutes(sec.end) - timeToMinutes(sec.start);
+            if (durMin2 <= 0) durMin2 += 1440;
             var tmp = { date: sec.date,
               title: sec.kind === "match" ? "Maç" : (sec.title || ""),
               start: sec.start, end: sec.end,
               endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
-              selected: true, hours: null, matchPeriod: "" };
+              selected: true,
+              hours: sec.kind === "match" ? 3 : durMin2 / 60,
+              matchPeriod: "" };
             var add = dutyMonthPortion(tmp, ymKey).computed;
             var after = worked + add;
             var monthName = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs",
               "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım",
               "Aralık"][d.getMonth()];
             if (after >= quota) {
-              out.push("Yorum: Bu görev " + monthName + " kotanı doldurur (" +
-                fmt(quota) + " saat); kotayı aşan kısmı ödenmez.");
+              var overH = after - quota;
+              out.push("Bu görev " + monthName + " saatlerini doldurur (" +
+                fmt(quota) + " saat)" +
+                (overH > 0.005
+                  ? "; aşan " + fmt(overH) + " saat ödenmez."
+                  : "; aşan kısım yok."));
             } else {
-              out.push("Yorum: Bu görev " + monthName + " kotana " + fmt(add) +
-                " saat ekler; kotan " + fmt(quota) + " saat, bu görevle " +
-                fmt(after) + " saat dolar, kalan " + fmt(quota - after) + " saat.");
+              out.push("Bu görev " + monthName + " saatlerine " + fmt(add) +
+                " saat ekler; toplam " + fmt(quota) + " saat, bu görevle " +
+                fmt(after) + " saat dolar, kalan " + fmt(quota - after) +
+                " saat.");
             }
             if (sec.end <= sec.start) {
               out.push("Ertesi güne sarkan kısım ertesi günün kuralıyla hesaplanır.");
             }
           }
-          if (sec.inferredEnd) {
-            out.push(sec.inferredFromRecord
-              ? "Öneri: Saatler geçmiş kaydındaki benzer görevden tahmin edildi; gerçek saatler farklıysa düzelt."
-              : "Öneri: Bitiş saati görev süresinden tahmin edildi; gerçek bitiş farklıysa düzelt.");
-          }
-          if (sec.titleGuessed) {
-            out.push("Öneri: Görev adını yazıyı tarayarak tahmin ettim; farklıysa düzelt.");
-          }
-          if (sec.start && !sec.end && sec.kind !== "match") {
-            out.push("Öneri: Bitiş belli olunca yaz; o zamana kadar görev ucu açık kalır ve aylık toplama katılmaz.");
-          }
-          if (!sec.start) {
-            out.push("Öneri: Saatleri yazarsan görev aylık hesabına katılır.");
-          }
-          /* Doğal tavsiyeler (v88, Caner 2026-12-21):
-             yalnızca gerek duyulursa yazılır */
-          var advice = [];
-          if (sec.date && sec.start) {
-            var today = new Date();
-            var todayStr = dateStr(today.getFullYear(), today.getMonth() + 1, today.getDate());
-            var dayDiff = Math.round((parseDateStr(sec.date) - parseDateStr(todayStr)) / 86400000);
-            var startMin = timeToMinutes(sec.start);
-            var endMin = sec.end ? timeToMinutes(sec.end) : null;
-            var durMin = (startMin !== null && endMin !== null)
-              ? (endMin > startMin ? endMin - startMin : endMin - startMin + 1440) : 0;
-            var isNight = startMin !== null &&
-              (startMin >= 22 * 60 || startMin < 5 * 60 ||
-               (sec.end && sec.end <= sec.start));
-            if (dayDiff === 1) {
-              advice.push("Yarın görev var; alarmını kurmayı ve hazırlığını akşamdan yapmayı unutma.");
-            } else if (dayDiff === 0 && startMin !== null &&
-                startMin > today.getHours() * 60 + today.getMinutes()) {
-              advice.push("Görev bugün; alarmını kurmayı unutma.");
-            }
-            if (isNight) {
-              advice.push("Gece görevi görünüyor; görevden önce dinlenmeye çalış, uykusuz kalma, erken yat.");
-            } else if (startMin !== null && startMin < 6 * 60 && dayDiff >= 0) {
-              advice.push("Erken başlangıç; alarmını kur ve bir gece önce erken yat.");
-            }
-            if (durMin >= 12 * 60) {
-              advice.push("Uzun bir görev; suyunu ve yiyeceğini hazırla, molalarını planla.");
-            }
-            if (dayDiff < 0) {
-              advice.push("Geçmiş tarihli bir görev; kaydının doğru olduğundan emin ol.");
-            }
-            /* Dinlenme aralığı ve çakışma: görevler çok
-               yakınsa veya saatler çakışıyorsa uyarılır */
-            try {
-              var startTs = parseDateStr(sec.date).getTime() + startMin * 60000;
-              var endTs = sec.end
-                ? parseDateStr(sec.end <= sec.start ? addDaysStr(sec.date, 1) : sec.date).getTime() +
-                  timeToMinutes(sec.end) * 60000
-                : startTs;
-              var minGap = null, overlap = false;
-              state.duties.forEach(function (x) {
-                if (!x.date || !x.start || !x.end) return;
-                if (x.date === sec.date && x.start === sec.start) return;
-                var xStart = parseDateStr(x.date).getTime() +
-                  timeToMinutes(x.start) * 60000;
-                var xEnd = parseDateStr(x.endDate || x.date).getTime() +
-                  timeToMinutes(x.end) * 60000;
-                if (xStart < endTs && startTs < xEnd) overlap = true;
-                var gap = (startTs - xEnd) / 60000;
-                if (gap >= 0 && (minGap === null || gap < minGap)) minGap = gap;
-                var gapAfter = (xStart - endTs) / 60000;
-                if (gapAfter >= 0 && (minGap === null || gapAfter < minGap)) minGap = gapAfter;
-              });
-              if (overlap) {
-                advice.push("Bu saatlerde başka bir görevin daha var; saatler çakışıyor olabilir, kontrol et.");
-              } else if (minGap !== null && minGap < 4 * 60) {
-                advice.push("Görevler çok yakın arka arkaya; arada dinlenmeye zaman kalmıyor, birini başkasına devretmeyi düşün.");
-              } else if (minGap !== null && minGap < 8 * 60) {
-                advice.push("İki görev arasında az dinlenme var (" + fmt(minGap / 60) + " saat); kendine dikkat et, gerekirse birini devret.");
-              } else if (minGap !== null && minGap < 11 * 60) {
-                advice.push("Önceki görevle arasında az dinlenme var; kendine dikkat et, gerekirse görevi başkasına devretmeyi düşün.");
-              }
-            } catch (e2) {}
-            /* Kota durumu tavsiyesi */
-            try {
-              var d2 = parseDateStr(sec.date);
-              var quota2 = monthMesai(d2.getFullYear(), d2.getMonth() + 1) * 0.25;
-              var worked2 = monthWorkedHours(sec.date.slice(0, 7));
-              if (sec.end) {
-                var tmp2 = { date: sec.date,
-                  title: sec.kind === "match" ? "Maç" : (sec.title || ""),
-                  start: sec.start, end: sec.end,
-                  endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
-                  selected: true, hours: null, matchPeriod: "" };
-                var after2 = worked2 + dutyMonthPortion(tmp2, sec.date.slice(0, 7)).computed;
-                if (after2 >= quota2) {
-                  advice.push("Kotan bu görevle doluyor; istersen bu görevi başkasına devredebilirsin, fazlası ödenmez.");
-                } else if (quota2 - after2 <= 3) {
-                  advice.push("Kotana az kaldı; kalan saatleri küçük bir görevle tamamlayabilirsin.");
-                } else if (d2.getDate() >= 25 && after2 < quota2 * 0.5) {
-                  advice.push("Ay sonu yaklaşıyor ve kotan yarıdan az dolu; kalan saatleri planlamayı düşün.");
-                }
-              }
-            } catch (e3) {}
-          }
-          /* Yorgunluk ve dinlenme takibi (v89, Caner
-             2026-12-21): haftalık saat, üst üste görev
-             günleri, üst üste geceler ve dinlenme günleri
-             yalnızca gerek duyulursa söylenir */
-          try {
-            if (sec.date && sec.start && sec.end) {
-              var rawMin = function (d) {
-                var sm = timeToMinutes(d.start || "");
-                var em = timeToMinutes(d.end || "");
-                if (sm === null || em === null || !d.date) return 0;
-                var days = 0;
-                if (d.endDate && d.endDate > d.date) {
-                  days = Math.round((parseDateStr(d.endDate) - parseDateStr(d.date)) / 86400000);
-                } else if (em <= sm) days = 1;
-                return days * 1440 + em - sm;
-              };
-              var isNightDuty = function (d) {
-                var sm = timeToMinutes(d.start || "");
-                return sm !== null && (sm >= 22 * 60 || sm < 5 * 60 ||
-                  (d.end && d.end <= d.start));
-              };
-              var all = state.duties.filter(function (x) {
-                return x.date && x.start && x.end;
-              }).concat([{ date: sec.date, start: sec.start, end: sec.end,
-                endDate: sec.end <= sec.start ? addDaysStr(sec.date, 1) : "",
-                title: sec.title || "" }]);
-              var secDate = parseDateStr(sec.date);
-              var dow = (secDate.getDay() + 6) % 7;
-              var weekStart = new Date(secDate.getTime() - dow * 86400000);
-              var weekEnd = new Date(weekStart.getTime() + 6 * 86400000);
-              var weekMin = 0, last7Min = 0;
-              var dutyDays = {}, nightDays = {};
-              all.forEach(function (x) {
-                var xd = parseDateStr(x.date);
-                var mins = rawMin(x);
-                if (xd >= weekStart && xd <= weekEnd) weekMin += mins;
-                var diff = Math.round((secDate - xd) / 86400000);
-                if (diff >= 0 && diff < 7) last7Min += mins;
-                dutyDays[x.date] = true;
-                if (isNightDuty(x)) nightDays[x.date] = true;
-                if (x.endDate && x.endDate > x.date) dutyDays[x.endDate] = true;
-              });
-              var streak = 0, nightStreak = 0;
-              for (var si = 0; si < 30; si++) {
-                var sd = addDaysStr(sec.date, -si);
-                if (dutyDays[sd]) streak++; else break;
-              }
-              for (var ni = 0; ni < 30; ni++) {
-                var nd = addDaysStr(sec.date, -ni);
-                if (nightDays[nd]) nightStreak++; else break;
-              }
-              var rest7 = 0;
-              for (var ri = 0; ri < 7; ri++) {
-                if (!dutyDays[addDaysStr(sec.date, -ri)]) rest7++;
-              }
-              var weekH = weekMin / 60, last7H = last7Min / 60;
-              if (weekH > 60) {
-                advice.push("Bu hafta " + fmt(weekH) + " saate çıkıyorsun; dinlenmeye zaman ayır, gerekirse bir görevi başkasına devret.");
-              } else if (weekH >= 48) {
-                advice.push("Bu hafta yoğun geçiyor (" + fmt(weekH) + " saat); uyku ve dinlenmeyi ihmal etme.");
-              }
-              if (streak >= 6) {
-                advice.push("Üst üste " + streak + " gündür görevdesin; bir dinlenme günü planlamayı düşün.");
-              }
-              if (nightStreak >= 3) {
-                advice.push("Üst üste " + nightStreak + " gece görevi oluyor; gündüz uykusunu koru, gece sonrası dinlenmeden yeni göreve gitme.");
-              }
-              if (rest7 === 0 && streak >= 4) {
-                advice.push("Son 7 günde dinlenme günün yok.");
-              } else if (last7H >= 56 && weekH < 48) {
-                advice.push("Son 7 günde " + fmt(last7H) + " saat çalıştın; tempon yüksek, dinlenmeyi planla.");
-              }
-            }
-          } catch (e4) {}
-          if (advice.length > 3) {
-            /* Mesaj uzamasın: en önemli üç tavsiye kalır */
-            /* Öncelik (Caner, 2026-12-21): önce kota sınırı
-               ve saat durumu (çakışma, yakın görev, gece,
-               erken, yarın), sonra yorgunluk */
-            var prio = function (t) {
-              if (t.indexOf("Kotan bu görevle doluyor") !== -1) return 0;
-              if (t.indexOf("Kotana az kaldı") !== -1) return 0;
-              if (t.indexOf("çakışıyor") !== -1) return 1;
-              if (t.indexOf("çok yakın arka arkaya") !== -1) return 1;
-              if (t.indexOf("az dinlenme var") !== -1) return 2;
-              if (t.indexOf("Gece görevi") !== -1) return 3;
-              if (t.indexOf("Erken başlangıç") !== -1) return 3;
-              if (t.indexOf("alarm") !== -1) return 4;
-              if (t.indexOf("Üst üste") !== -1) return 5;
-              if (t.indexOf("saate çıkıyorsun") !== -1) return 5;
-              if (t.indexOf("yoğun geçiyor") !== -1) return 6;
-              if (t.indexOf("dinlenme günün yok") !== -1) return 6;
-              if (t.indexOf("tempon yüksek") !== -1) return 6;
-              return 7;
-            };
-            advice = advice.slice().sort(function (a, b) {
-              return prio(a) - prio(b);
-            }).slice(0, 3);
-          }
-          if (advice.length) out.push("Tavsiye: " + advice.join(" "));
-          var titleKey = norm(sec.kind === "match" ? "Maç" : (sec.title || ""));
-          if (titleKey && sec.start && sec.end) {
-            var same = state.duties.some(function (x) {
-              return norm(x.title || "") === titleKey &&
-                x.start === sec.start && x.end === sec.end;
-            });
-            if (same) out.push("Daha önce de aynı saatlerde bu görevden var; saatler tanıdık görünüyor.");
-          }
         } catch (e) {}
-        return out.join(" ");
+        return out.join("\n\n");
       }
       var ocrNoteTimer = null;
       function ocrNoteClose() {
@@ -17002,10 +16773,15 @@
       }
       function showOcrNotePopup(sec, missing) {
         window.__ocrCurrentSec = sec;
+        var noteLogo = document.getElementById("ocrNoteLogo");
+        var emblemEl = document.querySelector(".emblem");
+        if (noteLogo && emblemEl && !noteLogo.src) {
+          noteLogo.src = emblemEl.src;
+        }
         var hintInput0 = document.getElementById("ocrHintInput");
         if (hintInput0) hintInput0.value = "";
         var suggestion = ocrSuggestionText(sec);
-        var needed = !!suggestion || !!sec.inferredEnd ||
+        var needed = !!suggestion ||
           (missing && missing.length > 0) ||
           (sec.start && !sec.end && sec.kind !== "match");
         if (!needed) return;
@@ -17796,7 +17572,7 @@
               ? dutyLongDateText(startKey)
               : dutyLongDateText(startKey) + " - " + dutyLongDateText(endKey)));
             slines.push("Saat: " + dFields.map(function (f) {
-              return f.start + " – " + f.end;
+              return f.start + " – " + (f.end || "bitiş saati belli değil");
             }).join(" ve "));
             var sYer = "";
             dFields.forEach(function (f) { if (!sYer && f.saha) sYer = f.saha; });
@@ -17818,7 +17594,7 @@
         var other = ["Görev: " + d.title, shareMatchTarihLine(d)];
         if (d.start) {
           var saat = "Saat: " + d.start;
-          if (d.end) saat += " – " + d.end;
+          saat += d.end ? " – " + d.end : " – bitiş saati belli değil";
           other.push(saat);
         }
         if (dutySaha(d)) other.push("Yer: " + dutySaha(d));
@@ -18055,6 +17831,67 @@
         fitDutyShareTextHeight();
         shareAttachLoadIntoDialog();
       }
+      /* Ozet adimindan paylasim (Caner, 2026-12-22): dugme
+         once gorevi kaydeder, sonra paylasim penceresini
+         acar. Bitis yoksa kullaniciya sorulur; belli ise
+         yazmasi icin tarih-saat adimina donulur, belli
+         degilse gorev ucu acik kaydedilir ve mesajda
+         "bitis saati belli degil" yazar */
+      function wizardShareSaveAndOpen() {
+        var editId = editingId;
+        var before = {};
+        state.duties.forEach(function (x) { before[x.id] = true; });
+        if (!submitDuty()) return;
+        var duty = null;
+        state.duties.forEach(function (x) {
+          if (editId !== null ? x.id === editId : !before[x.id]) duty = x;
+        });
+        if (duty) openDutyShare(duty);
+      }
+      function wizardShareClick() {
+        var title = document.getElementById("dutyTitle").value.trim();
+        var end = document.getElementById("dutyEnd").value;
+        if (title && !isMatchDuty(title) && dutyKind(title) !== "fixed" &&
+            !end && !wizardEndLater) {
+          var ov = document.getElementById("endAskOverlay");
+          if (ov) { ov.hidden = false; return; }
+        }
+        wizardShareSaveAndOpen();
+      }
+      (function wireWizardShare() {
+        var btn = document.getElementById("wizardShareBtn");
+        var icon = document.getElementById("wizardShareIcon");
+        if (icon && typeof waIconSvg === "function") {
+          icon.innerHTML = waIconSvg(30);
+        }
+        if (btn) btn.addEventListener("click", wizardShareClick);
+        var noteBtn = document.getElementById("ocrNoteShareBtn");
+        var noteIcon = document.getElementById("ocrNoteShareIcon");
+        if (noteIcon && typeof waIconSvg === "function") {
+          noteIcon.innerHTML = waIconSvg(30);
+        }
+        if (noteBtn) noteBtn.addEventListener("click", function () {
+          ocrNoteClose();
+          wizardShareClick();
+        });
+        var ov = document.getElementById("endAskOverlay");
+        var known = document.getElementById("endAskKnownBtn");
+        var unknown = document.getElementById("endAskUnknownBtn");
+        if (known) known.addEventListener("click", function () {
+          if (ov) ov.hidden = true;
+          wizardGoStep(2);
+          var stg = flowStageForField("dutyEnd");
+          if (stg) manualFlowSetStage(stg, { openPicker: true });
+        });
+        if (unknown) unknown.addEventListener("click", function () {
+          if (ov) ov.hidden = true;
+          wizardEndLater = true;
+          wizardShareSaveAndOpen();
+        });
+        if (ov) ov.addEventListener("click", function (ev) {
+          if (ev.target === ov) ov.hidden = true;
+        });
+      })();
       function closeDutyShare() {
         var overlay = document.getElementById("dutyShareOverlay");
         if (overlay) overlay.hidden = true;
@@ -21793,24 +21630,27 @@
             pctText: "", tone: "flat", noteText: noteText
           });
         }
+        /* Tek kart: toplam üstte, ayrıntı (ek mesai ve
+           varsa sabit ödemeler) kartın içinde küçük
+           satırla; aynı sayıyı gösteren iki kart yok */
         if (comp.flags.salaryMissing) {
-          noteCard("overtime",
-            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
-            "Net maaş girilince hesaplanır", "");
+          noteCard("total", "Tamamlanmış görevler toplamı — aylık",
+            "Ek mesai net maaş girilince hesaplanır" +
+            (comp.fixed.amount > 0
+              ? " · Sabit ödemeler: " + fmtMoney(comp.fixed.amount)
+              : ""), "");
         } else {
-          moneyCard("overtime",
-            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
-            comp.overtime.amount, comp.overtime.valThen,
-            comp.overtime.valEnd, comp.overtime.pct, comp.overtime.diff);
+          moneyCard("total", "Tamamlanmış görevler toplamı — aylık",
+            comp.totalAmount, comp.totalThen, comp.totalEnd,
+            comp.totalPct, comp.totalDiff);
+          cards[cards.length - 1].noteText = hide
+            ? "Ek mesai: *****" +
+              (comp.fixed.amount > 0 ? " · Sabit ödemeler: *****" : "")
+            : "Ek mesai: " + fmtMoney(comp.overtime.amount) +
+              (comp.fixed.amount > 0
+                ? " · Sabit ödemeler: " + fmtMoney(comp.fixed.amount)
+                : "");
         }
-        if (comp.fixed.amount > 0) {
-          moneyCard("fixed", "Sabit ödemeler toplamı — aylık",
-            comp.fixed.amount, comp.fixed.valThen,
-            comp.fixed.valEnd, comp.fixed.pct, comp.fixed.diff);
-        }
-        moneyCard("total", "Tamamlanmış görevler toplamı — aylık",
-          comp.totalAmount, comp.totalThen, comp.totalEnd,
-          comp.totalPct, comp.totalDiff);
         var sal = comp.salary;
         if (!sal) {
           noteCard("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
@@ -21902,15 +21742,14 @@
           });
         }
         if (salaryMissing) {
-          note("overtime",
-            "Ek mesai toplamı — aylık (tamamlanmış görevler)",
-            "Net maaş girilince hesaplanır", "");
+          note("total", "Tamamlanmış görevler toplamı — aylık",
+            "Ek mesai net maaş girilince hesaplanır", "");
         } else {
-          masked("overtime",
-            "Ek mesai toplamı — aylık (tamamlanmış görevler)");
+          masked("total", "Tamamlanmış görevler toplamı — aylık");
+          cards[cards.length - 1].noteText =
+            "Ek mesai: *****" +
+            (hasFixed ? " · Sabit ödemeler: *****" : "");
         }
-        if (hasFixed) masked("fixed", "Sabit ödemeler toplamı — aylık");
-        masked("total", "Tamamlanmış görevler toplamı — aylık");
         if (!earnings || !(earnings.salary > 0)) {
           note("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
           note("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
