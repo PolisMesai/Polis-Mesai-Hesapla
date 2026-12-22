@@ -17699,7 +17699,9 @@
         lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
         if (swaps && swaps.length &&
             question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
+          lines.push("", "Değiştirmek istediği görevler:");
+          swaps.forEach(function (x) { lines.push("-" + x); });
+          lines.push("");
         }
         if (name) lines.push(name);
         return lines.join("\n");
@@ -17714,7 +17716,9 @@
           question || "Değiştirmek veya yerime gitmek isteyen var mı?"];
         if (swaps && swaps.length &&
             question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
+          lines.push("", "Değiştirmek istediği görevler:");
+          swaps.forEach(function (x) { lines.push("-" + x); });
+          lines.push("");
         }
         if (name) lines.push(name);
         return lines.join("\n");
@@ -17767,18 +17771,18 @@
       function patchShareSwapLine(lines) {
         var desired = (dutyShareState.swaps.length &&
             dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Değiştirmek istediği görevler: " + dutyShareState.swaps.join(", ")
+          ? "\nDeğiştirmek istediği görevler:\n" + dutyShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n"
           : null;
         var idx = shareSwapLineIndex(lines);
         if (!desired) {
           if (idx !== -1) lines.splice(idx, 1);
           return lines;
         }
-        if (idx !== -1) { lines[idx] = desired; return lines; }
+        if (idx !== -1) { lines.splice.apply(lines, [idx, 1].concat(desired.split("\n"))); return lines; }
         var qIdx = shareQuestionLineIndex(lines);
-        if (qIdx !== -1) { lines.splice(qIdx + 1, 0, desired); return lines; }
+        if (qIdx !== -1) { lines.splice.apply(lines, [qIdx + 1, 0].concat(desired.split("\n"))); return lines; }
         if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push(desired);
+        lines.push.apply(lines, desired.split("\n"));
         return lines;
       }
       function patchShareNameLine(lines, prevName) {
@@ -40768,18 +40772,18 @@
            gitmek isteyen var mı?" seçiliyken gizlenir */
         var desired = (mpShareState.swaps.length &&
             mpShareState.question === "Değiştirmek isteyen var mı?")
-          ? "Değiştirmek istediği görevler: " + mpShareState.swaps.join(", ")
+          ? "\nDeğiştirmek istediği görevler:\n" + mpShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n"
           : null;
         var idx = mpShareSwapLineIndex(lines);
         if (!desired) {
           if (idx !== -1) lines.splice(idx, 1);
           return lines;
         }
-        if (idx !== -1) { lines[idx] = desired; return lines; }
+        if (idx !== -1) { lines.splice.apply(lines, [idx, 1].concat(desired.split("\n"))); return lines; }
         var qIdx = mpShareQuestionLineIndex(lines);
-        if (qIdx !== -1) { lines.splice(qIdx + 1, 0, desired); return lines; }
+        if (qIdx !== -1) { lines.splice.apply(lines, [qIdx + 1, 0].concat(desired.split("\n"))); return lines; }
         if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push(desired);
+        lines.push.apply(lines, desired.split("\n"));
         return lines;
       }
       /* Soru düğmeleri, değiştirilecek görevler ve ad ekleme
@@ -40795,8 +40799,8 @@
             "\n\n" + (mpShareState.question || mpShareDefaultQuestion());
           if (mpShareState.swaps.length &&
               mpShareState.question === "Değiştirmek isteyen var mı?") {
-            built += "\nDeğiştirmek istediği görevler: " +
-              mpShareState.swaps.join(", ");
+            built += "\n\nDeğiştirmek istediği görevler:\n" +
+              mpShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n";
           }
           if (mpShareState.name) built += "\n" + mpShareState.name;
           text.value = built;
@@ -41247,7 +41251,9 @@
         lines.push(question || "Beni bu maça göreve yazabilir misin?");
         if (swaps && swaps.length &&
             question === "Değiştirmek isteyen var mı?") {
-          lines.push("Değiştirmek istediği görevler: " + swaps.join(", "));
+          lines.push("", "Değiştirmek istediği görevler:");
+          swaps.forEach(function (x) { lines.push("-" + x); });
+          lines.push("");
         }
         if (name) lines.push(name);
         return lines.join("\n");
