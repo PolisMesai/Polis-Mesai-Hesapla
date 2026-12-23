@@ -81,7 +81,7 @@
         --fx-fixed-bg: #f3e8fb; --fx-fixed-line: #c39bd8; --fx-fixed-ink: #4a148c;
         --fx-total-bg: #e2f4e8; --fx-total-line: #5db87f; --fx-total-ink: #0b5a2e;
         --fx-salary-bg: #fff3e0; --fx-salary-line: #f0a63c; --fx-salary-ink: #7a4a00;
-        --fx-grand-bg: #01579b; --fx-grand-line: #01579b; --fx-grand-ink: #ffffff;
+        --fx-grand-bg: #fff3e0; --fx-grand-line: #f0a63c; --fx-grand-ink: #7a4a00;
         --fx-note-bg: #eef4f8; --fx-note-line: #b9d9ee; --fx-note-ink: #3d6076;
         --fx-gain-bg: #1b7a43; --fx-loss-bg: #b3261e; --fx-flat-bg: #607d8b;
         --shadow: 0 2px 10px rgba(2, 119, 189, .12);
@@ -128,7 +128,7 @@
           --fx-fixed-bg: #35204d; --fx-fixed-line: #7e57c2; --fx-fixed-ink: #d8bcf5;
           --fx-total-bg: #123f2a; --fx-total-line: #2e9e5b; --fx-total-ink: #9fe3b5;
           --fx-salary-bg: #4a3410; --fx-salary-line: #c98a2d; --fx-salary-ink: #ffd9a0;
-          --fx-grand-bg: #0277bd; --fx-grand-line: #4fc3f7; --fx-grand-ink: #ffffff;
+          --fx-grand-bg: #4a3410; --fx-grand-line: #c98a2d; --fx-grand-ink: #ffd9a0;
           --fx-note-bg: #123f5e; --fx-note-line: #1d567d; --fx-note-ink: #a9cbe2;
           --fx-gain-bg: #1f7a44; --fx-loss-bg: #c0392b; --fx-flat-bg: #546e7a;
           --shadow: 0 2px 10px rgba(0, 0, 0, .35);
@@ -749,7 +749,7 @@
         font-size: clamp(.95rem, 4.4vw, 1.15rem); font-weight: 900;
         color: var(--ink); letter-spacing: .1px;
       }
-      .kind-grand .fx-summary-amount { color: var(--fx-grand-ink); font-size: clamp(1.08rem, 5.2vw, 1.32rem); }
+      .kind-grand .fx-summary-amount { color: var(--ink); font-size: clamp(1.08rem, 5.2vw, 1.32rem); }
       .fx-summary-fx {
         white-space: nowrap; font-variant-numeric: tabular-nums;
         font-size: clamp(.8rem, 3.7vw, .95rem); font-weight: 800;
@@ -768,7 +768,11 @@
         .fx-summary { gap: 8px; }
         .fx-summary-card { padding: 9px 10px; border-radius: 12px; }
       }
-      .fx-chart-note { margin: 8px 0 0; font-size: .88rem; font-weight: 600; color: var(--ink-soft); }
+      .fx-chart-note { margin: 8px 0 0; font-size: .92rem; line-height: 1.58; color: var(--ink-soft); }
+      .fx-chart-note p { margin: 0 0 9px; text-indent: 1.25em; }
+      .fx-chart-note p:first-child { text-indent: 0; }
+      .fx-chart-note p:last-child { margin-bottom: 0; }
+      .fx-chart-note strong { color: var(--primary-dark); }
       .fx-chart-msg { margin: 10px 0 0; font-size: .92rem; font-weight: 600; color: var(--ink-soft); }
       .fx-duty { margin-top: 12px; }
       .fx-duty-head {
@@ -816,8 +820,20 @@
         font-size: 1rem; line-height: 1.62; cursor: pointer;
         hyphens: none; word-break: normal; overflow-wrap: break-word;
       }
-      .fx-ai-body p { margin: 0 0 9px; }
+      .fx-ai-body p {
+        margin: 0 0 10px; text-indent: 1.25em;
+      }
       .fx-ai-body p:last-child { margin-bottom: 0; }
+      .fx-ai-body .fx-ai-heading {
+        margin: 18px 0 7px; text-indent: 0;
+        font-size: 1.02rem; font-weight: 900;
+        color: var(--primary-dark);
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 4px;
+      }
+      .fx-ai-body .fx-ai-heading:first-child { margin-top: 0; }
+      .fx-ai-body .fx-ai-heading + p { text-indent: 0; }
+      .fx-ai-body .fx-ai-locked { text-indent: 0; }
       .fx-ai-total { font-weight: 800; color: var(--primary-dark); }
       /* Ücretler gizliyken Yapay Zeka yorumu kapalıdır; yanında yalnızca
          kısa kilit notu durur. */
@@ -1991,16 +2007,30 @@
          sayfayla uyumlu mavi tonlar (yeşil değildir). */
 
       /* Açılır kapanır bölümler (net maaş bölümü dahil) */
+      /* Tüm bölüm başlıkları sayfayla aynı hizada, tam genişlikte:
+         lacivert kenar + altın iç çizgi, ok da çerçevenin içinde.
+         Renkler tema değişkenlerinden gelir; koyu/açık temada uyar. */
       .collapse-toggle {
-        width: 100%;
+        width: 100%; box-sizing: border-box;
         display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        background: none; border: none; padding: 2px 0; margin: 0;
+        background: var(--card);
+        border: 3px solid var(--primary-dark);
+        outline: 2px solid #d4a017;
+        outline-offset: 3px;
+        border-radius: 14px;
+        padding: 8px 12px; margin: 0;
         cursor: pointer; font: inherit; color: var(--primary-dark); text-align: left;
         min-height: 2.75rem;
+        scroll-margin-top: 10px;
         -webkit-tap-highlight-color: transparent;
       }
       .collapse-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-      .collapse-title { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.25; text-transform: uppercase; }
+      .collapse-title {
+        display: inline-flex; align-items: center; gap: 7px;
+        flex: 1 1 auto; min-width: 0;
+        font-size: 1.02rem; font-weight: 800; line-height: 1.25;
+        text-transform: uppercase;
+      }
       .collapse-title .title-chart-icon, .collapse-title .title-icon { flex: 0 0 auto; display: inline-flex; color: var(--primary); }
       .collapse-title .title-icon svg { display: block; }
       .collapse-title .title-ai-icon {
@@ -2012,10 +2042,7 @@
          sitenin başlık mavisiyle kalın ve okunaklı. Kutu, tablodaki
          tikli (açık mavi) / tiksiz (beyaz) satırlardan çerçevesiyle
          ayrışır; satır renkleri değişmez. */
-      #enteredCard .collapse-toggle {
-        border: 1.5px solid var(--primary); border-radius: 11px; padding: 5px 9px;
-        background: var(--primary-soft); color: var(--primary-dark);
-      }
+      #enteredCard .collapse-toggle { color: var(--primary-dark); }
       #enteredCard .collapse-title { font-weight: 800; }
       #enteredCard .collapse-icon {
         background: var(--card); border-color: var(--primary); color: var(--primary-dark);
@@ -5088,20 +5115,20 @@
       #reportPrintArea .fx-summary-card.kind-fixed { background: #f3e8fb; border-color: #c39bd8; }
       #reportPrintArea .fx-summary-card.kind-total { background: #e2f4e8; border-color: #5db87f; }
       #reportPrintArea .fx-summary-card.kind-salary { background: #fff3e0; border-color: #f0a63c; }
-      #reportPrintArea .fx-summary-card.kind-grand { background: #01579b; border-color: #01579b; }
+      #reportPrintArea .fx-summary-card.kind-grand { background: #fff3e0; border-color: #f0a63c; }
       #reportPrintArea .fx-summary-label { font-size: 11px; }
       #reportPrintArea .kind-overtime .fx-summary-label { color: #0d47a1; }
       #reportPrintArea .kind-fixed .fx-summary-label { color: #4a148c; }
       #reportPrintArea .kind-total .fx-summary-label { color: #0b5a2e; }
       #reportPrintArea .kind-salary .fx-summary-label { color: #7a4a00; }
-      #reportPrintArea .kind-grand .fx-summary-label { color: #ffffff; }
+      #reportPrintArea .kind-grand .fx-summary-label { color: #7a4a00; }
       #reportPrintArea .fx-summary-pct { font-size: 10.5px; padding: 2px 8px; }
       #reportPrintArea .fx-summary-pct.gain { background: #1b7a43; }
       #reportPrintArea .fx-summary-pct.loss { background: #b3261e; }
       #reportPrintArea .fx-summary-pct.flat { background: #607d8b; }
       #reportPrintArea .fx-summary-values { margin-top: 4px; }
       #reportPrintArea .fx-summary-amount { font-size: 13px; color: #10222f; }
-      #reportPrintArea .kind-grand .fx-summary-amount { color: #ffffff; font-size: 14px; }
+      #reportPrintArea .kind-grand .fx-summary-amount { color: #1a2a3a; font-size: 14px; }
       #reportPrintArea .fx-summary-fx { font-size: 11.5px; color: #3d6076; }
       #reportPrintArea .fx-summary-fx .fx-summary-end.gain { color: #1b7a43; }
       #reportPrintArea .fx-summary-fx .fx-summary-end.loss { color: #b3261e; }
@@ -5509,15 +5536,16 @@
       /* Karşılama mesajı: sabah 08.00–11.00 "Günaydın", gündüz
          11.01–15.00 "İyi Günler", akşam 22.00–00.00 "İyi akşamlar"
          ilk açılışta birer kez; gece 21.00–04.00 arasında uygulama
-         kapatılırken bir kez "İyi Geceler" üstte
-         belirir; ekranda gerçekten göründükten sonra 15 saniye durup
+         kapatılırken bir kez "İyi Geceler" sayfanın
+         ortasında belirir; ekranda gerçekten göründükten sonra 15 saniye durup
          kendiliğinden silinir, dokununca da kapanır. Süre dolmadan
          uygulama arka plana alınırsa mesaj gösterilmiş sayılmaz;
          dönüşte aynı sabah/gece içinde yeniden 15 saniye gösterilir. */
       .greeting-toast {
         position: fixed; z-index: 1050;
-        top: calc(env(safe-area-inset-top, 0px) + 14px);
+        top: 50%;
         left: 50%;
+        max-height: calc(100dvh - 32px);
         width: min(92vw, 420px);
         display: flex; align-items: center; gap: 12px;
         background: var(--card); color: var(--ink);
@@ -5525,13 +5553,13 @@
         box-shadow: 0 10px 28px rgba(2, 71, 110, .22);
         padding: 14px 12px 16px 16px;
         opacity: 0; pointer-events: none;
-        transform: translate(-50%, -14px);
+        transform: translate(-50%, calc(-50% - 14px));
         transition: opacity .35s ease, transform .35s ease;
         cursor: pointer;
         overflow: hidden;
       }
       .greeting-toast[hidden] { display: none !important; }
-      .greeting-toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+      .greeting-toast.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
       .greeting-icon {
         flex: 0 0 auto;
         width: 46px; height: 46px; border-radius: 50%;
@@ -7240,7 +7268,7 @@
           </div>
           <div class="fx-section" id="fxSection">
             <button class="collapse-toggle" id="fxToggle" type="button" aria-expanded="false" aria-controls="fxBody">
-              <span class="collapse-title">DÖVİZ KURLARI <span class="fx-title-symbols" aria-hidden="true"><span class="fx-sym-usd">$</span><span class="fx-sym-eur">€</span><span class="fx-sym-gbp">£</span></span></span>
+              <span class="collapse-title fx-main-title">DÖVİZ KURLARI <span class="fx-title-symbols" aria-hidden="true"><span class="fx-sym-usd">$</span><span class="fx-sym-eur">€</span><span class="fx-sym-gbp">£</span></span></span>
               <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
             </button>
             <div class="collapse-body" id="fxBody" hidden>
@@ -7275,7 +7303,7 @@
                   <button class="fx-tab" type="button" data-fx-chart-cur="eur" aria-pressed="false" aria-label="Euroyu seç; tablo, grafik ve Yapay Zeka yorumu euroya göre değişir" title="Euroyu seç">€ Euro</button>
                   <button class="fx-tab" type="button" data-fx-chart-cur="gbp" aria-pressed="false" aria-label="Sterlini seç; tablo, grafik ve Yapay Zeka yorumu sterline göre değişir" title="Sterlini seç">£ Sterlin</button>
                 </div>
-                <p class="fx-chart-note" id="fxChartNote"></p>
+                <div class="fx-chart-note" id="fxChartNote"></div>
                 <div id="fxChartBody"></div>
                 <p class="fx-foot">Geçmiş kurlar günlük referans kurlarıdır; hafta sonu ve tatilde en yakın önceki iş gününün kuru kullanılır ve satırda yazılır. Bilgilendirme amaçlıdır.</p>
                 <div class="fx-ai-row" id="fxAiRow" hidden>
@@ -20353,7 +20381,7 @@
         if (foot) {
           var when = fxUpdatedText(fxState.data.updated);
           foot.textContent = (when ? "Son güncelleme: " + when + " · " : "") +
-            "Bu kutucuklar bugünkü satış kuruyla hesaplanır; aşağıdaki " +
+            "Bu miktarlar bugünkü satış kuruyla hesaplanır; aşağıdaki " +
             "grafik ve Yapay Zeka yorumu günlük referans kurunu kullanır, " +
             "bu yüzden küçük fark olabilir. Kurlar bilgilendirme amaçlıdır.";
         }
@@ -21359,21 +21387,21 @@
          (ay başı → ay sonu/bugün; içinde bulunulan ayda ayın
          kaçıncı günündeysek bugüne kadar). Maaş ve
          tamamlanmış görev alacakları birlikte de söylenir. */
-      function fxSalaryText(comp) {
+      function fxSalaryParagraphs(comp) {
         var when = fxWhenText(comp);
         var sal = comp.salary;
         if (!sal) {
-          return "Net maaş girilmediği için maaşın döviz karşılığı " +
+          return ["Net maaş girilmediği için maaşın döviz karşılığı " +
             "hesaplanamadı; net maaşını kaydedersen Yapay Zeka onu da " +
-            "analiz eder.";
+            "analiz eder."];
         }
         var ownNote = sal.own ? ""
           : " Bu ay için ayrıca maaş kaydedilmediği için önceki " +
             "ayın net maaşı kullanıldı.";
         if (sal.yearFuture) {
-          return "Net maaşın " + netSalaryText(sal.value) +
+          return ["Net maaşın " + netSalaryText(sal.value) +
             "; bu yıl henüz başlamadığı için dönem ve ay " +
-            "karşılaştırması yıl başlayınca yapılır." + ownNote;
+            "karşılaştırması yıl başlayınca yapılır." + ownNote];
         }
         var rangeSentence = function (label, range) {
           var text = label + " (" + fxDateDots(range.start) + " → " +
@@ -21433,7 +21461,16 @@
               : fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " +
                 comp.cur.sign) + " ediyor.");
         }
-        return parts.join(" ");
+        return parts;
+      }
+      function fxSalaryText(comp) {
+        return fxSalaryParagraphs(comp).join("\n\n");
+      }
+      function fxParagraphsHtml(text) {
+        return String(text || "").split(/\n\n+/).filter(Boolean)
+          .map(function (part) {
+            return "<p>" + esc(part) + "</p>";
+          }).join("");
       }
       /* Tek görevin yapay zekâ/PDF cümlesi (aylık karşılaştırma:
          görev günü → ay sonu/bugün): ödenen görevde ücret ve
@@ -21576,7 +21613,7 @@
               ? "Ücretler gizli; kilit açılınca döviz yorumu görünür."
               : "Ek mesai gizli; net maaşın döviz durumu aşağıdadır.",
             detailLines: (!netSalaryHidden() && comp && comp.salary)
-              ? [fxSalaryText(comp)] : [],
+              ? fxSalaryParagraphs(comp) : [],
             summaryCards: comp
               ? fxSummaryCardData(comp, true)
               : fxMaskedSummaryCards(ym, items, earnings)
@@ -21591,7 +21628,9 @@
           return fxRowDetailText(comp, r);
         });
         detailLines.push(fxOvertimeText(comp));
-        detailLines.push(fxSalaryText(comp));
+        fxSalaryParagraphs(comp).forEach(function (part) {
+          detailLines.push(part);
+        });
         return {
           totalText: fxAiTotalText(comp),
           detailLines: detailLines,
@@ -21616,27 +21655,29 @@
               : "Ek mesai gizli; kilit açılınca görev yorumu görünür.") +
             "</span></p>";
           if (!netSalaryHidden() && comp && comp.salary) {
-            return lockedNote + "<p>" + esc(fxSalaryText(comp)) + "</p>";
+            return lockedNote +
+              "<p class='fx-ai-heading'>Net Maaş</p>" +
+              fxParagraphsHtml(fxSalaryText(comp));
           }
           return lockedNote;
         }
-        var html = "<p>Merhaba! Yalnızca mavi tikli ve bitişi " +
+        var html = "<p class='fx-ai-heading'>Genel Bakış</p>" +
+          "<p>Merhaba! Yalnızca mavi tikli ve bitişi " +
           "geçmiş tamamlanmış görevleri inceledim; tamamlanmayan " +
           "ve mavi tiksiz görevleri analize katmadım. Ek mesaiyi " +
           "ve görevleri aylık (görev günü → " +
           (comp.monthEnded ? "ay sonu" : "bugün") + ")" +
           (comp.salary
-            ? ", net maaşı dönemlik (1. Dönem 01 Ocak-30 Haziran, " +
-              "2. Dönem 01 Temmuz-" +
-              (comp.monthEnded ? "ay sonu" : "bugün") +
-              ") ve aylık (ayın 1'inden diğer ayın 1'ine) " +
-              "karşılaştırdım"
+            ? ", net maaşı dönemlik ve aylık (ayın 1'inden " +
+              "diğer ayın 1'ine) karşılaştırdım"
             : " karşılaştırdım") + ".</p>";
+        html += "<p class='fx-ai-heading'>Para Birimi</p>";
         html += "<p><strong>Dolar, Euro veya Sterlin " +
           "düğmelerinden birine basarsan</strong> tablo, grafik ve " +
           "bu yorum seçtiğin paraya göre değişir. Şu an <strong>" +
           esc(comp.cur.sign + " " + comp.cur.name) +
           "</strong> seçili.</p>";
+        html += "<p class='fx-ai-heading'>Görevler</p>";
         if (comp.rows.length) {
           comp.rows.forEach(function (r) {
             html += "<p>" + esc(fxRowDetailText(comp, r)) + "</p>";
@@ -21644,11 +21685,15 @@
         } else {
           html += "<p>Bu ayda mavi tikli ve tamamlanmış görev yok.</p>";
         }
+        html += "<p class='fx-ai-heading'>Ek Mesai</p>";
         html += "<p>" + esc(fxOvertimeText(comp)) + "</p>";
+        html += "<p class='fx-ai-heading'>Toplam</p>";
         html += "<p class='fx-ai-total'>" +
           esc(fxAiTotalText(comp)) + "</p>";
-        html += "<p>" + esc(fxSalaryText(comp)) + "</p>";
-        html += "<p>Yukarıdaki kutucuklar bugünkü satış kuruyla " +
+        html += "<p class='fx-ai-heading'>Net Maaş</p>";
+        html += fxParagraphsHtml(fxSalaryText(comp));
+        html += "<p class='fx-ai-heading'>Not</p>";
+        html += "<p>Yukarıdaki miktarlar bugünkü satış kuruyla " +
           "hesaplanır; bu grafik ve yorum günlük referans kurunu " +
           "kullanır, bu yüzden küçük fark olabilir.</p>";
         return html;
@@ -22186,12 +22231,13 @@
         /* İçerik değiştiyse sesli okuma eski metni okumaz, durur */
         stopAiVoiceKey("fx");
         var hide = salaryState.hide;
-        var scopeNote = "Yalnızca mavi tikli ve bitişi geçmiş " +
-          "görevler gösterilir; tamamlanmayan ve mavi tiksiz " +
-          "görevler analize katılmaz.";
+        var scopeNote = "<p><strong>Kapsam:</strong> Yalnızca " +
+          "mavi tikli ve bitişi geçmiş görevler gösterilir; " +
+          "tamamlanmayan ve mavi tiksiz görevler analize " +
+          "katılmaz.</p>";
 
         if (!items.length && !(earnings && earnings.salary)) {
-          note.textContent = scopeNote;
+          note.innerHTML = scopeNote;
           body.innerHTML = "<p class='fx-chart-msg'>Bu ayda mavi " +
             "tikli ve tamamlanmış görev yok. Görevin bitince mavi " +
             "tik yaparsan ücreti burada analiz edilir. Net maaşını " +
@@ -22204,7 +22250,7 @@
         if (!comp) {
           /* Kurlar henüz yok: durum satırları yine görünür,
              ödenen görevler kurlar gelince çizilir. */
-          note.textContent = scopeNote;
+          note.innerHTML = scopeNote;
           var statusHtml = items.filter(function (it) {
             return it.status !== "paid";
           }).map(function (it) {
@@ -22224,24 +22270,29 @@
         }
 
         var endLabel = comp.monthEnded ? "Ay sonu" : "Bugün";
-        note.textContent = scopeNote +
-          " Ek mesai ve görevler aylık karşılaştırılır: ücretler " +
-          "görev gününün (çok günlü görevde her günün) kuruyla, " +
+        note.innerHTML = scopeNote +
+          "<p><strong>Görevler ve Ek Mesai:</strong> Ücretler, " +
+          "görev gününün (çok günlü görevde her günün) kuruyla " +
           (comp.monthEnded
-            ? "ay sonundaki (" + fxDayMonthText(comp.endKey) + ")"
-            : "bugünkü") +
-          " kurla karşılaştırılır." +
+            ? "ay sonundaki (" + fxDayMonthText(comp.endKey) + ") "
+            : "bugünkü ") +
+          "kurla aylık karşılaştırılır.</p>" +
           (comp.salary
-            ? " Net maaş dönemlik (1. Dönem 01 Ocak-30 Haziran, " +
-              "2. Dönem 01 Temmuz-" +
-              (comp.monthEnded ? "ay sonu" : "bugün") +
-              ") ve aylık (ayın 1'inden diğer ayın 1'ine) " +
-              "karşılaştırılır."
+            ? "<p><strong>Net Maaş:</strong> 1. Dönemde Ocak " +
+              "içinde günlük, sonra ay sonu Ocak başına göre " +
+              "hesaplanır; 30 Haziran'da kesin belli olur. " +
+              "2. Dönemde Temmuz, Haziran'a göre; sonraki " +
+              "aylarda ay sonu Temmuz başına göre hesaplanır; " +
+              "31 Aralık'ta kesin belli olur. Kesin belli " +
+              "olana kadar son biten ayın sonu yazılır.</p>" +
+              "<p><strong>Aylık Karşılaştırma:</strong> Net maaş, " +
+              "ayın 1'inden diğer ayın 1'ine karşılaştırılır.</p>"
             : "") +
           (comp.endRate > 0
-            ? " Karşılaştırma kuru: 1 " + comp.cur.sign + " = " +
+            ? "<p><strong>Karşılaştırma Kuru:</strong> 1 " +
+              comp.cur.sign + " = " +
               fmtMoneyNumber(comp.endRate) + " TL (" +
-              fxDayMonthText(comp.endRateDate) + " kuru)."
+              fxDayMonthText(comp.endRateDate) + " kuru).</p>"
             : "");
         var html = "";
         if (!comp.rows.length) {
@@ -24645,7 +24696,7 @@
         var s = monthlyStatsData(ym, monthDuties);
         if (sumBox) {
           var rows = [
-            ["Toplam görev saati", fmt(s.total) + " saat"],
+            ["Toplam Çalışılan Mesai Saati", fmt(s.total) + " saat"],
             ["Ödenecek saat", fmt(s.paid) + " saat"],
             ["Kalan saat", fmt(s.remaining) + " saat"],
             ["Görev sayısı", String(s.count)]
@@ -29096,6 +29147,18 @@
         toggle.addEventListener("click", function () {
           var isOpen = toggle.getAttribute("aria-expanded") === "true";
           setCollapsible(toggle, !isOpen);
+          if (!isOpen) {
+            /* Açılan başlık ekranın üstüne gelir; bölüm sayfada
+               tam görünür. Diğer başlık kapanınca yükseklik
+               değiştiği için kaydırma bir kare sonra yapılır. */
+            window.setTimeout(function () {
+              if (toggle.getAttribute("aria-expanded") !== "true") return;
+              var reduceMotion = window.matchMedia &&
+                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              toggle.scrollIntoView({ block: "start",
+                behavior: reduceMotion ? "auto" : "smooth" });
+            }, 80);
+          }
         });
       });
       /* Başa Dön: sayfayı yumuşakça, düğmenin ait olduğu açık
@@ -29151,7 +29214,9 @@
           if (!toggle || toggle.getAttribute("aria-expanded") !== "true") return;
           toggle.click();
           toggle.focus({ preventScroll: true });
-          toggle.scrollIntoView({ block: "nearest" });
+          window.setTimeout(function () {
+            toggle.scrollIntoView({ block: "start", behavior: "smooth" });
+          }, 80);
         });
       });
 
@@ -37280,7 +37345,7 @@
               : fxMaskedSummaryCards(ym, fxItems, cur.earnings));
           }
           if (!netSalaryHidden() && fxComp && fxComp.salary) {
-            html += "<p>" + esc(fxSalaryText(fxComp)) + "</p>";
+            html += fxParagraphsHtml(fxSalaryText(fxComp));
             html += "<p>Ek mesai gizli; kilit açılınca görevlerin döviz yorumu görünür.</p>";
           } else {
             html += "<p>Ücretler gizli; kilit açılınca döviz yorumu görünür.</p>";
@@ -37288,10 +37353,10 @@
         } else {
           if (fxComp && (fxComp.paidCount > 0 || fxComp.salary)) {
             html += fxSummaryCardsHtml(fxSummaryCardData(fxComp, false));
-            html += "<p>" + esc(fxOvertimeText(fxComp)) + " " +
-              esc(fxAiTotalText(fxComp)) + "</p>";
-            html += "<p>" + esc(fxSalaryText(fxComp)) +
-              " Ayrıntılı grafik DÖVİZ KURLARI bölümündedir; orada " +
+            html += "<p>" + esc(fxOvertimeText(fxComp)) + "</p>";
+            html += "<p>" + esc(fxAiTotalText(fxComp)) + "</p>";
+            html += fxParagraphsHtml(fxSalaryText(fxComp));
+            html += "<p>Ayrıntılı grafik DÖVİZ KURLARI bölümündedir; orada " +
               "Dolar, Euro veya Sterlin düğmesine basarsan tablo ve " +
               "Yapay Zeka yorumu seçtiğin paraya göre değişir.</p>";
           } else if (fxItems.length || cur.earnings.salary) {
@@ -38205,19 +38270,19 @@
           ".sheet .fx-summary-card.kind-fixed{background:#f3e8fb;border-color:#c39bd8}" +
           ".sheet .fx-summary-card.kind-total{background:#e2f4e8;border-color:#5db87f}" +
           ".sheet .fx-summary-card.kind-salary{background:#fff3e0;border-color:#f0a63c}" +
-          ".sheet .fx-summary-card.kind-grand{background:#01579b;border-color:#01579b}" +
+          ".sheet .fx-summary-card.kind-grand{background:#fff3e0;border-color:#f0a63c}" +
           ".sheet .fx-summary-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}" +
           ".sheet .fx-summary-label{font-size:11px;font-weight:900;color:#3d6076}" +
           ".sheet .kind-overtime .fx-summary-label{color:#0d47a1}" +
           ".sheet .kind-fixed .fx-summary-label{color:#4a148c}" +
           ".sheet .kind-total .fx-summary-label{color:#0b5a2e}" +
           ".sheet .kind-salary .fx-summary-label{color:#7a4a00}" +
-          ".sheet .kind-grand .fx-summary-label{color:#fff}" +
+          ".sheet .kind-grand .fx-summary-label{color:#7a4a00}" +
           ".sheet .fx-summary-pct{flex:0 0 auto;white-space:nowrap;padding:2px 8px;border-radius:999px;color:#fff;background:#607d8b;font-size:10.5px;font-weight:900}" +
           ".sheet .fx-summary-pct.gain{background:#1b7a43}.sheet .fx-summary-pct.loss{background:#b3261e}" +
           ".sheet .fx-summary-values{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:4px}" +
           ".sheet .fx-summary-amount{white-space:nowrap;font-size:13px;font-weight:900;color:#10222f}" +
-          ".sheet .kind-grand .fx-summary-amount{color:#fff;font-size:14px}" +
+          ".sheet .kind-grand .fx-summary-amount{color:#1a2a3a;font-size:14px}" +
           ".sheet .fx-summary-fx{white-space:nowrap;font-size:11.5px;font-weight:800;color:#3d6076}" +
           ".sheet .fx-summary-end.gain{color:#1b7a43}.sheet .fx-summary-end.loss{color:#b3261e}" +
           ".sheet .fx-summary-note{margin-top:4px;font-size:11px;font-weight:700;color:#3d6076}" +
