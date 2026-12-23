@@ -717,8 +717,13 @@
       }
       .fx-summary-label {
         min-width: 0; overflow-wrap: break-word;
-        font-size: clamp(.86rem, 3.9vw, .98rem); line-height: 1.3;
+        white-space: pre-line;
+        font-size: clamp(.8rem, 3.6vw, .94rem); line-height: 1.25;
         font-weight: 900; color: var(--fx-note-ink);
+      }
+      .fx-summary-section + .fx-summary-section {
+        margin-top: 8px; padding-top: 8px;
+        border-top: 1px dashed rgba(0,0,0,.18);
       }
       .kind-overtime .fx-summary-label { color: var(--fx-overtime-ink); }
       .kind-fixed .fx-summary-label { color: var(--fx-fixed-ink); }
@@ -20732,48 +20737,101 @@
             own: earnings.salaryOwn !== false,
             key: earnings.salaryKey || null,
             monthStart: monthStart, yearStart: yearStart,
-            monthly: null, yearly: null };
+            monthly: null, monthlyInfo: null, periods: [] };
           if (salaryFuture) salary.future = true;
           if (yearStart > today) salary.yearFuture = true;
           if (endInfo) salary.valEnd = salaryValue / endInfo.rate;
-          /* Bir aralığın (yıllık/aylık) maaş karşılaştırması:
-             başlangıç gününün kuruyla ay sonu/bugün kuru. */
-          var salaryRange = function (startKey) {
+          /* Bir aralığın maaş karşılaştırması: başlangıç
+             maaşının başlangıç kuruyla, bitiş maaşının bitiş
+             kuruyla döviz karşılığı. Maaş Ocak ve Temmuz'da
+             değiştiği için her aralık kendi maaşını kullanır. */
+          var salaryRange = function (startKey, rangeEndKey, startValue, endValue) {
             var startInfo = fxRateOnOrBefore(cur, startKey);
-            if (!startInfo || !endInfo) return null;
-            var valStart = salaryValue / startInfo.rate;
-            var valEnd = salaryValue / endInfo.rate;
+            var rangeEndInfo = fxRateOnOrBefore(cur, rangeEndKey);
+            if (!startInfo || !rangeEndInfo) return null;
+            var valStart = startValue / startInfo.rate;
+            var valEnd = endValue / rangeEndInfo.rate;
             var diff = valEnd - valStart;
             return {
-              start: startKey,
+              start: startKey, end: rangeEndKey,
+              startValue: startValue, endValue: endValue,
               startRate: startInfo.rate,
               startRateDate: startInfo.date,
+              endRate: rangeEndInfo.rate,
+              endRateDate: rangeEndInfo.date,
               valStart: valStart, valEnd: valEnd, diff: diff,
               pct: valStart > 0 ? diff / valStart * 100 : 0,
-              tlDiff: diff * endInfo.rate
+              tlDiff: diff * rangeEndInfo.rate
             };
           };
-          if (!salaryFuture) {
-            salary.monthly = salaryRange(monthStart);
-            if (salary.monthly) {
-              /* Eski alanlar aylık karşılaştırmayı gösterir */
-              salary.startRate = salary.monthly.startRate;
-              salary.startRateDate = salary.monthly.startRateDate;
-              salary.valStart = salary.monthly.valStart;
-              salary.diff = salary.monthly.diff;
-              salary.pct = salary.monthly.pct;
-              salary.tlDiff = salary.monthly.tlDiff;
+          var salaryOfKey = function (key) {
+            var found = salaryForMonth(key);
+            return found && found.value > 0 ? found.value : null;
+          };
+          /* Dönemler: 1. Dönem 01 Ocak-30 Haziran,
+             2. Dönem 01 Temmuz-31 Aralık. Seçili ayın
+             bitişinden sonrası gösterilmez; içinde bulunulan
+             dönemde bitiş bugündür. */
+          var periodDefs = [
+            { n: 1, start: dateStr(ym.y, 1, 1), periodEnd: dateStr(ym.y, 6, 30),
+              startKey: ym.y + "-01" },
+            { n: 2, start: dateStr(ym.y, 7, 1), periodEnd: dateStr(ym.y, 12, 31),
+              startKey: ym.y + "-07" }
+          ];
+          salary.periods = periodDefs.map(function (def) {
+            var rangeEnd = def.periodEnd < endKey ? def.periodEnd : endKey;
+            var info = { n: def.n, start: def.start, end: rangeEnd,
+              range: null, future: false, salaryMissing: false,
+              unavailable: false, endValue: null };
+            if (def.start > endKey || def.start > today) {
+              info.future = true;
+              info.end = def.periodEnd;
+              return info;
+            }
+            var startValue = salaryOfKey(def.startKey);
+            var endValue = salaryOfKey(rangeEnd.slice(0, 7));
+            info.endValue = endValue;
+            if (!startValue || !endValue) {
+              info.salaryMissing = true;
+              return info;
+            }
+            info.range = salaryRange(def.start, rangeEnd, startValue, endValue);
+            if (!info.range) info.unavailable = true;
+            return info;
+          });
+          /* Aylık: ayın 1'inden diğer ayın 1'ine */
+          var prevY = ym.m === 1 ? ym.y - 1 : ym.y;
+          var prevM = ym.m === 1 ? 12 : ym.m - 1;
+          var monthlyStart = dateStr(prevY, prevM, 1);
+          var monthlyInfo = { start: monthlyStart, end: monthStart,
+            future: false, salaryMissing: false, unavailable: false,
+            endValue: salaryValue };
+          if (monthStart > today) {
+            monthlyInfo.future = true;
+          } else {
+            var mStartValue = salaryOfKey(prevY + "-" + pad(prevM));
+            var mEndValue = salaryOfKey(ymKeyOf(ym));
+            monthlyInfo.endValue = mEndValue;
+            if (!mStartValue || !mEndValue) {
+              monthlyInfo.salaryMissing = true;
             } else {
-              salary.unavailable = true;
+              salary.monthly = salaryRange(monthlyStart, monthStart,
+                mStartValue, mEndValue);
+              if (!salary.monthly) monthlyInfo.unavailable = true;
             }
           }
-          if (!salary.yearFuture) {
-            salary.yearly = salaryRange(yearStart);
-            if (!salary.yearly) salary.yearlyUnavailable = true;
+          salary.monthlyInfo = monthlyInfo;
+          if (salary.monthly) {
+            salary.startRate = salary.monthly.startRate;
+            salary.startRateDate = salary.monthly.startRateDate;
+            salary.valStart = salary.monthly.valStart;
+            salary.diff = salary.monthly.diff;
+            salary.pct = salary.monthly.pct;
+            salary.tlDiff = salary.monthly.tlDiff;
           }
         }
         return {
-          cur: fxCurrency(cur), rows: rows,
+          cur: fxCurrency(cur), rows: rows, ym: { y: ym.y, m: ym.m },
           monthStart: monthStart, yearStart: yearStart,
           todayKey: today, endKey: endKey,
           monthEnded: monthEnded,
@@ -20805,8 +20863,11 @@
            dene (bugün ay aralığı çekilmiş olsa bile yıl başı
            kuru eksik olabilir; başarısız çekim failedSig ile
            tekrar tekrar denenmez) */
-        if (comp.salary && (comp.salary.unavailable ||
-            comp.salary.yearlyUnavailable)) {
+        if (comp.salary && ((comp.salary.monthlyInfo &&
+              comp.salary.monthlyInfo.unavailable) ||
+            (comp.salary.periods || []).some(function (per) {
+              return per.unavailable;
+            }))) {
           return true;
         }
         /* Ay bitmediyse bugünkü en son kur gerekir; bugün
@@ -20828,12 +20889,16 @@
           it.segments.forEach(function (seg) { dates.push(seg.date); });
         });
         if (earnings && earnings.salary > 0) {
-          /* Maaş yıllık (yıl başı) ve aylık (ay başı)
-             karşılaştırılır; iki başlangıç kuru da gerekir.
-             Gelecek ayın ay başı henüz gelmediyse yalnızca
-             yıl başı istenir. */
-          if (dateStr(ym.y, 1, 1) <= today) dates.push(dateStr(ym.y, 1, 1));
-          if (dateStr(ym.y, ym.m, 1) <= today) dates.push(dateStr(ym.y, ym.m, 1));
+          /* Maaş dönemlik (01 Ocak-30 Haziran, 01 Temmuz-
+             bugün/ay sonu) ve aylık (ayın 1'inden diğer ayın
+             1'ine) karşılaştırılır; bu tarihlerin kurları
+             gerekir. */
+          [dateStr(ym.y, 1, 1), dateStr(ym.y, 6, 30),
+           dateStr(ym.y, 7, 1),
+           dateStr(ym.m === 1 ? ym.y - 1 : ym.y, ym.m === 1 ? 12 : ym.m - 1, 1),
+           dateStr(ym.y, ym.m, 1)].forEach(function (d) {
+            if (d <= today && d <= endKey) dates.push(d);
+          });
         }
         if (!dates.length) return Promise.resolve(false);
         var earliest = dates[0];
@@ -21132,6 +21197,22 @@
         }
         return fxFetchHist(ym, items, earnings);
       }
+      function fxDateDots(dateKey) {
+        var parts = String(dateKey || "").split("-");
+        return parts.length === 3
+          ? parts[2] + "." + parts[1] + "." + parts[0] : "";
+      }
+      function fxMonthYearText(ym) {
+        return MONTH_NAMES[ym.m - 1] + " " + ym.y;
+      }
+      /* Kart başlığı: tarih üst satırda, yazı alt satırda,
+         arada boş satır yok */
+      function fxCardLabel(startKey, endKey, title) {
+        var dates = endKey && endKey !== startKey
+          ? fxDateDots(startKey) + " → " + fxDateDots(endKey)
+          : fxDateDots(startKey);
+        return dates + "\n" + title;
+      }
       function fxDayMonthText(dateKey) {
         var dt = parseDateStr(dateKey);
         return dt.getDate() + " " + MONTH_NAMES[dt.getMonth()];
@@ -21255,49 +21336,55 @@
             "ayın net maaşı kullanıldı.";
         if (sal.yearFuture) {
           return "Net maaşın " + netSalaryText(sal.value) +
-            "; bu yıl henüz başlamadığı için yıl başı ve ay başı " +
-            "kuru yok, maaşın döviz karşılığı yıl başlayınca " +
-            "hesaplanır." + ownNote;
+            "; bu yıl henüz başlamadığı için dönem ve ay " +
+            "karşılaştırması yıl başlayınca yapılır." + ownNote;
         }
-        var endDateText = fxFullDateText(comp.endKey);
-        var rangeSentence = function (label, range, startWord, endWord) {
-          var s = label + " (" + startWord + " " +
-            fxFullDateText(range.start) + " → " + endWord + " " +
-            endDateText + "): " + startWord + " kurla " +
+        var rangeSentence = function (label, range) {
+          var text = label + " (" + fxDateDots(range.start) + " → " +
+            fxDateDots(range.end) + "): başlangıç kurla " +
             (netSalaryHidden() ? "*****"
               : fmtMoneyNumber(range.valStart) + " " + comp.cur.sign) +
-            ", " + when + " kurla " +
+            ", bitiş kurla " +
             (netSalaryHidden() ? "*****"
               : fmtMoneyNumber(range.valEnd) + " " + comp.cur.sign) +
             " (" + (netSalaryHidden() ? "*****"
               : fxSignedPct(range.pct)) + ").";
           if (!netSalaryHidden() && Math.abs(range.pct) >= 0.05) {
-            s += range.diff > 0
+            text += range.diff > 0
               ? " Maaşının döviz karşılığı yaklaşık " +
                 fmtMoney(Math.abs(range.tlDiff)) + " arttı."
               : " Maaşının döviz karşılığı yaklaşık " +
                 fmtMoney(Math.abs(range.tlDiff)) + " azaldı.";
           }
-          return s;
+          return text;
         };
         var parts = ["Net maaşın " + netSalaryText(sal.value) +
-          "; döviz karşısında yıllık ve aylık karşılaştırdım."];
-        if (sal.yearly) {
-          parts.push(rangeSentence("Yıllık karşılaştırma",
-            sal.yearly, "yıl başı",
-            comp.monthEnded ? "ay sonu" : "bugün"));
-        } else {
-          parts.push("Yıllık karşılaştırma: yıl başı kuru " +
-            "alınamadığı için şu an hesaplanamadı.");
-        }
-        if (sal.future) {
-          parts.push("Aylık karşılaştırma: bu ay henüz " +
-            "başlamadığı için ay başı kuru yok; ay başlayınca, " +
-            "ayın kaçıncı günündeysek o güne kadar hesaplanır.");
+          "; döviz karşısında dönemlik ve aylık karşılaştırdım. " +
+          "Maaş Ocak ve Temmuz'da değiştiği için her dönemde " +
+          "o dönemin maaşı kullanıldı."];
+        (sal.periods || []).forEach(function (per) {
+          var label = per.n + ". Dönem";
+          if (per.future) {
+            parts.push(label + ": dönem başlayınca hesaplanır.");
+          } else if (per.salaryMissing) {
+            parts.push(label + ": dönem maaşı girilmediği için " +
+              "hesaplanamadı.");
+          } else if (per.range) {
+            parts.push(rangeSentence(label, per.range));
+          } else {
+            parts.push(label + ": dönem kuru alınamadığı için " +
+              "şu an hesaplanamadı.");
+          }
+        });
+        var mi = sal.monthlyInfo || {};
+        if (mi.future) {
+          parts.push("Aylık karşılaştırma: ay başlayınca, ayın " +
+            "1'inden diğer ayın 1'ine hesaplanır.");
+        } else if (mi.salaryMissing) {
+          parts.push("Aylık karşılaştırma: önceki ay maaşı " +
+            "girilmediği için hesaplanamadı.");
         } else if (sal.monthly) {
-          parts.push(rangeSentence("Aylık karşılaştırma",
-            sal.monthly, "ay başı",
-            fxSalaryMonthlyEndText(comp)));
+          parts.push(rangeSentence("Aylık karşılaştırma", sal.monthly));
         } else {
           parts.push("Aylık karşılaştırma: ay başı kuru " +
             "alınamadığı için şu an hesaplanamadı.");
@@ -21503,13 +21590,11 @@
           "ve görevleri aylık (görev günü → " +
           (comp.monthEnded ? "ay sonu" : "bugün") + ")" +
           (comp.salary
-            ? ", net maaşı hem yıllık (yıl başı → " +
+            ? ", net maaşı dönemlik (1. Dönem 01 Ocak-30 Haziran, " +
+              "2. Dönem 01 Temmuz-" +
               (comp.monthEnded ? "ay sonu" : "bugün") +
-              ") hem aylık (ay başı → " +
-              (comp.salary.future
-                ? "ayın kaçıncı günündeysek o gün"
-                : fxSalaryMonthlyEndText(comp)) +
-              ") karşılaştırdım"
+              ") ve aylık (ayın 1'inden diğer ayın 1'ine) " +
+              "karşılaştırdım"
             : " karşılaştırdım") + ".</p>";
         html += "<p><strong>Dolar, Euro veya Sterlin " +
           "düğmelerinden birine basarsan</strong> tablo, grafik ve " +
@@ -21632,16 +21717,20 @@
               }).join("+");
             }).join(",") + ":" +
             (comp.salary
-              ? (comp.salary.startRateDate || "") + ":" +
-                (comp.salary.startRate || 0) + ":" +
-                (comp.salary.yearly
-                  ? comp.salary.yearly.startRateDate + ":" +
-                    comp.salary.yearly.startRate
-                  : "") + ":" +
-                (comp.salary.future ? "f" : "") +
-                (comp.salary.unavailable ? "u" : "") +
-                (comp.salary.yearlyUnavailable ? "yu" : "") +
-                (comp.salary.yearFuture ? "yf" : "")
+              ? (comp.salary.periods || []).map(function (per) {
+                  return per.n + ":" + (per.range
+                    ? per.range.startRateDate + ":" + per.range.startRate +
+                      ":" + per.range.endRateDate + ":" + per.range.endRate +
+                      ":" + per.range.startValue + ":" + per.range.endValue
+                    : per.future ? "f" : per.salaryMissing ? "sm" : "u");
+                }).join(",") + ":" +
+                (comp.salary.monthly
+                  ? comp.salary.monthly.startRateDate + ":" +
+                    comp.salary.monthly.startRate + ":" +
+                    comp.salary.monthly.endRateDate + ":" +
+                    comp.salary.monthly.endRate
+                  : "mu") +
+                (comp.salary.yearFuture ? ":yf" : "")
               : "yok")
             : "yok");
       }
@@ -21749,9 +21838,24 @@
          kilitten biri kapalıyken ***** olur. */
       function fxSummaryCardData(comp, hide) {
         var sign = comp.cur.sign;
-        var endLabel = comp.monthEnded ? "Ay sonu" : "Bugün";
+        var ym = comp.ym || { y: parseDateStr(comp.monthStart).getFullYear(),
+          m: parseDateStr(comp.monthStart).getMonth() + 1 };
+        var monthYear = fxMonthYearText(ym);
         var cards = [];
         var salaryMask = netSalaryHidden();
+        function sectionData(label, amount, range, mask, noteText) {
+          var m = !!mask;
+          return {
+            label: label, hide: m,
+            amountText: amount === null || amount === undefined ? ""
+              : m ? "*****" : fmtMoney(amount),
+            fxThenText: range ? (m ? "*****" : fmtMoneyNumber(range.valStart) + " " + sign) : "",
+            fxEndText: range ? (m ? "*****" : fmtMoneyNumber(range.valEnd) + " " + sign) : "",
+            pctText: range ? (m ? "*****" : fxSignedPct(range.pct)) : "",
+            tone: range ? fxSummaryTone(range.pct, range.diff, m) : "flat",
+            noteText: noteText || ""
+          };
+        }
         function moneyCard(kind, label, amount, valThen, valEnd, pct, diff, mask) {
           var m = mask === undefined ? !!hide : !!mask;
           cards.push({
@@ -21771,17 +21875,17 @@
             pctText: "", tone: "flat", noteText: noteText
           });
         }
-        /* Tek kart: toplam üstte, ayrıntı (ek mesai ve
-           varsa sabit ödemeler) kartın içinde küçük
-           satırla; aynı sayıyı gösteren iki kart yok */
+        /* 1. kart: seçili ayın ek mesai değişimi */
+        var totalLabel = fxCardLabel(comp.monthStart, comp.endKey,
+          monthYear + " Ek Mesai Değişim (" + sign + ")");
         if (comp.flags.salaryMissing) {
-          noteCard("total", "Tamamlanmış görevler toplamı — aylık",
+          noteCard("total", totalLabel,
             "Ek mesai net maaş girilince hesaplanır" +
             (comp.fixed.amount > 0
               ? " · Sabit ödemeler: " + fmtMoney(comp.fixed.amount)
               : ""), "");
         } else {
-          moneyCard("total", "Tamamlanmış görevler toplamı — aylık",
+          moneyCard("total", totalLabel,
             comp.totalAmount, comp.totalThen, comp.totalEnd,
             comp.totalPct, comp.totalDiff);
           cards[cards.length - 1].noteText = hide
@@ -21794,49 +21898,74 @@
         }
         var sal = comp.salary;
         if (!sal) {
-          noteCard("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
-          noteCard("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
-        } else if (sal.yearFuture) {
-          noteCard("salary", "Net maaş — yıllık",
-            "Yıl başlayınca hesaplanır",
-            netSalaryText(sal.value), salaryMask);
-          noteCard("salary", "Net maaş — aylık",
-            "Ay başlayınca hesaplanır",
-            netSalaryText(sal.value), salaryMask);
+          cards.push({ kind: "salary", label: "", hide: salaryMask,
+            amountText: "", fxThenText: "", fxEndText: "", pctText: "",
+            tone: "flat", noteText: "",
+            sections: [1, 2].map(function (n) {
+              var start = dateStr(ym.y, n === 1 ? 1 : 7, 1);
+              var end = n === 1 ? dateStr(ym.y, 6, 30) : comp.endKey;
+              return sectionData(fxCardLabel(start, end,
+                "Net Maaş " + n + ". Dönem Değişim (" + sign + ")"),
+                null, null, salaryMask, "Net maaş girilmedi");
+            }) });
+          var prevY0 = ym.m === 1 ? ym.y - 1 : ym.y;
+          var prevM0 = ym.m === 1 ? 12 : ym.m - 1;
+          noteCard("salary",
+            fxCardLabel(dateStr(prevY0, prevM0, 1), comp.monthStart,
+              "Net Maaş Aylık Değişim (" + sign + ")"),
+            "Net maaş girilmedi", "", salaryMask);
         } else {
-          /* Yıllık: yıl başı → ay sonu/bugün */
-          if (sal.yearly) {
-            moneyCard("salary", "Net maaş — yıllık (yıl başı → " +
-              (comp.monthEnded ? "ay sonu" : "bugün") + ")",
-              sal.value, sal.yearly.valStart, sal.yearly.valEnd,
-              sal.yearly.pct, sal.yearly.diff, salaryMask);
-          } else {
-            noteCard("salary", "Net maaş — yıllık",
-              "Yıl başı kuru alınamadı",
-              netSalaryText(sal.value), salaryMask);
-          }
-          /* Aylık: ay başı → ay sonu/bugün (ayın kaçıncı
-             günündeysek bugüne kadar) */
-          if (sal.future) {
-            noteCard("salary", "Net maaş — aylık",
+          /* 2. kart: iki dönem ayrı ayrı, tek kart içinde */
+          cards.push({ kind: "salary", label: "", hide: salaryMask,
+            amountText: "", fxThenText: "", fxEndText: "", pctText: "",
+            tone: "flat", noteText: "",
+            sections: (sal.periods || []).map(function (per) {
+              var label = fxCardLabel(per.start, per.end,
+                "Net Maaş " + per.n + ". Dönem Değişim (" + sign + ")");
+              if (per.future) {
+                return sectionData(label, null, null, salaryMask,
+                  per.n + ". dönem başlayınca hesaplanır");
+              }
+              if (per.salaryMissing) {
+                return sectionData(label, per.endValue, null, salaryMask,
+                  per.n + ". dönem maaşı girilmedi");
+              }
+              if (!per.range) {
+                return sectionData(label, per.endValue, null, salaryMask,
+                  "Dönem kuru alınamadı");
+              }
+              return sectionData(label, per.range.endValue, per.range,
+                salaryMask, "");
+            }) });
+          /* 3. kart: ayın 1'inden diğer ayın 1'ine */
+          var mi = sal.monthlyInfo || {};
+          var monthlyLabel = fxCardLabel(mi.start, mi.end,
+            "Net Maaş Aylık Değişim (" + sign + ")");
+          if (mi.future) {
+            noteCard("salary", monthlyLabel,
               "Ay başlayınca hesaplanır",
               netSalaryText(sal.value), salaryMask);
+          } else if (mi.salaryMissing) {
+            noteCard("salary", monthlyLabel,
+              "Önceki ay maaşı girilmedi",
+              mi.endValue ? netSalaryText(mi.endValue) : "", salaryMask);
           } else if (sal.monthly) {
-            moneyCard("salary", "Net maaş — aylık (ay başı → " +
-              fxSalaryMonthlyEndShort(comp) + ")",
-              sal.value, sal.monthly.valStart, sal.monthly.valEnd,
-              sal.monthly.pct, sal.monthly.diff, salaryMask);
+            moneyCard("salary", monthlyLabel,
+              sal.monthly.endValue, sal.monthly.valStart,
+              sal.monthly.valEnd, sal.monthly.pct, sal.monthly.diff,
+              salaryMask);
           } else {
-            noteCard("salary", "Net maaş — aylık",
+            noteCard("salary", monthlyLabel,
               "Ay başı kuru alınamadı",
               netSalaryText(sal.value), salaryMask);
           }
+          /* 4. kart: net maaş + ek mesai toplamı */
           if (comp.paidCount > 0 &&
               typeof sal.valEnd === "number") {
             cards.push({
               kind: "grand", hide: !!hide || salaryMask,
-              label: "Maaş + tamamlanmış görev alacakları (" +
-                endLabel.toLocaleLowerCase("tr-TR") + ")",
+              label: fxCardLabel(comp.endKey, null,
+                "Net Maaş + " + monthYear + " Ek Mesai Toplamı (" + sign + ")"),
               amountText: (hide || salaryMask) ? "*****"
                 : fmtMoneyNumber(sal.valEnd + comp.totalEnd) + " " + sign,
               fxThenText: "", fxEndText: "", pctText: "",
@@ -21859,9 +21988,20 @@
         var hasFixed = paid.some(function (it) {
           return it.kind === "fixed" && it.amount > 0;
         });
-        var monthEnded = fxMonthEndKey(ym) < fxTodayKey();
-        var endWord = monthEnded ? "ay sonu" : "bugün";
+        var sign = fxCurrency(fxChartState.cur).sign;
+        var monthYear = fxMonthYearText(ym);
+        var monthStart = dateStr(ym.y, ym.m, 1);
+        var monthEnd = fxMonthEndKey(ym);
+        var endKey = monthEnd < fxTodayKey() ? monthEnd : fxTodayKey();
         var cards = [];
+        function maskedSection(label, amountText, noteText) {
+          return { label: label, hide: true,
+            amountText: amountText || "*****",
+            fxThenText: noteText ? "" : "*****",
+            fxEndText: noteText ? "" : "*****",
+            pctText: noteText ? "" : "*****",
+            tone: "flat", noteText: noteText || "" };
+        }
         function masked(kind, label, amountText) {
           cards.push({
             kind: kind, label: label, hide: true,
@@ -21870,11 +22010,6 @@
             pctText: "*****", tone: "flat", noteText: ""
           });
         }
-        /* Net maaş göz simgesiyle açılmışsa kurlar olmasa bile
-           maaş tutarı kartta görünür; döviz karşılığı ***** kalır. */
-        var salaryAmountText = (!netSalaryHidden() &&
-          earnings && earnings.salary > 0)
-          ? fmtMoney(earnings.salary) : "*****";
         function note(kind, label, noteText, amountText) {
           cards.push({
             kind: kind, label: label, hide: true,
@@ -21882,52 +22017,68 @@
             pctText: "", tone: "flat", noteText: noteText
           });
         }
+        var salaryAmountText = (!netSalaryHidden() &&
+          earnings && earnings.salary > 0)
+          ? fmtMoney(earnings.salary) : "*****";
+        var totalLabel = fxCardLabel(monthStart, endKey,
+          monthYear + " Ek Mesai Değişim (" + sign + ")");
         if (salaryMissing) {
-          note("total", "Tamamlanmış görevler toplamı — aylık",
+          note("total", totalLabel,
             "Ek mesai net maaş girilince hesaplanır", "");
         } else {
-          masked("total", "Tamamlanmış görevler toplamı — aylık");
+          masked("total", totalLabel);
           cards[cards.length - 1].noteText =
             "Ek mesai: *****" +
             (hasFixed ? " · Sabit ödemeler: *****" : "");
         }
+        var prevY = ym.m === 1 ? ym.y - 1 : ym.y;
+        var prevM = ym.m === 1 ? 12 : ym.m - 1;
+        var monthlyLabel = fxCardLabel(dateStr(prevY, prevM, 1), monthStart,
+          "Net Maaş Aylık Değişim (" + sign + ")");
+        var periodSections = [1, 2].map(function (n) {
+          var start = dateStr(ym.y, n === 1 ? 1 : 7, 1);
+          var periodEnd = n === 1 ? dateStr(ym.y, 6, 30) : dateStr(ym.y, 12, 31);
+          var end = periodEnd < endKey ? periodEnd : endKey;
+          var label = fxCardLabel(start, start > endKey ? periodEnd : end,
+            "Net Maaş " + n + ". Dönem Değişim (" + sign + ")");
+          if (!earnings || !(earnings.salary > 0)) {
+            return maskedSection(label, "", "Net maaş girilmedi");
+          }
+          if (start > endKey || start > fxTodayKey()) {
+            return maskedSection(label, "",
+              n + ". dönem başlayınca hesaplanır");
+          }
+          var endSal = salaryForMonth(end.slice(0, 7));
+          var amountText = (!netSalaryHidden() && endSal && endSal.value > 0)
+            ? fmtMoney(endSal.value) : "*****";
+          return maskedSection(label, amountText, "");
+        });
+        cards.push({ kind: "salary", label: "", hide: true,
+          amountText: "", fxThenText: "", fxEndText: "", pctText: "",
+          tone: "flat", noteText: "", sections: periodSections });
         if (!earnings || !(earnings.salary > 0)) {
-          note("salary", "Net maaş — yıllık", "Net maaş girilmedi", "");
-          note("salary", "Net maaş — aylık", "Net maaş girilmedi", "");
-        } else if (dateStr(ym.y, 1, 1) > fxTodayKey()) {
-          note("salary", "Net maaş — yıllık",
-            "Yıl başlayınca hesaplanır", salaryAmountText);
-          note("salary", "Net maaş — aylık",
-            "Ay başlayınca hesaplanır", salaryAmountText);
+          note("salary", monthlyLabel, "Net maaş girilmedi", "");
+        } else if (monthStart > fxTodayKey()) {
+          note("salary", monthlyLabel, "Ay başlayınca hesaplanır",
+            salaryAmountText);
         } else {
-          masked("salary", "Net maaş — yıllık (yıl başı → " +
-            endWord + ")", salaryAmountText);
-          if (dateStr(ym.y, ym.m, 1) > fxTodayKey()) {
-            note("salary", "Net maaş — aylık",
-              "Ay başlayınca hesaplanır", salaryAmountText);
-          } else {
-            var monthlyEnd = monthEnded ? "ay sonu"
-              : "bugün (ayın " + new Date().getDate() + ". günü)";
-            masked("salary", "Net maaş — aylık (ay başı → " +
-              monthlyEnd + ")", salaryAmountText);
-          }
-          if (paid.length > 0) {
-            cards.push({
-              kind: "grand", hide: true,
-              label: "Maaş + tamamlanmış görev alacakları (" + endWord + ")",
-              amountText: "*****", fxThenText: "", fxEndText: "",
-              pctText: "", tone: "flat", noteText: ""
-            });
-          }
+          masked("salary", monthlyLabel, salaryAmountText);
+        }
+        if (earnings && earnings.salary > 0 && paid.length > 0) {
+          cards.push({
+            kind: "grand", hide: true,
+            label: fxCardLabel(endKey, null,
+              "Net Maaş + " + monthYear + " Ek Mesai Toplamı (" + sign + ")"),
+            amountText: "*****", fxThenText: "", fxEndText: "",
+            pctText: "", tone: "flat", noteText: ""
+          });
         }
         return cards;
       }
       function fxSummaryCardsHtml(cards) {
         if (!cards || !cards.length) return "";
-        return "<div class='fx-summary'>" + cards.map(function (c) {
-          var html = "<div class='fx-summary-card kind-" + c.kind +
-            (c.hide ? " is-hidden" : "") + "'>" +
-            "<div class='fx-summary-head'>" +
+        function sectionHtml(c) {
+          var html = "<div class='fx-summary-head'>" +
             "<span class='fx-summary-label'>" + esc(c.label) + "</span>";
           if (c.pctText) {
             html += "<span class='fx-summary-pct " + c.tone + "'>" +
@@ -21951,7 +22102,17 @@
           if (c.noteText) {
             html += "<div class='fx-summary-note'>" + esc(c.noteText) + "</div>";
           }
-          return html + "</div>";
+          return html;
+        }
+        return "<div class='fx-summary'>" + cards.map(function (c) {
+          var inner = c.sections && c.sections.length
+            ? c.sections.map(function (sec) {
+                return "<div class='fx-summary-section'>" +
+                  sectionHtml(sec) + "</div>";
+              }).join("")
+            : sectionHtml(c);
+          return "<div class='fx-summary-card kind-" + c.kind +
+            (c.hide ? " is-hidden" : "") + "'>" + inner + "</div>";
         }).join("") + "</div>";
       }
       function fxSummaryHtml(comp, hide) {
@@ -22038,13 +22199,11 @@
             : "bugünkü") +
           " kurla karşılaştırılır." +
           (comp.salary
-            ? " Net maaş hem yıllık (yıl başı → " +
+            ? " Net maaş dönemlik (1. Dönem 01 Ocak-30 Haziran, " +
+              "2. Dönem 01 Temmuz-" +
               (comp.monthEnded ? "ay sonu" : "bugün") +
-              ") hem aylık (ay başı → " +
-              (comp.salary.future
-                ? "ayın kaçıncı günündeysek o gün"
-                : fxSalaryMonthlyEndText(comp)) +
-              ") karşılaştırılır."
+              ") ve aylık (ayın 1'inden diğer ayın 1'ine) " +
+              "karşılaştırılır."
             : "") +
           (comp.endRate > 0
             ? " Karşılaştırma kuru: 1 " + comp.cur.sign + " = " +
