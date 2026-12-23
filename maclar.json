@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T10:43:49+02:00",
+ "guncelleme": "2026-12-23T11:04:36+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2461,68 +2461,8 @@
   {
    "ad": "BTM 1.Lig Beyaz Grup",
    "slug": "digiturk-kibris-btm-1lig-beyaz-grup",
-   "hafta": 10,
+   "hafta": 11,
    "maclar": [
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "Ağırdağ Boğaz TSK",
-     "dep": "Akdeniz KVSD",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 4,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/agirdag-bogaz-tsk.webp",
-     "depLogo": "armalar/akdeniz-kvsd.webp"
-    },
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "T. Ersalıcı Tepebaşı SK",
-     "dep": "Binatlı YSK",
-     "saha": "Çamlıbel Ahmet Ratip Okkan Stadı",
-     "skorEv": 6,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/t-ersalici-tepebasi-sk.webp",
-     "depLogo": "armalar/binatli-ysk.webp"
-    },
-    {
-     "tarih": "2026-12-15",
-     "saat": "14:00",
-     "ev": "Yalova SK",
-     "dep": "Çamlıbel SKD",
-     "saha": "Bostancı Tahsin Mertekçi Stadı",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/yalova-sk.webp",
-     "depLogo": "armalar/camlibel-skd.webp"
-    },
-    {
-     "tarih": "2026-12-16",
-     "saat": "14:00",
-     "ev": "Denizli SK",
-     "dep": "Ortaköy SK",
-     "saha": "Denizli Bilal İyigün Stadı",
-     "skorEv": 2,
-     "skorDep": 7,
-     "durum": "oynandi",
-     "evLogo": "armalar/denizli-sk.webp",
-     "depLogo": "armalar/ortakoy-sk.webp"
-    },
-    {
-     "tarih": "2026-12-16",
-     "saat": "14:00",
-     "ev": "Ysabel Pınarbaşı ÇSK",
-     "dep": "Girne Halk Evi SK",
-     "saha": "Pınarbaşı Stadı",
-     "skorEv": 4,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/ysabel-pinarbasi-csk.webp",
-     "depLogo": "armalar/girne-halk-evi-sk.webp"
-    },
     {
      "tarih": "2026-12-20",
      "saat": "10:45",
@@ -3483,7 +3423,7 @@
      "saat": "14:30",
      "ev": "M. Hacıali Yılmazköy SK",
      "dep": "Lefke TSK",
-     "saha": "Yılmazköy Mustafa Üçöz Stadı",
+     "saha": "Güzelyurt Besim Erdenay Sahası",
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
