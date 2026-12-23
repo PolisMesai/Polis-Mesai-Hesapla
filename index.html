@@ -718,7 +718,7 @@
       .fx-summary-label {
         min-width: 0; overflow-wrap: break-word;
         white-space: pre-line;
-        font-size: clamp(.8rem, 3.6vw, .94rem); line-height: 1.25;
+        font-size: clamp(.76rem, 3.35vw, .88rem); line-height: 1.25;
         font-weight: 900; color: var(--fx-note-ink);
       }
       .fx-summary-section + .fx-summary-section {
@@ -731,7 +731,7 @@
       .kind-salary .fx-summary-label { color: var(--fx-salary-ink); }
       .kind-grand .fx-summary-label { color: var(--fx-grand-ink); }
       .fx-summary-pct {
-        flex: 0 0 auto; white-space: nowrap; padding: 3px 9px;
+        flex: 0 0 auto; white-space: nowrap; padding: 3px 7px;
         border-radius: 999px; color: #ffffff; background: var(--fx-flat-bg);
         font-size: clamp(.82rem, 3.8vw, .95rem); font-weight: 900;
         font-variant-numeric: tabular-nums; line-height: 1.35;
@@ -20768,37 +20768,29 @@
             var found = salaryForMonth(key);
             return found && found.value > 0 ? found.value : null;
           };
-          /* Dönemler: 1. Dönem 01 Ocak-30 Haziran,
-             2. Dönem 01 Temmuz-31 Aralık. Seçili ayın
-             bitişinden sonrası gösterilmez; içinde bulunulan
-             dönemde bitiş bugündür. */
-          var periodDefs = [
-            { n: 1, start: dateStr(ym.y, 1, 1), periodEnd: dateStr(ym.y, 6, 30),
-              startKey: ym.y + "-01" },
-            { n: 2, start: dateStr(ym.y, 7, 1), periodEnd: dateStr(ym.y, 12, 31),
-              startKey: ym.y + "-07" }
-          ];
-          salary.periods = periodDefs.map(function (def) {
-            var rangeEnd = def.periodEnd < endKey ? def.periodEnd : endKey;
-            var info = { n: def.n, start: def.start, end: rangeEnd,
-              range: null, future: false, salaryMissing: false,
-              unavailable: false, endValue: null };
-            if (def.start > endKey || def.start > today) {
-              info.future = true;
-              info.end = def.periodEnd;
+          /* Dönemler: tarihler fxPeriodDates ile bulunur;
+             her dönem kendi başlangıç maaşını kullanır
+             (Ocak / Haziran-Temmuz), bitiş maaşı bitiş
+             ayının maaşıdır. */
+          salary.periods = fxPeriodDates(ym, endKey, today)
+            .map(function (def) {
+              var info = { n: def.n, start: def.start, end: def.end,
+                range: null, future: !!def.future,
+                salaryMissing: false, unavailable: false,
+                endValue: null };
+              if (info.future) return info;
+              var startValue = salaryOfKey(def.startSalaryKey);
+              var endValue = salaryOfKey(def.end.slice(0, 7));
+              info.endValue = endValue;
+              if (!startValue || !endValue) {
+                info.salaryMissing = true;
+                return info;
+              }
+              info.range = salaryRange(def.start, def.end,
+                startValue, endValue);
+              if (!info.range) info.unavailable = true;
               return info;
-            }
-            var startValue = salaryOfKey(def.startKey);
-            var endValue = salaryOfKey(rangeEnd.slice(0, 7));
-            info.endValue = endValue;
-            if (!startValue || !endValue) {
-              info.salaryMissing = true;
-              return info;
-            }
-            info.range = salaryRange(def.start, rangeEnd, startValue, endValue);
-            if (!info.range) info.unavailable = true;
-            return info;
-          });
+            });
           /* Aylık: ayın 1'inden diğer ayın 1'ine */
           var prevY = ym.m === 1 ? ym.y - 1 : ym.y;
           var prevM = ym.m === 1 ? 12 : ym.m - 1;
@@ -21212,6 +21204,50 @@
           ? fxDateDots(startKey) + " → " + fxDateDots(endKey)
           : fxDateDots(startKey);
         return dates + "\n" + title;
+      }
+      /* Dönem tarihleri: 1. Dönem Ocak içinde günlük
+         (01.01 → bugün), sonra ay sonu dönem başına göre
+         (01.01 → önceki ay sonu; bitince 30.06).
+         2. Dönem Temmuz'da Haziran'a göre (30.06 → 01.07),
+         Ağustos'tan sonra Temmuz'a göre ay sonu
+         (01.07 → önceki ay sonu; bitince 31.12).
+         Kesin belli olana kadar son biten ayın sonu yazılır. */
+      function fxPeriodDates(ym, endKey, today) {
+        var lastCompletedMonthEnd = function (capKey) {
+          if (endKey >= capKey) return capKey;
+          var dt = parseDateStr(endKey);
+          var monthEnd = new Date(dt.getFullYear(), dt.getMonth() + 1, 0);
+          if (dt.getDate() === monthEnd.getDate()) return endKey;
+          var prevEnd = new Date(dt.getFullYear(), dt.getMonth(), 0);
+          return dateStr(prevEnd.getFullYear(),
+            prevEnd.getMonth() + 1, prevEnd.getDate());
+        };
+        var p1Start = dateStr(ym.y, 1, 1);
+        var p1End;
+        if (endKey < dateStr(ym.y, 1, 31) && ym.m === 1) {
+          p1End = endKey;
+        } else {
+          p1End = lastCompletedMonthEnd(dateStr(ym.y, 6, 30));
+        }
+        var p2;
+        if (endKey < dateStr(ym.y, 7, 1)) {
+          p2 = { n: 2, start: dateStr(ym.y, 7, 1),
+            end: dateStr(ym.y, 12, 31), future: true,
+            startSalaryKey: ym.y + "-07" };
+        } else if (ym.m === 7 && endKey < dateStr(ym.y, 7, 31)) {
+          p2 = { n: 2, start: dateStr(ym.y, 6, 30),
+            end: dateStr(ym.y, 7, 1), future: false,
+            startSalaryKey: ym.y + "-06" };
+        } else {
+          p2 = { n: 2, start: dateStr(ym.y, 7, 1),
+            end: lastCompletedMonthEnd(dateStr(ym.y, 12, 31)),
+            future: false, startSalaryKey: ym.y + "-07" };
+        }
+        return [
+          { n: 1, start: p1Start, end: p1End,
+            future: p1Start > today, startSalaryKey: ym.y + "-01" },
+          p2
+        ];
       }
       function fxDayMonthText(dateKey) {
         var dt = parseDateStr(dateKey);
@@ -21901,13 +21937,12 @@
           cards.push({ kind: "salary", label: "", hide: salaryMask,
             amountText: "", fxThenText: "", fxEndText: "", pctText: "",
             tone: "flat", noteText: "",
-            sections: [1, 2].map(function (n) {
-              var start = dateStr(ym.y, n === 1 ? 1 : 7, 1);
-              var end = n === 1 ? dateStr(ym.y, 6, 30) : comp.endKey;
-              return sectionData(fxCardLabel(start, end,
-                "Net Maaş " + n + ". Dönem Değişim (" + sign + ")"),
-                null, null, salaryMask, "Net maaş girilmedi");
-            }) });
+            sections: fxPeriodDates(ym, comp.endKey, comp.todayKey)
+              .map(function (def) {
+                return sectionData(fxCardLabel(def.start, def.end,
+                  "Net Maaş " + def.n + ". Dönem Değişim (" + sign + ")"),
+                  null, null, salaryMask, "Net maaş girilmedi");
+              }) });
           var prevY0 = ym.m === 1 ? ym.y - 1 : ym.y;
           var prevM0 = ym.m === 1 ? 12 : ym.m - 1;
           noteCard("salary",
@@ -22035,24 +22070,22 @@
         var prevM = ym.m === 1 ? 12 : ym.m - 1;
         var monthlyLabel = fxCardLabel(dateStr(prevY, prevM, 1), monthStart,
           "Net Maaş Aylık Değişim (" + sign + ")");
-        var periodSections = [1, 2].map(function (n) {
-          var start = dateStr(ym.y, n === 1 ? 1 : 7, 1);
-          var periodEnd = n === 1 ? dateStr(ym.y, 6, 30) : dateStr(ym.y, 12, 31);
-          var end = periodEnd < endKey ? periodEnd : endKey;
-          var label = fxCardLabel(start, start > endKey ? periodEnd : end,
-            "Net Maaş " + n + ". Dönem Değişim (" + sign + ")");
-          if (!earnings || !(earnings.salary > 0)) {
-            return maskedSection(label, "", "Net maaş girilmedi");
-          }
-          if (start > endKey || start > fxTodayKey()) {
-            return maskedSection(label, "",
-              n + ". dönem başlayınca hesaplanır");
-          }
-          var endSal = salaryForMonth(end.slice(0, 7));
-          var amountText = (!netSalaryHidden() && endSal && endSal.value > 0)
-            ? fmtMoney(endSal.value) : "*****";
-          return maskedSection(label, amountText, "");
-        });
+        var periodSections = fxPeriodDates(ym, endKey, fxTodayKey())
+          .map(function (def) {
+            var label = fxCardLabel(def.start, def.end,
+              "Net Maaş " + def.n + ". Dönem Değişim (" + sign + ")");
+            if (!earnings || !(earnings.salary > 0)) {
+              return maskedSection(label, "", "Net maaş girilmedi");
+            }
+            if (def.future) {
+              return maskedSection(label, "",
+                def.n + ". dönem başlayınca hesaplanır");
+            }
+            var endSal = salaryForMonth(def.end.slice(0, 7));
+            var amountText = (!netSalaryHidden() && endSal && endSal.value > 0)
+              ? fmtMoney(endSal.value) : "*****";
+            return maskedSection(label, amountText, "");
+          });
         cards.push({ kind: "salary", label: "", hide: true,
           amountText: "", fxThenText: "", fxEndText: "", pctText: "",
           tone: "flat", noteText: "", sections: periodSections });
