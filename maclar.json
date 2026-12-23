@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T14:10:10+02:00",
+ "guncelleme": "2026-12-23T14:35:20+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2785,68 +2785,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Elit Lig",
    "slug": "u17-elit-lig-245",
-   "hafta": 12,
+   "hafta": 13,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Dumlupınar TSK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 2,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/dumlupinar-tsk.webp",
-     "depLogo": "armalar/magusa-turk-gucu.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "09:00",
-     "ev": "Yenicami AK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": 1,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/yenicami-ak.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Binatlı YSK",
-     "dep": "Doğan Türk Birliği",
-     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
-     "skorEv": 1,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/binatli-ysk.webp",
-     "depLogo": "armalar/dogan-turk-birligi.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Gönyeli SK",
-     "dep": "DND L. Gençler Birliği SK",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "armalar/gonyeli-sk.webp",
-     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
-    },
-    {
-     "tarih": "2026-12-13",
-     "saat": "09:00",
-     "ev": "Türk Ocağı Limasol SK",
-     "dep": "Çetinkaya TSK",
-     "saha": "Arkın Bellapais Stadı",
-     "skorEv": 1,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
-     "depLogo": "armalar/cetinkaya-tsk.webp"
-    },
     {
      "tarih": "2026-12-19",
      "saat": "14:30",
@@ -4123,44 +4063,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup",
    "slug": "digiturk-kibris-u17-bolgesel-lig-5grup",
-   "hafta": 6,
+   "hafta": 7,
    "maclar": [
-    {
-     "tarih": "2026-12-12",
-     "saat": "11:30",
-     "ev": "Maraş GSK",
-     "dep": "Civisil SK",
-     "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": 5,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/maras-gsk.webp",
-     "depLogo": "armalar/civisil-sk.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Mutluyaka HSK",
-     "dep": "Mehmetçik TÇBSK",
-     "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": 2,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "armalar/mutluyaka-hsk.webp",
-     "depLogo": "armalar/mehmetcik-tcbsk.webp"
-    },
-    {
-     "tarih": "2026-12-12",
-     "saat": "14:30",
-     "ev": "Tuzlaspor",
-     "dep": "1461 İskele Trabzonspor",
-     "saha": "Tuzla Stadı",
-     "skorEv": 0,
-     "skorDep": 5,
-     "durum": "oynandi",
-     "evLogo": "armalar/tuzlaspor.webp",
-     "depLogo": "armalar/1461-i-skele-trabzonspor.webp"
-    },
     {
      "tarih": "2026-12-20",
      "saat": "09:00",
