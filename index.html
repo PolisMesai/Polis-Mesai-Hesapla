@@ -17717,15 +17717,31 @@
         if (dutySaha(d)) other.push("Yer: " + dutySaha(d));
         return other;
       }
-      function dutyShareMessage(d, question, name, swaps) {
-        var lines = dutyShareBlockLines(d);
+      function shareSwapNamesText(swaps) {
+        if (!swaps || !swaps.length) return "";
+        if (swaps.length === 1) return swaps[0];
+        return swaps.slice(0, -1).join(", ") + " ve " + swaps[swaps.length - 1];
+      }
+      /* Tek soru cümlesi kuralı: değiştirilecek görev ekliyse ve
+         "Yerime gitmek isteyen var mı?" seçili değilse cümle
+         "Bu görevimi/görevlerimi, ... ile değiştirmek isteyen
+         var mı?" olur; ayrıca düğme cümlesi yazılmaz. Yerime
+         seçiliyse yalnızca o cümle çıkar. Görev ekli değilse
+         seçili düğmenin cümlesi, hiçbiri seçili değilse
+         varsayılan cümle çıkar. */
+      function shareQuestionText(question, swaps, combined) {
         if (swaps && swaps.length &&
             question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("", "Bu görevimi, " + (swaps.length>1?swaps.slice(0,-1).join(", ")+" ve "+swaps[swaps.length-1]:swaps[0]) + " ile değiştirmek isteyen var mı?", "");
-        } else {
-          lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
+          return (combined ? "Bu görevlerimi, " : "Bu görevimi, ") +
+            shareSwapNamesText(swaps) +
+            " ile değiştirmek isteyen var mı?";
         }
-        if (name) lines.push(name);
+        return question || "Değiştirmek veya yerime gitmek isteyen var mı?";
+      }
+      function dutyShareMessage(d, question, name, swaps) {
+        var lines = dutyShareBlockLines(d);
+        lines.push("", shareQuestionText(question, swaps, false));
+        if (name) lines.push("", name);
         return lines.join("\n");
       }
       /* Birleşik mesaj: görev blokları alt alta, aralarında boş
@@ -17735,14 +17751,8 @@
           return dutyShareBlockLines(d).join("\n");
         });
         var lines = [blocks.join("\n\n"), "",
-          question || "Değiştirmek veya yerime gitmek isteyen var mı?"];
-        if (swaps && swaps.length &&
-            question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("", "Değiştirmek istediği görevler:");
-          swaps.forEach(function (x) { lines.push("-" + x); });
-          lines.push("");
-        }
-        if (name) lines.push(name);
+          shareQuestionText(question, swaps, true)];
+        if (name) lines.push("", name);
         return lines.join("\n");
       }
       /* Mesaj metni dokununca klavyeyle düzenlenebilir. Soru
@@ -17773,51 +17783,77 @@
         }
         return -1;
       }
-      function patchShareQuestionLine(lines) {
-        var q = (dutyShareState.swaps.length && dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Bu görevimi, " + (dutyShareState.swaps.length>1?dutyShareState.swaps.slice(0,-1).join(", ")+" ve "+dutyShareState.swaps[dutyShareState.swaps.length-1]:dutyShareState.swaps[0]) + " ile değiştirmek isteyen var mı?"
-          : (dutyShareState.question || DUTY_SHARE_QUESTIONS[0]);
-        var idx = shareQuestionLineIndex(lines);
-        if (idx !== -1) { lines[idx] = q; return lines; }
-        var swapIdx = shareSwapLineIndex(lines);
-        if (swapIdx !== -1) { lines.splice(swapIdx, 0, q); return lines; }
-        if (dutyShareState.name) {
-          var nameIdx = lines.lastIndexOf(dutyShareState.name);
-          if (nameIdx !== -1) {
-            lines.splice(nameIdx, 0, q);
-            return lines;
+      function isShareQuestionTextLine(line) {
+        var t = String(line || "").trim();
+        return DUTY_SHARE_QUESTIONS.indexOf(t) !== -1 ||
+          /^Bu görev(ler)?imi, .+ ile değiştirmek isteyen var mı\?$/.test(t) ||
+          /isteyen var mı\?$/.test(t);
+      }
+      function patchShareCanonicalLine(lines) {
+        var desired = shareQuestionText(dutyShareState.question,
+          dutyShareState.swaps, dutyShareState.combined);
+        var out = [];
+        var insertAt = -1;
+        for (var i = 0; i < lines.length; i++) {
+          var t = String(lines[i] || "").trim();
+          if (t.indexOf("Değiştirmek istediği görevler:") === 0 ||
+              t.indexOf("Değiştirmek istediğim görevler:") === 0) {
+            if (insertAt === -1) insertAt = out.length;
+            /* Eski düzenin tireli görev satırları da kalkar */
+            while (i + 1 < lines.length &&
+                   /^\s*-\s*\S/.test(String(lines[i + 1] || ""))) i++;
+            continue;
+          }
+          if (isShareQuestionTextLine(lines[i])) {
+            if (insertAt === -1) insertAt = out.length;
+            continue;
+          }
+          out.push(lines[i]);
+        }
+        if (insertAt === -1) {
+          if (dutyShareState.name) {
+            var nameIdx = out.lastIndexOf(dutyShareState.name);
+            insertAt = nameIdx !== -1 ? nameIdx : out.length;
+          } else {
+            insertAt = out.length;
           }
         }
-        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push(q);
-        return lines;
+        /* Cümlenin üstünde ve altında tek boş satır kalır */
+        while (insertAt > 0 && !String(out[insertAt - 1] || "").trim()) {
+          out.splice(insertAt - 1, 1);
+          insertAt--;
+        }
+        while (insertAt < out.length && !String(out[insertAt] || "").trim()) {
+          out.splice(insertAt, 1);
+        }
+        var block = [];
+        if (insertAt > 0) block.push("");
+        block.push(desired);
+        if (insertAt < out.length) block.push("");
+        out.splice.apply(out, [insertAt, 0].concat(block));
+        return out;
+      }
+      function patchShareQuestionLine(lines) {
+        return patchShareCanonicalLine(lines);
       }
       function patchShareSwapLine(lines) {
-        var desired = (dutyShareState.swaps.length &&
-            dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Bu görevimi, " + (dutyShareState.swaps.length>1?dutyShareState.swaps.slice(0,-1).join(", ")+" ve "+dutyShareState.swaps[dutyShareState.swaps.length-1]:dutyShareState.swaps[0]) + " ile değiştirmek isteyen var mı?"
-          : null;
-        var idx = shareSwapLineIndex(lines);
-        if (!desired) {
-          if (idx !== -1) lines.splice(idx, 1);
-          return lines;
-        }
-        if (idx !== -1) { lines.splice.apply(lines, [idx, 1].concat(desired.split("\n"))); return lines; }
-        var qIdx = shareQuestionLineIndex(lines);
-        if (qIdx !== -1) { lines.splice.apply(lines, [qIdx + 1, 0].concat(desired.split("\n"))); return lines; }
-        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push.apply(lines, desired.split("\n"));
-        return lines;
+        return patchShareCanonicalLine(lines);
       }
       function patchShareNameLine(lines, prevName) {
         var name = dutyShareState.name;
         if (!name) return lines;
-        if (prevName && prevName !== name) {
-          var prevIdx = lines.lastIndexOf(prevName);
-          if (prevIdx !== -1) { lines[prevIdx] = name; return lines; }
+        var idx = -1;
+        if (prevName && prevName !== name) idx = lines.lastIndexOf(prevName);
+        if (idx === -1) idx = lines.lastIndexOf(name);
+        if (idx !== -1) {
+          lines[idx] = name;
+          if (idx > 0 && String(lines[idx - 1] || "").trim()) {
+            lines.splice(idx, 0, "");
+          }
+          return lines;
         }
-        if (lines.lastIndexOf(name) !== -1) return lines;
         while (lines.length && !(lines[lines.length - 1] || "").trim()) lines.pop();
+        if (lines.length) lines.push("");
         lines.push(name);
         return lines;
       }
@@ -17940,7 +17976,8 @@
               return !/^(Görev|Tarih|Saat|Yer|Takımlar):/.test(ln.trim());
             });
             while (rest.length && !rest[0].trim()) rest.shift();
-            text.value = cur.join("\n") + (rest.length ? "\n\n" + rest.join("\n") : "");
+            var assembled = cur.join("\n") + (rest.length ? "\n\n" + rest.join("\n") : "");
+            text.value = patchShareCanonicalLine(assembled.split("\n")).join("\n");
           }
         } catch (e) {}
         if (msg) { msg.className = "msg"; msg.textContent = ""; }
