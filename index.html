@@ -11915,10 +11915,22 @@
         }
         function fail() { backupMsg("Dosya okunamadı; tekrar dener misin?", false); }
         backupMsg("Yedek dosyası okunuyor…", true);
-        var reader = new FileReader();
-        reader.onload = function () { done(String(reader.result || "")); };
-        reader.onerror = fail;
-        try { reader.readAsText(file); } catch (e) { fail(); }
+        var settled = false;
+        function once(fn) { return function (v) { if (!settled) { settled = true; fn(v); } }; }
+        var doneOnce = once(done), failOnce = once(fail);
+        setTimeout(function () { if (!settled) failOnce(); }, 8000);
+        if (file.text) { file.text().then(doneOnce, function () {
+          var r2 = new FileReader();
+          r2.onload = function () { doneOnce(String(r2.result || "")); };
+          r2.onerror = failOnce;
+          try { r2.readAsText(file); } catch (e) { failOnce(); }
+        }); }
+        else {
+          var reader = new FileReader();
+          reader.onload = function () { doneOnce(String(reader.result || "")); };
+          reader.onerror = failOnce;
+          try { reader.readAsText(file); } catch (e) { failOnce(); }
+        }
       }
       (function wireBackup() {
         var dl = document.getElementById("backupDownloadBtn");
