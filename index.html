@@ -17774,7 +17774,9 @@
         return -1;
       }
       function patchShareQuestionLine(lines) {
-        var q = dutyShareState.question || DUTY_SHARE_QUESTIONS[0];
+        var q = (dutyShareState.swaps.length && dutyShareState.question !== "Yerime gitmek isteyen var mı?")
+          ? "Bu görevimi, " + dutyShareState.swaps.join(", ") + " ile değiştirmek isteyen var mı?"
+          : (dutyShareState.question || DUTY_SHARE_QUESTIONS[0]);
         var idx = shareQuestionLineIndex(lines);
         if (idx !== -1) { lines[idx] = q; return lines; }
         var swapIdx = shareSwapLineIndex(lines);
@@ -17793,7 +17795,7 @@
       function patchShareSwapLine(lines) {
         var desired = (dutyShareState.swaps.length &&
             dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "\nDeğiştirmek istediği görevler:\n" + dutyShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n"
+          ? "Bu görevimi, " + dutyShareState.swaps.join(", ") + " ile değiştirmek isteyen var mı?"
           : null;
         var idx = shareSwapLineIndex(lines);
         if (!desired) {
