@@ -11914,13 +11914,11 @@
           askRestore(data, label);
         }
         function fail() { backupMsg("Dosya okunamadı; tekrar dener misin?", false); }
-        if (file.text) { file.text().then(done, fail); }
-        else {
-          var reader = new FileReader();
-          reader.onload = function () { done(String(reader.result || "")); };
-          reader.onerror = fail;
-          reader.readAsText(file);
-        }
+        backupMsg("Yedek dosyası okunuyor…", true);
+        var reader = new FileReader();
+        reader.onload = function () { done(String(reader.result || "")); };
+        reader.onerror = fail;
+        try { reader.readAsText(file); } catch (e) { fail(); }
       }
       (function wireBackup() {
         var dl = document.getElementById("backupDownloadBtn");
