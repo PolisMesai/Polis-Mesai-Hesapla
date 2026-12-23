@@ -11697,7 +11697,7 @@
             Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
           notifySound: sanitizeNotifyMeta(raw.notifySound),
           hasRfAktarim: Object.prototype.hasOwnProperty.call(raw, "rfAktarimAdres"),
-          rfAktarimAdres: sanitizeRfAddress(raw.rfAktarimAdres),
+          rfAktarimAdres: (typeof sanitizeRfAddress==='function'?sanitizeRfAddress(raw.rfAktarimAdres):null),
           hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
           notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom) };
         document.getElementById("restoreConfirmText").textContent =
