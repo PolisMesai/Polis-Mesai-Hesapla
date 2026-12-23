@@ -7928,6 +7928,8 @@
             <button class="btn" id="backupDownloadBtn" type="button">Yedek Dosyasını İndir</button>
             <button class="btn secondary" id="backupShareBtn" type="button" hidden>Yedeği Paylaş</button>
             <button class="btn secondary" id="backupRestoreBtn" type="button">Yedek Dosyasından Geri Yükle</button>
+            <textarea id="backupPaste" placeholder="Yedek yazısını buraya yapıştır" style="width:100%;min-height:70px;margin-top:8px"></textarea>
+            <button class="btn secondary" id="backupPasteBtn" type="button">Yapıştırılan Yedeği Geri Yükle</button>
           </div>
           <input type="file" id="backupFileInput" accept=".json,application/json,text/plain" hidden />
           <div class="restore-confirm" id="restoreConfirm" hidden>
@@ -11940,6 +11942,11 @@
         if (!dl || !rs || !input) return;
         dl.addEventListener("click", downloadBackup);
         rs.addEventListener("click", function () { input.click(); });
+        var pasteBtn = document.getElementById("backupPasteBtn");
+        if (pasteBtn) pasteBtn.addEventListener("click", function () {
+          var t = document.getElementById("backupPaste").value;
+          if (t) handleBackupFile(new File([t], "yedek.json", { type: "application/json" }));
+        });
         input.addEventListener("change", function () {
           var file = input.files && input.files[0];
           input.value = "";
