@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T09:35:31+02:00",
+ "guncelleme": "2026-12-23T10:14:46+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3657,18 +3657,6 @@
     },
     {
      "tarih": "2026-12-27",
-     "saat": "09:00",
-     "ev": "China Bazaar Gençlik Gücü TSK",
-     "dep": "Taşkent TSK",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
-     "depLogo": "armalar/taskent-tsk.webp"
-    },
-    {
-     "tarih": "2026-12-27",
      "saat": "11:30",
      "ev": "Yenikent Perçinci SK",
      "dep": "Çello Dikmen Gücü SK",
@@ -3678,6 +3666,18 @@
      "durum": "oynanacak",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp"
+    },
+    {
+     "tarih": "2026-12-27",
+     "saat": "14:30",
+     "ev": "China Bazaar Gençlik Gücü TSK",
+     "dep": "Taşkent TSK",
+     "saha": "Lefkoşa YDÜ Futbol Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "depLogo": "armalar/taskent-tsk.webp"
     }
    ]
   },
