@@ -17775,7 +17775,7 @@
       }
       function patchShareQuestionLine(lines) {
         var q = (dutyShareState.swaps.length && dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Bu görevimi, " + dutyShareState.(swaps.length>1?swaps.slice(0,-1).join(", ")+" ve "+swaps[swaps.length-1]:swaps[0]) + " ile değiştirmek isteyen var mı?"
+          ? "Bu görevimi, " + (dutyShareState.swaps.length>1?dutyShareState.swaps.slice(0,-1).join(", ")+" ve "+dutyShareState.swaps[dutyShareState.swaps.length-1]:dutyShareState.swaps[0]) + " ile değiştirmek isteyen var mı?"
           : (dutyShareState.question || DUTY_SHARE_QUESTIONS[0]);
         var idx = shareQuestionLineIndex(lines);
         if (idx !== -1) { lines[idx] = q; return lines; }
@@ -17795,7 +17795,7 @@
       function patchShareSwapLine(lines) {
         var desired = (dutyShareState.swaps.length &&
             dutyShareState.question !== "Yerime gitmek isteyen var mı?")
-          ? "Bu görevimi, " + dutyShareState.(swaps.length>1?swaps.slice(0,-1).join(", ")+" ve "+swaps[swaps.length-1]:swaps[0]) + " ile değiştirmek isteyen var mı?"
+          ? "Bu görevimi, " + (dutyShareState.swaps.length>1?dutyShareState.swaps.slice(0,-1).join(", ")+" ve "+dutyShareState.swaps[dutyShareState.swaps.length-1]:dutyShareState.swaps[0]) + " ile değiştirmek isteyen var mı?"
           : null;
         var idx = shareSwapLineIndex(lines);
         if (!desired) {
