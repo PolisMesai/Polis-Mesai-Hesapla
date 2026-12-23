@@ -11893,7 +11893,8 @@
           backupMsg("Bu dosya çok büyük, yedek dosyası olamaz. İndirdiğin polis-mesai-yedek dosyasını seç.", false);
           return;
         }
-        function done(text) {
+        function done(text) { try { doneInner(text); } catch (e) { backupMsg('Geri yükleme hatası: ' + e.message, false); } }
+        function doneInner(text) {
           var data;
           try { data = JSON.parse(text); } catch (e) { data = null; }
           var hasDuties = data && Object.prototype.toString.call(data.duties) === "[object Array]";
