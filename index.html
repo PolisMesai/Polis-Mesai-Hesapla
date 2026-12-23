@@ -17719,12 +17719,11 @@
       }
       function dutyShareMessage(d, question, name, swaps) {
         var lines = dutyShareBlockLines(d);
-        lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
         if (swaps && swaps.length &&
             question !== "Yerime gitmek isteyen var mı?") {
-          lines.push("", "Değiştirmek istediği görevler:");
-          swaps.forEach(function (x) { lines.push("-" + x); });
-          lines.push("");
+          lines.push("Bu görevimi, " + swaps.join(", ") + " ile değiştirmek isteyen var mı?", "");
+        } else {
+          lines.push("", question || "Değiştirmek veya yerime gitmek isteyen var mı?");
         }
         if (name) lines.push(name);
         return lines.join("\n");
