@@ -38720,6 +38720,10 @@
 
       /* ---------- Ay kontrolleri ---------- */
       document.getElementById("monthInput").addEventListener("change", render);
+      if (!document.getElementById("monthInput").value) {
+        var _n = new Date();
+        document.getElementById("monthInput").value = _n.getFullYear() + "-" + pad(_n.getMonth() + 1);
+      }
       document.getElementById("thisMonthBtn").addEventListener("click", function () {
         var n = new Date();
         document.getElementById("monthInput").value = n.getFullYear() + "-" + pad(n.getMonth() + 1);
