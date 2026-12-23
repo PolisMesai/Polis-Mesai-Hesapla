@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T16:35:29+02:00",
+ "guncelleme": "2026-12-23T16:45:10+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -6395,14 +6395,14 @@
    {
     "sira": 1,
     "takim": "Düzkaya KOSK",
-    "o": 3,
-    "g": 3,
+    "o": 4,
+    "g": 4,
     "b": 0,
     "m": 0,
-    "a": 9,
+    "a": 13,
     "y": 5,
-    "av": 4,
-    "p": 9,
+    "av": 8,
+    "p": 12,
     "logo": "armalar/duzkaya-kosk.webp"
    },
    {
@@ -6447,13 +6447,13 @@
    {
     "sira": 5,
     "takim": "Girne Halk Evi SK",
-    "o": 4,
+    "o": 5,
     "g": 0,
     "b": 0,
-    "m": 4,
+    "m": 5,
     "a": 3,
-    "y": 10,
-    "av": -7,
+    "y": 14,
+    "av": -11,
     "p": 0,
     "logo": "armalar/girne-halk-evi-sk.webp"
    }
