@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-23T16:50:18+02:00",
+ "guncelleme": "2026-12-23T16:35:29+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -6274,27 +6274,27 @@
    {
     "sira": 2,
     "takim": "Baf Ülkü Yurdu",
-    "o": 5,
+    "o": 4,
     "g": 3,
     "b": 1,
-    "m": 1,
+    "m": 0,
     "a": 7,
-    "y": 3,
-    "av": 4,
+    "y": 2,
+    "av": 5,
     "p": 10,
     "logo": "armalar/baf-ulku-yurdu.webp"
    },
    {
     "sira": 3,
     "takim": "Lefke TSK",
-    "o": 4,
-    "g": 3,
+    "o": 3,
+    "g": 2,
     "b": 0,
     "m": 1,
-    "a": 8,
+    "a": 7,
     "y": 5,
-    "av": 3,
-    "p": 9,
+    "av": 2,
+    "p": 6,
     "logo": "armalar/lefke-tsk.webp"
    },
    {
@@ -6395,14 +6395,14 @@
    {
     "sira": 1,
     "takim": "Düzkaya KOSK",
-    "o": 4,
-    "g": 4,
+    "o": 3,
+    "g": 3,
     "b": 0,
     "m": 0,
-    "a": 13,
+    "a": 9,
     "y": 5,
-    "av": 8,
-    "p": 12,
+    "av": 4,
+    "p": 9,
     "logo": "armalar/duzkaya-kosk.webp"
    },
    {
@@ -6447,13 +6447,13 @@
    {
     "sira": 5,
     "takim": "Girne Halk Evi SK",
-    "o": 5,
+    "o": 4,
     "g": 0,
     "b": 0,
-    "m": 5,
+    "m": 4,
     "a": 3,
-    "y": 14,
-    "av": -11,
+    "y": 10,
+    "av": -7,
     "p": 0,
     "logo": "armalar/girne-halk-evi-sk.webp"
    }
