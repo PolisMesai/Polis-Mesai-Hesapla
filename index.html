@@ -37250,10 +37250,16 @@
           return styleForLink[key];
         }
         var cols = ["A", "B", "C", "D", "E", "F", "G"];
-        var hyperlinks = [];
         function cell(ref, val, style) {
           return "<c r='" + ref + "'" + (style ? " s='" + style + "'" : "") +
             " t='inlineStr'><is><t xml:space='preserve'>" + xe(val) + "</t></is></c>";
+        }
+        /* Bağlantı, harici ilişki (hyperlink rels) yerine
+           HYPERLINK formülüyle yazılır: ilişkili dosya
+           telefonda (WPS) açılmıyordu (Caner, 2026-12-24). */
+        function linkCell(ref, url, style) {
+          return "<c r='" + ref + "' s='" + style + "' t='str'><f>HYPERLINK(\"" +
+            xe(url) + "\",\"Maça Yazıl\")</f><v>Maça Yazıl</v></c>";
         }
         var sheetRows = [];
         sheetRows.push("<row r='1' ht='26' customHeight='1'>" +
@@ -37272,10 +37278,9 @@
           prevColor = ligColor; prevDarker = darker;
           var macUrl = "https://polismesai.github.io/Polis-Mesai-Hesapla/?mac=" +
             encodeURIComponent([m.slug || "", m.tarih || "", m.saat || "", m.ev || "", m.dep || ""].join("|"));
-          hyperlinks.push({ ref: "G" + rn, url: macUrl });
           sheetRows.push("<row r='" + rn + "' ht='21' customHeight='1'>" + vals.map(function (v, i) {
             return cell(cols[i] + rn, v, i === 2 ? styleFor(ligColor) : styleForRow(ligColor, darker));
-          }).join("") + cell("G" + rn, "Maça Yazıl", styleForLink(ligColor, darker)) + "</row>");
+          }).join("") + linkCell("G" + rn, macUrl, styleForLink(ligColor, darker)) + "</row>");
         });
         var noteRow = rows.length + 3;
         sheetRows.push("<row r='" + noteRow + "' ht='30' customHeight='1'>" +
@@ -37291,9 +37296,6 @@
           "<col min='7' max='7' width='19' customWidth='1'/></cols>" +
           "<sheetData>" + sheetRows.join("") + "</sheetData>" +
           "<mergeCells count='2'><mergeCell ref='A1:G1'/><mergeCell ref='A" + noteRow + ":G" + noteRow + "'/></mergeCells>" +
-          (hyperlinks.length ? "<hyperlinks>" + hyperlinks.map(function (h, i) {
-            return "<hyperlink ref='" + h.ref + "' r:id='rId" + (i + 1) + "'/>";
-          }).join("") + "</hyperlinks>" : "") +
           "<pageMargins left='0.75' right='0.75' top='1' bottom='1' header='0.5' footer='0.5'/></worksheet>";
         var styles = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
           "<styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
@@ -37311,19 +37313,13 @@
           "<cellXfs count='" + xfs.length + "'>" + xfs.join("") + "</cellXfs>" +
           "<cellStyles count='1'><cellStyle name='Normal' xfId='0' builtinId='0'/></cellStyles>" +
           "<tableStyles count='0' defaultTableStyle='TableStyleMedium9' defaultPivotStyle='PivotStyleLight16'/></styleSheet>";
-        var sheetRels = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
-          "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'>" +
-          hyperlinks.map(function (h, i) {
-            return "<Relationship Id='rId" + (i + 1) + "' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink' Target='" + xe(h.url) + "' TargetMode='External'/>";
-          }).join("") + "</Relationships>";
         var blob = mpBmZip([
           { name: "[Content_Types].xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/xl/workbook.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'/><Override PartName='/xl/worksheets/sheet1.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'/><Override PartName='/xl/styles.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml'/></Types>" },
           { name: "_rels/.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='xl/workbook.xml'/></Relationships>" },
           { name: "xl/workbook.xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'><workbookPr/><bookViews><workbookView activeTab='0'/></bookViews><sheets><sheet name='" + xe(mpBmRegion) + "' sheetId='1' state='visible' r:id='rId1'/></sheets><calcPr calcId='124519' fullCalcOnLoad='1'/></workbook>" },
           { name: "xl/_rels/workbook.xml.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet' Target='worksheets/sheet1.xml'/><Relationship Id='rId2' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles' Target='styles.xml'/></Relationships>" },
           { name: "xl/worksheets/sheet1.xml", data: sheet },
-          { name: "xl/styles.xml", data: styles },
-          { name: "xl/worksheets/_rels/sheet1.xml.rels", data: sheetRels }
+          { name: "xl/styles.xml", data: styles }
         ]);
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
