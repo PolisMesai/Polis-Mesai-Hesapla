@@ -6055,6 +6055,20 @@
       @media (prefers-color-scheme: dark) {
         .mp-lig-meta { color: color-mix(in srgb, var(--mp-lg, #ffffff) 30%, #ffffff); }
       }
+      /* Erteleme Maçları başlığı (v218): maç satırları */
+      .mp-ert-row {
+        border: 1px solid var(--border, #d8dee9); border-left: 4px solid #b45309;
+        border-radius: 10px; padding: 10px 12px; margin: 8px 0;
+        background: var(--card, #ffffff);
+      }
+      .mp-ert-teams { font-weight: 900; line-height: 1.3; }
+      .mp-ert-lig { font-weight: 700; color: var(--ink-soft); margin: 2px 0 6px; }
+      .mp-ert-line { line-height: 1.45; }
+      .mp-ert-line b { font-weight: 800; }
+      .mp-ert-count {
+        background: #b45309; color: #ffffff; font-size: .78rem; font-weight: 800;
+        padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: baseline;
+      }
       .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #000000) 82%, #000000); font-weight: 800; }
       @media (prefers-color-scheme: dark) {
         .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #ffffff) 45%, #ffffff); }
@@ -7705,6 +7719,17 @@
         <p class="mp-source">Maç bilgileri KTFF (ktff.org) fikstüründen alınır; saat ve sahalar değişebilir, görev öncesi teyit edin.</p>
           </div>
           <button class="btn collapse-close-btn" id="matchesCloseBtn" type="button" data-collapse-close="matchesBody" aria-controls="matchesBody">Kapat</button>
+        </div>
+      </section>
+
+      <section class="card collapsible app-only" aria-label="Erteleme Maçları" id="ertelemeCard" hidden>
+        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="ertelemeBody">
+          <span class="collapse-title">ERTELEME MAÇLARI<span class="mp-ert-count" id="ertelemeCount"></span></span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
+        </button>
+        <div class="collapse-body" id="ertelemeBody" hidden>
+          <div id="ertelemeList"></div>
+        <button class="btn collapse-close-btn" type="button" data-collapse-close="ertelemeBody" aria-controls="ertelemeBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
       <div id="mpSelectBar" hidden role="region" aria-label="Seçilen maçlar">
@@ -29137,7 +29162,7 @@
          önce açılan başlık kapanır; aynı anda yalnızca bir
          başlık açık kalır. Maaş kartı ve içindeki döviz
          bu kuralın dışındadır. */
-      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody",
+      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody", "ertelemeBody",
         "planBodyWrap", "donutBody", "monthlyBody", "aiBodyWrap", "rulesBody",
         "notesBody", "musicBody", "backupBody", "shareBody", "infoBody"];
       function setCollapsible(toggle, open) {
@@ -39423,6 +39448,11 @@
               durum: m.durum || "oynanacak",
               erteleme: !!m.erteleme,
               ertelemeHafta: (m.ertelemeHafta === null || m.ertelemeHafta === undefined) ? null : m.ertelemeHafta,
+              eskiTarih: m.eskiTarih || "",
+              ertelemeSebep: m.ertelemeSebep || "",
+              ertelemeHaber: m.ertelemeHaber || "",
+              ertelemeHaberTarih: m.ertelemeHaberTarih || "",
+              tarihBekleniyor: !!m.tarihBekleniyor,
               not: m.not || "",
               evLogo: mpLocalLogo(m.evLogo, m.ev), depLogo: mpLocalLogo(m.depLogo, m.dep),
               olaylar: mpEffEvents(m, lig),
@@ -40895,7 +40925,51 @@
         mpUpdateSelectBar();
         mpRestoreOrNavScroll(snap);
       }
+      /* Erteleme Maçları başlığı (v218, Caner): ertelenen
+         maç varsa maç bölümünün altında görünür, yoksa
+         başlık çıkmaz. Bilgi varsa yazılır, yoksa
+         "Bilinmiyor"; yeni tarih belli değilse
+         "Tarih bekleniyor" yazılır. */
+      function mpRenderErteleme() {
+        var card = document.getElementById("ertelemeCard");
+        var list = document.getElementById("ertelemeList");
+        var count = document.getElementById("ertelemeCount");
+        if (!card || !list) return;
+        var rows = mpFlatten().filter(function (m) {
+          return m.erteleme && m.durum !== "oynandi";
+        }).sort(function (a, b) {
+          if (!!a.tarihBekleniyor !== !!b.tarihBekleniyor)
+            return a.tarihBekleniyor ? 1 : -1;
+          return (a.tarih + a.saat).localeCompare(b.tarih + b.saat);
+        });
+        if (!rows.length) { card.hidden = true; list.innerHTML = ""; return; }
+        card.hidden = false;
+        if (count) count.textContent = rows.length;
+        list.innerHTML = rows.map(function (m) {
+          var hafta = (m.ertelemeHafta === null || m.ertelemeHafta === undefined || m.ertelemeHafta === "")
+            ? "" : " · " + m.ertelemeHafta + ". Hafta";
+          var yeni = m.tarihBekleniyor ? "Tarih bekleniyor"
+            : mpDateText(m.tarih) + (m.saat ? " · " + m.saat.replace(":", ".") : "");
+          var haber = "";
+          if (m.ertelemeHaber) {
+            haber = "<div class='mp-ert-line'><b>KTFF haberi:</b> " + esc(m.ertelemeHaber) +
+              (m.ertelemeHaberTarih ? " (" + esc(mpDateText(m.ertelemeHaberTarih)) + ")" : "") + "</div>";
+          }
+          return "<div class='mp-ert-row'>" +
+            "<div class='mp-ert-teams'>" + esc(m.ev) + " - " + esc(m.dep) + "</div>" +
+            "<div class='mp-ert-lig'>" + esc(m.lig) + esc(hafta) + "</div>" +
+            "<div class='mp-ert-line'><b>Eski tarih:</b> " +
+              (m.eskiTarih ? esc(mpDateText(m.eskiTarih)) : "Bilinmiyor") + "</div>" +
+            "<div class='mp-ert-line'><b>Neden ertelendi:</b> " +
+              (m.ertelemeSebep ? esc(m.ertelemeSebep) : "Bilinmiyor") + "</div>" +
+            "<div class='mp-ert-line'><b>Yeni tarih:</b> " + esc(yeni) + "</div>" +
+            "<div class='mp-ert-line'><b>Saha:</b> " +
+              (m.saha ? esc(m.saha) : "Bilinmiyor") + "</div>" +
+            haber + "</div>";
+        }).join("");
+      }
       function mpRenderAll() {
+        mpRenderErteleme();
         mpUpdatedText();
         mpRenderLeagueChips();
         mpRenderWeekChips();
