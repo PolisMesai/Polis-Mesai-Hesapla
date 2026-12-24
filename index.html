@@ -6045,6 +6045,13 @@
         line-height: 1.35; vertical-align: baseline;
       }
       .mp-lig-meta { color: var(--mp-lg, var(--ink-soft)); font-weight: 600; }
+      /* Erteleme Maçı etiketi (v217): lig rozetinin yanında
+         küçük kehribar rozet; kart düzenini değiştirmez. */
+      .mp-erteleme {
+        display: inline-block; vertical-align: baseline; margin-left: 4px;
+        background: #b45309; color: #ffffff; font-size: .72rem; font-weight: 800;
+        padding: 1px 7px; border-radius: 999px; line-height: 1.35; white-space: nowrap;
+      }
       @media (prefers-color-scheme: dark) {
         .mp-lig-meta { color: color-mix(in srgb, var(--mp-lg, #ffffff) 30%, #ffffff); }
       }
@@ -6617,6 +6624,8 @@
         font-size: clamp(.62rem, 2.9vw, .8rem); white-space: nowrap;
         max-width: 100%; overflow: hidden; text-overflow: ellipsis;
       }
+      .mp-fi-league .mp-lig-name { min-width: 0; }
+      .mp-fi-league .mp-erteleme { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
       .mp-fi-headrow {
         margin-top: 6px; min-height: 44px;
         display: grid; grid-template-columns: minmax(0, 1fr) 44px 96px;
@@ -39412,6 +39421,8 @@
               skorEv: (m.skorEv === null || m.skorEv === undefined) ? null : m.skorEv,
               skorDep: (m.skorDep === null || m.skorDep === undefined) ? null : m.skorDep,
               durum: m.durum || "oynanacak",
+              erteleme: !!m.erteleme,
+              ertelemeHafta: (m.ertelemeHafta === null || m.ertelemeHafta === undefined) ? null : m.ertelemeHafta,
               not: m.not || "",
               evLogo: mpLocalLogo(m.evLogo, m.ev), depLogo: mpLocalLogo(m.depLogo, m.dep),
               olaylar: mpEffEvents(m, lig),
@@ -40108,8 +40119,8 @@
             "<div class='mp-score-label'>Maç Saati</div>";
         }
         var metaText = "<span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" +
-          esc(m.lig) + "</span><span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" +
-          (mpHaftaText(m) ? " · " + esc(mpHaftaText(m)) : "") +
+          esc(m.lig) + "</span>" + mpErtelemeHtml(m) + "<span class='mp-lig-meta' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" +
+          ((mpHaftaText(m) && !m.erteleme) ? " · " + esc(mpHaftaText(m)) : "") +
           " · " + esc(mpDateText(m.tarih)) +
           (m.saat ? " · " + esc(m.saat.replace(":", ".")) : "") + "</span>";
         return "<article class='mp-match" + (mpOpenMatchId === m.id ? " open" : "") +
@@ -40164,6 +40175,15 @@
       function mpHaftaText(m) {
         if (m.hafta === null || m.hafta === undefined || m.hafta === "") return "";
         return /^\d+$/.test(String(m.hafta)) ? m.hafta + ". Hafta" : String(m.hafta);
+      }
+      /* Erteleme maçı etiketi (v217, Caner): lig rozetinin
+         yanında küçük "Erteleme Maçı" yazısı; hangi haftanın
+         maçı olduğu biliniyorsa yanına eklenir. */
+      function mpErtelemeHtml(m) {
+        if (!m.erteleme) return "";
+        var hafta = (m.ertelemeHafta === null || m.ertelemeHafta === undefined || m.ertelemeHafta === "")
+          ? "" : " · " + m.ertelemeHafta + ". Hafta";
+        return " <span class='mp-erteleme'>Erteleme Maçı" + esc(hafta) + "</span>";
       }
       function mpNarrate(m) {
         var paras = [];
@@ -43136,7 +43156,7 @@
               "<div class='mp-swipe-bg mp-swipe-del' aria-hidden='true'>Takibi Bırak</div>" +
               "<div class='mp-follow-item' style='--mp-lg:" + mpLeagueColor(m.lig) + "' data-mp-open='" + m.id + "' role='button' tabindex='0' aria-label='" +
               esc(m.ev + " - " + m.dep + " maçının olduğu yere git") + "'>" +
-              "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span>" +
+              "<div class='mp-fi-league'><span class='mp-lig-name' style='--mp-lg:" + mpLeagueColor(m.lig) + "'>" + esc(m.lig) + "</span>" + mpErtelemeHtml(m) +
               "<button type='button' class='mp-fi-star" + (starred ? " on" : "") + "' data-mp-star='" + m.id +
               "' aria-pressed='" + (starred ? "true" : "false") + "' aria-label='" + esc(m.ev + " - " + m.dep) +
               (starred ? " maçının yıldızını kaldır" : " maçını yıldızla öne al") +
