@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T11:21:15+02:00",
+ "guncelleme": "2026-12-24T11:30:46+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1992,9 +1992,9 @@
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
      "ertelemeHafta": 12,
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
      "evLogo": "armalar/mormenekse-gbsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
