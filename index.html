@@ -6238,11 +6238,13 @@
          dokunma alanı 44px kalır, kutunun çevresindeki
          boşluk dokunmayı rahat tutar (Caner, 2026-12-19). */
       .mp-tick-btn {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+        width: auto; height: 44px; min-width: 44px; min-height: 44px; padding: 0 4px;
         border: 0; background: transparent; color: var(--primary); cursor: pointer;
+        font-weight: 800; font-size: .95rem; white-space: nowrap;
         -webkit-tap-highlight-color: transparent;
       }
+      .mp-tick-btn .mp-tick-label { color: var(--primary); }
       .mp-tick-btn svg { width: 28px; height: 28px; flex: none; }
       .mp-tick-btn svg rect { fill: var(--card); }
       .mp-tick-btn .mp-sel-check { opacity: 0; }
@@ -37711,8 +37713,9 @@
           "' aria-pressed='" + (on ? "true" : "false") + "'>" + MP_CHECK_SVG +
           (on ? "Seçildi" : "Seç") + "</button>";
       }
-      /* Karttaki tik seçim kutusu: yazısız kutu, dokununca
-         tiklenir; çoklu seçim detaydaki Seç ile aynıdır. */
+      /* Karttaki tik seçim kutusu: kutunun yanında "Seç"
+         yazısı var, yazıya dokununca da tiklenir; çoklu
+         seçim detaydaki Seç ile aynıdır (Caner, 2026-12-24). */
       function mpCardTickBtnHtml(m) {
         var on = mpIsSelected(m);
         return "<button type='button' class='mp-tick-btn" + (on ? " on" : "") +
@@ -37720,7 +37723,8 @@
           "' aria-pressed='" + (on ? "true" : "false") +
           "' aria-label='" + (on ? "Maç seçildi; seçimi kaldır" : "Maçı seç") +
           "' title='" + (on ? "Seçimi kaldır" : "Maçı seç") + "'>" +
-          MP_CHECK_SVG + "</button>";
+          MP_CHECK_SVG + "<span class='mp-tick-label'>" +
+          (on ? "Seçildi" : "Seç") + "</span></button>";
       }
       function mpSelectedMatches() {
         return mpSortMatches(mpFlatten().filter(mpIsSelected));
