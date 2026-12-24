@@ -1578,6 +1578,18 @@ def merge_matches(base, extra):
 ERTELEME_GECMIS_GUN = 2      # son 2 günün erteleme maçı da listede kalır
 ERTELEME_HABER_GUN = 21      # haber listesinde geriye bakılan gün
 ERTELEME_HABER_ENFAZLA = 3   # çalışmada okunan erteleme haberi
+ERTELEME_GECMIS_MAC_GUN = 30  # oynanmamış geçmiş maçın listede kalma süresi
+# Erteleme bilgisi alanları (v218): eski tarih, sebep ve KTFF
+# haberi; kayıtlar arasında taşınırken korunur.
+ERTELEME_FIELDS = ("ertelemeHafta", "eskiTarih", "ertelemeSebep",
+                   "ertelemeHaber", "ertelemeHaberTarih",
+                   "tarihBekleniyor")
+
+
+def _copy_erteleme_fields(src, dst):
+    for f in ERTELEME_FIELDS:
+        if src.get(f) and not dst.get(f):
+            dst[f] = src[f]
 
 
 def _erteleme_cutoff(now):
@@ -1659,7 +1671,40 @@ _NEWS_WHEN_RE = re.compile(
 _NEWS_WEEK_RE = re.compile(r"(\d{1,2})\s*\.\s*haftada", re.IGNORECASE)
 
 
-def parse_erteleme_news(html, title, leagues, cutoff):
+_NEWS_REASON_PHRASES = (
+    "futbol oynamaya elverişsiz hava ve saha koşulları",
+    "elverişsiz hava ve saha koşulları",
+    "elverişsiz hava koşulları",
+    "yoğun yağış",
+    "hava koşulları",
+    "saha koşulları",
+    "bayram tatili",
+)
+
+
+def _news_reason(joined):
+    """Haberde açıkça yazan erteleme sebebini çıkarır.
+
+    Yalnızca bilinen sebep ifadeleri ya da "... sebebiyle/
+    nedeniyle/dolayısıyla oynanamayan" kalıbı kabul edilir;
+    sebep yazmıyorsa None döner (uydurulmaz)."""
+    low = joined.lower()
+    for phrase in _NEWS_REASON_PHRASES:
+        if phrase in low:
+            return phrase[0].upper() + phrase[1:]
+    m = re.search(r"([^.]{3,80}?)\s+(?:sebebiyle|nedeniyle|"
+                  r"dolayısıyla)\s+oynanamayan", joined,
+                  re.IGNORECASE)
+    if m:
+        reason = m.group(1).strip(" ,;:")
+        if any(k in reason.lower() for k in
+               ("hava", "saha", "yağış", "bayram", "zemin")):
+            return reason[0].upper() + reason[1:]
+    return None
+
+
+def parse_erteleme_news(html, title, leagues, cutoff,
+                        haber_tarih=None):
     """Erteleme programı haberinden maçları çıkarır.
 
     Beklenen biçim (24.12.2026 haberi):
@@ -1678,6 +1723,7 @@ def parse_erteleme_news(html, title, leagues, cutoff):
     # gereken ...") sırayla maçlara dağıtılır; sayısı maç
     # sayısıyla tutmazsa hafta yazılmaz (uydurulmaz).
     week_hints = [int(w) for w in _NEWS_WEEK_RE.findall(joined)]
+    sebep = _news_reason(joined)
     slug = _league_slug_for_name(title, leagues)
     tarih = saat = ""
     wm = _NEWS_WHEN_RE.search(joined)
@@ -1730,6 +1776,12 @@ def parse_erteleme_news(html, title, leagues, cutoff):
             "_href": None,
             "erteleme": True,
         }
+        if sebep:
+            match["ertelemeSebep"] = sebep
+        if title:
+            match["ertelemeHaber"] = title
+        if haber_tarih:
+            match["ertelemeHaberTarih"] = haber_tarih
         key = (slug, tarih, home, away)
         if key not in found:
             found[key] = match
@@ -1781,18 +1833,19 @@ def fetch_erteleme_news(leagues, now, cutoff):
         date = title_dates.get(text)
         if date and date < news_cutoff:
             continue
-        items.append((url, text))
+        items.append((url, text, date))
         if len(items) >= ERTELEME_HABER_ENFAZLA:
             break
     out = {}
-    for url, title in items:
+    for url, title, date in items:
         try:
             article = fetch_retry(url)
         except Exception as e:
             print("Erteleme haberi alınamadı: %s (%s)"
                   % (title, _err_text(e)))
             continue
-        parsed = parse_erteleme_news(article, title, leagues, cutoff)
+        parsed = parse_erteleme_news(article, title, leagues,
+                                     cutoff, haber_tarih=date)
         total = sum(len(v) for v in parsed.values())
         print("Erteleme haberi okundu: %s — %d maç" % (title, total))
         for slug, matches in parsed.items():
@@ -1822,8 +1875,7 @@ def merge_erteleme(league_matches, extra_by_slug):
             cur = by_key.get(key)
             if cur is not None:
                 cur["erteleme"] = True
-                if m.get("ertelemeHafta") and not cur.get("ertelemeHafta"):
-                    cur["ertelemeHafta"] = m["ertelemeHafta"]
+                _copy_erteleme_fields(m, cur)
                 if not cur.get("saha") and m.get("saha"):
                     cur["saha"] = m["saha"]
             else:
@@ -1859,15 +1911,88 @@ def carry_forward_erteleme(old, league_matches, cutoff):
                             and _norm_name(m.get("dep"))
                             == _norm_name(om.get("dep"))):
                         m["erteleme"] = True
-                        if (om.get("ertelemeHafta")
-                                and not m.get("ertelemeHafta")):
-                            m["ertelemeHafta"] = om["ertelemeHafta"]
+                        _copy_erteleme_fields(om, m)
                 continue
             carried = {k: v for k, v in om.items()
                        if not k.startswith("_")}
             carried["_href"] = None
             extra.setdefault(slug, []).append(carried)
     return merge_erteleme(league_matches, extra)
+
+
+def apply_erteleme_history(old, league_matches, now):
+    """Eski tarihi saklar, oynanmamış geçmiş maçı korur (v218).
+
+    - Aynı takımların maçı eski kayıtta daha erken tarihteyse
+      o tarih "eskiTarih" olur; maç erteleme işaretlenir.
+    - Tarihi geçmiş (en az 2 gün), skoru olmayan maç
+      oynanmamış sayılır: "tarihBekleniyor" ile Erteleme
+      Maçları başlığında kalır. Fikstürden düşmüşse eski
+      kayıttan geri eklenir (son 30 gün).
+    Fikstürü çekilemeyen lige dokunulmaz."""
+    today = now.date()
+    past_limit = (today - timedelta(
+        days=ERTELEME_GECMIS_MAC_GUN)).isoformat()
+    settled = (today - timedelta(
+        days=ERTELEME_GECMIS_GUN)).isoformat()
+    added = 0
+    for slug, current in league_matches.items():
+        if not current:
+            continue
+        old_matches = (old.get(slug) or {}).get("maclar", [])
+        old_by_pair = {}
+        for om in old_matches:
+            key = (_norm_name(om.get("ev")),
+                   _norm_name(om.get("dep")))
+            old_by_pair.setdefault(key, []).append(om)
+        current_pairs = set()
+        for m in current:
+            key = (_norm_name(m.get("ev")),
+                   _norm_name(m.get("dep")))
+            current_pairs.add(key)
+            for om in old_by_pair.get(key, []):
+                _copy_erteleme_fields(om, m)
+                if (om.get("tarih") and m.get("tarih")
+                        and om["tarih"] < m["tarih"]
+                        and om.get("skorEv") is None):
+                    if not m.get("eskiTarih"):
+                        m["eskiTarih"] = (om.get("eskiTarih")
+                                          or om["tarih"])
+                    m["erteleme"] = True
+                    m.pop("tarihBekleniyor", None)
+            # Fikstürde duran ama tarihi geçmiş skorsuz maç
+            if (m.get("tarih") and m["tarih"] <= settled
+                    and m.get("skorEv") is None
+                    and m.get("durum") != "canli"):
+                m["erteleme"] = True
+                m["tarihBekleniyor"] = True
+                if not m.get("eskiTarih"):
+                    m["eskiTarih"] = m["tarih"]
+        # Fikstürden düşmüş oynanmamış geçmiş maçlar
+        for om in old_matches:
+            key = (_norm_name(om.get("ev")),
+                   _norm_name(om.get("dep")))
+            if key in current_pairs:
+                continue
+            if (not om.get("tarih")
+                    or om["tarih"] > settled
+                    or om["tarih"] < past_limit
+                    or om.get("skorEv") is not None
+                    or om.get("durum") == "canli"):
+                continue
+            carried = {k: v for k, v in om.items()
+                       if not k.startswith("_")}
+            carried["_href"] = None
+            carried["erteleme"] = True
+            carried["tarihBekleniyor"] = True
+            if not carried.get("eskiTarih"):
+                carried["eskiTarih"] = om["tarih"]
+            current.append(carried)
+            current_pairs.add(key)
+            added += 1
+        current.sort(key=lambda x: (x.get("tarih") or "",
+                                    x.get("saat") or ""))
+    return added
 
 
 
@@ -3522,6 +3647,15 @@ def main():
     except Exception as e:
         print("Erteleme taşıma uygulanamadı (%s)." % _err_text(e))
 
+    # 2e) Eski tarih saklama + oynanmamış geçmiş maçlar (v218)
+    try:
+        waiting = apply_erteleme_history(old, league_matches, now)
+        if waiting:
+            print("Tarihi beklenen erteleme maçı korundu: %d"
+                  % waiting)
+    except Exception as e:
+        print("Erteleme geçmişi uygulanamadı (%s)." % _err_text(e))
+
     fetched = sum(1 for slug in league_matches if league_matches[slug])
     if fetched == 0:
         print("Hiçbir lig çekilemedi; maclar.json değiştirilmedi.")
@@ -3687,7 +3821,12 @@ def main():
             # Son durum: fikstür işareti + geçen süre
             # (finalize_status; bitmiş kart 100 dakikadan
             # sonra oynandı, canlı işaret 210 dakikada bayatlar).
-            match["durum"] = finalize_status(match, now)
+            if match.get("skorEv") is not None:
+                match.pop("tarihBekleniyor", None)
+            if match.get("tarihBekleniyor"):
+                match["durum"] = "oynanacak"
+            else:
+                match["durum"] = finalize_status(match, now)
             # Radyo Futbol maçı bitmiş diyorsa süre hesabı
             # canlı dese bile maç oynandıdır (v43).
             if match.pop("_rf_bitti", None) \
