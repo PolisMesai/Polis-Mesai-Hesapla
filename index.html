@@ -37863,39 +37863,90 @@
         }
         return -1;
       }
-      function mpPatchShareQuestionLine(lines) {
-        var q = mpShareState.question || mpShareDefaultQuestion();
-        var idx = mpShareQuestionLineIndex(lines);
-        if (idx !== -1) { lines[idx] = q; return lines; }
-        var swapIdx = mpShareSwapLineIndex(lines);
-        if (swapIdx !== -1) { lines.splice(swapIdx, 0, q); return lines; }
-        if (mpShareState.name) {
-          var nameIdx = lines.lastIndexOf(mpShareState.name);
-          if (nameIdx !== -1) { lines.splice(nameIdx, 0, q); return lines; }
+      /* Tek soru cümlesi kuralı (görev paylaşımıyla aynı,
+         2026-12-23 düzeni): değiştirilecek görev ekliyse ve
+         "Yerime gitmek isteyen var mı?" seçili değilse cümle
+         "Bu görevimi/görevlerimi, ... ile değiştirmek isteyen
+         var mı?" olur; ayrıca düğme cümlesi ve eski
+         "Değiştirmek istediği görevler:" satırları yazılmaz.
+         Yerime seçiliyse yalnızca o cümle çıkar. Görev ekli
+         değilse seçili düğmenin cümlesi, hiçbiri seçili
+         değilse varsayılan "Beni bu maça/maçlara göreve
+         yazabilir misin?" çıkar. */
+      function mpShareSwapNamesText(swaps) {
+        if (!swaps || !swaps.length) return "";
+        if (swaps.length === 1) return swaps[0];
+        return swaps.slice(0, -1).join(", ") + " ve " + swaps[swaps.length - 1];
+      }
+      function mpShareQuestionText(question, swaps, combined) {
+        if (swaps && swaps.length &&
+            question !== "Yerime gitmek isteyen var mı?") {
+          return (combined ? "Bu görevlerimi, " : "Bu görevimi, ") +
+            mpShareSwapNamesText(swaps) +
+            " ile değiştirmek isteyen var mı?";
         }
-        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push(q);
-        return lines;
+        return question || (combined
+          ? "Beni bu maçlara göreve yazabilir misin?"
+          : "Beni bu maça göreve yazabilir misin?");
+      }
+      function mpIsShareQuestionTextLine(line) {
+        var t = String(line || "").trim();
+        return MP_SHARE_QUESTIONS.indexOf(t) !== -1 ||
+          /^Bu görev(ler)?imi, .+ ile değiştirmek isteyen var mı\?$/.test(t) ||
+          /isteyen var mı\?$/.test(t) ||
+          /yazabilir misin\?$/.test(t);
+      }
+      /* Eski düzen (Kaydet ile saklanmış ya da elle yazılmış
+         çift satır) açılışta/güncellemede yeni düzene çevrilir:
+         eski soru ve "Değiştirmek istediği görevler:" + tireli
+         satırlar kalkar, tek cümle boş satırlarla yazılır. */
+      function mpPatchShareCanonicalLine(lines) {
+        var desired = mpShareQuestionText(mpShareState.question,
+          mpShareState.swaps, mpShareState.matches.length > 1);
+        var out = [];
+        var insertAt = -1;
+        for (var i = 0; i < lines.length; i++) {
+          var t = String(lines[i] || "").trim();
+          if (t.indexOf("Değiştirmek istediği görevler:") === 0 ||
+              t.indexOf("Değiştirmek istediğim görevler:") === 0) {
+            if (insertAt === -1) insertAt = out.length;
+            while (i + 1 < lines.length &&
+                   /^\s*-\s*\S/.test(String(lines[i + 1] || ""))) i++;
+            continue;
+          }
+          if (mpIsShareQuestionTextLine(lines[i])) {
+            if (insertAt === -1) insertAt = out.length;
+            continue;
+          }
+          out.push(lines[i]);
+        }
+        if (insertAt === -1) {
+          if (mpShareState.name) {
+            var nameIdx = out.lastIndexOf(mpShareState.name);
+            insertAt = nameIdx !== -1 ? nameIdx : out.length;
+          } else {
+            insertAt = out.length;
+          }
+        }
+        while (insertAt > 0 && !String(out[insertAt - 1] || "").trim()) {
+          out.splice(insertAt - 1, 1);
+          insertAt--;
+        }
+        while (insertAt < out.length && !String(out[insertAt] || "").trim()) {
+          out.splice(insertAt, 1);
+        }
+        var block = [];
+        if (insertAt > 0) block.push("");
+        block.push(desired);
+        if (insertAt < out.length) block.push("");
+        out.splice.apply(out, [insertAt, 0].concat(block));
+        return out;
+      }
+      function mpPatchShareQuestionLine(lines) {
+        return mpPatchShareCanonicalLine(lines);
       }
       function mpPatchShareSwapLine(lines) {
-        /* Görev satırı yalnızca "Değiştirmek isteyen var mı?"
-           seçiliyken görünür; varsayılan soruda ve "Yerime
-           gitmek isteyen var mı?" seçiliyken gizlenir */
-        var desired = (mpShareState.swaps.length &&
-            mpShareState.question === "Değiştirmek isteyen var mı?")
-          ? "\nDeğiştirmek istediği görevler:\n" + mpShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n"
-          : null;
-        var idx = mpShareSwapLineIndex(lines);
-        if (!desired) {
-          if (idx !== -1) lines.splice(idx, 1);
-          return lines;
-        }
-        if (idx !== -1) { lines.splice.apply(lines, [idx, 1].concat(desired.split("\n"))); return lines; }
-        var qIdx = mpShareQuestionLineIndex(lines);
-        if (qIdx !== -1) { lines.splice.apply(lines, [qIdx + 1, 0].concat(desired.split("\n"))); return lines; }
-        if (lines.length && lines[lines.length - 1].trim()) lines.push("");
-        lines.push.apply(lines, desired.split("\n"));
-        return lines;
+        return mpPatchShareCanonicalLine(lines);
       }
       /* Soru düğmeleri, değiştirilecek görevler ve ad ekleme
          yalnızca kendi satırlarını günceller; elle düzenlenen
@@ -37907,20 +37958,14 @@
         if (!changed) {
           var blocks0 = mpShareEffectiveBlocks();
           var built = blocks0.map(function (b) { return b.join("\n"); }).join("\n\n") +
-            "\n\n" + (mpShareState.question || mpShareDefaultQuestion());
-          if (mpShareState.swaps.length &&
-              mpShareState.question === "Değiştirmek isteyen var mı?") {
-            built += "\n\nDeğiştirmek istediği görevler:\n" +
-              mpShareState.swaps.map(function (x) { return "-" + x; }).join("\n") + "\n";
-          }
-          if (mpShareState.name) built += "\n" + mpShareState.name;
+            "\n\n" + mpShareQuestionText(mpShareState.question,
+              mpShareState.swaps, mpShareState.matches.length > 1);
+          if (mpShareState.name) built += "\n\n" + mpShareState.name;
           text.value = built;
         } else {
           var lines = text.value.split("\n");
-          if (changed === "question") {
-            lines = mpPatchShareSwapLine(mpPatchShareQuestionLine(lines));
-          } else if (changed === "swaps") {
-            lines = mpPatchShareSwapLine(lines);
+          if (changed === "question" || changed === "swaps") {
+            lines = mpPatchShareCanonicalLine(lines);
           } else if (changed === "name") {
             var name = mpShareState.name;
             if (name) {
@@ -37929,10 +37974,12 @@
                 if (prevIdx !== -1) lines[prevIdx] = name;
                 else if (lines.lastIndexOf(name) === -1) {
                   while (lines.length && !(lines[lines.length - 1] || "").trim()) lines.pop();
+                  if (lines.length) lines.push("");
                   lines.push(name);
                 }
               } else if (lines.lastIndexOf(name) === -1) {
                 while (lines.length && !(lines[lines.length - 1] || "").trim()) lines.pop();
+                if (lines.length) lines.push("");
                 lines.push(name);
               }
             }
@@ -38090,15 +38137,8 @@
       }
       function mpShareMessage(m, name, question, swaps) {
         var lines = mpShareBlockLines(m);
-        lines.push("");
-        lines.push(question || "Beni bu maça göreve yazabilir misin?");
-        if (swaps && swaps.length &&
-            question === "Değiştirmek isteyen var mı?") {
-          lines.push("", "Değiştirmek istediği görevler:");
-          swaps.forEach(function (x) { lines.push("-" + x); });
-          lines.push("");
-        }
-        if (name) lines.push(name);
+        lines.push("", mpShareQuestionText(question, swaps, false));
+        if (name) lines.push("", name);
         return lines.join("\n");
       }
       /* Birleşik mesaj: her maç bloğu alt alta, bloklar boş
@@ -38109,12 +38149,8 @@
           return mpShareBlockLines(m).join("\n");
         });
         var text = blocks.join("\n\n") + "\n\n" +
-          (question || "Beni bu maçlara göreve yazabilir misin?");
-        if (swaps && swaps.length &&
-            question === "Değiştirmek isteyen var mı?") {
-          text += "\nDeğiştirmek istediği görevler: " + (swaps.length>1?swaps.slice(0,-1).join(", ")+" ve "+swaps[swaps.length-1]:swaps[0]);
-        }
-        if (name) text += "\n" + name;
+          mpShareQuestionText(question, swaps, true);
+        if (name) text += "\n\n" + name;
         return text;
       }
       function mpFitShareTextHeight() {
