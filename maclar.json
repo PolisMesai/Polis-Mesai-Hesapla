@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T08:50:10+02:00",
+ "guncelleme": "2026-12-24T08:35:26+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1701,6 +1701,110 @@
        "tur": "gol",
        "oyuncu": "Besim Özsezer",
        "takim": "Göçmenköy İYSK"
+      }
+     ]
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Geçitkale GSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Geçitkale Stadı",
+     "skorEv": 0,
+     "skorDep": 10,
+     "durum": "oynandi",
+     "evLogo": "armalar/gecitkale-gsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "olaylar": [
+      {
+       "dk": "4",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "12",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "20",
+       "tur": "gol",
+       "oyuncu": "Ulus Vargın",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "31",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "37",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "40",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "43",
+       "tur": "gol",
+       "oyuncu": "Arif Barbaros",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Ayhan Erçağıl → Ahmet Cihan Cemiloğlu",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "46",
+       "tur": "degisiklik",
+       "oyuncu": "Muhammed Furkan Budak → Enes Telkas",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "51",
+       "tur": "degisiklik",
+       "oyuncu": "Nazım Efe Hamurcu → Muhammed Ali Yumuşak",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Eyyüp Sultan Baytok",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "60",
+       "tur": "gol",
+       "oyuncu": "Ulus Vargın",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Barış Sayılır → Efen Batın Erten",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "61",
+       "tur": "degisiklik",
+       "oyuncu": "Kaan Zeytuncu → Mahmut Durmuş",
+       "takim": "Türk Ocağı Limasol SK"
+      },
+      {
+       "dk": "62",
+       "tur": "gol",
+       "oyuncu": "Halis Batuhan Gülcan",
+       "takim": "Türk Ocağı Limasol SK"
       }
      ]
     },
@@ -3923,7 +4027,7 @@
      "saat": "11:30",
      "ev": "Değirmenlik SK",
      "dep": "Akdoğan SK",
-     "saha": "Demirhan Ramadan Yücel Stadı",
+     "saha": "Değirmenlik Sadık Cemil Stadı",
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
