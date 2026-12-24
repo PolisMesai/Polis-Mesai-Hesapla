@@ -1595,6 +1595,48 @@ def _copy_erteleme_fields(src, dst):
             dst[f] = src[f]
 
 
+# Doğrulanmış erteleme bilgileri: KTFF/haber sitelerinde
+# yazmayıp başka güvenilir kaynaktan doğrulanan eski
+# tarih/sebep, yalnızca birebir eşleşen maça yazılır.
+# Maç oynanınca başlıkta gösterilmez; farklı tarih/hafta
+# eşleşmediği için başka maçı etkilemez.
+ERTELEME_DOGRULANMIS_BILGI = (
+    {
+        "slug": "aksa-a2-1lig-166",
+        "ev": "Mormenekşe GBSK",
+        "dep": "Göçmenköy İYSK",
+        "ertelemeHafta": 12,
+        "tarih": "2026-12-26",
+        "eskiTarih": "2026-11-29",
+        # Kaynak: 29 Kasım 2026, Salih Eşref İle Spor
+        # Gündemi paylaşımı ("olumsuz hava koşulları ve
+        # etkili yağış nedeniyle oynanamadı").
+        "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
+    },
+)
+
+
+def apply_erteleme_dogrulanmis_bilgi(league_matches):
+    """Doğrulanmış eski tarih/sebebi birebir eşleşen
+    erteleme maçına yazar; yazılan maç sayısını döner."""
+    applied = 0
+    for bilgi in ERTELEME_DOGRULANMIS_BILGI:
+        for m in league_matches.get(bilgi["slug"]) or []:
+            if not m.get("erteleme"):
+                continue
+            if (_norm_name(m.get("ev")) != _norm_name(bilgi["ev"])
+                    or _norm_name(m.get("dep"))
+                    != _norm_name(bilgi["dep"])
+                    or m.get("ertelemeHafta")
+                    != bilgi["ertelemeHafta"]
+                    or m.get("tarih") != bilgi["tarih"]):
+                continue
+            m["eskiTarih"] = bilgi["eskiTarih"]
+            m["ertelemeSebep"] = bilgi["ertelemeSebep"]
+            applied += 1
+    return applied
+
+
 def _erteleme_cutoff(now):
     return (now.date() - timedelta(days=ERTELEME_GECMIS_GUN)).isoformat()
 
@@ -3809,10 +3851,17 @@ def main():
     except Exception as e:
         print("Erteleme geçmişi uygulanamadı (%s)." % _err_text(e))
 
-    # 2f) Sebebi bilinmeyen erteleme maçları için haber
-    # sitelerine bakılır (v220); KTFF birincil kaynak
-    # olarak kalır, siteler yalnızca sebep içindir.
+    # 2f) Doğrulanmış erteleme bilgisi birebir eşleşen
+    # maça yazılır; ardından sebebi hâlâ bilinmeyen
+    # erteleme maçları için haber sitelerine bakılır
+    # (v220); KTFF birincil kaynak olarak kalır, siteler
+    # yalnızca sebep içindir.
     try:
+        dogrulanmis = apply_erteleme_dogrulanmis_bilgi(
+            league_matches)
+        if dogrulanmis:
+            print("Doğrulanmış erteleme bilgisi yazıldı: %d"
+                  % dogrulanmis)
         sebep_found = apply_erteleme_sebep_haber(league_matches, now)
         if sebep_found:
             print("Haber sitelerinden sebep bulundu: %d"
