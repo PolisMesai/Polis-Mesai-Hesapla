@@ -3044,7 +3044,7 @@
       .title-ghost[hidden] { display: none !important; }
       .title-ghost .tg-dark { color: #14532d; }
       .new-duty-input { position: relative; z-index: 1; line-height: 1.25; }
-      .new-duty-input.ghost-on { color: transparent; caret-color: #14532d; }
+      .new-duty-input.ghost-on { color: transparent; -webkit-text-fill-color: transparent; caret-color: #14532d; }
       .new-duty-input.ghost-on::selection { background: rgba(46, 125, 50, .25); }
       /* Tekerlek bölüm başlığı: bu ayda en az iki kez
          tekrarlayan görevler tekerlekte durur. Çevirme
@@ -3762,7 +3762,7 @@
       #templateSheet .new-duty-input:focus:placeholder-shown { text-align: left; }
       #templateSheet .title-ghost { color: #8a6d1f; }
       #templateSheet .title-ghost .tg-dark { color: #0a2a5e; }
-      #templateSheet .new-duty-input.ghost-on { caret-color: #0a2a5e; }
+      #templateSheet .new-duty-input.ghost-on { color: transparent; -webkit-text-fill-color: transparent; caret-color: #0a2a5e; }
       /* Tekerlek kartları: lacivert/açık mavi çerçeve,
          ortadaki kart altın vurgulu */
       #templateSheet .duty-chip {
@@ -3887,6 +3887,7 @@
           box-shadow: inset 0 0 0 2px #123a75, 0 2px 8px rgba(0, 0, 0, .35);
         }
         #templateSheet .new-duty-input { color: #eaf1fb; caret-color: #f3d97b; }
+        #templateSheet .new-duty-input.ghost-on { color: transparent; -webkit-text-fill-color: transparent; caret-color: #f3d97b; }
         #templateSheet .new-duty-input::placeholder { color: #b9cdea; }
         #templateSheet .title-ghost { color: #d4af37; }
         #templateSheet .title-ghost .tg-dark { color: #eaf1fb; }
@@ -8384,7 +8385,7 @@
               </div>
             </div>
             <p class="wizard-hint" id="dutyChipsEmpty" hidden>Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle söyle.</p>
-            <label class="odeneksiz-row" for="dutyOdeneksiz"><input type="checkbox" id="dutyOdeneksiz" /><span>Ödeneksiz<small>Tiklersen bu görev ödeneksiz olur; çarpanı olmaz, mesai hesabına ve kotaya katılmaz.</small></span></label>
+            <label class="odeneksiz-row" for="dutyOdeneksiz"><input type="checkbox" id="dutyOdeneksiz" /><span>Ödeneksiz Görev</span></label>
             <!-- Saha / Stadyum kutusu yalnızca görev Maç olunca görünür;
                  diğer görevlerde hiç çıkmaz. Saha boş bırakılabilir. -->
             <div class="saha-wrap" id="sahaWrap" hidden>
@@ -24510,6 +24511,19 @@
         manualFlowStop();
         stopVoice();
         hideTitleDropdown();
+        /* X ile kapatınca form temizlenip sıfırlanır; yeni
+           açılış boş gelir (Caner, 2026-12-25). Düzenleme
+           kipinde kapatılırsa kayıt değişmez. */
+        if (editingId !== null) cancelEdit();
+        else clearDutyForm();
+        var today = dateOffsetStr(0);
+        document.getElementById("dutyDate").value = today;
+        document.getElementById("dutyEndDate").value = today;
+        hideUndo();
+        var msg = document.getElementById("addMsg");
+        msg.className = "msg"; msg.textContent = "";
+        refreshHoursField();
+        wizardGoStep(1);
         sheet.hidden = true;
         document.body.classList.remove("sheet-open");
         document.getElementById("fabAddBtn").setAttribute("aria-expanded", "false");
@@ -26336,7 +26350,7 @@
           sheet.hidden = false;
           document.body.classList.add("sheet-open");
         }
-        manualFlowSetStage("startDate", { focus: false });
+        manualFlowSetStage(isOdeneksizDuty(d) ? "title" : "startDate", { focus: false });
         var wrap = document.getElementById("newDutyWrap");
         if (wrap) wrap.hidden = false;
         dutyWheelSig = "";
