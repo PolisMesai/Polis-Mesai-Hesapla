@@ -71,7 +71,10 @@ maç programı haberleri okunur; program satırları
 (lig - tarih - saat başlığı + "Saha: Ev - Deplasman")
 ayrıştırılabilirse maç fikstür güncellenmeden de listeye
 girer. Haber biçimi değişirse ayrıştırma sessizce atlanır,
-eski hafta taraması yine de maçı yakalar.
+eski hafta taraması yine de maçı yakalar. Sebep KTFF
+haberinde yazmıyorsa haber sitelerine de bakılır (v220:
+Radyo Futbol, Tribün Kıbrıs, Nmedya Kıbrıs; herkese açık
+arama ucu, hesap/anahtar yok, çalışmada en fazla 3 maç).
 - Bir lig çekilemezse maclar.json içindeki eski kaydı korunur.
 - Hiçbir lig çekilemezse dosya değiştirilmeden çıkılır (hata verilmez).
 """
@@ -1398,7 +1401,7 @@ def finalize_status(match, now):
 
 
 def _norm_name(s):
-    s = (s or "").lower().replace("ı", "i").replace("ş", "s").replace("ğ", "g")
+    s = (s or "").replace("İ", "i").replace("I", "ı").lower().replace("ı", "i").replace("ş", "s").replace("ğ", "g")
     s = s.replace("ü", "u").replace("ö", "o").replace("ç", "c")
     return re.sub(r"[^a-z0-9]+", " ", s).strip()
 
@@ -1583,7 +1586,7 @@ ERTELEME_GECMIS_MAC_GUN = 30  # oynanmamış geçmiş maçın listede kalma sür
 # haberi; kayıtlar arasında taşınırken korunur.
 ERTELEME_FIELDS = ("ertelemeHafta", "eskiTarih", "ertelemeSebep",
                    "ertelemeHaber", "ertelemeHaberTarih",
-                   "tarihBekleniyor")
+                   "tarihBekleniyor", "ertelemeSebepArama")
 
 
 def _copy_erteleme_fields(src, dst):
@@ -1674,11 +1677,16 @@ _NEWS_WEEK_RE = re.compile(r"(\d{1,2})\s*\.\s*haftada", re.IGNORECASE)
 _NEWS_REASON_PHRASES = (
     "futbol oynamaya elverişsiz hava ve saha koşulları",
     "elverişsiz hava ve saha koşulları",
+    "olumsuz hava koşulları ve etkili yağış",
     "elverişsiz hava koşulları",
+    "olumsuz hava koşulları",
+    "etkili yağış",
     "yoğun yağış",
     "hava koşulları",
     "saha koşulları",
     "bayram tatili",
+    "genel seçim",
+    "seçimler",
 )
 
 
@@ -1693,12 +1701,13 @@ def _news_reason(joined):
         if phrase in low:
             return phrase[0].upper() + phrase[1:]
     m = re.search(r"([^.]{3,80}?)\s+(?:sebebiyle|nedeniyle|"
-                  r"dolayısıyla)\s+oynanamayan", joined,
-                  re.IGNORECASE)
+                  r"dolayısıyla)\s+(?:oynanamayan|oynanamadı|"
+                  r"ertelendi)", joined, re.IGNORECASE)
     if m:
         reason = m.group(1).strip(" ,;:")
         if any(k in reason.lower() for k in
-               ("hava", "saha", "yağış", "bayram", "zemin")):
+               ("hava", "saha", "yağış", "bayram", "zemin",
+                "seçim", "kar", "sis", "fırtına")):
             return reason[0].upper() + reason[1:]
     return None
 
@@ -1851,6 +1860,150 @@ def fetch_erteleme_news(leagues, now, cutoff):
         for slug, matches in parsed.items():
             out.setdefault(slug, []).extend(matches)
     return out
+
+
+# --- Erteleme sebebi: haber siteleri (v220) ---
+# KTFF birincil kaynaktır; sebep KTFF haberinde yazmıyorsa
+# KKTC spor haber sitelerinin herkese açık WordPress arama
+# ucuna bakılır (hesap/anahtar gerekmez). Yalnızca sebep
+# (ve açıkça belliyse eski tarih) alınır; emin olunamazsa
+# boş bırakılır, sebep uydurulmaz.
+SEBEP_HABER_SITELER = (
+    ("Radyo Futbol", "https://radyofutbol.net"),
+    ("Tribün Kıbrıs", "https://tribunkibris.com"),
+    ("Nmedya Kıbrıs", "https://nmedyakibris.com"),
+)
+SEBEP_MAC_ENFAZLA = 3        # çalışmada sebep aranan maç
+SEBEP_TEKRAR_SAAT = 12       # bulunamazsa yeniden arama aralığı
+
+_TEAM_SUFFIX = {"sk", "tsk", "gbsk", "iysk", "kosk", "dsk", "gsk",
+                "ak", "ysk", "tbs", "tbs k", "spor", "kulubu"}
+
+
+def _team_core(name):
+    """Takım adının çekirdeği: sondaki kulüp kısaltmaları
+    atılır ("Mormenekşe GBSK" -> "Mormenekşe"). Haber
+    aramasında ve eşleşme korumasında kullanılır."""
+    words = (name or "").split()
+    while len(words) > 1 and _norm_name(words[-1]) in _TEAM_SUFFIX:
+        words.pop()
+    return " ".join(words)
+
+
+def _html_text(html):
+    parser = TextCollector()
+    try:
+        parser.feed(html or "")
+    except Exception:
+        return re.sub(r"<[^>]+>", " ", html or "")
+    return " ".join(parser.chunks)
+
+
+def _sebep_from_article(text, ev, dep):
+    """Haber metninden bu maçın erteleme sebebini çıkarır.
+
+    Koruma: iki takımın çekirdek adı da metinde geçmeli ve
+    metin ertelemeden söz etmeli; yoksa None (yanlış maçın
+    sebebi yazılmaz)."""
+    norm = _norm_name(text)
+    if not any(k in norm for k in
+               ("ertel", "oynanamadi", "oynanamayan")):
+        return None
+    if (_norm_name(_team_core(ev)) not in norm
+            or _norm_name(_team_core(dep)) not in norm):
+        return None
+    return _news_reason(text)
+
+
+def _search_sebep_site(base, ev, dep):
+    """Bir haber sitesinde maçın erteleme haberini arar.
+
+    Dönüş: (sebep, haber_tarihi, metin) ya da None. Site
+    engellerse/çökerse hata yükselir, çağıran sessizce
+    atlar."""
+    query = "%s %s ertelendi" % (_team_core(ev), _team_core(dep))
+    url = (base + "/wp-json/wp/v2/posts?search="
+           + urllib.parse.quote(query)
+           + "&per_page=5&_fields=date,link,title,content")
+    posts = json.loads(fetch(url, referer=base + "/"))
+    if not isinstance(posts, list):
+        return None
+    for post in posts:
+        if not isinstance(post, dict):
+            continue
+        title = _html_text((post.get("title") or {}).get("rendered"))
+        body = _html_text((post.get("content") or {}).get("rendered"))
+        text = (title + " " + body).strip()
+        sebep = _sebep_from_article(text, ev, dep)
+        if sebep:
+            return sebep, (post.get("date") or "")[:10], text
+    return None
+
+
+def apply_erteleme_sebep_haber(league_matches, now):
+    """Sebebi bilinmeyen erteleme maçları için haber
+    sitelerine bakar.
+
+    Çalışmada en fazla SEBEP_MAC_ENFAZLA maç, maç başına en
+    fazla len(SEBEP_HABER_SITELER) istek. Sebep bulununca
+    saklanır ve bir daha aranmaz; bulunamazsa arama zamanı
+    işaretlenir, SEBEP_TEKRAR_SAAT dolmadan tekrar
+    sorulmaz. Oynanmış maç atlanır."""
+    pending = []
+    for matches in league_matches.values():
+        for m in matches or []:
+            if not m.get("erteleme") or m.get("ertelemeSebep"):
+                continue
+            if m.get("durum") == "oynandi" or m.get("skorEv") is not None:
+                continue
+            last = m.get("ertelemeSebepArama") or ""
+            try:
+                last_dt = datetime.fromisoformat(last)
+            except ValueError:
+                last_dt = None
+            if (last_dt is not None
+                    and now - last_dt < timedelta(
+                        hours=SEBEP_TEKRAR_SAAT)):
+                continue
+            pending.append(m)
+    if not pending:
+        return 0
+    # Dönüşümlü seçim: çok maç varsa her çalışmada sıradaki
+    # dilim aranır, hiçbiri aç kalmaz.
+    slot = int(now.timestamp() // 300)
+    start = (slot * SEBEP_MAC_ENFAZLA) % len(pending)
+    chosen = [pending[(start + i) % len(pending)]
+              for i in range(min(SEBEP_MAC_ENFAZLA, len(pending)))]
+    found = 0
+    for m in chosen:
+        m["ertelemeSebepArama"] = now.isoformat(timespec="seconds")
+        for site_name, base in SEBEP_HABER_SITELER:
+            try:
+                result = _search_sebep_site(base, m.get("ev"),
+                                            m.get("dep"))
+            except Exception as e:
+                print("Sebep araması atlandı: %s (%s)"
+                      % (site_name, _err_text(e)))
+                continue
+            if not result:
+                continue
+            sebep, haber_tarih, text = result
+            m["ertelemeSebep"] = sebep
+            found += 1
+            print("Erteleme sebebi bulundu (%s): %s - %s: %s"
+                  % (site_name, m.get("ev"), m.get("dep"), sebep))
+            # Eski tarih: haber "bugün oynanması gereken ...
+            # oynanamadı/ertelendi" diyorsa ve haber tarihi
+            # maçın yeni tarihinden önceyse eski tarihtir.
+            norm = _norm_name(text)
+            if (not m.get("eskiTarih") and haber_tarih
+                    and haber_tarih < (m.get("tarih") or "9999")
+                    and "bugun" in norm
+                    and ("oynanamadi" in norm
+                         or "ertelendi" in norm)):
+                m["eskiTarih"] = haber_tarih
+            break
+    return found
 
 
 def merge_erteleme(league_matches, extra_by_slug):
@@ -3655,6 +3808,17 @@ def main():
                   % waiting)
     except Exception as e:
         print("Erteleme geçmişi uygulanamadı (%s)." % _err_text(e))
+
+    # 2f) Sebebi bilinmeyen erteleme maçları için haber
+    # sitelerine bakılır (v220); KTFF birincil kaynak
+    # olarak kalır, siteler yalnızca sebep içindir.
+    try:
+        sebep_found = apply_erteleme_sebep_haber(league_matches, now)
+        if sebep_found:
+            print("Haber sitelerinden sebep bulundu: %d"
+                  % sebep_found)
+    except Exception as e:
+        print("Sebep araması uygulanamadı (%s)." % _err_text(e))
 
     fetched = sum(1 for slug in league_matches if league_matches[slug])
     if fetched == 0:
