@@ -6728,10 +6728,22 @@
       .mp-bolge-maclari { margin-top: 10px; background: var(--card); border: 1.5px solid #c9930a;
         border-radius: 12px; padding: 8px 10px; }
       .mp-bolge-maclari h3 { margin: 0 0 6px; text-align: center; color: #0a2a5e; font-size: .95rem; }
-      .mp-bm-head { width: 100%; display: flex; align-items: center; justify-content: space-between;
-        border: 0; background: none; font: inherit; font-weight: 900; color: #0a2a5e;
-        font-size: .95rem; padding: 2px 0; cursor: pointer; }
-      .mp-bm-chev { display: inline-flex; transition: transform .2s; }
+      /* v227 (Caner, 2026-12-24): Excel Maç Listesi düğmesi
+         Excel yeşili; solda büyük Excel+top logosu, ortada
+         "EXCEL MAÇ LİSTESİ AL", sağda açılır ok. */
+      .mp-bm-head { width: 100%; display: grid; grid-template-columns: 56px 1fr 28px;
+        align-items: center; gap: 8px; min-height: 68px;
+        border: 2px solid #0b5c30; border-radius: 14px;
+        background: linear-gradient(180deg, #21a366, #107c41);
+        box-shadow: 0 2px 8px rgba(11, 92, 48, .3);
+        font: inherit; font-weight: 900; color: #ffffff;
+        font-size: 1.02rem; letter-spacing: .02em; padding: 6px 12px 6px 8px;
+        cursor: pointer; }
+      .mp-bm-logo { width: 56px; height: 56px; object-fit: cover;
+        border-radius: 10px; display: block; }
+      .mp-bm-title { text-align: center; min-width: 0; overflow-wrap: anywhere; }
+      .mp-bm-chev { display: inline-flex; justify-content: center; color: #ffffff;
+        transition: transform .2s; }
       .mp-bolge-maclari.closed .mp-bm-chev { transform: rotate(-90deg); }
       .mp-bolge-maclari.closed .mp-bm-body { display: none; }
       .mp-bm-body { margin-top: 6px; }
@@ -37058,6 +37070,7 @@
         var haftaNo = Math.ceil(((mon - jan1) / 86400000 + jan1.getDay() + 1) / 7);
         return { start: k(mon), end: k(sun), label: label, haftaNo: haftaNo };
       }
+      var MP_BM_LOGO = "data:image/webp;base64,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";
       function mpBolgeMaclariHtml() {
         var r = mpBmWeekRange();
         var opts = MP_REGIONS.map(function (b) {
@@ -37065,8 +37078,10 @@
         }).join("");
         return "<section class='mp-bolge-maclari" + (mpBmOpen ? "" : " closed") + "'>" +
           "<button type='button' class='mp-bm-head' data-mp-bm='toggle' aria-expanded='" +
-          (mpBmOpen ? "true" : "false") + "'>Excel Maç Listesi" +
-          "<span class='mp-bm-chev'>" + MP_CHEV_SVG + "</span></button>" +
+          (mpBmOpen ? "true" : "false") + "'>" +
+          "<img class='mp-bm-logo' src='" + MP_BM_LOGO + "' alt='' aria-hidden='true'>" +
+          "<span class='mp-bm-title'>EXCEL MAÇ LİSTESİ AL</span>" +
+          "<span class='mp-bm-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
           "<div class='mp-bm-body'>" +
           "<div class='mp-bm-row'>" +
           "<button type='button' class='mp-bm-arrow' data-mp-bm='prev' aria-label='Önceki hafta'>◀</button>" +
