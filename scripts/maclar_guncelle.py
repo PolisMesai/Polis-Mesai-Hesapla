@@ -53,6 +53,25 @@ dakikaları skoru karşılayan kanalda durulur.
 - Ligler önce https://ktff.org/sezon-ligleri sayfasından bulunur;
   bulunamazsa aşağıdaki sabit liste kullanılır.
 - Her ligin güncel hafta fikstürü çekilip ayrıştırılır.
+Erteleme maçları (v217): güncel hafta ±1 taraması, eski
+haftaya ait olup tarihi ileri alınmış maçları kaçırıyordu
+(örn. 12. hafta maçı 15. hafta aralığında oynanırsa listede
+yoktu). Bu yüzden her çalışmada ayrıca eski haftalar
+taranır: bir önceki haftanın bir öncesi (hafta-2) her zaman,
+daha eski haftalardan ikisi dönüşümlü (5 dakikalık çalışma
+dilimlerine göre döner; bütün eski haftalar en geç yaklaşık
+bir saat içinde taranmış olur). Eski hafta sayfasında tarihi
+bugün/ileri (son 2 gün dahil) olan maç erteleme sayılır,
+"erteleme": true işaretiyle listeye eklenir; oynanmış eski
+maçlar eklenmez. Bir kez bulunan erteleme maçı, tarihi
+geçene kadar eski maclar.json kaydından taşınır; dönüşüm
+sırası o hafta gelmese bile maç listeden düşmez. Ayrıca
+KTFF haber listesindeki son 21 günün "erteleme" başlıklı
+maç programı haberleri okunur; program satırları
+(lig - tarih - saat başlığı + "Saha: Ev - Deplasman")
+ayrıştırılabilirse maç fikstür güncellenmeden de listeye
+girer. Haber biçimi değişirse ayrıştırma sessizce atlanır,
+eski hafta taraması yine de maçı yakalar.
 - Bir lig çekilemezse maclar.json içindeki eski kaydı korunur.
 - Hiçbir lig çekilemezse dosya değiştirilmeden çıkılır (hata verilmez).
 """
@@ -1533,7 +1552,8 @@ def _rank(x):
     return ((x.get("skorEv") is not None),
             x.get("durum") == "canli",
             bool(x.get("saat")),
-            bool(x.get("_href")))
+            bool(x.get("_href")),
+            bool(x.get("erteleme")))
 
 
 def merge_matches(base, extra):
@@ -1547,6 +1567,308 @@ def merge_matches(base, extra):
             by_key[k] = m
     return sorted(by_key.values(),
                   key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
+
+# --- Erteleme maçları (v217) ---
+# Eski haftaya ait olup tarihi ileri alınmış maçlar güncel
+# hafta ±1 taramasında görünmez. Her çalışmada hafta-2 her
+# zaman, daha eski haftalardan ikisi dönüşümlü taranır;
+# bulunan erteleme maçı eski kayıttan taşınarak korunur.
+# KTFF erteleme programı haberleri de okunur (fikstür
+# güncellenmeden önce yakalamak için).
+ERTELEME_GECMIS_GUN = 2      # son 2 günün erteleme maçı da listede kalır
+ERTELEME_HABER_GUN = 21      # haber listesinde geriye bakılan gün
+ERTELEME_HABER_ENFAZLA = 3   # çalışmada okunan erteleme haberi
+
+
+def _erteleme_cutoff(now):
+    return (now.date() - timedelta(days=ERTELEME_GECMIS_GUN)).isoformat()
+
+
+def _recent_match(match, cutoff):
+    return (match.get("tarih") or "") >= cutoff
+
+
+def old_weeks_for_run(week, now):
+    """Bu çalışmada taranacak eski haftalar.
+
+    hafta-2 her çalışmada taranır (erteleme en çok yakın
+    haftalardan olur). Daha eski haftalardan ikisi, 5
+    dakikalık zaman dilimine göre dönüşümlü seçilir; böylece
+    her eski hafta en geç yaklaşık bir saat içinde bir kez
+    taranır ama KTFF'ye her çalışmada bütün haftalar
+    sorulmaz."""
+    if not week or week < 3:
+        return []
+    weeks = [week - 2]
+    pool = list(range(1, week - 2))          # 1 .. hafta-3
+    if len(pool) <= 2:
+        weeks.extend(pool)
+    else:
+        slot = int(now.timestamp() // 300)   # 5 dakikalık dilim
+        start = (slot * 2) % len(pool)
+        weeks.extend(pool[(start + i) % len(pool)] for i in range(2))
+    return weeks
+
+
+def fetch_old_week_erteleme(slug, week, cutoff):
+    """Eski hafta sayfasındaki güncel/ileri tarihli maçlar.
+
+    Eski haftanın normal maçları geçmiş tarihlidir; tarihi
+    son 2 gün içinde ya da ileri olan maç, tarihi ileri
+    alınmış erteleme maçıdır. Yalnızca onlar işaretlenip
+    döndürülür, oynanmış eski maçlar listeye girmez."""
+    _, matches = fetch_fixture(slug, week)
+    out = []
+    for m in matches:
+        if _recent_match(m, cutoff):
+            m = dict(m)
+            m["erteleme"] = True
+            m["ertelemeHafta"] = week
+            out.append(m)
+    return out
+
+
+def _league_slug_for_name(text, leagues):
+    """Metindeki lig adını bilinen liglerden birine eşler.
+
+    Tam eşleşme önce; olmazsa metinde geçen en uzun lig adı
+    kazanır (örn. "AKSA A2 1.Lig" içinde "AKSA 1.Lig"
+    geçmez, yanlış lig seçilmez)."""
+    norm = _norm_name(text)
+    if not norm:
+        return None
+    best = None
+    for name, slug in leagues:
+        ln = _norm_name(name)
+        if ln == norm:
+            return slug
+        if ln and ln in norm:
+            if best is None or len(ln) > best[0]:
+                best = (len(ln), slug)
+    return best[1] if best else None
+
+
+_NEWS_HEAD_RE = re.compile(
+    r"^(.{3,70}?)\s*-\s*(\d{1,2})\s+(" + "|".join(MONTHS) +
+    r")\s+(\d{4})(?:\s*-\s*Saat\s*(\d{1,2})[.:](\d{2}))?\s*$")
+_NEWS_VENUE_RE = re.compile(
+    r"^(.+?(?:Stadı|Sahası|Stadyumu)):\s*(.+?)\s+-\s+(.+?)$")
+_NEWS_WHEN_RE = re.compile(
+    r"(\d{1,2})\s+(" + "|".join(MONTHS) +
+    r")\s+(\d{4})\s+tarihinde\s+saat\s*(\d{1,2})[.:](\d{2})")
+_NEWS_WEEK_RE = re.compile(r"(\d{1,2})\s*\.\s*haftada", re.IGNORECASE)
+
+
+def parse_erteleme_news(html, title, leagues, cutoff):
+    """Erteleme programı haberinden maçları çıkarır.
+
+    Beklenen biçim (24.12.2026 haberi):
+      "AKSA A2 1.Lig - 26 Aralık 2026 - Saat 14.00"
+      "Mormenekşe Cemal Balses Stadı: Mormenekşe GBSK - Göçmenköy İYSK"
+    Başlık satırı yoksa lig adı haber başlığından, tarih/saat
+    gövdedeki "... tarihinde saat ..." cümlesinden alınır.
+    Lig, tarih ya da takım adları kesinleşmezse maç
+    eklenmez (sahte maç üretilmez); o maçı eski hafta
+    taraması yakalar. Dönüş: {slug: [maç, ...]}"""
+    parser = TextCollector()
+    parser.feed(html)
+    chunks = parser.chunks
+    joined = " ".join(chunks)
+    # Hafta bilgisi gövdede geçiyorsa ("12.haftada oynanması
+    # gereken ...") sırayla maçlara dağıtılır; sayısı maç
+    # sayısıyla tutmazsa hafta yazılmaz (uydurulmaz).
+    week_hints = [int(w) for w in _NEWS_WEEK_RE.findall(joined)]
+    slug = _league_slug_for_name(title, leagues)
+    tarih = saat = ""
+    wm = _NEWS_WHEN_RE.search(joined)
+    if wm:
+        tarih = "%04d-%02d-%02d" % (int(wm.group(3)),
+                                    MONTHS[wm.group(2)],
+                                    int(wm.group(1)))
+        saat = "%02d:%02d" % (int(wm.group(4)), int(wm.group(5)))
+    found = {}
+    order = []
+    for chunk in chunks:
+        hm = _NEWS_HEAD_RE.match(chunk)
+        if hm:
+            head_slug = _league_slug_for_name(hm.group(1), leagues)
+            if head_slug:
+                slug = head_slug
+                tarih = "%04d-%02d-%02d" % (int(hm.group(4)),
+                                            MONTHS[hm.group(3)],
+                                            int(hm.group(2)))
+                if hm.group(5):
+                    saat = "%02d:%02d" % (int(hm.group(5)),
+                                          int(hm.group(6)))
+            continue
+        vm = _NEWS_VENUE_RE.match(chunk)
+        if not vm or not slug or not tarih:
+            continue
+        venue = vm.group(1).strip()
+        home = vm.group(2).strip()
+        away = vm.group(3).strip()
+        sm = re.search(r"\(Saat\s*(\d{1,2})[.:](\d{2})\)\s*$", away)
+        match_saat = saat
+        if sm:
+            match_saat = "%02d:%02d" % (int(sm.group(1)),
+                                        int(sm.group(2)))
+            away = away[:sm.start()].strip()
+        if (len(home) > 60 or len(away) > 60
+                or not _valid_team_name(home)
+                or not _valid_team_name(away)
+                or tarih < cutoff):
+            continue
+        match = {
+            "tarih": tarih,
+            "saat": match_saat,
+            "ev": home,
+            "dep": away,
+            "saha": venue,
+            "skorEv": None,
+            "skorDep": None,
+            "durum": "oynanacak",
+            "_href": None,
+            "erteleme": True,
+        }
+        key = (slug, tarih, home, away)
+        if key not in found:
+            found[key] = match
+            order.append((slug, match))
+    if len(week_hints) == len(order):
+        for (_slug, match), wk in zip(order, week_hints):
+            match["ertelemeHafta"] = wk
+    out = {}
+    for slug_key, match in order:
+        out.setdefault(slug_key, []).append(match)
+    return out
+
+
+def fetch_erteleme_news(leagues, now, cutoff):
+    """KTFF haber listesindeki erteleme programı haberleri.
+
+    Son 21 günün, başlığında "erteleme" geçen en fazla 3
+    haberi okunur. Liste ya da haber çekilemezse boş sözlük
+    döner; çalışma düşmez."""
+    try:
+        html = fetch_retry(BASE + "/haberler")
+    except Exception as e:
+        print("Haber listesi alınamadı (%s); erteleme haberi "
+              "atlandı." % _err_text(e))
+        return {}
+    parser = TextCollector()
+    parser.feed(html)
+    chunks = parser.chunks
+    # Başlık parçasının hemen öncesindeki "KATEGORİ gg.aa.yyyy"
+    # parçasından haber tarihi bulunur.
+    title_dates = {}
+    for i, chunk in enumerate(chunks):
+        dm = re.search(r"(\d{2})\.(\d{2})\.(\d{4})\s*$", chunk)
+        if dm and i + 1 < len(chunks):
+            title_dates.setdefault(
+                chunks[i + 1],
+                "%s-%s-%s" % (dm.group(3), dm.group(2), dm.group(1)))
+    news_cutoff = (now.date()
+                   - timedelta(days=ERTELEME_HABER_GUN)).isoformat()
+    seen = set()
+    items = []
+    for href, text, _heading in parser.links:
+        if "/haber/" not in href or "erteleme" not in _norm_name(text):
+            continue
+        url = href if href.startswith("http") else BASE + href
+        if url in seen:
+            continue
+        seen.add(url)
+        date = title_dates.get(text)
+        if date and date < news_cutoff:
+            continue
+        items.append((url, text))
+        if len(items) >= ERTELEME_HABER_ENFAZLA:
+            break
+    out = {}
+    for url, title in items:
+        try:
+            article = fetch_retry(url)
+        except Exception as e:
+            print("Erteleme haberi alınamadı: %s (%s)"
+                  % (title, _err_text(e)))
+            continue
+        parsed = parse_erteleme_news(article, title, leagues, cutoff)
+        total = sum(len(v) for v in parsed.values())
+        print("Erteleme haberi okundu: %s — %d maç" % (title, total))
+        for slug, matches in parsed.items():
+            out.setdefault(slug, []).extend(matches)
+    return out
+
+
+def merge_erteleme(league_matches, extra_by_slug):
+    """Erteleme maçlarını lig listelerine tekilleştirerek ekler.
+
+    Aynı maç fikstürde de varsa fikstür kaydı kalır ama
+    erteleme işareti ve hafta bilgisi üzerine yazılır."""
+    added = 0
+    for slug, extra in (extra_by_slug or {}).items():
+        if not extra:
+            continue
+        # Fikstürü bu çalışmada çekilemeyen lig atlanır: o
+        # ligin eski kaydı bütün olarak korunur, yalnızca
+        # erteleme maçıyla ezilmez.
+        if not league_matches.get(slug):
+            continue
+        base = league_matches.get(slug) or []
+        by_key = {(m.get("tarih"), m.get("ev"), m.get("dep")): m
+                  for m in base}
+        for m in extra:
+            key = (m.get("tarih"), m.get("ev"), m.get("dep"))
+            cur = by_key.get(key)
+            if cur is not None:
+                cur["erteleme"] = True
+                if m.get("ertelemeHafta") and not cur.get("ertelemeHafta"):
+                    cur["ertelemeHafta"] = m["ertelemeHafta"]
+                if not cur.get("saha") and m.get("saha"):
+                    cur["saha"] = m["saha"]
+            else:
+                base.append(m)
+                by_key[key] = m
+                added += 1
+        league_matches[slug] = sorted(
+            base, key=lambda x: (x.get("tarih") or "",
+                                 x.get("saat") or ""))
+    return added
+
+
+def carry_forward_erteleme(old, league_matches, cutoff):
+    """Önceki kayıttaki erteleme maçlarını korur.
+
+    Dönüşümlü tarama o eski haftaya bu çalışmada gelmemiş
+    olabilir; tarihi geçmemiş erteleme maçı listeden
+    düşmez. Aynı takımların maçı yeni tarihte geldiyse eski
+    kayıt taşınmaz (tarih değişikliği kazanır)."""
+    extra = {}
+    for slug, league in (old or {}).items():
+        current = league_matches.get(slug) or []
+        pairs = {(_norm_name(m.get("ev")), _norm_name(m.get("dep")))
+                 for m in current}
+        for om in league.get("maclar", []):
+            if not om.get("erteleme") or not _recent_match(om, cutoff):
+                continue
+            if (_norm_name(om.get("ev")),
+                    _norm_name(om.get("dep"))) in pairs:
+                # Maç listede; işaret/hafta bilgisi eksikse tamamla
+                for m in current:
+                    if (_norm_name(m.get("ev")) == _norm_name(om.get("ev"))
+                            and _norm_name(m.get("dep"))
+                            == _norm_name(om.get("dep"))):
+                        m["erteleme"] = True
+                        if (om.get("ertelemeHafta")
+                                and not m.get("ertelemeHafta")):
+                            m["ertelemeHafta"] = om["ertelemeHafta"]
+                continue
+            carried = {k: v for k, v in om.items()
+                       if not k.startswith("_")}
+            carried["_href"] = None
+            extra.setdefault(slug, []).append(carried)
+    return merge_erteleme(league_matches, extra)
+
 
 
 def _fetch_detail_urllib(match, durl, referer=None):
@@ -3124,6 +3446,8 @@ def main():
             for w in (week - 1, week + 1):
                 if w >= 1:
                     week_tasks.append((name, slug, w))
+    now = datetime.now(KKTC_TZ)
+    cutoff = _erteleme_cutoff(now)
     if week_tasks:
         with ThreadPoolExecutor(max_workers=8) as ex:
             futs = {ex.submit(fetch_fixture, slug, w): (name, slug, w)
@@ -3135,8 +3459,68 @@ def main():
                 except Exception as e:
                     print("Hafta çekilemedi: %s %d (%s)" % (name, w, e))
                     continue
+                # Bir önceki haftanın maçı güncel/ileri
+                # tarihliyse tarihi ileri alınmış erteleme
+                # maçıdır; işaretlenir (v217).
+                if w == (league_week.get(slug) or 0) - 1:
+                    for m in wmatches:
+                        if _recent_match(m, cutoff):
+                            m["erteleme"] = True
+                            m["ertelemeHafta"] = w
                 league_matches[slug] = merge_matches(
                     league_matches[slug], wmatches)
+
+    # 2b) Erteleme maçları (v217): eski haftalar taranır.
+    # hafta-2 her çalışmada, daha eski haftalardan ikisi
+    # dönüşümlü (old_weeks_for_run). Eski hafta sayfasında
+    # yalnızca güncel/ileri tarihli maçlar alınır.
+    old_tasks = []
+    for name, slug in leagues:
+        week = league_week.get(slug)
+        if week and league_matches.get(slug):
+            for w in old_weeks_for_run(week, now):
+                old_tasks.append((name, slug, w))
+    if old_tasks:
+        erteleme_extra = {}
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = {ex.submit(fetch_old_week_erteleme, slug, w, cutoff):
+                    (name, slug, w) for name, slug, w in old_tasks}
+            for fut in as_completed(futs):
+                name, slug, w = futs[fut]
+                try:
+                    found = fut.result()
+                except Exception as e:
+                    print("Eski hafta çekilemedi: %s %d (%s)"
+                          % (name, w, e))
+                    continue
+                if found:
+                    erteleme_extra.setdefault(slug, []).extend(found)
+                    for m in found:
+                        print("Erteleme maçı bulundu: %s %d. hafta "
+                              "%s - %s (%s %s)"
+                              % (name, w, m.get("ev"), m.get("dep"),
+                                 m.get("tarih"), m.get("saat")))
+        merge_erteleme(league_matches, erteleme_extra)
+
+    # 2c) KTFF erteleme programı haberleri (v217): fikstür
+    # sayfası güncellenmeden önce de maç listeye girsin.
+    try:
+        news_extra = fetch_erteleme_news(leagues, now, cutoff)
+        if news_extra:
+            merge_erteleme(league_matches, news_extra)
+    except Exception as e:
+        print("Erteleme haberleri uygulanamadı (%s); eski hafta "
+              "taramasıyla devam ediliyor." % _err_text(e))
+
+    # 2d) Önceki kayıttaki erteleme maçları korunur:
+    # dönüşümlü tarama bu çalışmada o haftaya gelmemiş
+    # olabilir, maç listeden düşmez.
+    try:
+        carried = carry_forward_erteleme(old, league_matches, cutoff)
+        if carried:
+            print("Erteleme maçı eski kayıttan korundu: %d" % carried)
+    except Exception as e:
+        print("Erteleme taşıma uygulanamadı (%s)." % _err_text(e))
 
     fetched = sum(1 for slug in league_matches if league_matches[slug])
     if fetched == 0:
@@ -3144,6 +3528,7 @@ def main():
         return 0
 
     now = datetime.now(KKTC_TZ)
+    cutoff = _erteleme_cutoff(now)
 
     # 3) Eski skor/olay koruma + detay görevlerini öncelikle topla.
     # Öncelik kuşakları detail_priority'de: 0 canlı + bitmiş ama
