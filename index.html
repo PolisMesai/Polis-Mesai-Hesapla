@@ -37184,11 +37184,9 @@
           setTimeout(function () { mpOpenShare(m.id); }, 450);
         } catch (e) {}
       }
-      /* Excel resimleri küçük PNG (logo 64px, WhatsApp 48px,
-         tek medya parçası paylaşılır); dosya küçük kalır,
-         telefonda hızlı açılır (Caner, 2026-12-24). */
-      var MP_BM_LOGO_PNG = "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";
-      var MP_BM_WA_PNG = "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";
+      /* Excel'de logo/simge yok (Caner, 2026-12-24: "Logoyu
+         ve simgeyi kaldır"); resimli dosya telefonda (WPS)
+         açılmıyordu, yalnızca "Maça Yazıl" bağlantısı kalır. */
       function mpBmDownload() {
         var r = mpBmWeekRange();
         var rows = mpFlatten().filter(function (m) {
@@ -37251,11 +37249,6 @@
           }
           return styleForLink[key];
         }
-        function mpBmB64(b64) {
-          var bin = atob(b64), bytes = new Uint8Array(bin.length);
-          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-          return bytes;
-        }
         var cols = ["A", "B", "C", "D", "E", "F", "G"];
         var hyperlinks = [];
         function cell(ref, val, style) {
@@ -37264,7 +37257,7 @@
         }
         var sheetRows = [];
         sheetRows.push("<row r='1' ht='26' customHeight='1'>" +
-          cell("A1", "\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0" + mpBmRegion.toUpperCase() + " — " + r.haftaNo + ". Hafta · " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
+          cell("A1", mpBmRegion.toUpperCase() + " — " + r.haftaNo + ". Hafta · " + r.label + " (" + rows.length + " maç)", 1) + "</row>");
         var heads = ["Tarih", "Saat", "Lig", "Maç", "Saha", "Skor", "Maça Yazıl"];
         sheetRows.push("<row r='2'>" + heads.map(function (h, i) { return cell(cols[i] + "2", h, 2); }).join("") + "</row>");
         var prevColor = "", prevDarker = false;
@@ -37282,7 +37275,7 @@
           hyperlinks.push({ ref: "G" + rn, url: macUrl });
           sheetRows.push("<row r='" + rn + "' ht='21' customHeight='1'>" + vals.map(function (v, i) {
             return cell(cols[i] + rn, v, i === 2 ? styleFor(ligColor) : styleForRow(ligColor, darker));
-          }).join("") + cell("G" + rn, "\u00A0\u00A0\u00A0\u00A0\u00A0Maça Yazıl", styleForLink(ligColor, darker)) + "</row>");
+          }).join("") + cell("G" + rn, "Maça Yazıl", styleForLink(ligColor, darker)) + "</row>");
         });
         var noteRow = rows.length + 3;
         sheetRows.push("<row r='" + noteRow + "' ht='30' customHeight='1'>" +
@@ -37299,10 +37292,9 @@
           "<sheetData>" + sheetRows.join("") + "</sheetData>" +
           "<mergeCells count='2'><mergeCell ref='A1:G1'/><mergeCell ref='A" + noteRow + ":G" + noteRow + "'/></mergeCells>" +
           (hyperlinks.length ? "<hyperlinks>" + hyperlinks.map(function (h, i) {
-            return "<hyperlink ref='" + h.ref + "' r:id='rId" + (i + 2) + "'/>";
+            return "<hyperlink ref='" + h.ref + "' r:id='rId" + (i + 1) + "'/>";
           }).join("") + "</hyperlinks>" : "") +
-          "<pageMargins left='0.75' right='0.75' top='1' bottom='1' header='0.5' footer='0.5'/>" +
-          "<drawing r:id='rId1'/></worksheet>";
+          "<pageMargins left='0.75' right='0.75' top='1' bottom='1' header='0.5' footer='0.5'/></worksheet>";
         var styles = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
           "<styleSheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'>" +
           "<numFmts count='0'/>" +
@@ -37319,46 +37311,19 @@
           "<cellXfs count='" + xfs.length + "'>" + xfs.join("") + "</cellXfs>" +
           "<cellStyles count='1'><cellStyle name='Normal' xfId='0' builtinId='0'/></cellStyles>" +
           "<tableStyles count='0' defaultTableStyle='TableStyleMedium9' defaultPivotStyle='PivotStyleLight16'/></styleSheet>";
-        function mpBmPic(id, name, col, row, cx, cy, imgRid) {
-          return "<xdr:oneCellAnchor><xdr:from><xdr:col>" + col + "</xdr:col><xdr:colOff>38100</xdr:colOff>" +
-            "<xdr:row>" + row + "</xdr:row><xdr:rowOff>19050</xdr:rowOff></xdr:from>" +
-            "<xdr:ext cx='" + cx + "' cy='" + cy + "'/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id='" + id +
-            "' name='" + name + "' descr='Picture'/>" +
-            "<xdr:cNvPicPr><a:picLocks noChangeAspect='1'/></xdr:cNvPicPr></xdr:nvPicPr>" +
-            "<xdr:blipFill><a:blip r:embed='" + imgRid + "'/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>" +
-            "<xdr:spPr><a:prstGeom prst='rect'><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>";
-        }
-        var drawing = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
-          "<xdr:wsDr xmlns:xdr='http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing' " +
-          "xmlns:a='http://schemas.openxmlformats.org/drawingml/2006/main' " +
-          "xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'>" +
-          mpBmPic(2, "Polis Mesai", 0, 0, 304800, 304800, "rId1") +
-          hyperlinks.map(function (h, i) {
-            return mpBmPic(i + 3, "WhatsApp", 6, i + 2, 190500, 190500, "rId2");
-          }).join("") + "</xdr:wsDr>";
-        var drawingRels = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
-          "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'>" +
-          "<Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/image' Target='../media/logo.png'/>" +
-          "<Relationship Id='rId2' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/image' Target='../media/whatsapp.png'/>" +
-          "</Relationships>";
         var sheetRels = "<?xml version='1.0' encoding='UTF-8' standalone='yes'?>" +
           "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'>" +
-          "<Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing' Target='../drawings/drawing1.xml'/>" +
           hyperlinks.map(function (h, i) {
-            return "<Relationship Id='rId" + (i + 2) + "' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink' Target='" + xe(h.url) + "' TargetMode='External'/>";
+            return "<Relationship Id='rId" + (i + 1) + "' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink' Target='" + xe(h.url) + "' TargetMode='External'/>";
           }).join("") + "</Relationships>";
         var blob = mpBmZip([
-          { name: "[Content_Types].xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Default Extension='png' ContentType='image/png'/><Override PartName='/xl/workbook.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'/><Override PartName='/xl/worksheets/sheet1.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'/><Override PartName='/xl/styles.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml'/><Override PartName='/xl/drawings/drawing1.xml' ContentType='application/vnd.openxmlformats-officedocument.drawing+xml'/></Types>" },
+          { name: "[Content_Types].xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Types xmlns='http://schemas.openxmlformats.org/package/2006/content-types'><Default Extension='rels' ContentType='application/vnd.openxmlformats-package.relationships+xml'/><Default Extension='xml' ContentType='application/xml'/><Override PartName='/xl/workbook.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml'/><Override PartName='/xl/worksheets/sheet1.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml'/><Override PartName='/xl/styles.xml' ContentType='application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml'/></Types>" },
           { name: "_rels/.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument' Target='xl/workbook.xml'/></Relationships>" },
           { name: "xl/workbook.xml", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'><workbookPr/><bookViews><workbookView activeTab='0'/></bookViews><sheets><sheet name='" + xe(mpBmRegion) + "' sheetId='1' state='visible' r:id='rId1'/></sheets><calcPr calcId='124519' fullCalcOnLoad='1'/></workbook>" },
           { name: "xl/_rels/workbook.xml.rels", data: "<?xml version='1.0' encoding='UTF-8' standalone='yes'?><Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId1' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet' Target='worksheets/sheet1.xml'/><Relationship Id='rId2' Type='http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles' Target='styles.xml'/></Relationships>" },
           { name: "xl/worksheets/sheet1.xml", data: sheet },
           { name: "xl/styles.xml", data: styles },
-          { name: "xl/worksheets/_rels/sheet1.xml.rels", data: sheetRels },
-          { name: "xl/drawings/drawing1.xml", data: drawing },
-          { name: "xl/drawings/_rels/drawing1.xml.rels", data: drawingRels },
-          { name: "xl/media/logo.png", data: mpBmB64(MP_BM_LOGO_PNG) },
-          { name: "xl/media/whatsapp.png", data: mpBmB64(MP_BM_WA_PNG) }
+          { name: "xl/worksheets/_rels/sheet1.xml.rels", data: sheetRels }
         ]);
         var a = document.createElement("a");
         a.href = URL.createObjectURL(blob);
