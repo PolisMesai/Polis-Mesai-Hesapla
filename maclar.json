@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T10:09:56+02:00",
+ "guncelleme": "2026-12-24T09:20:12+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1961,34 +1961,6 @@
        "_rf": 1
       }
      ]
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:00",
-     "ev": "Düzkaya KOSK",
-     "dep": "Çello Dikmen Gücü SK",
-     "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "armalar/duzkaya-kosk.webp",
-     "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
-     "erteleme": true,
-     "ertelemeHafta": 13
-    },
-    {
-     "tarih": "2026-12-26",
-     "saat": "14:00",
-     "ev": "Mormenekşe GBSK",
-     "dep": "Göçmenköy İYSK",
-     "saha": "Mormenekşe Cemal Balses Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "erteleme": true,
-     "ertelemeHafta": 12,
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
     }
    ]
   },
@@ -3271,20 +3243,6 @@
      ]
     },
     {
-     "tarih": "2026-12-23",
-     "saat": "15:00",
-     "ev": "Lefke TSK",
-     "dep": "Baf Ülkü Yurdu",
-     "saha": "Lefke 16 Ağustos Stadı",
-     "skorEv": 1,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/lefke-tsk.webp",
-     "depLogo": "armalar/baf-ulku-yurdu.webp",
-     "erteleme": true,
-     "ertelemeHafta": 4
-    },
-    {
      "tarih": "2026-12-26",
      "saat": "14:30",
      "ev": "Alayköy Gençlik SK",
@@ -3747,20 +3705,6 @@
        "takim": "Akdeniz Spor Birliği"
       }
      ]
-    },
-    {
-     "tarih": "2026-12-23",
-     "saat": "15:00",
-     "ev": "Düzkaya KOSK",
-     "dep": "Girne Halk Evi SK",
-     "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": 4,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/duzkaya-kosk.webp",
-     "depLogo": "armalar/girne-halk-evi-sk.webp",
-     "erteleme": true,
-     "ertelemeHafta": 4
     },
     {
      "tarih": "2026-12-27",
