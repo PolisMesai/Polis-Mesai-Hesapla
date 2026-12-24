@@ -28,6 +28,10 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Sırada bekleyen çalışma, tetiklenme anındaki eski
+          # kopyayla değil en güncel main ile başlasın;
+          # yoksa bayat maclar.json yeni veriyi geri alıyordu.
+          ref: main
 
       - name: Python kur
         uses: actions/setup-python@v5
@@ -40,6 +44,10 @@ jobs:
         run: |
           pip install curl_cffi || echo "curl_cffi kurulamadı; kanal atlanacak."
 
+      - name: Taban sürümü kaydet
+        run: |
+          python3 -c "import json; print(json.load(open('maclar.json')).get('guncelleme',''))" > "$RUNNER_TEMP/taban-guncelleme.txt" || echo "" > "$RUNNER_TEMP/taban-guncelleme.txt"
+
       - name: Radyo Futbol skorlarını işle
         env:
           MACLAR_BUDGET_S: "55"
@@ -49,6 +57,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Betik dosyayı değiştirmediyse kaydetme yapma:
+          # çalışma ağacındaki bayat kopya, arada main'e
+          # giren yeni veriyi (örn. erteleme maçları) geri
+          # alıyordu (24.12.2026 ping-pong hatası).
+          if [ -z "$(git status --porcelain -- maclar.json)" ]; then
+            echo "Betik değişiklik üretmedi; kaydetme atlandı."
+            exit 0
+          fi
           # Ana güncellemedeki çakışmasız düzenin aynısı
           # (v42): üretilen maclar.json güncel main üstüne
           # yeniden commit edilir; push hızlı ileri olur,
@@ -57,6 +73,16 @@ jobs:
           # korunur.
           for deneme in 1 2 3; do
             git fetch origin main
+            # Bayat taban koruması: main, çalışma başındaki
+            # tabandan ileri gittiyse bu kopyayı üstüne
+            # yazma; sonraki çalışma güncel tabanla yeniden
+            # üretir.
+            TABAN="$(cat "$RUNNER_TEMP/taban-guncelleme.txt" 2>/dev/null || echo "")"
+            GUNCEL="$(git show origin/main:maclar.json | python3 -c "import json,sys; print(json.load(sys.stdin).get('guncelleme',''))" 2>/dev/null || echo "")"
+            if [ -n "$TABAN" ] && [ -n "$GUNCEL" ] && [ "$TABAN" != "$GUNCEL" ]; then
+              echo "Main arada güncellendi ($TABAN -> $GUNCEL); bayat kopya kaydedilmedi."
+              exit 0
+            fi
             git reset origin/main
             git add maclar.json
             if git diff --cached --quiet; then
