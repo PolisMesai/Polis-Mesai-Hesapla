@@ -6055,20 +6055,19 @@
       @media (prefers-color-scheme: dark) {
         .mp-lig-meta { color: color-mix(in srgb, var(--mp-lg, #ffffff) 30%, #ffffff); }
       }
-      /* Erteleme Maçları başlığı (v218): maç satırları */
+      /* Erteleme Maçları başlığı (v218; v219'da maç bölümünün
+         içine, bölge başlıklarının altına taşındı): maç satırları.
+         Başlık satırı bölge başlıklarıyla aynı lacivert/sarı
+         renk düzenini (.mp-region*) kullanır. */
       .mp-ert-row {
         border: 1px solid var(--border, #d8dee9); border-left: 4px solid #b45309;
-        border-radius: 10px; padding: 10px 12px; margin: 8px 0;
+        border-radius: 10px; padding: 10px 12px; margin: 0;
         background: var(--card, #ffffff);
       }
       .mp-ert-teams { font-weight: 900; line-height: 1.3; }
       .mp-ert-lig { font-weight: 700; color: var(--ink-soft); margin: 2px 0 6px; }
       .mp-ert-line { line-height: 1.45; }
       .mp-ert-line b { font-weight: 800; }
-      .mp-ert-count {
-        background: #b45309; color: #ffffff; font-size: .78rem; font-weight: 800;
-        padding: 1px 8px; border-radius: 999px; margin-left: 6px; vertical-align: baseline;
-      }
       .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #000000) 82%, #000000); font-weight: 800; }
       @media (prefers-color-scheme: dark) {
         .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #ffffff) 45%, #ffffff); }
@@ -7722,16 +7721,6 @@
         </div>
       </section>
 
-      <section class="card collapsible app-only" aria-label="Erteleme Maçları" id="ertelemeCard" hidden>
-        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="ertelemeBody">
-          <span class="collapse-title">ERTELEME MAÇLARI<span class="mp-ert-count" id="ertelemeCount"></span></span>
-          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
-        </button>
-        <div class="collapse-body" id="ertelemeBody" hidden>
-          <div id="ertelemeList"></div>
-        <button class="btn collapse-close-btn" type="button" data-collapse-close="ertelemeBody" aria-controls="ertelemeBody">Kapat <span aria-hidden="true">▴</span></button>
-        </div>
-      </section>
       <div id="mpSelectBar" hidden role="region" aria-label="Seçilen maçlar">
         <span id="mpSelectCount">0 maç seçildi</span>
         <button type="button" id="mpSelectShareBtn">Seçilenleri Paylaş (0)</button>
@@ -29162,7 +29151,7 @@
          önce açılan başlık kapanır; aynı anda yalnızca bir
          başlık açık kalır. Maaş kartı ve içindeki döviz
          bu kuralın dışındadır. */
-      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody", "ertelemeBody",
+      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody",
         "planBodyWrap", "donutBody", "monthlyBody", "aiBodyWrap", "rulesBody",
         "notesBody", "musicBody", "backupBody", "shareBody", "infoBody"];
       function setCollapsible(toggle, open) {
@@ -39347,6 +39336,10 @@
          (Caner, 2026-12-19). */
       var mpStandingsClosed = true;
       var mpOpenStandings = {};
+      /* Erteleme Maçları başlığı (v219): maç bölümünün içinde,
+         bölge başlıklarının altında, Excel Maç Listesi'nin
+         üstünde; kapalı başlar (Caner, 2026-12-24). */
+      var mpErtelemeClosed = true;
       function mpCloseAllRegions() {
         MP_REGIONS.forEach(function (r) { mpClosedRegions[r] = true; });
       }
@@ -39364,6 +39357,7 @@
           mpCloseAllRegions();
           mpOpenRegionDays = {};
         }
+        if (except !== "erteleme") mpErtelemeClosed = true;
       }
       /* Bölge açılınca önce maçı olan günlerin tarihleri
          listelenir; tarihe dokununca o günün maçları açılır,
@@ -40865,6 +40859,7 @@
            (Caner, 2026-12-19). */
         html += mpStandingsHtml();
         if (!list.length) {
+          html += mpErtelemeSectionHtml();
           html += "<p class='mp-empty'>Aramanıza uyan maç bulunamadı.<br>Aramayı veya gün seçimini değiştirip tekrar deneyin.</p>";
           wrap.innerHTML = html;
           if (typeof updateBackToTopBtn === "function") updateBackToTopBtn();
@@ -40915,6 +40910,7 @@
             "<div class='mp-region-body'>" + bodyHtml +
             "</div></section>";
         });
+        html += mpErtelemeSectionHtml();
         html += mpBolgeMaclariHtml();
         wrap.innerHTML = html;
         if (mpDetailId) {
@@ -40925,16 +40921,15 @@
         mpUpdateSelectBar();
         mpRestoreOrNavScroll(snap);
       }
-      /* Erteleme Maçları başlığı (v218, Caner): ertelenen
-         maç varsa maç bölümünün altında görünür, yoksa
-         başlık çıkmaz. Bilgi varsa yazılır, yoksa
-         "Bilinmiyor"; yeni tarih belli değilse
-         "Tarih bekleniyor" yazılır. */
-      function mpRenderErteleme() {
-        var card = document.getElementById("ertelemeCard");
-        var list = document.getElementById("ertelemeList");
-        var count = document.getElementById("ertelemeCount");
-        if (!card || !list) return;
+      /* Erteleme Maçları başlığı (v218; v219'da Caner'in
+         isteğiyle KKTC TÜM LİG MAÇLARI bölümünün içine,
+         bölge başlıklarının altına ve Excel Maç Listesi'nin
+         üstüne taşındı): ertelenen maç varsa görünür, yoksa
+         başlık çıkmaz. Görünüm bölge başlıklarıyla aynıdır:
+         lacivert zemin, sarı "N maç" rozeti. Bilgi varsa
+         yazılır, yoksa "Bilinmiyor"; yeni tarih belli
+         değilse "Tarih bekleniyor" yazılır. */
+      function mpErtelemeSectionHtml() {
         var rows = mpFlatten().filter(function (m) {
           return m.erteleme && m.durum !== "oynandi";
         }).sort(function (a, b) {
@@ -40942,10 +40937,9 @@
             return a.tarihBekleniyor ? 1 : -1;
           return (a.tarih + a.saat).localeCompare(b.tarih + b.saat);
         });
-        if (!rows.length) { card.hidden = true; list.innerHTML = ""; return; }
-        card.hidden = false;
-        if (count) count.textContent = rows.length;
-        list.innerHTML = rows.map(function (m) {
+        if (!rows.length) return "";
+        var closed = mpErtelemeClosed;
+        var bodyHtml = rows.map(function (m) {
           var hafta = (m.ertelemeHafta === null || m.ertelemeHafta === undefined || m.ertelemeHafta === "")
             ? "" : " · " + m.ertelemeHafta + ". Hafta";
           var yeni = m.tarihBekleniyor ? "Tarih bekleniyor"
@@ -40967,9 +40961,14 @@
               (m.saha ? esc(m.saha) : "Bilinmiyor") + "</div>" +
             haber + "</div>";
         }).join("");
+        return "<section class='mp-region mp-erteleme-section" + (closed ? " closed" : "") + "'>" +
+          "<button type='button' class='mp-region-head' data-mp-erteleme-toggle" +
+          " aria-expanded='" + (closed ? "false" : "true") + "'>Erteleme Maçları" +
+          "<span class='mp-region-count'>" + rows.length + " maç</span>" +
+          "<span class='mp-region-chev' aria-hidden='true'>" + MP_CHEV_SVG + "</span></button>" +
+          "<div class='mp-region-body'>" + bodyHtml + "</div></section>";
       }
       function mpRenderAll() {
-        mpRenderErteleme();
         mpUpdatedText();
         mpRenderLeagueChips();
         mpRenderWeekChips();
@@ -44373,6 +44372,14 @@ function mpAddAsDuty(id) {
               if (k.indexOf(dParts[0] + "|") === 0) mpOpenRegionDays[k] = false;
             });
             mpOpenRegionDays[dk] = !dWasOpen;
+            mpRenderList();
+            return;
+          }
+          var ertelemeBtn = ev.target.closest("[data-mp-erteleme-toggle]");
+          if (ertelemeBtn) {
+            var ertWasClosed = mpErtelemeClosed;
+            mpErtelemeClosed = !mpErtelemeClosed;
+            if (ertWasClosed) mpCloseAllHeadings("erteleme");
             mpRenderList();
             return;
           }
