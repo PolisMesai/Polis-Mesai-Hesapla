@@ -1646,6 +1646,15 @@
       .legend .lg-dot-leave { background: #e65100; }
       .legend .lg-dot-bday { background: #c2185b; }
       .legend .lg-dot-rem { background: #7b1fa2; }
+      .legend .lg-dot-leave { background: var(--leave-bg); border: 1.5px solid var(--leave-ink); box-sizing: border-box; }
+      .cal-day { -webkit-touch-callout: none; }
+      .cal-day-menu-actions { display: grid; gap: 10px; margin-top: 14px; }
+      .cal-day-menu-actions .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
+      .odeneksiz-row { display: flex; align-items: center; gap: 10px; margin: 12px 2px 4px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg-soft); font-weight: 800; cursor: pointer; }
+      .odeneksiz-row input { width: 26px; height: 26px; flex: 0 0 auto; accent-color: var(--primary); }
+      .odeneksiz-row small { display: block; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
+      .calset-bottom-close { margin-top: 18px; }
+      .calset-bottom-close .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
       /* Çalışılan gün rengi seçimi: hazır palet + özel renk.
          Özel renk düğmesi gökkuşağı dairedir; özel renk seçiliyken
          daire seçilen renge döner. */
@@ -7645,7 +7654,7 @@
           <span><i class="lg-dot lg-dot-worked" aria-hidden="true"></i>Çalışılan gün</span>
           <span><i class="lg-dot lg-dot-leave" aria-hidden="true"></i>Yıllık izin</span>
           <span><i class="lg-dot lg-dot-bday" aria-hidden="true"></i>Doğum günü</span>
-          <span><i class="lg-dot lg-dot-rem" aria-hidden="true"></i>Hatırlatma</span>
+          <span><i class="lg-dot lg-dot-rem" id="lgRemDot" aria-hidden="true"></i>Hatırlatma</span>
         </div>
       </section>
 
@@ -8068,7 +8077,7 @@
         <div class="calset-actions"><button class="btn" id="bdayAddBtn" type="button">Doğum Günü Ekle</button></div>
         <div class="calset-list" id="bdayList"></div>
 
-        <h3>Hatırlatmalar</h3>
+        <h3 id="remHeading">Hatırlatmalar</h3>
         <label for="remDate">Tarih</label>
         <input type="date" id="remDate" />
         <label for="remText">Hatırlatma yazısı</label>
@@ -8084,11 +8093,27 @@
         </div>
         <div class="calset-actions">
           <button class="btn secondary calset-toggle" id="remYearlyBtn" type="button" aria-pressed="false">Her Yıl Tekrarla: Kapalı</button>
+          <button class="btn secondary" id="remEditCancelBtn" type="button" hidden>Vazgeç</button>
           <button class="btn" id="remAddBtn" type="button">Hatırlatma Ekle</button>
         </div>
         <div class="calset-list" id="remList"></div>
 
         <div class="msg" id="calSetMsg" role="status"></div>
+        <div class="calset-actions calset-bottom-close"><button class="btn" id="calSettingsBottomClose" type="button">Kapat</button></div>
+      </div>
+    </div>
+
+    <!-- Takvimde güne basılı tutunca açılan seçenekler -->
+    <div class="calinfo-overlay app-only" id="calDayMenuOverlay" hidden>
+      <div class="calinfo-panel" role="dialog" aria-modal="true" aria-labelledby="calDayMenuTitle">
+        <button class="sheet-close" id="calDayMenuClose" type="button" aria-label="Kapat">×</button>
+        <h2 id="calDayMenuTitle">Gün Seçenekleri</h2>
+        <div class="cal-day-menu-actions">
+          <button class="btn" id="calDayMenuDutyBtn" type="button">Görev Ekle</button>
+          <button class="btn" id="calDayMenuRemBtn" type="button">Hatırlatma</button>
+          <button class="btn" id="calDayMenuWorkedBtn" type="button">Çalışılan Gün</button>
+          <button class="btn secondary" id="calDayMenuCancelBtn" type="button">Kapat</button>
+        </div>
       </div>
     </div>
 
@@ -8359,6 +8384,7 @@
               </div>
             </div>
             <p class="wizard-hint" id="dutyChipsEmpty" hidden>Bu ayda kayıtlı görev yok. Yeni görev yaz veya sesle söyle.</p>
+            <label class="odeneksiz-row" for="dutyOdeneksiz"><input type="checkbox" id="dutyOdeneksiz" /><span>Ödeneksiz<small>Tiklersen bu görev ödeneksiz olur; çarpanı olmaz, mesai hesabına ve kotaya katılmaz.</small></span></label>
             <!-- Saha / Stadyum kutusu yalnızca görev Maç olunca görünür;
                  diğer görevlerde hiç çıkmaz. Saha boş bırakılabilir. -->
             <div class="saha-wrap" id="sahaWrap" hidden>
@@ -8762,7 +8788,8 @@
                  kayıtlarda yoktur, girilmemiş sayılır */
               fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) && d.fixedPay >= 0) ? d.fixedPay : null,
               /* Maç yeni kural (3 saatlik pencere) göç işareti */
-              macV2: d.macV2 === true
+              macV2: d.macV2 === true,
+              odeneksiz: d.odeneksiz === true
             };
           });
         }
@@ -11454,7 +11481,8 @@
             takimlar: typeof d.takimlar === "string" ? d.takimlar.trim().slice(0, 120) : "",
             fixedPay: (typeof d.fixedPay === "number" && isFinite(d.fixedPay) &&
               d.fixedPay >= 0 && d.fixedPay <= 100000000) ? d.fixedPay : null,
-            macV2: d.macV2 === true
+            macV2: d.macV2 === true,
+            odeneksiz: d.odeneksiz === true
           });
         });
         return out;
@@ -12383,7 +12411,8 @@
            Mesai olarak hesaplanmaz, ödeneği yoktur; takvime
            kaydedilir, listede görünür ama hesaplara eklenmez.
          Başlık ikisini de içerirse mesai dışı kuralı geçerlidir. */
-      function dutyKind(title) {
+      function dutyKind(title, duty) {
+        if (duty && duty.odeneksiz) return "excluded";
         var n = norm(title || "");
         if (n.indexOf("denetleme") !== -1 ||
             n.indexOf("huzur operasyonu") !== -1 ||
@@ -12391,7 +12420,12 @@
         if (n.indexOf("secim") !== -1 || n.indexOf("ihrac") !== -1) return "fixed";
         return "normal";
       }
-      function isFixedPayDuty(d) { return !!d && dutyKind(d.title) === "fixed"; }
+      function isFixedPayDuty(d) { return !!d && dutyKind(d.title, d) === "fixed"; }
+      function isOdeneksizDuty(d) { return !!d && d.odeneksiz === true; }
+      function formOdeneksiz() {
+        var el = document.getElementById("dutyOdeneksiz");
+        return !!(el && el.checked);
+      }
       /* Maç görevi: maç 2 saat sürer; görev, maç başlangıcından
          yarım saat önce başlar ve maç bitişinden yarım saat
          sonra biter; görev penceresi 3 saattir (örn. maç 14.00
@@ -15826,7 +15860,7 @@
         var key = (d.date || "") + "|" + (d.title || "") + "|" +
           (d.hours === null || d.hours === undefined ? "" : d.hours) + "|" +
           (d.start || "") + "|" + (d.end || "") + "|" + (d.endDate || "") +
-          "|" + (d.macV2 ? 1 : 0);
+          "|" + (d.macV2 ? 1 : 0) + "|" + (d.odeneksiz ? 1 : 0);
         var hit = segCache[key];
         if (hit) {
           return hit.map(function (x) {
@@ -15834,7 +15868,7 @@
           });
         }
         var segs = dutySegmentsRaw(d);
-        if (dutyKind(d.title) !== "normal") {
+        if (dutyKind(d.title, d) !== "normal") {
           segs.forEach(function (x) { x.computed = 0; });
         }
         if (segCacheCount > 4000) { segCache = {}; segCacheCount = 0; }
@@ -16689,7 +16723,7 @@
         var remaining = quota;
         var now = Date.now();
         var eligible = (monthDuties || []).filter(function (d) {
-          return dutyKind(d.title) === "normal" &&
+          return dutyKind(d.title, d) === "normal" &&
             d.selected && isDutyCompleted(d, now) &&
             dutyMonthPortion(d, ymKey).computed > 0.000001;
         }).sort(function (a, b) {
@@ -16738,7 +16772,7 @@
         var futureRemaining = Math.max(0, quota - paidHoursTotal);
         var futureCumulative = paidHoursTotal;
         (monthDuties || []).filter(function (d) {
-          return dutyKind(d.title) === "normal" &&
+          return dutyKind(d.title, d) === "normal" &&
             d.hours !== null && !isDutyCompleted(d, now) &&
             dutyMonthPortion(d, ymKey).computed > 0.000001;
         }).sort(function (a, b) {
@@ -17143,7 +17177,7 @@
           return a.id - b.id;
         }).forEach(function (d) {
           if (!fxIsCompletedDuty(d, nowMs)) return;
-          var kind = dutyKind(d.title);
+          var kind = dutyKind(d.title, d);
           if (kind === "excluded") {
             items.push({ duty: d, kind: kind, status: "excluded",
               amount: null, date: d.date, segments: [] });
@@ -18112,7 +18146,7 @@
           !(earnings.fixedById &&
             Object.prototype.hasOwnProperty.call(earnings.fixedById, d.id));
         if (split && split.partial && hasAmt !== null &&
-            dutyKind(d.title) === "normal") {
+            dutyKind(d.title, d) === "normal") {
           return "Ödenecek: " + fmt(split.paid) + " saat" +
             (hasAmt ? " · " + esc(listMoneyText(earnings.byId[d.id])) : "") +
             " · <span class='r-unpaid'>" + fmt(split.unpaid) + "</span> saat ödenmez";
@@ -19533,7 +19567,7 @@
         var quota = monthMesai(ym.y, ym.m) * 0.25;
         var now = Date.now(), worked = 0;
         dutiesInMonth(ym).forEach(function (d) {
-          if (dutyKind(d.title) !== "normal" || !d.selected ||
+          if (dutyKind(d.title, d) !== "normal" || !d.selected ||
               !isDutyCompleted(d, now)) return;
           worked += dutyMonthPortion(d, key).computed;
         });
@@ -20920,7 +20954,7 @@
          güneş doğuş–batışı ayrı ayrı bakılır. */
       function dutyDayNightComputed(d, ymKey) {
         /* Mesaiye dahil olmayan görevler gündüz/gece grafiğine girmez */
-        if (dutyKind(d.title) !== "normal") return { day: 0, night: 0 };
+        if (dutyKind(d.title, d) !== "normal") return { day: 0, night: 0 };
         if (isMatchDuty(d.title) && matchPeriodOf(d) && !(d.start && d.end)) {
           if (ymKey && d.date.slice(0, 7) !== ymKey) return { day: 0, night: 0 };
           var mh = matchFeeOf(d);
@@ -21051,7 +21085,7 @@
         var mins = [], details = [], h;
         for (h = 0; h < 24; h++) { mins[h] = 0; details[h] = []; }
         selected.forEach(function (d) {
-          if (dutyKind(d.title) !== "normal") return;
+          if (dutyKind(d.title, d) !== "normal") return;
           var startMin = timeToMinutes(d.start), endMin = timeToMinutes(d.end);
           if (startMin === null || endMin === null || !d.date) return;
           var p = d.date.split("-");
@@ -21208,7 +21242,7 @@
         var ymKey = ymKeyOf(ym);
         var now = Date.now();
         var eligible = (monthDuties || []).filter(function (d) {
-          return dutyKind(d.title) === "normal" && d.selected &&
+          return dutyKind(d.title, d) === "normal" && d.selected &&
             isDutyCompleted(d, now) &&
             dutyMonthPortion(d, ymKey).computed > 0.000001;
         });
@@ -21300,7 +21334,7 @@
         selected.forEach(function (d) {
           /* Seçim/İhraç ve mesai dışı görevler saat grafiklerine
              girmez; sayı grafiğinde sayılmaya devam ederler */
-          if (dutyKind(d.title) !== "normal") return;
+          if (dutyKind(d.title, d) !== "normal") return;
           /* Her günün kısmı kendi gününün türüne yazılır */
           dutyMonthPortion(d, ymKeyOf(ym)).segs.forEach(function (seg) {
             if (holidayName(seg.date)) holiday += seg.computed;
@@ -21425,6 +21459,7 @@
         var today = new Date(), todayStr = dateStr(today.getFullYear(), today.getMonth() + 1, today.getDate());
         var i, cell;
         var trailing = (7 - ((startBlank + days) % 7)) % 7;
+        var legendRemColor = "";
         for (var d = 1 - startBlank; d <= days + trailing; d++) {
           var cellDate = new Date(ym.y, ym.m - 1, d);
           var s = dateStr(cellDate.getFullYear(), cellDate.getMonth() + 1, cellDate.getDate());
@@ -21445,6 +21480,7 @@
           var leave = leaveOnDate(s);
           var bdays = birthdaysOnDate(s);
           var rems = remindersOnDate(s);
+          if (!legendRemColor && rems.length) legendRemColor = rems[0].color;
           cell.className = "cal-day" + (otherMonth ? " other-month" : "") + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "") + (leave ? " leave-day" : "");
           cell.setAttribute("data-date", s);
           var ringColor = bdays.length ? "#c2185b" : leave ? "#e65100" :
@@ -21530,17 +21566,52 @@
               handleCalDutyTap(+tag.getAttribute("data-duty-id"));
             });
           });
-          (function (dateKey) {
-            cell.addEventListener("click", function () { handleCalDayTap(dateKey); });
-            cell.addEventListener("keydown", function (ev) {
+          (function (dateKey, cellEl) {
+            var pressTimer = null;
+            var longPressed = false;
+            function clearPress() {
+              if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+            }
+            cellEl.addEventListener("pointerdown", function (ev) {
+              if (ev.pointerType === "mouse" && ev.button !== 0) return;
+              longPressed = false;
+              clearPress();
+              pressTimer = setTimeout(function () {
+                longPressed = true;
+                openCalDayMenu(dateKey);
+              }, 550);
+            });
+            ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) {
+              cellEl.addEventListener(t, clearPress);
+            });
+            cellEl.addEventListener("contextmenu", function (ev) {
+              ev.preventDefault();
+              clearPress();
+              longPressed = true;
+              openCalDayMenu(dateKey);
+            });
+            cellEl.addEventListener("click", function (ev) {
+              if (!longPressed && ev.target.closest &&
+                  ev.target.closest(".tag[data-info-date], .tag[data-duty-id]")) return;
+              if (longPressed) {
+                ev.preventDefault();
+                ev.stopPropagation();
+                longPressed = false;
+                return;
+              }
+              handleCalDayTap(dateKey);
+            }, true);
+            cellEl.addEventListener("keydown", function (ev) {
               if (ev.key === "Enter" || ev.key === " ") {
                 ev.preventDefault();
                 handleCalDayTap(dateKey);
               }
             });
-          })(s);
+          })(s, cell);
           grid.appendChild(cell);
         }
+        var lgRem = document.getElementById("lgRemDot");
+        if (lgRem) lgRem.style.background = legendRemColor || "#7b1fa2";
       }
 
       /* Takvimde dokununca:
@@ -21582,6 +21653,52 @@
         highlightEnteredDuties([duty]);
       }
 
+      var calDayMenuDateKey = "";
+      function openCalDayMenu(dateKey) {
+        calDayMenuDateKey = dateKey;
+        var overlay = document.getElementById("calDayMenuOverlay");
+        if (!overlay) return;
+        var title = document.getElementById("calDayMenuTitle");
+        if (title) title.textContent = fmtDateLong(dateKey);
+        var workedBtn = document.getElementById("calDayMenuWorkedBtn");
+        if (workedBtn) workedBtn.textContent = isWorkedDay(dateKey)
+          ? "Çalışılan Gün İşaretini Kaldır" : "Çalışılan Gün";
+        overlay.hidden = false;
+        document.body.classList.add("sheet-open");
+      }
+      function closeCalDayMenu() {
+        var overlay = document.getElementById("calDayMenuOverlay");
+        if (overlay) overlay.hidden = true;
+        var settings = document.getElementById("calSettingsOverlay");
+        var info = document.getElementById("calInfoOverlay");
+        if ((!settings || settings.hidden) && (!info || info.hidden)) {
+          document.body.classList.remove("sheet-open");
+        }
+      }
+      (function wireCalDayMenu() {
+        var overlay = document.getElementById("calDayMenuOverlay");
+        if (!overlay) return;
+        document.getElementById("calDayMenuClose").addEventListener("click", closeCalDayMenu);
+        document.getElementById("calDayMenuCancelBtn").addEventListener("click", closeCalDayMenu);
+        overlay.addEventListener("click", function (ev) {
+          if (ev.target === overlay) closeCalDayMenu();
+        });
+        document.getElementById("calDayMenuDutyBtn").addEventListener("click", function () {
+          var dateKey = calDayMenuDateKey || todayKey();
+          closeCalDayMenu();
+          openSheetForDate(dateKey);
+        });
+        document.getElementById("calDayMenuRemBtn").addEventListener("click", function () {
+          var dateKey = calDayMenuDateKey || todayKey();
+          closeCalDayMenu();
+          openCalSettings(dateKey, true);
+        });
+        document.getElementById("calDayMenuWorkedBtn").addEventListener("click", function () {
+          var dateKey = calDayMenuDateKey || todayKey();
+          closeCalDayMenu();
+          toggleWorkedDay(dateKey);
+        });
+      })();
       function handleCalDayTap(dateKey) {
         /* Gün işaretleme açıkken dokunmak o günün saat alanını açar */
         if (calMarkMode) { openWorkedDayHours(dateKey); return; }
@@ -22448,7 +22565,8 @@
           return "<div class='calset-item'><span class='calset-item-text'>" +
             "<b style='color:" + x.color + "'>●</b> " + esc(x.text) + " — " +
             esc(fmtDateLong(x.date)) + (x.yearly ? " · her yıl" : "") +
-            "</span><button class='btn secondary small' type='button' data-cal-del='rem:" +
+            "</span><button class='btn secondary small' type='button' data-cal-edit='rem:" +
+            x.id + "'>Düzenle</button><button class='btn secondary small' type='button' data-cal-del='rem:" +
             x.id + "'>Sil</button></div>";
         }).join("") : "<div class='calset-empty'>Henüz hatırlatma eklenmedi.</div>";
       }
@@ -22464,7 +22582,7 @@
         if (banner) banner.hidden = !calMarkMode;
         render();
       }
-      function openCalSettings() {
+      function openCalSettings(dateKey, focusReminder) {
         var overlay = document.getElementById("calSettingsOverlay");
         if (!overlay) return;
         var today = todayKey();
@@ -22472,26 +22590,43 @@
           var el = document.getElementById(id);
           if (el && !el.value) el.value = today;
         });
+        if (dateKey && validDateKey(dateKey)) {
+          var remDateEl = document.getElementById("remDate");
+          if (remDateEl) remDateEl.value = dateKey;
+        }
         calSetMsg("", true);
         renderWorkedColorPicker();
         renderWorkedPattern();
         renderCalSettingsLists();
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
-        var close = document.getElementById("calSettingsClose");
-        if (close) close.focus({ preventScroll: true });
+        if (focusReminder) {
+          var heading = document.getElementById("remHeading");
+          if (heading) heading.scrollIntoView({ block: "start" });
+          var remTextEl = document.getElementById("remText");
+          if (remTextEl) remTextEl.focus({ preventScroll: true });
+        } else {
+          var close = document.getElementById("calSettingsClose");
+          if (close) close.focus({ preventScroll: true });
+        }
       }
-      function closeCalSettings() {
+      function closeCalSettings(scrollToCalendar) {
         var overlay = document.getElementById("calSettingsOverlay");
         if (overlay) overlay.hidden = true;
         var info = document.getElementById("calInfoOverlay");
         if (!info || info.hidden) document.body.classList.remove("sheet-open");
+        if (scrollToCalendar) {
+          var card = document.getElementById("calendarCard");
+          if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       (function wireCalSettings() {
         var gear = document.getElementById("calSettingsBtn");
         if (!gear) return;
-        gear.addEventListener("click", openCalSettings);
-        document.getElementById("calSettingsClose").addEventListener("click", closeCalSettings);
+        gear.addEventListener("click", function () { openCalSettings(); });
+        document.getElementById("calSettingsClose").addEventListener("click", function () { closeCalSettings(true); });
+        var bottomClose = document.getElementById("calSettingsBottomClose");
+        if (bottomClose) bottomClose.addEventListener("click", function () { closeCalSettings(true); });
         var overlay = document.getElementById("calSettingsOverlay");
         overlay.addEventListener("click", function (ev) {
           if (ev.target === overlay) closeCalSettings();
@@ -22588,6 +22723,42 @@
         }
         var remColor = CAL_REM_COLORS[0];
         var remYearly = false;
+        var editingRemId = null;
+        function setRemYearly(on) {
+          remYearly = !!on;
+          yearlyBtn.textContent = "Her Yıl Tekrarla: " + (remYearly ? "Açık" : "Kapalı");
+          yearlyBtn.setAttribute("aria-pressed", remYearly ? "true" : "false");
+          yearlyBtn.classList.toggle("selected", remYearly);
+        }
+        function setRemColor(color) {
+          remColor = color;
+          document.querySelectorAll("#remColors .calset-color").forEach(function (b) {
+            b.classList.toggle("selected", b.getAttribute("data-color") === color);
+          });
+        }
+        function resetRemEdit() {
+          editingRemId = null;
+          document.getElementById("remAddBtn").textContent = "Hatırlatma Ekle";
+          var cancelBtn = document.getElementById("remEditCancelBtn");
+          if (cancelBtn) cancelBtn.hidden = true;
+        }
+        function startRemEdit(id) {
+          var target = null;
+          calMarks.reminders.forEach(function (x) { if (x.id === id) target = x; });
+          if (!target) return;
+          editingRemId = id;
+          document.getElementById("remDate").value = target.date;
+          document.getElementById("remText").value = target.text;
+          setRemColor(target.color);
+          setRemYearly(!!target.yearly);
+          document.getElementById("remAddBtn").textContent = "Hatırlatmayı Kaydet";
+          var cancelBtn = document.getElementById("remEditCancelBtn");
+          if (cancelBtn) cancelBtn.hidden = false;
+          var heading = document.getElementById("remHeading");
+          if (heading) heading.scrollIntoView({ block: "start" });
+          document.getElementById("remText").focus({ preventScroll: true });
+          calSetMsg("Hatırlatma düzenleniyor; değiştirip Hatırlatmayı Kaydet'e bas.", true);
+        }
         document.querySelectorAll("#remColors .calset-color").forEach(function (btn) {
           btn.addEventListener("click", function () {
             remColor = btn.getAttribute("data-color");
@@ -22598,10 +22769,13 @@
         });
         var yearlyBtn = document.getElementById("remYearlyBtn");
         yearlyBtn.addEventListener("click", function () {
-          remYearly = !remYearly;
-          yearlyBtn.textContent = "Her Yıl Tekrarla: " + (remYearly ? "Açık" : "Kapalı");
-          yearlyBtn.setAttribute("aria-pressed", remYearly ? "true" : "false");
-          yearlyBtn.classList.toggle("selected", remYearly);
+          setRemYearly(!remYearly);
+        });
+        var remCancelBtn = document.getElementById("remEditCancelBtn");
+        if (remCancelBtn) remCancelBtn.addEventListener("click", function () {
+          resetRemEdit();
+          document.getElementById("remText").value = "";
+          calSetMsg("Düzenleme bırakıldı.", true);
         });
         function addReminder() {
           var date = document.getElementById("remDate").value;
@@ -22612,13 +22786,26 @@
           if (!text) {
             calSetMsg("Hatırlatma yazısını yaz.", false); return;
           }
-          calMarks.reminders.push({
-            id: calMarks.nextId++, date: date, text: text,
-            color: remColor, yearly: remYearly
-          });
+          var wasEditing = editingRemId !== null;
+          if (wasEditing) {
+            calMarks.reminders.forEach(function (x) {
+              if (x.id === editingRemId) {
+                x.date = date; x.text = text;
+                x.color = remColor; x.yearly = remYearly;
+              }
+            });
+            resetRemEdit();
+          } else {
+            calMarks.reminders.push({
+              id: calMarks.nextId++, date: date, text: text,
+              color: remColor, yearly: remYearly
+            });
+          }
           document.getElementById("remText").value = "";
           calMarksChanged();
-          calSetMsg("Hatırlatma eklendi; o gün rakam seçtiğin renkte görünür.", true);
+          calSetMsg(wasEditing
+            ? "Hatırlatma güncellendi."
+            : "Hatırlatma eklendi; o gün rakam seçtiğin renkte görünür.", true);
         }
         document.getElementById("remAddBtn").addEventListener("click", addReminder);
         [["leaveNote", addLeave], ["bdayName", addBirthday], ["remText", addReminder]]
@@ -22628,6 +22815,12 @@
             });
           });
         overlay.addEventListener("click", function (ev) {
+          var editBtn = ev.target.closest ? ev.target.closest("[data-cal-edit]") : null;
+          if (editBtn) {
+            var eparts = editBtn.getAttribute("data-cal-edit").split(":");
+            if (eparts[0] === "rem") startRemEdit(+eparts[1]);
+            return;
+          }
           var btn = ev.target.closest ? ev.target.closest("[data-cal-del]") : null;
           if (!btn) return;
           var parts = btn.getAttribute("data-cal-del").split(":");
@@ -22638,6 +22831,7 @@
             calMarks.birthdays = calMarks.birthdays.filter(function (x) { return x.id !== id; });
           } else if (parts[0] === "rem") {
             calMarks.reminders = calMarks.reminders.filter(function (x) { return x.id !== id; });
+            if (editingRemId === id) resetRemEdit();
           }
           calMarksChanged();
           calSetMsg("Kayıt silindi.", true);
@@ -22798,7 +22992,7 @@
         var monthLabel = MONTH_NAMES[ym.m - 1] + " " + ym.y;
         var selected = (monthDuties || []).filter(function (d) { return d.selected; });
         var planned = selected.filter(function (d) {
-          return d.date >= todayStr && dutyKind(d.title) === "normal";
+          return d.date >= todayStr && dutyKind(d.title, d) === "normal";
         });
         var plannedH = planned.reduce(function (sum, d) { return sum + dutyMonthPortion(d, ymKeyOf(ym)).computed; }, 0);
         var plannedNote = planned.length
@@ -22871,7 +23065,7 @@
         function buildProfiles(list) {
           var map = {}, order = [];
           list.forEach(function (d) {
-            if (dutyKind(d.title) !== "normal") return;
+            if (dutyKind(d.title, d) !== "normal") return;
             if (d.hours === null || d.hours === undefined || !(d.hours > 0)) return;
             var key = norm(d.title).trim();
             if (!key) return;
@@ -23074,6 +23268,9 @@
           if (pending || d.hours === null) {
             subHtml += "<span class='entered-sub pending-sub'>Bitiş bekleniyor</span>";
           }
+          if (isOdeneksizDuty(d)) {
+            subHtml += "<span class='entered-sub'>Ödeneksiz Görev</span>";
+          }
           if (dutySaha(d)) {
             subHtml = "<span class='entered-sub saha-sub'>" +
               esc(dutySaha(d)) + "</span>" + subHtml;
@@ -23159,7 +23356,7 @@
             "<button type='button' class='icon-btn entered-del' data-id='" + d.id +
             "' title='Görevi sil' aria-label='" + esc(d.title) + " görevini sil'>" + crossIconSvg(20) + "</button></div></td></tr>";
           var saatCell = d.hours === null ? "—" : fmt(portion.raw) + " sa";
-          var kind = dutyKind(d.title);
+          var kind = dutyKind(d.title, d);
           /* Mavi tiki olmayan görev hesaba katılmaz: sonuç 0 sa.
              Seçim/İhraç ile Denetleme/Huzur Operasyonu/Alarm
              görevlerinde sonuç yerine "Mesaiye dahil değil" yazar,
@@ -23743,7 +23940,7 @@
       }
 
       /* ---------- Görev ekleme ve düzenleme ---------- */
-      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay, saha, takimlar) {
+      function addDuty(date, title, hours, start, end, endDate, matchPeriod, fixedPay, saha, takimlar, odeneksiz) {
         var duty = {
           id: state.nextId++, date: date, title: title, hours: hours, source: "manuel", selected: true,
           start: start || "", end: end || "", endDate: endDate || "", matchPeriod: matchPeriod || "",
@@ -23756,7 +23953,8 @@
           /* Kayıtlı takımlar; Maç dışında boştur */
           takimlar: typeof takimlar === "string" ? takimlar : "",
           /* Maç yeni kural (3 saatlik pencere) işareti */
-          macV2: isMatchDuty(title)
+          macV2: isMatchDuty(title),
+          odeneksiz: odeneksiz === true
         };
         /* Bitişi gelmemiş görev mavi tiksiz başlar, aylık
            toplama katılmaz; beklenen kazancı satırında görünür.
@@ -23914,7 +24112,7 @@
         var laterBtnEl = document.getElementById("endLaterBtn");
         if (laterBtnEl) {
           laterBtnEl.hidden = isMatch ||
-            dutyKind(title) !== "normal" || !!end;
+            dutyKind(title) === "fixed" || !!end;
         }
         /* Maç'ta uzun açıklama yazısı yoktur; yalnızca
            "Bitiş: ... (aynı gün)" bilgisi görünür. Diğer
@@ -23932,7 +24130,7 @@
            Denetleme/Huzur Operasyonu/Alarm başlığında görevin
            mesai hesabına katılmadığı yazılır. İkisi de varsa
            mesai dışı kuralı geçerlidir, ödeme alanı açılmaz. */
-        var kind = dutyKind(title);
+        var kind = formOdeneksiz() ? "excluded" : dutyKind(title);
         var fixedWrap = document.getElementById("fixedPayWrap");
         if (fixedWrap) fixedWrap.hidden = kind !== "fixed";
         var excludedNote = document.getElementById("excludedNote");
@@ -25254,6 +25452,8 @@
         dutyWheelSelectedTitle = "";
         dutyWheelPending = false;
         document.getElementById("dutyTitle").value = "";
+        var odEl = document.getElementById("dutyOdeneksiz");
+        if (odEl) odEl.checked = false;
         clearFormSaha();
         formTakimlar = "";
         renderDutyTeamNote();
@@ -25289,6 +25489,10 @@
       }
       /* Sil: formu boşaltır, tarih o günün tarihine döner.
          Düzenleme açıksa düzenleme de bırakılır. */
+      var odeneksizEl = document.getElementById("dutyOdeneksiz");
+      if (odeneksizEl) odeneksizEl.addEventListener("change", function () {
+        refreshHoursField();
+      });
       document.getElementById("clearDutyBtn").addEventListener("click", function () {
         /* Önce bekleyen alan değişimini geçmişe işle; sonra
            temizleme de ayrı bir değişiklik olarak geri
@@ -26065,6 +26269,8 @@
         }
         document.getElementById("dutyDate").value = formDate;
         document.getElementById("dutyTitle").value = d.title;
+        var odLoad = document.getElementById("dutyOdeneksiz");
+        if (odLoad) odLoad.checked = isOdeneksizDuty(d);
         document.getElementById("dutyStart").value = formStart;
         document.getElementById("dutyEnd").value = d.end || "";
         voiceEndExplicit = !!d.end;
@@ -26223,7 +26429,8 @@
            görev yine kaydedilir, listede "Sabit ödeme girilmedi"
            görünür, sonra düzenlenip tutar eklenebilir. Yanlış
            yazılmış tutar kaydedilmez. */
-        var kind = dutyKind(title);
+        var saveOdeneksiz = formOdeneksiz();
+        var kind = saveOdeneksiz ? "excluded" : dutyKind(title);
         var fixedPay = null;
         if (kind === "fixed") {
           var fixedPayEl = document.getElementById("dutyFixedPay");
@@ -26300,6 +26507,7 @@
             target.start = saveStart; target.end = saveEnd;
             target.endDate = saveEndDate; target.matchPeriod = savePeriod;
             target.fixedPay = fixedPay; target.saha = saveSaha;
+            target.odeneksiz = saveOdeneksiz;
             target.takimlar = saveTakimlar;
             if (isMatch) target.macV2 = true;
             /* Düzenlenen görevin bitişi henüz gelmemişse mavi
@@ -26310,7 +26518,7 @@
           }
           cancelEdit();
         } else {
-          addDuty(saveDate, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha, saveTakimlar);
+          addDuty(saveDate, title, hours, saveStart, saveEnd, saveEndDate, savePeriod, fixedPay, saveSaha, saveTakimlar, saveOdeneksiz);
           addedIds.push(state.duties[state.duties.length - 1].id);
           dutySaved = true;
           clearDutyForm();
@@ -27444,12 +27652,13 @@
           saha: effectiveFormSaha(isMatchDuty(title)),
           start: document.getElementById("dutyStart").value,
           end: document.getElementById("dutyEnd").value,
-          endDate: document.getElementById("dutyEndDate").value
+          endDate: document.getElementById("dutyEndDate").value,
+          odeneksiz: formOdeneksiz()
         };
       }
       function wizardFormSig() {
         var v = wizardFormValues();
-        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod, v.saha, formTakimlar].join("|");
+        return [v.date, v.title, v.start, v.end, v.endDate, formMatchPeriod, v.saha, formTakimlar, v.odeneksiz ? "odeneksiz" : ""].join("|");
       }
       /* Özet ve uyarılar için formun hesaplanan hâli */
       function wizardComputed() {
@@ -27462,7 +27671,7 @@
         var offset = (v.date && v.endDate)
           ? Math.max(0, dayDiffStr(v.date, v.endDate)) : 0;
         return { v: v, isMatch: isMatch, hours: hours, offset: offset,
-          kind: dutyKind(v.title) };
+          kind: v.odeneksiz ? "excluded" : dutyKind(v.title) };
       }
       /* Uyarı yorgunluğunu azaltmak için onay yalnızca belirgin
          durumlarda istenir: süre 0 ya da 24 saatten uzun, veya
@@ -27579,7 +27788,7 @@
         }
         var laterBtn = document.getElementById("endLaterBtn");
         if (laterBtn) {
-          laterBtn.hidden = c.isMatch || c.kind !== "normal" || !!v.end;
+          laterBtn.hidden = c.isMatch || c.kind === "fixed" || !!v.end;
           var later = wizardEndLater && !v.end;
           laterBtn.classList.toggle("active", later);
           laterBtn.setAttribute("aria-pressed", later ? "true" : "false");
@@ -27642,7 +27851,7 @@
               (holidayName(v.date) ? " · Resmî tatil: " + holidayName(v.date) : ""));
           }
           if (c.kind === "fixed") html += row("Ödeme", "Sabit ödeme (mesaiye dahil değil)");
-          else if (c.kind === "excluded") html += row("Hesap", "Mesaiye dahil değil");
+          else if (c.kind === "excluded") html += row("Hesap", v.odeneksiz ? "Ödeneksiz Görev — mesaiye dahil değil" : "Mesaiye dahil değil");
           else if (!c.isMatch && c.hours !== null && v.date) {
             var tmp = { title: v.title, date: v.date, hours: c.hours,
               start: v.start, end: v.end, endDate: c.offset ? v.endDate : "",
@@ -33532,7 +33741,7 @@
           if (!k) return;
           if (!profMap[k]) {
             profMap[k] = { title: d.title, count: 0, selectedCount: 0,
-              raw: 0, computed: 0, earn: 0, kind: dutyKind(d.title),
+              raw: 0, computed: 0, earn: 0, kind: dutyKind(d.title, d),
               isMatch: isMatchDuty(d.title), hoursList: [] };
             profOrder.push(k);
           }
@@ -33587,7 +33796,7 @@
         /* Bu ayın dağılımları */
         var weekday = 0, weekend = 0, holiday = 0, dayH = 0, nightH = 0;
         cur.duties.filter(function (d) { return d.selected; }).forEach(function (d) {
-          if (dutyKind(d.title) !== "normal") return;
+          if (dutyKind(d.title, d) !== "normal") return;
           dutyMonthPortion(d, cur.key).segs.forEach(function (seg) {
             if (holidayName(seg.date)) holiday += seg.computed;
             else if (isWeekend(seg.date)) weekend += seg.computed;
@@ -33688,7 +33897,7 @@
         var clockMins = [];
         for (var ch = 0; ch < 24; ch++) clockMins[ch] = 0;
         cur.duties.filter(function (d) { return d.selected; }).forEach(function (d) {
-          if (dutyKind(d.title) !== "normal") return;
+          if (dutyKind(d.title, d) !== "normal") return;
           var sMin = timeToMinutes(d.start), eMin = timeToMinutes(d.end);
           if (sMin === null || eMin === null || !d.date) return;
           var dp = d.date.split("-");
@@ -34758,7 +34967,7 @@
             var timeCell = dutyRangeText(d)
               ? esc(dutyRangeText(d))
               : (matchPeriodOf(d) ? esc(matchPeriodLabel(matchPeriodOf(d))) : "—");
-            var kind = dutyKind(d.title);
+            var kind = dutyKind(d.title, d);
             var sonucCell = kind !== "normal" ? "Mesaiye dahil değil" : fmt(portion.computed) + " sa";
             var statusCell = d.selected ? "Seçili" : "Seçili değil";
             if (kind === "fixed" &&
@@ -35147,7 +35356,7 @@
             var dutyRows = monthDuties.map(function (d) {
               var dayInfo = dutyDayInfoDots(d);
               mctx.font = reportFont(400, 11);
-              var kind = dutyKind(d.title);
+              var kind = dutyKind(d.title, d);
             var statusText = d.selected ? "Seçili" : "Seçili değil";
             if (kind === "fixed" &&
                 Object.prototype.hasOwnProperty.call(reportEarnings.fixedById, d.id)) {
