@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T10:59:55+02:00",
+ "guncelleme": "2026-12-24T11:05:39+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -511,7 +511,7 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     },
     {
      "tarih": "2026-12-13",
@@ -547,7 +547,7 @@
      "skorDep": 3,
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "olaylar": [
       {
        "dk": "17",
@@ -1538,7 +1538,7 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     },
     {
      "tarih": "2026-12-13",
@@ -1574,7 +1574,7 @@
      "skorDep": 5,
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "olaylar": [
       {
        "dk": "13",
@@ -1976,7 +1976,8 @@
      "erteleme": true,
      "ertelemeHafta": 13,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
-     "ertelemeHaberTarih": "2026-12-24"
+     "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     },
     {
      "tarih": "2026-12-26",
@@ -1991,8 +1992,9 @@
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
      "ertelemeHafta": 12,
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
      "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
@@ -2144,7 +2146,7 @@
      "skorEv": 3,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp",
+     "evLogo": "armalar/evleksiz-uni-guvercinlik-iysk.webp",
      "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp",
      "olaylar": [
       {
@@ -2382,7 +2384,7 @@
      "skorDep": null,
      "durum": "oynanacak",
      "evLogo": "armalar/dortyol-sk.webp",
-     "depLogo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp"
+     "depLogo": "armalar/evleksiz-uni-guvercinlik-iysk.webp"
     }
    ]
   },
@@ -2914,7 +2916,7 @@
      "skorEv": 1,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/gocmenkoy-i-ysk.webp",
+     "evLogo": "armalar/gocmenkoy-iysk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
      "olaylar": [
       {
@@ -3098,7 +3100,7 @@
      "skorDep": null,
      "durum": "oynanacak",
      "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "depLogo": "armalar/gocmenkoy-i-ysk.webp"
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     },
     {
      "tarih": "2026-12-27",
@@ -4115,7 +4117,7 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/mehmetcik-tcbsk.webp",
-     "depLogo": "armalar/1461-i-skele-trabzonspor.webp",
+     "depLogo": "armalar/1461-iskele-trabzonspor.webp",
      "olaylar": [
       {
        "dk": "",
@@ -4166,7 +4168,7 @@
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
-     "evLogo": "armalar/1461-i-skele-trabzonspor.webp",
+     "evLogo": "armalar/1461-iskele-trabzonspor.webp",
      "depLogo": "armalar/mutluyaka-hsk.webp"
     }
    ]
@@ -5251,7 +5253,7 @@
     "y": 19,
     "av": 14,
     "p": 30,
-    "logo": "armalar/gocmenkoy-i-ysk.webp"
+    "logo": "armalar/gocmenkoy-iysk.webp"
    },
    {
     "sira": 4,
@@ -5619,7 +5621,7 @@
     "y": 9,
     "av": 48,
     "p": 34,
-    "logo": "armalar/gocmenkoy-i-ysk.webp"
+    "logo": "armalar/gocmenkoy-iysk.webp"
    },
    {
     "sira": 2,
@@ -5842,7 +5844,7 @@
     "y": 13,
     "av": 5,
     "p": 13,
-    "logo": "armalar/evleksiz-uni-guvercinlik-i-ysk.webp"
+    "logo": "armalar/evleksiz-uni-guvercinlik-iysk.webp"
    },
    {
     "sira": 4,
@@ -6184,7 +6186,7 @@
     "y": 22,
     "av": -6,
     "p": 13,
-    "logo": "armalar/gocmenkoy-i-ysk.webp"
+    "logo": "armalar/gocmenkoy-iysk.webp"
    },
    {
     "sira": 9,
@@ -6506,7 +6508,7 @@
     "y": 7,
     "av": 10,
     "p": 13,
-    "logo": "armalar/1461-i-skele-trabzonspor.webp"
+    "logo": "armalar/1461-iskele-trabzonspor.webp"
    },
    {
     "sira": 2,
