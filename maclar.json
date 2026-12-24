@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-24T10:19:42+02:00",
+ "guncelleme": "2026-12-24T10:24:27+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1974,7 +1974,9 @@
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "erteleme": true,
-     "ertelemeHafta": 13
+     "ertelemeHafta": 13,
+     "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
+     "ertelemeHaberTarih": "2026-12-24"
     },
     {
      "tarih": "2026-12-26",
@@ -1986,6 +1988,8 @@
      "skorDep": null,
      "durum": "oynanacak",
      "erteleme": true,
+     "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
+     "ertelemeHaberTarih": "2026-12-24",
      "ertelemeHafta": 12,
      "evLogo": "armalar/mormenekse-gbsk.webp",
      "depLogo": "armalar/gocmenkoy-i-ysk.webp"
