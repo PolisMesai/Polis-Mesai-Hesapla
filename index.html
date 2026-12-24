@@ -4457,6 +4457,37 @@
         .ai-bar-head { font-size: .92rem; }
       }
 
+
+      /* Günümüz dergisi düzeni: renkli kapak, büyük sayılar,
+         kısa bölümler, renkli kartlar */
+      .ai-details-body { padding:14px 10px 22px; }
+      .ai-mag-head { background:linear-gradient(135deg,#0a2a5e,#0d47a1 60%,#1565c0); border:2px solid #d99a00; border-radius:20px; padding:18px; margin-bottom:14px; box-shadow:0 6px 18px rgba(10,42,94,.25); }
+      .ai-mag-head img { border:2px solid #ffd54f; }
+      .ai-details-body .ai-mag-kicker { color:#ffd54f; }
+      .ai-details-body .ai-mag-month { color:#fff; font-family:inherit; font-size:2.1rem; }
+      .ai-details-body .ai-mag-sub { color:#dbeafe; }
+      .ai-sec { margin-top:16px; border:1px solid var(--line); border-left:6px solid var(--primary); border-radius:16px; padding:16px 14px 6px; background:var(--card); box-shadow:0 2px 8px rgba(0,0,0,.06); }
+      .ai-sec:first-of-type { margin-top:14px; }
+      .ai-sec:nth-of-type(2){border-left-color:#fb8c00}.ai-sec:nth-of-type(3){border-left-color:#00897b}
+      .ai-sec:nth-of-type(4){border-left-color:#8e24aa}.ai-sec:nth-of-type(5){border-left-color:#3949ab}
+      .ai-sec:nth-of-type(6){border-left-color:#c62828}
+      .ai-details-body h3 { font-family:inherit; font-size:1.22rem; border-bottom:none; margin-bottom:10px; padding-bottom:0; text-transform:uppercase; letter-spacing:.02em; }
+      .ai-details-body h3::before { background:var(--primary); color:#fff; border-radius:999px; padding:2px 9px; vertical-align:.08em; }
+      .ai-details-body p { text-indent:0; line-height:1.55; font-size:1rem; margin-bottom:10px; }
+      .ai-details-body p.ai-lead { font-size:1.02rem; line-height:1.55; }
+      .ai-details-body p.ai-lead::first-letter { font-size:1em; float:none; padding:0; color:inherit; font-family:inherit; }
+      .ai-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+      .ai-stat { border-radius:14px; padding:12px; color:#fff; background:linear-gradient(135deg,#0288d1,#01579b); }
+      .ai-stat.alt{background:linear-gradient(135deg,#fb8c00,#e65100)}
+      .ai-stat.green{background:linear-gradient(135deg,#00897b,#004d40)}
+      .ai-stat.red{background:linear-gradient(135deg,#e53935,#b71c1c)}
+      .ai-details-body .ai-stat p{margin:0;color:#fff}
+      .ai-details-body .ai-stat-label{font-size:.82rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+      .ai-details-body .ai-stat-num{font-size:1.55rem;font-weight:900;line-height:1.2}
+      .ai-figure{margin:12px 0 14px;padding:14px;border-radius:14px;background:var(--bg-soft)}
+      .ai-figure figcaption{margin-top:10px;padding-top:8px}
+      .ai-details-body li{line-height:1.5;margin-bottom:7px}
+
       /* Bilgilendirme ve Sorumluluk: Ek Mesai Dergisiyle aynı dergi
          düzeni — numaralı başlıklar dip dibe olmaz, paragraflar
          satır başı girintisiyle ayrılır, yazılar sayfaya sığar.
@@ -33516,7 +33547,7 @@
             ? "Grafik: Sonuç saatlerinin hafta içi, hafta sonu ve resmî tatil dağılımı."
             : "Grafik: Sonuç saatlerinin gündüz ve gece dağılımı.";
         }
-        if (heading.indexOf("Grafiklerin Karşılaştırması") !== -1) {
+        if (heading.indexOf("Aylık Grafikler") !== -1) {
           return index === 0
             ? "Grafik: Bu ay hangi göreve kaç kez gidildi."
             : "Grafik: Bu ayın çalışılan saatleri (%25,00 Mesaiye göre).";
@@ -33863,11 +33894,12 @@
 
         /* 1) Bu ayın özeti */
         html += "<h3>" + esc(cur.label) + " Özeti</h3>";
-        html += "<p>Toplam mesai <strong>" + fmt(cur.total) + " saat</strong>, " +
-          "%25,00 Mesai (ödenecek saat) <strong>" + fmt(cur.target) + " saat</strong>. " +
-          "Seçili görevlerle <strong>" + fmt(cur.worked) + " saat</strong> çalıştın; " +
-          "ödenecek kısmı <strong>" + fmt(payable) + " saat</strong> (%" +
-          fmtPct(pctDone) + ").</p>";
+        html += "<div class='ai-stat-grid'>" +
+          "<div class='ai-stat'><p class='ai-stat-label'>Çalışılan</p><p class='ai-stat-num'>" + fmt(cur.worked) + " sa</p></div>" +
+          "<div class='ai-stat alt'><p class='ai-stat-label'>Ödenecek (%25)</p><p class='ai-stat-num'>" + fmt(payable) + " / " + fmt(cur.target) + " sa</p></div>" +
+          "<div class='ai-stat " + (excess > 0.001 ? "red" : "green") + "'><p class='ai-stat-label'>" + (excess > 0.001 ? "Fazla (ödenmez)" : "Kalan") + "</p><p class='ai-stat-num'>" + fmt(excess > 0.001 ? excess : Math.max(0, cur.remaining)) + " sa</p></div>" +
+          "<div class='ai-stat'><p class='ai-stat-label'>Doluluk</p><p class='ai-stat-num'>%" + fmtPct(pctDone) + "</p></div></div>";
+        html += "<p>Toplam mesai <strong>" + fmt(cur.total) + " saat</strong>.</p>";
         var monthMax = Math.max(cur.target, cur.worked, 0.001);
         html += aiBar("Çalışılan", cur.worked, monthMax, fmt(cur.worked) + " saat");
         html += aiBar("%25,00 Mesai", cur.target, monthMax, fmt(cur.target) + " saat", "alt");
@@ -33883,11 +33915,8 @@
               ? ", sabit ödemelerle birlikte toplam <strong>" +
                 esc(moneyText(cur.earnings.grandTotal)) + "</strong>"
               : "") +
-            ". Saat ücretin " + esc(hide ? moneyText(hourly)
-              : netSalaryText(hourly)) +
-            "; kota tam dolarsa bu ay yaklaşık <strong>" +
-            esc(moneyText(cur.target * hourly)) + "</strong> ek mesai alırsın. " +
-            "Ödeme genelde 3 ay geriden gelir, 3 ay veya daha fazla gecikebilir.</p>";
+            ". Kota tam dolarsa yaklaşık <strong>" +
+            esc(moneyText(cur.target * hourly)) + "</strong> alırsın.</p>";
         } else {
           html += "<p>Net maaşını kaydedersen tahmini ek mesai kazancını da " +
             "kuruşu kuruşuna burada gösteririm.</p>";
@@ -33928,11 +33957,7 @@
           html += "</ul>";
           if (bestDuty) {
             html += "<p><strong>Öneri:</strong> saat başına en kazançlı görevin " +
-              "<strong>" + esc(bestDuty.title) + "</strong>. Hafta sonu ve " +
-              "resmî tatilde çarpan ×1,5 olduğu için aynı görev o günlerde " +
-              "hafta içine göre daha çok sonuç saati verir; Maç görevi " +
-              "her maçta 3 saat sürdüğü için hafta sonu maçı (sabit " +
-              "4,5 saat) hafta içi maçtan (sabit 3 saat) daha kazançlıdır.</p>";
+              "<strong>" + esc(bestDuty.title) + "</strong>; hafta sonu/resmî tatilde ×1,5 ile daha çok kazandırır.</p>";
           }
         } else {
           html += "<p>Seçili görev biriktikçe hangi görevin daha kazançlı " +
@@ -33942,18 +33967,14 @@
         /* 3) Kota tamamlama / fazla çalışma */
         if (excess > 0.001) {
           html += "<h3>Fazla Çalışma Uyarısı</h3>";
-          html += "<p>Kotayı <strong><span class='unpaid-hours'>" +
-            fmt(excess) + "</span> saat</strong> aştın. " +
-            "Ödeme yalnızca %25,00 Mesai saati (" + fmt(cur.target) +
-            " saat) üzerinden yapılır; aşan kısım ödenmez, hesaba katılmaz" +
+          html += "<p><span class='unpaid-hours'>" + fmt(excess) +
+            "</span> saat fazla çalışman var; bu kısım ödenmez, " +
+            "hesaba katılmaz, manevi değeri paha biçilemez" +
             (hourly
               ? " (karşılığı yaklaşık " + esc(moneyText(excess * hourly)) +
                 " olurdu)"
               : "") +
-            ". <span class='unpaid-hours'>" + fmt(excess) +
-            "</span> saat fazla çalışman var; bu kısım ödenmez, " +
-            "hesaba katılmaz, manevi değeri paha biçilemez. " +
-            "Yeni görev kabul ederken bunu göz önünde bulundur.</p>";
+            ". Yeni görev kabul ederken bunu göz önünde bulundur.</p>";
         } else if (cur.remaining > 0.001) {
           html += "<h3>Kotayı Nasıl Tamamlarsın?</h3>";
           html += "<p>Kalan <strong>" + fmt(cur.remaining) + " saat</strong>. ";
@@ -34040,9 +34061,7 @@
             html += "<div class='ai-legend'>" +
               "<span><i style='background:#f9a825'></i>Gündüz " + fmt(dayH) + " sa (%" + fmtPct(dayH / dnTotal * 100) + ")</span>" +
               "<span><i style='background:#3949ab'></i>Gece " + fmt(nightH) + " sa (%" + fmtPct(nightH / dnTotal * 100) + ")</span></div>";
-            html += "<p>" + (nightH > dayH
-              ? "Çalışmanın çoğu geceye denk geliyor; gece görevleri ertesi güne sarktığı için bitiş tarihinin doğru görünmesi özellikle önemli — özet adımında bitiş tarihi açıkça yazar."
-              : "Çalışmanın çoğu gündüze denk geliyor; gece görevlerinde bitiş tarihi ertesi gün olur, özet adımında açıkça görünür.") + "</p>";
+            html += "<p>Çalışmanın çoğu <strong>" + (nightH > dayH ? "geceye" : "gündüze") + "</strong> denk geliyor.</p>";
           }
         }
 
@@ -34064,17 +34083,12 @@
               ? "; resmî tatile denk gelen görev günü <strong>" +
                 calHolidayDuty + "</strong>"
               : "") +
-            ". Hafta sonu ve resmî tatil ×1,5 çarpanlı olduğu için bu " +
-            "günlerdeki görevler kotayı daha hızlı doldurur.</p>";
+            ".</p>";
           if (calLongestRun >= 2) {
             html += "<p>En uzun ardışık görev dizin <strong>" +
               calLongestRun + " gün</strong> (" +
               fmtDateDots(calLongestRunStart) + " tarihinden başlayarak). " +
-              (calLongestRun >= 3
-                ? "Üç gün ve üzeri ardışık görev yorucudur; dizinin " +
-                  "ardına boş gün bırakmak dinlenmeni korur."
-                : "Kısa diziler hâlinde çalışıyorsun; aralara boş gün " +
-                  "girmesi dinlenme açısından iyi.") + "</p>";
+              (calLongestRun >= 3 ? "Ardına boş gün bırakmak dinlenmeni korur." : "") + "</p>";
           }
           html += "<p>En uzun boş aralık <strong>" + calLongestGap +
             " gün</strong>. En sık görev günü <strong>" +
@@ -34086,13 +34100,11 @@
                 " sonuç saati)"
               : "") + ".</p>";
           if (cur.remaining > 0.001 && calUpcomingEmptyWeekends.length) {
-            html += "<p>Kalan " + fmt(cur.remaining) + " saat için boş " +
-              "hafta sonu günleri: <strong>" +
+            html += "<p>Boş hafta sonu günleri: <strong>" +
               calUpcomingEmptyWeekends.slice(0, 4).map(function (k) {
                 return fmtDateDots(k) + " " +
                   DAY_NAMES[parseDateStr(k).getDay()];
-              }).join(", ") + "</strong>. Bu günlere görev alırsan " +
-              "×1,5 çarpanla kalan daha az çalışma süresiyle kapanır.</p>";
+              }).join(", ") + "</strong>.</p>";
           }
         } else {
           html += "<p>Bu ayın takviminde seçili görev günü yok; görev " +
@@ -34101,121 +34113,75 @@
         }
 
         /* 6) Grafiklerin karşılaştırması: sayı, kadran, ilerleme */
-        html += "<h3>Grafiklerin Karşılaştırması</h3>";
+        html += "<h3>Aylık Grafikler</h3>";
         if (curCounts.length) {
-          var topCount = curCounts[0];
-          html += "<p><strong>Hangi göreve kaç kez:</strong> bu ay en sık " +
-            "<strong>" + esc(topCount.title) + "</strong> görevine " +
-            "gittin (" + topCount.count + " kez, " +
-            fmt(topCount.computed) + " sonuç saati). " +
-            curCounts.slice(0, 4).map(function (c) {
-              return esc(c.title) + " " + c.count + " kez";
-            }).join(", ") + "." +
-            (cur.worked > 0.001
-              ? " " + esc(topCount.title) + " tek başına bu ayın " +
-                "çalışılan saatinin %" +
-                fmtPct(Math.min(100, topCount.computed / cur.worked * 100)) +
-                "'ini oluşturuyor."
-              : "") + "</p>";
-          var maxCurCount = topCount.count;
+          var maxCount = curCounts[0].count;
           curCounts.slice(0, 5).forEach(function (c) {
-            html += aiBar(c.title, c.count, maxCurCount, c.count + " kez");
+            html += aiBar(c.title, c.count, maxCount, c.count + " kez");
+          });
+          var topCount = curCounts[0];
+          if (cur.worked > 0.001) {
+            html += "<p><strong>Hangi göreve kaç kez:</strong> " +
+              esc(topCount.title) + " tek başına bu ayın çalışılan " +
+              "saatinin %" +
+              fmtPct(Math.min(100, topCount.computed / cur.worked * 100)) +
+              "'ini oluşturuyor.</p>";
+          }
+        }
+        /* Haftalık çalışma: ayın haftaları (Pazartesi başlangıçlı) */
+        var weekMap = {}, weekOrder = [];
+        calDutyDays.forEach(function (k) {
+          var d0 = parseDateStr(k);
+          var dow = (d0.getDay() + 6) % 7;
+          var mon = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - dow);
+          var wk = dateStr(mon.getFullYear(), mon.getMonth() + 1, mon.getDate());
+          if (!weekMap[wk]) { weekMap[wk] = 0; weekOrder.push(wk); }
+          weekMap[wk] += calDayComputed[k] || 0;
+        });
+        if (weekOrder.length) {
+          var maxWeek = Math.max.apply(null, weekOrder.map(function (w) { return weekMap[w]; }));
+          html += "<p><strong>Haftalık çalışma:</strong> en yoğun hafta <strong>" +
+            fmtDateDots(weekOrder.reduce(function (a, b) { return weekMap[b] > weekMap[a] ? b : a; })) +
+            "</strong> haftası (" + fmt(maxWeek) + " sonuç saati).</p>";
+          weekOrder.forEach(function (w) {
+            html += aiBar(fmtDateDots(w) + " haftası", weekMap[w], maxWeek, fmt(weekMap[w]) + " sa", "alt");
           });
         }
         if (clockTotalMin > 0) {
+          var maxClock = Math.max.apply(null, clockMins);
+          [0, 6, 12, 18].forEach(function (h0) {
+            var mins = 0;
+            for (var hh = h0; hh < h0 + 6; hh++) mins += clockMins[hh];
+            html += aiBar(pad(h0) + ".00-" + pad(h0 + 6) + ".00", mins, Math.max(1, clockTotalMin), fmt(mins / 60) + " sa");
+          });
           html += "<p><strong>Hangi saatlerde çalışıldı:</strong> en " +
             "yoğun saat aralığın <strong>" + pad(clockPeakHour) + ".00-" +
             pad((clockPeakHour + 1) % 24) + ".00</strong> (toplam " +
             fmt(clockMins[clockPeakHour] / 60) + " saat). " +
             "00.00-06.00 arası gece çalışman, saati belli çalışmanın " +
             "%" + fmtPct(clockNightMin / clockTotalMin * 100) + "'i" +
-            (clockNightMin / clockTotalMin > 0.25
-              ? "; gece ağırlığı belirgin, ertesi güne sarkan görevlerin " +
-                "bitiş tarihlerini özet adımında kontrol etmen özellikle " +
-                "önemli."
-              : ".") + "</p>";
+            (clockNightMin / clockTotalMin > 0.25 ? "; gece ağırlığı belirgin." : ".") + "</p>";
         } else {
           html += "<p><strong>Hangi saatlerde çalışıldı:</strong> bu ay " +
             "başlangıç-bitiş saati belli seçili görev yok; saatleri " +
             "girilen görevler kadran grafiğine ve bu yoruma katılır.</p>";
         }
-        html += "<p><strong>Mesaide İlerleme:</strong> kotanın %" +
-          fmtPct(pctDone) + "'i doldu (" + fmt(payable) + " / " +
-          fmt(cur.target) + " ödenecek saat)" +
-          (excess > 0.001
-            ? "; ilerleme çubuğu %100,00'de durur, " +
-              "<span class='unpaid-hours'>" + fmt(excess) + "</span>" +
-              " saat fazla ödenmez, kırmızı çubukta ayrıca görünür, " +
-              "hesaba katılmaz."
-            : cur.remaining > 0.001
-              ? "; kalan " + fmt(cur.remaining) + " saat, hafta sonu " +
-                "görevleriyle ×1,5 çarpan sayesinde " +
-                fmt(cur.remaining / 1.5) + " saatlik çalışmayla kapanır."
-              : "; kota tam doldu.") + "</p>";
+        if (excess > 0.001) {
+          html += "<p><strong>Mesaide İlerleme:</strong> ilerleme çubuğu " +
+            "%100,00'de durur, fazla kısım kırmızı çubukta ayrıca görünür.</p>";
+        }
         if (isCurrentMonth && cur.remaining > 0.001) {
           var daysLeft = calDaysInMonth - (+todayKey.slice(8, 10)) + 1;
           if (daysLeft > 0) {
             html += "<p>Bugünden ay sonuna <strong>" + daysLeft +
               " gün</strong> kaldı; kalanı bu günlere yayarsan günde " +
               "ortalama <strong>" + fmt(cur.remaining / daysLeft) +
-              " sonuç saati</strong> gerekir. Boş hafta sonu günleri " +
-              "bu hesabı en hızlı kapatır.</p>";
+              " sonuç saati</strong> gerekir.</p>";
           }
         }
 
         /* 7) Öneriler: tüm bölümlerden çıkan somut adımlar */
         var aiAdvice = [];
-        if (excess > 0.001) {
-          aiAdvice.push({ html: "Bu ay kotayı " +
-            "<span class='unpaid-hours'>" + fmt(excess) + "</span>" +
-            " saat aştın; bu saat ödenmez, hesaba katılmaz." });
-        } else if (cur.remaining > 0.001) {
-          aiAdvice.push("Kalan " + fmt(cur.remaining) + " saat için " +
-            (calUpcomingEmptyWeekends.length
-              ? "boş hafta sonu günlerinden birine (" +
-                fmtDateDots(calUpcomingEmptyWeekends[0]) + ") görev almak " +
-                "×1,5 çarpanla en az çalışmayla kapatır."
-              : "hafta sonu/resmî tatil görevi ×1,5 çarpanla en az " +
-                "çalışmayla kapatır."));
-        } else {
-          aiAdvice.push("Kota tam doldu; bu ay ek görev alırsan tamamı " +
-            "fazlaya girer, ödenmez, hesaba katılmaz.");
-        }
-        if (bestDuty) {
-          aiAdvice.push("Saat başına en verimli görevin " + bestDuty.title +
-            " (" + dutyRateShort(bestDuty) + "); " +
-            (bestDuty.isMatch
-              ? "hafta sonu ve resmî tatil maçı 4,5 saat üzerinden hesaplandığı için hafta içi " +
-                "maçtan (3 saat) daha çok kazandırır."
-              : "seçme şansın olduğunda bu görevi hafta sonuna denk " +
-                "getirmek kazancı artırır."));
-        }
-        if (calLongestRun >= 3) {
-          aiAdvice.push(calLongestRun + " gün ardışık görev dizin var; " +
-            "ardına en az bir boş gün bırakmak dinlenmeni korur.");
-        }
-        if (dnTotal > 0.001 && nightH > dayH) {
-          aiAdvice.push("Çalışmanın çoğu geceye denk geliyor; gece " +
-            "görevlerinin ertesi gün bitişlerini ve gündüz dinlenmeni " +
-            "planlamak yorgunluğu azaltır.");
-        }
-        if (typeTotal > 0.001 && (weekend + holiday) / typeTotal < 0.2 &&
-            cur.remaining > 0.001) {
-          aiAdvice.push("Sonuç saatlerinin yalnızca %" +
-            fmtPct((weekend + holiday) / typeTotal * 100) +
-            "'i ×1,5 çarpanlı günlerden geliyor; hafta sonu görevi " +
-            "oranını artırmak kotayı aynı sürede daha çabuk doldurur.");
-        }
-        if (pendingFuture.length) {
-          aiAdvice.push(pendingFuture.length + " bitişi gelmemiş görevin " +
-            "mavi tiksiz duruyor; bitişi geçince tiklersen hesaba katılır, " +
-            "gitmeyeceksen WhatsApp simgesiyle paylaşabilirsin.");
-        }
-        if (missingEnd.length) {
-          aiAdvice.push(missingEnd.length + " görevin bitişi girilmemiş; " +
-            "kalem simgesiyle açıp bitiş saatini eklersen saatleri ve " +
-            "kazançları hesaba katılır.");
-        }
         if (aiAdvice.length) {
           html += "<h3>Öneriler</h3><ul>" + aiAdvice.map(function (t) {
             return "<li>" + (t && t.html ? t.html : esc(t)) + "</li>";
