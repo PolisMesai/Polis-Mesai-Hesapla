@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T17:59:54+02:00",
+ "guncelleme": "2026-12-25T18:00:16+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -4394,6 +4394,8 @@
      "skorDep": 3,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "depLogo": "armalar/esentepe-kskk.webp",
      "olaylar": [
       {
        "dk": "13",
@@ -4419,9 +4421,7 @@
        "oyuncu": "Frederic Koloto Vivien",
        "takim": "Esentepe KSKK"
       }
-     ],
-     "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "depLogo": "armalar/esentepe-kskk.webp"
+     ]
     },
     {
      "tarih": "2026-12-01",
@@ -4433,6 +4433,8 @@
      "skorDep": 1,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
+     "depLogo": "armalar/cetinkaya-tsk.webp",
      "olaylar": [
       {
        "dk": "12",
@@ -4542,9 +4544,7 @@
        "oyuncu": "Emre Nazik → Mehmet Öztürk",
        "takim": "Küçük Kaymaklı TSK"
       }
-     ],
-     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
-     "depLogo": "armalar/cetinkaya-tsk.webp"
+     ]
     },
     {
      "tarih": "2026-12-02",
@@ -4556,6 +4556,8 @@
      "skorDep": 5,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "depLogo": "armalar/mesarya-sk.webp",
      "olaylar": [
       {
        "dk": "12",
@@ -4617,9 +4619,7 @@
        "oyuncu": "Abdullah Erol",
        "takim": "Mesarya SK"
       }
-     ],
-     "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
-     "depLogo": "armalar/mesarya-sk.webp"
+     ]
     },
     {
      "tarih": "2026-12-02",
@@ -4631,6 +4631,8 @@
      "skorDep": 0,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/aslankoy-gsd.webp",
+     "depLogo": "armalar/degirmenlik-sk.webp",
      "olaylar": [
       {
        "dk": "22",
@@ -4722,9 +4724,7 @@
        "oyuncu": "Mehmet Fatih Atılğan → Gökhan Gök",
        "takim": "Değirmenlik SK"
       }
-     ],
-     "evLogo": "armalar/aslankoy-gsd.webp",
-     "depLogo": "armalar/degirmenlik-sk.webp"
+     ]
     },
     {
      "tarih": "2026-12-02",
@@ -4736,6 +4736,8 @@
      "skorDep": 5,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/baf-ulku-yurdu.webp",
+     "depLogo": "armalar/karsiyaka-sk.webp",
      "olaylar": [
       {
        "dk": "15",
@@ -4869,9 +4871,7 @@
        "oyuncu": "Ufuk Şimşek",
        "takim": "Karşıyaka SK"
       }
-     ],
-     "evLogo": "armalar/baf-ulku-yurdu.webp",
-     "depLogo": "armalar/karsiyaka-sk.webp"
+     ]
     },
     {
      "tarih": "2026-12-02",
@@ -4883,6 +4883,8 @@
      "skorDep": 4,
      "durum": "oynandi",
      "not": "2. Tur · Penaltılar 3-1",
+     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp",
      "olaylar": [
       {
        "dk": "8",
@@ -5076,9 +5078,7 @@
        "oyuncu": "Olcay Mahmut Aykut (Kaçırdı)",
        "takim": "Dumlupınar TSK"
       }
-     ],
-     "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
-     "depLogo": "armalar/dumlupinar-tsk.webp"
+     ]
     },
     {
      "tarih": "2026-12-16",
@@ -5090,6 +5090,8 @@
      "skorDep": 1,
      "durum": "oynandi",
      "not": "2. Tur · Penaltılar 4-2",
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/cihangir-gsk.webp",
      "olaylar": [
       {
        "dk": "71",
@@ -5157,9 +5159,7 @@
        "oyuncu": "Arda Eren Metin (Gol)",
        "takim": "Doğan Türk Birliği"
       }
-     ],
-     "evLogo": "armalar/dogan-turk-birligi.webp",
-     "depLogo": "armalar/cihangir-gsk.webp"
+     ]
     },
     {
      "tarih": "2026-12-16",
@@ -5171,6 +5171,8 @@
      "skorDep": 3,
      "durum": "oynandi",
      "not": "2. Tur",
+     "evLogo": "armalar/alsancak-yesilova-sk.webp",
+     "depLogo": "armalar/magusa-turk-gucu.webp",
      "olaylar": [
       {
        "dk": "51",
@@ -5190,9 +5192,7 @@
        "oyuncu": "Emmanuel Ernest",
        "takim": "Mağusa Türk Gücü"
       }
-     ],
-     "evLogo": "armalar/alsancak-yesilova-sk.webp",
-     "depLogo": "armalar/magusa-turk-gucu.webp"
+     ]
     }
    ]
   },
@@ -5209,7 +5209,7 @@
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "not": "Final",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp"
