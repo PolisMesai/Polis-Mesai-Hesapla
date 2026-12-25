@@ -437,6 +437,17 @@
         opacity: .98;
       }
       [data-surukle] { -webkit-touch-callout: none; }
+      /* v246: maaş yazıları ve bölüm başlıkları telefonda
+         basılı sürüklenebilsin diye yazı seçimi ve kaydırma
+         devralması bu öğelerde kapatılır. */
+      [data-surukle-yazi], [data-surukle-tutamac] {
+        user-select: none; -webkit-user-select: none;
+        -webkit-touch-callout: none; touch-action: none;
+      }
+      .bolum-surukleniyor { background: var(--card); border-radius: 14px; }
+      [data-surukle-yazi].surukleniyor { background: var(--card); border-radius: 10px; }
+      .bolum-surukleniyor .collapse-body { display: none !important; }
+      #calendarFrame.bolum-surukleniyor #calendarCard > *:not(.cal-title-row) { display: none !important; }
       .surukleme-yeri {
         border: 2px dashed #e8b237; border-radius: 14px;
         background: rgba(232,178,55,.10); box-sizing: border-box;
@@ -5668,10 +5679,10 @@
         padding: 4px 0;
       }
       .dp-grid {
-        display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
+        display: grid; grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 3px;
         margin-top: 4px; padding: 2px 0;
-        overflow-y: auto; min-height: 0; flex: 1 1 auto;
-        overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        overflow: hidden; min-height: 0; flex: 1 1 auto;
       }
       .dp-day {
         position: relative; min-height: 44px;
@@ -5694,6 +5705,18 @@
       .dp-day:active { transform: scale(.96); }
       .dp-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; flex: 0 0 auto; }
       .dp-actions .btn { flex: 1 1 100px; min-height: 3.25rem; font-size: 1rem; }
+      /* Klavye kullanıcı dokununca açılırsa panel kısalır;
+         açıklama gizlenir, günler kısalır, tam ay ve
+         Bugün/Vazgeç/Tamam yine tam görünür */
+      .date-picker-panel.dp-keyboard .tp-hint { display: none; }
+      .date-picker-panel.dp-keyboard .dp-field { margin-top: 8px; }
+      .date-picker-panel.dp-keyboard .dp-field input { height: 2.8rem; min-height: 2.8rem; font-size: 1.4rem; }
+      .date-picker-panel.dp-keyboard .dp-month-row { margin-top: 8px; }
+      .date-picker-panel.dp-keyboard .dp-nav { width: 38px; height: 38px; min-height: 38px; }
+      .date-picker-panel.dp-keyboard .dp-weekdays { margin-top: 6px; }
+      .date-picker-panel.dp-keyboard .dp-day { min-height: 0; font-size: .98rem; }
+      .date-picker-panel.dp-keyboard .dp-actions { margin-top: 8px; }
+      .date-picker-panel.dp-keyboard .dp-actions .btn { min-height: 2.9rem; }
       @media print { .date-picker-overlay { display: none !important; } }
 
       /* Karşılama mesajı: sabah 08.00–11.00 "Günaydın", gündüz
@@ -25698,13 +25721,17 @@
             input.id === "dutyStart" &&
               isMatchDuty(document.getElementById("dutyTitle").value)
               ? "Maç Başlangıcı" : "Başlangıç Saati");
+        /* Eski hâli: pencere açılınca klavye kendiliğinden
+           açılmaz, saat/dakika sütunları tam görünür.
+           Rakamla yazmak isteyen saat kutusuna dokunur;
+           o zaman klavye açılır ve değer işaretli gelir */
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
         document.getElementById("timePicker").hidden = false;
-        /* Seçici saat alanı işaretli açılır; kullanıcı silmeden
-           hemen yazabilir, isterse sütunları kaydırabilir */
         requestAnimationFrame(function () {
           tpLayoutWheels();
           tpSyncWheelsFromInputs();
-          tpFocus(tpHourEl());
         });
       }
       /* Kaydırılabilir saat/dakika sütunları bir kez kurulur;
@@ -26057,13 +26084,14 @@
         var current = /^\d{4}-\d{2}-\d{2}$/.test(input.value || "")
           ? input.value : dateOffsetStr(0);
         dpSetSelected(current);
+        /* Eski hâli: pencere açılınca klavye kendiliğinden
+           açılmaz, takvim tam ay görünür. Rakamla yazmak
+           isteyen tarih kutusuna dokunur; o zaman klavye
+           açılır ve değer işaretli gelir */
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
         document.getElementById("datePicker").hidden = false;
-        /* Tarih alanı işaretli açılır; rakamla yazmak isteyen
-           silmeden hemen yazabilir, isteyen takvimden seçer */
-        requestAnimationFrame(function () {
-          var el = dpInputEl();
-          if (el) { el.focus({ preventScroll: true }); tpSelectAllSoon(el); }
-        });
       }
       function closeDatePicker() {
         document.getElementById("datePicker").hidden = true;
@@ -34091,12 +34119,12 @@
           /* Saat seçicide klavye açıkken sütunlar gizlenir;
              düğmeler opak ve tam görünür kalır, rakam
              kutuları çalışır. Klavye kapanınca geri gelir */
+          var keyboardNarrow = vv.height < 560 ||
+            vv.height < (window.innerHeight || vv.height) * 0.75;
           var tpPanel = document.querySelector(".time-picker-panel");
-          if (tpPanel) {
-            tpPanel.classList.toggle("tp-keyboard",
-              vv.height < 560 ||
-              vv.height < (window.innerHeight || vv.height) * 0.75);
-          }
+          if (tpPanel) tpPanel.classList.toggle("tp-keyboard", keyboardNarrow);
+          var dpPanel = document.querySelector(".date-picker-panel");
+          if (dpPanel) dpPanel.classList.toggle("dp-keyboard", keyboardNarrow);
         }
         function isTextEntry(el) {
           if (!el || el.disabled || el.readOnly) return false;
@@ -42790,11 +42818,11 @@ function mpAddAsDuty(id) {
       if (kayitli) uygula(kayitli);
 
       /* v243: "Sayfa Düzenini Değiştir" düğmesi ve 3 mod
-         noktası kaldırıldı; geri gelmez. v244: yalnızca Ay
-         seçimi/özet kartı (hesapBolumu) sayfada, maaş
-         kutusunun iç kutu ve yazıları da kendi içlerinde
-         basılı tutup sürükleyerek taşınır; sıra telefonda
-         saklanır. Diğer bölümlerde basılı sürükleme yoktur. */
+         noktası kaldırıldı; geri gelmez. v244: Ay seçimi/özet
+         kartı ve maaş kutusunun iç kutu ve yazıları basılı
+         tutup sürükleyerek taşınır. v246: bölüm başlıklarına
+         basılı tutup sürükleme geri geldi (düğme/nokta yok);
+         maaş yazılarının telefonda sürüklenmesi düzeltildi. */
       VARSAYILAN.forEach(function (id) {
         var e = el(id); if (!e || id === "hesapBolumu") return;
         e.setAttribute("data-duzen", id);
@@ -42871,9 +42899,13 @@ function mpAddAsDuty(id) {
       } catch (e) {}
 
       /* ---- Basılı tutup sürükleme (yalnızca izinli öğeler) ---- */
-      function suruklemeBagla(oge, hedeflerFn, birakinca) {
+      function suruklemeBagla(oge, hedeflerFn, birakinca, secenek) {
         if (!oge) return;
+        secenek = secenek || {};
         oge.setAttribute("data-surukle", "1");
+        if (secenek.yazi) oge.setAttribute("data-surukle-yazi", "1");
+        if (secenek.tutamac) secenek.tutamac.setAttribute("data-surukle-tutamac", "1");
+        if (secenek.baslik) secenek.baslik.setAttribute("data-surukle-tutamac", "1");
         var zaman = null, basX = 0, basY = 0, aktif = false, yer = null,
             ilkSonraki = null, ilkKap = null, kaydirmaZaman = null, sonY = 0;
         function temizleZaman() { if (zaman) { clearTimeout(zaman); zaman = null; } }
@@ -42901,6 +42933,7 @@ function mpAddAsDuty(id) {
         }
         function basla(ev) {
           aktif = true;
+          if (secenek.kompakt) oge.classList.add("bolum-surukleniyor");
           var r = oge.getBoundingClientRect();
           ilkKap = oge.parentNode; ilkSonraki = oge.nextSibling;
           yer = document.createElement("div");
@@ -42930,6 +42963,7 @@ function mpAddAsDuty(id) {
           if (!aktif) return;
           aktif = false;
           oge.classList.remove("surukleniyor");
+          oge.classList.remove("bolum-surukleniyor");
           oge.style.left = ""; oge.style.top = ""; oge.style.width = "";
           if (iptal && ilkKap) ilkKap.insertBefore(oge, ilkSonraki);
           else if (yer && yer.parentNode) yer.parentNode.insertBefore(oge, yer);
@@ -42942,6 +42976,8 @@ function mpAddAsDuty(id) {
           if (ev.button !== undefined && ev.button > 0) return;
           var yakin = ev.target.closest ? ev.target.closest("[data-surukle]") : null;
           if (yakin !== oge) return;
+          if (secenek.tutamac && !(secenek.tutamac === ev.target || secenek.tutamac.contains(ev.target))) return;
+          if (secenek.haric && ev.target.closest && ev.target.closest(secenek.haric)) return;
           if (ev.target.closest && ev.target.closest("input,select,textarea,a")) return;
           basX = ev.clientX; basY = ev.clientY; sonY = ev.clientY;
           temizleZaman();
@@ -42993,9 +43029,19 @@ function mpAddAsDuty(id) {
         try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (e) {}
       });
 
-      /* Maaş kutusu iç öğeleri: her grup kendi içinde taşınır. */
+      /* Maaş kutusu iç öğeleri: her grup kendi içinde taşınır.
+         Yazı ve kutu öğeleri telefonda seçime/kaydırmaya
+         takılmadan sürüklenebilsin diye işaretlenir; giriş
+         kutusu içeren öğelere dokunulmaz. */
+      var MAAS_YAZI = ["salaryHeadRow","salaryTotalWrap","salaryFixedWrap",
+        "salaryLockNote","salaryHpNote","salaryMsg","salaryResetConfirm",
+        "salaryEraRow","salaryCloseBtn","salaryTotalLabel","salaryTotalBox",
+        "salaryEstimateNote","salaryPayTime"];
       MAAS_GRUPLAR.forEach(function (g) {
         g.ogeler.forEach(function (id) {
+          var sec = {};
+          if (MAAS_YAZI.indexOf(id) >= 0) sec.yazi = true;
+          if (id === "fxSection") sec.baslik = el("fxToggle");
           suruklemeBagla(el(id), function () {
             var kap = maasKap(g), out = [];
             if (!kap) return out;
@@ -43003,8 +43049,33 @@ function mpAddAsDuty(id) {
               if (g.ogeler.indexOf(kap.children[i].id) >= 0) out.push(kap.children[i]);
             }
             return out;
-          }, maasKaydet);
+          }, maasKaydet, sec);
         });
+      });
+
+      /* Bölüm başlıkları: başlığa basılı tutup sürükleyince
+         bölüm taşınır, bırakınca sıra telefonda saklanır.
+         Normal dokunuş başlığı açıp kapatmaya devam eder.
+         Döviz başlığı maaş kutusu içinde taşınır (yukarıda),
+         özet kartı bütün olarak taşınır (yukarıda). */
+      VARSAYILAN.forEach(function (id) {
+        if (id === "fxSection" || id === "hesapBolumu") return;
+        var bolum = el(id); if (!bolum) return;
+        var tutamac = id === "calendarFrame"
+          ? bolum.querySelector(".cal-title-row")
+          : bolum.querySelector(":scope > .collapse-toggle");
+        if (!tutamac) return;
+        suruklemeBagla(bolum, function () {
+          var son = el("duzenSonu"), out = [];
+          if (!son) return out;
+          var cocuklar = son.parentNode.children;
+          for (var i = 0; i < cocuklar.length; i++) {
+            if (VARSAYILAN.indexOf(cocuklar[i].id) >= 0) out.push(cocuklar[i]);
+          }
+          return out;
+        }, function () {
+          try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (e) {}
+        }, { tutamac: tutamac, kompakt: true, haric: ".cal-settings-btn" });
       });
     })();
     </script>
