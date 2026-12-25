@@ -134,8 +134,11 @@ _opener = urllib.request.build_opener(
 _opener_lock = threading.Lock()
 
 # Keşif çalışmazsa kullanılacak sabit lig listesi (ad, slug).
-# Kupa/U21 adresleri KTFF'de değişirse keşif (sezon-ligleri) esas alınır;
-# bu adresler 404 verirse eski kayıt korunur.
+# Kupalar KTFF'de /ligler/ altında değil /kupalar/ altındadır
+# (örn. /kupalar/ktff-super-kupa/fikstur); lig adresinden
+# çekilirse 404 verir ve skor hiç gelemez (2026-12-26).
+# Keşifte /kupalar/ bağlantısı görülen sluglar da bu kümeye
+# eklenir; bilinmeyen bir slug 404 verirse diğer yol denenir.
 FALLBACK_LEAGUES = [
     ("AKSA Süper Lig", "aksa-super-lig-163"),
     ("AKSA 1.Lig", "aksa-1lig-164"),
@@ -153,6 +156,21 @@ FALLBACK_LEAGUES = [
     ("KTFF Süper Kupa", "ktff-super-kupa"),
     ("U21 Ligi", "u21-ligi"),
 ]
+
+# /kupalar/ yolundan çekilecek bilinen kupalar.
+CUP_SLUGS = {"hitit-kibris-kupasi", "ktff-super-kupa"}
+
+
+def _section(slug):
+    return "kupalar" if slug in CUP_SLUGS else "ligler"
+
+
+def _fixture_url(slug, hafta=None, section=None):
+    url = "%s/%s/%s/fikstur" % (BASE, section or _section(slug), slug)
+    if hafta:
+        url += "?hafta=%d" % hafta
+    return url
+
 
 MONTHS = {"Ocak": 1, "Şubat": 2, "Mart": 3, "Nisan": 4, "Mayıs": 5, "Haziran": 6,
           "Temmuz": 7, "Ağustos": 8, "Eylül": 9, "Ekim": 10, "Kasım": 11, "Aralık": 12}
@@ -586,10 +604,12 @@ def discover_leagues():
     leagues = []
     seen = set()
     for href, text, heading in parser.links:
-        m = re.search(r"/ligler/([^/]+)/fikstur", href)
+        m = re.search(r"/(ligler|kupalar)/([^/]+)/fikstur", href)
         if not m:
             continue
-        slug = m.group(1)
+        slug = m.group(2)
+        if m.group(1) == "kupalar":
+            CUP_SLUGS.add(slug)
         if slug in seen:
             continue
         seen.add(slug)
@@ -1543,10 +1563,23 @@ def load_old():
 
 
 def fetch_fixture(slug, hafta=None):
-    url = "%s/ligler/%s/fikstur" % (BASE, slug)
-    if hafta:
-        url += "?hafta=%d" % hafta
-    return parse_fixture(fetch_retry(url))
+    try:
+        return parse_fixture(fetch_retry(_fixture_url(slug, hafta)))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        # Bilinmeyen kupa/lig: diğer yol denenir (kupalar
+        # /kupalar/, ligler /ligler/ altındadır). Başarılı
+        # olursa kupa kümesi güncellenir; sonraki hafta/puan/
+        # detay istekleri de doğru yolu kullanır.
+        alt = "ligler" if _section(slug) == "kupalar" else "kupalar"
+        result = parse_fixture(
+            fetch_retry(_fixture_url(slug, hafta, section=alt)))
+        if alt == "kupalar":
+            CUP_SLUGS.add(slug)
+        else:
+            CUP_SLUGS.discard(slug)
+        return result
 
 
 def _rank(x):
@@ -2893,14 +2926,14 @@ def process_logos(result, puanlar, old):
 
 
 def _standings_url(slug):
-    return "%s/ligler/%s/puan-durumu" % (BASE, slug)
+    return "%s/%s/%s/puan-durumu" % (BASE, _section(slug), slug)
 
 
 def _find_standings_link(slug):
     """Puan durumu adresi 404 verirse lig fikstür sayfasındaki
     puan durumu bağlantısını bulur; yoksa None."""
     try:
-        html = fetch("%s/ligler/%s/fikstur" % (BASE, slug))
+        html = fetch(_fixture_url(slug))
     except Exception:
         return None
     parser = TextCollector()
@@ -3932,7 +3965,7 @@ def main():
                           % (m.get("ev"), m.get("dep"),
                              m.get("tarih"), m.get("saat")))
                 break
-            referer = "%s/ligler/%s/fikstur" % (BASE, slug)
+            referer = _fixture_url(slug)
             try:
                 upd = fetch_detail_updates(match, href, referer=referer)
             except Exception as e:
