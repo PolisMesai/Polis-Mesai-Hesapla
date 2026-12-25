@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T09:59:30+02:00",
+ "guncelleme": "2026-12-25T10:05:59+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3115,6 +3115,66 @@
      "durum": "oynanacak",
      "evLogo": "armalar/yenicami-ak.webp",
      "depLogo": "armalar/magusa-turk-gucu.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "11:30",
+     "ev": "Doğan Türk Birliği",
+     "dep": "Göçmenköy İYSK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Çetinkaya TSK",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Gönyeli SK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/gonyeli-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Dumlupınar TSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/dumlupinar-tsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Binatlı YSK",
+     "dep": "Yenicami AK",
+     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/binatli-ysk.webp",
+     "depLogo": "armalar/yenicami-ak.webp"
     }
    ]
   },
@@ -3315,6 +3375,30 @@
      "durum": "oynanacak",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/lefke-tsk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Lefke TSK",
+     "dep": "Alayköy Gençlik SK",
+     "saha": "Lefke 16 Ağustos Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/lefke-tsk.webp",
+     "depLogo": "armalar/alaykoy-genclik-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "11:30",
+     "ev": "Baf Ülkü Yurdu",
+     "dep": "Yalova SK",
+     "saha": "Güzelyurt Baf Ülkü Yurdu Alpay Volkan Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/baf-ulku-yurdu.webp",
+     "depLogo": "armalar/yalova-sk.webp"
     }
    ]
   },
@@ -3503,6 +3587,30 @@
      "skorDep": null,
      "durum": "oynanacak",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "depLogo": "armalar/taskent-tsk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "11:30",
+     "ev": "Küçük Kaymaklı TSK",
+     "dep": "China Bazaar Gençlik Gücü TSK",
+     "saha": "Küçük Kaymaklı Şht. Hüseyin Ruso Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
+     "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Çello Dikmen Gücü SK",
+     "dep": "Taşkent TSK",
+     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "depLogo": "armalar/taskent-tsk.webp"
     }
    ]
