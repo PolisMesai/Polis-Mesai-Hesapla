@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T10:11:01+02:00",
+ "guncelleme": "2026-12-25T10:21:13+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -4149,6 +4149,42 @@
      "durum": "oynanacak",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/sinde-ask.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "11:30",
+     "ev": "Vadili TÇBSK",
+     "dep": "Değirmenlik SK",
+     "saha": "Vadili 14 Ağustos Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/vadili-tcbsk.webp",
+     "depLogo": "armalar/degirmenlik-sk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Sinde ASK",
+     "dep": "Cihangir GSK",
+     "saha": "İnönü Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/sinde-ask.webp",
+     "depLogo": "armalar/cihangir-gsk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Yeniboğaziçi DSK",
+     "dep": "Akdoğan SK",
+     "saha": "Yeniboğaziçi Osman Ergün Mehmet Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/yenibogazici-dsk.webp",
+     "depLogo": "armalar/akdogan-sk.webp"
     }
    ]
   },
@@ -4303,6 +4339,42 @@
      "skorDep": null,
      "durum": "oynanacak",
      "evLogo": "armalar/1461-iskele-trabzonspor.webp",
+     "depLogo": "armalar/mutluyaka-hsk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "11:30",
+     "ev": "Mehmetçik TÇBSK",
+     "dep": "Maraş GSK",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/mehmetcik-tcbsk.webp",
+     "depLogo": "armalar/maras-gsk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "11:30",
+     "ev": "Civisil SK",
+     "dep": "1461 İskele Trabzonspor",
+     "saha": "Civisil Zehra Çırakoğlu Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/civisil-sk.webp",
+     "depLogo": "armalar/1461-iskele-trabzonspor.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "11:30",
+     "ev": "Tuzlaspor",
+     "dep": "Mutluyaka HSK",
+     "saha": "Tuzla Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/tuzlaspor.webp",
      "depLogo": "armalar/mutluyaka-hsk.webp"
     }
    ]
