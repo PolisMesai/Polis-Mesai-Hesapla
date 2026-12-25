@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T21:30:51+02:00",
+ "guncelleme": "2026-12-25T21:31:11+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -4472,7 +4472,7 @@
      "saha": "Lefkoşa Atatürk Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "canli",
+     "durum": "oynandi",
      "not": "Final",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp"
