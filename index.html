@@ -437,12 +437,13 @@
         opacity: .98;
       }
       [data-surukle] { -webkit-touch-callout: none; }
-      /* v246: maaş yazıları ve bölüm başlıkları telefonda
-         basılı sürüklenebilsin diye yazı seçimi ve kaydırma
-         devralması bu öğelerde kapatılır. */
+      /* v250: maaş yazıları ve bölüm başlıklarında normal
+         kaydırma her yerden çalışsın diye touch-action: pan-y
+         bırakılır; yazı seçimi kapalı kalır. Basılı sürükleme
+         başlayınca kaydırma touchmove engeliyle kilitlenir. */
       [data-surukle-yazi], [data-surukle-tutamac] {
         user-select: none; -webkit-user-select: none;
-        -webkit-touch-callout: none; touch-action: none;
+        -webkit-touch-callout: none; touch-action: pan-y;
       }
       .bolum-surukleniyor { background: var(--card); border-radius: 14px; }
       [data-surukle-yazi].surukleniyor { background: var(--card); border-radius: 10px; }
@@ -43263,6 +43264,13 @@ function mpAddAsDuty(id) {
       } catch (e) {}
 
       /* ---- Basılı tutup sürükleme (yalnızca izinli öğeler) ---- */
+      /* v250: tek ortak touchmove dinleyicisi. Normal
+         kaydırmada hiçbir şey engellenmez; yalnızca basılı
+         sürükleme aktifken sayfa kaydırması kilitlenir. */
+      var aktifSuruklemeSayisi = 0;
+      document.addEventListener("touchmove", function (ev) {
+        if (aktifSuruklemeSayisi > 0) ev.preventDefault();
+      }, { passive: false });
       function suruklemeBagla(oge, hedeflerFn, birakinca, secenek) {
         if (!oge) return;
         secenek = secenek || {};
@@ -43296,7 +43304,9 @@ function mpAddAsDuty(id) {
           }
         }
         function basla(ev) {
+          if (aktif) return;
           aktif = true;
+          aktifSuruklemeSayisi++;
           if (secenek.kompakt) oge.classList.add("bolum-surukleniyor");
           var r = oge.getBoundingClientRect();
           ilkKap = oge.parentNode; ilkSonraki = oge.nextSibling;
@@ -43326,6 +43336,7 @@ function mpAddAsDuty(id) {
           if (kaydirmaZaman) { clearInterval(kaydirmaZaman); kaydirmaZaman = null; }
           if (!aktif) return;
           aktif = false;
+          if (aktifSuruklemeSayisi > 0) aktifSuruklemeSayisi--;
           oge.classList.remove("surukleniyor");
           oge.classList.remove("bolum-surukleniyor");
           oge.style.left = ""; oge.style.top = ""; oge.style.width = "";
@@ -43362,9 +43373,6 @@ function mpAddAsDuty(id) {
         oge.addEventListener("contextmenu", function (ev) {
           if (aktif || zaman) ev.preventDefault();
         });
-        document.addEventListener("touchmove", function (ev) {
-          if (aktif) ev.preventDefault();
-        }, { passive: false });
       }
 
       /* Özet kartı: sayfa bölümleri arasında taşınır. */
