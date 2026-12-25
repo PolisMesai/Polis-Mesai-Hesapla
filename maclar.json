@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T00:01:03+02:00",
+ "guncelleme": "2026-12-26T00:10:34+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2602,20 +2602,6 @@
      ]
     },
     {
-     "tarih": "2026-12-23",
-     "saat": "15:00",
-     "ev": "Lefke TSK",
-     "dep": "Baf Ülkü Yurdu",
-     "saha": "Lefke 16 Ağustos Stadı",
-     "skorEv": 1,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/lefke-tsk.webp",
-     "depLogo": "armalar/baf-ulku-yurdu.webp",
-     "erteleme": true,
-     "ertelemeHafta": 4
-    },
-    {
      "tarih": "2026-12-26",
      "saat": "14:30",
      "ev": "Alayköy Gençlik SK",
@@ -3126,20 +3112,6 @@
        "takim": "Akdeniz Spor Birliği"
       }
      ]
-    },
-    {
-     "tarih": "2026-12-23",
-     "saat": "15:00",
-     "ev": "Düzkaya KOSK",
-     "dep": "Girne Halk Evi SK",
-     "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": 4,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/duzkaya-kosk.webp",
-     "depLogo": "armalar/girne-halk-evi-sk.webp",
-     "erteleme": true,
-     "ertelemeHafta": 4
     },
     {
      "tarih": "2026-12-27",
