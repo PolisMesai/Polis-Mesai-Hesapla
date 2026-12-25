@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T01:40:04+02:00",
+ "guncelleme": "2026-12-26T01:51:54+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -4442,8 +4442,8 @@
      "ev": "China Bazaar Gençlik Gücü TSK",
      "dep": "Cihangir GSK",
      "saha": "Lefkoşa Atatürk Stadı",
-     "skorEv": null,
-     "skorDep": null,
+     "skorEv": 1,
+     "skorDep": 0,
      "durum": "oynandi",
      "not": "Final",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
