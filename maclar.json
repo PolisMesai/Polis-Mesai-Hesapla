@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T19:01:31+02:00",
+ "guncelleme": "2026-12-25T19:10:24+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2003,8 +2003,68 @@
   {
    "ad": "BTM 1.Lig Kırmızı Grup",
    "slug": "digiturk-kibris-btm-1lig-kirmizi-grup",
-   "hafta": null,
+   "hafta": 9,
    "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Kaplıca Karadeniz 61 SK",
+     "dep": "Dipkarpaz SK",
+     "saha": "Kaplıca Emre Genç Stadı",
+     "skorEv": 5,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "evLogo": "armalar/kaplica-karadeniz-61-sk.webp",
+     "depLogo": "armalar/dipkarpaz-sk.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Evleksiz Uni. Güvercinlik İYSK",
+     "dep": "Alacan Group Türkmenköy ASK",
+     "saha": "Güvercinlik Bay Therma Stadı",
+     "skorEv": 3,
+     "skorDep": 2,
+     "durum": "oynandi",
+     "evLogo": "armalar/evleksiz-uni-guvercinlik-iysk.webp",
+     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Dika SK",
+     "dep": "Boğaziçi SK",
+     "saha": "Dika Kırıkkale Stadı",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
+     "evLogo": "armalar/dika-sk.webp",
+     "depLogo": "armalar/bogazici-sk.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "10:45",
+     "ev": "Dörtyol SK",
+     "dep": "Vadili TÇBSK",
+     "saha": "Dörtyol Stadı",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "evLogo": "armalar/dortyol-sk.webp",
+     "depLogo": "armalar/vadili-tcbsk.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Hamitköy ŞHSK",
+     "dep": "Tuzlaspor",
+     "saha": "Hamitköy Esat Erdoğmuş Stadı",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
+     "evLogo": "armalar/hamitkoy-shsk.webp",
+     "depLogo": "armalar/tuzlaspor.webp"
+    },
     {
      "tarih": "2026-12-26",
      "saat": "14:00",
@@ -2137,8 +2197,68 @@
   {
    "ad": "DIGITURK KIBRIS U17 Elit Lig",
    "slug": "u17-elit-lig-245",
-   "hafta": null,
+   "hafta": 13,
    "maclar": [
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Binatlı YSK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
+     "skorEv": 1,
+     "skorDep": 0,
+     "durum": "oynandi",
+     "evLogo": "armalar/binatli-ysk.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "14:30",
+     "ev": "Çetinkaya TSK",
+     "dep": "Yenicami AK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": 4,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/yenicami-ak.webp"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "09:00",
+     "ev": "Göçmenköy İYSK",
+     "dep": "Gönyeli SK",
+     "saha": "Göçmenköy Sentetik Sahası",
+     "skorEv": 1,
+     "skorDep": 2,
+     "durum": "oynandi",
+     "evLogo": "armalar/gocmenkoy-iysk.webp",
+     "depLogo": "armalar/gonyeli-sk.webp"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:30",
+     "ev": "Doğan Türk Birliği",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": 1,
+     "skorDep": 3,
+     "durum": "oynandi",
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
+    },
+    {
+     "tarih": "2026-12-20",
+     "saat": "14:30",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": 7,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
+    },
     {
      "tarih": "2026-12-26",
      "saat": "11:30",
@@ -2198,6 +2318,66 @@
      "durum": "oynanacak",
      "evLogo": "armalar/yenicami-ak.webp",
      "depLogo": "armalar/magusa-turk-gucu.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "11:30",
+     "ev": "Doğan Türk Birliği",
+     "dep": "Göçmenköy İYSK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/dogan-turk-birligi.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Çetinkaya TSK",
+     "dep": "DND L. Gençler Birliği SK",
+     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/cetinkaya-tsk.webp",
+     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp"
+    },
+    {
+     "tarih": "2027-01-02",
+     "saat": "14:30",
+     "ev": "Mağusa Türk Gücü",
+     "dep": "Gönyeli SK",
+     "saha": "Gazimağusa Canbulat Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/magusa-turk-gucu.webp",
+     "depLogo": "armalar/gonyeli-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Dumlupınar TSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "Maraş Necip Halil Kartal Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/dumlupinar-tsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Binatlı YSK",
+     "dep": "Yenicami AK",
+     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/binatli-ysk.webp",
+     "depLogo": "armalar/yenicami-ak.webp"
     }
    ]
   },
