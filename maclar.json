@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T10:05:59+02:00",
+ "guncelleme": "2026-12-25T10:11:01+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3901,6 +3901,30 @@
      "durum": "oynanacak",
      "evLogo": "armalar/girne-halk-evi-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "11:30",
+     "ev": "Alsancak Yeşilova SK",
+     "dep": "Düzkaya KOSK",
+     "saha": "Alsancak Mustafa Hidayet Çağlar Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/alsancak-yesilova-sk.webp",
+     "depLogo": "armalar/duzkaya-kosk.webp"
+    },
+    {
+     "tarih": "2027-01-03",
+     "saat": "14:30",
+     "ev": "Lapta Türk Birliği SK",
+     "dep": "Akdeniz Spor Birliği",
+     "saha": "Lapta Şht. Şevket Kadir Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/lapta-turk-birligi-sk.webp",
+     "depLogo": "armalar/akdeniz-spor-birligi.webp"
     }
    ]
   },
