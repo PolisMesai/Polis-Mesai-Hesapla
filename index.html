@@ -279,6 +279,10 @@
       }
       html[data-mod="koyu"] .time-picker-panel .tp-actions .btn,
       html[data-mod="koyu"] .date-picker-panel .dp-actions .btn { color: #f3d97b; }
+      /* v242: saat/dakika (ve tarih) kutularında seçim lacivert,
+         seçili sayı beyaz, imleç (I işareti) beyaz */
+      html[data-mod="koyu"] .tp-field input,
+      html[data-mod="koyu"] .dp-field input { caret-color: #ffffff; }
       /* Sayfa paletiyle birebir: koyu modda ana düğme altın,
          yazısı koyu (sayfadaki --primary/--on-primary ile aynı) */
       html[data-mod="koyu"] #templateSheet #addDutyBtn,
@@ -358,6 +362,8 @@
         border-color: #0a2a5e;
       }
       html[data-mod="acik"] #templateSheet .new-duty-input { color: #0a2a5e; caret-color: #0a2a5e; background: transparent; }
+      html[data-mod="acik"] .tp-field input,
+      html[data-mod="acik"] .dp-field input { caret-color: #0a2a5e; }
       html[data-mod="acik"] #templateSheet .new-duty-input::placeholder { color: #0a2a5e; opacity: 1; }
       html[data-mod="acik"] #templateSheet input::placeholder { color: #33507e; opacity: 1; }
       html[data-mod="acik"] #templateSheet .sheet-close,
@@ -4256,6 +4262,8 @@
         #templateSheet .wizard-close-x { color: #ef9a9a; border-color: #e57373; }
         .time-picker-panel .tp-actions .btn,
         .date-picker-panel .dp-actions .btn { color: #f3d97b; }
+        .time-picker-panel .tp-field input,
+        .date-picker-panel .dp-field input { caret-color: #ffffff; }
       }
       #dutyFormWrap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
       #dutyFormWrap .wizard-steps,
@@ -5540,12 +5548,12 @@
         text-align: center; font-size: 2.5rem; font-weight: 900; line-height: 1;
         letter-spacing: 2px; color: var(--primary-dark);
         background: var(--primary-soft); border: 2px solid var(--line);
-        border-radius: 16px; caret-color: var(--primary);
+        border-radius: 16px; caret-color: #0a2a5e;
         font-variant-numeric: tabular-nums;
       }
       .tp-field input:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; background: var(--card); }
-      .tp-field input::selection { background: #bfe3ff; color: var(--primary-dark); }
-      .tp-field input::-moz-selection { background: #bfe3ff; color: var(--primary-dark); }
+      .tp-field input::selection { background: #0a2a5e; color: #ffffff; }
+      .tp-field input::-moz-selection { background: #0a2a5e; color: #ffffff; }
       .tp-field input::placeholder { color: var(--ink-soft); opacity: .45; }
       .tp-colon {
         flex: 0 0 auto; padding-top: 1.7rem;
@@ -5647,12 +5655,12 @@
         text-align: center; font-size: 1.7rem; font-weight: 900; line-height: 1;
         letter-spacing: 1.5px; color: var(--primary-dark);
         background: var(--primary-soft); border: 2px solid var(--line);
-        border-radius: 16px; caret-color: var(--primary);
+        border-radius: 16px; caret-color: #0a2a5e;
         font-variant-numeric: tabular-nums;
       }
       .dp-field input:focus { border-color: var(--accent); outline: 3px solid var(--accent); outline-offset: 1px; background: var(--card); }
-      .dp-field input::selection { background: #bfe3ff; color: var(--primary-dark); }
-      .dp-field input::-moz-selection { background: #bfe3ff; color: var(--primary-dark); }
+      .dp-field input::selection { background: #0a2a5e; color: #ffffff; }
+      .dp-field input::-moz-selection { background: #0a2a5e; color: #ffffff; }
       .dp-field input::placeholder { color: var(--ink-soft); opacity: .45; }
       .dp-field input.invalid { border-color: var(--danger, #c62828); }
       .dp-month-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex: 0 0 auto; }
