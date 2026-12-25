@@ -204,6 +204,50 @@
       .mod-dot[data-mod-sec="koyu"] { background: #0a1119; }
       .mod-dot[data-mod-sec="simdiki"] { background: #005bb2; }
       .mod-dot[data-mod-sec="acik"] { background: #e8b237; }
+      /* Sayfa düzeni değiştirme */
+      .duzen-row { text-align: center; margin: 14px 0 4px; }
+      .duzen-btn { font: inherit; font-weight: 700; color: var(--ink); background: var(--card); border: 2px solid var(--navy, #0a2342); outline: 1px solid #c0cad2; outline-offset: -5px; border-radius: 14px; padding: 12px 22px; cursor: pointer; }
+      .duzen-bar { display: none; }
+      body.duzen-kipi .duzen-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 8px; background: var(--card); color: var(--ink); border: 2px dashed var(--gold, #9c6a0e); border-radius: 12px; }
+      .duzen-tutamac { touch-action: none; cursor: grab; font-size: 22px; line-height: 1; padding: 10px 12px; border-radius: 10px; background: var(--bg-soft, #e9eff4); color: var(--ink); user-select: none; -webkit-user-select: none; }
+      .duzen-bar .duzen-ad { flex: 1; font-weight: 800; font-size: 15px; }
+      .duzen-ok { font: inherit; font-size: 18px; font-weight: 800; min-width: 46px; min-height: 46px; border-radius: 12px; border: 2px solid var(--navy, #0a2342); background: var(--card); color: var(--ink); cursor: pointer; }
+      body.duzen-kipi [data-duzen] > *:not(.duzen-bar):not(.collapse-toggle):not(.cal-title-row) { display: none !important; }
+      body.duzen-kipi [data-duzen] { padding-top: 10px; padding-bottom: 10px; }
+      body.duzen-kipi [data-duzen].duzen-surukleniyor { opacity: .65; outline: 3px solid var(--gold, #9c6a0e); }
+      .duzen-altbar { display: none; }
+      body.duzen-kipi .duzen-altbar { display: flex; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 1200; background: var(--card); border: 2px solid var(--navy, #0a2342); outline: 1px solid #c0cad2; outline-offset: -5px; border-radius: 16px; padding: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+      .duzen-altbar button { flex: 1; font: inherit; font-weight: 800; padding: 13px 6px; border-radius: 12px; cursor: pointer; border: 2px solid var(--navy, #0a2342); background: var(--card); color: var(--ink); }
+      .duzen-altbar .duzen-kaydet { background: var(--gold, #9c6a0e); color: #fff; }
+      body.duzen-kipi { padding-bottom: 110px; }
+      /* Basılı tutup sürükleme */
+      [data-duzen] > .collapse-toggle, #calendarFrame .cal-title-row { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+      body.basili-surukleme { user-select: none; -webkit-user-select: none; }
+      [data-duzen].basili-kalkik { position: relative; z-index: 60; transform: scale(1.02); outline: 3px solid var(--gold, #9c6a0e); outline-offset: 2px; box-shadow: 0 14px 34px rgba(0,0,0,.4); opacity: .96; }
+      [data-duzen].basili-kalkik:not(#calendarFrame) > *:not(.duzen-bar):not(.collapse-toggle) { display: none !important; }
+      #calendarFrame.basili-kalkik > section > *:not(.cal-title-row) { display: none !important; }
+      /* Sade bölüm başlıkları: düz lacivert, beyaz yazı, tek ince gümüş kenar.
+         İç çizgi/çift çerçeve yok; üç modda da aynı. Maç içeriği orijinal. */
+      [data-duzen] > .collapse-toggle, #enteredCard[data-duzen] > .collapse-toggle {
+        background: #0a2342; color: #ffffff;
+        border: 1px solid #c0cad2; outline: none;
+        border-radius: 12px; box-shadow: none;
+        padding: 10px 12px;
+      }
+      [data-duzen] > .collapse-toggle .collapse-title .title-chart-icon,
+      [data-duzen] > .collapse-toggle .collapse-title .title-icon { color: #ffffff; }
+      [data-duzen] > .collapse-toggle .collapse-icon, #enteredCard[data-duzen] > .collapse-toggle .collapse-icon {
+        background: transparent; border: 1px solid #c0cad2; color: #ffffff;
+      }
+      #calendarFrame .cal-title-row {
+        background: #0a2342; color: #ffffff;
+        border: 1px solid #c0cad2; border-radius: 12px;
+        padding: 8px 12px;
+      }
+      #calendarFrame .cal-title-row h2 { color: #ffffff; }
+      #calendarFrame .cal-settings-btn { color: #ffffff; background: transparent; border: 1px solid #c0cad2; }
+      section.card[data-duzen], #calendarFrame[data-duzen] { margin-top: 18px; }
+
       .mod-dot.secili { outline: 3px solid var(--gold, #e8b237); outline-offset: 3px; transform: scale(1.18); }
 
       * { box-sizing: border-box; }
@@ -7356,7 +7400,7 @@
             <div class="salary-fixed-line"><span>+ Sabit Ödemeler (Seçim/İhraç):</span><span class="earn-digital" id="salaryFixedTotal"></span></div>
             <div class="salary-grand-line"><span>Toplam Alacağın:</span><span class="earn-digital" id="salaryGrandTotal"></span></div>
           </div>
-          <div class="fx-section" id="fxSection">
+          <span id="fxHome" hidden></span><div class="fx-section" id="fxSection">
             <button class="collapse-toggle" id="fxToggle" type="button" aria-expanded="false" aria-controls="fxBody">
               <span class="collapse-title fx-main-title">DÖVİZ KURLARI <span class="fx-title-symbols" aria-hidden="true"><span class="fx-sym-usd">$</span><span class="fx-sym-eur">€</span><span class="fx-sym-gbp">£</span></span></span>
               <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
@@ -7780,7 +7824,7 @@
         </div>
       </section>
 
-      <div class="black-frame app-only">
+      <div class="black-frame app-only" id="calendarFrame">
       <section class="card app-only" aria-label="Aylık takvim" id="calendarCard">
         <div class="cal-title-row">
           <h2 id="calTitle">TAKVİM</h2>
@@ -8079,11 +8123,14 @@
         </div>
       </section>
 
+      <div id="duzenSonu" hidden></div>
       <div class="pdf-row app-only">
           <button class="btn" id="pdfBtn" type="button">Aylık Mesai Raporunu PDF Olarak Al</button>
         <div class="msg" id="pdfMsg" role="status"></div>
       </div>
 
+      <div class="duzen-row app-only"><button class="duzen-btn" id="duzenBtn" type="button">Sayfa Düzenini Değiştir</button></div>
+      <div class="duzen-altbar" id="duzenAltBar" role="group" aria-label="Sayfa düzeni"><button type="button" id="duzenVarsayilan">Varsayılan Düzen</button><button type="button" id="duzenVazgec">Vazgeç</button><button type="button" id="duzenKaydet" class="duzen-kaydet">Kaydet</button></div>
       <div class="mod-dots" role="group" aria-label="Sayfa modu">
         <button class="mod-dot" type="button" data-mod-sec="koyu" aria-label="Koyu mod" title="Koyu mod"></button>
         <button class="mod-dot" type="button" data-mod-sec="simdiki" aria-label="Şimdiki mod" title="Şimdiki mod"></button>
@@ -11005,6 +11052,8 @@
              sesin yalnızca adı durur, ses verisi girmez */
           notifySound: notifySoundMeta(),
           rfAktarimAdres: mpRfAddress(),
+          /* Sayfa düzeni de yedeğe girer */
+          pageOrder: (function () { try { var v = localStorage.getItem("polis-mesai-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           /* Otomatik yedekte paylaşım eklerinin yalnızca
              adları durur, ek verisi girmez */
           shareAttachNames: shareAttachNamesMeta(),
@@ -11212,6 +11261,7 @@
           /* Hızlı skor aktarımı adresi de yedeğe girer:
              telefon değişince adres yeniden yazılmaz */
           rfAktarimAdres: mpRfAddress(),
+          pageOrder: (function () { try { var v = localStorage.getItem("polis-mesai-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           nextId: state.nextId
         };
       }
@@ -11753,7 +11803,9 @@
           hasRfAktarim: Object.prototype.hasOwnProperty.call(raw, "rfAktarimAdres"),
           rfAktarimAdres: (typeof sanitizeRfAddress==='function'?sanitizeRfAddress(raw.rfAktarimAdres):null),
           hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
-          notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom) };
+          notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom),
+          hasPageOrder: Object.prototype.hasOwnProperty.call(raw, "pageOrder"),
+          pageOrder: (Object.prototype.toString.call(raw.pageOrder) === "[object Array]" ? raw.pageOrder.filter(function (x) { return typeof x === "string"; }) : null) };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
@@ -11829,6 +11881,9 @@
           salaryAmountRevealed = false;
           saveSalaryState();
           refreshSalaryUi(true);
+        }
+        if (pendingRestore.hasPageOrder && window.duzenYedektenUygula) {
+          window.duzenYedektenUygula(pendingRestore.pageOrder);
         }
         if (pendingRestore.hasCalMarks) {
           calMarks = pendingRestore.calMarks || emptyCalMarks();
@@ -42047,6 +42102,248 @@ function mpAddAsDuty(id) {
           playQuietly();
         }
       })();
+    </script>
+
+    <script>
+    (function () {
+      var ANAHTAR = "polis-mesai-duzen-v1";
+      var VARSAYILAN = ["fxSection","enteredCard","shareRemCard","matchesEntryCard","planCard","calendarFrame","donutCard","monthlyCard","aiCard","rulesCard","notesCard","musicCard","backupCard","shareCard","infoCard"];
+      var ADLAR = { fxSection:"DÖVİZ KURLARI", enteredCard:"Görev Listesi", shareRemCard:"PAYLAŞIM HATIRLATMALARI", matchesEntryCard:"KKTC TÜM LİG MAÇLARI", planCard:"Kalan Saatlerimi Nasıl Tamamlayabilirim", calendarFrame:"Takvim", donutCard:"AYLIK GÖREV SAATLERİ GRAFİKLERİ", monthlyCard:"YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ", aiCard:"EK MESAİ DERGİSİ", rulesCard:"Mesai Nasıl Hesaplanır", notesCard:"NOT EKLE", musicCard:"MÜZİK", backupCard:"YEDEKLEME", shareCard:"UYGULAMAYI PAYLAŞ", infoCard:"BİLGİLENDİRME VE SORUMLULUK" };
+      function el(id) { return document.getElementById(id); }
+      function temizSira(sira) {
+        var gorulen = {}, out = [];
+        (sira || []).forEach(function (id) {
+          if (VARSAYILAN.indexOf(id) >= 0 && !gorulen[id]) { gorulen[id] = 1; out.push(id); }
+        });
+        VARSAYILAN.forEach(function (id) { if (!gorulen[id]) out.push(id); });
+        return out;
+      }
+      function uygula(sira) {
+        sira = temizSira(sira);
+        var son = el("duzenSonu"), ev = el("fxHome");
+        sira.forEach(function (id, i) {
+          var e = el(id); if (!e) return;
+          if (id === "fxSection" && i === 0 && ev) { ev.parentNode.insertBefore(e, ev.nextSibling); }
+          else if (son) { son.parentNode.insertBefore(e, son); }
+        });
+        return sira;
+      }
+      function domSirasi() {
+        var out = [], fx = el("fxSection"), ev = el("fxHome");
+        if (fx && ev && fx.parentNode === ev.parentNode) out.push("fxSection");
+        var son = el("duzenSonu");
+        if (son) {
+          var cocuklar = son.parentNode.children;
+          for (var i = 0; i < cocuklar.length; i++) {
+            var id = cocuklar[i].id;
+            if (VARSAYILAN.indexOf(id) >= 0 && out.indexOf(id) < 0) out.push(id);
+          }
+        }
+        return temizSira(out);
+      }
+      function kayitliSira() {
+        try { var v = localStorage.getItem(ANAHTAR); return v ? temizSira(JSON.parse(v)) : null; }
+        catch (e) { return null; }
+      }
+      window.duzenYedektenUygula = function (sira) {
+        if (sira && sira.length) {
+          var temiz = uygula(sira);
+          try { localStorage.setItem(ANAHTAR, JSON.stringify(temiz)); } catch (e) {}
+        } else {
+          try { localStorage.removeItem(ANAHTAR); } catch (e) {}
+          uygula(VARSAYILAN);
+        }
+      };
+      /* Kayitli duzeni acilista uygula */
+      var kayitli = kayitliSira();
+      if (kayitli) uygula(kayitli);
+
+      /* Duzenleme cubuklari */
+      VARSAYILAN.forEach(function (id) {
+        var e = el(id); if (!e) return;
+        e.setAttribute("data-duzen", id);
+        var bar = document.createElement("div");
+        bar.className = "duzen-bar";
+        bar.innerHTML = '<span class="duzen-tutamac" role="button" aria-label="Sürükleyerek taşı: ' + ADLAR[id] + '">☰</span>' +
+          '<span class="duzen-ad">' + ADLAR[id] + '</span>' +
+          '<button type="button" class="duzen-ok" data-yon="-1" aria-label="Yukarı taşı: ' + ADLAR[id] + '">↑</button>' +
+          '<button type="button" class="duzen-ok" data-yon="1" aria-label="Aşağı taşı: ' + ADLAR[id] + '">↓</button>';
+        e.insertBefore(bar, e.firstChild);
+        bar.querySelectorAll(".duzen-ok").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var sira = domSirasi(), i = sira.indexOf(id), j = i + Number(btn.getAttribute("data-yon"));
+            if (j < 0 || j >= sira.length) return;
+            var t = sira[i]; sira[i] = sira[j]; sira[j] = t;
+            uygula(sira);
+            e.scrollIntoView({ block: "nearest" });
+          });
+        });
+        var tutamac = bar.querySelector(".duzen-tutamac");
+        tutamac.addEventListener("pointerdown", function (ev) {
+          ev.preventDefault();
+          try { tutamac.setPointerCapture(ev.pointerId); } catch (err) {}
+          e.classList.add("duzen-surukleniyor");
+          function hareket(mv) {
+            var y = mv.clientY;
+            VARSAYILAN.forEach(function (digerId) {
+              if (digerId === id) return;
+              var d = el(digerId); if (!d) return;
+              var r = d.getBoundingClientRect();
+              if (y > r.top && y < r.bottom) {
+                var sira = domSirasi(), i = sira.indexOf(id), j = sira.indexOf(digerId);
+                sira.splice(i, 1); sira.splice(j, 0, id);
+                uygula(sira);
+              }
+            });
+          }
+          function birak() {
+            e.classList.remove("duzen-surukleniyor");
+            tutamac.removeEventListener("pointermove", hareket);
+            tutamac.removeEventListener("pointerup", birak);
+            tutamac.removeEventListener("pointercancel", birak);
+          }
+          tutamac.addEventListener("pointermove", hareket);
+          tutamac.addEventListener("pointerup", birak);
+          tutamac.addEventListener("pointercancel", birak);
+        });
+      });
+
+      /* Basılı tutup sürükleme: başlığa ~500ms basılı tutunca bölüm kalkar,
+         sürükleyip bırakınca yeni sıra kendiliğinden kaydedilir. */
+      (function () {
+        var aktif = null;
+        document.addEventListener("touchmove", function (ev) {
+          if (aktif && aktif.kalkti) ev.preventDefault();
+        }, { passive: false });
+
+        function sirala(id, y) {
+          var sira = domSirasi(), i = sira.indexOf(id);
+          for (var k = 0; k < sira.length; k++) {
+            var digerId = sira[k];
+            if (digerId === id) continue;
+            var d = el(digerId); if (!d) continue;
+            var r = d.getBoundingClientRect();
+            var orta = r.top + r.height / 2;
+            if (i > k && y < orta) { sira.splice(i, 1); sira.splice(k, 0, id); uygula(sira); return; }
+            if (i < k && y > orta && (y < r.bottom + 40 || k === sira.length - 1)) { sira.splice(i, 1); sira.splice(k, 0, id); uygula(sira); return; }
+          }
+        }
+
+        VARSAYILAN.forEach(function (id) {
+          var e = el(id); if (!e) return;
+          var baslik = id === "calendarFrame" ? e.querySelector(".cal-title-row") : e.querySelector(":scope > .collapse-toggle");
+          if (!baslik) return;
+
+          baslik.addEventListener("click", function (ev) {
+            if (baslik.__duzenTikYoksay) {
+              baslik.__duzenTikYoksay = false;
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+            }
+          }, true);
+          baslik.addEventListener("contextmenu", function (ev) {
+            if (aktif && aktif.id === id) ev.preventDefault();
+          });
+
+          baslik.addEventListener("pointerdown", function (ev) {
+            if (document.body.classList.contains("duzen-kipi")) return;
+            if (aktif) return;
+            if (ev.isPrimary === false) return;
+            if (ev.pointerType === "mouse" && ev.button !== 0) return;
+            if (id === "calendarFrame" && ev.target.closest && ev.target.closest("button")) return;
+
+            var durum = {
+              id: id, e: e, baslik: baslik, pointerId: ev.pointerId,
+              basX: ev.clientX, basY: ev.clientY, kalkti: false, zamanlayici: null
+            };
+            aktif = durum;
+
+            function temizle(kaydet) {
+              if (durum.zamanlayici) { clearTimeout(durum.zamanlayici); durum.zamanlayici = null; }
+              document.removeEventListener("pointermove", hareket);
+              document.removeEventListener("pointerup", birak);
+              document.removeEventListener("pointercancel", birak);
+              if (durum.kalkti) {
+                e.classList.remove("basili-kalkik");
+                document.body.classList.remove("basili-surukleme");
+                baslik.__duzenTikYoksay = true;
+                setTimeout(function () { baslik.__duzenTikYoksay = false; }, 400);
+                /* Bölüm taşındıysa tıklama başka başlığa düşebilir; ilk tıklamayı yut. */
+                var tikYut = function (cev) {
+                  document.removeEventListener("click", tikYut, true);
+                  cev.preventDefault();
+                  cev.stopImmediatePropagation();
+                };
+                document.addEventListener("click", tikYut, true);
+                setTimeout(function () { document.removeEventListener("click", tikYut, true); }, 400);
+                if (kaydet) {
+                  try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (err) {}
+                }
+              }
+              if (aktif === durum) aktif = null;
+            }
+            function hareket(mv) {
+              if (mv.pointerId !== durum.pointerId) return;
+              if (!durum.kalkti) {
+                if (Math.abs(mv.clientX - durum.basX) > 10 || Math.abs(mv.clientY - durum.basY) > 10) {
+                  temizle(false); /* kaydırma: basılı tutma başlamaz */
+                }
+                return;
+              }
+              mv.preventDefault();
+              if (mv.clientY < 70) window.scrollBy(0, -14);
+              else if (mv.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+              sirala(id, mv.clientY);
+            }
+            function birak(up) {
+              if (up.pointerId !== durum.pointerId) return;
+              temizle(true);
+            }
+
+            durum.zamanlayici = setTimeout(function () {
+              durum.zamanlayici = null;
+              durum.kalkti = true;
+              e.classList.add("basili-kalkik");
+              document.body.classList.add("basili-surukleme");
+              try { if (navigator.vibrate) navigator.vibrate(30); } catch (err) {}
+              try { baslik.setPointerCapture(durum.pointerId); } catch (err) {}
+            }, 500);
+
+            /* Dinleyiciler belgede: bölüm sürüklenirken DOM'da taşındığı için
+               bırakma olayı başlığa gelmeyebilir. */
+            document.addEventListener("pointermove", hareket);
+            document.addEventListener("pointerup", birak);
+            document.addEventListener("pointercancel", birak);
+          });
+        });
+      })();
+
+      var oncekiSira = null;
+      function kipKapat() { document.body.classList.remove("duzen-kipi"); oncekiSira = null; }
+      var dugme = el("duzenBtn");
+      if (dugme) dugme.addEventListener("click", function () {
+        oncekiSira = domSirasi();
+        document.body.classList.add("duzen-kipi");
+        var ilk = el(domSirasi()[0] === "fxSection" ? domSirasi()[1] : domSirasi()[0]);
+        if (ilk) ilk.scrollIntoView({ block: "start" });
+      });
+      el("duzenKaydet").addEventListener("click", function () {
+        var sira = domSirasi();
+        try { localStorage.setItem(ANAHTAR, JSON.stringify(sira)); } catch (e) {}
+        kipKapat();
+        dugme.scrollIntoView({ block: "center" });
+      });
+      el("duzenVazgec").addEventListener("click", function () {
+        if (oncekiSira) uygula(oncekiSira);
+        kipKapat();
+        dugme.scrollIntoView({ block: "center" });
+      });
+      el("duzenVarsayilan").addEventListener("click", function () {
+        uygula(VARSAYILAN);
+        var ilk = el("enteredCard");
+        if (ilk) ilk.scrollIntoView({ block: "start" });
+      });
+    })();
     </script>
   </body>
 </html>
