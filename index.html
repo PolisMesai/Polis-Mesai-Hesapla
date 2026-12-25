@@ -136,6 +136,63 @@
         }
       }
 
+      /* ---------- 3 mod: koyu (logo renkleri) / şimdiki / açık (logo renkleri) ---------- */
+      html[data-mod="koyu"] {
+        --bg: #0a1630; --bg-soft: #0e1f42; --card: #10244a; --ink: #ffffff; --ink-soft: #c9d6f2;
+        --line: #2a4478; --primary: #c98a00; --primary-dark: #f2c94c; --primary-soft: #16294f;
+        --duty-selected-bg: #f2c94c; --duty-selected-ink: #0a1630; --duty-selected-sub: #3a2f10;
+        --accent: #f2c94c; --good: #7fd79b; --worked-color: #4a3a10; --worked-num: #f6dc8a;
+        --leave-bg: #5c3608; --leave-ink: #ffb74d; --leave-frame: #ffcc80;
+        --good-soft: #123f2a; --warn: #f2c879; --warn-soft: #453311;
+        --pending-bg: #10244a; --pending-ink: #f2c94c; --danger: #f2a19c; --holiday: #ce93d8;
+        --chart-normal-1: #f6dc8a; --chart-normal-2: #d99a00; --chart-excess-1: #ffcdd2; --chart-excess-2: #ef5350;
+        --excess-red: #ff8a80; --excess-red-soft: #4a1f1f; --today-bg: #4d421a; --today-line: #f2c94c;
+        --store-green: #0a9d6e; --store-green-dark: #07875d; --earn: #5ee88a;
+        --fx-overtime-bg: #16294f; --fx-overtime-line: #2a4478; --fx-overtime-ink: #c9d6f2;
+        --fx-fixed-bg: #35204d; --fx-fixed-line: #7e57c2; --fx-fixed-ink: #d8bcf5;
+        --fx-total-bg: #123f2a; --fx-total-line: #2e9e5b; --fx-total-ink: #9fe3b5;
+        --fx-salary-bg: #4a3410; --fx-salary-line: #c98a2d; --fx-salary-ink: #ffd9a0;
+        --fx-grand-bg: #4a3410; --fx-grand-line: #c98a2d; --fx-grand-ink: #ffd9a0;
+        --fx-note-bg: #16294f; --fx-note-line: #2a4478; --fx-note-ink: #c9d6f2;
+        --fx-gain-bg: #1f7a44; --fx-loss-bg: #c0392b; --fx-flat-bg: #546e7a;
+        --shadow: 0 2px 10px rgba(0, 0, 0, .45);
+        color-scheme: dark;
+      }
+      html[data-mod="acik"] {
+        --bg: #fffaf0; --bg-soft: #fdf0d5; --card: #ffffff; --ink: #0a2a5e; --ink-soft: #44557a;
+        --line: #e8d9b0; --primary: #0a2a5e; --primary-dark: #0a2a5e; --primary-soft: #fdf0d5;
+        --duty-selected-bg: #fdf0d5; --duty-selected-ink: #0a2a5e; --duty-selected-sub: #44557a;
+        --accent: #d99a00; --good: #1b7a43; --worked-color: #f7ddb6; --worked-num: #84530b;
+        --leave-bg: #ffe0b2; --leave-ink: #bf360c; --leave-frame: #9c4a00;
+        --good-soft: #e2f4e8; --warn: #9a6206; --warn-soft: #fdf0d5;
+        --pending-bg: #ffffff; --pending-ink: #0a2a5e; --danger: #b3261e; --holiday: #7b1fa2;
+        --chart-normal-1: #f2c94c; --chart-normal-2: #d99a00; --chart-excess-1: #ef9a9a; --chart-excess-2: #e53935;
+        --excess-red: #e53935; --excess-red-soft: #fde8e8; --today-bg: #fff6cf; --today-line: #f2c94c;
+        --store-green: #01875f; --store-green-dark: #016e4e; --earn: #00702a;
+        --fx-overtime-bg: #fdf0d5; --fx-overtime-line: #e8d9b0; --fx-overtime-ink: #0a2a5e;
+        --fx-fixed-bg: #f3e8fb; --fx-fixed-line: #c39bd8; --fx-fixed-ink: #4a148c;
+        --fx-total-bg: #e2f4e8; --fx-total-line: #5db87f; --fx-total-ink: #0b5a2e;
+        --fx-salary-bg: #fff3e0; --fx-salary-line: #f0a63c; --fx-salary-ink: #7a4a00;
+        --fx-grand-bg: #fff3e0; --fx-grand-line: #f0a63c; --fx-grand-ink: #7a4a00;
+        --fx-note-bg: #fffaf0; --fx-note-line: #e8d9b0; --fx-note-ink: #44557a;
+        --fx-gain-bg: #1b7a43; --fx-loss-bg: #b3261e; --fx-flat-bg: #607d8b;
+        --shadow: 0 2px 10px rgba(217, 154, 0, .18);
+        color-scheme: light;
+      }
+      html[data-mod="koyu"] input, html[data-mod="koyu"] select, html[data-mod="koyu"] textarea {
+        background: var(--card); color: var(--ink);
+      }
+      html[data-mod="koyu"] #templateSheet .sheet-head h2 { color: var(--ink); }
+      .mod-dots { display: flex; justify-content: center; gap: 22px; padding: 20px 0 6px; }
+      .mod-dot {
+        width: 36px; height: 36px; min-height: 36px; border-radius: 50%; cursor: pointer;
+        border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,.3); padding: 0;
+      }
+      .mod-dot[data-mod-sec="koyu"] { background: #0a1630; }
+      .mod-dot[data-mod-sec="simdiki"] { background: #0a6ec8; }
+      .mod-dot[data-mod-sec="acik"] { background: #d99a00; }
+      .mod-dot.secili { outline: 3px solid #f2c94c; outline-offset: 3px; transform: scale(1.18); }
+
       * { box-sizing: border-box; }
       body {
         margin: 0;
@@ -6931,6 +6988,34 @@
       /* Onay daha önce verilmişse kapıyı hiç gösterme (yanıp sönmeyi önler) */
       try { if (localStorage.getItem("mesai-hesabi-onay-v1")) document.documentElement.classList.add("already-approved"); } catch (e) {}
 
+      /* 3 mod: koyu / şimdiki / açık; seçim telefonda saklanır */
+      try {
+        var kayitliMod = localStorage.getItem("polis-mesai-mod-v1");
+        if (kayitliMod === "koyu" || kayitliMod === "acik") document.documentElement.setAttribute("data-mod", kayitliMod);
+      } catch (e) {}
+      document.addEventListener("DOMContentLoaded", function () {
+        function modUygula(mod) {
+          if (mod === "koyu" || mod === "acik") document.documentElement.setAttribute("data-mod", mod);
+          else document.documentElement.removeAttribute("data-mod");
+          try { localStorage.setItem("polis-mesai-mod-v1", mod); } catch (e) {}
+          var noktalar = document.querySelectorAll(".mod-dot");
+          for (var i = 0; i < noktalar.length; i++) {
+            var secili = noktalar[i].getAttribute("data-mod-sec") === mod;
+            noktalar[i].classList.toggle("secili", secili);
+            noktalar[i].setAttribute("aria-pressed", secili ? "true" : "false");
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", mod === "koyu" ? "#0a1630" : (mod === "acik" ? "#fffaf0" : "#0288d1"));
+        }
+        var baslangic = "simdiki";
+        try { baslangic = localStorage.getItem("polis-mesai-mod-v1") || "simdiki"; } catch (e) {}
+        modUygula(baslangic);
+        var noktalar = document.querySelectorAll(".mod-dot");
+        for (var i = 0; i < noktalar.length; i++) {
+          noktalar[i].addEventListener("click", function () { modUygula(this.getAttribute("data-mod-sec")); });
+        }
+      });
+
       /* Uygulama ana ekran simgesinden açılmışsa hesaplayıcıyı göster,
          "Uygulamayı Yükle" düğmesini hiç gösterme. Bazı telefonlar
          (örn. Samsung) simgeyi standalone yerine minimal-ui/fullscreen
@@ -6988,6 +7073,12 @@
         <h2 id="gateTitle">Bilgilendirme ve Sorumluluk Reddi</h2>
         <p><strong>Resmî Bağlantı Yoktur:</strong> Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur.</p>
         <p><strong>Kişisel Mesai Takip Amaçlıdır:</strong> Görev süreleri ve kalan çalışma saati hesaplamaları yalnızca kullanıcının girdiği verilere dayalı kişisel mesai takip aracıdır. Görev ve maaş verileriniz yalnızca kendi telefonunuzda saklanır. Uygulama sizden hiçbir kişisel bilgi istemez; yalnızca döviz ve maç skorlarını internetten alır.</p>
+
+      <div class="mod-dots" role="group" aria-label="Sayfa modu">
+        <button class="mod-dot" type="button" data-mod-sec="koyu" aria-label="Koyu mod" title="Koyu mod"></button>
+        <button class="mod-dot" type="button" data-mod-sec="simdiki" aria-label="Şimdiki mod" title="Şimdiki mod"></button>
+        <button class="mod-dot" type="button" data-mod-sec="acik" aria-label="Açık mod" title="Açık mod"></button>
+      </div>
         <p><strong>Resmî Geçerlilik:</strong> Olası hesaplama farklılıklarında ve resmî işlemlerde birim amirliklerinin/personel şubelerinin tuttuğu resmî çalışma çizelgeleri geçerlidir.</p>
         <button class="btn" id="gateAcceptBtn" type="button">Okudum ve Onaylıyorum</button>
       </div>
