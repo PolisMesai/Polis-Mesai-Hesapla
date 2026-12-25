@@ -407,36 +407,6 @@
       html[data-mod="acik"] .share-panel,
       html[data-mod="acik"] .calset-panel,
       html[data-mod="acik"] .calinfo-panel { background: #fffdf7; color: #182026; }
-      .mod-dots { display: flex; justify-content: center; gap: 22px; padding: 20px 0 6px; }
-      .mod-dot {
-        width: 36px; height: 36px; min-height: 36px; border-radius: 50%; cursor: pointer;
-        border: 3px solid var(--silver, #c0cad2); box-shadow: 0 2px 8px rgba(0,0,0,.3); padding: 0;
-      }
-      .mod-dot[data-mod-sec="koyu"] { background: #0a1119; }
-      .mod-dot[data-mod-sec="simdiki"] { background: #005bb2; }
-      .mod-dot[data-mod-sec="acik"] { background: #e8b237; }
-      /* Sayfa düzeni değiştirme */
-      .duzen-row { text-align: center; margin: 14px 0 4px; }
-      .duzen-btn { font: inherit; font-weight: 700; color: var(--ink); background: var(--card); border: 2px solid var(--navy, #0a2342); outline: 1px solid #c0cad2; outline-offset: -5px; border-radius: 14px; padding: 12px 22px; cursor: pointer; }
-      .duzen-bar { display: none; }
-      body.duzen-kipi .duzen-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 8px; background: var(--card); color: var(--ink); border: 2px dashed var(--gold, #9c6a0e); border-radius: 12px; }
-      .duzen-tutamac { touch-action: none; cursor: grab; font-size: 22px; line-height: 1; padding: 10px 12px; border-radius: 10px; background: var(--bg-soft, #e9eff4); color: var(--ink); user-select: none; -webkit-user-select: none; }
-      .duzen-bar .duzen-ad { flex: 1; font-weight: 800; font-size: 15px; }
-      .duzen-ok { font: inherit; font-size: 18px; font-weight: 800; min-width: 46px; min-height: 46px; border-radius: 12px; border: 2px solid var(--navy, #0a2342); background: var(--card); color: var(--ink); cursor: pointer; }
-      body.duzen-kipi [data-duzen] > *:not(.duzen-bar):not(.collapse-toggle):not(.cal-title-row) { display: none !important; }
-      body.duzen-kipi [data-duzen] { padding-top: 10px; padding-bottom: 10px; }
-      body.duzen-kipi [data-duzen].duzen-surukleniyor { opacity: .65; outline: 3px solid var(--gold, #9c6a0e); }
-      .duzen-altbar { display: none; }
-      body.duzen-kipi .duzen-altbar { display: flex; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 1200; background: var(--card); border: 2px solid var(--navy, #0a2342); outline: 1px solid #c0cad2; outline-offset: -5px; border-radius: 16px; padding: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.35); }
-      .duzen-altbar button { flex: 1; font: inherit; font-weight: 800; padding: 13px 6px; border-radius: 12px; cursor: pointer; border: 2px solid var(--navy, #0a2342); background: var(--card); color: var(--ink); }
-      .duzen-altbar .duzen-kaydet { background: var(--gold, #9c6a0e); color: #fff; }
-      body.duzen-kipi { padding-bottom: 110px; }
-      /* Basılı tutup sürükleme */
-      [data-duzen] > .collapse-toggle, #calendarFrame .cal-title-row { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
-      body.basili-surukleme { user-select: none; -webkit-user-select: none; }
-      [data-duzen].basili-kalkik { position: relative; z-index: 60; transform: scale(1.02); outline: 3px solid var(--gold, #9c6a0e); outline-offset: 2px; box-shadow: 0 14px 34px rgba(0,0,0,.4); opacity: .96; }
-      [data-duzen].basili-kalkik:not(#calendarFrame) > *:not(.duzen-bar):not(.collapse-toggle) { display: none !important; }
-      #calendarFrame.basili-kalkik > section > *:not(.cal-title-row) { display: none !important; }
       /* Sade bölüm başlıkları: düz lacivert, beyaz yazı, tek ince gümüş kenar.
          İç çizgi/çift çerçeve yok; üç modda da aynı. Maç içeriği orijinal. */
       [data-duzen] > .collapse-toggle, #enteredCard[data-duzen] > .collapse-toggle {
@@ -458,8 +428,20 @@
       #calendarFrame .cal-title-row h2 { color: #ffffff; }
       #calendarFrame .cal-settings-btn { color: #ffffff; background: transparent; border: 1px solid #c0cad2; }
       section.card[data-duzen], #calendarFrame[data-duzen] { margin-top: 18px; }
+      /* v244: özet kartı ve maaş kutusunun iç öğeleri basılı
+         tutup sürükleyerek taşınır (düğme/nokta yok). */
+      .surukleniyor {
+        position: fixed !important; z-index: 9999; margin: 0 !important;
+        box-shadow: 0 18px 44px rgba(0,0,0,.45) !important;
+        outline: 3px solid #e8b237; outline-offset: 2px;
+        opacity: .98;
+      }
+      [data-surukle] { -webkit-touch-callout: none; }
+      .surukleme-yeri {
+        border: 2px dashed #e8b237; border-radius: 14px;
+        background: rgba(232,178,55,.10); box-sizing: border-box;
+      }
 
-      .mod-dot.secili { outline: 3px solid var(--gold, #e8b237); outline-offset: 3px; transform: scale(1.18); }
 
       * { box-sizing: border-box; }
       html { background: var(--bg); }
@@ -7858,7 +7840,7 @@
         </div>
 
         <div class="salary-box app-only" aria-label="Net maaş ve ek mesai kazancı">
-          <div class="salary-head-row">
+          <div class="salary-head-row" id="salaryHeadRow">
           <button class="collapse-toggle salary-toggle" id="salaryToggle" type="button" aria-expanded="true" aria-controls="salaryBody">
             <span class="salary-heading" id="salaryLabel">Net Maaşı</span>
             <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
@@ -7881,7 +7863,7 @@
               <button class="salary-reset-cancel" id="salaryResetCancelBtn" type="button">Vazgeç</button>
             </div>
           </div>
-          <div class="salary-era-row" role="group" aria-label="Göreve başlama dönemi">
+          <div class="salary-era-row" id="salaryEraRow" role="group" aria-label="Göreve başlama dönemi">
             <button class="salary-era-btn" id="salaryEraBeforeBtn" type="button" data-salary-era="before" aria-pressed="true">2011 Öncesi</button>
             <button class="salary-era-btn" id="salaryEraAfterBtn" type="button" data-salary-era="after" aria-pressed="false">2011 Sonrası</button>
           </div>
@@ -7936,11 +7918,11 @@
               <button class="salary-cal-remove" id="salaryCalRemoveBtn" type="button" hidden>Kalibrasyonu kaldır</button>
             </div>
           </div>
-          <button class="btn collapse-close-btn" type="button" data-collapse-close="salaryBody" aria-controls="salaryBody">Kapat <span aria-hidden="true">▴</span></button>
+          <button class="btn collapse-close-btn" id="salaryCloseBtn" type="button" data-collapse-close="salaryBody" aria-controls="salaryBody">Kapat <span aria-hidden="true">▴</span></button>
           </div>
           <div class="salary-total" id="salaryTotalWrap" hidden>
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
-            <div class="salary-money-box salary-total-box"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#0b9444" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#067a36">₺</text><circle cx="47" cy="13" r="11.5" fill="#0b9444" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
+            <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#0b9444" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#067a36">₺</text><circle cx="47" cy="13" r="11.5" fill="#0b9444" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
             <p class="salary-estimate-note" id="salaryEstimateNote">Bu tutar tahmini ek mesai tutarıdır.</p>
             <div class="salary-paytime" id="salaryPayTime" hidden></div>
           </div>
@@ -8164,6 +8146,7 @@
         </div>
       </section>
 
+      <span id="hesapHome" hidden></span>
       <section class="card app-only" aria-label="Ay seçimi ve özet" id="hesapBolumu" style="scroll-margin-top:12px">
         <div class="month-row">
           <div class="grow">
@@ -8677,13 +8660,6 @@
         <div class="msg" id="pdfMsg" role="status"></div>
       </div>
 
-      <div class="duzen-row app-only"><button class="duzen-btn" id="duzenBtn" type="button">Sayfa Düzenini Değiştir</button></div>
-      <div class="duzen-altbar" id="duzenAltBar" role="group" aria-label="Sayfa düzeni"><button type="button" id="duzenVarsayilan">Varsayılan Düzen</button><button type="button" id="duzenVazgec">Vazgeç</button><button type="button" id="duzenKaydet" class="duzen-kaydet">Kaydet</button></div>
-      <div class="mod-dots" role="group" aria-label="Sayfa modu">
-        <button class="mod-dot" type="button" data-mod-sec="koyu" aria-label="Koyu mod" title="Koyu mod"></button>
-        <button class="mod-dot" type="button" data-mod-sec="simdiki" aria-label="Şimdiki mod" title="Şimdiki mod"></button>
-        <button class="mod-dot" type="button" data-mod-sec="acik" aria-label="Açık mod" title="Açık mod"></button>
-      </div>
 
       <footer>
         <strong>Bu uygulama PM Caner DEMİR tarafından tasarlandı.</strong>
@@ -11606,6 +11582,7 @@
           rfAktarimAdres: mpRfAddress(),
           /* Sayfa düzeni de yedeğe girer */
           pageOrder: (function () { try { var v = localStorage.getItem("polis-mesai-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
+          salaryOrder: (function () { try { var v = localStorage.getItem("polis-mesai-maas-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           /* Otomatik yedekte paylaşım eklerinin yalnızca
              adları durur, ek verisi girmez */
           shareAttachNames: shareAttachNamesMeta(),
@@ -11814,6 +11791,7 @@
              telefon değişince adres yeniden yazılmaz */
           rfAktarimAdres: mpRfAddress(),
           pageOrder: (function () { try { var v = localStorage.getItem("polis-mesai-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
+          salaryOrder: (function () { try { var v = localStorage.getItem("polis-mesai-maas-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           nextId: state.nextId
         };
       }
@@ -12357,7 +12335,9 @@
           hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
           notifySoundCustom: sanitizeNotifyCustom(raw.notifySoundCustom),
           hasPageOrder: Object.prototype.hasOwnProperty.call(raw, "pageOrder"),
-          pageOrder: (Object.prototype.toString.call(raw.pageOrder) === "[object Array]" ? raw.pageOrder.filter(function (x) { return typeof x === "string"; }) : null) };
+          pageOrder: (Object.prototype.toString.call(raw.pageOrder) === "[object Array]" ? raw.pageOrder.filter(function (x) { return typeof x === "string"; }) : null),
+          hasSalaryOrder: Object.prototype.hasOwnProperty.call(raw, "salaryOrder"),
+          salaryOrder: (raw.salaryOrder && typeof raw.salaryOrder === "object" ? raw.salaryOrder : null) };
         document.getElementById("restoreConfirmText").textContent =
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
@@ -12436,6 +12416,9 @@
         }
         if (pendingRestore.hasPageOrder && window.duzenYedektenUygula) {
           window.duzenYedektenUygula(pendingRestore.pageOrder);
+        }
+        if (pendingRestore.hasSalaryOrder && window.maasDuzenYedektenUygula) {
+          window.maasDuzenYedektenUygula(pendingRestore.salaryOrder);
         }
         if (pendingRestore.hasCalMarks) {
           calMarks = pendingRestore.calMarks || emptyCalMarks();
@@ -25158,6 +25141,32 @@
       function sheetKaydetSonrasiKapat() {
         setTimeout(closeTemplateSheet, 850);
       }
+      /* v243: Görev Ekle bildirim/uyarı yazıları form
+         sıfırlamasının parçasıdır. Eksik uyarısı, ses geri
+         bildirimi, öneri kutusu, özet uyarısı ve alt mesaj
+         kapanışta/Sil'de/yeniden açılışta temizlenir; eski
+         yazı yeni açılışta görünmez (Caner, 2026-12-25). */
+      function clearDutyNotifications() {
+        var vs = document.getElementById("voiceStatus");
+        if (vs) { vs.textContent = ""; vs.classList.remove("missing"); }
+        var suggest = document.getElementById("voiceSuggest");
+        if (suggest) suggest.hidden = true;
+        var suggestText = document.getElementById("voiceSuggestText");
+        if (suggestText) suggestText.textContent = "";
+        if (typeof voicePending !== "undefined") voicePending = null;
+        var warnBox = document.getElementById("wizardWarn");
+        if (warnBox) warnBox.hidden = true;
+        var warnText = document.getElementById("wizardWarnText");
+        if (warnText) warnText.textContent = "";
+        var msg = document.getElementById("addMsg");
+        if (msg) { msg.className = "msg"; msg.textContent = ""; }
+        var unsupported = document.getElementById("voiceUnsupported");
+        if (unsupported) { unsupported.textContent = ""; unsupported.hidden = true; }
+        var hint = document.getElementById("micHint");
+        if (hint) hint.textContent = "Basılı tut, konuş";
+        var selectedName = document.getElementById("selectedDutyName");
+        if (selectedName) { selectedName.textContent = ""; selectedName.hidden = true; }
+      }
       function openTemplateSheet(force) {
         /* Sayfa üstündeki amblem, sitede yüklü POLİS MESAİ
            saatli kalkan resminin aynısıdır */
@@ -25167,6 +25176,7 @@
         var sheet = document.getElementById("templateSheet");
         if (!sheet || (!sheet.hidden && !force)) return;
         lastFabFocus = document.activeElement;
+        clearDutyNotifications();
         renderSuggestions();
         renderDutyChips();
         refreshHoursField();
@@ -25195,39 +25205,29 @@
            kipinde kapatılırsa kayıt değişmez. */
         if (editingId !== null) cancelEdit();
         else clearDutyForm();
-        var today = dateOffsetStr(0);
-        document.getElementById("dutyDate").value = today;
-        document.getElementById("dutyEndDate").value = today;
         hideUndo();
-        var msg = document.getElementById("addMsg");
-        msg.className = "msg"; msg.textContent = "";
         refreshHoursField();
         wizardGoStep(1);
+        clearDutyNotifications();
         sheet.hidden = true;
         document.body.classList.remove("sheet-open");
         document.getElementById("fabAddBtn").setAttribute("aria-expanded", "false");
         if (lastFabFocus && lastFabFocus.focus) lastFabFocus.focus({ preventScroll: true });
         else document.getElementById("fabAddBtn").focus({ preventScroll: true });
       }
-      /* Yuvarlak Görev Ekle düğmesi: sayfa her açılışta o günün
-         tarihiyle açılır. Formda yazılı görev bilgisi silinmez;
-         bitiş tarihi, başlangıçla aynı gün farkını koruyarak
-         bugüne taşınır. Düzenleme açıksa önce düzenleme bırakılır. */
+      /* Yuvarlak Görev Ekle düğmesi: sayfa her açılışta
+         tertemiz, 1. adımda ve hiçbir şey seçili olmadan açılır.
+         Düzenleme açıksa önce düzenleme bırakılır. */
       function openAddSheet() {
+        /* v243: her açılış tertemizdir; görev adı, tarihler,
+           saatler, saha/takımlar, sabit ödeme, ödeneksiz tiki,
+           bildirimler ve seçimler önceki açılıştan kalmaz. */
         if (editingId !== null) cancelEdit();
-        endDateTouched = false;
-        var today = dateOffsetStr(0);
-        var dateEl = document.getElementById("dutyDate");
-        var endDateEl = document.getElementById("dutyEndDate");
-        if (dateEl.value && endDateEl.value) {
-          endDateEl.value = addDaysStr(endDateEl.value, dayDiffStr(dateEl.value, today));
-        } else {
-          endDateEl.value = today;
-        }
-        dateEl.value = today;
-        dateEl.classList.remove("invalid");
-        endDateEl.classList.remove("invalid");
+        else clearDutyForm();
+        hideUndo();
         refreshHoursField();
+        wizardGoStep(1);
+        clearDutyNotifications();
         openTemplateSheet();
       }
       document.getElementById("fabAddBtn").addEventListener("click", openAddSheet);
@@ -25263,6 +25263,30 @@
         if (datePicker && !datePicker.hidden) closeDatePicker();
         else if (picker && !picker.hidden) closeTimePicker();
         else closeTemplateSheet();
+      });
+      /* v243: uygulamadan çıkıp tekrar girince (sayfa
+         yenilenmeden geri gelse bile) Görev Ekle her şeyiyle
+         temizlenir; açık pencere kapanır, eski bildirim/form
+         geri gelmez (Caner, 2026-12-25: "Herşey temizlensin"). */
+      var dutySheetWasHidden = false;
+      function resetDutySheetOnReturn() {
+        var sheet = document.getElementById("templateSheet");
+        if (sheet && !sheet.hidden) { closeTemplateSheet(); return; }
+        if (editingId !== null) cancelEdit();
+        else clearDutyForm();
+        hideUndo();
+        refreshHoursField();
+        wizardGoStep(1);
+        clearDutyNotifications();
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { dutySheetWasHidden = true; return; }
+        if (!dutySheetWasHidden) return;
+        dutySheetWasHidden = false;
+        resetDutySheetOnReturn();
+      });
+      window.addEventListener("pageshow", function (ev) {
+        if (ev.persisted) resetDutySheetOnReturn();
       });
 
 
@@ -26169,21 +26193,36 @@
           startTime: false, dayMode: false, endDate: false,
           endTime: false, fixedPay: false };
         document.getElementById("dutyHours").value = "";
-        var date = document.getElementById("dutyDate").value;
-        document.getElementById("dutyEndDate").value = date;
+        document.getElementById("dutyDate").value = "";
+        document.getElementById("dutyEndDate").value = "";
         formMatchPeriod = "";
         formPreservedHours = null;
         autoEndSig = "";
         autoEndHours = null;
         hideTitleDropdown();
-        ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours"].forEach(function (id) {
-          document.getElementById(id).classList.remove("invalid");
+        ["dutyDate", "dutyTitle", "dutyStart", "dutyEnd", "dutyEndDate", "dutyHours", "dutySaha", "dutyFixedPay"].forEach(function (id) {
+          var field = document.getElementById(id);
+          if (field) field.classList.remove("invalid", "manual-flow-active");
         });
-
+        var laterBtn = document.getElementById("endLaterBtn");
+        if (laterBtn) {
+          laterBtn.classList.remove("active", "manual-flow-active");
+          laterBtn.setAttribute("aria-pressed", "false");
+          laterBtn.textContent = "Bitiş sonra girilecek";
+        }
+        document.querySelectorAll("#dutyChips .duty-chip.active").forEach(function (row) {
+          row.classList.remove("active");
+          row.setAttribute("aria-selected", "false");
+        });
+        clearDutyNotifications();
         refreshHoursField();
+        /* refreshHoursField özet/bildirim türetebilir; son söz
+           temizliktedir, eski uyarı geri gelmez. */
+        clearDutyNotifications();
       }
-      /* Sil: formu boşaltır, tarih o günün tarihine döner.
-         Düzenleme açıksa düzenleme de bırakılır. */
+      /* Sil: her şeyi boşaltır (tarihler dahil), 1. adıma
+         döner, hiçbir şey seçili kalmaz. Düzenleme açıksa
+         düzenleme de bırakılır. */
       var odeneksizEl = document.getElementById("dutyOdeneksiz");
       if (odeneksizEl) odeneksizEl.addEventListener("change", function () {
         refreshHoursField();
@@ -26195,14 +26234,10 @@
         commitDutyFormHistory();
         if (editingId !== null) cancelEdit();
         else clearDutyForm();
-        var today = dateOffsetStr(0);
-        document.getElementById("dutyDate").value = today;
-        document.getElementById("dutyEndDate").value = today;
         hideUndo();
-        var msg = document.getElementById("addMsg");
-        msg.className = "msg"; msg.textContent = "";
         refreshHoursField();
         wizardGoStep(1);
+        clearDutyNotifications();
       });
       /* ---------- Açılır kapanır bölümler ---------- */
       /* Başa Dön düğmesi yalnızca şu başlıklarda olur:
@@ -27041,6 +27076,7 @@
         var msg = document.getElementById("addMsg");
         msg.className = "msg"; msg.textContent = "";
         wizardSync();
+        clearDutyNotifications();
       }
       document.getElementById("cancelEditBtn").addEventListener("click", cancelEdit);
 
@@ -27844,6 +27880,8 @@
         var keepSaha = isMatchDuty(profile.title)
           ? effectiveFormSaha(true) : "";
         clearDutyForm();
+        dateEl.value = target;
+        document.getElementById("dutyEndDate").value = target;
         applyDutyProfile(profile.title,
           profile.monthScoped ? profile : null);
         if (isMatchDuty(profile.title)) {
@@ -28607,18 +28645,9 @@
         var oncekiAdim = wizardStep;
         wizardStep = Math.min(3, Math.max(1, n));
         if (oncekiAdim !== wizardStep) sheetMetalParla();
-        /* Tarih ve saat adımına geçilirken başlangıç tarihi
-           boşsa o günün tarihi yazılır (görev ilk kez
-           giriliyorsa başlangıç bugündür); bitiş tarihi de
-           aynı güne ayarlanır */
-        if (wizardStep === 2 && editingId === null) {
-          var dEl = document.getElementById("dutyDate");
-          if (dEl && !dEl.value) {
-            dEl.value = dateOffsetStr(0);
-            var edEl = document.getElementById("dutyEndDate");
-            if (edEl && !edEl.value) edEl.value = dEl.value;
-          }
-        }
+        /* v243: tarihler kendiliğinden doldurulmaz; temiz
+           formda başlangıç/bitiş tarihi boş kalır, kullanıcı
+           takvimden seçer (Bugün/Yarın çipleri durur). */
         /* Adım değişince saat ve tarih seçicileri açık kalmaz;
            eksik alan uyarısı gerekirse seçici yeniden açılır */
         var pickerEl = document.getElementById("timePicker");
@@ -32166,7 +32195,7 @@
         voiceExpect = "";
         voiceClearMissingMarks();
         wizardGoStep(1);
-        voiceStatus("Form silindi — görevi kendi cümlenle söyle.");
+        clearDutyNotifications();
         voiceSeqAnnounced = true;
       }
       function voiceDoNext(raw) {
@@ -41263,8 +41292,11 @@ function mpAddAsDuty(id) {
         if (untickIncompleteDuties(state.duties)) saveDuties();
         var n = new Date();
         document.getElementById("monthInput").value = n.getFullYear() + "-" + pad(n.getMonth() + 1);
-        document.getElementById("dutyDate").value = dateStr(n.getFullYear(), n.getMonth() + 1, n.getDate());
-        document.getElementById("dutyEndDate").value = document.getElementById("dutyDate").value;
+        /* v243: uygulama açılışında Görev Ekle formu tertemizdir */
+        clearDutyForm();
+        document.getElementById("dutyDate").value = "";
+        document.getElementById("dutyEndDate").value = "";
+        clearDutyNotifications();
         render();
         refreshHoursField();
         renderNotes();
@@ -42699,15 +42731,19 @@ function mpAddAsDuty(id) {
     <script>
     (function () {
       var ANAHTAR = "polis-mesai-duzen-v1";
-      var VARSAYILAN = ["fxSection","enteredCard","shareRemCard","matchesEntryCard","planCard","calendarFrame","donutCard","monthlyCard","aiCard","rulesCard","notesCard","musicCard","backupCard","shareCard","infoCard"];
-      var ADLAR = { fxSection:"DÖVİZ KURLARI", enteredCard:"Görev Listesi", shareRemCard:"PAYLAŞIM HATIRLATMALARI", matchesEntryCard:"KKTC TÜM LİG MAÇLARI", planCard:"Kalan Saatlerimi Nasıl Tamamlayabilirim", calendarFrame:"Takvim", donutCard:"AYLIK GÖREV SAATLERİ GRAFİKLERİ", monthlyCard:"YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ", aiCard:"EK MESAİ DERGİSİ", rulesCard:"Mesai Nasıl Hesaplanır", notesCard:"NOT EKLE", musicCard:"MÜZİK", backupCard:"YEDEKLEME", shareCard:"UYGULAMAYI PAYLAŞ", infoCard:"BİLGİLENDİRME VE SORUMLULUK" };
+      var VARSAYILAN = ["fxSection","hesapBolumu","enteredCard","shareRemCard","matchesEntryCard","planCard","calendarFrame","donutCard","monthlyCard","aiCard","rulesCard","notesCard","musicCard","backupCard","shareCard","infoCard"];
+      var ADLAR = { fxSection:"DÖVİZ KURLARI", hesapBolumu:"Ay Seçimi ve Özet", enteredCard:"Görev Listesi", shareRemCard:"PAYLAŞIM HATIRLATMALARI", matchesEntryCard:"KKTC TÜM LİG MAÇLARI", planCard:"Kalan Saatlerimi Nasıl Tamamlayabilirim", calendarFrame:"Takvim", donutCard:"AYLIK GÖREV SAATLERİ GRAFİKLERİ", monthlyCard:"YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ", aiCard:"EK MESAİ DERGİSİ", rulesCard:"Mesai Nasıl Hesaplanır", notesCard:"NOT EKLE", musicCard:"MÜZİK", backupCard:"YEDEKLEME", shareCard:"UYGULAMAYI PAYLAŞ", infoCard:"BİLGİLENDİRME VE SORUMLULUK" };
       function el(id) { return document.getElementById(id); }
       function temizSira(sira) {
         var gorulen = {}, out = [];
         (sira || []).forEach(function (id) {
           if (VARSAYILAN.indexOf(id) >= 0 && !gorulen[id]) { gorulen[id] = 1; out.push(id); }
         });
-        VARSAYILAN.forEach(function (id) { if (!gorulen[id]) out.push(id); });
+        /* Eksik öğe (örn. eski kayıtta olmayan hesapBolumu)
+           varsayılan yerine girer, sona atılmaz. */
+        VARSAYILAN.forEach(function (id, i) {
+          if (!gorulen[id]) out.splice(Math.min(i, out.length), 0, id);
+        });
         return out;
       }
       function uygula(sira) {
@@ -42716,6 +42752,9 @@ function mpAddAsDuty(id) {
         sira.forEach(function (id, i) {
           var e = el(id); if (!e) return;
           if (id === "fxSection" && i === 0 && ev) { ev.parentNode.insertBefore(e, ev.nextSibling); }
+          else if (id === "hesapBolumu" && sira.slice(0, i).every(function (x) { return x === "fxSection"; }) && el("hesapHome")) {
+            var ev2 = el("hesapHome"); ev2.parentNode.insertBefore(e, ev2.nextSibling);
+          }
           else if (son) { son.parentNode.insertBefore(e, son); }
         });
         return sira;
@@ -42750,190 +42789,222 @@ function mpAddAsDuty(id) {
       var kayitli = kayitliSira();
       if (kayitli) uygula(kayitli);
 
-      /* Duzenleme cubuklari */
+      /* v243: "Sayfa Düzenini Değiştir" düğmesi ve 3 mod
+         noktası kaldırıldı; geri gelmez. v244: yalnızca Ay
+         seçimi/özet kartı (hesapBolumu) sayfada, maaş
+         kutusunun iç kutu ve yazıları da kendi içlerinde
+         basılı tutup sürükleyerek taşınır; sıra telefonda
+         saklanır. Diğer bölümlerde basılı sürükleme yoktur. */
       VARSAYILAN.forEach(function (id) {
-        var e = el(id); if (!e) return;
+        var e = el(id); if (!e || id === "hesapBolumu") return;
         e.setAttribute("data-duzen", id);
-        var bar = document.createElement("div");
-        bar.className = "duzen-bar";
-        bar.innerHTML = '<span class="duzen-tutamac" role="button" aria-label="Sürükleyerek taşı: ' + ADLAR[id] + '">☰</span>' +
-          '<span class="duzen-ad">' + ADLAR[id] + '</span>' +
-          '<button type="button" class="duzen-ok" data-yon="-1" aria-label="Yukarı taşı: ' + ADLAR[id] + '">↑</button>' +
-          '<button type="button" class="duzen-ok" data-yon="1" aria-label="Aşağı taşı: ' + ADLAR[id] + '">↓</button>';
-        e.insertBefore(bar, e.firstChild);
-        bar.querySelectorAll(".duzen-ok").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var sira = domSirasi(), i = sira.indexOf(id), j = i + Number(btn.getAttribute("data-yon"));
-            if (j < 0 || j >= sira.length) return;
-            var t = sira[i]; sira[i] = sira[j]; sira[j] = t;
-            uygula(sira);
-            e.scrollIntoView({ block: "nearest" });
-          });
-        });
-        var tutamac = bar.querySelector(".duzen-tutamac");
-        tutamac.addEventListener("pointerdown", function (ev) {
-          ev.preventDefault();
-          try { tutamac.setPointerCapture(ev.pointerId); } catch (err) {}
-          e.classList.add("duzen-surukleniyor");
-          function hareket(mv) {
-            var y = mv.clientY;
-            VARSAYILAN.forEach(function (digerId) {
-              if (digerId === id) return;
-              var d = el(digerId); if (!d) return;
-              var r = d.getBoundingClientRect();
-              if (y > r.top && y < r.bottom) {
-                var sira = domSirasi(), i = sira.indexOf(id), j = sira.indexOf(digerId);
-                sira.splice(i, 1); sira.splice(j, 0, id);
-                uygula(sira);
-              }
-            });
-          }
-          function birak() {
-            e.classList.remove("duzen-surukleniyor");
-            tutamac.removeEventListener("pointermove", hareket);
-            tutamac.removeEventListener("pointerup", birak);
-            tutamac.removeEventListener("pointercancel", birak);
-          }
-          tutamac.addEventListener("pointermove", hareket);
-          tutamac.addEventListener("pointerup", birak);
-          tutamac.addEventListener("pointercancel", birak);
-        });
       });
 
-      /* Basılı tutup sürükleme: başlığa ~500ms basılı tutunca bölüm kalkar,
-         sürükleyip bırakınca yeni sıra kendiliğinden kaydedilir. */
-      (function () {
-        var aktif = null;
-        document.addEventListener("touchmove", function (ev) {
-          if (aktif && aktif.kalkti) ev.preventDefault();
-        }, { passive: false });
+      /* ---- Maaş kutusu iç sırası ---- */
+      var MAAS_ANAHTAR = "polis-mesai-maas-duzen-v1";
+      var MAAS_GRUPLAR = [
+        { ad: "kutu", kap: ".salary-box",
+          ogeler: ["salaryHeadRow","salaryBody","salaryTotalWrap","salaryFixedWrap","fxSection","salaryLockNote","salaryHpNote","salaryUnlockFallback","salaryMsg"] },
+        { ad: "govde", kap: "#salaryBody",
+          ogeler: ["salaryInputBox","salaryResetConfirm","salaryEraRow","salaryCalWrap","salaryCloseBtn"] },
+        { ad: "toplam", kap: "#salaryTotalWrap",
+          ogeler: ["salaryTotalLabel","salaryTotalBox","salaryEstimateNote","salaryPayTime"] }
+      ];
+      function maasKap(g) { return document.querySelector(g.kap); }
+      function maasDomSirasi() {
+        var out = {};
+        MAAS_GRUPLAR.forEach(function (g) {
+          var kap = maasKap(g), liste = [];
+          if (kap) {
+            for (var i = 0; i < kap.children.length; i++) {
+              var id = kap.children[i].id;
+              if (g.ogeler.indexOf(id) >= 0 && liste.indexOf(id) < 0) liste.push(id);
+            }
+          }
+          /* Kap dışında duran öğe (örn. Döviz sayfa düzeninde
+             dışarı taşınmışsa) listede varsayılan yerinde kalır. */
+          g.ogeler.forEach(function (id, i) {
+            if (liste.indexOf(id) < 0) liste.splice(Math.min(i, liste.length), 0, id);
+          });
+          out[g.ad] = liste;
+        });
+        return out;
+      }
+      function maasKaydet() {
+        try { localStorage.setItem(MAAS_ANAHTAR, JSON.stringify(maasDomSirasi())); } catch (e) {}
+      }
+      function maasUygula(veri) {
+        if (!veri || typeof veri !== "object") return;
+        MAAS_GRUPLAR.forEach(function (g) {
+          var kap = maasKap(g), liste = veri[g.ad];
+          if (!kap || !liste || !liste.length) return;
+          var gorulen = {};
+          liste.forEach(function (id) {
+            if (g.ogeler.indexOf(id) < 0 || gorulen[id]) return;
+            gorulen[id] = 1;
+            var e = el(id);
+            /* Yalnızca hâlâ bu kabın içindeyse taşı; dışarı
+               taşınmış Döviz'i geri çekme. */
+            if (e && e.parentNode === kap) kap.appendChild(e);
+          });
+          g.ogeler.forEach(function (id) {
+            if (gorulen[id]) return;
+            var e = el(id);
+            if (e && e.parentNode === kap) kap.appendChild(e);
+          });
+        });
+      }
+      window.maasDuzenYedektenUygula = function (veri) {
+        if (veri && typeof veri === "object") {
+          maasUygula(veri);
+          try { localStorage.setItem(MAAS_ANAHTAR, JSON.stringify(maasDomSirasi())); } catch (e) {}
+        } else {
+          try { localStorage.removeItem(MAAS_ANAHTAR); } catch (e) {}
+          var varsayilan = {};
+          MAAS_GRUPLAR.forEach(function (g) { varsayilan[g.ad] = g.ogeler.slice(); });
+          maasUygula(varsayilan);
+        }
+      };
+      try {
+        var maasKayitli = localStorage.getItem(MAAS_ANAHTAR);
+        if (maasKayitli) maasUygula(JSON.parse(maasKayitli));
+      } catch (e) {}
 
-        function sirala(id, y) {
-          var sira = domSirasi(), i = sira.indexOf(id);
-          for (var k = 0; k < sira.length; k++) {
-            var digerId = sira[k];
-            if (digerId === id) continue;
-            var d = el(digerId); if (!d) continue;
-            var r = d.getBoundingClientRect();
-            var orta = r.top + r.height / 2;
-            if (i > k && y < orta) { sira.splice(i, 1); sira.splice(k, 0, id); uygula(sira); return; }
-            if (i < k && y > orta && (y < r.bottom + 40 || k === sira.length - 1)) { sira.splice(i, 1); sira.splice(k, 0, id); uygula(sira); return; }
+      /* ---- Basılı tutup sürükleme (yalnızca izinli öğeler) ---- */
+      function suruklemeBagla(oge, hedeflerFn, birakinca) {
+        if (!oge) return;
+        oge.setAttribute("data-surukle", "1");
+        var zaman = null, basX = 0, basY = 0, aktif = false, yer = null,
+            ilkSonraki = null, ilkKap = null, kaydirmaZaman = null, sonY = 0;
+        function temizleZaman() { if (zaman) { clearTimeout(zaman); zaman = null; } }
+        function tikYut() {
+          var yut = function (ev) { ev.preventDefault(); ev.stopPropagation(); };
+          document.addEventListener("click", yut, true);
+          setTimeout(function () { document.removeEventListener("click", yut, true); }, 350);
+        }
+        function yerlestir(y) {
+          var hedefler = hedeflerFn();
+          for (var i = 0; i < hedefler.length; i++) {
+            var h = hedefler[i];
+            if (h === oge || h === yer) continue;
+            var r = h.getBoundingClientRect();
+            if (!r.height) continue;
+            if (y < r.top + r.height / 2) {
+              if (yer.nextSibling !== h) h.parentNode.insertBefore(yer, h);
+              return;
+            }
+          }
+          var son = hedefler[hedefler.length - 1];
+          if (son && son.parentNode && yer.previousSibling !== son) {
+            son.parentNode.insertBefore(yer, son.nextSibling);
           }
         }
-
-        VARSAYILAN.forEach(function (id) {
-          var e = el(id); if (!e) return;
-          var baslik = id === "calendarFrame" ? e.querySelector(".cal-title-row") : e.querySelector(":scope > .collapse-toggle");
-          if (!baslik) return;
-
-          baslik.addEventListener("click", function (ev) {
-            if (baslik.__duzenTikYoksay) {
-              baslik.__duzenTikYoksay = false;
-              ev.preventDefault();
-              ev.stopImmediatePropagation();
-            }
-          }, true);
-          baslik.addEventListener("contextmenu", function (ev) {
-            if (aktif && aktif.id === id) ev.preventDefault();
-          });
-
-          baslik.addEventListener("pointerdown", function (ev) {
-            if (document.body.classList.contains("duzen-kipi")) return;
-            if (aktif) return;
-            if (ev.isPrimary === false) return;
-            if (ev.pointerType === "mouse" && ev.button !== 0) return;
-            if (id === "calendarFrame" && ev.target.closest && ev.target.closest("button")) return;
-
-            var durum = {
-              id: id, e: e, baslik: baslik, pointerId: ev.pointerId,
-              basX: ev.clientX, basY: ev.clientY, kalkti: false, zamanlayici: null
-            };
-            aktif = durum;
-
-            function temizle(kaydet) {
-              if (durum.zamanlayici) { clearTimeout(durum.zamanlayici); durum.zamanlayici = null; }
-              document.removeEventListener("pointermove", hareket);
-              document.removeEventListener("pointerup", birak);
-              document.removeEventListener("pointercancel", birak);
-              if (durum.kalkti) {
-                e.classList.remove("basili-kalkik");
-                document.body.classList.remove("basili-surukleme");
-                baslik.__duzenTikYoksay = true;
-                setTimeout(function () { baslik.__duzenTikYoksay = false; }, 400);
-                /* Bölüm taşındıysa tıklama başka başlığa düşebilir; ilk tıklamayı yut. */
-                var tikYut = function (cev) {
-                  document.removeEventListener("click", tikYut, true);
-                  cev.preventDefault();
-                  cev.stopImmediatePropagation();
-                };
-                document.addEventListener("click", tikYut, true);
-                setTimeout(function () { document.removeEventListener("click", tikYut, true); }, 400);
-                if (kaydet) {
-                  try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (err) {}
-                }
-              }
-              if (aktif === durum) aktif = null;
-            }
-            function hareket(mv) {
-              if (mv.pointerId !== durum.pointerId) return;
-              if (!durum.kalkti) {
-                if (Math.abs(mv.clientX - durum.basX) > 10 || Math.abs(mv.clientY - durum.basY) > 10) {
-                  temizle(false); /* kaydırma: basılı tutma başlamaz */
-                }
-                return;
-              }
-              mv.preventDefault();
-              if (mv.clientY < 70) window.scrollBy(0, -14);
-              else if (mv.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
-              sirala(id, mv.clientY);
-            }
-            function birak(up) {
-              if (up.pointerId !== durum.pointerId) return;
-              temizle(true);
-            }
-
-            durum.zamanlayici = setTimeout(function () {
-              durum.zamanlayici = null;
-              durum.kalkti = true;
-              e.classList.add("basili-kalkik");
-              document.body.classList.add("basili-surukleme");
-              try { if (navigator.vibrate) navigator.vibrate(30); } catch (err) {}
-              try { baslik.setPointerCapture(durum.pointerId); } catch (err) {}
-            }, 500);
-
-            /* Dinleyiciler belgede: bölüm sürüklenirken DOM'da taşındığı için
-               bırakma olayı başlığa gelmeyebilir. */
-            document.addEventListener("pointermove", hareket);
-            document.addEventListener("pointerup", birak);
-            document.addEventListener("pointercancel", birak);
-          });
+        function basla(ev) {
+          aktif = true;
+          var r = oge.getBoundingClientRect();
+          ilkKap = oge.parentNode; ilkSonraki = oge.nextSibling;
+          yer = document.createElement("div");
+          yer.className = "surukleme-yeri";
+          var cs = getComputedStyle(oge);
+          yer.style.height = r.height + "px";
+          yer.style.marginTop = cs.marginTop;
+          yer.style.marginBottom = cs.marginBottom;
+          ilkKap.insertBefore(yer, oge);
+          oge.classList.add("surukleniyor");
+          oge.style.left = r.left + "px";
+          oge.style.top = r.top + "px";
+          oge.style.width = r.width + "px";
+          oge.dataset.surukleDy = String(ev.clientY - r.top);
+          if (navigator.vibrate) { try { navigator.vibrate(35); } catch (e) {} }
+          kaydirmaZaman = setInterval(function () {
+            var kenar = 90;
+            if (sonY < kenar) window.scrollBy(0, -14);
+            else if (sonY > window.innerHeight - kenar) window.scrollBy(0, 14);
+            else return;
+            yerlestir(sonY);
+          }, 50);
+        }
+        function bitir(iptal) {
+          temizleZaman();
+          if (kaydirmaZaman) { clearInterval(kaydirmaZaman); kaydirmaZaman = null; }
+          if (!aktif) return;
+          aktif = false;
+          oge.classList.remove("surukleniyor");
+          oge.style.left = ""; oge.style.top = ""; oge.style.width = "";
+          if (iptal && ilkKap) ilkKap.insertBefore(oge, ilkSonraki);
+          else if (yer && yer.parentNode) yer.parentNode.insertBefore(oge, yer);
+          if (yer && yer.parentNode) yer.parentNode.removeChild(yer);
+          yer = null;
+          tikYut();
+          if (!iptal && birakinca) birakinca();
+        }
+        oge.addEventListener("pointerdown", function (ev) {
+          if (ev.button !== undefined && ev.button > 0) return;
+          var yakin = ev.target.closest ? ev.target.closest("[data-surukle]") : null;
+          if (yakin !== oge) return;
+          if (ev.target.closest && ev.target.closest("input,select,textarea,a")) return;
+          basX = ev.clientX; basY = ev.clientY; sonY = ev.clientY;
+          temizleZaman();
+          zaman = setTimeout(function () { zaman = null; basla(ev); }, 500);
         });
-      })();
+        document.addEventListener("pointermove", function (ev) {
+          sonY = ev.clientY;
+          if (!aktif) {
+            if (zaman && Math.hypot(ev.clientX - basX, ev.clientY - basY) > 10) temizleZaman();
+            return;
+          }
+          ev.preventDefault();
+          oge.style.top = (ev.clientY - parseFloat(oge.dataset.surukleDy || 0)) + "px";
+          yerlestir(ev.clientY);
+        });
+        document.addEventListener("pointerup", function () { bitir(false); });
+        document.addEventListener("pointercancel", function () { bitir(true); });
+        oge.addEventListener("contextmenu", function (ev) {
+          if (aktif || zaman) ev.preventDefault();
+        });
+        document.addEventListener("touchmove", function (ev) {
+          if (aktif) ev.preventDefault();
+        }, { passive: false });
+      }
 
-      var oncekiSira = null;
-      function kipKapat() { document.body.classList.remove("duzen-kipi"); oncekiSira = null; }
-      var dugme = el("duzenBtn");
-      if (dugme) dugme.addEventListener("click", function () {
-        oncekiSira = domSirasi();
-        document.body.classList.add("duzen-kipi");
-        var ilk = el(domSirasi()[0] === "fxSection" ? domSirasi()[1] : domSirasi()[0]);
-        if (ilk) ilk.scrollIntoView({ block: "start" });
+      /* Özet kartı: sayfa bölümleri arasında taşınır. */
+      suruklemeBagla(el("hesapBolumu"), function () {
+        var out = [], ev = el("hesapHome");
+        if (ev) out.push(ev);
+        VARSAYILAN.forEach(function (id) {
+          if (id === "fxSection" || id === "hesapBolumu") return;
+          var e = el(id); if (e) out.push(e);
+        });
+        var son = el("duzenSonu"); if (son) out.push(son);
+        return out;
+      }, function () {
+        /* Kart ilk bölümlerden önceyse tam evine dönsün. */
+        var kart = el("hesapBolumu"), ev = el("hesapHome");
+        var ilkBolum = null;
+        for (var i = 0; i < VARSAYILAN.length; i++) {
+          var id = VARSAYILAN[i];
+          if (id === "fxSection" || id === "hesapBolumu") continue;
+          ilkBolum = el(id); if (ilkBolum) break;
+        }
+        if (kart && ev && ilkBolum &&
+            (kart.compareDocumentPosition(ilkBolum) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          ev.parentNode.insertBefore(kart, ev.nextSibling);
+        }
+        try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (e) {}
       });
-      el("duzenKaydet").addEventListener("click", function () {
-        var sira = domSirasi();
-        try { localStorage.setItem(ANAHTAR, JSON.stringify(sira)); } catch (e) {}
-        kipKapat();
-        dugme.scrollIntoView({ block: "center" });
-      });
-      el("duzenVazgec").addEventListener("click", function () {
-        if (oncekiSira) uygula(oncekiSira);
-        kipKapat();
-        dugme.scrollIntoView({ block: "center" });
-      });
-      el("duzenVarsayilan").addEventListener("click", function () {
-        uygula(VARSAYILAN);
-        var ilk = el("enteredCard");
-        if (ilk) ilk.scrollIntoView({ block: "start" });
+
+      /* Maaş kutusu iç öğeleri: her grup kendi içinde taşınır. */
+      MAAS_GRUPLAR.forEach(function (g) {
+        g.ogeler.forEach(function (id) {
+          suruklemeBagla(el(id), function () {
+            var kap = maasKap(g), out = [];
+            if (!kap) return out;
+            for (var i = 0; i < kap.children.length; i++) {
+              if (g.ogeler.indexOf(kap.children[i].id) >= 0) out.push(kap.children[i]);
+            }
+            return out;
+          }, maasKaydet);
+        });
       });
     })();
     </script>
