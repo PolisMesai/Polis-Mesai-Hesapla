@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T13:11:09+02:00",
+ "guncelleme": "2026-12-26T13:21:22+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -5541,14 +5541,14 @@
    {
     "sira": 2,
     "takim": "Çetinkaya TSK",
-    "o": 12,
+    "o": 13,
     "g": 8,
-    "b": 0,
+    "b": 1,
     "m": 4,
-    "a": 30,
-    "y": 13,
+    "a": 31,
+    "y": 14,
     "av": 17,
-    "p": 24,
+    "p": 25,
     "logo": "armalar/cetinkaya-tsk.webp"
    },
    {
@@ -5567,14 +5567,14 @@
    {
     "sira": 4,
     "takim": "Gönyeli SK",
-    "o": 12,
+    "o": 13,
     "g": 6,
-    "b": 2,
+    "b": 3,
     "m": 4,
-    "a": 18,
-    "y": 15,
+    "a": 19,
+    "y": 16,
     "av": 3,
-    "p": 20,
+    "p": 21,
     "logo": "armalar/gonyeli-sk.webp"
    },
    {
@@ -5861,14 +5861,14 @@
    {
     "sira": 1,
     "takim": "Değirmenlik SK",
-    "o": 6,
-    "g": 5,
+    "o": 7,
+    "g": 6,
     "b": 0,
     "m": 1,
-    "a": 27,
-    "y": 8,
-    "av": 19,
-    "p": 15,
+    "a": 30,
+    "y": 9,
+    "av": 21,
+    "p": 18,
     "logo": "armalar/degirmenlik-sk.webp"
    },
    {
@@ -5913,13 +5913,13 @@
    {
     "sira": 5,
     "takim": "Akdoğan SK",
-    "o": 6,
+    "o": 7,
     "g": 1,
     "b": 1,
-    "m": 4,
-    "a": 6,
-    "y": 21,
-    "av": -15,
+    "m": 5,
+    "a": 7,
+    "y": 24,
+    "av": -17,
     "p": 4,
     "logo": "armalar/akdogan-sk.webp"
    },
