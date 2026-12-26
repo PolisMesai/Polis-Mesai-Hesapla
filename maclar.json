@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T11:21:15+02:00",
+ "guncelleme": "2026-12-26T11:31:14+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1977,7 +1977,7 @@
      "ertelemeHafta": 13,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeSebepArama": "2026-12-25T23:22:26+02:00"
+     "ertelemeSebepArama": "2026-12-26T11:25:51+02:00"
     },
     {
      "tarih": "2026-12-26",
@@ -1988,15 +1988,15 @@
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     }
    ]
   },
@@ -2327,7 +2327,7 @@
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/gonyeli-sk.webp",
      "depLogo": "armalar/cetinkaya-tsk.webp"
     },
@@ -3357,7 +3357,7 @@
      "saha": "Demirhan Ramadan Yücel Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/akdogan-sk.webp"
     },
