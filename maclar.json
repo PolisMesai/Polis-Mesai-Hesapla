@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T19:00:35+02:00",
+ "guncelleme": "2026-12-26T19:10:30+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,16 +2042,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
-     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
