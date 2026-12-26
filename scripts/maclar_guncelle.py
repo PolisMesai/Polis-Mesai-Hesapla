@@ -1382,13 +1382,144 @@ def needs_events(match, old_events):
 
 
 def match_start_dt(match):
-    """Maçın başlangıç anı (KKTC saati, Asia/Famagusta) veya None."""
+    """Maçın başlangıç anı (KKTC saati, Asia/Famagusta) veya None.
+    match["saat"] KTFF'deki son bilinen saattir; maç saati
+    değişmişse fikstür/detay güncel saati taşıdığı için yeni
+    saat esas alınır (Caner, 2026-12-26)."""
     try:
         d = datetime.strptime(match.get("tarih") or "", "%Y-%m-%d")
         hh, mm = (match.get("saat") or "").split(":")
         return d.replace(hour=int(hh), minute=int(mm), tzinfo=KKTC_TZ)
     except Exception:
         return None
+
+
+def approx_goal_minute(match, now, lig_key=""):
+    """Skor artışının görüldüğü andan yaklaşık gol dakikası.
+
+    KTFF gol dakikası korumaya takılıp gelmediğinde, skorun
+    değiştiği an maçın son bilinen başlangıç saatine göre
+    dakikaya çevrilir ve olayda "dkYaklasik" alanıyla saklanır;
+    uygulama ~ işaretiyle gösterir. Gerçek KTFF dakikası
+    gelince olay listesi yenilenir ve ~ kendiliğinden kalkar
+    (Caner, 2026-12-26).
+
+    Model: ilk yarı yarı_süresi dakika (büyükler 45, U17 40),
+    en çok 7 dakika uzatma (~45+2 biçimi); devre arası
+    büyüklerde 15, U17'de 10 dakika sayılır; ikinci yarı
+    aynı yarı süresiyle sürer, yine en çok 7 dakika uzatma
+    (~90+3). Devre arasına denk gelen artışta (uzatma payı
+    dolduktan sonra ikinci yarı başlayana kadar) dakika
+    yazılmaz: gol ilk yarıda atılmış olabilir ama hangi
+    dakika olduğu bilinmez. Maç bittikten çok sonra gelen
+    skor da dakika sayılmaz (saçma zaman sınırı)."""
+    start = match_start_dt(match)
+    if start is None or now is None or now < start:
+        return None
+    elapsed = int((now - start).total_seconds() // 60) + 1
+    key = (lig_key or "").lower()
+    if "u17" in key:
+        half, break_len = 40, 10
+    else:
+        half, break_len = 45, 15
+    if elapsed <= half:
+        return str(elapsed)
+    if elapsed <= half + 7:
+        return "%d+%d" % (half, elapsed - half)
+    if elapsed <= half + break_len:
+        return None  # devre arası: dakika bilinmez
+    minute = elapsed - break_len
+    if minute <= half * 2:
+        return str(minute)
+    if minute <= half * 2 + 7:
+        return "%d+%d" % (half * 2, minute - half * 2)
+    return None  # maç biteli çok olmuş; saçma zaman yazılmaz
+
+
+def _carry_approx_minutes(old_evs, new_evs):
+    """Olay listesi yenilenirken yaklaşık dakikaları korur.
+
+    RF olayları her çalışmada taze (boş dk ile) gelir; eski
+    listede dkYaklasik taşıyan golün yaklaşık dakikası, yeni
+    listedeki aynı takımın dakikasız golüne taşınır (önce
+    oyuncu adı birebir, sonra takım sırası). Yeni olayda
+    gerçek dk varsa yaklaşık taşınmaz: gerçek dakika ~'yi
+    kaldırır."""
+    olds = [e for e in (old_evs or [])
+            if e.get("tur") == "gol" and e.get("dkYaklasik")
+            and not e.get("dk")]
+    if not olds:
+        return new_evs
+    used = set()
+    for e in new_evs or []:
+        if e.get("tur") != "gol" or e.get("dk") \
+                or e.get("dkYaklasik"):
+            continue
+        pick = None
+        for i, o in enumerate(olds):
+            if i in used or o.get("takim") != e.get("takim"):
+                continue
+            if o.get("oyuncu") and o.get("oyuncu") == e.get("oyuncu"):
+                pick = i
+                break
+        if pick is None:
+            for i, o in enumerate(olds):
+                if i not in used and o.get("takim") == e.get("takim"):
+                    pick = i
+                    break
+        if pick is not None:
+            used.add(pick)
+            e["dkYaklasik"] = olds[pick]["dkYaklasik"]
+    return new_evs
+
+
+def stamp_approx_goals(match, old_score, now, lig_key=""):
+    """Skor artışı görülen maça yaklaşık gol dakikası yazar.
+
+    old_score: önceki çalışmadaki (skorEv, skorDep); skor
+    ilk kez görünüyorsa (None, None) artış sıfırdan sayılır
+    ama maç çoktan bitmişse approx_goal_minute None döner ve
+    hiçbir şey yazılmaz. Artış kadar gol olayına (önce
+    dakikasız ve yaklaşıkı olmayan mevcut olaylara, yetmezse
+    oyuncusuz yer tutucu olaya) dkYaklasik işlenir. Gerçek
+    dakikası olan olaya dokunulmaz. Döndürür: işlenen sayı."""
+    if match.get("skorEv") is None or match.get("skorDep") is None:
+        return 0
+    old_ev = old_score[0] if old_score and old_score[0] is not None else 0
+    old_dep = old_score[1] if old_score and old_score[1] is not None else 0
+    gains = [(0, match.get("ev"), match["skorEv"] - old_ev),
+             (1, match.get("dep"), match["skorDep"] - old_dep)]
+    if all(g <= 0 for _s, _t, g in gains):
+        return 0
+    approx = approx_goal_minute(match, now, lig_key)
+    if approx is None:
+        return 0
+    evs = match.get("olaylar")
+    if not isinstance(evs, list):
+        evs = []
+        match["olaylar"] = evs
+    stamped = 0
+    for side, takim, gain in gains:
+        for _ in range(max(0, gain)):
+            target = None
+            for e in evs:
+                if e.get("tur") == "gol" and not e.get("dk") \
+                        and not e.get("dkYaklasik") \
+                        and _goal_side_of(e, match.get("ev"),
+                                          match.get("dep")) == side:
+                    target = e
+                    break
+            if target is None:
+                target = {"dk": "", "tur": "gol", "oyuncu": "",
+                          "takim": takim, "_tahmini": 1}
+                evs.append(target)
+            target["dkYaklasik"] = approx
+            stamped += 1
+    if stamped:
+        print("Yaklaşık gol dakikası (~%s'): %s %s-%s %s"
+              % (approx, match.get("ev"), match.get("skorEv"),
+                 match.get("skorDep"), match.get("dep")))
+    return stamped
 
 
 def finalize_status(match, now):
@@ -3774,6 +3905,11 @@ def apply_radyo_futbol(leagues, league_matches, rf_rows):
                       "(%d/%d), KTFF olayları korundu: %s - %s"
                       % (rf_goals, total, m.get("ev"), m.get("dep")))
                 continue
+            # Yaklaşık dakikalar taze RF listesine taşınır;
+            # RF'de gerçek dakika varsa ~ taşınmaz, kalkar.
+            _carry_approx_minutes(
+                list(m.get("_old_evs") or []) + list(ktff_evs or []),
+                rf_evs)
             m["olaylar"] = rf_evs
             ev_filled += 1
             print("Radyo Futbol dakikaları doldurdu: %s - %s "
@@ -3952,6 +4088,8 @@ def main():
             key = (match.get("tarih"), match.get("ev"), match.get("dep"))
             om = old_matches.get(key) or {}
             match["_old_evs"] = om.get("olaylar")
+            # Skor artışı yaklaşık gol dakikası için saklanır.
+            match["_old_skor"] = (om.get("skorEv"), om.get("skorDep"))
             # Fikstür bu sefer skor vermediyse eski skor korunur
             if match.get("skorEv") is None and om.get("skorEv") is not None:
                 match["skorEv"] = om.get("skorEv")
@@ -4008,6 +4146,9 @@ def main():
             evs = upd.get("olaylar")
             if evs and goal_coverage(evs) >= goal_coverage(
                     _ktff_only(match.get("_old_evs"))):
+                # KTFF dakikası geldiyse ~ kalkar; KTFF olayı
+                # dakikasızsa yaklaşık dakika korunur.
+                _carry_approx_minutes(match.get("_old_evs"), evs)
                 match["olaylar"] = evs
             yol = upd.pop("_yol", None)
             if evs:
@@ -4070,6 +4211,27 @@ def main():
     except Exception as e:
         print("Radyo Futbol uygulanamadı (%s); KTFF verisiyle "
               "devam ediliyor." % _err_text(e))
+
+    # 4d) Yaklaşık gol dakikası (Caner, 2026-12-26): skor
+    # artışı bu çalışmada ilk kez görülen maçta, artış anı
+    # maçın son bilinen başlangıç saatine göre dakikaya
+    # çevrilip ~ ile gösterilecek dkYaklasik alanına yazılır.
+    # Gerçek KTFF dakikası gelince olay listesi yenilenir ve
+    # ~ kalkar. Hata maç verisinin yazılmasını engellemez.
+    try:
+        stamp_now = datetime.now(KKTC_TZ)
+        for name, slug in leagues:
+            for match in league_matches.get(slug) or []:
+                old_score = match.pop("_old_skor", (None, None))
+                if "olaylar" not in match and match.get("_old_evs"):
+                    match["olaylar"] = match["_old_evs"]
+                stamp_approx_goals(match, old_score, stamp_now,
+                                   slug or name)
+    except Exception as e:
+        print("Yaklaşık dakika uygulanamadı (%s)." % _err_text(e))
+        for _name, slug in leagues:
+            for match in league_matches.get(slug) or []:
+                match.pop("_old_skor", None)
 
     # 5) Durum hesabı ve sonuç (lig sırası korunur).
     # "şimdi" burada tazelenir: detay/puan çekimi dakikalar

@@ -128,6 +128,7 @@ def run(fetch_fn=None, out_path=None, now=None):
 
     leagues = []
     league_matches = {}
+    old_scores = {}
     for lig in data["ligler"]:
         slug = lig.get("slug")
         leagues.append((lig.get("ad") or slug, slug))
@@ -135,6 +136,10 @@ def run(fetch_fn=None, out_path=None, now=None):
         lig["maclar"] = matches
         league_matches[slug] = matches
         for m in matches:
+            # Skor artışı yaklaşık gol dakikası için saklanır
+            # (Caner, 2026-12-26).
+            old_scores[id(m)] = (m.get("skorEv"), m.get("skorDep"),
+                                 slug or lig.get("ad") or "")
             # Ana betikteki düzen: mevcut olaylar "eski olay"
             # sayılır; KTFF/RF ayrımı "_rf" işaretiyle yapılır.
             m["_old_evs"] = m.pop("olaylar", None)
@@ -165,6 +170,16 @@ def run(fetch_fn=None, out_path=None, now=None):
                 m["olaylar"] = old_evs
             m.pop("_rf_evs", None)
             _finalize_fast(m, now)
+
+    # Yaklaşık gol dakikası: skor artışı bu çalışmada ilk
+    # kez görülen maçta artış anı, maçın son bilinen
+    # başlangıç saatine göre dakikaya çevrilir (~ ile
+    # gösterilir; gerçek KTFF dakikası gelince kalkar).
+    for lig in data["ligler"]:
+        for m in lig["maclar"]:
+            old_ev, old_dep, lig_key = old_scores.get(
+                id(m), (None, None, ""))
+            mg.stamp_approx_goals(m, (old_ev, old_dep), now, lig_key)
 
     if data.get("ligler") == before:
         print("Hızlı güncelleme: değişiklik yok (%.1f sn)."
