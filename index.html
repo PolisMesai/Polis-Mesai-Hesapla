@@ -37736,7 +37736,11 @@
         return (m.olaylar || []).filter(function (e) { return e.tur === "gol"; });
       }
       function mpGoalMinutesPending(m) {
-        return mpTotalGoals(m) > 0 && mpGoalEvents(m).length < mpTotalGoals(m);
+        /* Gerçek dakikası yazılı gol sayısı skoru
+           karşılamıyorsa dakikalar bekleniyor sayılır;
+           yaklaşık (~) dakika gerçek sayılmaz. */
+        var realDk = mpGoalEvents(m).filter(function (e) { return !!e.dk; }).length;
+        return mpTotalGoals(m) > 0 && realDk < mpTotalGoals(m);
       }
       function mpSearchWords(m) {
         var d = mpParseDate(m.tarih);
@@ -38050,7 +38054,20 @@
         return m ? parseInt(m[1], 10) * 10 + parseInt(m[2] || "0", 10) : 500;
       }
       function mpSortedEvents(m) {
-        return (m.olaylar || []).slice().sort(function (a, b) { return mpDkNum(a.dk) - mpDkNum(b.dk); });
+        return (m.olaylar || []).slice().sort(function (a, b) {
+          return mpDkNum(a.dk || a.dkYaklasik) - mpDkNum(b.dk || b.dkYaklasik);
+        });
+      }
+      /* Yaklaşık gol dakikası (Caner, 2026-12-26): KTFF
+         dakikası gelmediyse skor artış anından hesaplanan
+         dakika ~ işaretiyle görünür; gerçek dakika gelince
+         ~ kalkar. */
+      function mpEvDkText(e) {
+        if (!e) return "";
+        if (e.dk === "Penaltı") return "Pen.";
+        if (e.dk) return String(e.dk) + "'";
+        if (e.dkYaklasik) return "~" + String(e.dkYaklasik) + "'";
+        return "";
       }
       var MP_BALL_SVG = "<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7l3.2 2.3-1.2 3.7h-4L8.8 9.3z'/><path d='M12 3v4M20.5 9l-5.3.3M17.5 19.5 14 13M6.5 19.5 10 13M3.5 9l5.3.3'/></svg>";
       function mpEventIcon(tur) {
@@ -38097,7 +38114,9 @@
             var pen = /\(Penaltı\)/.test(e.oyuncu) ? " penaltıdan" : "";
             var kk = /kendi kalesine/.test(e.oyuncu) ? " kendi kalesine" : "";
             var ad = e.oyuncu.replace(/\s*\((Penaltı|kendi kalesine)\)/g, "");
-            return e.dk + ". dakikada " + ad + " (" + e.takim + ")" + pen + kk;
+            var dkTxt = e.dk ? e.dk + ". dakikada "
+              : (e.dkYaklasik ? "yaklaşık " + e.dkYaklasik + ". dakikada " : "");
+            return dkTxt + ad + " (" + e.takim + ")" + pen + kk;
           }).join(", ");
         }
         var live = mpIsLive(m, Date.now());
@@ -38268,7 +38287,7 @@
         if (evs.length) {
           eventsHtml = evs.map(function (e) {
             return "<div class='mp-event'><span class='mp-ev-dk'>" +
-              esc(e.dk === "Penaltı" ? "Pen." : e.dk + "'") + "</span>" +
+              esc(mpEvDkText(e)) + "</span>" +
               "<span class='mp-ev-icon'>" + mpEventIcon(e.tur) + "</span>" +
               "<div class='mp-ev-main'><div class='mp-ev-player'>" + esc(e.oyuncu) + "</div>" +
               "<div class='mp-ev-team'>" + esc(mpEventLabel(e)) + " · " + esc(e.takim) + "</div></div></div>";
@@ -40427,7 +40446,8 @@
         var player = mpCleanPlayerName(e);
         var p = mpPopScoreParts(m, item);
         var score = "Skor: " + m.ev + " " + p[0] + " - " + p[1] + " " + m.dep + ".";
-        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk) + "' " : "";
+        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk) + "' "
+          : (e.dkYaklasik ? "~" + String(e.dkYaklasik) + "' " : "");
         if (mpIsGoalEvent(e)) {
           if (mpIsPenaltyGoal(e)) {
             return dk + "Penaltı golü — " + team + ". " +
@@ -40673,7 +40693,8 @@
         var isPenalty = e.tur === "penalti" && !isGoal;
         var team = mpEventTeam(m, e);
         var player = mpCleanPlayerName(e);
-        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk) : "";
+        var dk = e.dk && norm(e.dk) !== "penalti" ? String(e.dk)
+          : (e.dkYaklasik ? "~" + String(e.dkYaklasik) : "");
         var dkPart = dk ? " · " + esc(dk) + "'" : "";
         var card = document.getElementById("mpPopCard");
         var icon = document.getElementById("mpPopIcon");
@@ -40811,7 +40832,9 @@
           parts.push((liveNow ? "Canlı maç. " : "") + m.ev + " " + se2 + ", " + m.dep + " " + sd2 + ".");
           if (goller.length) {
             parts.push("Goller: " + goller.map(function (e) {
-              return e.dk + ". dakikada " + e.oyuncu + " (" + e.takim + ")";
+              var dkTxt = e.dk ? e.dk + ". dakikada "
+                : (e.dkYaklasik ? "yaklaşık " + e.dkYaklasik + ". dakikada " : "");
+              return dkTxt + e.oyuncu + " (" + e.takim + ")";
             }).join(", ") + ".");
           }
           if (mpGoalMinutesPending(m)) {
@@ -41785,6 +41808,27 @@
                     m.olaylar = ktffEvs; changed = true;
                   }
                 } else if (rfCovers) {
+                  /* Yaklaşık dakikalar taze RF listesine taşınır;
+                     RF'de gerçek dakika varsa ~ kalkar. */
+                  var approxOld = cur.filter(function (e) {
+                    return e.tur === "gol" && e.dkYaklasik && !e.dk;
+                  });
+                  var approxUsed = {};
+                  rfEvs.forEach(function (e) {
+                    if (e.tur !== "gol" || e.dk || e.dkYaklasik) return;
+                    var pick = -1;
+                    approxOld.forEach(function (o, i) {
+                      if (pick >= 0 || approxUsed[i] || o.takim !== e.takim) return;
+                      if (o.oyuncu && o.oyuncu === e.oyuncu) pick = i;
+                    });
+                    if (pick < 0) approxOld.forEach(function (o, i) {
+                      if (pick < 0 && !approxUsed[i] && o.takim === e.takim) pick = i;
+                    });
+                    if (pick >= 0) {
+                      approxUsed[pick] = 1;
+                      e.dkYaklasik = approxOld[pick].dkYaklasik;
+                    }
+                  });
                   if (JSON.stringify(cur) !== JSON.stringify(rfEvs)) {
                     m.olaylar = rfEvs; changed = true;
                   }
