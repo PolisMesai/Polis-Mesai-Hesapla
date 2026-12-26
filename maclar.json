@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T13:54:42+02:00",
+ "guncelleme": "2026-12-26T14:01:34+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1970,7 +1970,7 @@
      "saha": "Çatalköy Nihat Bağcıer Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "erteleme": true,
@@ -1987,16 +1987,16 @@
      "saha": "Mormenekşe Cemal Balses Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     }
    ]
   },
@@ -2073,7 +2073,7 @@
      "saha": "Dipkarpaz Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/dipkarpaz-sk.webp",
      "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
     },
@@ -2085,7 +2085,7 @@
      "saha": "Akova Eray Vudalı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/bogazici-sk.webp",
      "depLogo": "armalar/kaplica-karadeniz-61-sk.webp"
     },
@@ -2097,7 +2097,7 @@
      "saha": "Tuzla Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/tuzlaspor.webp",
      "depLogo": "armalar/dika-sk.webp"
     },
@@ -2200,7 +2200,7 @@
      "saha": "Denizli Bilal İyigün Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/denizli-sk.webp",
      "depLogo": "armalar/gaziveren-sk.webp"
     },
@@ -2212,7 +2212,7 @@
      "saha": "Pınarbaşı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/ysabel-pinarbasi-csk.webp",
      "depLogo": "armalar/binatli-ysk.webp"
     },
@@ -2224,7 +2224,7 @@
      "saha": "Çamlıbel Ahmet Ratip Okkan Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/camlibel-skd.webp",
      "depLogo": "armalar/girne-halk-evi-sk.webp"
     },
