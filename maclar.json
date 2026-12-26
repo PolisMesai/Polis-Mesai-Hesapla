@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T19:10:30+02:00",
+ "guncelleme": "2026-12-26T19:17:08+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -109,7 +109,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-kucuk-ka-25425/25425",
      "olaylar": [
       {
        "dk": "19",
@@ -195,7 +194,8 @@
        "oyuncu": "Muhammet Hasan Çirkin",
        "takim": "Baf Ülkü Yurdu"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-kucuk-ka-25425/25425"
     },
     {
      "tarih": "2026-12-19",
@@ -208,7 +208,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/esentepe-kskk.webp",
      "depLogo": "armalar/aslankoy-gsd.webp",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-esentepe-25429/25429",
      "olaylar": [
       {
        "dk": "49",
@@ -222,7 +221,8 @@
        "oyuncu": "",
        "takim": "Aslanköy GSD"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-esentepe-25429/25429"
     },
     {
      "tarih": "2026-12-20",
@@ -569,7 +569,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-lefke-tsk-goc-25544/25544",
      "olaylar": [
       {
        "dk": "17",
@@ -601,7 +600,8 @@
        "oyuncu": "Mevlüt Önal",
        "takim": "Göçmenköy İYSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-lefke-tsk-goc-25544/25544"
     },
     {
      "tarih": "2026-12-19",
@@ -614,7 +614,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/gecitkale-gsk.webp",
      "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-gecitkale-gsk-25545/25545",
      "olaylar": [
       {
        "dk": "3",
@@ -706,7 +705,8 @@
        "oyuncu": "Tochi Shaun Ukpeli",
        "takim": "Geçitkale GSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-gecitkale-gsk-25545/25545"
     },
     {
      "tarih": "2026-12-19",
@@ -719,7 +719,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/akdogan-sk.webp",
      "depLogo": "armalar/mormenekse-gbsk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-akdogan-sk-mo-25546/25546",
      "olaylar": [
       {
        "dk": "14",
@@ -745,7 +744,8 @@
        "oyuncu": "Süleyman Şeb",
        "takim": "Akdoğan SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-akdogan-sk-mo-25546/25546"
     },
     {
      "tarih": "2026-12-19",
@@ -758,7 +758,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-m-haciali-yil-25548/25548",
      "olaylar": [
       {
        "dk": "29",
@@ -790,7 +789,8 @@
        "oyuncu": "Yiğit Can Ayaz",
        "takim": "M. Hacıali Yılmazköy SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-m-haciali-yil-25548/25548"
     },
     {
      "tarih": "2026-12-19",
@@ -803,7 +803,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-karaoglanoglu-25550/25550",
      "olaylar": [
       {
        "dk": "7",
@@ -925,7 +924,8 @@
        "oyuncu": "Mustafa Yaşar → Ceylan Taneri",
        "takim": "Karaoğlanoğlu SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-karaoglanoglu-25550/25550"
     },
     {
      "tarih": "2026-12-19",
@@ -938,7 +938,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-maras-gsk-dnd-25551/25551",
      "olaylar": [
       {
        "dk": "15",
@@ -976,7 +975,8 @@
        "oyuncu": "Efe Kanat",
        "takim": "DND L. Gençler Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-maras-gsk-dnd-25551/25551"
     },
     {
      "tarih": "2026-12-20",
@@ -1622,7 +1622,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-lefke-tsk-25769/25769",
      "olaylar": [
       {
        "dk": "13",
@@ -1750,7 +1749,8 @@
        "oyuncu": "Besim Özsezer",
        "takim": "Göçmenköy İYSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-lefke-tsk-25769/25769"
     },
     {
      "tarih": "2026-12-19",
@@ -1798,7 +1798,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-karaoglano-25775/25775",
      "olaylar": [
       {
        "dk": "21",
@@ -1896,7 +1895,8 @@
        "oyuncu": "Atakan Türüt → Uğur Soyak",
        "takim": "Lapta Türk Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-karaoglano-25775/25775"
     },
     {
      "tarih": "2026-12-19",
@@ -1909,7 +1909,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-maras-gsk-25776/25776",
      "olaylar": [
       {
        "dk": "39",
@@ -1977,7 +1976,8 @@
        "oyuncu": "Mustafa Eyüp Özsüner → Matsvei Melnikau",
        "takim": "DND L. Gençler Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-maras-gsk-25776/25776"
     },
     {
      "tarih": "2026-12-20",
@@ -2686,7 +2686,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/baf-ulku-yurdu.webp",
      "depLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26050/26050",
      "olaylar": [
       {
        "dk": "10",
@@ -2766,7 +2765,8 @@
        "oyuncu": "Ekrem Can → Faris Bayal",
        "takim": "M. Hacıali Yılmazköy SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26050/26050"
     },
     {
      "tarih": "2026-12-19",
@@ -2932,7 +2932,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "depLogo": "armalar/kucuk-kaymakli-tsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26060/26060",
      "olaylar": [
       {
        "dk": "28",
@@ -3036,7 +3035,8 @@
        "oyuncu": "Efekan Güler",
        "takim": "Küçük Kaymaklı TSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26060/26060"
     },
     {
      "tarih": "2026-12-19",
@@ -3151,7 +3151,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/lapta-turk-birligi-sk.webp",
      "depLogo": "armalar/alsancak-yesilova-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26070/26070",
      "olaylar": [
       {
        "dk": "9",
@@ -3249,7 +3248,8 @@
        "oyuncu": "Umut Cuma Dağlı",
        "takim": "Lapta Türk Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26070/26070"
     },
     {
      "tarih": "2026-12-19",
@@ -3262,7 +3262,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/akdeniz-spor-birligi.webp",
      "depLogo": "armalar/girne-halk-evi-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26071/26071",
      "olaylar": [
       {
        "dk": "9",
@@ -3384,7 +3383,8 @@
        "oyuncu": "Ege Uzunoğlu",
        "takim": "Akdeniz Spor Birliği"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26071/26071"
     },
     {
      "tarih": "2026-12-27",
@@ -3456,7 +3456,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/akdogan-sk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26082/26082",
      "olaylar": [
       {
        "dk": "4",
@@ -3506,7 +3505,8 @@
        "oyuncu": "Ali Kara → Aras Kanal",
        "takim": "Cihangir GSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26082/26082"
     },
     {
      "tarih": "2026-12-19",
