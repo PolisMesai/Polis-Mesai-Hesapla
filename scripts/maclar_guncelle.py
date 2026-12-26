@@ -1355,6 +1355,15 @@ def goal_coverage(events):
     return sum(1 for e in (events or []) if e.get("tur") == "gol")
 
 
+def goal_dk_coverage(events):
+    """Dakikası yazılı gol sayısı. Dakikasız gol (örn. RF'den
+    skorla gelen boş-dk olay) dakika ihtiyacını kapatmaz;
+    kapatırsa KTFF detayı bir daha çekilmez ve dakika sonsuza
+    kadar boş kalır (2026-12-26)."""
+    return sum(1 for e in (events or [])
+               if e.get("tur") == "gol" and e.get("dk"))
+
+
 def needs_events(match, old_events):
     """Detay sayfasından olay çekilmeli mi?
     - Canlı maçta her çalışmada çekilir (olaylar büyür).
@@ -1369,7 +1378,7 @@ def needs_events(match, old_events):
     total = (match.get("skorEv") or 0) + (match.get("skorDep") or 0)
     if not old_events:
         return True
-    return goal_coverage(old_events) < total
+    return goal_dk_coverage(old_events) < total
 
 
 def match_start_dt(match):
@@ -1535,10 +1544,15 @@ def needs_detail(match, old_events, now):
 def detail_priority(match, old_events, now):
     """Detay çekme önceliği: (kuşak, başlangıç anı); küçük önce.
 
-    Kuşak 0: canlı maçlar ve bitmiş ama gol dakikaları skoru
-    karşılamayan maçlar (aynı kuşakta en eski bitmiş önce).
-    Kuşak 1: başlamış ama skoru/saati eksik maçlar.
-    Kuşak 2: diğer detay ihtiyaçları."""
+    Kuşak 0: canlı maçlar.
+    Kuşak 1: son 3 gün içinde bitmiş ama gol dakikaları eksik
+    maçlar (en yeni önce). Eski birikim en eski önce sıralanınca
+    40 detay sınırına takılıp bugünkü maçlara sıra hiç gelmiyordu
+    (2026-12-26: 72 maçlık birikim, bugünkiler 62. sıradan sonra).
+    Kuşak 2: başlamış ama skoru/saati eksik maçlar.
+    Kuşak 3: daha eski, dakikası eksik bitmiş maçlar (en eski
+    önce; birikim yeni maç yokken erir).
+    Kuşak 4: diğer detay ihtiyaçları."""
     start = match_start_dt(match)
     ts = start.timestamp() if start else float("inf")
     if match.get("durum") == "canli":
@@ -1546,10 +1560,12 @@ def detail_priority(match, old_events, now):
     started = start is not None and start <= now
     if started and match.get("skorEv") is not None \
             and needs_events(match, old_events):
-        return (0, ts)
+        if now - start <= timedelta(days=3):
+            return (1, -ts)
+        return (3, ts)
     if started and (match.get("skorEv") is None or not match.get("saat")):
-        return (1, ts)
-    return (2, ts)
+        return (2, ts)
+    return (4, ts)
 
 
 def load_old():
@@ -2143,7 +2159,7 @@ def carry_forward_erteleme(old, league_matches, cutoff):
                 continue
             carried = {k: v for k, v in om.items()
                        if not k.startswith("_")}
-            carried["_href"] = None
+            carried["_href"] = om.get("detay")
             extra.setdefault(slug, []).append(carried)
     return merge_erteleme(league_matches, extra)
 
@@ -2210,7 +2226,7 @@ def apply_erteleme_history(old, league_matches, now):
                 continue
             carried = {k: v for k, v in om.items()
                        if not k.startswith("_")}
-            carried["_href"] = None
+            carried["_href"] = om.get("detay")
             carried["erteleme"] = True
             carried["tarihBekleniyor"] = True
             if not carried.get("eskiTarih"):
@@ -2227,17 +2243,15 @@ def apply_erteleme_history(old, league_matches, now):
 def _fetch_detail_urllib(match, durl, referer=None):
     """Detay sayfasını nazik urllib yoluyla çeker.
 
-    403 alınırsa 20 sn beklenip bir kez daha denenir; diğer
-    hatalarda ?tab=summary yedeği denenir."""
+    403 alınırsa beklemeden hata yükselir ve kanal zinciri
+    sıradaki kanala geçer (eskiden 20 sn beklenip yeniden
+    deneniyordu; her maçta bu bekleme bütçeyi bitiriyordu,
+    2026-12-26). Diğer hatalarda ?tab=summary yedeği denenir."""
     try:
         return fetch_detail(durl, referer=referer)
     except urllib.error.HTTPError as e:
         if e.code == 403:
-            print("Detay 403 aldı, 20 sn bekleyip yeniden "
-                  "denenecek: %s - %s"
-                  % (match.get("ev"), match.get("dep")))
-            time.sleep(20)
-            return fetch_detail(durl, referer=referer)
+            raise
         sep = "&" if "?" in durl else "?"
         return fetch_detail(durl + sep + "tab=summary",
                             referer=referer)
@@ -2310,7 +2324,7 @@ def _acceptable(match, upd):
     skor_dep = upd.get("skorDep", match.get("skorDep"))
     total = (skor_ev or 0) + (skor_dep or 0)
     if evs:
-        if total > 0 and goal_coverage(evs) < total:
+        if total > 0 and goal_dk_coverage(evs) < total:
             return False
         return True
     # Olay yok: gollü maçta kabul edilmez.
@@ -2508,14 +2522,18 @@ def _ch_browser(match, durl, referer):
         return (int(m.group(1)) if m else 0), {"_err": _err_text(e)}
 
 
+# Tarayıcı, herkese açık aracılardan önce denenir: aracılar
+# 2026-12-26 kontrolünde 401/521/"Just a moment" veriyordu ve
+# her maçta tek tek denenmeleri süre bütçesini bitirip
+# tarayıcıya sıra bırakmıyordu.
 _CHANNELS = [
     ("urllib", _ch_urllib),
     ("curl_cffi", _ch_curlcffi),
+    ("tarayıcı", _ch_browser),
     ("jina", _ch_jina),
     ("allorigins", _ch_allorigins),
     ("codetabs", _ch_codetabs),
     ("corsproxy", _ch_corsproxy),
-    ("tarayıcı", _ch_browser),
 ]
 # Aktarım ayarlıysa curl_cffi'nin hemen arkasına girer:
 # Caner'in kendi Worker'ı herkese açık aracılardan önce
@@ -2563,10 +2581,13 @@ def fetch_detail_updates(match, href, referer=None):
                     upd[k] = best[k]
             return upd
         _channel_fail[name] = _channel_fail.get(name, 0) + 1
-        if _channel_fail[name] >= 3:
+        # Kesin engel kodu (401/403/521) tek seferde kanalı
+        # bu çalışmada kapatır; her maçta yeniden denemek
+        # bütçeyi yakıyordu (2026-12-26).
+        if code in (401, 403, 521) or _channel_fail[name] >= 3:
             _channel_off.add(name)
             print("Kanal %s bu çalışmada atlanıyor "
-                  "(3 başarısızlık)" % name)
+                  "(HTTP %s)" % (name, code))
         errors.append("%s: HTTP %s" % (name, code))
         # Kabul edilmeyen kanalın saat/skor bilgisi saklanır;
         # olayları kabul edilmez, eski olaylar korunur.
@@ -3728,9 +3749,15 @@ def apply_radyo_futbol(leagues, league_matches, rf_rows):
                       "sayısı skoru aşıyor: %d > %d): %s - %s"
                       % (rf_goals, total, m.get("ev"), m.get("dep")))
                 continue
-            ktff_goals = goal_coverage(ktff_evs)
+            # KTFF kapsamı dakikayla ölçülür: dakikası boş
+            # KTFF golü, RF dakikası gelirse onunla değişir.
+            ktff_goals = goal_dk_coverage(ktff_evs)
             ktff_covers = ktff_goals >= total and (total > 0
                                                    or bool(ktff_evs))
+            # RF dakikası KTFF'ninkinden iyi değilse ve KTFF'de
+            # dakikalı gol varsa RF (boş-dk) olayları KTFF'yi ezmez.
+            if ktff_goals and goal_dk_coverage(rf_evs) <= ktff_goals:
+                continue
             rf_covers = rf_goals >= total
             if ktff_covers:
                 if rf_covers and total > 0:
@@ -3929,7 +3956,7 @@ def main():
             if match.get("skorEv") is None and om.get("skorEv") is not None:
                 match["skorEv"] = om.get("skorEv")
                 match["skorDep"] = om.get("skorDep")
-            href = match.get("_href")
+            href = match.get("_href") or match.get("detay") or om.get("detay")
             # Detay ihtiyacı KTFF olaylarına göre belirlenir:
             # RF'den doldurulmuş dakikalar KTFF detayının
             # yeniden çekilmesini engellemez (v44).
@@ -4060,7 +4087,12 @@ def main():
                 print("Eski kayıt korundu: %s" % name)
             continue
         for match in matches:
-            match.pop("_href", None)
+            # Detay bağlantısı saklanır: erteleme maçı eski
+            # kayıttan taşınınca bağlantı kayboluyor ve dakika
+            # hiç çekilemiyordu (2026-12-26 A2 maçları).
+            _href = match.pop("_href", None)
+            if _href:
+                match["detay"] = _href
             old_evs = match.pop("_old_evs", None)
             if "olaylar" not in match and old_evs:
                 match["olaylar"] = old_evs
