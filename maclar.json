@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T16:22:26+02:00",
+ "guncelleme": "2026-12-26T16:24:30+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2444,7 +2444,44 @@
      "skorDep": 4,
      "durum": "oynandi",
      "evLogo": "armalar/dumlupinar-tsk.webp",
-     "depLogo": "armalar/dogan-turk-birligi.webp"
+     "depLogo": "armalar/dogan-turk-birligi.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dumlupınar TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Doğan Türk Birliği",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Doğan Türk Birliği",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Doğan Türk Birliği",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Doğan Türk Birliği",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
