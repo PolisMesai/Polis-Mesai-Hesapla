@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T16:11:40+02:00",
+ "guncelleme": "2026-12-26T16:20:52+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2075,7 +2075,30 @@
      "skorDep": 2,
      "durum": "oynandi",
      "evLogo": "armalar/dipkarpaz-sk.webp",
-     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
+     "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dipkarpaz SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Alacan Group Türkmenköy ASK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Alacan Group Türkmenköy ASK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2087,7 +2110,16 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/bogazici-sk.webp",
-     "depLogo": "armalar/kaplica-karadeniz-61-sk.webp"
+     "depLogo": "armalar/kaplica-karadeniz-61-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Boğaziçi SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2099,7 +2131,44 @@
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/tuzlaspor.webp",
-     "depLogo": "armalar/dika-sk.webp"
+     "depLogo": "armalar/dika-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Tuzlaspor",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
@@ -2202,7 +2271,16 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/denizli-sk.webp",
-     "depLogo": "armalar/gaziveren-sk.webp"
+     "depLogo": "armalar/gaziveren-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gaziveren SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
@@ -2222,11 +2300,20 @@
      "ev": "Çamlıbel SKD",
      "dep": "Girne Halk Evi SK",
      "saha": "Çamlıbel Ahmet Ratip Okkan Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/camlibel-skd.webp",
-     "depLogo": "armalar/girne-halk-evi-sk.webp"
+     "depLogo": "armalar/girne-halk-evi-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Girne Halk Evi SK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-27",
@@ -2353,9 +2440,9 @@
      "ev": "Dumlupınar TSK",
      "dep": "Doğan Türk Birliği",
      "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 4,
+     "durum": "oynandi",
      "evLogo": "armalar/dumlupinar-tsk.webp",
      "depLogo": "armalar/dogan-turk-birligi.webp"
     },
@@ -3413,9 +3500,9 @@
      "ev": "Cihangir GSK",
      "dep": "Yeniboğaziçi DSK",
      "saha": "Cihangir Antrenman Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/cihangir-gsk.webp",
      "depLogo": "armalar/yenibogazici-dsk.webp"
     },
@@ -5705,6 +5792,19 @@
   "DIGITURK KIBRIS U17 Bölgesel Lig 1.Grup": [
    {
     "sira": 1,
+    "takim": "Baf Ülkü Yurdu",
+    "o": 6,
+    "g": 4,
+    "b": 1,
+    "m": 1,
+    "a": 11,
+    "y": 3,
+    "av": 8,
+    "p": 13,
+    "logo": "armalar/baf-ulku-yurdu.webp"
+   },
+   {
+    "sira": 2,
     "takim": "Yalova SK",
     "o": 5,
     "g": 4,
@@ -5715,19 +5815,6 @@
     "av": 15,
     "p": 12,
     "logo": "armalar/yalova-sk.webp"
-   },
-   {
-    "sira": 2,
-    "takim": "Baf Ülkü Yurdu",
-    "o": 5,
-    "g": 3,
-    "b": 1,
-    "m": 1,
-    "a": 7,
-    "y": 3,
-    "av": 4,
-    "p": 10,
-    "logo": "armalar/baf-ulku-yurdu.webp"
    },
    {
     "sira": 3,
@@ -5745,13 +5832,13 @@
    {
     "sira": 4,
     "takim": "Alayköy Gençlik SK",
-    "o": 5,
+    "o": 6,
     "g": 1,
     "b": 1,
-    "m": 3,
+    "m": 4,
     "a": 9,
-    "y": 18,
-    "av": -9,
+    "y": 22,
+    "av": -13,
     "p": 4,
     "logo": "armalar/alaykoy-genclik-sk.webp"
    },
@@ -5920,18 +6007,31 @@
    {
     "sira": 2,
     "takim": "Cihangir GSK",
-    "o": 6,
+    "o": 7,
     "g": 4,
-    "b": 1,
+    "b": 2,
     "m": 1,
     "a": 17,
     "y": 6,
     "av": 11,
-    "p": 13,
+    "p": 14,
     "logo": "armalar/cihangir-gsk.webp"
    },
    {
     "sira": 3,
+    "takim": "Yeniboğaziçi DSK",
+    "o": 7,
+    "g": 3,
+    "b": 2,
+    "m": 2,
+    "a": 19,
+    "y": 11,
+    "av": 8,
+    "p": 11,
+    "logo": "armalar/yenibogazici-dsk.webp"
+   },
+   {
+    "sira": 4,
     "takim": "Vadili TÇBSK",
     "o": 6,
     "g": 3,
@@ -5942,19 +6042,6 @@
     "av": 11,
     "p": 10,
     "logo": "armalar/vadili-tcbsk.webp"
-   },
-   {
-    "sira": 4,
-    "takim": "Yeniboğaziçi DSK",
-    "o": 6,
-    "g": 3,
-    "b": 1,
-    "m": 2,
-    "a": 19,
-    "y": 11,
-    "av": 8,
-    "p": 10,
-    "logo": "armalar/yenibogazici-dsk.webp"
    },
    {
     "sira": 5,
