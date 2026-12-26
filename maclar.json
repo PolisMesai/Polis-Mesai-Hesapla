@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T13:21:22+02:00",
+ "guncelleme": "2026-12-26T13:31:27+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1988,15 +1988,15 @@
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     }
    ]
   },
@@ -2325,9 +2325,9 @@
      "ev": "Gönyeli SK",
      "dep": "Çetinkaya TSK",
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/gonyeli-sk.webp",
      "depLogo": "armalar/cetinkaya-tsk.webp"
     },
@@ -3355,9 +3355,9 @@
      "ev": "Değirmenlik SK",
      "dep": "Akdoğan SK",
      "saha": "Demirhan Ramadan Yücel Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 3,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/akdogan-sk.webp"
     },
