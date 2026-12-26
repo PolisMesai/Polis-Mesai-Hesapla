@@ -1809,8 +1809,19 @@
       .cal-day .dnum { display: inline-block; font-weight: 700; line-height: 1.2; }
       .cal-day.weekend { background: var(--bg-soft); }
       .cal-day.holiday { border-color: var(--holiday); }
-      .cal-day.holiday .dnum { color: var(--holiday); }
-      .cal-day.today { background: var(--today-bg); outline: 2px solid var(--today-line); outline-offset: -1px; }
+      /* v253: hafta sonu ve resmî tatil aynı altın zeminle tam belli olur */
+      .cal-day.weekend {
+        background: var(--cal-weekend-bg,
+          color-mix(in srgb, var(--gold, #e8b237) 24%, var(--card)));
+      }
+      .cal-day.holiday {
+        background: var(--cal-holiday-bg,
+          color-mix(in srgb, var(--gold, #e8b237) 24%, var(--card)));
+      }
+      .cal-day.holiday { border: 2px solid var(--gold, #e8b237); }
+      .cal-day.holiday .dnum, .cal-day.holiday .hol { color: var(--gold, #9c6a0e); }
+      .cal-day.holiday .dnum { color: var(--gold, #9c6a0e); }
+      .cal-day.today { background: var(--cal-today-bg, var(--today-bg)); outline: 2px solid var(--today-line); outline-offset: -1px; }
       /* v237: kenarlar gümüş, hafta sonu ve bugün altın,
          görev noktası her modda açık mavi */
       .cal-day { border-color: var(--silver, var(--line)); }
@@ -1832,7 +1843,7 @@
       }
       .cal-day .tag .ttime { display: block; font-size: .6rem; font-weight: 400; opacity: .9; overflow-wrap: break-word; }
       .cal-day .tag.off { background: var(--ink-soft); opacity: .65; }
-      .cal-day .hol { display: block; font-size: .62rem; color: var(--holiday); line-height: 1.2; overflow-wrap: break-word; }
+      .cal-day .hol { display: block; font-size: .62rem; color: var(--gold, #9c6a0e); line-height: 1.2; overflow-wrap: break-word; }
       @media (max-width: 560px) {
         .cal-head, .cal-grid { gap: 3px; }
         .cal-day { min-height: 68px; padding: 3px 2px; font-size: .78rem; }
@@ -1869,6 +1880,20 @@
       }
       .cal-settings-btn:active { filter: brightness(.96); }
       .cal-settings-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+      /* v253: ana takvimde aylar arası geçiş okları */
+      .cal-month-btn {
+        flex: 0 0 auto; width: 2.75rem; height: 2.75rem; min-height: 2.75rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid #c0cad2; border-radius: 50%;
+        background: transparent; color: #ffffff;
+        font-size: 1.7rem; line-height: 1; font-weight: 700;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      }
+      .cal-month-btn:active { background: rgba(255,255,255,.14); }
+      .cal-month-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+      #calendarFrame .cal-title-row { gap: 8px; }
+      #calendarFrame .cal-title-row h2 { flex: 1 1 auto; text-align: center; min-width: 0; font-size: clamp(1.05rem, 5vw, 1.35rem); line-height: 1.15; }
       .cal-mark-banner {
         display: flex; align-items: center; justify-content: space-between; gap: 10px;
         margin: 0 0 10px; padding: 9px 12px; border-radius: 12px;
@@ -8479,7 +8504,9 @@
       <div class="black-frame app-only" id="calendarFrame">
       <section class="card app-only" aria-label="Aylık takvim" id="calendarCard">
         <div class="cal-title-row">
+          <button class="cal-month-btn" id="calPrevMonthBtn" type="button" aria-label="Önceki ay" title="Önceki ay">‹</button>
           <h2 id="calTitle">TAKVİM</h2>
+          <button class="cal-month-btn" id="calNextMonthBtn" type="button" aria-label="Sonraki ay" title="Sonraki ay">›</button>
           <button class="cal-settings-btn" id="calSettingsBtn" type="button" aria-haspopup="dialog" aria-label="Takvim ayarları" title="Takvim ayarları"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
         </div>
         <div class="cal-mark-banner" id="calMarkBanner" hidden>
@@ -8489,11 +8516,11 @@
         <div class="cal-head"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="legend">
-          <span><i style="background:var(--bg-soft);border:1px solid var(--line)"></i>Hafta sonu</span>
-          <span><i style="background:transparent;border:2px solid var(--holiday)"></i>Resmî tatil</span>
+          <span><i style="background:var(--cal-weekend-bg, color-mix(in srgb, var(--gold, #e8b237) 24%, var(--card)));border:1px solid var(--line)"></i>Hafta sonu</span>
+          <span><i style="background:var(--cal-holiday-bg, color-mix(in srgb, var(--gold, #e8b237) 24%, var(--card)));border:2px solid var(--gold, #e8b237)"></i>Resmî tatil</span>
           <span><i style="background:var(--primary)"></i>Seçili görev</span>
           <span><i style="background:#8b98a3"></i>Bitiş bekleniyor / seçili olmayan görev</span>
-          <span><i style="background:var(--today-bg);border:2px solid var(--today-line)"></i>Bugün</span>
+          <span><i style="background:var(--cal-today-bg, var(--today-bg));border:2px solid var(--today-line)"></i>Bugün</span>
           <span><i class="lg-dot" style="background:var(--duty-dot)" aria-hidden="true"></i>Görev</span>
           <span><i class="lg-dot lg-dot-worked" aria-hidden="true"></i>Çalışılan gün</span>
           <span><i class="lg-dot lg-dot-leave" aria-hidden="true"></i>Yıllık izin</span>
@@ -8941,6 +8968,50 @@
         <p class="hint worked-preview-row">Önizleme: 12<span class="duty-preview-dot" aria-hidden="true"></span> eklenen görev takviminde böyle görünür. Renk bu telefonda saklanır, yedeklere girer.</p>
         <div class="calset-actions">
           <button class="btn secondary" id="dutyColorResetBtn" type="button">Varsayılan Renge Dön</button>
+        </div>
+        </div>
+
+        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetDayColorsBody"><span>Bugün, Hafta Sonu ve Resmî Tatil Renkleri</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetDayColorsBody" hidden>
+        <p class="hint">Bugünün, hafta sonunun ve resmî tatilin arka plan rengini buradan ayrı ayrı seçebilirsin. Renk seçmezsen hepsi her zamanki altın renginde kalır. Renkler bu telefonda saklanır, yedeklere girer.</p>
+        <label>Bugün arka plan rengi</label>
+        <div class="calset-colors" role="group" aria-label="Bugün arka plan rengi">
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#c9930a" style="background:#c9930a" aria-label="Bugün Altın" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#00a651" style="background:#00a651" aria-label="Bugün Matrix yeşili" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#0077cc" style="background:#0077cc" aria-label="Bugün Mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#5ec7e8" style="background:#5ec7e8" aria-label="Bugün Açık mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#7b1fa2" style="background:#7b1fa2" aria-label="Bugün Mor" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#00838f" style="background:#00838f" aria-label="Bugün Turkuaz" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#c2185b" style="background:#c2185b" aria-label="Bugün Pembe" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="todayColor" data-day-color="#90a4ae" style="background:#90a4ae" aria-label="Bugün Gümüş" aria-pressed="false"></button>
+          <label class="calset-color calset-color-custom" data-day-custom-wrap="todayColor" title="Özel renk seç"><input type="color" data-day-custom="todayColor" value="#c9930a" aria-label="Bugün özel renk seç"></label>
+        </div>
+        <label>Hafta sonu arka plan rengi</label>
+        <div class="calset-colors" role="group" aria-label="Hafta sonu arka plan rengi">
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#c9930a" style="background:#c9930a" aria-label="Hafta sonu Altın" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#00a651" style="background:#00a651" aria-label="Hafta sonu Matrix yeşili" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#0077cc" style="background:#0077cc" aria-label="Hafta sonu Mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#5ec7e8" style="background:#5ec7e8" aria-label="Hafta sonu Açık mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#7b1fa2" style="background:#7b1fa2" aria-label="Hafta sonu Mor" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#00838f" style="background:#00838f" aria-label="Hafta sonu Turkuaz" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#c2185b" style="background:#c2185b" aria-label="Hafta sonu Pembe" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="weekendColor" data-day-color="#90a4ae" style="background:#90a4ae" aria-label="Hafta sonu Gümüş" aria-pressed="false"></button>
+          <label class="calset-color calset-color-custom" data-day-custom-wrap="weekendColor" title="Özel renk seç"><input type="color" data-day-custom="weekendColor" value="#c9930a" aria-label="Hafta sonu özel renk seç"></label>
+        </div>
+        <label>Resmî tatil arka plan rengi</label>
+        <div class="calset-colors" role="group" aria-label="Resmî tatil arka plan rengi">
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#c9930a" style="background:#c9930a" aria-label="Resmî tatil Altın" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#00a651" style="background:#00a651" aria-label="Resmî tatil Matrix yeşili" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#0077cc" style="background:#0077cc" aria-label="Resmî tatil Mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#5ec7e8" style="background:#5ec7e8" aria-label="Resmî tatil Açık mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#7b1fa2" style="background:#7b1fa2" aria-label="Resmî tatil Mor" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#00838f" style="background:#00838f" aria-label="Resmî tatil Turkuaz" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#c2185b" style="background:#c2185b" aria-label="Resmî tatil Pembe" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-day-field="holidayColor" data-day-color="#90a4ae" style="background:#90a4ae" aria-label="Resmî tatil Gümüş" aria-pressed="false"></button>
+          <label class="calset-color calset-color-custom" data-day-custom-wrap="holidayColor" title="Özel renk seç"><input type="color" data-day-custom="holidayColor" value="#c9930a" aria-label="Resmî tatil özel renk seç"></label>
+        </div>
+        <div class="calset-actions">
+          <button class="btn secondary" id="dayColorsResetBtn" type="button">Varsayılan Renklere Dön</button>
         </div>
         </div>
 
@@ -9572,7 +9643,7 @@
          hatırlatma penceresinin o gün kendiliğinden gösterildiğini
          işaretler ki aynı gün tekrar çıkmasın. */
       var CAL_MARKS_KEY = "mesai-hesabi-takvim-v1";
-      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       var calMarkMode = false; /* Gün işaretleme modu (yalnızca bu oturum) */
       var calInfoDateKey = ""; /* bilgi penceresi hangi gün için açıldı */
       var editingId = null;
@@ -9720,7 +9791,7 @@
 
       /* ---------- Takvim bilgi işaretleri: saklama ---------- */
       function emptyCalMarks() {
-        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       }
       function validDateKey(s) {
         if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -9814,6 +9885,28 @@
         var c = dutyColorOf();
         if (c) document.documentElement.style.setProperty("--duty-dot", c);
         else document.documentElement.style.removeProperty("--duty-dot");
+      }
+      /* Bugün / hafta sonu / resmî tatil arka plan renkleri:
+         boşsa varsayılan altın; seçim telefonda saklanır ve
+         yedeğe girer. Seçilen renk, yazılar okunacak biçimde
+         kart rengiyle karıştırılarak arka plan olur. */
+      var CAL_DAY_COLORS = ["#c9930a", "#00a651", "#0077cc", "#5ec7e8",
+        "#7b1fa2", "#00838f", "#c2185b", "#90a4ae"];
+      var CAL_DAY_FIELDS = [
+        { key: "todayColor", cssVar: "--cal-today-bg", label: "Bugün" },
+        { key: "weekendColor", cssVar: "--cal-weekend-bg", label: "Hafta sonu" },
+        { key: "holidayColor", cssVar: "--cal-holiday-bg", label: "Resmî tatil" }
+      ];
+      function dayColorOf(key) {
+        return validHexColor(calMarks[key]) ? calMarks[key].toLowerCase() : "";
+      }
+      function applyDayColors() {
+        CAL_DAY_FIELDS.forEach(function (f) {
+          var c = dayColorOf(f.key);
+          if (c) document.documentElement.style.setProperty(f.cssVar,
+            "color-mix(in srgb, " + c + " 55%, var(--card))");
+          else document.documentElement.style.removeProperty(f.cssVar);
+        });
       }
       /* Yedekten / telefondan gelen işaretler temizlenerek alınır;
          bozuk kayıt takvimi bozamaz. */
@@ -9933,6 +10026,9 @@
         if (validHexColor(raw.dutyColor)) {
           out.dutyColor = raw.dutyColor.toLowerCase();
         }
+        ["todayColor", "weekendColor", "holidayColor"].forEach(function (k) {
+          if (validHexColor(raw[k])) out[k] = raw[k].toLowerCase();
+        });
         if (Object.prototype.toString.call(raw.leaves) === "[object Array]") {
           raw.leaves.slice(0, 300).forEach(function (x) {
             if (!x || !validDateKey(x.start) || !validDateKey(x.end) || x.end < x.start) return;
@@ -9993,6 +10089,7 @@
         } catch (e) { /* okunamazsa işaretler boş başlar, hesaplar etkilenmez */ }
         applyWorkedColor();
         applyDutyColor();
+        applyDayColors();
       }
       function saveCalMarks() {
         try {
@@ -10003,6 +10100,9 @@
       function calMarksHasContent() {
         return workedColorOf() !== CAL_WORKED_DEFAULT ||
           dutyColorOf() !== "" ||
+          dayColorOf("todayColor") !== "" ||
+          dayColorOf("weekendColor") !== "" ||
+          dayColorOf("holidayColor") !== "" ||
           Object.keys(calMarks.workedOverrides).length > 0 ||
           Object.keys(calMarks.workedPatterns || {}).length > 0 ||
           Object.keys(calMarks.workedHours || {}).length > 0 ||
@@ -10020,7 +10120,7 @@
           hp: calMarks.workedHourPatterns || {},
           h: calMarks.workedHours || {}, ws: calMarks.workedStarts || {}, cp: calMarks.customPattern || null, sh: calMarks.shiftHours || 12, ss: calMarks.shiftStart || "08:00",
           ps: calMarks.workedPatternStarts || {}, hc: calMarks.workedHourColors || {},
-          c: workedColorOf(), dc: dutyColorOf(),
+          c: workedColorOf(), dc: dutyColorOf(), tc: dayColorOf("todayColor"), wc2: dayColorOf("weekendColor"), hc2: dayColorOf("holidayColor"),
           l: calMarks.leaves, b: calMarks.birthdays, r: calMarks.reminders
         }));
       }
@@ -23764,8 +23864,10 @@
         saveCalMarks();
         applyWorkedColor();
         applyDutyColor();
+        applyDayColors();
         renderWorkedColorPicker();
         renderDutyColorPicker();
+        renderDayColorPickers();
         renderWorkedPattern();
         renderCalSettingsLists();
         render();
@@ -23908,6 +24010,36 @@
             : "Eklenen görev rengi varsayılan açık maviye döndü.", true);
         }
       }
+      function renderDayColorPickers() {
+        CAL_DAY_FIELDS.forEach(function (f) {
+          var current = dayColorOf(f.key);
+          var inPalette = CAL_DAY_COLORS.indexOf(current) >= 0;
+          document.querySelectorAll("[data-day-field='" + f.key + "']").forEach(function (btn) {
+            var selected = btn.getAttribute("data-day-color") === current;
+            btn.classList.toggle("selected", selected);
+            btn.setAttribute("aria-pressed", selected ? "true" : "false");
+          });
+          var wrap = document.querySelector("[data-day-custom-wrap='" + f.key + "']");
+          var input = document.querySelector("[data-day-custom='" + f.key + "']");
+          if (wrap) {
+            wrap.classList.toggle("selected", !!current && !inPalette);
+            wrap.style.background = (current && !inPalette) ? current : "";
+          }
+          if (input && current && input.value !== current) input.value = current;
+        });
+      }
+      function setDayColor(key, color, announce) {
+        if (color !== "" && !validHexColor(color)) return;
+        calMarks[key] = color ? color.toLowerCase() : "";
+        calMarksChanged();
+        if (announce) {
+          var label = "";
+          CAL_DAY_FIELDS.forEach(function (f) { if (f.key === key) label = f.label; });
+          calSetMsg(color
+            ? label + " arka plan rengi değişti."
+            : label + " arka plan rengi varsayılan altına döndü.", true);
+        }
+      }
       function renderCalSettingsLists() {
         var leaveList = document.getElementById("leaveList");
         var bdayList = document.getElementById("bdayList");
@@ -23987,6 +24119,7 @@
         calSetMsg("", true);
         renderWorkedColorPicker();
         renderDutyColorPicker();
+        renderDayColorPickers();
         renderWorkedPattern();
         renderCalSettingsLists();
         setCalSettingsSection(focusReminder ? "calsetRemBody" : null, !!focusReminder);
@@ -24157,6 +24290,30 @@
         if (dutyReset) {
           dutyReset.addEventListener("click", function () {
             setDutyColor("", true);
+          });
+        }
+        document.querySelectorAll("[data-day-field]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setDayColor(btn.getAttribute("data-day-field"),
+              btn.getAttribute("data-day-color"), true);
+          });
+        });
+        document.querySelectorAll("[data-day-custom]").forEach(function (input) {
+          input.addEventListener("input", function () {
+            setDayColor(input.getAttribute("data-day-custom"), input.value, false);
+          });
+          input.addEventListener("change", function () {
+            setDayColor(input.getAttribute("data-day-custom"), input.value, true);
+          });
+        });
+        var dayColorsReset = document.getElementById("dayColorsResetBtn");
+        if (dayColorsReset) {
+          dayColorsReset.addEventListener("click", function () {
+            calMarks.todayColor = "";
+            calMarks.weekendColor = "";
+            calMarks.holidayColor = "";
+            calMarksChanged();
+            calSetMsg("Bugün, hafta sonu ve resmî tatil renkleri varsayılan altına döndü.", true);
           });
         }
         var remColor = CAL_REM_COLORS[0];
@@ -36909,6 +37066,15 @@
         document.getElementById("monthInput").value = n.getFullYear() + "-" + pad(n.getMonth() + 1);
         render();
       });
+      /* v253: ana takvim okları seçili ayı değiştirir; bütün sayfa aynı aya geçer */
+      function calMonthStep(step) {
+        var ym = monthOf();
+        var d = new Date(ym.y, ym.m - 1 + step, 1);
+        document.getElementById("monthInput").value = d.getFullYear() + "-" + pad(d.getMonth() + 1);
+        render();
+      }
+      document.getElementById("calPrevMonthBtn").addEventListener("click", function () { calMonthStep(-1); });
+      document.getElementById("calNextMonthBtn").addEventListener("click", function () { calMonthStep(1); });
 
       /* ---------- Açılış bilgilendirmesi: bir kez onaylanır, telefona kaydedilir ---------- */
       var APPROVAL_KEY = "mesai-hesabi-onay-v1";
@@ -43756,7 +43922,7 @@ function mpAddAsDuty(id) {
           return out;
         }, function () {
           try { localStorage.setItem(ANAHTAR, JSON.stringify(domSirasi())); } catch (e) {}
-        }, { tutamac: tutamac, kompakt: true, haric: ".cal-settings-btn" });
+        }, { tutamac: tutamac, kompakt: true, haric: ".cal-settings-btn, .cal-month-btn" });
       });
     })();
     </script>
