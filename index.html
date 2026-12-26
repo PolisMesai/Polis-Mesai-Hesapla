@@ -2000,8 +2000,44 @@
       .legend .lg-dot-rem { background: #7b1fa2; }
       .legend .lg-dot-leave { background: var(--leave-bg); border: 1.5px solid var(--leave-ink); box-sizing: border-box; }
       .cal-day { -webkit-touch-callout: none; }
+      /* Düğme ve takvim yazıları uzun basınca seçilemez;
+         telefonun "Kopyala / Tümünü seç / Web arama" balonu
+         çıkmaz. Yazı kutuları (input/textarea) seçilebilir kalır. */
+      button, .cal-day, .calinfo-panel, .sheet-close {
+        -webkit-user-select: none; user-select: none;
+        -webkit-touch-callout: none;
+      }
+      .calinfo-panel input, .calinfo-panel textarea {
+        -webkit-user-select: text; user-select: text;
+      }
       .cal-day-menu-actions { display: grid; gap: 10px; margin-top: 14px; }
       .cal-day-menu-actions .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
+      /* Uzun basma penceresindeki gün kayıtları: dokununca seçilir */
+      .cal-day-records { display: grid; gap: 8px; margin-top: 14px; max-height: 30vh; overflow-y: auto; }
+      .cal-day-records:empty { display: none; }
+      .cal-day-record {
+        display: flex; align-items: center; gap: 10px; width: 100%;
+        text-align: left; padding: 12px 14px; border-radius: 14px;
+        border: 1.5px solid var(--line); background: var(--bg-soft);
+        color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+      }
+      .cal-day-record .rec-check {
+        flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+        border: 2px solid var(--line); display: grid; place-items: center;
+        font-size: 1rem; line-height: 1; color: #ffffff;
+      }
+      .cal-day-record.selected { border-color: var(--gold, #e8b237); }
+      .cal-day-record.selected .rec-check { background: var(--primary, #0a2a5e); border-color: var(--primary, #0a2a5e); }
+      .cal-day-record .rec-sub { display: block; font-weight: 600; font-size: .85rem; opacity: .8; margin-top: 2px; }
+      #calDayMenuTitle { padding: 0 44px; }
+      .cal-day-ops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
+      .cal-day-ops .btn { min-height: 48px; padding: 6px 2px; font-size: .92rem; }
+      .cal-day-ops .btn:disabled { opacity: .45; }
+      .cal-day-menu-msg { margin-top: 10px; font-weight: 700; }
+      .cal-day-menu-msg:empty { display: none; }
+      .cal-day-confirm { display: grid; gap: 10px; margin-top: 14px; }
+      .cal-day-confirm[hidden] { display: none; }
+      .cal-day-confirm .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
       .odeneksiz-row { display: flex; align-items: center; gap: 10px; margin: 12px 2px 4px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg-soft); font-weight: 800; cursor: pointer; }
       .odeneksiz-row input { width: 26px; height: 26px; flex: 0 0 auto; accent-color: var(--primary); }
       .odeneksiz-row small { display: block; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
@@ -9079,6 +9115,22 @@
           <button class="btn" id="calDayMenuDutyBtn" type="button">Görev Ekle</button>
           <button class="btn" id="calDayMenuRemBtn" type="button">Hatırlatma</button>
           <button class="btn" id="calDayMenuWorkedBtn" type="button">Çalışılan Gün</button>
+        </div>
+        <div class="cal-day-records" id="calDayRecords" role="group" aria-label="Bu gündeki kayıtlar"></div>
+        <div class="cal-day-ops" role="group" aria-label="Seçili kayıt işlemleri">
+          <button class="btn secondary" id="calDayCopyBtn" type="button">Kopyala</button>
+          <button class="btn secondary" id="calDayMoveBtn" type="button">Taşı</button>
+          <button class="btn secondary" id="calDayPasteBtn" type="button">Yapıştır</button>
+          <button class="btn secondary" id="calDayShareBtn" type="button">Paylaş</button>
+          <button class="btn secondary" id="calDayDeleteBtn" type="button">Sil</button>
+        </div>
+        <p class="cal-day-menu-msg" id="calDayMenuMsg" role="status"></p>
+        <div class="cal-day-confirm" id="calDayConfirm" hidden>
+          <p class="cal-day-menu-msg" id="calDayConfirmText"></p>
+          <button class="btn" id="calDayConfirmYesBtn" type="button">Evet, Sil</button>
+          <button class="btn secondary" id="calDayConfirmNoBtn" type="button">Vazgeç</button>
+        </div>
+        <div class="cal-day-menu-actions">
           <button class="btn secondary" id="calDayMenuCancelBtn" type="button">Kapat</button>
         </div>
       </div>
@@ -22746,8 +22798,82 @@
       }
 
       var calDayMenuDateKey = "";
+      /* Uzun basma penceresi kayıt işlemleri: o gündeki görev,
+         hatırlatma, özel gün/doğum günü, yıllık izin ve çalışılan
+         gün işareti listelenir; dokunulan kayıtlar seçilir.
+         Kopyala/Taşı seçilenleri alır, başka güne uzun basıp
+         Yapıştır deyince kayıtlar gün farkı kadar kayarak o güne
+         yazılır. Görev bütün olarak kayar; çok günlü görevde her
+         günün parçası bulunduğu günün çarpanıyla hesaplanır
+         (dutySegments), Maç sabit saati yeni güne göre seçilir.
+         Paylaş mevcut görev paylaşımını açar; Sil tekrar sorar. */
+      var calDaySelected = {};
+      var calDayMenuOpenedAt = 0;
+      var calDayClipboard = null; /* {mode:"copy"|"move", source, items:[{type,id,hours,start}]} */
+      function calDayRecordsOf(dateKey) {
+        var out = [];
+        dutiesOnDate(dateKey).slice().sort(function (a, b) {
+          return String(a.start || "99:99").localeCompare(String(b.start || "99:99")) ||
+            String(a.title || "").localeCompare(String(b.title || ""), "tr");
+        }).forEach(function (d) {
+          var sub = d.start ? d.start + (d.end ? " – " + d.end : "") : "";
+          if (dutyEndOffset(d) > 0) sub += (sub ? " · " : "") + dutyDateRangeDots(d);
+          out.push({ type: "duty", id: d.id, label: dutyDisplayTitle(d.title, matchPeriodOf(d)), sub: sub });
+        });
+        remindersOnDate(dateKey).forEach(function (r) {
+          out.push({ type: "rem", id: r.id, label: "Hatırlatma: " + r.text, sub: r.yearly ? "Her yıl" : "" });
+        });
+        birthdaysOnDate(dateKey).forEach(function (b) {
+          out.push({ type: "bday", id: b.id, label: "Doğum günü: " + b.name, sub: "" });
+        });
+        var leave = leaveOnDate(dateKey);
+        if (leave) {
+          out.push({ type: "leave", id: leave.id,
+            label: "Yıllık izin" + (leave.note ? ": " + leave.note : ""),
+            sub: fmtDateDots(leave.start) + " - " + fmtDateDots(leave.end) });
+        }
+        if (isWorkedDay(dateKey)) {
+          out.push({ type: "worked", id: dateKey, label: "Çalışılan gün",
+            sub: fmt(workedDayHours(dateKey)) + " saat" });
+        }
+        return out;
+      }
+      function calDayMenuMsg(text) {
+        var el = document.getElementById("calDayMenuMsg");
+        if (el) el.textContent = text || "";
+      }
+      function calDaySelectedItems() {
+        return calDayRecordsOf(calDayMenuDateKey).filter(function (r) {
+          return calDaySelected[r.type + ":" + r.id];
+        });
+      }
+      function renderCalDayRecords() {
+        var box = document.getElementById("calDayRecords");
+        if (!box) return;
+        box.innerHTML = "";
+        calDayRecordsOf(calDayMenuDateKey).forEach(function (r) {
+          var key = r.type + ":" + r.id;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cal-day-record" + (calDaySelected[key] ? " selected" : "");
+          btn.setAttribute("aria-pressed", calDaySelected[key] ? "true" : "false");
+          btn.setAttribute("data-rec-key", key);
+          btn.innerHTML = "<span class='rec-check' aria-hidden='true'>" +
+            (calDaySelected[key] ? "✓" : "") + "</span><span>" + esc(r.label) +
+            (r.sub ? "<span class='rec-sub'>" + esc(r.sub) + "</span>" : "") + "</span>";
+          btn.addEventListener("click", function () {
+            if (calDaySelected[key]) delete calDaySelected[key];
+            else calDaySelected[key] = true;
+            renderCalDayRecords();
+          });
+          box.appendChild(btn);
+        });
+        var pasteBtn = document.getElementById("calDayPasteBtn");
+        if (pasteBtn) pasteBtn.disabled = !calDayClipboard;
+      }
       function openCalDayMenu(dateKey) {
         calDayMenuDateKey = dateKey;
+        calDaySelected = {};
         var overlay = document.getElementById("calDayMenuOverlay");
         if (!overlay) return;
         var title = document.getElementById("calDayMenuTitle");
@@ -22755,6 +22881,15 @@
         var workedBtn = document.getElementById("calDayMenuWorkedBtn");
         if (workedBtn) workedBtn.textContent = isWorkedDay(dateKey)
           ? "Çalışılan Gün İşaretini Kaldır" : "Çalışılan Gün";
+        var confirm = document.getElementById("calDayConfirm");
+        if (confirm) confirm.hidden = true;
+        calDayMenuMsg(calDayClipboard
+          ? (calDayClipboard.mode === "move"
+            ? "Taşınacak kayıt hazır; Yapıştır'a basarsan bu güne taşınır."
+            : "Kopyalanan kayıt hazır; Yapıştır'a basarsan bu güne yazılır.")
+          : "");
+        renderCalDayRecords();
+        calDayMenuOpenedAt = Date.now();
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
       }
@@ -22767,9 +22902,169 @@
           document.body.classList.remove("sheet-open");
         }
       }
+      function calDayAfterChange() {
+        saveDuties();
+        saveCalMarks();
+        render();
+        maybeAutoSnapshot(false);
+      }
+      function calDayTake(mode) {
+        var items = calDaySelectedItems();
+        if (!items.length) {
+          calDayMenuMsg("Önce listeden kayıt seç.");
+          return;
+        }
+        calDayClipboard = {
+          mode: mode, source: calDayMenuDateKey,
+          items: items.map(function (r) {
+            var item = { type: r.type, id: r.id };
+            if (r.type === "worked") {
+              item.hours = (calMarks.workedHours || {})[calDayMenuDateKey];
+              item.start = (calMarks.workedStarts || {})[calDayMenuDateKey];
+            }
+            return item;
+          })
+        };
+        closeCalDayMenu();
+        aiVoiceToast(mode === "move"
+          ? "Taşınacak kayıt alındı. Taşıyacağın güne basılı tutup Yapıştır'a bas."
+          : "Kayıt kopyalandı. Yapıştıracağın güne basılı tutup Yapıştır'a bas.");
+      }
+      function calDayUnmarkWorked(dateKey) {
+        if (defaultWorkedDay(dateKey)) calMarks.workedOverrides[dateKey] = false;
+        else delete calMarks.workedOverrides[dateKey];
+        if (calMarks.workedHours) delete calMarks.workedHours[dateKey];
+        if (calMarks.workedStarts) delete calMarks.workedStarts[dateKey];
+      }
+      function calDayPaste() {
+        if (!calDayClipboard) {
+          calDayMenuMsg("Önce bir günden kayıt kopyala veya taşı.");
+          return;
+        }
+        var target = calDayMenuDateKey;
+        var delta = dayDiffStr(calDayClipboard.source, target);
+        var move = calDayClipboard.mode === "move";
+        calDayClipboard.items.forEach(function (item) {
+          if (item.type === "duty") {
+            var duty = null;
+            state.duties.forEach(function (x) { if (x.id === item.id) duty = x; });
+            if (!duty) return;
+            if (move) {
+              duty.date = addDaysKey(duty.date, delta);
+              if (duty.endDate) duty.endDate = addDaysKey(duty.endDate, delta);
+              if (!isDutyCompleted(duty)) duty.selected = false;
+            } else {
+              var clone = JSON.parse(JSON.stringify(duty));
+              clone.id = state.nextId++;
+              clone.date = addDaysKey(clone.date, delta);
+              if (clone.endDate) clone.endDate = addDaysKey(clone.endDate, delta);
+              if (!isDutyCompleted(clone)) clone.selected = false;
+              state.duties.push(clone);
+            }
+          } else if (item.type === "rem") {
+            var rem = null;
+            calMarks.reminders.forEach(function (x) { if (x.id === item.id) rem = x; });
+            if (!rem) return;
+            if (move) rem.date = addDaysKey(rem.date, delta);
+            else calMarks.reminders.push({ id: calMarks.nextId++,
+              date: addDaysKey(rem.date, delta), text: rem.text,
+              color: rem.color, yearly: rem.yearly });
+          } else if (item.type === "bday") {
+            var bday = null;
+            calMarks.birthdays.forEach(function (x) { if (x.id === item.id) bday = x; });
+            if (!bday) return;
+            var tp = target.split("-");
+            if (move) { bday.day = +tp[2]; bday.month = +tp[1]; }
+            else calMarks.birthdays.push({ id: calMarks.nextId++,
+              name: bday.name, day: +tp[2], month: +tp[1], year: bday.year });
+          } else if (item.type === "leave") {
+            var leave = null;
+            calMarks.leaves.forEach(function (x) { if (x.id === item.id) leave = x; });
+            if (!leave) return;
+            if (move) {
+              leave.start = addDaysKey(leave.start, delta);
+              leave.end = addDaysKey(leave.end, delta);
+            } else calMarks.leaves.push({ id: calMarks.nextId++,
+              start: addDaysKey(leave.start, delta),
+              end: addDaysKey(leave.end, delta), note: leave.note });
+          } else if (item.type === "worked") {
+            if (defaultWorkedDay(target)) delete calMarks.workedOverrides[target];
+            else calMarks.workedOverrides[target] = true;
+            if (!calMarks.workedHours) calMarks.workedHours = {};
+            if (!calMarks.workedStarts) calMarks.workedStarts = {};
+            if (typeof item.hours === "number") calMarks.workedHours[target] = item.hours;
+            else delete calMarks.workedHours[target];
+            if (item.start) calMarks.workedStarts[target] = item.start;
+            else delete calMarks.workedStarts[target];
+            if (move && calDayClipboard.source !== target) {
+              calDayUnmarkWorked(calDayClipboard.source);
+            }
+          }
+        });
+        var wasMove = move;
+        calDayClipboard = null;
+        calDayAfterChange();
+        closeCalDayMenu();
+        aiVoiceToast(wasMove ? "Kayıt bu güne taşındı." : "Kayıt bu güne yapıştırıldı.");
+      }
+      function calDayShare() {
+        var duties = calDaySelectedItems().filter(function (r) {
+          return r.type === "duty";
+        }).map(function (r) {
+          var duty = null;
+          state.duties.forEach(function (x) { if (x.id === r.id) duty = x; });
+          return duty;
+        }).filter(Boolean);
+        if (!duties.length) {
+          calDayMenuMsg("Paylaşmak için listeden görev seç.");
+          return;
+        }
+        closeCalDayMenu();
+        if (duties.length === 1) openDutyShare(duties[0]);
+        else openDutyShareCombined(duties);
+      }
+      function calDayDeleteAsk() {
+        var items = calDaySelectedItems();
+        if (!items.length) {
+          calDayMenuMsg("Önce listeden kayıt seç.");
+          return;
+        }
+        var confirm = document.getElementById("calDayConfirm");
+        var text = document.getElementById("calDayConfirmText");
+        if (text) text.textContent = items.length === 1
+          ? "Seçili kayıt silinsin mi?" : items.length + " kayıt silinsin mi?";
+        if (confirm) confirm.hidden = false;
+      }
+      function calDayDelete() {
+        calDaySelectedItems().forEach(function (r) {
+          if (r.type === "duty") {
+            state.duties = state.duties.filter(function (x) { return x.id !== r.id; });
+          } else if (r.type === "rem") {
+            calMarks.reminders = calMarks.reminders.filter(function (x) { return x.id !== r.id; });
+          } else if (r.type === "bday") {
+            calMarks.birthdays = calMarks.birthdays.filter(function (x) { return x.id !== r.id; });
+          } else if (r.type === "leave") {
+            calMarks.leaves = calMarks.leaves.filter(function (x) { return x.id !== r.id; });
+          } else if (r.type === "worked") {
+            calDayUnmarkWorked(calDayMenuDateKey);
+          }
+        });
+        calDayAfterChange();
+        closeCalDayMenu();
+        aiVoiceToast("Seçili kayıt silindi.");
+      }
       (function wireCalDayMenu() {
         var overlay = document.getElementById("calDayMenuOverlay");
         if (!overlay) return;
+        overlay.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
+        /* Uzun basan parmak kalkınca gelen dokunuş, pencerenin
+           altında kalan kaydı/düğmeyi kendiliğinden seçmesin */
+        overlay.addEventListener("click", function (ev) {
+          if (Date.now() - calDayMenuOpenedAt < 600) {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
+        }, true);
         document.getElementById("calDayMenuClose").addEventListener("click", closeCalDayMenu);
         document.getElementById("calDayMenuCancelBtn").addEventListener("click", closeCalDayMenu);
         overlay.addEventListener("click", function (ev) {
@@ -22789,6 +23084,16 @@
           var dateKey = calDayMenuDateKey || todayKey();
           closeCalDayMenu();
           toggleWorkedDay(dateKey);
+        });
+        document.getElementById("calDayCopyBtn").addEventListener("click", function () { calDayTake("copy"); });
+        document.getElementById("calDayMoveBtn").addEventListener("click", function () { calDayTake("move"); });
+        document.getElementById("calDayPasteBtn").addEventListener("click", calDayPaste);
+        document.getElementById("calDayShareBtn").addEventListener("click", calDayShare);
+        document.getElementById("calDayDeleteBtn").addEventListener("click", calDayDeleteAsk);
+        document.getElementById("calDayConfirmYesBtn").addEventListener("click", calDayDelete);
+        document.getElementById("calDayConfirmNoBtn").addEventListener("click", function () {
+          var confirm = document.getElementById("calDayConfirm");
+          if (confirm) confirm.hidden = true;
         });
       })();
       function handleCalDayTap(dateKey) {
