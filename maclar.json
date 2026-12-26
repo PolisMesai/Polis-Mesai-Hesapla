@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T16:01:12+02:00",
+ "guncelleme": "2026-12-26T16:11:40+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1968,9 +1968,9 @@
      "ev": "Düzkaya KOSK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 2,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "erteleme": true,
@@ -1988,15 +1988,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
-     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
@@ -2071,9 +2071,9 @@
      "ev": "Dipkarpaz SK",
      "dep": "Alacan Group Türkmenköy ASK",
      "saha": "Dipkarpaz Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 2,
+     "durum": "oynandi",
      "evLogo": "armalar/dipkarpaz-sk.webp",
      "depLogo": "armalar/alacan-group-turkmenkoy-ask.webp"
     },
@@ -2210,9 +2210,9 @@
      "ev": "Ysabel Pınarbaşı ÇSK",
      "dep": "Binatlı YSK",
      "saha": "Pınarbaşı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/ysabel-pinarbasi-csk.webp",
      "depLogo": "armalar/binatli-ysk.webp"
     },
@@ -2635,9 +2635,9 @@
      "ev": "M. Hacıali Yılmazköy SK",
      "dep": "Lefke TSK",
      "saha": "Güzelyurt Besim Erdenay Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/lefke-tsk.webp"
     },
@@ -5151,6 +5151,19 @@
    },
    {
     "sira": 5,
+    "takim": "Düzkaya KOSK",
+    "o": 14,
+    "g": 7,
+    "b": 5,
+    "m": 2,
+    "a": 35,
+    "y": 10,
+    "av": 25,
+    "p": 26,
+    "logo": "armalar/duzkaya-kosk.webp"
+   },
+   {
+    "sira": 6,
     "takim": "Yeniboğaziçi DSK",
     "o": 14,
     "g": 7,
@@ -5163,7 +5176,7 @@
     "logo": "armalar/yenibogazici-dsk.webp"
    },
    {
-    "sira": 6,
+    "sira": 7,
     "takim": "DND L. Gençler Birliği SK",
     "o": 14,
     "g": 7,
@@ -5174,19 +5187,6 @@
     "av": 14,
     "p": 24,
     "logo": "armalar/dnd-l-gencler-birligi-sk.webp"
-   },
-   {
-    "sira": 7,
-    "takim": "Düzkaya KOSK",
-    "o": 13,
-    "g": 6,
-    "b": 5,
-    "m": 2,
-    "a": 33,
-    "y": 10,
-    "av": 23,
-    "p": 23,
-    "logo": "armalar/duzkaya-kosk.webp"
    },
    {
     "sira": 8,
@@ -5269,13 +5269,13 @@
    {
     "sira": 14,
     "takim": "Çello Dikmen Gücü SK",
-    "o": 13,
+    "o": 14,
     "g": 1,
     "b": 2,
-    "m": 10,
+    "m": 11,
     "a": 22,
-    "y": 45,
-    "av": -23,
+    "y": 47,
+    "av": -25,
     "p": 5,
     "logo": "armalar/cello-dikmen-gucu-sk.webp"
    },
@@ -5454,6 +5454,19 @@
    },
    {
     "sira": 3,
+    "takim": "Girne Halk Evi SK",
+    "o": 10,
+    "g": 5,
+    "b": 3,
+    "m": 2,
+    "a": 17,
+    "y": 10,
+    "av": 7,
+    "p": 18,
+    "logo": "armalar/girne-halk-evi-sk.webp"
+   },
+   {
+    "sira": 4,
     "takim": "Ortaköy SK",
     "o": 9,
     "g": 5,
@@ -5466,7 +5479,7 @@
     "logo": "armalar/ortakoy-sk.webp"
    },
    {
-    "sira": 4,
+    "sira": 5,
     "takim": "Binatlı YSK",
     "o": 10,
     "g": 4,
@@ -5477,19 +5490,6 @@
     "av": 12,
     "p": 16,
     "logo": "armalar/binatli-ysk.webp"
-   },
-   {
-    "sira": 5,
-    "takim": "Girne Halk Evi SK",
-    "o": 9,
-    "g": 4,
-    "b": 3,
-    "m": 2,
-    "a": 16,
-    "y": 10,
-    "av": 6,
-    "p": 15,
-    "logo": "armalar/girne-halk-evi-sk.webp"
    },
    {
     "sira": 6,
@@ -5546,13 +5546,13 @@
    {
     "sira": 10,
     "takim": "Çamlıbel SKD",
-    "o": 9,
+    "o": 10,
     "g": 0,
     "b": 4,
-    "m": 5,
+    "m": 6,
     "a": 8,
-    "y": 21,
-    "av": -13,
+    "y": 22,
+    "av": -14,
     "p": 4,
     "logo": "armalar/camlibel-skd.webp"
    },
@@ -5586,6 +5586,19 @@
    },
    {
     "sira": 2,
+    "takim": "Doğan Türk Birliği",
+    "o": 13,
+    "g": 7,
+    "b": 5,
+    "m": 1,
+    "a": 28,
+    "y": 12,
+    "av": 16,
+    "p": 26,
+    "logo": "armalar/dogan-turk-birligi.webp"
+   },
+   {
+    "sira": 3,
     "takim": "Çetinkaya TSK",
     "o": 13,
     "g": 8,
@@ -5596,19 +5609,6 @@
     "av": 17,
     "p": 25,
     "logo": "armalar/cetinkaya-tsk.webp"
-   },
-   {
-    "sira": 3,
-    "takim": "Doğan Türk Birliği",
-    "o": 12,
-    "g": 6,
-    "b": 5,
-    "m": 1,
-    "a": 24,
-    "y": 11,
-    "av": 13,
-    "p": 23,
-    "logo": "armalar/dogan-turk-birligi.webp"
    },
    {
     "sira": 4,
@@ -5651,19 +5651,6 @@
    },
    {
     "sira": 7,
-    "takim": "Dumlupınar TSK",
-    "o": 12,
-    "g": 4,
-    "b": 1,
-    "m": 7,
-    "a": 20,
-    "y": 24,
-    "av": -4,
-    "p": 13,
-    "logo": "armalar/dumlupinar-tsk.webp"
-   },
-   {
-    "sira": 8,
     "takim": "Göçmenköy İYSK",
     "o": 12,
     "g": 4,
@@ -5674,6 +5661,19 @@
     "av": -6,
     "p": 13,
     "logo": "armalar/gocmenkoy-iysk.webp"
+   },
+   {
+    "sira": 8,
+    "takim": "Dumlupınar TSK",
+    "o": 13,
+    "g": 4,
+    "b": 1,
+    "m": 8,
+    "a": 21,
+    "y": 28,
+    "av": -7,
+    "p": 13,
+    "logo": "armalar/dumlupinar-tsk.webp"
    },
    {
     "sira": 9,
@@ -5732,14 +5732,14 @@
    {
     "sira": 3,
     "takim": "Lefke TSK",
-    "o": 4,
+    "o": 5,
     "g": 3,
-    "b": 0,
+    "b": 1,
     "m": 1,
     "a": 8,
     "y": 5,
     "av": 3,
-    "p": 9,
+    "p": 10,
     "logo": "armalar/lefke-tsk.webp"
    },
    {
@@ -5758,14 +5758,14 @@
    {
     "sira": 5,
     "takim": "M. Hacıali Yılmazköy SK",
-    "o": 5,
+    "o": 6,
     "g": 0,
-    "b": 0,
+    "b": 1,
     "m": 5,
     "a": 3,
     "y": 16,
     "av": -13,
-    "p": 0,
+    "p": 1,
     "logo": "armalar/m-haciali-yilmazkoy-sk.webp"
    }
   ],
