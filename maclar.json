@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T17:51:56+02:00",
+ "guncelleme": "2026-12-26T18:01:15+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1988,15 +1988,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     }
    ]
   },
@@ -2288,7 +2288,7 @@
      "ev": "Ysabel Pınarbaşı ÇSK",
      "dep": "Binatlı YSK",
      "saha": "Pınarbaşı Stadı",
-     "skorEv": 0,
+     "skorEv": 2,
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/ysabel-pinarbasi-csk.webp",
@@ -5634,19 +5634,32 @@
    },
    {
     "sira": 5,
-    "takim": "Binatlı YSK",
+    "takim": "Ysabel Pınarbaşı ÇSK",
     "o": 10,
-    "g": 4,
-    "b": 4,
-    "m": 2,
-    "a": 27,
-    "y": 15,
-    "av": 12,
+    "g": 5,
+    "b": 1,
+    "m": 4,
+    "a": 19,
+    "y": 21,
+    "av": -2,
     "p": 16,
-    "logo": "armalar/binatli-ysk.webp"
+    "logo": "armalar/ysabel-pinarbasi-csk.webp"
    },
    {
     "sira": 6,
+    "takim": "Binatlı YSK",
+    "o": 10,
+    "g": 4,
+    "b": 3,
+    "m": 3,
+    "a": 27,
+    "y": 17,
+    "av": 10,
+    "p": 15,
+    "logo": "armalar/binatli-ysk.webp"
+   },
+   {
+    "sira": 7,
     "takim": "Yalova SK",
     "o": 9,
     "g": 4,
@@ -5657,19 +5670,6 @@
     "av": -1,
     "p": 14,
     "logo": "armalar/yalova-sk.webp"
-   },
-   {
-    "sira": 7,
-    "takim": "Ysabel Pınarbaşı ÇSK",
-    "o": 10,
-    "g": 4,
-    "b": 2,
-    "m": 4,
-    "a": 17,
-    "y": 21,
-    "av": -4,
-    "p": 14,
-    "logo": "armalar/ysabel-pinarbasi-csk.webp"
    },
    {
     "sira": 8,
