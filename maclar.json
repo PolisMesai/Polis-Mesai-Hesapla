@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T13:51:32+02:00",
+ "guncelleme": "2026-12-26T13:52:40+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2329,7 +2329,23 @@
      "skorDep": 1,
      "durum": "oynandi",
      "evLogo": "armalar/gonyeli-sk.webp",
-     "depLogo": "armalar/cetinkaya-tsk.webp"
+     "depLogo": "armalar/cetinkaya-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Gönyeli SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çetinkaya TSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
