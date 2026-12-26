@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T14:21:15+02:00",
+ "guncelleme": "2026-12-26T14:31:35+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -1988,15 +1988,15 @@
      "skorEv": null,
      "skorDep": null,
      "durum": "canli",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
-     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "ertelemeSebepArama": "2026-12-24T11:01:10+02:00"
     }
    ]
   },
@@ -2355,7 +2355,7 @@
      "saha": "Maraş Necip Halil Kartal Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/dumlupinar-tsk.webp",
      "depLogo": "armalar/dogan-turk-birligi.webp"
     },
@@ -2625,7 +2625,7 @@
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/alaykoy-genclik-sk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp"
     },
@@ -2637,7 +2637,7 @@
      "saha": "Güzelyurt Besim Erdenay Sahası",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/lefke-tsk.webp"
     },
@@ -3415,7 +3415,7 @@
      "saha": "Cihangir Antrenman Sahası",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/cihangir-gsk.webp",
      "depLogo": "armalar/yenibogazici-dsk.webp"
     },
