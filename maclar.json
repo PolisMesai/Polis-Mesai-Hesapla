@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-26T16:20:52+02:00",
+ "guncelleme": "2026-12-26T16:22:26+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2710,11 +2710,41 @@
      "ev": "Alayköy Gençlik SK",
      "dep": "Baf Ülkü Yurdu",
      "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 4,
+     "durum": "oynandi",
      "evLogo": "armalar/alaykoy-genclik-sk.webp",
-     "depLogo": "armalar/baf-ulku-yurdu.webp"
+     "depLogo": "armalar/baf-ulku-yurdu.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Baf Ülkü Yurdu",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
