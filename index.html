@@ -2001,6 +2001,17 @@
         margin: 0; padding: 0; border: none; opacity: 0; cursor: pointer;
       }
       .worked-preview-row { margin-top: 8px; }
+      /* Çalışma saatine göre ayrı renk (isteğe bağlı): her saat
+         değeri bir satırda, hazır palet + özel renk + varsayılan */
+      .worked-hour-color-row {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+        margin-top: 10px; padding: 10px 12px;
+        border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--bg-soft);
+      }
+      .worked-hour-color-label { font-weight: 800; color: var(--ink); min-width: 74px; }
+      .worked-hour-color-row .calset-colors { margin-top: 0; }
+      .worked-hour-color-row .btn { min-height: 40px; }
       .worked-preview {
         display: inline-flex; align-items: center; justify-content: center;
         width: 27px; height: 27px; border-radius: 50%; margin: 0 2px;
@@ -2032,6 +2043,30 @@
       }
       .calset-panel h3 { margin: 20px 0 4px; font-size: 1rem; color: var(--primary-dark); text-transform: uppercase; letter-spacing: .2px; }
       .calset-panel h3:first-of-type { margin-top: 12px; }
+      /* Takvim ayarı başlıkları açılır kapanırdır: başlığa dokununca
+         bölüm açılır, bir başlık açılınca diğerleri kapanır. */
+      .calset-panel h3.calset-section-head { margin: 12px 0 0; }
+      .calset-panel h3.calset-section-head:first-of-type { margin-top: 12px; }
+      .calset-section-toggle {
+        width: 100%; box-sizing: border-box; min-height: 52px;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        padding: 10px 12px; font: inherit; font-size: 1rem; font-weight: 900;
+        text-align: left; text-transform: uppercase; letter-spacing: .2px;
+        color: var(--primary-dark); background: var(--primary-soft);
+        border: 1px solid var(--line); border-radius: 12px; cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .calset-section-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .calset-section-icon {
+        flex: 0 0 auto; width: 32px; height: 32px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1.5px solid var(--line); border-radius: 10px;
+        background: var(--card); color: var(--primary-dark);
+      }
+      .calset-section-arrow { display: inline-block; font-size: 1rem; line-height: 1; font-weight: 900; }
+      .calset-section-toggle[aria-expanded="true"] .calset-section-arrow { transform: rotate(180deg); }
+      .calset-section-body { padding-top: 4px; }
+      .calset-section-body[hidden] { display: none !important; }
       .calset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .calset-actions .btn { flex: 1 1 160px; }
       .calset-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
@@ -8824,8 +8859,12 @@
         </div>
         <p class="sheet-hint">Buradaki işaretler yalnızca bilgi amaçlıdır; normal mesai saatinden ve hiçbir hesaptan düşülmez.</p>
 
-        <h3>Çalışılan Günler</h3>
+        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetWorkedBody"><span>Çalışılan Günler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetWorkedBody" hidden>
         <p class="hint">Çalışma düzenini seçersen seçili ayın günleri kendiliğinden işaretlenir: Vardiya 1'de ayın 1, 4, 7, 10... günleri, Vardiya 2'de 2, 5, 8, 11..., Vardiya 3'te 3, 6, 9, 12... (üç günde bir); Mesai (Hafta İçi) düzeninde hafta içi günler resmî tatiller hariç işaretlenir. Düzen yalnızca seçili ayı etkiler, diğer ayların işaretleri değişmez. Gün sayısının arkası seçtiğin rengin çok açık tonunda küçük bir daire olur, sayı aynı rengin koyu tonuyla yazılır; bu işaret tek başına hücrenin tamamını boyamaz. Özel renkte de daire kendiliğinden açık, sayı koyu tona çevrilir. İşareti sonradan değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun; dokununca o günün çalışma saatini yazma alanı açılır, işareti kaldırma da oradadır.</p>
+        <label for="patternStartInput">Düzenin başlayacağı gün</label>
+        <input type="date" id="patternStartInput" aria-label="Çalışma düzeninin başlayacağı gün">
+        <p class="hint">Düzen, seçtiğin günden ayın sonuna kadar uygulanır; o günden öncesi aynen kalır. Ayın tamamı için ayın ilk gününü seç. Örneğin çalışma gününü ayın 2'si seçersen ayın geri kalanı çalışma saatine göre kendiliğinden işaretlenir; ayın yarısında vardiyan ya da çalışma saatin değişirse değiştiği günü seçip yeni düzeni uygula, yalnızca o gün ve sonraki günler değişir.</p>
         <label>Çalışma düzeni (seçili ay)</label>
         <div class="calset-patterns" id="workedPatterns" role="group" aria-label="Çalışma düzeni">
           <button class="btn secondary calset-toggle" type="button" data-worked-pattern="v1" aria-pressed="false">Vardiya 1</button>
@@ -8847,7 +8886,7 @@
           </div>
           <label for="customFirstInput">İlk çalışma günü</label>
           <input type="date" id="customFirstInput" aria-label="Kendi düzenimde ilk çalışma günü">
-          <p class="hint">Örn. 24 saat çalış, 48 saat dinlen. Çalışma, ilk çalışma gününde vardiya başlangıç saatinde başlar; gece yarısını aşan kısım ertesi güne yazılır. Düzen yalnızca seçili ayı işaretler, günler seçtiğin renkte görünür.</p>
+          <p class="hint">Örn. 24 saat çalış, 48 saat dinlen. Çalışma, ilk çalışma gününde vardiya başlangıç saatinde başlar; gece yarısını aşan kısım ertesi güne yazılır. Düzen yalnızca seçili ayı işaretler, günler seçtiğin renkte görünür. İlk çalışma günü ayın ortasındaysa o günden öncesi aynen kalır, yalnızca o gün ve sonraki günler yeni düzene göre değişir.</p>
           <div class="calset-actions"><button class="btn" id="customPatternApplyBtn" type="button">Kendi Düzenimi Uygula</button></div>
         </div>
         <p class="hint" id="workedPatternState"></p>
@@ -8875,12 +8914,17 @@
           <label class="calset-color calset-color-custom" id="workedColorCustomWrap" title="Özel renk seç"><input type="color" id="workedColorCustom" value="#ffcc80" aria-label="Özel renk seç"></label>
         </div>
         <p class="hint worked-preview-row">Önizleme: <span class="worked-preview" id="workedColorPreview">12</span> çalışılan gün takviminde böyle görünür. Renk bu telefonda saklanır, yedeklere girer.</p>
+        <label>Çalışma saatine göre renk (isteğe bağlı)</label>
+        <p class="hint">İstersen her çalışma saatine ayrı renk verebilirsin; örneğin 24 saat bir renk, 12 saat başka renk olur. Renk vermezsen yukarıdaki çalışılan gün rengi kullanılır.</p>
+        <div id="workedHourColors"></div>
         <div class="calset-actions">
           <button class="btn secondary calset-toggle" id="calMarkModeBtn" type="button" aria-pressed="false">Gün İşaretleme: Kapalı</button>
           <button class="btn secondary" id="calResetMonthBtn" type="button">Bu Ayı Varsayılana Döndür</button>
         </div>
+        </div>
 
-        <h3>Eklenen Görev Rengi</h3>
+        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetDutyColorBody"><span>Eklenen Görev Rengi</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetDutyColorBody" hidden>
         <p class="hint">Takvimde eklenen görevi gösteren noktanın rengini buradan değiştirebilirsin. Renk seçmezsen nokta her zamanki açık mavi renginde kalır.</p>
         <label>Eklenen görev rengi</label>
         <div class="calset-colors" id="dutyColors" role="group" aria-label="Eklenen görev rengi">
@@ -8898,8 +8942,10 @@
         <div class="calset-actions">
           <button class="btn secondary" id="dutyColorResetBtn" type="button">Varsayılan Renge Dön</button>
         </div>
+        </div>
 
-        <h3>Yıllık İzinler</h3>
+        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetLeaveBody"><span>Yıllık İzinler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetLeaveBody" hidden>
         <p class="hint">İzin günlerinde takvimin o günü açık turuncu olur, "Yıllık izin" yazısı hücrenin ortasında görünür.</p>
         <div class="calset-grid2">
           <div><label for="leaveStart">Başlangıç tarihi</label><input type="date" id="leaveStart" /></div>
@@ -8909,8 +8955,10 @@
         <input type="text" id="leaveNote" maxlength="120" autocomplete="off" />
         <div class="calset-actions"><button class="btn" id="leaveAddBtn" type="button">Yıllık İzin Ekle</button></div>
         <div class="calset-list" id="leaveList"></div>
+        </div>
 
-        <h3>Doğum Günleri</h3>
+        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetBdayBody"><span>Doğum Günleri</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetBdayBody" hidden>
         <label for="bdayName">Kişi adı</label>
         <input type="text" id="bdayName" maxlength="80" autocomplete="off" />
         <div class="calset-grid3">
@@ -8921,8 +8969,10 @@
         
         <div class="calset-actions"><button class="btn" id="bdayAddBtn" type="button">Doğum Günü Ekle</button></div>
         <div class="calset-list" id="bdayList"></div>
+        </div>
 
-        <h3 id="remHeading">Hatırlatmalar</h3>
+        <h3 class="calset-section-head" id="remHeading"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetRemBody"><span>Hatırlatmalar</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <div class="calset-section-body" id="calsetRemBody" hidden>
         <label for="remDate">Tarih</label>
         <input type="date" id="remDate" />
         <label for="remText">Hatırlatma yazısı</label>
@@ -8942,6 +8992,7 @@
           <button class="btn" id="remAddBtn" type="button">Hatırlatma Ekle</button>
         </div>
         <div class="calset-list" id="remList"></div>
+        </div>
 
         <div class="msg" id="calSetMsg" role="status"></div>
         <div class="calset-actions calset-bottom-close"><button class="btn" id="calSettingsBottomClose" type="button">Kapat</button></div>
@@ -8988,7 +9039,7 @@
     <div class="calinfo-overlay app-only" id="workedDayOverlay" hidden>
       <div class="calinfo-panel workedday-panel" role="dialog" aria-modal="true" aria-labelledby="workedDayTitle">
         <h2 id="workedDayTitle">Gün Saati</h2>
-        <p class="hint">Bu günün çalışma saatini yaz (0-24 arası, örn. 12 ya da 7,5). Saat yalnızca bilgi amaçlıdır; mesai hesabını ve %25 kotayı değiştirmez.</p>
+        <p class="hint">Bu günün çalışma saatini yaz (0-24 arası, örn. 12 ya da 7,5). Kaydedince bu saat bu gün ve ayın sonraki çalışılan günlerine uygulanır; bu günden öncesi aynen kalır. Saat yalnızca bilgi amaçlıdır; mesai hesabını ve %25 kotayı değiştirmez.</p>
         <label for="workedDayHoursInput">Çalışma saati</label>
         <input type="text" id="workedDayHoursInput" inputmode="decimal" autocomplete="off" aria-label="Bu günün çalışma saati">
         <label for="workedDayStartInput">Başlangıç saati (isteğe bağlı)</label>
@@ -9521,7 +9572,7 @@
          hatırlatma penceresinin o gün kendiliğinden gösterildiğini
          işaretler ki aynı gün tekrar çıkmasın. */
       var CAL_MARKS_KEY = "mesai-hesabi-takvim-v1";
-      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedHours: {}, customPattern: null, shiftHours: 12, workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       var calMarkMode = false; /* Gün işaretleme modu (yalnızca bu oturum) */
       var calInfoDateKey = ""; /* bilgi penceresi hangi gün için açıldı */
       var editingId = null;
@@ -9669,7 +9720,7 @@
 
       /* ---------- Takvim bilgi işaretleri: saklama ---------- */
       function emptyCalMarks() {
-        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedHours: {}, workedStarts: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       }
       function validDateKey(s) {
         if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -9697,6 +9748,19 @@
       function workedColorOf() {
         return validHexColor(calMarks.workedColor)
           ? calMarks.workedColor.toLowerCase() : CAL_WORKED_DEFAULT;
+      }
+      /* Çalışma saatine göre ayrı renk (isteğe bağlı):
+         "24" -> "#90caf9" gibi. Renk verilmemiş saatte genel
+         çalışılan gün rengi kullanılır. */
+      function workedHourColorKey(hours) {
+        return String(Math.round(hours * 100) / 100);
+      }
+      function workedHourColorOf(hours) {
+        var c = (calMarks.workedHourColors || {})[workedHourColorKey(hours)];
+        return validHexColor(c) ? c.toLowerCase() : "";
+      }
+      function workedColorForDay(s) {
+        return workedHourColorOf(workedDayHours(s)) || workedColorOf();
       }
       /* Seçilen renkten açık daire + koyu sayı çifti üretir:
          ton (hue) aynı kalır, dairenin açıklığı %84'e, sayının
@@ -9787,6 +9851,29 @@
             if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k) &&
                 (v === "v1" || v === "v2" || v === "v3" || v === "mesai" || v === "kendi")) {
               out.workedHourPatterns[k] = v;
+            }
+          });
+        }
+        /* Düzenin ay içinde başladığı gün ("2026-12" ->
+           "2026-12-15"); ay ortası değişiklikte öncesi korunur */
+        if (raw.workedPatternStarts && typeof raw.workedPatternStarts === "object") {
+          Object.keys(raw.workedPatternStarts).slice(0, 600).forEach(function (k) {
+            var v = raw.workedPatternStarts[k];
+            if (/^\d{4}-(0[1-9]|1[0-2])$/.test(k) && validDateKey(v) &&
+                v.slice(0, 7) === k) {
+              out.workedPatternStarts[k] = v;
+            }
+          });
+        }
+        /* Çalışma saatine göre ayrı renkler (isteğe bağlı);
+           bozuk saat/renk alınmaz */
+        if (raw.workedHourColors && typeof raw.workedHourColors === "object") {
+          Object.keys(raw.workedHourColors).slice(0, 100).forEach(function (k) {
+            var v = raw.workedHourColors[k];
+            var h = parseFloat(k);
+            if (isFinite(h) && h >= 0 && h <= 24 &&
+                String(Math.round(h * 100) / 100) === k && validHexColor(v)) {
+              out.workedHourColors[k] = v.toLowerCase();
             }
           });
         }
@@ -9920,6 +10007,7 @@
           Object.keys(calMarks.workedPatterns || {}).length > 0 ||
           Object.keys(calMarks.workedHours || {}).length > 0 ||
           Object.keys(calMarks.workedStarts || {}).length > 0 ||
+          Object.keys(calMarks.workedHourColors || {}).length > 0 ||
           !!calMarks.customPattern ||
           calMarks.leaves.length > 0 || calMarks.birthdays.length > 0 ||
           calMarks.reminders.length > 0;
@@ -9931,6 +10019,7 @@
           w: calMarks.workedOverrides, p: calMarks.workedPatterns || {},
           hp: calMarks.workedHourPatterns || {},
           h: calMarks.workedHours || {}, ws: calMarks.workedStarts || {}, cp: calMarks.customPattern || null, sh: calMarks.shiftHours || 12, ss: calMarks.shiftStart || "08:00",
+          ps: calMarks.workedPatternStarts || {}, hc: calMarks.workedHourColors || {},
           c: workedColorOf(), dc: dutyColorOf(),
           l: calMarks.leaves, b: calMarks.birthdays, r: calMarks.reminders
         }));
@@ -22386,8 +22475,11 @@
             rems.length ? rems[0].color : "";
           var numClass = workedDay ? " worked" : bdays.length ? " bday" :
             leave ? " leave-num" : rems.length ? " rem-num" : "";
+          var workedTonesDay = workedDay ? workedTones(workedColorForDay(s)) : null;
           var numStyle = workedDay
-            ? (ringColor ? " style='--worked-ring:" + ringColor + "'" : "")
+            ? " style='--worked-color:" + workedTonesDay.circle +
+              ";--worked-num:" + workedTonesDay.num +
+              (ringColor ? ";--worked-ring:" + ringColor : "") + "'"
             : (!bdays.length && !leave && rems.length)
               ? " style='color:" + rems[0].color + "'" : "";
           var html = "<span class='dnum" + numClass + "'" + numStyle + ">" + dnum + "</span>";
@@ -22644,6 +22736,7 @@
         /* Elle değişiklik o ayın düzen seçimini nötr duruma
            döndürür; düzen düğmesi artık seçili görünmez */
         if (calMarks.workedPatterns) delete calMarks.workedPatterns[s.slice(0, 7)];
+        if (calMarks.workedPatternStarts) delete calMarks.workedPatternStarts[s.slice(0, 7)];
         saveCalMarks();
         renderWorkedPattern();
         render();
@@ -22880,11 +22973,22 @@
             return;
           }
           if (!calMarks.workedHours) calMarks.workedHours = {};
-          calMarks.workedHours[s] = v;
           if (!calMarks.workedStarts) calMarks.workedStarts = {};
-          calMarks.workedStarts[s] = st;
-          /* Elle saat düzeni bozmaz: işaretler aynı kalır,
-             yalnızca o günün saati değişir */
+          /* Çalışma saati hangi gün değişirse o gün ve ayın
+             sonraki çalışılan günleri yeni saati alır; o günden
+             öncesi aynen kalır. İşaretler (hangi günler
+             çalışılıyor) değişmez. */
+          var ymDay = monthOf();
+          var dimDay = new Date(ymDay.y, ymDay.m, 0).getDate();
+          var monthEndDay = dateStr(ymDay.y, ymDay.m, dimDay);
+          var curDay = s;
+          while (curDay <= monthEndDay) {
+            if (curDay === s || isWorkedDay(curDay)) {
+              calMarks.workedHours[curDay] = v;
+              calMarks.workedStarts[curDay] = st;
+            }
+            curDay = addDaysKey(curDay, 1);
+          }
           saveCalMarks();
           renderWorkedPattern();
           render();
@@ -22926,20 +23030,74 @@
         var start = pattern === "v1" ? 1 : pattern === "v2" ? 2 : 3;
         return day >= start && (day - start) % 3 === 0;
       }
+      /* Düzenin başlayacağı gün: takvim ayarlarındaki tarih
+         alanı. Boşsa ya da seçili ayın dışındaysa ayın ilk
+         günü sayılır (eski davranış: düzen ayın tamamına
+         uygulanır). Ay ortası bir gün seçilirse yalnızca o
+         gün ve sonraki günler değişir, öncesi aynen kalır. */
+      function patternStartKey(ym) {
+        var input = document.getElementById("patternStartInput");
+        var v = input ? input.value : "";
+        var first = dateStr(ym.y, ym.m, 1);
+        var last = dateStr(ym.y, ym.m, new Date(ym.y, ym.m, 0).getDate());
+        return (validDateKey(v) && v >= first && v <= last) ? v : first;
+      }
+      /* Ay ortası değişiklikten önce, başlangıç gününden önceki
+         çalışılan günlerin saatini o günlere açıkça yazar; böylece
+         ayın düzen kaydı yeni düzene dönse bile öncesi saatleriyle
+         aynen kalır. */
+      function preserveWorkedBefore(ym, startKey) {
+        if (!calMarks.workedHours) calMarks.workedHours = {};
+        if (!calMarks.workedStarts) calMarks.workedStarts = {};
+        var cur = dateStr(ym.y, ym.m, 1);
+        while (cur < startKey) {
+          if (isWorkedDay(cur) &&
+              typeof calMarks.workedHours[cur] !== "number") {
+            calMarks.workedHours[cur] = workedDayHours(cur);
+            calMarks.workedStarts[cur] = workedDayStart(cur);
+          }
+          cur = addDaysKey(cur, 1);
+        }
+      }
       function applyWorkedPattern(pattern) {
         if (!WORKED_PATTERN_NAMES[pattern]) return;
         var ym = monthOf();
         var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
+        var startKey = patternStartKey(ym);
+        var startDay = +startKey.slice(8, 10);
+        var segment = startDay > 1;
+        if (segment) preserveWorkedBefore(ym, startKey);
+        if (!calMarks.workedHours) calMarks.workedHours = {};
+        if (!calMarks.workedStarts) calMarks.workedStarts = {};
         var count = 0;
-        for (var d = 1; d <= daysInMonth; d++) {
+        for (var d = startDay; d <= daysInMonth; d++) {
           var s = dateStr(ym.y, ym.m, d);
           var want = workedPatternDay(pattern, s, d);
           if (want) count++;
           if (want === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
           else calMarks.workedOverrides[s] = want;
+          if (segment) {
+            /* Yeni düzen başlangıç gününden ay sonuna kadar
+               geçerlidir: işaretli gün yeni düzenin saatini
+               alır, işaretsiz günün eski saati kalkar. Ayın
+               tamamına uygulamada elle yazılan saatler eskisi
+               gibi korunur. */
+            if (want) {
+              calMarks.workedHours[s] = pattern === "mesai"
+                ? (new Date(s + "T12:00:00").getDay() === 4 ? 9 : 7.5)
+                : shiftHoursOf();
+              calMarks.workedStarts[s] = pattern === "mesai" ? "" : shiftStartOf();
+            } else {
+              delete calMarks.workedHours[s];
+              delete calMarks.workedStarts[s];
+            }
+          }
         }
         if (!calMarks.workedPatterns) calMarks.workedPatterns = {};
         calMarks.workedPatterns[ymKeyOf(ym)] = pattern;
+        if (!calMarks.workedPatternStarts) calMarks.workedPatternStarts = {};
+        if (segment) calMarks.workedPatternStarts[ymKeyOf(ym)] = startKey;
+        else delete calMarks.workedPatternStarts[ymKeyOf(ym)];
         /* Saat varsayılanı son seçilen düzenden gelir; elle
            işaret değişiminde düzen düğmesi nötr dönse bile
            saatler son düzene göre hesaplanmaya devam eder */
@@ -22947,8 +23105,10 @@
         calMarks.workedHourPatterns[ymKeyOf(ym)] = pattern;
         calMarksChanged();
         calSetMsg(WORKED_PATTERN_NAMES[pattern] + " uygulandı (" +
-          MONTH_NAMES[ym.m - 1] + " " + ym.y + "): " + count +
-          " gün işaretlendi.", true);
+          MONTH_NAMES[ym.m - 1] + " " + ym.y +
+          (segment
+            ? ", " + fmtDateLong(startKey) + " gününden ay sonuna; öncesi aynen kaldı"
+            : "") + "): " + count + " gün işaretlendi.", true);
       }
       /* Kendi çalışma düzeni: kullanıcı çalışma ve dinlenme
          saatini yazar (örn. 24 saat çalış, 48 saat dinlen);
@@ -22986,6 +23146,16 @@
         var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
         var monthStart = dateStr(ym.y, ym.m, 1);
         var monthEnd = dateStr(ym.y, ym.m, daysInMonth);
+        /* İlk çalışma günü ayın ortasındaysa düzen o günden
+           ay sonuna uygulanır, öncesi aynen kalır. İlk gün
+           seçili aydan sonraysa bu ay değişmez. */
+        if (first > monthEnd) {
+          calSetMsg("İlk çalışma günü seçili aydan sonra; bu ay değişmedi. Önce o ayın takvimini aç.", false);
+          return;
+        }
+        var segmentStart = first > monthStart ? first : monthStart;
+        var segment = segmentStart > monthStart;
+        if (segment) preserveWorkedBefore(ym, segmentStart);
         /* Dakika hesabı: ilk çalışma günü + vardiya başlangıç
            saati çıpadır; düzen iki yöne de aynı aralıkla sürer,
            böylece seçili ay çıpadan önce ya da sonra olsa da
@@ -23003,6 +23173,9 @@
         var rangeEnd = (dayNum(monthEnd) + 1) * 1440;
         /* Seçili ayla kesişen çalışma aralıkları */
         var kMin = Math.ceil((rangeStart - workMin - anchor) / cycleMin);
+        /* Ay ortası başlangıçta ilk çalışmadan önceki döngüler
+           bu aya yazılmaz; öncesi aynen kalır */
+        if (segment && kMin < 0) kMin = 0;
         var kMax = Math.floor((rangeEnd - 1 - anchor) / cycleMin);
         var intervals = [];
         for (var k = kMin; k <= kMax; k++) {
@@ -23010,6 +23183,16 @@
         }
         if (!calMarks.workedHours) calMarks.workedHours = {};
         if (!calMarks.workedStarts) calMarks.workedStarts = {};
+        if (segment) {
+          /* Başlangıç gününden ay sonuna eski saatler kalkar;
+             yeni düzenin saatleri aşağıda yazılır */
+          var clearCur = segmentStart;
+          while (clearCur <= monthEnd) {
+            delete calMarks.workedHours[clearCur];
+            delete calMarks.workedStarts[clearCur];
+            clearCur = addDaysKey(clearCur, 1);
+          }
+        }
         var marked = {};
         if (workMin <= 1440 && cycleMin >= 1440) {
           /* Vardiyadaki biçim: çalışma günü işaretlenir, saat
@@ -23056,7 +23239,7 @@
           });
         }
         var count = 0;
-        for (var d = 1; d <= daysInMonth; d++) {
+        for (var d = +segmentStart.slice(8, 10); d <= daysInMonth; d++) {
           var s = dateStr(ym.y, ym.m, d);
           var want = !!marked[s];
           if (want) count++;
@@ -23068,7 +23251,7 @@
            grafikte görünsün diye o gün de işaretlenir. Diğer
            ayların başka günlerine dokunulmaz. */
         Object.keys(marked).forEach(function (key) {
-          if (key < monthStart || key > monthEnd) {
+          if (!segment && (key < monthStart || key > monthEnd)) {
             if (defaultWorkedDay(key)) delete calMarks.workedOverrides[key];
             else calMarks.workedOverrides[key] = true;
           }
@@ -23076,11 +23259,17 @@
         calMarks.customPattern = { work: work, rest: rest, first: first };
         if (!calMarks.workedPatterns) calMarks.workedPatterns = {};
         calMarks.workedPatterns[ymKeyOf(ym)] = "kendi";
+        if (!calMarks.workedPatternStarts) calMarks.workedPatternStarts = {};
+        if (segment) calMarks.workedPatternStarts[ymKeyOf(ym)] = segmentStart;
+        else delete calMarks.workedPatternStarts[ymKeyOf(ym)];
         if (!calMarks.workedHourPatterns) calMarks.workedHourPatterns = {};
         calMarks.workedHourPatterns[ymKeyOf(ym)] = "kendi";
         calMarksChanged();
         calSetMsg("Kendi Çalışma Düzenim uygulandı (" +
-          MONTH_NAMES[ym.m - 1] + " " + ym.y + "): " + fmt(work) +
+          MONTH_NAMES[ym.m - 1] + " " + ym.y +
+          (segment
+            ? ", " + fmtDateLong(segmentStart) + " gününden ay sonuna; öncesi aynen kaldı"
+            : "") + "): " + fmt(work) +
           " saat çalış, " + fmt(rest) + " saat dinlen; " + count +
           " gün işaretlendi.", true);
       }
@@ -23122,13 +23311,24 @@
           customBtn.setAttribute("aria-pressed", customSelected ? "true" : "false");
         }
         renderCustomPatternInputs();
+        var startInput = document.getElementById("patternStartInput");
+        if (startInput && document.activeElement !== startInput &&
+            (!validDateKey(startInput.value) ||
+             startInput.value.slice(0, 7) !== ymKeyOf(ym))) {
+          startInput.value = dateStr(ym.y, ym.m, 1);
+        }
         var state = document.getElementById("workedPatternState");
         if (state) {
+          var segStart = (calMarks.workedPatternStarts || {})[ymKeyOf(ym)] || "";
           state.textContent = MONTH_NAMES[ym.m - 1] + " " + ym.y + ": " +
             (current
-              ? WORKED_PATTERN_NAMES[current] + " düzeni uygulanıyor."
+              ? WORKED_PATTERN_NAMES[current] + " düzeni " +
+                (segStart && segStart > dateStr(ym.y, ym.m, 1)
+                  ? fmtDateLong(segStart) + " gününden ay sonuna uygulanıyor; öncesi aynen kaldı."
+                  : "uygulanıyor.")
               : "düzen seçilmedi; günler varsayılan ya da elle işaretli.");
         }
+        renderWorkedHourColors();
         var shiftInput = document.getElementById("shiftHoursInput");
         if (shiftInput && document.activeElement !== shiftInput) {
           shiftInput.value = String(shiftHoursOf()).replace(".", ",");
@@ -23598,6 +23798,87 @@
           calSetMsg("Çalışılan gün rengi değişti; takvimde sayının arkası yeni renkte görünür.", true);
         }
       }
+      /* Çalışma saatine göre ayrı renk (isteğe bağlı): seçili
+         ayda görülen her saat değeri bir satır olur; renk
+         seçilirse o saatteki günler takvimde o renkte görünür,
+         seçilmezse genel çalışılan gün rengi kullanılır.
+         Seçim telefonda saklanır ve yedeklere girer. */
+      function setWorkedHourColor(hoursKey, color) {
+        if (!calMarks.workedHourColors) calMarks.workedHourColors = {};
+        if (color === "") delete calMarks.workedHourColors[hoursKey];
+        else if (validHexColor(color)) {
+          calMarks.workedHourColors[hoursKey] = color.toLowerCase();
+        } else return;
+        calMarksChanged();
+        calSetMsg(color
+          ? fmt(parseFloat(hoursKey)) + " saatlik günlerin rengi değişti."
+          : fmt(parseFloat(hoursKey)) + " saatlik günler genel renge döndü.", true);
+      }
+      function renderWorkedHourColors() {
+        var box = document.getElementById("workedHourColors");
+        if (!box) return;
+        var ym = monthOf();
+        var daysInMonth = new Date(ym.y, ym.m, 0).getDate();
+        var seen = {};
+        for (var d = 1; d <= daysInMonth; d++) {
+          var key = dateStr(ym.y, ym.m, d);
+          if (isWorkedDay(key)) seen[workedHourColorKey(workedDayHours(key))] = true;
+        }
+        Object.keys(calMarks.workedHourColors || {}).forEach(function (k) {
+          seen[k] = true;
+        });
+        var hoursList = Object.keys(seen).sort(function (a, b) {
+          return parseFloat(a) - parseFloat(b);
+        });
+        if (!hoursList.length) {
+          box.innerHTML = "<p class='hint'>Bu ayda işaretli çalışma günü yok.</p>";
+          return;
+        }
+        box.innerHTML = hoursList.map(function (hk) {
+          var current = workedHourColorOf(parseFloat(hk));
+          var tones = workedTones(current || workedColorOf());
+          var palette = CAL_WORKED_COLORS.map(function (c) {
+            var sel = c === current;
+            return "<button class='calset-color" + (sel ? " selected" : "") +
+              "' type='button' data-hour-color='" + c + "' data-hour='" + hk +
+              "' style='background:" + c + "' aria-pressed='" + sel +
+              "' aria-label='" + fmt(parseFloat(hk)) + " saat için renk'></button>";
+          }).join("");
+          var customSel = current && CAL_WORKED_COLORS.indexOf(current) < 0;
+          return "<div class='worked-hour-color-row'>" +
+            "<span class='worked-preview' style='background:" + tones.circle +
+            ";color:" + tones.num + ";border-color:" + tones.num + "'>12</span>" +
+            "<span class='worked-hour-color-label'>" + fmt(parseFloat(hk)) + " saat</span>" +
+            "<span class='calset-colors'>" + palette +
+            "<label class='calset-color calset-color-custom" +
+            (customSel ? " selected" : "") + "' title='Özel renk seç'" +
+            (customSel ? " style='background:" + tones.circle + "'" : "") +
+            "><input type='color' data-hour-custom='" + hk + "' value='" +
+            (current || workedColorOf()) + "' aria-label='" +
+            fmt(parseFloat(hk)) + " saat için özel renk seç'></label></span>" +
+            (current
+              ? "<button class='btn secondary small' type='button' data-hour-reset='" +
+                hk + "'>Varsayılan</button>"
+              : "") +
+            "</div>";
+        }).join("");
+        box.querySelectorAll("[data-hour-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setWorkedHourColor(btn.getAttribute("data-hour"),
+              btn.getAttribute("data-hour-color"));
+          });
+        });
+        box.querySelectorAll("[data-hour-custom]").forEach(function (input) {
+          input.addEventListener("change", function () {
+            setWorkedHourColor(input.getAttribute("data-hour-custom"), input.value);
+          });
+        });
+        box.querySelectorAll("[data-hour-reset]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setWorkedHourColor(btn.getAttribute("data-hour-reset"), "");
+          });
+        });
+      }
       /* Eklenen görev rengi seçimi: palet veya özel renk.
          Seçim anında takvime ve açıklama noktasına yansır,
          telefonda saklanır ve yedeğe girer (calMarksChanged). */
@@ -23677,6 +23958,20 @@
         if (banner) banner.hidden = !calMarkMode;
         render();
       }
+      /* Takvim ayarı başlıkları açılır kapanırdır; bir başlık
+         açılınca diğerleri kapanır. Pencere her açılışta başlıklar
+         kapalı gelir; hatırlatma yoluyla gelinirse Hatırlatmalar
+         kendiliğinden açılır. */
+      function setCalSettingsSection(bodyId, open) {
+        document.querySelectorAll(".calset-section-toggle").forEach(function (toggle) {
+          var id = toggle.getAttribute("aria-controls");
+          var body = id ? document.getElementById(id) : null;
+          var isTarget = id === bodyId;
+          var show = isTarget && !!open;
+          toggle.setAttribute("aria-expanded", show ? "true" : "false");
+          if (body) body.hidden = !show;
+        });
+      }
       function openCalSettings(dateKey, focusReminder) {
         var overlay = document.getElementById("calSettingsOverlay");
         if (!overlay) return;
@@ -23694,6 +23989,7 @@
         renderDutyColorPicker();
         renderWorkedPattern();
         renderCalSettingsLists();
+        setCalSettingsSection(focusReminder ? "calsetRemBody" : null, !!focusReminder);
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
         if (focusReminder) {
@@ -23719,6 +24015,12 @@
       (function wireCalSettings() {
         var gear = document.getElementById("calSettingsBtn");
         if (!gear) return;
+        document.querySelectorAll(".calset-section-toggle").forEach(function (toggle) {
+          toggle.addEventListener("click", function () {
+            var isOpen = toggle.getAttribute("aria-expanded") === "true";
+            setCalSettingsSection(toggle.getAttribute("aria-controls"), !isOpen);
+          });
+        });
         gear.addEventListener("click", function () { openCalSettings(); });
         document.getElementById("calSettingsClose").addEventListener("click", function () { closeCalSettings(true); });
         var bottomClose = document.getElementById("calSettingsBottomClose");
@@ -23750,8 +24052,14 @@
               if (k.indexOf(prefix) === 0) delete calMarks.workedHours[k];
             });
           }
+          if (calMarks.workedStarts) {
+            Object.keys(calMarks.workedStarts).forEach(function (k) {
+              if (k.indexOf(prefix) === 0) delete calMarks.workedStarts[k];
+            });
+          }
           if (calMarks.workedPatterns) delete calMarks.workedPatterns[ymKeyOf(ym)];
           if (calMarks.workedHourPatterns) delete calMarks.workedHourPatterns[ymKeyOf(ym)];
+          if (calMarks.workedPatternStarts) delete calMarks.workedPatternStarts[ymKeyOf(ym)];
           calMarksChanged();
           calSetMsg(MONTH_NAMES[ym.m - 1] + " " + ym.y +
             " çalışılan gün işaretleri varsayılana döndü.", true);
@@ -23884,6 +24192,7 @@
           document.getElementById("remAddBtn").textContent = "Hatırlatmayı Kaydet";
           var cancelBtn = document.getElementById("remEditCancelBtn");
           if (cancelBtn) cancelBtn.hidden = false;
+          setCalSettingsSection("calsetRemBody", true);
           var heading = document.getElementById("remHeading");
           if (heading) heading.scrollIntoView({ block: "start" });
           document.getElementById("remText").focus({ preventScroll: true });
