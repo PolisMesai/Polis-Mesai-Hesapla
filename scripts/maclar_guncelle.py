@@ -18,6 +18,23 @@ detayı yine çekilir ve KTFF dakikaları gelince RF
 olaylarının yerini alır. RF çekimi başarısız olursa
 çalışma düşmez, KTFF verisiyle devam edilir.
 
+KTFF fikstürü/puanı alınamazsa Radyo Futbol yedeği
+devreye girer (Caner, 2026-12-27): fikstür sayfasının
+veri ucundan güncel sezonun lig/kupa maçları, haftalık
+hakem/maç programı haberlerinden saha bilgisi, puan
+tablosu sayfasından eksik lig tabloları ve gol
+krallığı sayfasından Süper Lig/1.Lig sıralaması alınır.
+KTFF'den bu çalışmada gelen kayıt her zaman birincildir;
+RF yalnızca eksik maçı/alanı doldurur, KTFF saatini,
+sahasını, skorunu veya puan tablosunu ezmez.
+
+Haber siteleri de birlikte çalışır (Caner, 2026-12-27:
+"Hepsini birden yapalım"): Tribün Kıbrıs + Nmedya Kıbrıs
+program/saha/toplu sonuç/puan durumu, CYSPORT + Ada
+Sporu golcü/gol dakikası doldurur. Her kaynak ayrı
+çalışır; biri engellenirse diğerleri devam eder. Haber
+golleri taraf taraf skoru birebir karşılamazsa alınmaz.
+
 Bitmiş maç durumu (v42): KTFF kartında bitmiş maç
 "saat + skor" biçiminde durur, canlı maçta saatin yerinde
 dakika/durum yazısı olur. Son durum finalize_status ile
@@ -77,8 +94,17 @@ Radyo Futbol, Tribün Kıbrıs, Nmedya Kıbrıs; herkese açık
 arama ucu, hesap/anahtar yok, çalışmada en fazla 3 maç).
 - Bir lig çekilemezse maclar.json içindeki eski kaydı korunur.
 - Hiçbir lig çekilemezse dosya değiştirilmeden çıkılır (hata verilmez).
+
+KTFF hazırda durur ve birincildir (Caner, 2026-12-27):
+günde bir kez sınırı konulmadı ("Yapma"); her çalışmada
+önce KTFF denenir, engel kalkarsa kendiliğinden birincil
+kaynak olarak kullanılır. KTFF'den gelmeyen lig/maç/alan
+Radyo Futbol yedeğinden ve eski kayıttan doldurulur.
+Hızlı iş (rf_hizli.py) yalnızca Radyo Futbol'a gider.
 """
+import copy
 import gzip
+import html as html_lib
 import http.cookiejar
 import json
 import os
@@ -155,6 +181,8 @@ FALLBACK_LEAGUES = [
     ("Hitit Kıbrıs Kupası", "hitit-kibris-kupasi"),
     ("KTFF Süper Kupa", "ktff-super-kupa"),
     ("U21 Ligi", "u21-ligi"),
+    ("Saber Mutfak Kadınlar Ligi", "saber-mutfak-kadinlar-ligi"),
+    ("Kadınlar Süper Kupa", "kadinlar-super-kupa"),
 ]
 
 # /kupalar/ yolundan çekilecek bilinen kupalar.
@@ -246,7 +274,6 @@ BUDGET_S = float(os.environ.get("MACLAR_BUDGET_S", "360"))
 # boşsa aktarım kanalı atlanır. Kurulum: aktarim/KURULUM.md
 AKTARIM_ADRES = os.environ.get("MACLAR_AKTARIM_ADRES", "")
 AKTARIM_ANAHTAR = os.environ.get("MACLAR_AKTARIM_ANAHTAR", "")
-
 
 def time_left():
     return BUDGET_S - (time.monotonic() - START)
@@ -1408,11 +1435,16 @@ def approx_goal_minute(match, now, lig_key=""):
     en çok 7 dakika uzatma (~45+2 biçimi); devre arası
     büyüklerde 15, U17'de 10 dakika sayılır; ikinci yarı
     aynı yarı süresiyle sürer, yine en çok 7 dakika uzatma
-    (~90+3). Devre arasına denk gelen artışta (uzatma payı
-    dolduktan sonra ikinci yarı başlayana kadar) dakika
-    yazılmaz: gol ilk yarıda atılmış olabilir ama hangi
-    dakika olduğu bilinmez. Maç bittikten çok sonra gelen
-    skor da dakika sayılmaz (saçma zaman sınırı)."""
+    (~90+3). Skorlar çoğu maçta canlı girilmiyor; ilk kez
+    devre arasında ya da maç bittikten kısa süre sonra toplu
+    görünüyor (27 Aralık 2026: 14 maçın skoru da böyle
+    geldi ve hiçbiri yaklaşık dakika alamadı). Bu yüzden
+    devre arasında görülen artış ilk yarı sonuna (~45+3 /
+    U17'de ~40+3), bitişten sonraki 45 dakika içinde görülen
+    artış maç sonuna (~90+3 / U17'de ~80+3) yazılır; ~
+    işareti dakikanın yaklaşık olduğunu zaten gösterir.
+    Bundan daha geç gelen skor dakika sayılmaz (saçma zaman
+    sınırı korunur)."""
     start = match_start_dt(match)
     if start is None or now is None or now < start:
         return None
@@ -1427,12 +1459,19 @@ def approx_goal_minute(match, now, lig_key=""):
     if elapsed <= half + 7:
         return "%d+%d" % (half, elapsed - half)
     if elapsed <= half + break_len:
-        return None  # devre arası: dakika bilinmez
+        # Devre arası: skor ilk yarı sonunda toplu girilmiş
+        # sayılır, yaklaşık dakika ilk yarı sonuna yazılır.
+        return "%d+3" % half
     minute = elapsed - break_len
     if minute <= half * 2:
         return str(minute)
     if minute <= half * 2 + 7:
         return "%d+%d" % (half * 2, minute - half * 2)
+    if minute <= half * 2 + 45:
+        # Bitiş sonrası bildirim gecikmesi: skor maç
+        # bittikten kısa süre sonra toplu girilmiş sayılır,
+        # yaklaşık dakika maç sonuna yazılır.
+        return "%d+3" % (half * 2)
     return None  # maç biteli çok olmuş; saçma zaman yazılmaz
 
 
@@ -1489,9 +1528,23 @@ def stamp_approx_goals(match, old_score, now, lig_key=""):
     old_dep = old_score[1] if old_score and old_score[1] is not None else 0
     gains = [(0, match.get("ev"), match["skorEv"] - old_ev),
              (1, match.get("dep"), match["skorDep"] - old_dep)]
+    backfill = False
     if all(g <= 0 for _s, _t, g in gains):
-        return 0
+        backfill = True
+        # Aynı günün maçı: skor daha önce toplu gelmiş ve
+        # yaklaşık dakika o an yazılamamışsa (27 Aralık 2026)
+        # dakikasız yer tutucu goller sonradan da işaretlenir;
+        # eski günlere dokunulmaz.
+        if not now or match.get("tarih") != now.strftime("%Y-%m-%d"):
+            return 0
+        gains = [(0, match.get("ev"), match["skorEv"]),
+                 (1, match.get("dep"), match["skorDep"])]
     approx = approx_goal_minute(match, now, lig_key)
+    if approx is None and backfill:
+        # Aynı gün içinde saat sınırı geçmiş olsa da yer
+        # tutucu gol maç sonuna yaklaşık yazılır.
+        half = 40 if "u17" in (lig_key or "").lower() else 45
+        approx = "%d+3" % (half * 2)
     if approx is None:
         return 0
     evs = match.get("olaylar")
@@ -1510,6 +1563,8 @@ def stamp_approx_goals(match, old_score, now, lig_key=""):
                     target = e
                     break
             if target is None:
+                if backfill:
+                    continue  # yalnızca var olan yer tutucu işaretlenir
                 target = {"dk": "", "tur": "gol", "oyuncu": "",
                           "takim": takim, "_tahmini": 1}
                 evs.append(target)
@@ -1699,13 +1754,18 @@ def detail_priority(match, old_events, now):
     return (4, ts)
 
 
-def load_old():
+def load_old_data():
     try:
         with open(OUT, encoding="utf-8") as f:
             data = json.load(f)
-        return {l.get("slug"): l for l in data.get("ligler", [])}
+        return data if isinstance(data, dict) else {}
     except Exception:
         return {}
+
+
+def load_old():
+    data = load_old_data()
+    return {l.get("slug"): l for l in data.get("ligler", [])}
 
 
 
@@ -3267,9 +3327,15 @@ def load_old_puanlar():
 # mac_durumu ("bitti"/"1_yari"/...), ...} ]}.
 # KTFF birincildir; RF yalnızca eksik skor/bitiş doldurur.
 
-RF_PAGE = "https://radyofutbol.net/canli-skor/"
-RF_AJAX = "https://radyofutbol.net/wp-admin/admin-ajax.php"
-# RF lig_id -> bizim lig slugı (2026-12-20 canlı veriden).
+RF_SITE = "https://radyofutbol.net"
+RF_PAGE = RF_SITE + "/canli-skor/"
+RF_FIKSTUR_PAGE = RF_SITE + "/fikstur/"
+RF_PUAN_PAGE = RF_SITE + "/puan-tablosu/"
+RF_GOL_PAGE = RF_SITE + "/kktc-gol-kralligi/"
+RF_AJAX = RF_SITE + "/wp-admin/admin-ajax.php"
+# RF lig_id -> bizim lig slugı (2026-12-20 canlı veriden;
+# kupalar 2026-12-27 fikstür sayfasından: Kıbrıs Kupası
+# 1.Tur=64, 2.Tur=65, Süper Kupa=66).
 RF_LIG_SLUG = {
     "51": "aksa-super-lig-163",
     "52": "aksa-1lig-164",
@@ -3283,7 +3349,13 @@ RF_LIG_SLUG = {
     "61": "u17-bolgesel-lig-3grup",
     "62": "u17-bolgesel-lig-4grup",
     "63": "digiturk-kibris-u17-bolgesel-lig-5grup",
+    "64": "hitit-kibris-kupasi",
+    "65": "hitit-kibris-kupasi",
+    "66": "ktff-super-kupa",
 }
+RF_SLUG_LIG_IDS = {}
+for _rf_id, _slug in RF_LIG_SLUG.items():
+    RF_SLUG_LIG_IDS.setdefault(_slug, []).append(_rf_id)
 RF_CANLI_DURUMLAR = {
     "1_yari", "2_yari", "uzatma_1_yari", "uzatma_2_yari",
     "devre_arasi", "uzatma_devre_arasi", "uzatmalara_gidiyor",
@@ -3415,12 +3487,20 @@ def _rf_parse(payload, now):
 
         out.append({
             "slug": slug,
+            "rf_id": str(r.get("id") or ""),
+            "lig_id": str(r.get("lig_id") or ""),
+            "lig_adi": (r.get("lig_adi") or "").strip(),
+            "hafta": _int(r.get("hafta_numarasi")),
             "tarih": tarih,
+            "saat": (r.get("mac_saati") or "").strip(),
             "ev": ev,
             "dep": dep,
+            "evLogo": (r.get("ev_sahibi_logo") or "").strip(),
+            "depLogo": (r.get("deplasman_logo") or "").strip(),
             "skorEv": _int(r.get("ev_sahibi_skor")),
             "skorDep": _int(r.get("deplasman_skor")),
             "durum": (r.get("mac_durumu") or "").strip(),
+            "mac_json": r.get("mac_json"),
             "olaylar": _rf_raw_events(r.get("olaylar")),
         })
     return out
@@ -3445,8 +3525,11 @@ def _rf_raw_events(raw):
         out.append({
             "tur": str(o.get("tur") or "").strip(),
             "isim": str(o.get("isim") or "").strip(),
+            "isim2": str(o.get("isim2") or "").strip(),
+            "asist": str(o.get("asist") or "").strip(),
             "dakika": o.get("dakika"),
             "takim": str(o.get("takim") or "").strip(),
+            "yari": str(o.get("yari") or "").strip(),
         })
     return out
 
@@ -3504,7 +3587,14 @@ def _rf_convert_events(rf_events, ev_name, dep_name):
         isim, second = _rf_clean_isim(o.get("isim") or "")
         oyuncu = tr_title(isim) if isim else ""
         tur = o.get("tur")
-        if tur == "gol":
+        shootout = o.get("yari") == "penaltilar"
+        if shootout and tur in ("gol", "penalti_gol"):
+            ev_tur = "penalti"
+            oyuncu = (oyuncu + " (Gol)").strip()
+        elif shootout and tur == "penalti_kacti":
+            ev_tur = "penalti"
+            oyuncu = (oyuncu + " (Kaçırdı)").strip()
+        elif tur == "gol":
             ev_tur = "gol"
         elif tur == "penalti_gol":
             ev_tur = "gol"
@@ -3524,31 +3614,43 @@ def _rf_convert_events(rf_events, ev_name, dep_name):
             oyuncu = (oyuncu + " (Kaçırdı)").strip()
         elif tur == "penalti":
             ev_tur = "penalti"
-        elif tur == "degisiklik":
+        elif tur in ("degisiklik", "oyuncu_degisikligi"):
             ev_tur = "degisiklik"
+            isim2, _second2 = _rf_clean_isim(o.get("isim2") or "")
+            if isim2:
+                # RF'de isim çıkan, isim2 giren oyuncudur;
+                # KTFF biçimi "çıkan → giren"dir.
+                oyuncu = (oyuncu + " → " + tr_title(isim2)).strip(" →")
         else:
             print("Radyo Futbol olayı atlandı (bilinmeyen tür "
                   "%r): %s - %s" % (tur, ev_name, dep_name))
             continue
-        out.append({
-            "dk": _rf_dk(o.get("dakika")),
+        event = {
+            "dk": "Penaltı" if shootout else _rf_dk(o.get("dakika")),
             "tur": ev_tur,
             "oyuncu": oyuncu,
             "takim": takim,
             "_rf": 1,
-        })
+        }
+        asist, _second3 = _rf_clean_isim(o.get("asist") or "")
+        if asist and ev_tur == "gol":
+            event["asist"] = tr_title(asist)
+        out.append(event)
     out.sort(key=_rf_dk_num)
     return out[:80]
 
 
 def _ktff_only(evs):
-    """Olay listesindeki KTFF kaynaklı olaylar (RF işaretsiz)."""
-    return [e for e in (evs or []) if not e.get("_rf")]
+    """Olay listesindeki KTFF kaynaklı olaylar (RF/haber
+    işaretsiz); haber golü KTFF detayını engellemez."""
+    return [e for e in (evs or [])
+            if not e.get("_rf") and not e.get("_haber")]
 
 
 def _rf_only(evs):
-    """Olay listesindeki RF kaynaklı olaylar ("_rf" işaretli)."""
-    return [e for e in (evs or []) if e.get("_rf")]
+    """Olay listesindeki KTFF dışı (RF/haber) olaylar."""
+    return [e for e in (evs or [])
+            if e.get("_rf") or e.get("_haber")]
 
 
 def _goal_side_of(e, ev_name, dep_name):
@@ -3785,6 +3887,1934 @@ def fetch_radyo_futbol(now):
     return rows
 
 
+# --- Radyo Futbol fikstür/program/puan yedeği ---
+# KTFF yolu silinmez ve her çalışmada önce denenir. Bu
+# bölüm yalnızca KTFF'den gelmeyen lig/maç/alanı doldurur:
+# - /fikstur/ sayfasının get_fikstur_matches ucu: güncel
+#   sezon ligleri + Kıbrıs Kupası turları + Süper Kupa
+#   (tarih/saat/takım/skor/logo; saha alanı yoktur).
+# - Haftalık hakem/maç programı haberleri: saha bilgisi
+#   buradan gelir (ayrı lig programları da taranır).
+# - /puan-tablosu/: 12 ligin tablosu tek sayfadadır.
+# - /kktc-gol-kralligi/: Süper Lig + 1.Lig sıralaması.
+# - get_match_details: gol/kart/değişiklik/asist ve
+#   kadro/hakem-saha görselleri (bazılarında saha SVG
+#   metni olarak okunabilir).
+
+_RF_TEAM_ALIASES = {
+    "ag turkmenkoy": "Alacan Group Türkmenköy ASK",
+    "turkmenkoy": "Alacan Group Türkmenköy ASK",
+    "cb g gucu": "China Bazaar Gençlik Gücü TSK",
+    "genclik gucu": "China Bazaar Gençlik Gücü TSK",
+    "dnd g birligi": "DND L. Gençler Birliği SK",
+    "gencler birligi": "DND L. Gençler Birliği SK",
+    "girne h evi": "Girne Halk Evi SK",
+    "akdeniz s birligi": "Akdeniz Spor Birliği",
+    "c dikmen gucu": "Çello Dikmen Gücü SK",
+    "dikmen gucu": "Çello Dikmen Gücü SK",
+    "e uni guvercinlik": "Evleksiz Uni. Güvercinlik İYSK",
+    "guvercinlik": "Evleksiz Uni. Güvercinlik İYSK",
+    "te tepebasi": "T. Ersalıcı Tepebaşı SK",
+    "tepebasi": "T. Ersalıcı Tepebaşı SK",
+    "y pinarbasi": "Ysabel Pınarbaşı ÇSK",
+    "pinarbasi": "Ysabel Pınarbaşı ÇSK",
+    "mh yilmazkoy": "M. Hacıali Yılmazköy SK",
+    "yilmazkoy": "M. Hacıali Yılmazköy SK",
+    "k kaymakli": "Küçük Kaymaklı TSK",
+    "baf u yurdu": "Baf Ülkü Yurdu",
+    "dogan t birligi": "Doğan Türk Birliği",
+    "magusa t gucu": "Mağusa Türk Gücü",
+    "a yesilova": "Alsancak Yeşilova SK",
+    "alsancak yesilova": "Alsancak Yeşilova SK",
+    "lapta": "Lapta Türk Birliği SK",
+    "turk ocagi": "Türk Ocağı Limasol SK",
+    "maras genclik": "Maraş GSK",
+    "maras": "Maraş GSK",
+    "cb genclik gucu": "China Bazaar Gençlik Gücü TSK",
+    "gg": "China Bazaar Gençlik Gücü TSK",
+    "dtb": "Doğan Türk Birliği",
+    "mtg": "Mağusa Türk Gücü",
+    "yak": "Yenicami AK",
+    "magusa spor akademisi": "Mağusa Spor Akademisi",
+}
+
+
+def _rf_http_text(url, data=None, referer=None, timeout=20):
+    """RF sayfası/ucu metni; curl_cffi varsa o, yoksa
+    urllib (yarım gövde de denenir). Hata yükselir."""
+    headers = {
+        "User-Agent": HEADERS["User-Agent"],
+        "Accept": "text/html,application/json,*/*;q=0.8",
+        "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
+        "Referer": referer or (RF_SITE + "/"),
+    }
+    if _curl_requests is not None:
+        try:
+            sess = _curl_requests.Session(impersonate="chrome131")
+            if data is not None:
+                resp = sess.post(url, data=data, headers=headers,
+                                 timeout=timeout)
+            else:
+                resp = sess.get(url, headers=headers, timeout=timeout)
+            if resp.status_code == 200 and resp.text:
+                return resp.text
+            raise OSError("HTTP %s" % resp.status_code)
+        except Exception as e:
+            print("Radyo Futbol curl_cffi olmadı (%s); "
+                  "urllib deneniyor." % _err_text(e))
+    body = None
+    if data is not None:
+        body = urllib.parse.urlencode(data).encode("utf-8")
+        headers["Content-Type"] = \
+            "application/x-www-form-urlencoded; charset=UTF-8"
+        headers["X-Requested-With"] = "XMLHttpRequest"
+    last = None
+    for enc in ("identity", "gzip"):
+        h = dict(headers, **{"Accept-Encoding": enc,
+                             "Connection": "close"})
+        req = urllib.request.Request(url, data=body, headers=h)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                got = (resp.headers.get("Content-Encoding")
+                       or "").lower()
+        except Exception as e:
+            raw = getattr(e, "partial", b"") or b""
+            got = ""
+            if len(raw) < 1000:
+                last = e
+                continue
+        if got == "gzip" or raw[:2] == b"\x1f\x8b":
+            try:
+                raw = gzip.decompress(raw)
+            except Exception:
+                # Yarım gzip gövdesi de kısmen açılabilir.
+                try:
+                    raw = gzip.GzipFile(fileobj=__import__("io").BytesIO(raw)).read()
+                except Exception:
+                    pass
+        text = raw.decode("utf-8", errors="replace")
+        if text.strip():
+            return text
+        last = OSError("boş yanıt")
+    raise last if last else OSError("Radyo Futbol isteği başarısız")
+
+
+def _rf_http_json(url, data=None, referer=None):
+    text = _rf_http_text(url, data=data, referer=referer)
+    return json.loads(text)
+
+
+def _rf_ajax(action, params=None, referer=None, nonce=None):
+    """RF admin-ajax çağrısı; nonce verilmezse fikstür
+    sayfasından alınır."""
+    if not nonce:
+        for _try in range(3):
+            page = _rf_http_text(RF_FIKSTUR_PAGE)
+            nonce = _rf_nonce_from_page(page)
+            if nonce:
+                break
+    if not nonce:
+        raise OSError("Radyo Futbol nonce bulunamadı")
+    data = {"action": action, "nonce": nonce}
+    data.update(params or {})
+    out = _rf_http_json(RF_AJAX, data=data,
+                        referer=referer or RF_FIKSTUR_PAGE)
+    if not isinstance(out, dict) or not out.get("success"):
+        raise OSError("Radyo Futbol %s başarısız: %s"
+                      % (action, (out or {}).get("data")))
+    return out.get("data")
+
+
+def _rf_team_universe(leagues, league_matches, old, puanlar=None):
+    """Bilinen takım adları + armaları.
+
+    Kaynaklar: bu çalışmanın KTFF maçları, eski kayıt,
+    eski/taze puan tabloları ve arma kaynak dosyası.
+    Dönüş: (ad listesi, {norm_ad: arma_yolu})."""
+    names = []
+    logos = {}
+
+    def note(name, logo=None):
+        name = (name or "").strip()
+        if not name:
+            return
+        if name not in names:
+            names.append(name)
+        if logo and logo.startswith("armalar/"):
+            logos.setdefault(_norm_name(name), logo)
+
+    for matches in (league_matches or {}).values():
+        for m in matches or []:
+            note(m.get("ev"), m.get("evLogo"))
+            note(m.get("dep"), m.get("depLogo"))
+    for lig in (old or {}).values():
+        for m in lig.get("maclar", []):
+            note(m.get("ev"), m.get("evLogo"))
+            note(m.get("dep"), m.get("depLogo"))
+    for rows in (puanlar or {}).values():
+        for r in rows or []:
+            note(r.get("takim"), r.get("logo"))
+    for rows in load_old_puanlar().values():
+        for r in rows or []:
+            note(r.get("takim"), r.get("logo"))
+    for info in _load_kaynak().values():
+        if isinstance(info, dict):
+            note(info.get("takim"), info.get("dosya"))
+    return names, logos
+
+
+_RF_TEAM_SUFFIXES = {"u17", "a2", "u21", "sk", "tsk", "gsk", "ak",
+                     "ysk", "dsk", "kosk", "ask", "csk", "isk",
+                     "iysk", "gsd", "skd", "hsk", "kskk", "shsk",
+                     "tcbs k", "tcbsk"}
+
+
+def _rf_team_key(name):
+    """Takım karşılaştırma anahtarı: yaş/kulüp ekleri atılır
+    (LEFKE U17 = Lefke = Lefke TSK)."""
+    words = _rf_norm(name).split()
+    while len(words) > 1 and words[-1] in _RF_TEAM_SUFFIXES:
+        words.pop()
+    return " ".join(words)
+
+
+def _rf_canonical_team(name, universe, slug=None):
+    """RF/program takım adını bilinen tam ada çevirir.
+
+    Eşleşme yoksa ad olduğu gibi döner (arma boş kalır).
+    A2/U17 ekleri atılır; kısaltmalar sözlük + parça
+    eşlemesiyle çözülür. Belirsiz eşleşme kabul edilmez."""
+    raw = " ".join((name or "").split()).strip(" -")
+    if not raw:
+        return raw
+    # RF fikstürü bazı takımları "LEFKE U17" gibi yazar;
+    # yaş eki atılır, tamamı büyük ad başlık biçimine döner.
+    raw = re.sub(r"\s+(U17|A2|U21)$", "", raw, flags=re.I)
+    if raw.isupper():
+        raw = tr_title(raw)
+    norm = _rf_norm(raw)
+    # Lig bağlamı: BTM Beyaz'daki Akdeniz, KVSD'dir;
+    # U17'deki Akdeniz Spor Birliği ile karışmaz.
+    if slug == "digiturk-kibris-btm-1lig-beyaz-grup" \
+            and norm in ("akdeniz", "akdeniz spor birligi"):
+        return "Akdeniz KVSD"
+    if norm in _RF_TEAM_ALIASES:
+        return _RF_TEAM_ALIASES[norm]
+    stripped = re.sub(r"\s+(a2|u17|u21)$", "", norm)
+    if stripped in _RF_TEAM_ALIASES:
+        return _RF_TEAM_ALIASES[stripped]
+    by_norm = {}
+    for cand in universe or []:
+        by_norm.setdefault(_rf_norm(cand), cand)
+        by_norm.setdefault(_rf_team_key(cand), cand)
+    if norm in by_norm:
+        return by_norm[norm]
+    if stripped in by_norm:
+        return by_norm[stripped]
+    key = _rf_team_key(raw)
+    if key in by_norm:
+        return by_norm[key]
+    scored = []
+    for cand in universe or []:
+        score = _rf_name_score(raw, cand)
+        if score:
+            scored.append((score, cand))
+    if not scored:
+        return raw
+    scored.sort(key=lambda x: -x[0])
+    if len(scored) > 1 and scored[0][0] == scored[1][0] \
+            and _norm_name(scored[0][1]) != _norm_name(scored[1][1]):
+        return raw
+    return scored[0][1]
+
+
+def _rf_league_slug_for_heading(text):
+    """Program başlığını lig slugına çevirir; U17 Bölgesel
+    üst başlığı grup satırı gelene kadar None döner."""
+    n = _rf_norm(text)
+    n = re.sub(r"\b\d+\s*hafta\b", "", n)
+    n = re.sub(r"\berteleme maclari\b|\bmac programi\b", "", n)
+    n = " ".join(n.split())
+    if "kadin" in n and "super kupa" in n:
+        return "kadinlar-super-kupa"
+    if "kadin" in n:
+        return "saber-mutfak-kadinlar-ligi"
+    if "kibris kupasi" in n or "hitit" in n:
+        return "hitit-kibris-kupasi"
+    if "super kupa" in n:
+        return "ktff-super-kupa"
+    if "btm" in n and "kirmizi" in n:
+        return "digiturk-kibris-btm-1lig-kirmizi-grup"
+    if "btm" in n and "beyaz" in n:
+        return "digiturk-kibris-btm-1lig-beyaz-grup"
+    if "u17" in n and "bolgesel" in n:
+        m = re.search(r"([1-5])\s*grup", n)
+        if m:
+            return {1: "u17-bolgesel-lig-1grup",
+                    2: "u17-bolgesel-lig-2grup",
+                    3: "u17-bolgesel-lig-3grup",
+                    4: "u17-bolgesel-lig-4grup",
+                    5: "digiturk-kibris-u17-bolgesel-lig-5grup"}[int(m.group(1))]
+        return None
+    if "elit" in n:
+        return "u17-elit-lig-245"
+    if "a2" in n and "super" in n:
+        return "aksa-a2-super-lig-165"
+    if "a2" in n and ("1 lig" in n or "1lig" in n
+                      or "birinci" in n):
+        return "aksa-a2-1lig-166"
+    if "btm" in n:
+        return None  # grup başlığı gelene kadar bilinmez
+    if "super lig" in n:
+        return "aksa-super-lig-163"
+    if "birinci lig" in n or n in ("1 lig", "aksa 1 lig") \
+            or n.endswith(" 1 lig"):
+        return "aksa-1lig-164"
+    return None
+
+
+def _rf_html_lines(html_text):
+    """Haber gövdesini satırlara böler (<br>/<p> korunur)."""
+    text = re.sub(r"<br\s*/?>", "\n", html_text or "", flags=re.I)
+    text = re.sub(r"</(p|div|li|tr|h[1-6])\s*>", "\n", text,
+                  flags=re.I)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html_lib.unescape(text)
+    return [" ".join(line.split()) for line in text.splitlines()
+            if line.strip()]
+
+
+_RF_PROGRAM_LINE_RE = re.compile(
+    r"^(\d{1,2})[.:](\d{2})\s+(.+?)\s*$")
+_RF_VENUE_RE = re.compile(
+    r"^(.+?(?:Stadı|Sahası|Stadyumu|Stad|Saha))\s+(.+?)\s*[-–]\s*(.+?)$")
+
+
+def parse_rf_program(html_text, title=""):
+    """Hakem/maç programı haberinden maçları çıkarır.
+
+    Biçim: lig başlığı, tarih başlığı, sonra
+    "14.00 <Saha> <Ev>-<Dep> (Hakem)" satırları. Ayrı lig
+    programlarında başlık yalnızca grup olabilir
+    ("KIRMIZI GRUP 9.HAFTA"); o durumda lig, haber
+    başlığından + gruptan bulunur. Dönüş: {slug: [maç]}.
+    """
+    lines = _rf_html_lines(html_text)
+    title_slug = _rf_league_slug_for_heading(title)
+    slug = title_slug
+    week = None
+    tarih = ""
+    out = {}
+    seen = set()
+    for line in lines:
+        if "(BAY)" in line.upper():
+            continue
+        dm = DATE_RE.search(line)
+        if dm and len(line) < 45:
+            tarih = "%04d-%02d-%02d" % (int(dm.group(3)),
+                                        MONTHS[dm.group(2)],
+                                        int(dm.group(1)))
+            continue
+        mm = _RF_PROGRAM_LINE_RE.match(line)
+        if mm and slug and tarih:
+            rest = re.sub(r"\s*\([^)]*\)\s*$", "", mm.group(3)).strip()
+            vm = _RF_VENUE_RE.match(rest)
+            if vm:
+                saha, ev, dep = (vm.group(1).strip(),
+                                 vm.group(2).strip(),
+                                 vm.group(3).strip())
+            else:
+                # Saha eki yazılmamışsa son "Ev-Dep" parçası
+                # takımlardır; öncesi saha sayılır ancak
+                # takım adı gibi görünüyorsa saha boş kalır.
+                tm = re.match(r"^(.+?)\s+([^-]+?)\s*[-–]\s*(.+?)$", rest)
+                if tm and len(tm.group(1).split()) >= 2:
+                    saha, ev, dep = (tm.group(1).strip(),
+                                     tm.group(2).strip(),
+                                     tm.group(3).strip())
+                else:
+                    parts = re.split(r"\s*[-–]\s*", rest, maxsplit=1)
+                    if len(parts) != 2:
+                        continue
+                    saha, ev, dep = "", parts[0].strip(), parts[1].strip()
+            if not _valid_team_name(ev) or not _valid_team_name(dep):
+                continue
+            match = {
+                "tarih": tarih,
+                "saat": "%02d:%02d" % (int(mm.group(1)),
+                                       int(mm.group(2))),
+                "ev": ev,
+                "dep": dep,
+                "saha": saha,
+                "skorEv": None,
+                "skorDep": None,
+                "durum": "oynanacak",
+                "_rf_program": True,
+            }
+            if week:
+                match["_rf_hafta"] = week
+            key = (slug, tarih, _rf_norm(ev), _rf_norm(dep))
+            if key not in seen:
+                seen.add(key)
+                out.setdefault(slug, []).append(match)
+            continue
+        # Başlık satırları
+        wm = re.search(r"(\d{1,2})\s*\.\s*HAFTA", line, re.I)
+        head_slug = _rf_league_slug_for_heading(line)
+        if head_slug:
+            slug = head_slug
+            week = int(wm.group(1)) if wm else None
+            continue
+        gm = re.match(r"^([1-5])\s*\.\s*GRUP$", line, re.I)
+        if gm:
+            slug = _rf_league_slug_for_heading(
+                "U17 Bölgesel %s.Grup" % gm.group(1))
+            continue
+        if re.match(r"^(KIRMIZI|BEYAZ)\s+GRUP\b", line, re.I):
+            slug = _rf_league_slug_for_heading("BTM " + line)
+            week = int(wm.group(1)) if wm else None
+            continue
+        if wm and len(line) < 60 and _rf_norm(line).endswith("hafta"):
+            # Lig adı başlıkta, hafta gövdede (örn. ayrı
+            # U17 programları) olabilir.
+            if title_slug:
+                slug = title_slug
+            week = int(wm.group(1))
+    return out
+
+
+def fetch_rf_program(now, cutoff):
+    """Son program/hakem haberlerini okur.
+
+    WordPress arama ucundan "maç programı" ve "hakemler"
+    başlıkları; son 14 günün haberleri ayrıştırılır.
+    Tarihi cutoff'tan eski maçlar atılır."""
+    out = {}
+    seen_links = set()
+    since = (now.date() - timedelta(days=14)).isoformat()
+    for term in ("maç programı", "hakemler"):
+        if time_left() < 30:
+            break
+        url = (RF_SITE + "/wp-json/wp/v2/posts?search="
+               + urllib.parse.quote(term)
+               + "&per_page=10&_fields=date,link,title,content")
+        try:
+            posts = _rf_http_json(url)
+        except Exception as e:
+            print("Radyo Futbol program araması olmadı (%s): %s"
+                  % (term, _err_text(e)))
+            continue
+        if not isinstance(posts, list):
+            continue
+        for post in posts:
+            if not isinstance(post, dict):
+                continue
+            date = (post.get("date") or "")[:10]
+            link = post.get("link") or ""
+            title = _html_text((post.get("title") or {}).get("rendered"))
+            norm_title = _rf_norm(title)
+            if date < since or link in seen_links:
+                continue
+            if not any(k in norm_title for k in
+                       ("mac programi", "hakemler", "programi")):
+                continue
+            seen_links.add(link)
+            body = (post.get("content") or {}).get("rendered") or ""
+            parsed = parse_rf_program(body, title)
+            total = 0
+            for slug, matches in parsed.items():
+                keep = [m for m in matches
+                        if (m.get("tarih") or "") >= cutoff]
+                if keep:
+                    out.setdefault(slug, []).extend(keep)
+                    total += len(keep)
+            if total:
+                print("Radyo Futbol programı okundu: %s — %d maç"
+                      % (title, total))
+    return out
+
+
+def _rf_fixture_groups(page_html):
+    m = re.search(r"window\.fiksturLigGruplari\s*=\s*(\[.*?\]);",
+                  page_html or "", re.S)
+    if not m:
+        return []
+    try:
+        data = json.loads(m.group(1))
+    except Exception:
+        return []
+    return data if isinstance(data, list) else []
+
+
+def fetch_rf_fixture(now, needed_slugs=None):
+    """Fikstür ucundan güncel sezon maçlarını alır.
+
+    needed_slugs verilirse yalnızca o ligler sorulur.
+    Liglerde son hafta + bir sonraki hafta (girilmişse
+    gelecek fikstür), kupalarda turun tamamı alınır.
+    Dönüş: (satırlar, {slug: hafta})."""
+    nonce = groups = None
+    for _try in range(3):
+        page = _rf_http_text(RF_FIKSTUR_PAGE)
+        nonce = _rf_nonce_from_page(page)
+        groups = _rf_fixture_groups(page)
+        if nonce and groups:
+            break
+    if not nonce or not groups:
+        raise OSError("Radyo Futbol fikstür sayfası okunamadı")
+    # Güncel sezon: eşlenen liglerdeki en yeni sezon.
+    seasons = []
+    for group in groups:
+        for row in group.get("sezonlar") or []:
+            if str(row.get("id")) in RF_LIG_SLUG and row.get("sezon"):
+                seasons.append(row["sezon"])
+    season = max(seasons) if seasons else ""
+    rows = []
+    weeks = {}
+    for group in groups:
+        for row in group.get("sezonlar") or []:
+            lig_id = str(row.get("id") or "")
+            slug = RF_LIG_SLUG.get(lig_id)
+            if not slug or row.get("sezon") != season:
+                continue
+            if needed_slugs is not None and slug not in needed_slugs:
+                continue
+            haftalar = [int(w) for w in row.get("haftalar") or []]
+            queries = []
+            if row.get("tip") == "turnuva" or not haftalar:
+                queries = [("", "")]
+            else:
+                last = max(haftalar)
+                queries = [(str(last), ""), (str(last + 1), "")]
+                weeks[slug] = max(weeks.get(slug) or 0, last)
+            for hafta, tarih in queries:
+                if time_left() < 25:
+                    print("Radyo Futbol fikstürü süre bütçesiyle "
+                          "kesildi.")
+                    return rows, weeks
+                try:
+                    data = _rf_ajax(
+                        "get_fikstur_matches",
+                        {"tarih": tarih, "lig_id": lig_id,
+                         "hafta_no": hafta, "sezon": season},
+                        referer=RF_FIKSTUR_PAGE, nonce=nonce)
+                except Exception as e:
+                    # Gelecek hafta henüz girilmemişse uç
+                    # hata/boş döner; bu normaldir.
+                    if hafta and haftalar and int(hafta) > max(haftalar):
+                        continue
+                    print("Radyo Futbol fikstürü alınamadı "
+                          "(lig %s hafta %s): %s"
+                          % (lig_id, hafta or "-", _err_text(e)))
+                    continue
+                if isinstance(data, list):
+                    rows.extend(_rf_parse({"data": data}, now))
+    # Erteleme maçı eski haftada kalır; son iki gün
+    # tarihle (ligsiz) de sorulur ki skoru gelsin.
+    for delta in (1, 0):
+        if time_left() < 25:
+            break
+        day = (now.date() - timedelta(days=delta)).isoformat()
+        try:
+            data = _rf_ajax(
+                "get_fikstur_matches",
+                {"tarih": day, "lig_id": "", "hafta_no": "",
+                 "sezon": season},
+                referer=RF_FIKSTUR_PAGE, nonce=nonce)
+        except Exception as e:
+            print("Radyo Futbol tarih sorgusu alınamadı "
+                  "(%s): %s" % (day, _err_text(e)))
+            continue
+        if isinstance(data, list):
+            rows.extend(_rf_parse({"data": data}, now))
+    seen_ids = set()
+    unique = []
+    for row in rows:
+        rid = row.get("rf_id")
+        if rid and rid in seen_ids:
+            continue
+        seen_ids.add(rid)
+        unique.append(row)
+    print("Radyo Futbol fikstürü: %d maç alındı." % len(unique))
+    return unique, weeks
+
+
+def _rf_match_note(row):
+    lig = _rf_norm(row.get("lig_adi"))
+    if "kibris kupasi" in lig:
+        m = re.search(r"(\d+)\s*tur", lig)
+        return ("%s. Tur" % m.group(1)) if m else "Kupa"
+    if "super kupa" in lig:
+        return "Final"
+    return ""
+
+
+def _rf_find_existing(matches, tarih, ev, dep):
+    """Aynı maçın mevcut kaydı: önce aynı tarih, sonra
+    10 gün içinde aynı takımlar (program tarihi yanlış
+    yazılmış olabilir; KTFF kaydı kazanır)."""
+    best = None
+    best_diff = None
+    for m in matches or []:
+        if _norm_name(m.get("ev")) != _norm_name(ev) \
+                or _norm_name(m.get("dep")) != _norm_name(dep):
+            continue
+        if m.get("tarih") == tarih:
+            return m
+        try:
+            diff = abs((datetime.strptime(m.get("tarih") or "",
+                                           "%Y-%m-%d")
+                        - datetime.strptime(tarih, "%Y-%m-%d")).days)
+        except Exception:
+            continue
+        if diff <= 10 and (best_diff is None or diff < best_diff):
+            best, best_diff = m, diff
+    return best
+
+
+def merge_rf_fixture_program(leagues, league_matches, league_week,
+                             fixture_rows, program, universe,
+                             known_logos,
+                             kaynak_adi="Radyo Futbol"):
+    """RF fikstür + program maçlarını eksik doldurma
+    olarak birleştirir. KTFF'den bu çalışmada gelen
+    kaydın saat/saha/skoru ezilmez; eski/RF kaydında
+    programdaki yeni saat/saha güncellenir.
+    Dönüş: (eklenen, doldurulan)."""
+    added = filled = 0
+    slug_set = {slug for _name, slug in leagues}
+
+    def apply_one(slug, cand):
+        nonlocal added, filled
+        if slug not in slug_set:
+            return
+        matches = league_matches.setdefault(slug, [])
+        ev = _rf_canonical_team(cand.get("ev"), universe, slug)
+        dep = _rf_canonical_team(cand.get("dep"), universe, slug)
+        tarih = cand.get("tarih") or ""
+        if not ev or not dep:
+            return
+        if tarih:
+            cur = _rf_find_existing(matches, tarih, ev, dep)
+        else:
+            # Tarihsiz toplu sonuç: aynı takımların en yeni
+            # geçmiş kaydı doldurulur, yeni maç açılmaz.
+            cur = None
+            for m in matches:
+                if _norm_name(m.get("ev")) == _norm_name(ev) \
+                        and _norm_name(m.get("dep")) == \
+                        _norm_name(dep) and m.get("tarih"):
+                    if cur is None or m["tarih"] > cur["tarih"]:
+                        cur = m
+            if cur is not None and cur.get("skorEv") is not None:
+                return  # skor zaten var; tarihsiz sonuç ezmez
+        if cur is None:
+            if not tarih or cand.get("_sadece_doldur"):
+                return
+            match = {
+                "tarih": tarih,
+                "saat": cand.get("saat") or "",
+                "ev": ev,
+                "dep": dep,
+                "saha": cand.get("saha") or "",
+                "skorEv": cand.get("skorEv"),
+                "skorDep": cand.get("skorDep"),
+                "durum": cand.get("durum") or "oynanacak",
+                "_rf_kaynak": True,
+            }
+            if cand.get("rf_id"):
+                match["rfId"] = cand["rf_id"]
+            if cand.get("not"):
+                match["not"] = cand["not"]
+            if cand.get("erteleme"):
+                match["erteleme"] = True
+            if cand.get("mac_json"):
+                match["_rf_mac_json"] = cand["mac_json"]
+            # Arma: bilinen takımın KTFF arması korunur;
+            # yalnızca armasız/yeni takımda RF logosu alınır.
+            for side, name in (("ev", ev), ("dep", dep)):
+                logo = cand.get(side + "Logo")
+                if logo and _norm_name(name) not in known_logos:
+                    match[side + "Logo"] = logo
+            matches.append(match)
+            added += 1
+            return
+        changed = False
+        stale = bool(cur.get("_eski_kayit") or cur.get("_rf_kaynak")
+                     or cur.get("_haber_kaynak"))
+        # Erteleme programı: oynanmamış maçın yeni tarihi
+        # eski tarihin yerine geçer (skorlu maç taşınmaz).
+        if cand.get("erteleme") and cur.get("skorEv") is None:
+            if tarih and cur.get("tarih") != tarih:
+                if not cur.get("eskiTarih"):
+                    cur["eskiTarih"] = cur.get("tarih")
+                cur["tarih"] = tarih
+                changed = True
+            if not cur.get("erteleme"):
+                cur["erteleme"] = True
+                changed = True
+            stale = True
+        if cand.get("saha") and (not cur.get("saha") or stale):
+            if cur.get("saha") != cand["saha"]:
+                cur["saha"] = cand["saha"]
+                changed = True
+        if cand.get("saat") and (not cur.get("saat") or stale):
+            if cur.get("saat") != cand["saat"]:
+                cur["saat"] = cand["saat"]
+                changed = True
+        if cur.get("skorEv") is None and cand.get("skorEv") is not None:
+            cur["skorEv"] = cand["skorEv"]
+            cur["skorDep"] = cand["skorDep"]
+            changed = True
+        if cand.get("rf_id") and not cur.get("rfId"):
+            cur["rfId"] = cand["rf_id"]
+            changed = True
+        if cand.get("mac_json") and not cur.get("_rf_mac_json"):
+            cur["_rf_mac_json"] = cand["mac_json"]
+        if cand.get("not") and not cur.get("not"):
+            cur["not"] = cand["not"]
+            changed = True
+        if changed:
+            filled += 1
+
+    for row in fixture_rows or []:
+        durum = row.get("durum") or ""
+        if durum == "bitti":
+            mapped = "oynandi"
+        elif durum in RF_CANLI_DURUMLAR:
+            mapped = "canli"
+        else:
+            mapped = "oynanacak"
+        apply_one(row["slug"], {
+            "tarih": row.get("tarih"),
+            "saat": row.get("saat"),
+            "ev": row.get("ev"),
+            "dep": row.get("dep"),
+            "saha": "",
+            "skorEv": row.get("skorEv")
+                     if durum in RF_CANLI_DURUMLAR or durum == "bitti"
+                     else None,
+            "skorDep": row.get("skorDep")
+                      if durum in RF_CANLI_DURUMLAR or durum == "bitti"
+                      else None,
+            "durum": mapped,
+            "rf_id": row.get("rf_id"),
+            "not": _rf_match_note(row),
+            "mac_json": row.get("mac_json"),
+            "evLogo": row.get("evLogo"),
+            "depLogo": row.get("depLogo"),
+        })
+        if row.get("hafta"):
+            slug = row["slug"]
+            if (league_week.get(slug) or 0) < row["hafta"]:
+                league_week[slug] = row["hafta"]
+    for slug, matches in (program or {}).items():
+        for cand in matches:
+            apply_one(slug, cand)
+            hafta = cand.get("_rf_hafta")
+            if hafta and (league_week.get(slug) or 0) < hafta:
+                league_week[slug] = hafta
+    for slug in list(league_matches):
+        league_matches[slug] = sorted(
+            league_matches[slug],
+            key=lambda x: (x.get("tarih") or "", x.get("saat") or ""))
+    print("%s fikstür/program/sonuç: %d maç eklendi, "
+          "%d kayıt dolduruldu." % (kaynak_adi, added, filled))
+    return added, filled
+
+
+def _rf_table_rows(table_html):
+    rows = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", table_html,
+                         re.S | re.I):
+        cells = []
+        for td in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr,
+                             re.S | re.I):
+            cells.append(" ".join(
+                html_lib.unescape(re.sub(r"<[^>]+>", " ", td)).split()))
+        if cells:
+            rows.append(cells)
+    return rows
+
+
+def parse_rf_puan(html_text, leagues, universe):
+    """Puan tablosu sayfasındaki 12 lig tablosunu ayrıştırır.
+    Dönüş: {lig_adı: [puan satırı]} (bizim puan biçimi)."""
+    name_by_slug = {slug: name for name, slug in leagues}
+    out = {}
+    for m in re.finditer(
+            r'<table[^>]*data-lig=["\'](\d+)["\'][^>]*>(.*?)</table>',
+            html_text or "", re.S | re.I):
+        lig_id, body = m.groups()
+        slug = RF_LIG_SLUG.get(lig_id)
+        if not slug or slug not in name_by_slug:
+            continue
+        rows = []
+        for cells in _rf_table_rows(body):
+            if len(cells) < 9 or not re.match(r"^\d+\.$", cells[0]):
+                continue
+            try:
+                a_y = cells[6].split(":")
+                rows.append({
+                    "sira": int(cells[0].rstrip(".")),
+                    "takim": _rf_canonical_team(cells[1], universe,
+                                                 slug),
+                    "o": int(cells[2]), "g": int(cells[3]),
+                    "b": int(cells[4]), "m": int(cells[5]),
+                    "a": int(a_y[0]), "y": int(a_y[1]),
+                    "av": int(cells[7]), "p": int(cells[8]),
+                })
+            except Exception:
+                continue
+        if rows:
+            out[name_by_slug[slug]] = rows
+    return out
+
+
+def parse_rf_gol_kralligi(html_text, leagues, universe):
+    """Gol krallığı sayfası: Süper Lig + 1.Lig grupları.
+    Dönüş: {lig_adı: [{sira, oyuncu, takim, gol}]}."""
+    name_by_slug = {slug: name for name, slug in leagues}
+    out = {}
+    for m in re.finditer(
+            r'class=["\'][^"\']*rf-gk-group[^"\']*["\']'
+            r'[^>]*data-league=["\']manual-(\d+)-[^"\']*["\']'
+            r'[^>]*>(.*?)</tbody>',
+            html_text or "", re.S | re.I):
+        lig_id, body = m.groups()
+        slug = RF_LIG_SLUG.get(lig_id)
+        if not slug or slug not in name_by_slug:
+            continue
+        rows = []
+        for cells in _rf_table_rows(body):
+            # Satır: sıra, oyuncu, takım (logo altıyla iki
+            # kez gelebilir), gol.
+            nums = [c for c in cells if re.match(r"^\d+$", c)]
+            rank = next((c for c in cells
+                         if re.match(r"^\d+\.$", c)), None)
+            if not rank or len(cells) < 4 or not nums:
+                continue
+            oyuncu = cells[1] if len(cells) > 1 else ""
+            takim = cells[2] if len(cells) > 2 else ""
+            # Oyuncu hücresinde takım adı da yazar
+            # ("Andy Okpe Aslanköy"); sondan atılır.
+            o_words, t_words = oyuncu.split(), takim.split()
+            if t_words and len(o_words) > len(t_words) and \
+                    _rf_norm(" ".join(o_words[-len(t_words):])) \
+                    == _rf_norm(takim):
+                oyuncu = " ".join(o_words[:-len(t_words)])
+            try:
+                rows.append({
+                    "sira": int(rank.rstrip(".")),
+                    "oyuncu": tr_title(oyuncu),
+                    "takim": _rf_canonical_team(takim, universe,
+                                                 slug),
+                    "gol": int(nums[-1]),
+                })
+            except Exception:
+                continue
+        if rows:
+            out[name_by_slug[slug]] = rows
+    return out
+
+
+def _rf_venue_from_mac_json(mac_json):
+    """mac_json içindeki hakem/saha SVG'sinden saha adı.
+    PNG görsellerde metin yoktur; boş döner."""
+    try:
+        items = json.loads(mac_json) if isinstance(mac_json, str) \
+            else mac_json
+    except Exception:
+        return ""
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("key") != "hakemler_saha":
+            continue
+        url = item.get("url") or ""
+        if not url.lower().endswith(".svg"):
+            return ""
+        try:
+            svg = _rf_http_text(url, timeout=12)
+        except Exception:
+            return ""
+        texts = [" ".join(html_lib.unescape(t).split())
+                 for t in re.findall(r"<text[^>]*>(.*?)</text>",
+                                     svg, re.S | re.I)]
+        for i, text in enumerate(texts):
+            if _rf_norm(text) in ("saha stat", "saha", "stat") \
+                    and i + 1 < len(texts):
+                return texts[i + 1]
+    return ""
+
+
+def apply_rf_match_details(leagues, league_matches, now,
+                           max_details=20):
+    """RF maç detayı: eksik olayları ve (SVG varsa) sahayı
+    doldurur. KTFF olayı dolu maça dokunulmaz; RF olayı
+    yalnızca KTFF gol dakikası skoru karşılamıyorsa ve
+    RF karşılıyorsa alınır (apply_radyo_futbol kuralı)."""
+    if time_left() < 35:
+        return 0
+    cutoff = (now.date() - timedelta(days=21)).isoformat()
+    tasks = []
+    for _name, slug in leagues:
+        for m in league_matches.get(slug) or []:
+            if not m.get("rfId") or (m.get("tarih") or "") < cutoff:
+                continue
+            if m.get("skorEv") is None:
+                continue
+            total = (m.get("skorEv") or 0) + (m.get("skorDep") or 0)
+            ktff_evs = _ktff_only(m.get("olaylar")
+                                  or m.get("_old_evs"))
+            if goal_dk_coverage(ktff_evs) >= total and total > 0:
+                continue
+            tasks.append(m)
+    tasks.sort(key=lambda m: (m.get("tarih") or "",
+                              m.get("saat") or ""), reverse=True)
+    done = 0
+    nonce = None
+    for m in tasks[:max_details]:
+        if time_left() < 25:
+            break
+        try:
+            if nonce is None:
+                for _try in range(3):
+                    page = _rf_http_text(RF_FIKSTUR_PAGE)
+                    nonce = _rf_nonce_from_page(page)
+                    if nonce:
+                        break
+            data = _rf_ajax("get_match_details",
+                            {"mac_id": m["rfId"]},
+                            referer=RF_PAGE, nonce=nonce)
+        except Exception as e:
+            print("Radyo Futbol detayı alınamadı: %s - %s (%s)"
+                  % (m.get("ev"), m.get("dep"), _err_text(e)))
+            continue
+        if not isinstance(data, dict):
+            continue
+        rf_evs = _rf_convert_events(
+            _rf_raw_events(data.get("olaylar")),
+            m.get("ev"), m.get("dep"))
+        total = (m.get("skorEv") or 0) + (m.get("skorDep") or 0)
+        if rf_evs and goal_coverage(rf_evs) >= total \
+                and goal_coverage(rf_evs) <= total:
+            _carry_approx_minutes(
+                list(m.get("_old_evs") or [])
+                + list(m.get("olaylar") or []), rf_evs)
+            m["olaylar"] = rf_evs
+            done += 1
+            print("Radyo Futbol detayı doldurdu: %s - %s "
+                  "(%d olay)" % (m.get("ev"), m.get("dep"),
+                                 len(rf_evs)))
+        if not m.get("saha"):
+            venue = _rf_venue_from_mac_json(m.get("_rf_mac_json"))
+            if venue:
+                m["saha"] = venue
+        kadrolar = data.get("kadrolar")
+        if kadrolar and not m.get("kadrolar"):
+            m["kadrolar"] = kadrolar
+    return done
+
+
+# --- Haber siteleri yedeği (Caner, 2026-12-27) ---
+# "Hepsini birden yapalım": Radyo Futbol'a ek olarak
+# Tribün Kıbrıs + Nmedya Kıbrıs (program/saha/sonuç/puan)
+# ve CYSPORT + Ada Sporu (golcü/dakika) birlikte çalışır.
+# KTFF hazırda durur ve birincildir; haber siteleri
+# yalnızca eksik maçı/alanı doldurur, KTFF/RF kaydını
+# ezmez. Her kaynak ayrı try içinde çalışır: biri
+# engellenirse/çökerse diğerleri devam eder. Siteler
+# WordPress'tir; herkese açık wp-json arama ucu kullanılır
+# (hesap/anahtar yok, korumayı aşma yok).
+HABER_PROGRAM_SITELER = (
+    ("Tribün Kıbrıs", "https://tribunkibris.com"),
+    ("Nmedya Kıbrıs", "https://nmedyakibris.com"),
+)
+HABER_GOLCU_SITELER = (
+    ("CYSPORT", "https://cysport.tv"),
+    ("Ada Sporu", "https://www.adasporu.com"),
+)
+HABER_GUN = 14            # program/sonuç/puan haberi yaşı
+HABER_GOLCU_MAC_ENFAZLA = 12   # çalışmada golcü aranan maç
+HABER_GOLCU_GUN = 21      # golcü aranan maç yaşı
+
+
+def _wp_search_posts(base, term, per_page=10):
+    """WordPress arama ucundan haberler; hata yükselir,
+    çağıran kaynağı atlayıp diğerleriyle devam eder."""
+    url = (base + "/wp-json/wp/v2/posts?search="
+           + urllib.parse.quote(term)
+           + "&per_page=%d&orderby=date&order=desc"
+           "&_fields=date,link,title,content" % per_page)
+    posts = json.loads(_rf_http_text(url, referer=base + "/"))
+    return posts if isinstance(posts, list) else []
+
+
+def _haber_search_posts(base, term, per_page=10):
+    """Haber arama: önce WordPress REST, olmazsa sitenin
+    kendi arama sayfası (?s=) + haber sayfaları.
+
+    CYSPORT/Ada Sporu'nda REST kapalı olabilir; arama
+    sayfası herkese açık normal yoldur. Dönüş, REST
+    biçiminde sözlük listesi. İki yol da olmazsa hata
+    yükselir, çağıran kaynağı atlar."""
+    try:
+        posts = _wp_search_posts(base, term, per_page)
+        if posts:
+            return posts
+    except Exception as e:
+        print("REST araması olmadı (%s %s); site araması "
+              "deneniyor." % (base, _err_text(e)))
+    host = urllib.parse.urlparse(base).hostname or ""
+    search_url = base + "/?s=" + urllib.parse.quote_plus(term)
+    html_text = _rf_http_text(search_url, referer=base + "/")
+    links = []
+    for href in re.findall(r'href=["\']([^"\']+)["\']',
+                           html_text or ""):
+        url = urllib.parse.urljoin(base + "/", html_lib.unescape(href))
+        parsed = urllib.parse.urlparse(url)
+        if parsed.hostname != host or parsed.path in ("", "/"):
+            continue
+        if any(k in parsed.path for k in
+               ("/category/", "/kategori/", "/tag/", "/etiket/",
+                "/author/", "/page/", "/wp-", ".jpg", ".png")):
+            continue
+        if url not in links:
+            links.append(url)
+        if len(links) >= per_page:
+            break
+    posts = []
+    for url in links[:5]:
+        if time_left() < 20:
+            break
+        try:
+            article = _rf_http_text(url, referer=search_url)
+        except Exception as e:
+            print("Haber sayfası alınamadı: %s (%s)"
+                  % (url, _err_text(e)))
+            continue
+        date = ""
+        dm = re.search(
+            r'(?:article:published_time|datePublished|'
+            r'datetime)=["\'](\d{4}-\d{2}-\d{2})', article or "")
+        if dm:
+            date = dm.group(1)
+        tm = re.search(r"<title[^>]*>(.*?)</title>",
+                       article or "", re.S | re.I)
+        posts.append({
+            "date": date, "link": url,
+            "title": {"rendered": _html_text(tm.group(1))
+                      if tm else ""},
+            "content": {"rendered": article},
+        })
+    if not posts:
+        raise OSError("arama sonucu yok: %s" % base)
+    return posts
+
+
+def _wp_post_parts(post):
+    title = _html_text((post.get("title") or {}).get("rendered"))
+    body = (post.get("content") or {}).get("rendered") or ""
+    return (post.get("date") or "")[:10], post.get("link") or "", \
+        title, body
+
+
+_HABER_SONUC_RE = re.compile(
+    r"^(.+?)\s*[–—-]\s*(.+?)(?:,|:)?\s+(\d{1,2})\s*[–—-]\s*"
+    r"(\d{1,2})(?:\s*\(.*\))?$")
+
+
+def parse_haber_sonuclar(html_text, title=""):
+    """Toplu sonuç haberinden skorlar.
+
+    Biçim: lig başlığı altında "Ev – Dep, 4 – 1" satırları
+    (örn. Tribün Kıbrıs puan durumu haberleri). Tarih
+    satırı varsa maç tarihi yazılır; yoksa tarih boş kalır
+    ve kayıt yalnızca mevcut maçı doldurur (yeni maç
+    oluşturmaz). Dönüş: {slug: [maç]}."""
+    lines = _rf_html_lines(html_text)
+    slug = _rf_league_slug_for_heading(title)
+    baglam = _haber_baglam_slug(title) or _haber_baglam_slug(
+        " ".join(lines[:12]))
+    tarih = ""
+    out = {}
+    seen = set()
+    for line in lines:
+        if "(BAY)" in line.upper():
+            continue
+        dm = DATE_RE.search(line)
+        if dm and len(line) < 45:
+            tarih = "%04d-%02d-%02d" % (int(dm.group(3)),
+                                        MONTHS[dm.group(2)],
+                                        int(dm.group(1)))
+            continue
+        grup = _haber_grup_slug(line, baglam)
+        if grup:
+            slug = grup
+            continue
+        head_slug = _rf_league_slug_for_heading(line)
+        if head_slug and not re.search(r"\d\s*[–—-]\s*\d", line):
+            slug = head_slug
+            continue
+        if not slug:
+            continue
+        em = re.match(r"^(.+?)\s*[–—-]\s*(.+?)\s*[:,-]?\s*"
+                      r"(ertelendi|oynanamadı|oynanmadı)\.?$",
+                      line, re.I)
+        if em and _valid_team_name(em.group(1).strip()) \
+                and _valid_team_name(em.group(2).strip()):
+            out.setdefault(slug, []).append({
+                "tarih": tarih, "saat": "",
+                "ev": em.group(1).strip(),
+                "dep": em.group(2).strip(), "saha": "",
+                "skorEv": None, "skorDep": None,
+                "durum": "oynanacak", "erteleme": True,
+                "_sadece_doldur": not tarih,
+            })
+            continue
+        m = _HABER_SONUC_RE.match(line)
+        if not m:
+            continue
+        ev, dep = m.group(1).strip(" -–—"), m.group(2).strip(" -–—")
+        # Program satırı ("14.00 Saha Ev-Dep") sonuç değildir.
+        if re.match(r"^\d{1,2}[.:]\d{2}\b", ev):
+            continue
+        if not _valid_team_name(ev) or not _valid_team_name(dep):
+            continue
+        key = (slug, tarih, _rf_norm(ev), _rf_norm(dep))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.setdefault(slug, []).append({
+            "tarih": tarih,
+            "saat": "",
+            "ev": ev,
+            "dep": dep,
+            "saha": "",
+            "skorEv": int(m.group(3)),
+            "skorDep": int(m.group(4)),
+            "durum": "oynandi",
+            "_sadece_doldur": not tarih,
+        })
+    return out
+
+
+def _haber_puan_satiri(cells, header, slug, universe, sira_yedek):
+    row = dict(zip(header, cells))
+    takim = row.get("takim") or ""
+    if not takim:
+        return None
+    try:
+        return {
+            "sira": int(re.sub(r"\D", "", row.get(
+                "#", row.get("sira", ""))) or sira_yedek),
+            "takim": _rf_canonical_team(takim, universe, slug),
+            "o": int(row["o"]), "g": int(row["g"]),
+            "b": int(row["b"]), "m": int(row["m"]),
+            "a": int(row["a"]), "y": int(row["y"]),
+            "av": int(str(row["av"]).replace("+", "")),
+            "p": int(row.get("puan", row.get("p"))),
+        }
+    except Exception:
+        return None
+
+
+def parse_haber_puan(html_text, title, leagues, universe):
+    """Puan durumu haberindeki tabloları ayrıştırır.
+
+    Tek lig haberinde lig başlıktan bulunur; BTM/A2 gibi
+    çok tablolu haberlerde her tablo, hemen üstündeki
+    başlığa göre eşleştirilir (sıraya göre değil; Tribün
+    BTM'de önce Beyaz sonra Kırmızı verir). Tablo bazen
+    düz metin satırıdır. Dönüş: {lig_adı: [puan satırı]}."""
+    name_by_slug = {slug: name for name, slug in leagues}
+    out = {}
+    title_slug = _rf_league_slug_for_heading(title)
+    baglam = _haber_baglam_slug(title)
+    # HTML tablolar: tablo öncesi son başlıklar ligi söyler.
+    pos = 0
+    for tm in re.finditer(r"<table[^>]*>(.*?)</table>",
+                          html_text or "", re.S | re.I):
+        before = _rf_html_lines((html_text or "")[pos:tm.start()])
+        pos = tm.end()
+        slug = None
+        for line in reversed(before[-6:]):
+            slug = _haber_grup_slug(line, baglam) or \
+                _rf_league_slug_for_heading(line)
+            if slug:
+                break
+        slug = slug or title_slug
+        if not slug or slug not in name_by_slug:
+            continue
+        if name_by_slug[slug] in out:
+            continue  # Genel/İç/Dış: ilki (genel) alınır
+        rows, header = [], None
+        for cells in _rf_table_rows(tm.group(1)):
+            norm = [_rf_norm(c) for c in cells]
+            if "takim" in norm and ("puan" in norm or "p" in norm):
+                header = norm
+                continue
+            if header is None or len(cells) < len(header):
+                continue
+            row = _haber_puan_satiri(cells, header, slug,
+                                     universe, len(rows) + 1)
+            if row:
+                rows.append(row)
+        if len(rows) >= 4:
+            out[name_by_slug[slug]] = rows
+    if out:
+        return out
+    # Düz metin tablo: "1 Doğan Türk Birliği 12 10 2 0 40 9
+    # +31 32" satırları, üstünde lig başlığı.
+    slug = title_slug
+    rows_by_slug = {}
+    plain_re = re.compile(
+        r"^(\d{1,2})\.?\s+(.+?)\s+(\d+)\s+(\d+)\s+(\d+)\s+"
+        r"(\d+)\s+(\d+)\s+(\d+)\s+([+-]?\d+)\s+(\d+)$")
+    for line in _rf_html_lines(html_text):
+        grup = _haber_grup_slug(line, baglam)
+        head = grup or _rf_league_slug_for_heading(line)
+        if head and not plain_re.match(line):
+            slug = head
+            continue
+        m = plain_re.match(line)
+        if not m or not slug or slug not in name_by_slug:
+            continue
+        rows_by_slug.setdefault(slug, []).append({
+            "sira": int(m.group(1)),
+            "takim": _rf_canonical_team(m.group(2), universe, slug),
+            "o": int(m.group(3)), "g": int(m.group(4)),
+            "b": int(m.group(5)), "m": int(m.group(6)),
+            "a": int(m.group(7)), "y": int(m.group(8)),
+            "av": int(m.group(9)), "p": int(m.group(10)),
+        })
+    for slug, rows in rows_by_slug.items():
+        if len(rows) >= 4:
+            out[name_by_slug[slug]] = rows
+    return out
+
+
+def _haber_baglam_slug(text):
+    """Başlık/gövde bağlamı: grup başlıklarının hangi lige
+    ait olduğunu söyler (BTM / U17 Bölgesel / Elit)."""
+    n = _rf_norm(text)
+    if "btm" in n:
+        return "btm"
+    if "bolgesel" in n:
+        return "bolgesel"
+    if "elit" in n:
+        return "u17-elit-lig-245"
+    return None
+
+
+def _haber_grup_slug(line, baglam):
+    n = _rf_norm(line)
+    if n.startswith("kirmizi grup"):
+        return "digiturk-kibris-btm-1lig-kirmizi-grup"
+    if n.startswith("beyaz grup"):
+        return "digiturk-kibris-btm-1lig-beyaz-grup"
+    m = re.match(r"^([1-5]) grup$", n)
+    if m and baglam == "bolgesel":
+        return _rf_league_slug_for_heading(
+            "U17 Bölgesel %s.Grup" % m.group(1))
+    return None
+
+
+def parse_haber_program(html_text, title=""):
+    """Program haberi: RF/Nmedya biçimi + Tribün biçimi.
+
+    Tribün Kıbrıs (BTM/U17): grup başlığı, "26 Aralık 2026
+    Cumartesi, Saat 14.00" başlığı, altında "Saha, Ev –
+    Dep, Hakem" satırları (eski haberlerde sıra ters
+    olabilir; saha Stadı/Sahası parçasıyla tanınır).
+    Dönüş: {slug: [maç]}."""
+    out = parse_rf_program(html_text, title)
+    lines = _rf_html_lines(html_text)
+    baglam = _haber_baglam_slug(title) or _haber_baglam_slug(
+        " ".join(lines[:12]))
+    slug = _rf_league_slug_for_heading(title)
+    if baglam == "u17-elit-lig-245":
+        slug = baglam
+    tarih = saat = ""
+    seen = {(sl, m.get("tarih"), _rf_norm(m.get("ev")),
+             _rf_norm(m.get("dep")))
+            for sl, ms in out.items() for m in ms}
+    for line in lines:
+        if "(BAY)" in line.upper():
+            continue
+        grup = _haber_grup_slug(line, baglam)
+        if grup:
+            slug = grup
+            continue
+        head = _rf_league_slug_for_heading(line)
+        if head and not re.search(r"\d\s*[–—-]\s*\d", line) \
+                and len(line) < 60:
+            slug = head
+            continue
+        dm = DATE_RE.search(line)
+        if dm and len(line) < 60:
+            tarih = "%04d-%02d-%02d" % (int(dm.group(3)),
+                                        MONTHS[dm.group(2)],
+                                        int(dm.group(1)))
+            tm = re.search(r"[Ss]aat\s*(\d{1,2})[.:](\d{2})", line)
+            saat = ("%02d:%02d" % (int(tm.group(1)),
+                                   int(tm.group(2)))) if tm else ""
+            continue
+        if not slug or not tarih or "," not in line:
+            continue
+        if re.match(r"^\d{1,2}[.:]\d{2}\s", line):
+            continue  # RF biçimi zaten ayrıştırıldı
+        parts = [x.strip() for x in line.split(",") if x.strip()]
+        saha = ev = dep = ""
+        for part in parts:
+            if re.search(r"(Stadı|Sahası|Stadyumu)$", part) \
+                    and "–" not in part and " - " not in part:
+                saha = part
+            elif "–" in part or " - " in part:
+                tm2 = re.split(r"\s*[–—-]\s*", part, maxsplit=1)
+                if len(tm2) == 2:
+                    ev, dep = tm2[0].strip(), tm2[1].strip()
+        if not ev or not dep:
+            continue
+        if not _valid_team_name(ev) or not _valid_team_name(dep):
+            continue
+        key = (slug, tarih, _rf_norm(ev), _rf_norm(dep))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.setdefault(slug, []).append({
+            "tarih": tarih, "saat": saat, "ev": ev, "dep": dep,
+            "saha": saha, "skorEv": None, "skorDep": None,
+            "durum": "oynanacak", "_rf_program": True,
+        })
+    return out
+
+
+def fetch_haber_program_sonuc(site_name, base, now, cutoff):
+    """Bir haber sitesinden program + toplu sonuç maçları.
+
+    Dönüş: {slug: [maç]}. Site engellerse hata yükselir;
+    çağıran bu kaynağı atlar, diğerleri devam eder."""
+    out = {}
+    seen_links = set()
+    since = (now.date() - timedelta(days=HABER_GUN)).isoformat()
+    for term in ("hakemler", "maç programı", "puan durumu",
+                 "sonuçlar", "panorama", "erteleme",
+                 "kadınlar ligi",
+                 "programı ve maçları yönetecek hakemler"):
+        if time_left() < 30:
+            break
+        try:
+            posts = _haber_search_posts(base, term)
+        except Exception as e:
+            print("%s araması olmadı (%s): %s"
+                  % (site_name, term, _err_text(e)))
+            continue
+        for post in posts:
+            if not isinstance(post, dict):
+                continue
+            date, link, title, body = _wp_post_parts(post)
+            if date < since or link in seen_links:
+                continue
+            norm_title = _rf_norm(title)
+            # Tribün program başlıkları değişkendir
+            # ("...HEYECANLI GÜN"); gövdedeki sabit cümle
+            # de kabul edilir.
+            if not any(k in norm_title for k in
+                       ("hakemler", "mac programi", "programi",
+                        "puan durumu", "sonuclar", "panorama",
+                        "erteleme", "kadinlar", "haftanin")) \
+                    and "yonetecek hakemler" not in _rf_norm(
+                        _html_text(body)):
+                continue
+            seen_links.add(link)
+            total = 0
+            erteleme_haberi = "erteleme" in norm_title
+            for parsed in (parse_haber_program(body, title),
+                           parse_haber_sonuclar(body, title)):
+                if erteleme_haberi:
+                    for ms in parsed.values():
+                        for m in ms:
+                            if m.get("skorEv") is None:
+                                m["erteleme"] = True
+                for slug, matches in parsed.items():
+                    keep = []
+                    for m in matches:
+                        if m.get("tarih") and m["tarih"] < cutoff:
+                            continue
+                        # Program maçı haber tarihinden
+                        # belirgin geçmişte olamaz (Nmedya
+                        # 19 Aralık haberinde A2 tarihleri
+                        # bir hafta eski yazılmıştı); sonuç
+                        # satırı geçmiş tarihli olabilir.
+                        if (date and m.get("tarih")
+                                and m.get("skorEv") is None
+                                and m["tarih"] < (
+                                    datetime.strptime(
+                                        date, "%Y-%m-%d")
+                                    - timedelta(days=1)
+                                ).strftime("%Y-%m-%d")):
+                            print("%s program tarihi şüpheli, "
+                                  "atlandı: %s %s - %s (haber %s)"
+                                  % (site_name, m["tarih"],
+                                     m.get("ev"), m.get("dep"),
+                                     date))
+                            continue
+                        keep.append(m)
+                    if keep:
+                        out.setdefault(slug, []).extend(keep)
+                        total += len(keep)
+            if total:
+                print("%s program/sonuç okundu: %s — %d maç"
+                      % (site_name, title, total))
+    return out
+
+
+def fetch_haber_puan(site_name, base, leagues, universe, now):
+    """Bir haber sitesinden eksik liglerin puan tabloları.
+
+    Dönüş: {lig_adı: [satır]}; hata yükselirse çağıran
+    bu kaynağı atlar."""
+    out = {}
+    seen_links = set()
+    since = (now.date() - timedelta(days=HABER_GUN)).isoformat()
+    for term in ("puan durumu", "puan tablosu"):
+        if time_left() < 25:
+            break
+        try:
+            posts = _haber_search_posts(base, term)
+        except Exception as e:
+            print("%s puan araması olmadı (%s): %s"
+                  % (site_name, term, _err_text(e)))
+            continue
+        for post in posts:
+            if not isinstance(post, dict):
+                continue
+            date, link, title, body = _wp_post_parts(post)
+            if date < since or link in seen_links:
+                continue
+            if "puan" not in _rf_norm(title):
+                continue
+            seen_links.add(link)
+            for name, rows in parse_haber_puan(
+                    body, title, leagues, universe).items():
+                if name not in out and rows:
+                    out[name] = rows
+                    print("Puan %s'dan: %s — %d takım"
+                          % (site_name, name, len(rows)))
+    return out
+
+
+_HABER_GOL_RE = re.compile(
+    r"^(?:[-•*]\s*)?(?:dk\.?\s*)?(\d{1,3}(?:\+\d{1,2})?)\s*['’]"
+    r"\s*(.+?)(?:\s*\(([^)]+)\))?\s*$", re.I)
+_HABER_GOL_DK_RE = re.compile(
+    r"^(?:[-•*]\s*)?dk\.?\s*(\d{1,3}(?:\+\d{1,2})?)\s*[:.\-]?\s*"
+    r"(.+?)(?:\s*\(([^)]+)\))?\s*$", re.I)
+
+
+def _haber_taraf(paren, ev_name, dep_name):
+    """Parantezdeki takım adından taraf: 0 ev, 1 dep,
+    None bilinmiyor. Baş harf kısaltması da tanınır
+    (DTB = Doğan Türk Birliği, MTG = Mağusa Türk Gücü)."""
+    if not paren:
+        return None
+    s_ev = _rf_name_score(paren, ev_name)
+    s_dep = _rf_name_score(paren, dep_name)
+    alias = _RF_TEAM_ALIASES.get(_rf_norm(paren))
+    if alias:
+        s_ev = max(s_ev, _rf_name_score(alias, ev_name))
+        s_dep = max(s_dep, _rf_name_score(alias, dep_name))
+    pn = _rf_norm(paren).replace(" ", "")
+    if len(pn) >= 2:
+        for cand, which in ((ev_name, "ev"), (dep_name, "dep")):
+            initials = "".join(
+                w[0] for w in _rf_norm(_team_core(cand)).split()
+                if w)
+            if pn == initials:
+                if which == "ev":
+                    s_ev = max(s_ev, 2)
+                else:
+                    s_dep = max(s_dep, 2)
+    if s_ev and not s_dep:
+        return 0
+    if s_dep and not s_ev:
+        return 1
+    if s_ev > s_dep:
+        return 0
+    if s_dep > s_ev:
+        return 1
+    return None
+
+
+def _haber_gol_olayi(dk, oyuncu, side, ev_name, dep_name,
+                     pen=False, kk=False):
+    takim = ev_name if side == 0 else dep_name
+    if kk:
+        # Bizim biçim: takim oyuncunun takımı, gol karşıya
+        # yazılır (KTFF biçimi).
+        takim = dep_name if side == 0 else ev_name
+    oyuncu = tr_title(re.sub(
+        r"\s*\((kendi kalesine|penaltı|penalti|p|kk)\)$", "",
+        oyuncu.strip(" -"), flags=re.I))
+    if kk:
+        oyuncu += " (kendi kalesine)"
+    elif pen:
+        oyuncu += " (Penaltı)"
+    return {"dk": dk, "tur": "gol", "oyuncu": oyuncu,
+            "takim": takim, "_haber": 1}
+
+
+def _parse_gol_satiri(line, ev_name, dep_name):
+    """Tek satırlık liste golleri: "13' Ali (Çetinkaya)",
+    "90+3' Muhittin (P) (DTB)", "Dk.13 Ali ..."."""
+    m = _HABER_GOL_RE.match(line) or _HABER_GOL_DK_RE.match(line)
+    if not m:
+        return None
+    dk, rest, paren = m.group(1), m.group(2).strip(), \
+        (m.group(3) or "").strip()
+    # Satır içi gruplu yazım tek satır sayılmaz; inline
+    # ayrıştırıcıya bırakılır.
+    if re.search(r"(?:dk\.?\s*\d|,\s*\d{1,3}\s*['’])",
+                 rest, re.I):
+        return None
+    pen = False
+    pm = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", rest)
+    if pm and paren and _rf_norm(pm.group(2)) in (
+            "p", "penalti", "pen"):
+        pen = True
+        rest = pm.group(1).strip()
+    if _rf_norm(paren) in ("p", "penalti", "pen"):
+        pen, paren = True, ""
+    kk = "kendi kalesine" in _rf_norm(rest + " " + paren) \
+        or _rf_norm(paren) == "kk"
+    oyuncu = re.sub(r"\s*\((?:kendi kalesine|penaltı|penalti|p|kk)\)",
+                    "", rest, flags=re.I).strip(" -")
+    if not oyuncu or len(oyuncu.split()) > 5:
+        return None
+    side = _haber_taraf(paren, ev_name, dep_name)
+    if side is None:
+        return None
+    return _haber_gol_olayi(dk, oyuncu, side, ev_name, dep_name,
+                            pen=pen, kk=kk)
+
+
+def _parse_gol_inline(text, ev_name, dep_name):
+    """Satır içi gruplu Goller satırı (Ada Sporu/CYSPORT).
+
+    Biçimler:
+    - "Dk 10, Dk 76 pen Yusuf İbrahim (Değirmenlik).
+       Dk 53, Dk 73 pen Fofana, Dk 54 Bamba (CB Gençlik Gücü)."
+    - "14. Hüseyin Deynekli, 46. ve 70. (penaltı) Emmanuel
+       Ernest (Mağusa Türk Gücü); 55. Arcan Erçelik (...)"
+    - "Amara Fofana (6, 76), Issiaka Bamba (60) |
+       Andy Okpe (28)" (isim önce; | öncesi ev, sonrası dep)
+    - "17. Dk. Emirhan, 62. Dk. Diallo (Mesarya), ..."
+    Tarafı bulunamayan grup atılır."""
+    text = " ".join((text or "").split()).strip(" .")
+    if not text:
+        return []
+    events = []
+    # İsim önce biçimi
+    if "|" in text and re.search(r"\((?:\d{1,3}(?:\+\d{1,2})?"
+                                 r"['’]?(?:\s*,\s*\d{1,3}"
+                                 r"(?:\+\d{1,2})?['’]?)*)\)", text):
+        for side, part in enumerate(text.split("|")[:2]):
+            for nm in re.finditer(
+                    r"([A-ZÇĞİÖŞÜ][\wÇĞİÖŞÜçğışöü.'-]*(?:\s+"
+                    r"[A-ZÇĞİÖŞÜ][\wÇĞİÖŞÜçğışöü.'-]*){0,3})\s*"
+                    r"\(([\d+,'’\s]+)\)", part):
+                for dk in re.findall(r"\d{1,3}(?:\+\d{1,2})?",
+                                     nm.group(2)):
+                    events.append(_haber_gol_olayi(
+                        dk, nm.group(1), side, ev_name, dep_name))
+        if events:
+            return events
+    # Takım grupları: takım parantezi grubun sonunda gelir;
+    # önceki parantezden bu paranteze kadar olan metin o
+    # takımındır (liste virgülle aynı satırda da olabilir).
+    team_marks = []
+    for tm in re.finditer(r"\(([^)]+)\)", text):
+        side = _haber_taraf(tm.group(1), ev_name, dep_name)
+        if side is not None:
+            team_marks.append((tm.start(), tm.end(), side))
+    if not team_marks:
+        return events
+    minute_re = re.compile(
+        r"(?:dk\.?\s*)?(\d{1,3}(?:\+\d{1,2})?)\s*"
+        r"(?:['’]|\.\s*dk\.?|dk\.?|\.)?\s*"
+        r"(\(penaltı\)|\(pen\.?\)|\(p\)|pen\.?)?\s*", re.I)
+    prev_end = 0
+    for mark_start, mark_end, side in team_marks:
+        seg = text[prev_end:mark_start]
+        prev_end = mark_end
+        found = []
+        pos = 0
+        while pos < len(seg):
+            mm = minute_re.search(seg, pos)
+            if not mm:
+                break
+            # Dakika işareti olmalı: dk/'/nokta ya da uzatma
+            token = mm.group(0)
+            if not re.search(r"(dk|['’]|\.|\+)", token, re.I):
+                pos = mm.end()
+                continue
+            dk, pen = mm.group(1), bool(mm.group(2))
+            rest = seg[mm.end():]
+            nxt = re.search(
+                r",?\s*(?:ve\s+)?(?:dk\.?\s*\d{1,3}"
+                r"(?:\+\d{1,2})?\b|\d{1,3}(?:\+\d{1,2})?\s*"
+                r"(?:['’]|\.\s*dk\.?|dk\.?|\.)"
+                r"|\d{1,3}\+\d{1,2}\b)", rest, re.I)
+            name = (rest[:nxt.start()] if nxt else rest)
+            name = name.strip(" ,.;")
+            name = re.sub(r"^(ve|ile)\s+", "", name, flags=re.I)
+            kk = "kendi kalesine" in _rf_norm(name) \
+                or _rf_norm(name).endswith(" kk")
+            if re.search(r"\((?:p|penaltı|penalti|pen\.?)\)",
+                         name, re.I):
+                pen = True
+            name = re.sub(
+                r"\s*\((?:kendi kalesine|kk|p|penaltı|"
+                r"penalti|pen\.?)\)", "", name,
+                flags=re.I).strip(" ,.;")
+            if name and len(name.split()) <= 5 \
+                    and _valid_team_name(name):
+                found.append([dk, pen, kk, name])
+            else:
+                found.append([dk, pen, kk, None])
+            if not nxt:
+                break
+            pos = mm.end() + nxt.start()
+            skip = re.match(r",?\s*(?:ve\s+)?", seg[pos:], re.I)
+            if skip:
+                pos += skip.end()
+        next_name = None
+        for item in reversed(found):
+            if item[3]:
+                next_name = item[3]
+            elif next_name:
+                item[3] = next_name
+        for dk, pen, kk, name in found:
+            if name:
+                events.append(_haber_gol_olayi(
+                    dk, name, side, ev_name, dep_name,
+                    pen=pen, kk=kk))
+    return events
+
+
+def parse_haber_golculer(html_text, ev_name, dep_name):
+    """Maç raporundan gol (ve varsa kırmızı kart) olayları.
+
+    Liste biçimi (CYSPORT) ve satır içi gruplu biçim
+    (Ada Sporu/CYSPORT) desteklenir; "Stat:"/"Yer:" saha,
+    "Kırmızı Kart:" satırı kart olarak alınır. Tarafı
+    bulunamayan gol atılır. Dönüş: (olaylar, saha)."""
+    lines = _rf_html_lines(html_text)
+    events = []
+    saha = ""
+    in_goals = False
+    inline_parts = []
+    for line in lines:
+        norm = _rf_norm(line)
+        if norm.startswith(("stat ", "saha ", "yer ")):
+            saha = re.sub(r"^(Stat|Saha|Yer)\s*:\s*", "", line,
+                          flags=re.I).strip()
+            in_goals = False
+            continue
+        if norm.startswith("kirmizi kart"):
+            in_goals = False
+            rest = re.sub(r"^Kırmızı Kart(?:lar)?\s*:\s*", "",
+                          line, flags=re.I)
+            for part in re.split(r";\s*", rest):
+                ev = _parse_gol_satiri(part.strip(), ev_name,
+                                       dep_name)
+                if ev:
+                    ev["tur"] = "kirmizi"
+                    ev["oyuncu"] = re.sub(
+                        r"\s*\((Penaltı|kendi kalesine)\)$", "",
+                        ev["oyuncu"])
+                    events.append(ev)
+            continue
+        gm = re.search(r"Goller?\s*:\s*(.*)$", line, re.I)
+        if gm or norm in ("goller", "gol"):
+            in_goals = True
+            rest = gm.group(1).strip() if gm else ""
+            if rest:
+                ev = _parse_gol_satiri(rest, ev_name, dep_name)
+                if ev:
+                    events.append(ev)
+                else:
+                    inline_parts.append(rest)
+            continue
+        if in_goals and norm.startswith(
+                ("hakem", "sari", "teknik", "kadrolar",
+                 "ilk 11", "macin", "mac bilgileri")):
+            in_goals = False
+            continue
+        if not in_goals:
+            continue
+        ev = _parse_gol_satiri(line, ev_name, dep_name)
+        if ev:
+            events.append(ev)
+        elif re.search(r"\d{1,3}\s*(?:['’]|dk)", line, re.I):
+            inline_parts.append(line)
+    if inline_parts:
+        goals = [e for e in events if e.get("tur") == "gol"]
+        inline = _parse_gol_inline(" ".join(inline_parts),
+                                   ev_name, dep_name)
+        # Liste zaten doluysa satır içi yinelenen sayılmaz.
+        if len(inline) > len(goals):
+            events = [e for e in events
+                      if e.get("tur") != "gol"] + inline
+    events.sort(key=_rf_dk_num)
+    return events[:60], saha
+
+
+# CYSPORT/Ada Sporu'nda REST/arama yok; keşif sitemap ile.
+_HABER_SITEMAP_CACHE = {}
+_HABER_ARTICLE_CACHE = {}
+
+
+def _haber_sitemap_entries(base):
+    """Sitemap kayıtları: [(url, lastmod, başlık)].
+
+    CYSPORT: sitemap-news.xml (son günler, başlıklı) +
+    aylık sitemap; Ada Sporu: tek sitemap.xml."""
+    if base in _HABER_SITEMAP_CACHE:
+        return _HABER_SITEMAP_CACHE[base]
+    entries = []
+    urls = [base + "/sitemap.xml"]
+    if "cysport" in base:
+        urls.insert(0, base + "/sitemap-news.xml")
+    seen = set()
+    for sm_url in urls:
+        try:
+            xml = _rf_http_text(sm_url, referer=base + "/",
+                                timeout=15)
+        except Exception as e:
+            print("Sitemap alınamadı: %s (%s)"
+                  % (sm_url, _err_text(e)))
+            continue
+        # Aylık sitemap bağlantıları (CYSPORT)
+        for loc in re.findall(r"<loc>([^<]+)</loc>", xml or ""):
+            loc = html_lib.unescape(loc.strip())
+            if "sitemap" in loc and loc.endswith(".xml") \
+                    and loc not in urls:
+                urls.append(loc)
+        for block in re.findall(r"<url>(.*?)</url>", xml or "",
+                                re.S):
+            lm = re.search(r"<loc>([^<]+)</loc>", block)
+            if not lm:
+                continue
+            url = html_lib.unescape(lm.group(1).strip())
+            if url in seen or url.endswith(".xml"):
+                continue
+            seen.add(url)
+            dm = re.search(r"<lastmod>(\d{4}-\d{2}-\d{2})",
+                           block)
+            tm = re.search(r"<news:title>(.*?)</news:title>",
+                           block, re.S)
+            entries.append((url, dm.group(1) if dm else "",
+                            _html_text(tm.group(1)) if tm else ""))
+    _HABER_SITEMAP_CACHE[base] = entries
+    return entries
+
+
+def _haber_golcu_posts(base, match, now):
+    """Sitemap'ten maç günü çevresindeki rapor adayları.
+
+    Maç tarihi ile +2 gün arasında yayımlanmış (lastmod)
+    haberler çekilir; gövdede iki takım da aranır
+    (çağıran süzer). Makaleler çalışma içinde önbellekli."""
+    tarih = match.get("tarih") or ""
+    try:
+        start = datetime.strptime(tarih, "%Y-%m-%d").date()
+    except Exception:
+        start = now.date()
+    lo = start.isoformat()
+    hi = (start + timedelta(days=3)).isoformat()
+    cands = [(url, mod, title)
+             for url, mod, title in _haber_sitemap_entries(base)
+             if not mod or lo <= mod <= hi]
+    # Başlık/slug takım adı taşıyorsa öne al
+    cores = [_rf_norm(_team_core(match.get("ev"))),
+             _rf_norm(_team_core(match.get("dep")))]
+
+    def rank(item):
+        text = _rf_norm(item[2] + " " + item[0])
+        return -sum(1 for c in cores if c and c in text)
+    cands.sort(key=rank)
+    posts = []
+    for url, mod, title in cands[:20]:
+        if time_left() < 20:
+            break
+        if url in _HABER_ARTICLE_CACHE:
+            posts.append(_HABER_ARTICLE_CACHE[url])
+            continue
+        try:
+            article = _rf_http_text(url, referer=base + "/",
+                                    timeout=15)
+        except Exception as e:
+            print("Haber sayfası alınamadı: %s (%s)"
+                  % (url, _err_text(e)))
+            continue
+        tm = re.search(r"<title[^>]*>(.*?)</title>",
+                       article or "", re.S | re.I)
+        post = {
+            "date": mod, "link": url,
+            "title": {"rendered": title or (
+                _html_text(tm.group(1)) if tm else "")},
+            "content": {"rendered": article},
+        }
+        _HABER_ARTICLE_CACHE[url] = post
+        posts.append(post)
+    return posts
+
+
+def _haber_golcu_gerekli(match, now):
+    """Bu maç için haber sitesinde golcü aranmalı mı?"""
+    if match.get("skorEv") is None or match.get("skorDep") is None:
+        return False
+    total = match["skorEv"] + match["skorDep"]
+    if total <= 0:
+        return False
+    cutoff = (now.date()
+              - timedelta(days=HABER_GOLCU_GUN)).isoformat()
+    if (match.get("tarih") or "") < cutoff:
+        return False
+    evs = match.get("olaylar") or match.get("_old_evs") or []
+    named = sum(1 for e in evs if e.get("tur") == "gol"
+                and e.get("dk") and (e.get("oyuncu") or "").strip())
+    return named < total
+
+
+def apply_haber_golculer(leagues, league_matches, now):
+    """CYSPORT/Ada Sporu raporlarından eksik golcü/dakika.
+
+    Yalnızca gol dakikası+adı skoru karşılamayan maçlar
+    aranır; haber golleri taraf taraf skoru birebir
+    karşılamazsa alınmaz (yanlış rapor/taraf koruması).
+    Mevcut kart/değişiklik olayları korunur, rapordaki
+    kırmızı kart eklenir. Her site ayrı çalışır; biri
+    engellenirse diğeri devam eder.
+    Dönüş: doldurulan maç sayısı."""
+    if time_left() < 35:
+        return 0
+    tasks = []
+    for _name, slug in leagues:
+        for m in league_matches.get(slug) or []:
+            if _haber_golcu_gerekli(m, now):
+                tasks.append(m)
+    tasks.sort(key=lambda m: (m.get("tarih") or "",
+                              m.get("saat") or ""), reverse=True)
+    done = 0
+    for m in tasks[:HABER_GOLCU_MAC_ENFAZLA]:
+        if time_left() < 25:
+            break
+        for site_name, base in HABER_GOLCU_SITELER:
+            if time_left() < 20:
+                break
+            try:
+                posts = _haber_golcu_posts(base, m, now)
+            except Exception as e:
+                print("%s golcü araması atlandı: %s - %s (%s)"
+                      % (site_name, m.get("ev"), m.get("dep"),
+                         _err_text(e)))
+                continue
+            filled = False
+            for post in posts:
+                if not isinstance(post, dict):
+                    continue
+                date, _link, title, body = _wp_post_parts(post)
+                if date and m.get("tarih") \
+                        and date < m["tarih"]:
+                    continue
+                text_norm = _rf_norm(title + " " + _html_text(body))
+                if (_rf_norm(_team_core(m.get("ev")))
+                        not in text_norm
+                        or _rf_norm(_team_core(m.get("dep")))
+                        not in text_norm):
+                    continue
+                events, saha = parse_haber_golculer(
+                    body, m.get("ev"), m.get("dep"))
+                goals = [e for e in events
+                         if e.get("tur") == "gol"]
+                if not goals:
+                    continue
+                ev_goals = sum(
+                    1 for e in goals
+                    if _goal_side_of(e, m.get("ev"),
+                                     m.get("dep")) == 0)
+                dep_goals = sum(
+                    1 for e in goals
+                    if _goal_side_of(e, m.get("ev"),
+                                     m.get("dep")) == 1)
+                if ev_goals != m["skorEv"] \
+                        or dep_goals != m["skorDep"]:
+                    print("%s golcüleri skoru karşılamıyor "
+                          "(%d-%d, skor %d-%d), alınmadı: %s - %s"
+                          % (site_name, ev_goals, dep_goals,
+                             m["skorEv"], m["skorDep"],
+                             m.get("ev"), m.get("dep")))
+                    continue
+                keep = [e for e in (m.get("olaylar")
+                                    or m.get("_old_evs") or [])
+                        if e.get("tur") != "gol"]
+                keep_keys = {(e.get("tur"), e.get("dk"),
+                              _rf_norm(e.get("oyuncu")))
+                             for e in keep}
+                extra = [e for e in events
+                         if e.get("tur") != "gol"
+                         and (e.get("tur"), e.get("dk"),
+                              _rf_norm(e.get("oyuncu")))
+                         not in keep_keys]
+                m["olaylar"] = sorted(keep + extra + goals,
+                                      key=_rf_dk_num)
+                if saha and not m.get("saha"):
+                    m["saha"] = saha
+                done += 1
+                filled = True
+                print("%s golcüleri doldurdu: %s - %s (%d gol)"
+                      % (site_name, m.get("ev"), m.get("dep"),
+                         len(goals)))
+                break
+            if filled:
+                break
+    return done
+
+
+def seed_old_leagues(old, league_matches, now):
+    """KTFF'den çekilemeyen ligin eski kaydını başlangıç
+    listesi yapar; RF yedeği bunun üzerine ekler. Çok eski
+    (21 günden eski) lig maçları düşer, kupalar kalır.
+    Dönüş: tohumlanan lig sayısı."""
+    cutoff = (now.date() - timedelta(days=21)).isoformat()
+    seeded = 0
+    for slug, lig in (old or {}).items():
+        if league_matches.get(slug):
+            continue
+        matches = []
+        for om in lig.get("maclar", []):
+            if slug not in CUP_SLUGS \
+                    and (om.get("tarih") or "") < cutoff \
+                    and not om.get("erteleme"):
+                continue
+            m = copy.deepcopy(om)
+            m["_eski_kayit"] = True
+            m["_old_evs"] = m.pop("olaylar", None)
+            m["_old_skor"] = (m.get("skorEv"), m.get("skorDep"))
+            if m.get("detay"):
+                m["_href"] = m["detay"]
+            matches.append(m)
+        if matches:
+            league_matches[slug] = matches
+            seeded += 1
+    return seeded
+
+
 def apply_radyo_futbol(leagues, league_matches, rf_rows):
     """RF verisini KTFF maçlarına eksik doldurma olarak
     uygular. Döndürür: (eşleşen, doldurulan, çelişki)."""
@@ -3922,7 +5952,13 @@ def apply_radyo_futbol(leagues, league_matches, rf_rows):
 
 
 def main():
-    old = load_old()
+    old_data = load_old_data()
+    old = {lig.get("slug"): lig for lig in old_data.get("ligler", [])
+           if lig.get("slug")}
+    # KTFF hazırda durur ve birincildir; günde bir kez
+    # sınırı yok (Caner, 2026-12-27: "Yapma"). Her
+    # çalışmada önce KTFF denenir; gelmeyen lig/maç/alan
+    # Radyo Futbol yedeğinden doldurulur (2g).
     try:
         leagues = discover_leagues()
         if len(leagues) < 4:
@@ -3933,11 +5969,18 @@ def main():
         leagues = list(FALLBACK_LEAGUES)
     # Sabit listedeki ek ligler (kupalar/U21) keşifte yoksa denensin
     known = {slug for _, slug in leagues}
+    kadin_kesif = any("kadin" in _rf_norm(name + " " + slug)
+                      for name, slug in leagues)
     for name, slug in FALLBACK_LEAGUES:
-        if slug not in known:
-            leagues.append((name, slug))
+        if slug in known:
+            continue
+        if kadin_kesif and "kadin" in slug:
+            continue  # KTFF'nin gerçek kadın slugı kullanılıyor
+        leagues.append((name, slug))
 
     # 1) Fikstürler paralel çekilir (8 işçi, hız sınırlayıcılı).
+    # Çekilemeyen lig eski kayıtla tohumlanıp Radyo
+    # Futbol'la doldurulur (2g).
     league_week = {}
     league_matches = {}
     with ThreadPoolExecutor(max_workers=8) as ex:
@@ -4065,13 +6108,104 @@ def main():
     except Exception as e:
         print("Sebep araması uygulanamadı (%s)." % _err_text(e))
 
+    # 2g) KTFF hazırda durur ve birincildir; engel
+    # kalkarsa bu akış kendiliğinden KTFF'ye döner.
+    # KTFF'den gelmeyen lig eski kayıtla tohumlanır,
+    # eksik lig/gelecek maç/saha/skor önce Radyo Futbol
+    # fikstür + programından, sonra Tribün Kıbrıs ve
+    # Nmedya Kıbrıs program/sonuç haberlerinden
+    # doldurulur (Caner, 2026-12-27: "Hepsini birden
+    # yapalım"). Her kaynak ayrı try içindedir: biri
+    # engellenirse diğerleri çalışmaya devam eder.
+    # Hiçbir lig çekilemese bile dosya yedek veriyle
+    # güncellenir.
+    now = datetime.now(KKTC_TZ)
+    cutoff = _erteleme_cutoff(now)
+    ktff_slugs = {slug for _n, slug in leagues
+                  if league_matches.get(slug)}
+    rf_fallback_used = False
+    haber_fallback_used = False
+    try:
+        seeded = seed_old_leagues(old, league_matches, now)
+        if seeded:
+            print("KTFF'den gelmeyen %d lig eski kayıtla "
+                  "tohumlandı." % seeded)
+    except Exception as e:
+        print("Eski kayıt tohumlanamadı (%s)." % _err_text(e))
+    today = now.date().isoformat()
+    needed = set()
+    for _name, slug in leagues:
+        matches = league_matches.get(slug) or []
+        if slug not in ktff_slugs:
+            needed.add(slug)
+        elif not any((m.get("tarih") or "") >= today
+                     and not m.get("tarihBekleniyor")
+                     for m in matches):
+            needed.add(slug)
+    saha_eksik = any(
+        (m.get("tarih") or "") >= today and not m.get("saha")
+        for matches in league_matches.values()
+        for m in matches or [])
+    skor_eksik = any(
+        (m.get("tarih") or "") <= today
+        and m.get("skorEv") is None
+        and not m.get("tarihBekleniyor")
+        for matches in league_matches.values()
+        for m in matches or [])
+    if needed or saha_eksik or skor_eksik:
+        universe, known_logos = _rf_team_universe(
+            leagues, league_matches, old)
+        fixture_rows, rf_weeks = [], {}
+        if needed:
+            try:
+                fixture_rows, rf_weeks = fetch_rf_fixture(
+                    now, needed_slugs=needed)
+                for slug, hafta in rf_weeks.items():
+                    if (league_week.get(slug) or 0) < hafta:
+                        league_week[slug] = hafta
+            except Exception as e:
+                print("Radyo Futbol fikstürü alınamadı (%s); "
+                      "diğer kaynaklarla devam ediliyor."
+                      % _err_text(e))
+        program = {}
+        try:
+            program = fetch_rf_program(now, cutoff)
+        except Exception as e:
+            print("Radyo Futbol programı alınamadı (%s); "
+                  "diğer kaynaklarla devam ediliyor."
+                  % _err_text(e))
+        try:
+            added, filled = merge_rf_fixture_program(
+                leagues, league_matches, league_week,
+                fixture_rows, program, universe, known_logos)
+            rf_fallback_used = bool(added or filled)
+        except Exception as e:
+            print("Radyo Futbol birleştirmesi olmadı (%s); "
+                  "diğer kaynaklarla devam ediliyor."
+                  % _err_text(e))
+        for site_name, base in HABER_PROGRAM_SITELER:
+            if time_left() < 40:
+                print("Süre bütçesi %s için yetmiyor; "
+                      "sonraki çalışmaya bırakıldı." % site_name)
+                break
+            try:
+                haber = fetch_haber_program_sonuc(
+                    site_name, base, now, cutoff)
+                added, filled = merge_rf_fixture_program(
+                    leagues, league_matches, league_week,
+                    [], haber, universe, known_logos,
+                    kaynak_adi=site_name)
+                haber_fallback_used = haber_fallback_used \
+                    or bool(added or filled)
+            except Exception as e:
+                print("%s program/sonuç yedeği olmadı (%s); "
+                      "diğer kaynaklarla devam ediliyor."
+                      % (site_name, _err_text(e)))
+
     fetched = sum(1 for slug in league_matches if league_matches[slug])
     if fetched == 0:
         print("Hiçbir lig çekilemedi; maclar.json değiştirilmedi.")
         return 0
-
-    now = datetime.now(KKTC_TZ)
-    cutoff = _erteleme_cutoff(now)
 
     # 3) Eski skor/olay koruma + detay görevlerini öncelikle topla.
     # Öncelik kuşakları detail_priority'de: 0 canlı + bitmiş ama
@@ -4099,6 +6233,11 @@ def main():
             # RF'den doldurulmuş dakikalar KTFF detayının
             # yeniden çekilmesini engellemez (v44).
             ktff_old_evs = _ktff_only(match["_old_evs"])
+            # Eski kayıtla tohumlanan maçta KTFF detayı
+            # zorlanmaz (lig zaten çekilememiştir); olaylar
+            # Radyo Futbol detayından doldurulur.
+            if match.get("_eski_kayit"):
+                continue
             if needs_detail(match, ktff_old_evs, now):
                 if href:
                     prio = detail_priority(match, ktff_old_evs, now)
@@ -4120,6 +6259,7 @@ def main():
     # (eski olaylar korunur).
     done_details = 0
     puanlar = {}
+    gol_kralligi = old_data.get("golKralligi") or {}
     try:
         for idx, (_prio, match, href, slug) in enumerate(detail_tasks):
             if time_left() < 20:
@@ -4178,9 +6318,13 @@ def main():
         # güncellendikçe tablo da her çalışmada yenilenir.
         old_puanlar = load_old_puanlar()
         puanlar = {}
+        ktff_puan_names = set()
         for name, slug in leagues:
             rows = []
-            if time_left() >= 15:
+            # Her ligin kanal zinciri uzun sürebilir; bütçe
+            # azsa KTFF puanı denenmez, tabloyu Radyo
+            # Futbol yedeği doldurur, dosya yine yazılır.
+            if time_left() >= 60:
                 try:
                     rows = fetch_standings(name, slug)
                 except Exception as e:
@@ -4188,6 +6332,7 @@ def main():
                           % (name, _err_text(e)))
             if rows:
                 puanlar[name] = rows
+                ktff_puan_names.add(name)
                 print("Puan OK: %s — %d takım" % (name, len(rows)))
             elif old_puanlar.get(name):
                 puanlar[name] = old_puanlar[name]
@@ -4195,6 +6340,65 @@ def main():
                       "(eski tablo korundu)" % name)
             else:
                 print("Puan durumu alınamadı: %s" % name)
+
+        # 4b2) KTFF puanı alınamayan liglerde Radyo Futbol
+        # puan tablosu (12 lig tek sayfada); KTFF'den gelen
+        # tablo ezilmez. Gol krallığı (Süper Lig + 1.Lig)
+        # üst alan olarak saklanır; alınamazsa eskisi kalır.
+        missing_puan = [name for name, _s in leagues
+                        if name not in ktff_puan_names]
+        if missing_puan and time_left() >= 20:
+            try:
+                universe, _logos = _rf_team_universe(
+                    leagues, league_matches, old, puanlar)
+                rf_puan = parse_rf_puan(
+                    _rf_http_text(RF_PUAN_PAGE), leagues, universe)
+                for name in missing_puan:
+                    if rf_puan.get(name):
+                        puanlar[name] = rf_puan[name]
+                        rf_fallback_used = True
+                        print("Puan Radyo Futbol'dan: %s — %d takım"
+                              % (name, len(rf_puan[name])))
+            except Exception as e:
+                print("Radyo Futbol puan tablosu alınamadı (%s)."
+                      % _err_text(e))
+        # 4b3) Hâlâ eksik puan tabloları Tribün Kıbrıs /
+        # Nmedya Kıbrıs puan haberlerinden; KTFF/RF tablosu
+        # ezilmez, her site ayrı çalışır.
+        for site_name, base in HABER_PROGRAM_SITELER:
+            still = [name for name, _s in leagues
+                     if name not in puanlar]
+            if not still or time_left() < 25:
+                break
+            try:
+                universe, _logos = _rf_team_universe(
+                    leagues, league_matches, old, puanlar)
+                haber_puan = fetch_haber_puan(
+                    site_name, base, leagues, universe,
+                    datetime.now(KKTC_TZ))
+                for name in still:
+                    if haber_puan.get(name):
+                        puanlar[name] = haber_puan[name]
+                        haber_fallback_used = True
+            except Exception as e:
+                print("%s puan yedeği olmadı (%s); diğer "
+                      "kaynaklarla devam ediliyor."
+                      % (site_name, _err_text(e)))
+        if time_left() >= 20:
+            try:
+                universe, _logos = _rf_team_universe(
+                    leagues, league_matches, old, puanlar)
+                rf_gol = parse_rf_gol_kralligi(
+                    _rf_http_text(RF_GOL_PAGE), leagues, universe)
+                if rf_gol:
+                    gol_kralligi = rf_gol
+                    print("Gol krallığı Radyo Futbol'dan: %s"
+                          % ", ".join("%s %d oyuncu"
+                                      % (k, len(v))
+                                      for k, v in rf_gol.items()))
+            except Exception as e:
+                print("Radyo Futbol gol krallığı alınamadı (%s)."
+                      % _err_text(e))
 
     finally:
         close_browser()
@@ -4205,11 +6409,34 @@ def main():
     # birleştirme çalışır (önceki RF dakikaları KTFF kısmi
     # olayına ezdirilmez). Hata maç verisinin yazılmasını
     # engellemez.
+    rf_rows = []
     try:
         rf_rows = fetch_radyo_futbol(datetime.now(KKTC_TZ))
+    except Exception as e:
+        print("Radyo Futbol skoru alınamadı (%s); önceki RF "
+              "olayları ve diğer kaynaklarla devam ediliyor."
+              % _err_text(e))
+    try:
         apply_radyo_futbol(leagues, league_matches, rf_rows)
     except Exception as e:
-        print("Radyo Futbol uygulanamadı (%s); KTFF verisiyle "
+        print("Radyo Futbol birleştirmesi olmadı (%s); "
+              "diğer kaynaklarla devam ediliyor."
+              % _err_text(e))
+    try:
+        # RF maç detayı: gol/kart/değişiklik/asist eksikleri
+        # (KTFF olayı doluysa dokunulmaz).
+        apply_rf_match_details(leagues, league_matches,
+                               datetime.now(KKTC_TZ))
+    except Exception as e:
+        print("Radyo Futbol detayı olmadı (%s); diğer "
+              "kaynaklarla devam ediliyor." % _err_text(e))
+    try:
+        # CYSPORT + Ada Sporu: eksik golcü/dakika raporlardan.
+        if apply_haber_golculer(leagues, league_matches,
+                                datetime.now(KKTC_TZ)):
+            haber_fallback_used = True
+    except Exception as e:
+        print("Haber golcüleri olmadı (%s); mevcut veriyle "
               "devam ediliyor." % _err_text(e))
 
     # 4d) Yaklaşık gol dakikası (Caner, 2026-12-26): skor
@@ -4255,6 +6482,11 @@ def main():
             _href = match.pop("_href", None)
             if _href:
                 match["detay"] = _href
+            for _internal in ("_eski_kayit", "_rf_kaynak",
+                              "_rf_mac_json", "_rf_program",
+                              "_rf_hafta", "_sadece_doldur",
+                              "_haber_kaynak"):
+                match.pop(_internal, None)
             old_evs = match.pop("_old_evs", None)
             if "olaylar" not in match and old_evs:
                 match["olaylar"] = old_evs
@@ -4273,7 +6505,9 @@ def main():
                     and match["durum"] == "canli":
                 match["durum"] = "oynandi"
         result.append({"ad": name, "slug": slug,
-                       "hafta": league_week.get(slug), "maclar": matches})
+                       "hafta": league_week.get(slug)
+                       or (old.get(slug) or {}).get("hafta"),
+                       "maclar": matches})
         print("OK: %s — %d maç" % (name, len(matches)))
 
     # 5b) Armalar: indirilir ve alanlar yerel yola çevrilir
@@ -4286,9 +6520,18 @@ def main():
 
     data = {
         "guncelleme": datetime.now(KKTC_TZ).isoformat(timespec="seconds"),
-        "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
+        "kaynak": ("KTFF (ktff.org) + Radyo Futbol + "
+                   "Tribün Kıbrıs + Nmedya Kıbrıs + "
+                   "CYSPORT + Ada Sporu (yedekler)"
+                   if haber_fallback_used else
+                   "KTFF (ktff.org) + Radyo Futbol "
+                   "(fikstür/saha/skor/puan yedeği)"
+                   if rf_fallback_used else
+                   "KTFF (ktff.org) + Radyo Futbol "
+                   "(skor/dakika yedeği)"),
         "ligler": result,
         "puanlar": puanlar,
+        "golKralligi": gol_kralligi,
     }
     tmp = OUT + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
