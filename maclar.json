@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T17:49:31+02:00",
+ "guncelleme": "2026-12-27T17:54:55+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3227,6 +3227,29 @@
      "durum": "oynandi",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/taskent-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "China Bazaar Gençlik Gücü TSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Taşkent TSK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26063/26063"
     },
     {
@@ -4097,6 +4120,43 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/tuzlaspor.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Maraş GSK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26099/26099"
     },
     {
@@ -4110,6 +4170,15 @@
      "durum": "oynandi",
      "evLogo": "armalar/1461-iskele-trabzonspor.webp",
      "depLogo": "armalar/mutluyaka-hsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "1461 İskele Trabzonspor",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26100/26100"
     },
     {
