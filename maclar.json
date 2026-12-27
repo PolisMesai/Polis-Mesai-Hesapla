@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T13:10:58+02:00",
+ "guncelleme": "2026-12-27T13:20:43+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3392,11 +3392,34 @@
      "ev": "Düzkaya KOSK",
      "dep": "Akdeniz Spor Birliği",
      "saha": "Çatalköy Nihat Bağcıer Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/akdeniz-spor-birligi.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Düzkaya KOSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Düzkaya KOSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Akdeniz Spor Birliği",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26073/26073"
     },
     {
@@ -6120,14 +6143,14 @@
    {
     "sira": 1,
     "takim": "Düzkaya KOSK",
-    "o": 4,
-    "g": 4,
+    "o": 5,
+    "g": 5,
     "b": 0,
     "m": 0,
-    "a": 13,
-    "y": 5,
-    "av": 8,
-    "p": 12,
+    "a": 15,
+    "y": 6,
+    "av": 9,
+    "p": 15,
     "logo": "armalar/duzkaya-kosk.webp"
    },
    {
@@ -6159,13 +6182,13 @@
    {
     "sira": 4,
     "takim": "Akdeniz Spor Birliği",
-    "o": 5,
+    "o": 6,
     "g": 2,
     "b": 1,
-    "m": 2,
-    "a": 7,
-    "y": 6,
-    "av": 1,
+    "m": 3,
+    "a": 8,
+    "y": 8,
+    "av": 0,
     "p": 7,
     "logo": "armalar/akdeniz-spor-birligi.webp"
    },
