@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T11:20:31+02:00",
+ "guncelleme": "2026-12-27T11:30:48+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,15 +2042,16 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
     }
    ]
   },
@@ -2572,7 +2573,7 @@
      "saha": "Arkın Bellapais Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "depLogo": "armalar/binatli-ysk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26022/26022"
@@ -3089,7 +3090,7 @@
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26062/26062"
@@ -3394,7 +3395,7 @@
      "saha": "Çatalköy Nihat Bağcıer Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/akdeniz-spor-birligi.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26073/26073"
@@ -3693,7 +3694,7 @@
      "saha": "Vadili 14 Ağustos Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/sinde-ask.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26083/26083"
@@ -3867,7 +3868,7 @@
      "saha": "Civisil Zehra Çırakoğlu Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynanacak",
+     "durum": "canli",
      "evLogo": "armalar/civisil-sk.webp",
      "depLogo": "armalar/mehmetcik-tcbsk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26098/26098"
