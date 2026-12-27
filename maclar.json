@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T16:17:55+02:00",
+ "guncelleme": "2026-12-27T16:26:03+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3222,9 +3222,9 @@
      "ev": "China Bazaar Gençlik Gücü TSK",
      "dep": "Taşkent TSK",
      "saha": "Lefkoşa YDÜ Futbol Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/taskent-tsk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26063/26063"
@@ -4092,9 +4092,9 @@
      "ev": "Maraş GSK",
      "dep": "Tuzlaspor",
      "saha": "Maraş Necip Halil Kartal Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 5,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/tuzlaspor.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26099/26099"
@@ -4105,9 +4105,9 @@
      "ev": "1461 İskele Trabzonspor",
      "dep": "Mutluyaka HSK",
      "saha": "İskele Şht. Eren Bülbül Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/1461-iskele-trabzonspor.webp",
      "depLogo": "armalar/mutluyaka-hsk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26100/26100"
@@ -6480,6 +6480,32 @@
   "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup": [
    {
     "sira": 1,
+    "takim": "Maraş GSK",
+    "o": 7,
+    "g": 5,
+    "b": 1,
+    "m": 1,
+    "a": 19,
+    "y": 7,
+    "av": 12,
+    "p": 16,
+    "logo": "armalar/maras-gsk.webp"
+   },
+   {
+    "sira": 2,
+    "takim": "1461 İskele Trabzonspor",
+    "o": 7,
+    "g": 5,
+    "b": 1,
+    "m": 1,
+    "a": 18,
+    "y": 7,
+    "av": 11,
+    "p": 16,
+    "logo": "armalar/1461-iskele-trabzonspor.webp"
+   },
+   {
+    "sira": 3,
     "takim": "Mehmetçik TÇBSK",
     "o": 7,
     "g": 4,
@@ -6490,32 +6516,6 @@
     "av": 7,
     "p": 14,
     "logo": "armalar/mehmetcik-tcbsk.webp"
-   },
-   {
-    "sira": 2,
-    "takim": "1461 İskele Trabzonspor",
-    "o": 6,
-    "g": 4,
-    "b": 1,
-    "m": 1,
-    "a": 17,
-    "y": 7,
-    "av": 10,
-    "p": 13,
-    "logo": "armalar/1461-iskele-trabzonspor.webp"
-   },
-   {
-    "sira": 3,
-    "takim": "Maraş GSK",
-    "o": 6,
-    "g": 4,
-    "b": 1,
-    "m": 1,
-    "a": 14,
-    "y": 7,
-    "av": 7,
-    "p": 13,
-    "logo": "armalar/maras-gsk.webp"
    },
    {
     "sira": 4,
@@ -6533,26 +6533,26 @@
    {
     "sira": 5,
     "takim": "Mutluyaka HSK",
-    "o": 6,
+    "o": 7,
     "g": 1,
     "b": 1,
-    "m": 4,
+    "m": 5,
     "a": 8,
-    "y": 11,
-    "av": -3,
+    "y": 12,
+    "av": -4,
     "p": 4,
     "logo": "armalar/mutluyaka-hsk.webp"
    },
    {
     "sira": 6,
     "takim": "Tuzlaspor",
-    "o": 6,
+    "o": 7,
     "g": 0,
     "b": 1,
-    "m": 5,
+    "m": 6,
     "a": 6,
-    "y": 17,
-    "av": -11,
+    "y": 22,
+    "av": -16,
     "p": 1,
     "logo": "armalar/tuzlaspor.webp"
    }
