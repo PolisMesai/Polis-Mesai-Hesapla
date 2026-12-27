@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T15:50:47+02:00",
+ "guncelleme": "2026-12-27T15:59:49+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,15 +2042,16 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
     }
    ]
   },
@@ -2238,9 +2239,9 @@
      "ev": "Vadili TÇBSK",
      "dep": "Hamitköy ŞHSK",
      "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/hamitkoy-shsk.webp",
      "detay": "https://ktff.org/maclar/btm-1lig-kirmizi-grup-9-va-25926/25926"
@@ -5718,6 +5719,19 @@
    },
    {
     "sira": 3,
+    "takim": "Vadili TÇBSK",
+    "o": 9,
+    "g": 4,
+    "b": 2,
+    "m": 3,
+    "a": 18,
+    "y": 15,
+    "av": 3,
+    "p": 14,
+    "logo": "armalar/vadili-tcbsk.webp"
+   },
+   {
+    "sira": 4,
     "takim": "Evleksiz Uni. Güvercinlik İYSK",
     "o": 8,
     "g": 4,
@@ -5730,7 +5744,7 @@
     "logo": "armalar/evleksiz-uni-guvercinlik-iysk.webp"
    },
    {
-    "sira": 4,
+    "sira": 5,
     "takim": "Alacan Group Türkmenköy ASK",
     "o": 9,
     "g": 4,
@@ -5743,7 +5757,7 @@
     "logo": "armalar/alacan-group-turkmenkoy-ask.webp"
    },
    {
-    "sira": 5,
+    "sira": 6,
     "takim": "Dika SK",
     "o": 9,
     "g": 3,
@@ -5756,28 +5770,15 @@
     "logo": "armalar/dika-sk.webp"
    },
    {
-    "sira": 6,
-    "takim": "Vadili TÇBSK",
-    "o": 8,
-    "g": 3,
-    "b": 2,
-    "m": 3,
-    "a": 17,
-    "y": 15,
-    "av": 2,
-    "p": 11,
-    "logo": "armalar/vadili-tcbsk.webp"
-   },
-   {
     "sira": 7,
     "takim": "Hamitköy ŞHSK",
-    "o": 8,
+    "o": 9,
     "g": 2,
     "b": 4,
-    "m": 2,
+    "m": 3,
     "a": 11,
-    "y": 10,
-    "av": 1,
+    "y": 11,
+    "av": 0,
     "p": 10,
     "logo": "armalar/hamitkoy-shsk.webp"
    },
@@ -5824,6 +5825,19 @@
   "BTM 1.Lig Beyaz Grup": [
    {
     "sira": 1,
+    "takim": "Ortaköy SK",
+    "o": 10,
+    "g": 6,
+    "b": 2,
+    "m": 2,
+    "a": 31,
+    "y": 15,
+    "av": 16,
+    "p": 20,
+    "logo": "armalar/ortakoy-sk.webp"
+   },
+   {
+    "sira": 2,
     "takim": "T. Ersalıcı Tepebaşı SK",
     "o": 9,
     "g": 6,
@@ -5836,7 +5850,7 @@
     "logo": "armalar/t-ersalici-tepebasi-sk.webp"
    },
    {
-    "sira": 2,
+    "sira": 3,
     "takim": "Gaziveren SK",
     "o": 10,
     "g": 5,
@@ -5849,7 +5863,7 @@
     "logo": "armalar/gaziveren-sk.webp"
    },
    {
-    "sira": 3,
+    "sira": 4,
     "takim": "Girne Halk Evi SK",
     "o": 10,
     "g": 5,
@@ -5860,19 +5874,6 @@
     "av": 7,
     "p": 18,
     "logo": "armalar/girne-halk-evi-sk.webp"
-   },
-   {
-    "sira": 4,
-    "takim": "Ortaköy SK",
-    "o": 9,
-    "g": 5,
-    "b": 2,
-    "m": 2,
-    "a": 30,
-    "y": 15,
-    "av": 15,
-    "p": 17,
-    "logo": "armalar/ortakoy-sk.webp"
    },
    {
     "sira": 5,
@@ -5903,13 +5904,13 @@
    {
     "sira": 7,
     "takim": "Yalova SK",
-    "o": 9,
+    "o": 10,
     "g": 4,
     "b": 2,
-    "m": 3,
+    "m": 4,
     "a": 16,
-    "y": 17,
-    "av": -1,
+    "y": 18,
+    "av": -2,
     "p": 14,
     "logo": "armalar/yalova-sk.webp"
    },
