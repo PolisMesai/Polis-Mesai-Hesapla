@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T13:30:46+02:00",
+ "guncelleme": "2026-12-27T13:40:51+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,16 +2042,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
-     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
@@ -2571,9 +2570,9 @@
      "ev": "Türk Ocağı Limasol SK",
      "dep": "Binatlı YSK",
      "saha": "Arkın Bellapais Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "depLogo": "armalar/binatli-ysk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26022/26022"
@@ -3088,8 +3087,8 @@
      "ev": "Yenikent Perçinci SK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": 0,
-     "skorDep": 0,
+     "skorEv": 2,
+     "skorDep": 4,
      "durum": "oynandi",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
@@ -3715,9 +3714,9 @@
      "ev": "Vadili TÇBSK",
      "dep": "Sinde ASK",
      "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 3,
+     "skorDep": 2,
+     "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/sinde-ask.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26083/26083"
@@ -6236,6 +6235,19 @@
    },
    {
     "sira": 3,
+    "takim": "Vadili TÇBSK",
+    "o": 7,
+    "g": 4,
+    "b": 1,
+    "m": 2,
+    "a": 25,
+    "y": 13,
+    "av": 12,
+    "p": 13,
+    "logo": "armalar/vadili-tcbsk.webp"
+   },
+   {
+    "sira": 4,
     "takim": "Yeniboğaziçi DSK",
     "o": 7,
     "g": 3,
@@ -6246,19 +6258,6 @@
     "av": 8,
     "p": 11,
     "logo": "armalar/yenibogazici-dsk.webp"
-   },
-   {
-    "sira": 4,
-    "takim": "Vadili TÇBSK",
-    "o": 6,
-    "g": 3,
-    "b": 1,
-    "m": 2,
-    "a": 22,
-    "y": 11,
-    "av": 11,
-    "p": 10,
-    "logo": "armalar/vadili-tcbsk.webp"
    },
    {
     "sira": 5,
@@ -6276,13 +6275,13 @@
    {
     "sira": 6,
     "takim": "Sinde ASK",
-    "o": 6,
+    "o": 7,
     "g": 0,
     "b": 0,
-    "m": 6,
-    "a": 7,
-    "y": 41,
-    "av": -34,
+    "m": 7,
+    "a": 9,
+    "y": 44,
+    "av": -35,
     "p": 0,
     "logo": "armalar/sinde-ask.webp"
    }
