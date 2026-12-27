@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T19:30:02+02:00",
+ "guncelleme": "2026-12-27T19:35:34+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,16 +2042,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
-     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
@@ -3267,7 +3266,7 @@
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26064/26064"
     },
     {
-     "tarih": "2027-01-02",
+     "tarih": "2027-01-03",
      "saat": "14:30",
      "ev": "Çello Dikmen Gücü SK",
      "dep": "Taşkent TSK",
@@ -3277,6 +3276,9 @@
      "durum": "oynanacak",
      "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "depLogo": "armalar/taskent-tsk.webp",
+     "eskiTarih": "2027-01-02",
+     "erteleme": true,
+     "ertelemeSebepArama": "2026-12-27T19:31:03+02:00",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26065/26065"
     }
    ]
