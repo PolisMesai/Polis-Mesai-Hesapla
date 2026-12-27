@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T14:06:14+02:00",
+ "guncelleme": "2026-12-27T14:15:05+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2575,6 +2575,15 @@
      "durum": "oynandi",
      "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "depLogo": "armalar/binatli-ysk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Türk Ocağı Limasol SK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26022/26022"
     },
     {
@@ -3092,6 +3101,50 @@
      "durum": "oynandi",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yenikent Perçinci SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Yenikent Perçinci SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Çello Dikmen Gücü SK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26062/26062"
     },
     {
@@ -3719,6 +3772,43 @@
      "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/sinde-ask.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Vadili TÇBSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Vadili TÇBSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Vadili TÇBSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Sinde ASK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Sinde ASK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26083/26083"
     },
     {
@@ -3893,6 +3983,22 @@
      "durum": "oynandi",
      "evLogo": "armalar/civisil-sk.webp",
      "depLogo": "armalar/mehmetcik-tcbsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mehmetçik TÇBSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mehmetçik TÇBSK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26098/26098"
     },
     {
