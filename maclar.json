@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T16:05:49+02:00",
+ "guncelleme": "2026-12-27T16:11:31+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2243,6 +2243,15 @@
      "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/hamitkoy-shsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Vadili TÇBSK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/btm-1lig-kirmizi-grup-9-va-25926/25926"
     },
     {
@@ -2251,11 +2260,34 @@
      "ev": "Dörtyol SK",
      "dep": "Evleksiz Uni. Güvercinlik İYSK",
      "saha": "Dörtyol Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 2,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/dortyol-sk.webp",
      "depLogo": "armalar/evleksiz-uni-guvercinlik-iysk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dörtyol SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Dörtyol SK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Evleksiz Uni. Güvercinlik İYSK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/btm-1lig-kirmizi-grup-9-do-25927/25927"
     }
    ]
@@ -2393,11 +2425,20 @@
      "ev": "T. Ersalıcı Tepebaşı SK",
      "dep": "Ağırdağ Boğaz TSK",
      "saha": "Tepebaşı Turgay Ersalıcı Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 1,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/t-ersalici-tepebasi-sk.webp",
      "depLogo": "armalar/agirdag-bogaz-tsk.webp",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "T. Ersalıcı Tepebaşı SK",
+       "_rf": 1
+      }
+     ],
      "detay": "https://ktff.org/maclar/btm-1lig-beyaz-grup-11-t-e-25978/25978"
     },
     {
@@ -5824,6 +5865,19 @@
   "BTM 1.Lig Beyaz Grup": [
    {
     "sira": 1,
+    "takim": "T. Ersalıcı Tepebaşı SK",
+    "o": 10,
+    "g": 7,
+    "b": 2,
+    "m": 1,
+    "a": 28,
+    "y": 11,
+    "av": 17,
+    "p": 23,
+    "logo": "armalar/t-ersalici-tepebasi-sk.webp"
+   },
+   {
+    "sira": 2,
     "takim": "Ortaköy SK",
     "o": 10,
     "g": 6,
@@ -5834,19 +5888,6 @@
     "av": 16,
     "p": 20,
     "logo": "armalar/ortakoy-sk.webp"
-   },
-   {
-    "sira": 2,
-    "takim": "T. Ersalıcı Tepebaşı SK",
-    "o": 9,
-    "g": 6,
-    "b": 2,
-    "m": 1,
-    "a": 27,
-    "y": 11,
-    "av": 16,
-    "p": 20,
-    "logo": "armalar/t-ersalici-tepebasi-sk.webp"
    },
    {
     "sira": 3,
@@ -5916,13 +5957,13 @@
    {
     "sira": 8,
     "takim": "Ağırdağ Boğaz TSK",
-    "o": 9,
+    "o": 10,
     "g": 3,
     "b": 4,
-    "m": 2,
+    "m": 3,
     "a": 16,
-    "y": 12,
-    "av": 4,
+    "y": 13,
+    "av": 3,
     "p": 13,
     "logo": "armalar/agirdag-bogaz-tsk.webp"
    },
@@ -6248,6 +6289,19 @@
    },
    {
     "sira": 2,
+    "takim": "Lapta Türk Birliği SK",
+    "o": 6,
+    "g": 3,
+    "b": 1,
+    "m": 2,
+    "a": 11,
+    "y": 6,
+    "av": 5,
+    "p": 10,
+    "logo": "armalar/lapta-turk-birligi-sk.webp"
+   },
+   {
+    "sira": 3,
     "takim": "Alsancak Yeşilova SK",
     "o": 5,
     "g": 3,
@@ -6258,19 +6312,6 @@
     "av": -1,
     "p": 9,
     "logo": "armalar/alsancak-yesilova-sk.webp"
-   },
-   {
-    "sira": 3,
-    "takim": "Lapta Türk Birliği SK",
-    "o": 5,
-    "g": 2,
-    "b": 1,
-    "m": 2,
-    "a": 9,
-    "y": 6,
-    "av": 3,
-    "p": 7,
-    "logo": "armalar/lapta-turk-birligi-sk.webp"
    },
    {
     "sira": 4,
@@ -6288,13 +6329,13 @@
    {
     "sira": 5,
     "takim": "Girne Halk Evi SK",
-    "o": 5,
+    "o": 6,
     "g": 0,
     "b": 0,
-    "m": 5,
+    "m": 6,
     "a": 3,
-    "y": 14,
-    "av": -11,
+    "y": 16,
+    "av": -13,
     "p": 0,
     "logo": "armalar/girne-halk-evi-sk.webp"
    }
