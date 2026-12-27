@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T16:11:53+02:00",
+ "guncelleme": "2026-12-27T16:12:29+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2395,7 +2395,23 @@
      "durum": "oynandi",
      "evLogo": "armalar/ysabel-pinarbasi-csk.webp",
      "depLogo": "armalar/binatli-ysk.webp",
-     "detay": "https://ktff.org/maclar/btm-1lig-beyaz-grup-11-ysa-25980/25980"
+     "detay": "https://ktff.org/maclar/btm-1lig-beyaz-grup-11-ysa-25980/25980",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ysabel Pınarbaşı ÇSK",
+       "_rf": 1
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Ysabel Pınarbaşı ÇSK",
+       "_rf": 1
+      }
+     ]
     },
     {
      "tarih": "2026-12-26",
