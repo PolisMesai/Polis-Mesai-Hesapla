@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T19:35:34+02:00",
+ "guncelleme": "2026-12-27T19:40:40+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -3276,8 +3276,8 @@
      "durum": "oynanacak",
      "evLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "depLogo": "armalar/taskent-tsk.webp",
-     "eskiTarih": "2027-01-02",
      "erteleme": true,
+     "eskiTarih": "2027-01-02",
      "ertelemeSebepArama": "2026-12-27T19:31:03+02:00",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26065/26065"
     }
