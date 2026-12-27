@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T15:59:49+02:00",
+ "guncelleme": "2026-12-27T16:05:49+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,16 +2042,15 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
-     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
+     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp"
     }
    ]
   },
@@ -2239,7 +2238,7 @@
      "ev": "Vadili TÇBSK",
      "dep": "Hamitköy ŞHSK",
      "saha": "Vadili 14 Ağustos Stadı",
-     "skorEv": 0,
+     "skorEv": 1,
      "skorDep": 0,
      "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
@@ -2407,9 +2406,9 @@
      "ev": "Yalova SK",
      "dep": "Ortaköy SK",
      "saha": "Bostancı Tahsin Mertekçi Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 1,
+     "durum": "oynandi",
      "evLogo": "armalar/yalova-sk.webp",
      "depLogo": "armalar/ortakoy-sk.webp",
      "detay": "https://ktff.org/maclar/btm-1lig-beyaz-grup-11-yal-25981/25981"
@@ -5733,13 +5732,13 @@
    {
     "sira": 4,
     "takim": "Evleksiz Uni. Güvercinlik İYSK",
-    "o": 8,
+    "o": 9,
     "g": 4,
     "b": 1,
-    "m": 3,
-    "a": 18,
-    "y": 13,
-    "av": 5,
+    "m": 4,
+    "a": 19,
+    "y": 15,
+    "av": 4,
     "p": 13,
     "logo": "armalar/evleksiz-uni-guvercinlik-iysk.webp"
    },
@@ -5758,6 +5757,19 @@
    },
    {
     "sira": 6,
+    "takim": "Dörtyol SK",
+    "o": 9,
+    "g": 4,
+    "b": 0,
+    "m": 5,
+    "a": 17,
+    "y": 18,
+    "av": -1,
+    "p": 12,
+    "logo": "armalar/dortyol-sk.webp"
+   },
+   {
+    "sira": 7,
     "takim": "Dika SK",
     "o": 9,
     "g": 3,
@@ -5770,7 +5782,7 @@
     "logo": "armalar/dika-sk.webp"
    },
    {
-    "sira": 7,
+    "sira": 8,
     "takim": "Hamitköy ŞHSK",
     "o": 9,
     "g": 2,
@@ -5781,19 +5793,6 @@
     "av": 0,
     "p": 10,
     "logo": "armalar/hamitkoy-shsk.webp"
-   },
-   {
-    "sira": 8,
-    "takim": "Dörtyol SK",
-    "o": 8,
-    "g": 3,
-    "b": 0,
-    "m": 5,
-    "a": 15,
-    "y": 17,
-    "av": -2,
-    "p": 9,
-    "logo": "armalar/dortyol-sk.webp"
    },
    {
     "sira": 9,
