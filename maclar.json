@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T20:41:05+02:00",
+ "guncelleme": "2026-12-27T20:48:48+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol + Tribün Kıbrıs + Nmedya Kıbrıs + CYSPORT + Ada Sporu (yedekler)",
  "ligler": [
   {
@@ -1000,8 +1000,8 @@
      "skorDep": 1,
      "durum": "oynandi",
      "rfId": "2424",
-     "depLogo": "armalar/mormenekse.png",
-     "evLogo": "armalar/akdogan-sk.webp"
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse.png"
     },
     {
      "tarih": "2026-12-20",
@@ -2039,8 +2039,8 @@
      "skorDep": 0,
      "durum": "oynandi",
      "rfId": "2536",
-     "depLogo": "armalar/mormenekse.png",
-     "evLogo": "armalar/akdogan-sk.webp"
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse.png"
     },
     {
      "tarih": "2026-12-20",
