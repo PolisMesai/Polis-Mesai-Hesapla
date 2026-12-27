@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T13:20:43+02:00",
+ "guncelleme": "2026-12-27T13:30:46+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,15 +2042,16 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
     }
    ]
   },
@@ -3087,9 +3088,9 @@
      "ev": "Yenikent Perçinci SK",
      "dep": "Çello Dikmen Gücü SK",
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26062/26062"
@@ -3888,9 +3889,9 @@
      "ev": "Civisil SK",
      "dep": "Mehmetçik TÇBSK",
      "saha": "Civisil Zehra Çırakoğlu Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 2,
+     "durum": "oynandi",
      "evLogo": "armalar/civisil-sk.webp",
      "depLogo": "armalar/mehmetcik-tcbsk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26098/26098"
@@ -5915,6 +5916,19 @@
    },
    {
     "sira": 4,
+    "takim": "Türk Ocağı Limasol SK",
+    "o": 13,
+    "g": 7,
+    "b": 1,
+    "m": 5,
+    "a": 17,
+    "y": 23,
+    "av": -6,
+    "p": 22,
+    "logo": "armalar/turk-ocagi-limasol-sk.webp"
+   },
+   {
+    "sira": 5,
     "takim": "Gönyeli SK",
     "o": 13,
     "g": 6,
@@ -5925,19 +5939,6 @@
     "av": 3,
     "p": 21,
     "logo": "armalar/gonyeli-sk.webp"
-   },
-   {
-    "sira": 5,
-    "takim": "Türk Ocağı Limasol SK",
-    "o": 12,
-    "g": 6,
-    "b": 1,
-    "m": 5,
-    "a": 16,
-    "y": 23,
-    "av": -7,
-    "p": 19,
-    "logo": "armalar/turk-ocagi-limasol-sk.webp"
    },
    {
     "sira": 6,
@@ -5981,13 +5982,13 @@
    {
     "sira": 9,
     "takim": "Binatlı YSK",
-    "o": 12,
+    "o": 13,
     "g": 2,
     "b": 1,
-    "m": 9,
+    "m": 10,
     "a": 14,
-    "y": 41,
-    "av": -27,
+    "y": 42,
+    "av": -28,
     "p": 7,
     "logo": "armalar/binatli-ysk.webp"
    },
@@ -6088,6 +6089,19 @@
    },
    {
     "sira": 2,
+    "takim": "Çello Dikmen Gücü SK",
+    "o": 6,
+    "g": 3,
+    "b": 1,
+    "m": 2,
+    "a": 14,
+    "y": 14,
+    "av": 0,
+    "p": 10,
+    "logo": "armalar/cello-dikmen-gucu-sk.webp"
+   },
+   {
+    "sira": 3,
     "takim": "Taşkent TSK",
     "o": 5,
     "g": 2,
@@ -6098,19 +6112,6 @@
     "av": 8,
     "p": 8,
     "logo": "armalar/taskent-tsk.webp"
-   },
-   {
-    "sira": 3,
-    "takim": "Çello Dikmen Gücü SK",
-    "o": 5,
-    "g": 2,
-    "b": 1,
-    "m": 2,
-    "a": 10,
-    "y": 12,
-    "av": -2,
-    "p": 7,
-    "logo": "armalar/cello-dikmen-gucu-sk.webp"
    },
    {
     "sira": 4,
@@ -6128,13 +6129,13 @@
    {
     "sira": 5,
     "takim": "Yenikent Perçinci SK",
-    "o": 5,
+    "o": 6,
     "g": 0,
     "b": 0,
-    "m": 5,
-    "a": 6,
-    "y": 24,
-    "av": -18,
+    "m": 6,
+    "a": 8,
+    "y": 28,
+    "av": -20,
     "p": 0,
     "logo": "armalar/yenikent-percinci-sk.webp"
    }
@@ -6289,6 +6290,19 @@
   "DIGITURK KIBRIS U17 Bölgesel Lig 5.Grup": [
    {
     "sira": 1,
+    "takim": "Mehmetçik TÇBSK",
+    "o": 7,
+    "g": 4,
+    "b": 2,
+    "m": 1,
+    "a": 16,
+    "y": 9,
+    "av": 7,
+    "p": 14,
+    "logo": "armalar/mehmetcik-tcbsk.webp"
+   },
+   {
+    "sira": 2,
     "takim": "1461 İskele Trabzonspor",
     "o": 6,
     "g": 4,
@@ -6301,7 +6315,7 @@
     "logo": "armalar/1461-iskele-trabzonspor.webp"
    },
    {
-    "sira": 2,
+    "sira": 3,
     "takim": "Maraş GSK",
     "o": 6,
     "g": 4,
@@ -6314,28 +6328,15 @@
     "logo": "armalar/maras-gsk.webp"
    },
    {
-    "sira": 3,
-    "takim": "Mehmetçik TÇBSK",
-    "o": 6,
-    "g": 3,
-    "b": 2,
-    "m": 1,
-    "a": 14,
-    "y": 9,
-    "av": 5,
-    "p": 11,
-    "logo": "armalar/mehmetcik-tcbsk.webp"
-   },
-   {
     "sira": 4,
     "takim": "Civisil SK",
-    "o": 6,
+    "o": 7,
     "g": 3,
     "b": 0,
-    "m": 3,
+    "m": 4,
     "a": 8,
-    "y": 16,
-    "av": -8,
+    "y": 18,
+    "av": -10,
     "p": 9,
     "logo": "armalar/civisil-sk.webp"
    },
