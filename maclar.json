@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-27T14:21:19+02:00",
+ "guncelleme": "2026-12-27T14:29:58+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2042,15 +2042,16 @@
      "skorEv": 0,
      "skorDep": 2,
      "durum": "oynandi",
+     "evLogo": "armalar/mormenekse-gbsk.webp",
+     "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
+     "ertelemeHafta": 12,
      "ertelemeHaber": "AKSA A2 1.Lig erteleme maçları programı",
      "ertelemeHaberTarih": "2026-12-24",
-     "ertelemeHafta": 12,
      "eskiTarih": "2026-11-29",
      "ertelemeSebep": "Olumsuz hava koşulları ve etkili yağış",
      "ertelemeSebepArama": "2026-12-24T11:01:10+02:00",
-     "evLogo": "armalar/mormenekse-gbsk.webp",
-     "depLogo": "armalar/gocmenkoy-iysk.webp"
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-12-mormenekse-25746/25746"
     }
    ]
   },
@@ -2598,19 +2599,6 @@
      "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26020/26020"
-    },
-    {
-     "tarih": "2026-12-27",
-     "saat": "14:30",
-     "ev": "Yenicami AK",
-     "dep": "Mağusa Türk Gücü",
-     "saha": "Lefkoşa Attila Topaloğlu Sahası",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "oynanacak",
-     "evLogo": "armalar/yenicami-ak.webp",
-     "depLogo": "armalar/magusa-turk-gucu.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26023/26023"
     },
     {
      "tarih": "2027-01-02",
