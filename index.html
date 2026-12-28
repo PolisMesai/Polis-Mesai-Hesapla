@@ -20,9 +20,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="application-name" content="Polis Mesai Hesapla" />
     <meta name="description" content="Aylık polis mesai ve ek mesai hesabı" />
-    <link rel="manifest" href="manifest.webmanifest?v=269">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=269">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=269">
+    <link rel="manifest" href="manifest.webmanifest?v=270">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=270">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=270">
     <meta property="og:type" content="website" />
         <meta property="og:url" content="https://polismesai.github.io/">
     <meta property="og:title" content="Polis Mesai Hesaplama" />
@@ -18331,27 +18331,15 @@
         /* Bölümün en altındaki Kapat düğmesi: başlığa dokunmakla
            aynı yoldan kapatır (daktilo durur, başlık kapalı hâle
            döner); odak başlığa geçer, yeniden açmak başlığa
-           dokunmakladır. Başlık aşağı kaydırılıp ekrandan
-           çıkmışsa kapanınca başlığa geri dönülmez; başlık
-           ekranda kalmaz, sayfa olduğu yerde durur
-           (Caner, 2026-12-28). */
+           dokunmakladır. Kapanınca kapalı başlık ekranın en
+           üstüne gelir (genel başlık işleyicisi kaydırır;
+           Caner, 2026-12-28). */
         var closeBtn = document.getElementById("fxCloseBtn");
         if (closeBtn) {
           closeBtn.addEventListener("click", function () {
             if (toggle.getAttribute("aria-expanded") !== "true") return;
-            var baslikEkrandanCikti =
-              toggle.getBoundingClientRect().bottom <= 0;
-            var kaydirmaY = window.scrollY || window.pageYOffset || 0;
             toggle.click();
             toggle.focus({ preventScroll: true });
-            if (baslikEkrandanCikti) {
-              window.scrollTo(0, kaydirmaY);
-              window.requestAnimationFrame(function () {
-                window.scrollTo(0, kaydirmaY);
-              });
-              return;
-            }
-            toggle.scrollIntoView({ block: "nearest" });
           });
         }
       })();
@@ -28086,24 +28074,97 @@
         var toggle = section.querySelector(".collapse-toggle");
         setCollapsible(toggle, true);
       }
+      /* Kendiliğinden kapanışta (aşağıda) başlığa kaydırma
+         yapılmaz; kullanıcı kaydırdığı yerde kalır. */
+      var collapseScrollSuppress = false;
       document.querySelectorAll(".collapse-toggle").forEach(function (toggle) {
         toggle.addEventListener("click", function () {
           var isOpen = toggle.getAttribute("aria-expanded") === "true";
+          var suppressScroll = collapseScrollSuppress;
           setCollapsible(toggle, !isOpen);
-          if (!isOpen) {
-            /* Açılan başlık ekranın üstüne gelir; bölüm sayfada
-               tam görünür. Diğer başlık kapanınca yükseklik
-               değiştiği için kaydırma bir kare sonra yapılır. */
-            window.setTimeout(function () {
-              if (toggle.getAttribute("aria-expanded") !== "true") return;
-              var reduceMotion = window.matchMedia &&
-                window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              toggle.scrollIntoView({ block: "start",
-                behavior: reduceMotion ? "auto" : "smooth" });
-            }, 80);
-          }
+          if (suppressScroll) return;
+          /* Açılan başlık da kapatılan başlığın kapalı hâli de
+             ekranın en üstüne gelir (tüm bölüm başlıklarında;
+             Caner, 2026-12-28). Bölüm kapanınca sayfa, kapalı
+             başlık en üstte görünecek yere kayar; alttaki
+             Kapat düğmesi de başlığa dokunmakla aynı yoldan
+             kapattığı için bu davranış orada da geçerlidir.
+             Yükseklik değiştiği için kaydırma bir kare sonra
+             yapılır. */
+          window.setTimeout(function () {
+            if (toggle.getAttribute("aria-expanded") !==
+                (!isOpen ? "true" : "false")) return;
+            var reduceMotion = window.matchMedia &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            toggle.scrollIntoView({ block: "start",
+              behavior: reduceMotion ? "auto" : "smooth" });
+          }, 80);
         });
       });
+      /* Açık bölümün içeriği sayfa yukarı/aşağı kaydırılınca
+         ekrandan tamamen kaybolursa bölüm kendiliğinden
+         kapanır (tüm bölüm başlıklarında; Caner,
+         2026-12-28). İçeriğin bir kısmı bile görünüyorsa
+         açık kalır. Kaydırma durduktan kısa süre sonra
+         bakılır; böylece başlığa giden yumuşak kaydırma
+         yarıda kesilmez. Kapanış başlığa dokunmakla aynı
+         yoldan yapılır (sesli okuma/daktilo durur, maç
+         bölümü kapanışını yapar) ama sayfa başlığa
+         kaydırılmaz. Bölüm ekranın üstündeyse kapanınca
+         sayfa kısalır; görünen içerik yerinde kalsın diye
+         kaydırma konumu kısalan boy kadar geri alınır.
+         Pencere açıkken, bölüm sürüklenirken ve bölümün
+         içinde yazı yazılırken kendiliğinden kapanmaz. */
+      var autoCloseTimer = null;
+      function autoCloseOffscreenSections() {
+        autoCloseTimer = null;
+        if (document.body.classList.contains("sheet-open") ||
+            document.body.classList.contains("gate-open")) return;
+        if (document.querySelector(".surukleniyor, .bolum-surukleniyor")) return;
+        var vh = window.innerHeight ||
+          document.documentElement.clientHeight || 0;
+        if (!vh) return;
+        /* İç içe bölüm (maaş içindeki döviz) önce kapansın
+           diye sondan başa bakılır. */
+        var toggles = Array.prototype.slice.call(
+          document.querySelectorAll(
+            '.collapse-toggle[aria-expanded="true"]')).reverse();
+        toggles.forEach(function (toggle) {
+          if (toggle.getAttribute("aria-expanded") !== "true") return;
+          var bodyId = toggle.getAttribute("aria-controls");
+          var body = bodyId ? document.getElementById(bodyId) : null;
+          if (!body || body.hidden) return;
+          var rect = body.getBoundingClientRect();
+          if (!rect.height) return;
+          var offAbove = rect.bottom <= 0;
+          var offBelow = rect.top >= vh;
+          if (!offAbove && !offBelow) return;
+          var active = document.activeElement;
+          if (active && body.contains(active) &&
+              /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName || "")) return;
+          if (active && body.contains(active) &&
+              active.isContentEditable) return;
+          var beforeHeight = document.documentElement.scrollHeight;
+          var beforeY = window.scrollY ||
+            document.documentElement.scrollTop || 0;
+          collapseScrollSuppress = true;
+          try { toggle.click(); }
+          finally { collapseScrollSuppress = false; }
+          if (offAbove) {
+            var removed = beforeHeight -
+              document.documentElement.scrollHeight;
+            if (removed > 0) {
+              window.scrollTo(0, Math.max(0, beforeY - removed));
+            }
+          }
+        });
+        updateBackToTopBtn();
+      }
+      window.addEventListener("scroll", function () {
+        if (autoCloseTimer) window.clearTimeout(autoCloseTimer);
+        autoCloseTimer = window.setTimeout(
+          autoCloseOffscreenSections, 180);
+      }, { passive: true });
       /* Başa Dön: sayfayı yumuşakça, düğmenin ait olduğu açık
          başlığın düğmeyle aynı hizaya geleceği konuma kaydırır
          (hareket azaltma tercihi açıksa anında gider); başlık
@@ -28276,26 +28337,12 @@
           var toggle = document.querySelector(
             '.collapse-toggle[aria-controls="' + bodyId + '"]');
           if (!toggle || toggle.getAttribute("aria-expanded") !== "true") return;
-          /* Başlık aşağı kaydırılıp ekrandan çıkmışsa bölüm
-             Kapat ile kapanınca başlığa geri dönülmez; başlık
-             ekranda kalmaz, sayfa olduğu yerde durur
-             (Caner, 2026-12-28). Başlık hâlâ ekrandaysa eski
-             davranış sürer: kapanan başlık üste gelir. */
-          var baslikEkrandanCikti =
-            toggle.getBoundingClientRect().bottom <= 0;
-          var kaydirmaY = window.scrollY || window.pageYOffset || 0;
+          /* Kapat, başlığa dokunmakla aynı yoldan kapatır;
+             kapanınca kapalı başlık ekranın en üstüne gelir
+             (genel başlık işleyicisi kaydırır; tüm başlıklarda,
+             Caner, 2026-12-28). */
           toggle.click();
           toggle.focus({ preventScroll: true });
-          if (baslikEkrandanCikti) {
-            window.scrollTo(0, kaydirmaY);
-            window.requestAnimationFrame(function () {
-              window.scrollTo(0, kaydirmaY);
-            });
-            return;
-          }
-          window.setTimeout(function () {
-            toggle.scrollIntoView({ block: "start", behavior: "smooth" });
-          }, 80);
         });
       });
 
