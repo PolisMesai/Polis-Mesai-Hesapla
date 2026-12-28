@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a141f" />
+    <style>html{background:#0a141f}body{background:#0a141f}</style>
     <title>Polis Mesai Hesaplama</title>
     <!-- v237: arma/logo renkleri (gümüş-altın-açık mavi), gündüz/gece kontrastı -->
     <!-- Polis Mesai amblemi: tarayıcı sekmesi, paylaşım önizlemesi ve ana ekran simgesi -->
@@ -1756,6 +1758,10 @@
         min-height: 2.5rem; padding: 7px 13px;
         background: var(--primary-soft); border: 1.5px solid var(--primary);
         color: var(--primary-dark);
+      }
+      /* v260: "Bu ay" tek satırda kalsın, düğme genişlesin */
+      .month-row #thisMonthBtn {
+        flex: 0 0 auto; white-space: nowrap; padding: 7px 16px;
       }
 
       .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 9px; }
@@ -8458,7 +8464,7 @@
 
       <section class="card collapsible app-only" aria-label="Ek Görev Listesi" id="enteredCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="enteredBody">
-          <span class="collapse-title">EK GÖREV LİSTESİ</span>
+          <span class="collapse-title">EK GÖREV LİSTESİ <span aria-hidden="true" style="color:#ffffff">✓</span></span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="enteredBody" hidden>
