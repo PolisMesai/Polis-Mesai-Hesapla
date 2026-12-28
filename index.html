@@ -1152,6 +1152,9 @@
         margin: 0 0 10px; text-indent: 1.25em;
       }
       .fx-ai-body p:last-child { margin-bottom: 0; }
+      /* Daktilo yazarken sırası gelmemiş paragraflar gizlidir;
+         boş başlıkların alt çizgileri çizgi çizgi görünmez. */
+      .fx-ai-body p.fx-type-pending { display: none; }
       .fx-ai-body .fx-ai-heading {
         margin: 18px 0 7px; text-indent: 0;
         font-size: 1.02rem; font-weight: 900;
@@ -1731,8 +1734,15 @@
       .btn.small { min-height: 2.25rem; padding: 6px 12px; font-size: .88rem; }
       .btn.danger { background: transparent; color: var(--danger); border: 1.5px solid var(--danger); }
 
-      .month-row { display: flex; gap: 8px; align-items: end; flex-wrap: wrap; }
-      .month-row .grow { flex: 1 1 200px; }
+      .month-row { display: flex; gap: 8px; align-items: end; flex-wrap: nowrap; }
+      .month-row .grow { flex: 1 1 auto; min-width: 0; }
+      /* v258: Ay seç kutusunun yanında aylar arası geçiş okları */
+      .month-row .month-arrow-btn {
+        flex: 0 0 auto; width: 2.5rem; min-height: 2.5rem; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 1.5rem; line-height: 1; font-weight: 700;
+        touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      }
       .month-row label { margin-top: 0; margin-bottom: 3px; font-size: .86rem; }
       /* Ay seçici kutusu ("Aralık 2026") sitenin mavi tonlarındadır:
          açık mavi zemin, mavi çerçeve, ay yazısı koyu mavi ve kalın.
@@ -1952,6 +1962,7 @@
         background: transparent; padding: 0 1px; font-weight: 800;
       }
       .cal-day .tag.info-leave { color: #e65100; }
+      .cal-day .tag.info-rem { text-shadow: 0 1px 2px rgba(0, 0, 0, .65), 0 0 3px rgba(0, 0, 0, .45); }
       .cal-day .tag.info-bday { color: #c2185b; }
       @media (min-width: 0px) /* v257 tek koyu mod: telefon modu görünümü değiştirmez */ {
         .cal-day .tag.info-leave { color: #ffb74d; }
@@ -2038,8 +2049,8 @@
       .cal-day-record.selected .rec-check { background: var(--primary, #0a2a5e); border-color: var(--primary, #0a2a5e); }
       .cal-day-record .rec-sub { display: block; font-weight: 600; font-size: .85rem; opacity: .8; margin-top: 2px; }
       #calDayMenuTitle { padding: 0 44px; }
-      .cal-day-ops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 14px; }
-      .cal-day-ops .btn { min-height: 48px; padding: 6px 2px; font-size: .92rem; }
+      .cal-day-ops { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 14px; }
+      .cal-day-ops .btn { min-height: 48px; padding: 6px 1px; font-size: .82rem; }
       .cal-day-ops .btn:disabled { opacity: .45; }
       .cal-day-menu-msg { margin-top: 10px; font-weight: 700; }
       .cal-day-menu-msg:empty { display: none; }
@@ -2160,6 +2171,8 @@
       /* Eklenen görev rengi seçimi: takvimdeki görev noktasının
          rengi; önizleme noktası seçilen rengi gösterir */
       #dutyColors .calset-color:not(.selected) { border-color: rgba(20, 40, 60, .22); }
+      #remColors .calset-color[data-color="#ffffff"]:not(.selected) { border-color: rgba(192, 200, 210, .65); }
+      #remColors .calset-color[data-color="#ffffff"].selected { border-color: #c9930a; }
       .duty-preview-dot {
         display: inline-block; width: 13px; height: 13px;
         border-radius: 50%; margin: 0 2px; vertical-align: -2px;
@@ -2537,6 +2550,31 @@
         flex: 0 0 auto; width: 32px; height: 32px; object-fit: cover;
         border-radius: 9px; border: 1.5px solid var(--line);
       }
+      /* KKTC TÜM LİG MAÇLARI başlığındaki futbol topu (Caner,
+         2026-12-28): kapalıyken saha resmi ile yazı arasında durur
+         (saha resmi kapanmaz), başlık açılınca yazının üzerinden
+         yuvarlanarak MAÇLARI yazısının sağında durur, kapanınca geri
+         yuvarlanır. Top tıklamayı engellemez. */
+      .matches-title-text {
+        position: relative;
+        padding-left: calc(1.15em + 7px);
+        padding-right: calc(1.15em + 7px);
+      }
+      .matches-ball {
+        position: absolute; z-index: 2;
+        left: 0; top: calc(50% - .575em);
+        width: 1.15em; height: 1.15em;
+        pointer-events: none;
+        transition: left .9s cubic-bezier(.45,.05,.35,1), transform .9s cubic-bezier(.45,.05,.35,1);
+      }
+      .matches-ball svg { display: block; width: 100%; height: 100%; }
+      #matchesEntryBtn[aria-expanded="true"] .matches-ball {
+        left: calc(100% - 1.15em);
+        transform: rotate(1080deg);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .matches-ball { transition: none; }
+      }
       /* EKLENEN TÜM GÖREVLERİN LİSTESİ başlık kutusu sitenin mavi
          tonlarındadır: açık mavi zemin, mavi çerçeve, başlık yazısı
          sitenin başlık mavisiyle kalın ve okunaklı. Kutu, tablodaki
@@ -2703,6 +2741,14 @@
         opacity: 0; visibility: hidden; pointer-events: none;
         transform: translateY(14px) scale(.92);
       }
+      /* v258 (Caner, 2026-12-28): sayfanın en altındaki yazılara
+         yaklaşınca yüzen Görev Ekle ve WhatsApp Grup düğmeleri
+         gizlenir, yazılar okunur; yukarı kaydırınca yazının
+         hizasından sonra yumuşakça geri gelirler. */
+      body.footer-near .fab-add, body.footer-near .fab-wa {
+        opacity: 0; visibility: hidden; pointer-events: none;
+        transform: translateY(14px) scale(.92);
+      }
       /* Klavye açıkken yüzen düğmeler içeriği örtmez: arama ve
          diğer yazı alanlarında klavye kapanınca geri gelirler
          (Caner, 2026-12-19). */
@@ -2711,7 +2757,8 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .fab-add, .fab-wa { transition: none; }
-        body.cal-panel-open .fab-add, body.cal-panel-open .fab-wa { transform: none; }
+        body.cal-panel-open .fab-add, body.cal-panel-open .fab-wa,
+        body.footer-near .fab-add, body.footer-near .fab-wa { transform: none; }
       }
       .fab-add {
         right: calc(16px + env(safe-area-inset-right, 0px));
@@ -5291,6 +5338,10 @@
       .note-item .txt { margin-top: 2px; white-space: pre-wrap; word-break: break-word; }
       .note-item .del { float: right; background: transparent; border: 1.5px solid var(--danger); color: var(--danger); cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 5px 12px; min-height: 2.25rem; }
       .note-item .del.confirming { background: var(--danger); color: #fff; }
+      .note-item .edit { float: right; margin-right: 8px; background: transparent; border: 1.5px solid var(--gold, #f9a825); color: var(--gold, #f9a825); cursor: pointer; font: inherit; font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 5px 12px; min-height: 2.25rem; }
+      .note-item .note-edit { width: 100%; box-sizing: border-box; margin-top: 6px; min-height: 5rem; font: inherit; }
+      .note-item .note-edit-actions { display: flex; gap: 8px; margin-top: 8px; }
+      .note-item .note-edit-actions button { flex: 1; font: inherit; font-weight: 700; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
 
       /* Not ekleri: resmî belge uyarısı, Resim Ekle / Dosya Ekle
          düğmeleri, eklenmeyi bekleyen ekler ve nottaki ekler */
@@ -7407,6 +7458,29 @@
       #matchesBody .mp-search:focus-within { background: #ffffff; }
       #matchesBody .mp-search input { background: transparent; color: #0d2f47; }
       #matchesBody .mp-search input::placeholder { color: #7a5b00; opacity: .8; }
+      /* Arama bilgi şeridi + × temizle (Caner, 2026-12-28):
+         arama yazılıyken sonuçların gösterildiği belli olur;
+         Kapat aramayı silip tüm maçları geri getirir. */
+      #matchesBody .mp-search-clear {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+        border: 2px solid #c9930a; background: #fdf6e0; color: #7a5b00;
+        font-size: 1.05rem; font-weight: 800; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; padding: 0;
+      }
+      #matchesBody .mp-search-clear[hidden] { display: none; }
+      #matchesBody .mp-search-note {
+        display: flex; align-items: center; gap: 10px; margin-top: 8px;
+        padding: 10px 12px; border: 2px solid #c9930a; border-radius: 12px;
+        background: #fdf6e0; color: #0d2f47; font-size: .92rem; font-weight: 600;
+        box-shadow: 0 2px 10px rgba(201, 147, 10, .22);
+      }
+      #matchesBody .mp-search-note[hidden] { display: none; }
+      #matchesBody .mp-search-note-text { flex: 1 1 auto; min-width: 0; }
+      #matchesBody .mp-search-note-close {
+        flex: 0 0 auto; border: 1.5px solid #b07d00; border-radius: 10px;
+        background: linear-gradient(180deg, #f6dc8a, #e8a812); color: #0a2a5e;
+        font-size: .95rem; font-weight: 800; padding: 9px 16px; cursor: pointer;
+      }
       #matchesBody .mp-lig-meta { color: var(--mp-lg, #3d6076); }
       #matchesBody .mp-lig-text { color: color-mix(in srgb, var(--mp-lg, #000000) 82%, #000000); }
       #matchesBody .mp-ert-line b { color: #0a2a5e; }
@@ -8325,10 +8399,12 @@
       <span id="hesapHome" hidden></span>
       <section class="card app-only" aria-label="Ay seçimi ve özet" id="hesapBolumu" style="scroll-margin-top:12px">
         <div class="month-row">
+          <button class="btn secondary month-arrow-btn" id="monthPrevBtn" type="button" aria-label="Önceki ay" title="Önceki ay">‹</button>
           <div class="grow">
             <label for="monthInput">Ay seç</label>
             <input type="month" id="monthInput" />
           </div>
+          <button class="btn secondary month-arrow-btn" id="monthNextBtn" type="button" aria-label="Sonraki ay" title="Sonraki ay">›</button>
           <button class="btn secondary" id="thisMonthBtn" type="button">Bu ay</button>
         </div>
         <div class="stats">
@@ -8414,7 +8490,7 @@
 
       <section class="card collapsible app-only" aria-label="KKTC Tüm Lig Maçları" id="matchesEntryCard">
         <button class="collapse-toggle" id="matchesEntryBtn" type="button" aria-expanded="false" aria-controls="matchesBody">
-          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="34" height="25" viewBox="0 0 36 26" aria-hidden="true"><rect x="1" y="3" width="34" height="20" rx="3" fill="#2fae4e"/><rect x="9.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><rect x="26.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><g fill="none" stroke="#ffffff" stroke-width="1.2"><rect x="3.6" y="5.6" width="28.8" height="14.8"/><path d="M18 5.6v14.8"/><circle cx="18" cy="13" r="3.1"/><path d="M3.6 9.6h4.4v6.8H3.6M32.4 9.6H28v6.8h4.4"/></g><circle cx="18" cy="13" r=".7" fill="#ffffff"/></svg></span>KKTC TÜM LİG MAÇLARI</span>
+          <span class="collapse-title"><span class="title-chart-icon" aria-hidden="true"><svg width="34" height="25" viewBox="0 0 36 26" aria-hidden="true"><rect x="1" y="3" width="34" height="20" rx="3" fill="#2fae4e"/><rect x="9.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><rect x="26.5" y="3" width="8.5" height="20" fill="#ffffff" opacity=".14"/><g fill="none" stroke="#ffffff" stroke-width="1.2"><rect x="3.6" y="5.6" width="28.8" height="14.8"/><path d="M18 5.6v14.8"/><circle cx="18" cy="13" r="3.1"/><path d="M3.6 9.6h4.4v6.8H3.6M32.4 9.6H28v6.8h4.4"/></g><circle cx="18" cy="13" r=".7" fill="#ffffff"/></svg></span><span class="matches-title-text"><span class="matches-ball" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#ffffff" stroke="#111111" stroke-width="1.3"/><path d="M12 7.2 15.5 9.7 14.2 13.8H9.8L8.5 9.7Z" fill="#111111"/><path d="M12 1.6v5.6M21.4 8.2l-5.9 1.5M18.2 20.4l-4-6.6M5.8 20.4l4-6.6M2.6 8.2l5.9 1.5" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M9.2 2.3a10.6 10.6 0 0 1 5.6 0l-2.8 2.1Z" fill="#111111"/><path d="M21.9 12.8a10.6 10.6 0 0 1-1.8 5.3l-3.2-1.7 1.2-3.3Z" fill="#111111"/><path d="M2.1 12.8a10.6 10.6 0 0 0 1.8 5.3l3.2-1.7-1.2-3.3Z" fill="#111111"/><path d="M8.2 22.2a10.6 10.6 0 0 0 7.6 0l-1.6-3.4H9.8Z" fill="#111111"/></svg></span>KKTC TÜM LİG MAÇLARI</span></span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="matchesBody" hidden>
@@ -8431,6 +8507,11 @@
           <div class="mp-search">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
           <input type="search" id="mpSearch" placeholder="Takım, saha, bölge, gün, hafta ara" autocomplete="off" aria-label="Maç ara" />
+          <button type="button" class="mp-search-clear" id="mpSearchClear" aria-label="Aramayı temizle" hidden>&times;</button>
+        </div>
+        <div class="mp-search-note" id="mpSearchNote" hidden role="status">
+          <span class="mp-search-note-text" id="mpSearchNoteText"></span>
+          <button type="button" class="mp-search-note-close" id="mpSearchNoteClose">Kapat</button>
         </div>
         <div class="mp-chips" id="mpLeagueChips" role="group" aria-label="Lig seçimi"></div>
         <div class="mp-chips" id="mpWeekChips" role="group" aria-label="Hafta seçimi"></div>
@@ -8661,7 +8742,7 @@
         <div class="collapse-body" id="notesBody" hidden>
           <div class="note-official-warning" role="note">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 21.6 20H2.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.6v4.6" stroke="var(--warn-soft)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.35" fill="var(--warn-soft)"/></svg>
-            <p><strong>Resmî belge yüklemeyin.</strong> Bu uygulama resmî bir kurum uygulaması değildir; resmî belgeler yalnızca resmî kanallarla paylaşılmalıdır. Eklediğiniz resim ve dosyalar yalnızca bu telefonda saklanır.</p>
+            <p>Bu uygulama resmî bir kurum uygulaması değildir. <strong>Resmî belge ve resim eklemeyin.</strong> Not, resim ve dosyalar yalnızca bu telefonda saklanır.</p>
           </div>
           <p class="hint">Notlar da görevler gibi bu cihazın tarayıcısında saklanır; sayfayı yenilesen veya kapatıp yeniden açsan bile silinmez. Bir notu yalnızca Sil düğmesine basarak silebilirsin.</p>
           <label for="noteText">Notun</label>
@@ -8835,7 +8916,7 @@
       </div>
 
 
-      <footer>
+      <footer id="pageFooter">
         <strong>Bu uygulama PM Caner DEMİR tarafından tasarlandı.</strong>
         <div>Sürüm 16.12.2026</div>
       </footer>
@@ -9082,6 +9163,7 @@
           <button class="calset-color" type="button" data-color="#e65100" style="background:#e65100" aria-label="Turuncu"></button>
           <button class="calset-color" type="button" data-color="#c62828" style="background:#c62828" aria-label="Kırmızı"></button>
           <button class="calset-color" type="button" data-color="#c2185b" style="background:#c2185b" aria-label="Pembe"></button>
+          <button class="calset-color" type="button" data-color="#ffffff" style="background:#ffffff" aria-label="Beyaz"></button>
         </div>
         <div class="calset-actions">
           <button class="btn secondary calset-toggle" id="remYearlyBtn" type="button" aria-pressed="false">Her Yıl Tekrarla: Kapalı</button>
@@ -9108,6 +9190,7 @@
         </div>
         <div class="cal-day-records" id="calDayRecords" role="group" aria-label="Bu gündeki kayıtlar"></div>
         <div class="cal-day-ops" role="group" aria-label="Seçili kayıt işlemleri">
+          <button class="btn secondary" id="calDayEditBtn" type="button">Düzenle</button>
           <button class="btn secondary" id="calDayCopyBtn" type="button">Kopyala</button>
           <button class="btn secondary" id="calDayMoveBtn" type="button">Taşı</button>
           <button class="btn secondary" id="calDayPasteBtn" type="button">Yapıştır</button>
@@ -9841,7 +9924,7 @@
         var dt = new Date(+p[0], +p[1] - 1, +p[2]);
         return dt.getFullYear() === +p[0] && dt.getMonth() === +p[1] - 1 && dt.getDate() === +p[2];
       }
-      var CAL_REM_COLORS = ["#0277bd", "#1b7a43", "#7b1fa2", "#e65100", "#c62828", "#c2185b"];
+      var CAL_REM_COLORS = ["#0277bd", "#1b7a43", "#7b1fa2", "#e65100", "#c62828", "#c2185b", "#ffffff"];
       /* Çalışılan gün dairesinin rengi: hazır palet çok açık
          (pastel) tonlardadır; varsayılan açık turuncudur
          (yıllık izin açık turuncu hücre ve ortada yazıyla,
@@ -19483,7 +19566,9 @@
         }
         if (st.cursor && st.cursor.parentNode) st.cursor.parentNode.removeChild(st.cursor);
         if (st.body) {
-          st.body.style.minHeight = "";
+          st.body.querySelectorAll(".fx-type-pending").forEach(function (el) {
+            el.classList.remove("fx-type-pending");
+          });
           st.body.removeAttribute("aria-busy");
         }
       }
@@ -19514,7 +19599,11 @@
           total += chars.length;
         }
         if (!total) return;
-        body.style.minHeight = body.offsetHeight + "px";
+        /* Sırası gelmemiş paragraflar gizlenir; boş başlık
+           çizgileri ve boş alan oluşmaz, yazı büyüdükçe açılır. */
+        body.querySelectorAll("p").forEach(function (el) {
+          el.classList.add("fx-type-pending");
+        });
         entries.forEach(function (entry) { entry.node.textContent = ""; });
         var cursor = document.createElement("span");
         cursor.className = "plan-type-cursor";
@@ -19537,6 +19626,10 @@
             return;
           }
           var entry = st.nodes[st.nodeIndex];
+          var para = entry.node.parentNode &&
+            entry.node.parentNode.closest
+            ? entry.node.parentNode.closest("p") : null;
+          if (para) para.classList.remove("fx-type-pending");
           entry.shown++;
           entry.node.textContent = entry.chars.slice(0, entry.shown).join("");
           if (entry.node.parentNode) {
@@ -20098,7 +20191,8 @@
           fxChartState.failedSig = "";
           var last = fxChartState.last;
           if (last) renderFxChart(last.ym, last.monthDuties, last.earnings);
-          startFxTypewriter();
+          /* render zaten daktiloyu başlattıysa baştan başlatma */
+          if (!fxTypeState) startFxTypewriter();
         }, 0);
       }
       (function wireFxChart() {
@@ -22962,6 +23056,32 @@
         render();
         maybeAutoSnapshot(false);
       }
+      function calDayEdit() {
+        var items = calDaySelectedItems();
+        if (!items.length) {
+          calDayMenuMsg("Önce listeden kayıt seç.");
+          return;
+        }
+        if (items.length > 1) {
+          calDayMenuMsg("Düzenlemek için tek kayıt seç.");
+          return;
+        }
+        var item = items[0];
+        var dateKey = calDayMenuDateKey;
+        closeCalDayMenu();
+        if (item.type === "duty") {
+          var duty = null;
+          state.duties.forEach(function (x) { if (x.id === item.id) duty = x; });
+          if (duty) startEdit(duty);
+        } else if (item.type === "worked") {
+          openWorkedDayHours(dateKey);
+        } else {
+          openCalSettings(dateKey, item.type === "rem");
+          if (calSettingsEdit && calSettingsEdit[item.type]) {
+            calSettingsEdit[item.type](item.id);
+          }
+        }
+      }
       function calDayTake(mode) {
         var items = calDaySelectedItems();
         if (!items.length) {
@@ -23139,6 +23259,7 @@
           closeCalDayMenu();
           toggleWorkedDay(dateKey);
         });
+        document.getElementById("calDayEditBtn").addEventListener("click", calDayEdit);
         document.getElementById("calDayCopyBtn").addEventListener("click", function () { calDayTake("copy"); });
         document.getElementById("calDayMoveBtn").addEventListener("click", function () { calDayTake("move"); });
         document.getElementById("calDayPasteBtn").addEventListener("click", calDayPaste);
@@ -24411,7 +24532,8 @@
           return "<div class='calset-item'><span class='calset-item-text'>" +
             esc(fmtDateLong(x.start)) + " – " + esc(fmtDateLong(x.end)) +
             (x.note ? " · " + esc(x.note) : "") +
-            "</span><button class='btn secondary small' type='button' data-cal-del='leave:" +
+            "</span><button class='btn secondary small' type='button' data-cal-edit='leave:" +
+            x.id + "'>Düzenle</button><button class='btn secondary small' type='button' data-cal-del='leave:" +
             x.id + "'>Sil</button></div>";
         }).join("") : "<div class='calset-empty'>Henüz yıllık izin eklenmedi.</div>";
         var bdays = calMarks.birthdays.slice().sort(function (a, b) {
@@ -24422,7 +24544,8 @@
           return "<div class='calset-item'><span class='calset-item-text'>" +
             esc(x.name) + " — " + x.day + " " + MONTH_NAMES[x.month - 1] +
             (x.year ? " " + x.year : "") +
-            "</span><button class='btn secondary small' type='button' data-cal-del='bday:" +
+            "</span><button class='btn secondary small' type='button' data-cal-edit='bday:" +
+            x.id + "'>Düzenle</button><button class='btn secondary small' type='button' data-cal-del='bday:" +
             x.id + "'>Sil</button></div>";
         }).join("") : "<div class='calset-empty'>Henüz doğum günü eklenmedi.</div>";
         var rems = calMarks.reminders.slice().sort(function (a, b) {
@@ -24463,6 +24586,7 @@
           if (body) body.hidden = !show;
         });
       }
+      var calSettingsEdit = null;
       function openCalSettings(dateKey, focusReminder) {
         var overlay = document.getElementById("calSettingsOverlay");
         if (!overlay) return;
@@ -24556,6 +24680,33 @@
           calSetMsg(MONTH_NAMES[ym.m - 1] + " " + ym.y +
             " çalışılan gün işaretleri varsayılana döndü.", true);
         });
+        var editingLeaveId = null;
+        var editingBdayId = null;
+        function startLeaveEdit(id) {
+          var target = null;
+          calMarks.leaves.forEach(function (x) { if (x.id === id) target = x; });
+          if (!target) return;
+          editingLeaveId = id;
+          document.getElementById("leaveStart").value = target.start;
+          document.getElementById("leaveEnd").value = target.end;
+          document.getElementById("leaveNote").value = target.note || "";
+          document.getElementById("leaveAddBtn").textContent = "Yıllık İzni Kaydet";
+          setCalSettingsSection("calsetLeaveBody", true);
+          calSetMsg("Yıllık izin düzenleniyor; değiştirip Yıllık İzni Kaydet'e bas.", true);
+        }
+        function startBdayEdit(id) {
+          var target = null;
+          calMarks.birthdays.forEach(function (x) { if (x.id === id) target = x; });
+          if (!target) return;
+          editingBdayId = id;
+          document.getElementById("bdayName").value = target.name;
+          document.getElementById("bdayDay").value = target.day;
+          document.getElementById("bdayMonth").value = target.month;
+          document.getElementById("bdayYear").value = target.year || "";
+          document.getElementById("bdayAddBtn").textContent = "Doğum Gününü Kaydet";
+          setCalSettingsSection("calsetBdayBody", true);
+          calSetMsg("Doğum günü düzenleniyor; değiştirip Doğum Gününü Kaydet'e bas.", true);
+        }
         function addLeave() {
           var start = document.getElementById("leaveStart").value;
           var end = document.getElementById("leaveEnd").value;
@@ -24566,10 +24717,20 @@
           if (end < start) {
             calSetMsg("Bitiş tarihi başlangıçtan önce olamaz.", false); return;
           }
-          calMarks.leaves.push({ id: calMarks.nextId++, start: start, end: end, note: note });
+          var wasEditingLeave = editingLeaveId !== null;
+          if (wasEditingLeave) {
+            calMarks.leaves.forEach(function (x) {
+              if (x.id === editingLeaveId) { x.start = start; x.end = end; x.note = note; }
+            });
+            editingLeaveId = null;
+            document.getElementById("leaveAddBtn").textContent = "Yıllık İzin Ekle";
+          } else {
+            calMarks.leaves.push({ id: calMarks.nextId++, start: start, end: end, note: note });
+          }
           document.getElementById("leaveNote").value = "";
           calMarksChanged();
-          calSetMsg("Yıllık izin eklendi; izin günleri açık turuncu olur, yazı hücrenin ortasında görünür. Mesai hesabı değişmez.", true);
+          calSetMsg(wasEditingLeave ? "Yıllık izin güncellendi."
+            : "Yıllık izin eklendi; izin günleri açık turuncu olur, yazı hücrenin ortasında görünür. Mesai hesabı değişmez.", true);
         }
         document.getElementById("leaveAddBtn").addEventListener("click", addLeave);
         function addBirthday() {
@@ -24587,15 +24748,27 @@
           if (year !== null && !(year >= 1900 && year <= 2100)) {
             calSetMsg("Doğum yılı 1900 ile 2100 arasında olmalı ya da boş kalmalı.", false); return;
           }
-          calMarks.birthdays.push({
-            id: calMarks.nextId++, name: name, day: day, month: month, year: year
-          });
+          var wasEditingBday = editingBdayId !== null;
+          if (wasEditingBday) {
+            calMarks.birthdays.forEach(function (x) {
+              if (x.id === editingBdayId) {
+                x.name = name; x.day = day; x.month = month; x.year = year;
+              }
+            });
+            editingBdayId = null;
+            document.getElementById("bdayAddBtn").textContent = "Doğum Günü Ekle";
+          } else {
+            calMarks.birthdays.push({
+              id: calMarks.nextId++, name: name, day: day, month: month, year: year
+            });
+          }
           document.getElementById("bdayName").value = "";
           document.getElementById("bdayDay").value = "";
           document.getElementById("bdayMonth").value = "";
           document.getElementById("bdayYear").value = "";
           calMarksChanged();
-          calSetMsg(name + " doğum günü eklendi; o gün rakam pembe görünür.", true);
+          calSetMsg(wasEditingBday ? "Doğum günü güncellendi."
+            : name + " doğum günü eklendi; o gün rakam pembe görünür.", true);
         }
         document.getElementById("bdayAddBtn").addEventListener("click", addBirthday);
         document.querySelectorAll("#workedPatterns [data-worked-pattern]").forEach(function (btn) {
@@ -24714,6 +24887,7 @@
           document.getElementById("remText").focus({ preventScroll: true });
           calSetMsg("Hatırlatma düzenleniyor; değiştirip Hatırlatmayı Kaydet'e bas.", true);
         }
+        calSettingsEdit = { rem: startRemEdit, bday: startBdayEdit, leave: startLeaveEdit };
         document.querySelectorAll("#remColors .calset-color").forEach(function (btn) {
           btn.addEventListener("click", function () {
             remColor = btn.getAttribute("data-color");
@@ -24773,7 +24947,7 @@
           var editBtn = ev.target.closest ? ev.target.closest("[data-cal-edit]") : null;
           if (editBtn) {
             var eparts = editBtn.getAttribute("data-cal-edit").split(":");
-            if (eparts[0] === "rem") startRemEdit(+eparts[1]);
+            if (calSettingsEdit && calSettingsEdit[eparts[0]]) calSettingsEdit[eparts[0]](+eparts[1]);
             return;
           }
           var btn = ev.target.closest ? ev.target.closest("[data-cal-del]") : null;
@@ -24782,8 +24956,16 @@
           var id = +parts[1];
           if (parts[0] === "leave") {
             calMarks.leaves = calMarks.leaves.filter(function (x) { return x.id !== id; });
+            if (editingLeaveId === id) {
+              editingLeaveId = null;
+              document.getElementById("leaveAddBtn").textContent = "Yıllık İzin Ekle";
+            }
           } else if (parts[0] === "bday") {
             calMarks.birthdays = calMarks.birthdays.filter(function (x) { return x.id !== id; });
+            if (editingBdayId === id) {
+              editingBdayId = null;
+              document.getElementById("bdayAddBtn").textContent = "Doğum Günü Ekle";
+            }
           } else if (parts[0] === "rem") {
             calMarks.reminders = calMarks.reminders.filter(function (x) { return x.id !== id; });
             if (editingRemId === id) resetRemEdit();
@@ -25850,6 +26032,7 @@
         return row;
       }
 
+      var editingNoteId = null;
       function renderNotes() {
         var list = document.getElementById("noteList");
         list.innerHTML = "";
@@ -25867,9 +26050,37 @@
             else noteMsg("Not silindi ancak saklama alanına yazılamadı.", true);
           });
           item.appendChild(del);
+          if (editingNoteId !== n.id) {
+            var edit = document.createElement("button");
+            edit.className = "edit"; edit.type = "button"; edit.textContent = "Düzenle"; edit.title = "Notu düzenle";
+            edit.setAttribute("aria-label", "Notu düzenle");
+            edit.addEventListener("click", function () { editingNoteId = n.id; renderNotes(); });
+            item.appendChild(edit);
+          }
           var when = document.createElement("div"); when.className = "when"; when.textContent = n.when;
           item.appendChild(when);
-          if (n.text) {
+          if (editingNoteId === n.id) {
+            var ta = document.createElement("textarea");
+            ta.className = "note-edit"; ta.value = n.text || "";
+            ta.setAttribute("aria-label", "Not metni");
+            item.appendChild(ta);
+            var acts = document.createElement("div"); acts.className = "note-edit-actions";
+            var saveBtn = document.createElement("button");
+            saveBtn.className = "btn"; saveBtn.type = "button"; saveBtn.textContent = "Kaydet";
+            saveBtn.addEventListener("click", function () {
+              var v = ta.value.trim();
+              if (!v && !(n.attachments && n.attachments.length)) { noteMsg("Not boş olamaz.", true); return; }
+              n.text = v; editingNoteId = null; renderNotes();
+              if (saveNotes()) noteMsg("Not güncellendi.", false);
+              else noteMsg("Not güncellendi ancak saklama alanına yazılamadı.", true);
+            });
+            var cancelBtn = document.createElement("button");
+            cancelBtn.className = "btn secondary"; cancelBtn.type = "button"; cancelBtn.textContent = "Vazgeç";
+            cancelBtn.addEventListener("click", function () { editingNoteId = null; renderNotes(); });
+            acts.appendChild(saveBtn); acts.appendChild(cancelBtn);
+            item.appendChild(acts);
+            setTimeout(function () { ta.focus(); }, 0);
+          } else if (n.text) {
             var txt = document.createElement("div"); txt.className = "txt"; txt.textContent = n.text;
             item.appendChild(txt);
           }
@@ -27768,6 +27979,24 @@
         });
         return active;
       }
+      /* v258: alt yazı (footer) ekrana yaklaşınca yüzen
+         düğmeler gizlenir; yukarı kaydırılıp yazı ekranın
+         altından uzaklaşınca geri gelirler. Küçük aralık
+         bırakılır, sınırda yanıp sönmezler. */
+      function updateFooterNearFabs() {
+        var footer = document.getElementById("pageFooter");
+        if (!footer) {
+          document.body.classList.remove("footer-near");
+          return;
+        }
+        var vh = window.innerHeight ||
+          document.documentElement.clientHeight || 0;
+        var top = footer.getBoundingClientRect().top;
+        var near = document.body.classList.contains("footer-near")
+          ? top < vh + 80
+          : top < vh + 40;
+        document.body.classList.toggle("footer-near", near);
+      }
       function updateBackToTopBtn() {
         var btn = document.getElementById("backToTopBtn");
         if (!btn) return;
@@ -27780,6 +28009,7 @@
         /* Başa Dön görünürken Maç Skor sekmesi onun üstüne
            kayar; sağ kenarda çakışma olmaz */
         document.body.classList.toggle("btt-visible", !btn.hidden);
+        updateFooterNearFabs();
       }
       /* v82 (Caner, 2026-12-21): bir başlık açılınca daha
          önce açılan başlık kapanır; aynı anda yalnızca bir
@@ -37480,6 +37710,9 @@
       }
       document.getElementById("calPrevMonthBtn").addEventListener("click", function () { calMonthStep(-1); });
       document.getElementById("calNextMonthBtn").addEventListener("click", function () { calMonthStep(1); });
+      /* v258: Ay seç kutusunun yanındaki oklar da aynı davranışı gösterir */
+      document.getElementById("monthPrevBtn").addEventListener("click", function () { calMonthStep(-1); });
+      document.getElementById("monthNextBtn").addEventListener("click", function () { calMonthStep(1); });
 
       /* ---------- Açılış bilgilendirmesi: bir kez onaylanır, telefona kaydedilir ---------- */
       var APPROVAL_KEY = "mesai-hesabi-onay-v1";
@@ -38193,6 +38426,29 @@
       function mpFilterActive() {
         return !!(((mpFilter.q || "").trim()) || mpFilter.lig ||
           mpFilter.hafta !== "" || mpFilter.gun);
+      }
+      /* Arama bilgi şeridi (Caner, 2026-12-28): arama kutusunda
+         yazı varken şerit ve × düğmesi görünür; Kapat/× aramayı
+         silip tüm maçları eski hâliyle geri getirir. */
+      function mpSyncSearchUi() {
+        var q = (mpFilter.q || "").trim();
+        var clearBtn = document.getElementById("mpSearchClear");
+        var note = document.getElementById("mpSearchNote");
+        var noteText = document.getElementById("mpSearchNoteText");
+        if (clearBtn) clearBtn.hidden = !q;
+        if (note) note.hidden = !q;
+        if (noteText && q) {
+          noteText.textContent = "Arama sonuçları gösteriliyor: \u201C" + q +
+            "\u201D. Tüm maçlara dönmek için Kapat'a basın.";
+        }
+      }
+      function mpClearSearch() {
+        mpFilter.q = "";
+        var searchEl = document.getElementById("mpSearch");
+        if (searchEl) searchEl.value = "";
+        mpSyncSearchUi();
+        mpRenderCalendar();
+        mpRenderList();
       }
       /* Maçları gün gün gruplar: en yakın gün (bugün ve sonrası,
          artan sırayla) önce gelir; geçmiş günler en yeniden
@@ -39236,6 +39492,7 @@
       function mpRenderList() {
         var wrap = document.getElementById("mpList");
         if (!wrap) return;
+        mpSyncSearchUi();
         var snap = mpScrollSnapshot();
         var list = mpFiltered(false);
         if (mpDetailId && !list.some(function (x) { return x.id === mpDetailId; })) {
@@ -42414,9 +42671,14 @@ function mpAddAsDuty(id) {
         var search = document.getElementById("mpSearch");
         if (search) search.addEventListener("input", function () {
           mpFilter.q = search.value;
+          mpSyncSearchUi();
           mpRenderCalendar();
           mpRenderList();
         });
+        var searchClear = document.getElementById("mpSearchClear");
+        if (searchClear) searchClear.addEventListener("click", mpClearSearch);
+        var searchNoteClose = document.getElementById("mpSearchNoteClose");
+        if (searchNoteClose) searchNoteClose.addEventListener("click", mpClearSearch);
         var leagues = document.getElementById("mpLeagueChips");
         if (leagues) leagues.addEventListener("click", function (ev) {
           var btn = ev.target.closest("[data-mp-lig]");
