@@ -21,9 +21,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="application-name" content="Polis Mesai Hesapla" />
     <meta name="description" content="Aylık polis mesai ve ek mesai hesabı" />
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest?v=262">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=262">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=262">
     <meta property="og:type" content="website" />
         <meta property="og:url" content="https://polismesai.github.io/">
     <meta property="og:title" content="Polis Mesai Hesaplama" />
@@ -37,7 +37,7 @@
     <meta name="twitter:title" content="Polis Mesai Hesaplama" />
     <meta name="twitter:description" content="Aylık polis mesai ve ek mesai hesabı" />
     <meta name="twitter:image" content="https://polismesai.github.io/Polis-Mesai-Hesapla/og-share2.jpg" />
-        <meta name="theme-color" content="#0a1119" />
+        <meta name="theme-color" content="#0a141f" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -5196,6 +5196,73 @@
         background: var(--primary-soft); border: 1.5px solid var(--line);
       }
       .music-player[hidden] { display: none !important; }
+      /* Hazır şarkı sahnesi: logo küçük başlayıp yavaşça büyür,
+         sonra düz durarak dikey eksende etrafında döner. İki
+         yüzde de logo normal görünür (ters/aynalı olmaz);
+         altın ara katmanlar logoyu kalın gösterir, dönerken
+         çizgi gibi durmaz. */
+      .music-stage { text-align: center; padding: 6px 0 2px; }
+      .music-stage[hidden], .music-lyrics[hidden] { display: none !important; }
+      .music-logo-scene {
+        height: 248px; display: flex; align-items: center;
+        justify-content: center; perspective: 1000px; overflow: visible;
+      }
+      .music-logo-grow { transform: scale(.16); opacity: .35; }
+      .music-stage.run .music-logo-grow {
+        animation: musicLogoGrow 9s ease-out forwards;
+      }
+      @keyframes musicLogoGrow {
+        0% { transform: scale(.16); opacity: .35; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .music-logo-coin {
+        position: relative; width: min(46vw, 178px); aspect-ratio: 771 / 944;
+        transform-style: preserve-3d;
+      }
+      .music-stage.run .music-logo-coin {
+        animation: musicLogoSpin 11.875s linear 9s infinite;
+      }
+      @keyframes musicLogoSpin {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(360deg); }
+      }
+      .music-stage.paused .music-logo-grow,
+      .music-stage.paused .music-logo-coin { animation-play-state: paused; }
+      .music-logo-face, .music-logo-edge {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: contain; pointer-events: none; user-select: none;
+      }
+      .music-logo-face {
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        filter: saturate(1.08) brightness(1.03)
+          drop-shadow(0 10px 20px rgba(0,0,0,.45));
+      }
+      .music-logo-front { transform: translateZ(26px); }
+      .music-logo-back { transform: rotateY(180deg) translateZ(26px); }
+      .music-logo-edge {
+        filter: brightness(0) sepia(1) saturate(3.2) hue-rotate(2deg)
+          brightness(.72);
+      }
+      .music-lyrics {
+        max-height: 168px; overflow-y: auto; margin-top: 10px;
+        padding: 10px 12px; border-radius: 12px; text-align: center;
+        background: var(--card); border: 1px solid var(--line);
+        scroll-behavior: smooth;
+      }
+      .music-lyric-line {
+        padding: 3px 4px; line-height: 1.45; font-weight: 600;
+        color: var(--ink-soft); border-radius: 8px;
+      }
+      .music-lyric-line.active {
+        color: #7a5200; background: rgba(201,147,10,.22);
+        font-weight: 800;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .music-stage.run .music-logo-grow,
+        .music-stage.run .music-logo-coin { animation: none; }
+        .music-logo-grow { transform: none; opacity: 1; }
+        .music-lyrics { scroll-behavior: auto; }
+      }
       .music-now {
         font-weight: 800; color: var(--primary-dark); line-height: 1.35;
         overflow-wrap: anywhere; text-align: center;
@@ -8791,6 +8858,9 @@
           </div>
           <input id="musicFileInput" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.wav,.aac,.flac,.opus" multiple hidden>
           <div class="music-player" id="musicPlayer" hidden>
+            <div class="music-stage" id="musicStage" hidden aria-hidden="true">
+              <div class="music-logo-scene"><div class="music-logo-grow"><div class="music-logo-coin"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-20px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-13px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-6px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(0px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(6px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(13px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(20px)"><img class="music-logo-face music-logo-front" alt=""><img class="music-logo-face music-logo-back" alt=""></div></div></div>
+            </div>
             <div class="music-now" id="musicNowName">Şarkı seç</div>
             <div class="music-progress-row">
               <span class="music-time" id="musicTimeNow">0:00</span>
@@ -8804,12 +8874,13 @@
               <button class="music-ctl" id="musicNextBtn" type="button" aria-label="Sonraki şarkı" title="Sonraki şarkı"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
               <span class="music-ctl-spacer" aria-hidden="true"></span>
             </div>
+            <div class="music-lyrics" id="musicLyrics" hidden aria-label="Şarkı sözleri"></div>
           </div>
           <div class="msg" id="musicMsg" role="status"></div>
           <div id="musicList"></div>
           <div class="empty-note" id="musicEmpty">Henüz şarkı yok. MP3 Ekle düğmesiyle telefondan şarkı seçebilirsin.</div>
           <p class="music-storage" id="musicStorage" hidden></p>
-          <p class="hint music-backup-hint">Şarkılar yedek dosyasına da girer: YEDEKLEME bölümünden indirdiğin yedek dosyası şarkılarla birlikte büyür; yeni telefonda geri yükleyince şarkılar da geri gelir. Otomatik yedeklerde yalnızca şarkı adları durur.</p>
+          <p class="hint music-backup-hint">Telefondan eklediğin şarkılar yedek dosyasına da girer: YEDEKLEME bölümünden indirdiğin yedek dosyası şarkılarla birlikte büyür; yeni telefonda geri yükleyince şarkılar da geri gelir. Otomatik yedeklerde yalnızca şarkı adları durur.</p>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="musicBody" aria-controls="musicBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
       </section>
@@ -10289,7 +10360,120 @@
          yedeği şişirmez. */
       var MUSIC_DB_NAME = "polis-mesai-muzik-v1";
       var MUSIC_STORE = "songs";
-      var musicSongs = [];        /* {id,name,type,size,duration,addedAt,blob} */
+      /* Sitede hazır duran şarkı: herkes dinleyebilir, kendiliğinden
+         başlamaz. Telefonda saklanmaz, yedeğe girmez, silinemez. */
+      var MUSIC_BUILTIN_SONGS = [{
+        id: "hazir-jop-kalkan-polis", name: "Polis Mesai Hesapla.mp3",
+        type: "audio/mpeg", size: 2167850, duration: 94.96,
+        addedAt: 0, url: "jop-kalkan-polis.mp3", builtin: true
+      }];
+      /* Hazır şarkının sözleri: çalarken altta satır satır
+         görünür, söylenen satır vurgulanır. Süreler şarkının
+         akışına göre yaklaşık dağıtılmıştır. */
+      var MUSIC_BUILTIN_LYRICS = [
+        [2, "Jop kalkan polis, eylem görev"],
+        [6, "Görevimiz ağır, polis görevde"],
+        [10, "Polis önde, biber gazı elinde"],
+        [14, "Alan titrer şimdi, burası güvende"],
+        [18, "Jop kalkan polis, eylem görev"],
+        [22, "Ortalık karışık, geri yok, devam"],
+        [26, "Polis dimdik, diz çökmez"],
+        [30, "Herkes duysun artık, bu görev bitmez"],
+        [34, "Jop kalkan polis, panik atarım"],
+        [38, "Eylem görev, sokakta yürürüm"],
+        [42, "Görevimiz ağır, durduramazsın"],
+        [46, "Polis bizi, korku tanımazsın"],
+        [50, "Jop kalkan polis, panik atarım"],
+        [54, "Eylem görev, sokakta yürürüm"],
+        [58, "Görevimiz ağır, durduramazsın"],
+        [62, "Polis bizi, korku tanımazsın"],
+        [66, "Biber gazı yakar, kararımız kesin"],
+        [70, "Herkes duysun artık, polis herkes için"],
+        [74, "Jop kalkan polis, geri adım yok"],
+        [78, "Tüm polis çalışır, durmak yok"],
+        [82, "Jop kalkan polis, panik atarım"],
+        [86, "Eylem görev, sokakta yürürüm"],
+        [90, "Görevimiz ağır, durduramazsın"],
+        [93, "Polis bizi, korku tanımazsın"]
+      ];
+      var musicStageSongId = null;
+      function musicIsBuiltinCurrent() {
+        var song = musicById(musicCurrentId);
+        return !!(song && song.builtin);
+      }
+      function musicStageLogoSrc() {
+        var img = document.querySelector(".sheet-bg-logo") ||
+          document.querySelector("#acilisEkrani img");
+        return img ? (img.getAttribute("src") || "") : "";
+      }
+      function musicBuildLyrics() {
+        var box = document.getElementById("musicLyrics");
+        if (!box || box.children.length) return;
+        MUSIC_BUILTIN_LYRICS.forEach(function (line) {
+          var div = document.createElement("div");
+          div.className = "music-lyric-line";
+          div.textContent = line[1];
+          box.appendChild(div);
+        });
+      }
+      function musicSyncStage() {
+        var stage = document.getElementById("musicStage");
+        var lyrics = document.getElementById("musicLyrics");
+        if (!stage || !lyrics) return;
+        var show = musicIsBuiltinCurrent();
+        stage.hidden = !show;
+        lyrics.hidden = !show;
+        if (!show) { musicStageSongId = null; return; }
+        var src = musicStageLogoSrc();
+        if (src) {
+          var imgs = stage.querySelectorAll("img");
+          for (var i = 0; i < imgs.length; i++) {
+            if (!imgs[i].getAttribute("src")) imgs[i].src = src;
+          }
+        }
+        musicBuildLyrics();
+        var playing = !!(musicAudio && !musicAudio.paused);
+        if (musicStageSongId !== musicCurrentId) {
+          musicStageSongId = musicCurrentId;
+          stage.classList.remove("run");
+          void stage.offsetWidth;
+          stage.classList.add("run");
+        }
+        stage.classList.toggle("paused", !playing);
+        musicSyncLyrics();
+      }
+      function musicRestartStage() {
+        musicStageSongId = null;
+        musicSyncStage();
+      }
+      function musicSyncLyrics() {
+        var box = document.getElementById("musicLyrics");
+        if (!box || box.hidden) return;
+        var cur = musicAudio ? (musicAudio.currentTime || 0) : 0;
+        var active = -1;
+        for (var i = 0; i < MUSIC_BUILTIN_LYRICS.length; i++) {
+          if (cur >= MUSIC_BUILTIN_LYRICS[i][0]) active = i;
+        }
+        for (var j = 0; j < box.children.length; j++) {
+          box.children[j].classList.toggle("active", j === active);
+        }
+        if (active >= 0 && musicAudio && !musicAudio.paused &&
+            box.children[active]) {
+          var line = box.children[active];
+          var top = line.offsetTop - box.clientHeight / 2 +
+            line.offsetHeight / 2;
+          if (Math.abs(box.scrollTop - top) > 24) box.scrollTop = top;
+        }
+      }
+      function musicUserSongs() {
+        return musicSongs.filter(function (song) { return !song.builtin; });
+      }
+      function musicWithBuiltin(songs) {
+        return MUSIC_BUILTIN_SONGS.concat((songs || []).filter(function (song) {
+          return song && !song.builtin;
+        }));
+      }
+      var musicSongs = musicWithBuiltin([]);
       var musicLoaded = false;
       var musicCurrentId = null;
       var musicShuffle = false;
@@ -10335,18 +10519,19 @@
       }
       function musicTotalSize() {
         var t = 0;
-        musicSongs.forEach(function (s) { t += s.size || 0; });
+        musicUserSongs().forEach(function (s) { t += s.size || 0; });
         return t;
       }
       /* Otomatik yedek imzası ve yedek durumu için şarkı özeti:
          ad + boyut; ses verisi imzaya da yedeğe de girmez */
       function musicSig() {
-        return hashStr(musicSongs.map(function (s) {
+        var userSongs = musicUserSongs();
+        return hashStr(userSongs.map(function (s) {
           return s.name + ":" + (s.size || 0);
-        }).join(";")) + "-" + musicSongs.length;
+        }).join(";")) + "-" + userSongs.length;
       }
       function musicNamesMeta() {
-        return musicSongs.map(function (s) {
+        return musicUserSongs().map(function (s) {
           return { name: s.name, duration: s.duration || null, size: s.size || 0 };
         });
       }
@@ -10556,7 +10741,7 @@
         audio.addEventListener("loadedmetadata", function () {
           musicSyncProgress();
           var song = musicById(musicCurrentId);
-          if (song && isFinite(audio.duration) && audio.duration > 0 &&
+          if (song && !song.builtin && isFinite(audio.duration) && audio.duration > 0 &&
               (!song.duration || Math.abs(song.duration - audio.duration) > 1)) {
             song.duration = audio.duration;
             musicStorePut({
@@ -10603,13 +10788,17 @@
           try { URL.revokeObjectURL(musicObjectUrl); } catch (e) {}
           musicObjectUrl = "";
         }
-        try {
-          musicObjectUrl = URL.createObjectURL(song.blob);
-        } catch (e) {
-          musicMsg("Şarkı açılamadı; tekrar dener misin?", false);
-          return;
+        if (song.url) {
+          audio.src = song.url;
+        } else {
+          try {
+            musicObjectUrl = URL.createObjectURL(song.blob);
+          } catch (e) {
+            musicMsg("Şarkı açılamadı; tekrar dener misin?", false);
+            return;
+          }
+          audio.src = musicObjectUrl;
         }
-        audio.src = musicObjectUrl;
         var playPromise = audio.play();
         if (playPromise && playPromise.catch) {
           playPromise.catch(function () {
@@ -10660,6 +10849,7 @@
           try { audio.currentTime = 0; } catch (e) {}
           var p = audio.play();
           if (p && p.catch) p.catch(function () {});
+          musicRestartStage();
           musicSyncPlayer();
           return;
         }
@@ -10672,6 +10862,7 @@
            bu şarkının başına dönülür */
         if (musicCurrentId && audio.currentTime > 3) {
           try { audio.currentTime = 0; } catch (e) {}
+          musicRestartStage();
           musicSyncProgress();
           return;
         }
@@ -10758,6 +10949,7 @@
         }
         now.textContent = musicFmtTime(cur);
         total.textContent = musicFmtTime(dur || 0);
+        musicSyncLyrics();
       }
       function musicSyncPlayer() {
         var player = document.getElementById("musicPlayer");
@@ -10778,6 +10970,7 @@
           shuffleBtn.setAttribute("aria-pressed", musicShuffle ? "true" : "false");
         }
         musicSyncProgress();
+        musicSyncStage();
         renderMusicList();
       }
       function renderMusicList() {
@@ -10809,7 +11002,9 @@
           name.title = song.name;
           var dur = document.createElement("span");
           dur.className = "music-item-dur";
-          dur.textContent = song.duration ? musicFmtTime(song.duration) : "";
+          dur.textContent = song.builtin
+            ? "Hazır şarkı" + (song.duration ? " · " + musicFmtTime(song.duration) : "")
+            : (song.duration ? musicFmtTime(song.duration) : "");
           main.appendChild(icon);
           main.appendChild(name);
           main.appendChild(dur);
@@ -10853,14 +11048,15 @@
             });
           });
           item.appendChild(main);
-          item.appendChild(del);
+          if (!song.builtin) item.appendChild(del);
           list.appendChild(item);
         });
         if (empty) empty.style.display = musicSongs.length ? "none" : "block";
         if (storage) {
-          if (musicSongs.length) {
+          var userCount = musicUserSongs().length;
+          if (userCount) {
             storage.hidden = false;
-            storage.textContent = musicSongs.length + " şarkı · toplam " +
+            storage.textContent = userCount + " şarkı · toplam " +
               musicFmtSize(musicTotalSize()) + " bu telefonda saklanıyor.";
           } else {
             storage.hidden = true;
@@ -10879,10 +11075,11 @@
          yazılır. Otomatik yedeklere ses verisi girmez. */
       function musicExportData(cb) {
         var out = [];
+        var songs = musicUserSongs();
         var idx = 0;
         function next() {
-          if (idx >= musicSongs.length) { cb(out); return; }
-          var song = musicSongs[idx++];
+          if (idx >= songs.length) { cb(out); return; }
+          var song = songs[idx++];
           var reader = new FileReader();
           reader.onload = function () {
             out.push({
@@ -10940,7 +11137,7 @@
           tx.oncomplete = function () {
             musicStopPlayback();
             musicHistory = [];
-            musicSongs = records;
+            musicSongs = musicWithBuiltin(records);
             renderMusic();
             cb(true, null);
           };
@@ -11021,7 +11218,7 @@
            başlamaz, liste ve çalar çubuğu hazır bekler */
         musicLoadAll(function (songs) {
           musicLoaded = true;
-          if (songs) musicSongs = songs;
+          if (songs) musicSongs = musicWithBuiltin(songs);
           renderMusic();
           updateBackupInfo();
         });
@@ -12041,7 +12238,7 @@
          silinen bir kayıt hemen yedeğin üstüne yazılmasın. */
       function maybeAutoSnapshot(force) {
         if (!state.duties.length && !state.notes.length && !calMarksHasContent() &&
-            !musicSongs.length && !notifySoundState.customName) return;
+            !musicUserSongs().length && !notifySoundState.customName) return;
         var sig = dataSignature(state.duties, state.notes) + "#" + salaryState.era +
           "#" + calibrationSig() + "#" + musicSig() + "#" + shareRemSig() +
           "#" + shareAttachSig() + "#" + shareTeamSig() + "#" + notifySoundSig() +
@@ -12100,7 +12297,7 @@
         var snaps = loadSnapshots();
         var html = "Bu telefonda <strong>" + state.duties.length + " görev</strong>, <strong>" +
           state.notes.length + " not</strong> ve <strong>" +
-          musicSongs.length + " şarkı</strong> var" +
+          musicUserSongs().length + " şarkı</strong> var" +
           (shareAttachCount()
             ? ", <strong>" + shareAttachCount() + " paylaşım eki</strong> saklanıyor"
             : "") + ".<br>" +
@@ -12187,7 +12384,7 @@
            güncel değilse uyarı yeniden çıkar. */
         var reminder = document.getElementById("backupReminder");
         if (reminder) {
-          var hasData = state.duties.length || state.notes.length || musicSongs.length;
+          var hasData = state.duties.length || state.notes.length || musicUserSongs().length;
           var snoozed = meta.snoozeUntil && Date.now() < meta.snoozeUntil;
           var interval = getBackupInterval();
           var customAt = meta.customReminderAt ? new Date(meta.customReminderAt).getTime() : 0;
@@ -12313,7 +12510,7 @@
       }
       function backupHasContent() {
         return !!(state.duties.length || state.notes.length ||
-          calMarksHasContent() || musicSongs.length ||
+          calMarksHasContent() || musicUserSongs().length ||
           notifySoundState.customName);
       }
       /* Yedek dosya adı herkeste aynıdır: gün-ay-yıl Polis
@@ -12581,8 +12778,8 @@
           return;
         }
         function extras() {
-          return (musicSongs.length
-              ? " " + musicSongs.length + " şarkı da yedeğin içinde; dosya bu yüzden büyük."
+          return (musicUserSongs().length
+              ? " " + musicUserSongs().length + " şarkı da yedeğin içinde; dosya bu yüzden büyük."
               : "") +
             (shareAttachCount()
               ? " " + shareAttachCount() + " paylaşım eki de yedeğin içinde."
@@ -12592,7 +12789,7 @@
               : "");
         }
         function prepare(cb) {
-          if (musicSongs.length || shareAttachCount()) {
+          if (musicUserSongs().length || shareAttachCount()) {
             backupMsg("Yedek hazırlanıyor; şarkılar ve paylaşım ekleri de dosyaya giriyor…", true);
           }
           buildBackupDataAsync(function (data) {
@@ -12643,7 +12840,7 @@
           backupMsg("Yedeklenecek görev, not veya şarkı yok; önce görev, not veya şarkı ekle.", false);
           return;
         }
-        if (musicSongs.length || shareAttachCount()) {
+        if (musicUserSongs().length || shareAttachCount()) {
           backupMsg("Yedek hazırlanıyor; şarkılar ve paylaşım ekleri de dosyaya giriyor…", true);
         }
         buildBackupDataAsync(function (data) {
@@ -12665,8 +12862,8 @@
           }).then(function () {
             markExported();
             backupMsg("Yedek paylaşıldı (" + musicFmtSize(file.size) + ")." +
-              (musicSongs.length
-                ? " " + musicSongs.length + " şarkı da yedeğin içinde."
+              (musicUserSongs().length
+                ? " " + musicUserSongs().length + " şarkı da yedeğin içinde."
                 : "") +
               (shareAttachCount()
                 ? " " + shareAttachCount() + " paylaşım eki de yedeğin içinde."
@@ -12842,9 +13039,9 @@
           label + " Geri yüklersen bu telefondaki " + state.duties.length + " görev ve " +
           state.notes.length + " not silinip yerine bunlar gelecek. " +
           (pendingRestore.hasMusic
-            ? "Bu telefondaki " + musicSongs.length + " şarkı da silinip yerine yedekteki " +
+            ? "Bu telefondaki " + musicUserSongs().length + " şarkı da silinip yerine yedekteki " +
               pendingRestore.music.length + " şarkı gelecek. "
-            : (musicSongs.length
+            : (musicUserSongs().length
               ? "Şarkıların bu geri yüklemeden etkilenmez, aynen kalır. " : "")) +
           (pendingRestore.hasShareAttachments
             ? "Saklanan paylaşım ekleri de yedekteki " +

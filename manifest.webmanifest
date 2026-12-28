@@ -1,5 +1,5 @@
 {
-  "background_color": "#ffffff",
+  "background_color": "#0a141f",
   "categories": [
     "utilities",
     "productivity"
@@ -44,5 +44,5 @@
   "scope": "./",
   "short_name": "Polis Mesai",
   "start_url": "./index.html?uygulama=1",
-  "theme_color": "#0288d1"
+  "theme_color": "#0a141f"
 }
