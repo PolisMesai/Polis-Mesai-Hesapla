@@ -5207,7 +5207,7 @@
         height: 248px; display: flex; align-items: center;
         justify-content: center; perspective: 1000px; overflow: visible;
       }
-      .music-logo-grow { transform: scale(.16); opacity: .35; }
+      .music-logo-grow { transform: scale(.16); opacity: .35; will-change: transform, opacity; }
       .music-stage.run .music-logo-grow {
         animation: musicLogoGrow 9s ease-out forwards;
       }
@@ -5217,7 +5217,7 @@
       }
       .music-logo-coin {
         position: relative; width: min(46vw, 178px); aspect-ratio: 771 / 944;
-        transform-style: preserve-3d;
+        transform-style: preserve-3d; will-change: transform;
       }
       .music-stage.run .music-logo-coin {
         animation: musicLogoSpin 11.875s linear 9s infinite;
@@ -5227,15 +5227,16 @@
         to { transform: rotateY(360deg); }
       }
       .music-stage.paused .music-logo-grow,
-      .music-stage.paused .music-logo-coin { animation-play-state: paused; }
-      .music-logo-face, .music-logo-edge {
+      .music-stage.paused .music-logo-coin,
+      .music-stage.offscreen .music-logo-grow,
+      .music-stage.offscreen .music-logo-coin { animation-play-state: paused; }
+      .music-logo-face, .music-logo-edge { backface-visibility: hidden; -webkit-backface-visibility: hidden;
         position: absolute; inset: 0; width: 100%; height: 100%;
         object-fit: contain; pointer-events: none; user-select: none;
       }
       .music-logo-face {
         backface-visibility: hidden; -webkit-backface-visibility: hidden;
-        filter: saturate(1.08) brightness(1.03)
-          drop-shadow(0 10px 20px rgba(0,0,0,.45));
+        /* drop-shadow yok: dönerken her karede pahalıydı */
       }
       .music-logo-front { transform: translateZ(26px); }
       .music-logo-back { transform: rotateY(180deg) translateZ(26px); }
@@ -8018,7 +8019,7 @@
   <body>
     <div id="acilisEkrani" aria-hidden="true"><style>
 #acilisEkrani{position:fixed;inset:0;z-index:99999;background:#0a141f;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:acilisKaybol .35s ease 1.5s forwards}
-#acilisEkrani img{width:min(78vw,420px);max-height:72vh;height:auto;object-fit:contain;filter:saturate(1.08) brightness(1.03) drop-shadow(0 14px 28px rgba(0,0,0,.45));animation:acilisBuyu 1.5s ease-out forwards}
+#acilisEkrani img{width:min(78vw,420px);max-height:72vh;height:auto;object-fit:contain;will-change:transform,opacity;animation:acilisBuyu 1.5s ease-out forwards}
 @keyframes acilisBuyu{0%{opacity:0;transform:scale(.82)}35%{opacity:1}100%{opacity:1;transform:scale(1)}}
 @keyframes acilisKaybol{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#acilisEkrani img{animation:none}}
@@ -8859,7 +8860,7 @@
           <input id="musicFileInput" type="file" accept="audio/*,.mp3,.m4a,.ogg,.oga,.wav,.aac,.flac,.opus" multiple hidden>
           <div class="music-player" id="musicPlayer" hidden>
             <div class="music-stage" id="musicStage" hidden aria-hidden="true">
-              <div class="music-logo-scene"><div class="music-logo-grow"><div class="music-logo-coin"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-20px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-13px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-6px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(0px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(6px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(13px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(20px)"><img class="music-logo-face music-logo-front" alt=""><img class="music-logo-face music-logo-back" alt=""></div></div></div>
+              <div class="music-logo-scene"><div class="music-logo-grow"><div class="music-logo-coin"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(-20px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(0px)"><img class="music-logo-edge" alt="" aria-hidden="true" style="transform:translateZ(20px)"><img class="music-logo-face music-logo-front" alt=""><img class="music-logo-face music-logo-back" alt=""></div></div></div>
             </div>
             <div class="music-now" id="musicNowName">Şarkı seç</div>
             <div class="music-progress-row">
@@ -10397,6 +10398,7 @@
         [93, "Polis bizi, korku tanımazsın"]
       ];
       var musicStageSongId = null;
+      var musicLyricActive = -2;
       function musicIsBuiltinCurrent() {
         var song = musicById(musicCurrentId);
         return !!(song && song.builtin);
@@ -10423,7 +10425,7 @@
         var show = musicIsBuiltinCurrent();
         stage.hidden = !show;
         lyrics.hidden = !show;
-        if (!show) { musicStageSongId = null; return; }
+        if (!show) { musicStageSongId = null; musicLyricActive = -2; return; }
         var src = musicStageLogoSrc();
         if (src) {
           var imgs = stage.querySelectorAll("img");
@@ -10440,7 +10442,18 @@
           stage.classList.add("run");
         }
         stage.classList.toggle("paused", !playing);
+        musicWatchStageVisibility(stage);
         musicSyncLyrics();
+      }
+      var musicStageObserver = null;
+      function musicWatchStageVisibility(stage) {
+        if (musicStageObserver || !window.IntersectionObserver) return;
+        musicStageObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            stage.classList.toggle("offscreen", !en.isIntersecting);
+          });
+        }, { threshold: 0.05 });
+        musicStageObserver.observe(stage);
       }
       function musicRestartStage() {
         musicStageSongId = null;
@@ -10454,6 +10467,8 @@
         for (var i = 0; i < MUSIC_BUILTIN_LYRICS.length; i++) {
           if (cur >= MUSIC_BUILTIN_LYRICS[i][0]) active = i;
         }
+        if (active === musicLyricActive) return;
+        musicLyricActive = active;
         for (var j = 0; j < box.children.length; j++) {
           box.children[j].classList.toggle("active", j === active);
         }
