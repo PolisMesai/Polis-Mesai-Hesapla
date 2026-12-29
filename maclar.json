@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-29T16:23:17+02:00",
+ "guncelleme": "2026-12-29T16:29:16+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2675,15 +2675,49 @@
      "ev": "Yenicami AK",
      "dep": "Mağusa Türk Gücü",
      "saha": "Lefkoşa Ortaköy İrsen Küçük Stadı",
-     "skorEv": null,
-     "skorDep": null,
-     "durum": "canli",
+     "skorEv": 0,
+     "skorDep": 4,
+     "durum": "oynandi",
      "evLogo": "armalar/yenicami-ak.webp",
      "depLogo": "armalar/magusa-turk-gucu.webp",
      "erteleme": true,
      "eskiTarih": "2026-12-27",
      "ertelemeSebep": "Olumsuz hava koşulları",
      "ertelemeSebepArama": "2026-12-29T00:27:06+02:00",
+     "olaylar": [
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_tahmini": 1,
+       "dkYaklasik": "80+3"
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_tahmini": 1,
+       "dkYaklasik": "80+3"
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_tahmini": 1,
+       "dkYaklasik": "80+3"
+      },
+      {
+       "dk": "",
+       "tur": "gol",
+       "oyuncu": "",
+       "takim": "Mağusa Türk Gücü",
+       "_tahmini": 1,
+       "dkYaklasik": "80+3"
+      }
+     ],
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26023/26023"
     },
     {
@@ -6303,14 +6337,14 @@
    {
     "sira": 1,
     "takim": "Mağusa Türk Gücü",
-    "o": 12,
-    "g": 11,
+    "o": 13,
+    "g": 12,
     "b": 1,
     "m": 0,
-    "a": 48,
+    "a": 52,
     "y": 8,
-    "av": 40,
-    "p": 34,
+    "av": 44,
+    "p": 37,
     "logo": "armalar/magusa-turk-gucu.webp"
    },
    {
@@ -6420,13 +6454,13 @@
    {
     "sira": 10,
     "takim": "Yenicami AK",
-    "o": 12,
+    "o": 13,
     "g": 1,
     "b": 0,
-    "m": 11,
+    "m": 12,
     "a": 8,
-    "y": 47,
-    "av": -39,
+    "y": 51,
+    "av": -43,
     "p": 3,
     "logo": "armalar/yenicami-ak.webp"
    }
