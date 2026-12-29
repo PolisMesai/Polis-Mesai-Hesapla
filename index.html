@@ -9,20 +9,20 @@
     <title>Polis Mesai Hesaplama</title>
     <!-- v237: arma/logo renkleri (gümüş-altın-açık mavi), gündüz/gece kontrastı -->
     <!-- Polis Mesai amblemi: tarayıcı sekmesi, paylaşım önizlemesi ve ana ekran simgesi -->
-    <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png?v=271" />
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=271" />
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=271" />
-    <link rel="shortcut icon" type="image/png" href="icon-192.png?v=271" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=271" />
+    <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png?v=273" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=273" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=273" />
+    <link rel="shortcut icon" type="image/png" href="icon-192.png?v=273" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=273" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Polis Mesai Hesapla" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="application-name" content="Polis Mesai Hesapla" />
     <meta name="description" content="Aylık polis mesai ve ek mesai hesabı" />
-    <link rel="manifest" href="manifest.webmanifest?v=271">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=271">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=271">
+    <link rel="manifest" href="manifest.webmanifest?v=273">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=273">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=273">
     <meta property="og:type" content="website" />
         <meta property="og:url" content="https://polismesai.github.io/">
     <meta property="og:title" content="Polis Mesai Hesaplama" />
@@ -2787,7 +2787,8 @@
       }
 
       /* Başa Dön düğmesi: yalnızca DÖVİZ KURLARI, Ek Mesai
-         Dergisi, YILLIK ÇALIŞMA SAATLERİ
+         Dergisi, AYLIK GÖREV SAATLERİ GRAFİKLERİ, YILLIK
+         ÇALIŞMA SAATLERİ
          GRAFİĞİ, MESAİ NASIL HESAPLANIR ve KKTC TÜM LİG
          MAÇLARI başlıklarından biri açıkken, o bölüm
          ekrandayken ve başlıktan aşağı uzaklaşılmışken sağ
@@ -6555,6 +6556,7 @@
       #templateSheet .wizard-bottom .wizard-nav,
       #templateSheet .wizard-bottom .wizard-warn,
       #templateSheet .wizard-bottom .voice-status,
+      #templateSheet .wizard-bottom .voice-suggest,
       #templateSheet .wizard-bottom .voice-unsupported { pointer-events: auto; }
       #templateSheet .mic-btn {
         box-shadow: 0 10px 24px rgba(8, 48, 107, .5), 0 3px 8px rgba(8, 48, 107, .35);
@@ -6645,6 +6647,132 @@
       @media (min-width: 0px) /* v257 tek koyu mod: telefon modu görünümü değiştirmez */ {
         .mp-share-overlay .share-actions { background: #0a141f; }
       }
+      /* Görevi Paylaş ve Maçı Paylaş pencereleri eski açık
+         WhatsApp renklerindedir (Caner, 2026-12-29: koyu
+         lacivert/yeşil hâli beğenmedi). Yalnızca bu iki
+         pencere; sayfanın geri kalanı tek koyu modda kalır,
+         hatırlatma formu/sonuç pencereleri değişmez. */
+      #dutyShareOverlay .share-panel,
+      #mpShareOverlay .share-panel { background: #ece5dd; color: #111b21; }
+      #dutyShareOverlay .sheet-head,
+      #mpShareOverlay .sheet-head { background: #075e54; color: #ffffff; }
+      #dutyShareOverlay .sheet-head h2,
+      #mpShareOverlay .sheet-head h2 { color: #ffffff; }
+      #dutyShareOverlay .sheet-close,
+      #mpShareOverlay .sheet-close {
+        background: transparent; color: #ffffff; border-color: transparent;
+      }
+      #dutyShareOverlay .sheet-close:focus-visible,
+      #mpShareOverlay .sheet-close:focus-visible { outline-color: #25d366; }
+      #dutyShareOverlay .hint,
+      #mpShareOverlay .hint { color: #3b4a54; }
+      #dutyShareOverlay .hint strong,
+      #mpShareOverlay .hint strong { color: #075e54; }
+      #dutyShareOverlay label, #dutyShareOverlay p,
+      #mpShareOverlay label, #mpShareOverlay p { color: inherit; }
+      #dutyShareOverlay .share-attach-btn,
+      #mpShareOverlay .share-attach-btn {
+        background: #ffffff; color: #075e54; border-color: #d1d7db;
+      }
+      #dutyShareOverlay .share-attach-btn:active,
+      #mpShareOverlay .share-attach-btn:active { background: #f0f2f5; }
+      #dutyShareOverlay .share-attach-btn:focus-visible,
+      #mpShareOverlay .share-attach-btn:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay .share-attach-item,
+      #mpShareOverlay .share-attach-item { background: #ffffff; border-color: #d1d7db; }
+      #dutyShareOverlay .share-attach-name,
+      #mpShareOverlay .share-attach-name { color: #111b21; }
+      #dutyShareOverlay .share-attach-fileicon,
+      #mpShareOverlay .share-attach-fileicon { background: #f0f2f5; color: #075e54; }
+      #dutyShareOverlay .share-attach-size, #dutyShareOverlay .share-attach-total,
+      #dutyShareOverlay .share-official-note,
+      #mpShareOverlay .share-attach-size, #mpShareOverlay .share-attach-total,
+      #mpShareOverlay .share-official-note { color: #54656f; }
+      #dutyShareOverlay .share-attach-warn, #dutyShareOverlay .share-attach-remove,
+      #mpShareOverlay .share-attach-warn, #mpShareOverlay .share-attach-remove { color: #c62828; }
+      #dutyShareOverlay .share-attach-remove:focus-visible,
+      #mpShareOverlay .share-attach-remove:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay .share-text-wrap,
+      #mpShareOverlay .share-text-wrap { background: #ece5dd; }
+      #dutyShareOverlay .share-bubble,
+      #mpShareOverlay .share-bubble {
+        background: #dcf8c6; border-color: rgba(11, 20, 26, .08);
+      }
+      #dutyShareOverlay .share-bubble:focus-within,
+      #mpShareOverlay .share-bubble:focus-within { outline-color: #128c7e; }
+      #dutyShareOverlay .remind-bubble-label { color: #075e54; }
+      #dutyShareOverlay .remind-bubble-btn {
+        background: #ffffff; color: #54656f; border-color: #aebac1;
+      }
+      #dutyShareOverlay .remind-bubble-btn.on {
+        background: #25d366; border-color: #1faa55; color: #ffffff;
+      }
+      #dutyShareOverlay .remind-bubble-btn:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay textarea,
+      #mpShareOverlay textarea {
+        background: #ffffff; color: #111b21; border-color: #d1d7db;
+      }
+      #dutyShareOverlay textarea:focus,
+      #mpShareOverlay textarea:focus { outline-color: #128c7e; border-color: #128c7e; }
+      #dutyShareOverlay #dutyShareText,
+      #mpShareOverlay #mpShareText { background: transparent; color: #111b21; }
+      #dutyShareOverlay .btn,
+      #mpShareOverlay .btn { background: #128c7e; border-color: #128c7e; color: #ffffff; }
+      #dutyShareOverlay .btn:active,
+      #mpShareOverlay .btn:active { background: #075e54; }
+      #dutyShareOverlay .btn.secondary,
+      #mpShareOverlay .btn.secondary {
+        background: #ffffff; color: #075e54; border-color: #d1d7db;
+      }
+      #dutyShareOverlay .btn.secondary:active,
+      #mpShareOverlay .btn.secondary:active { background: #f0f2f5; }
+      #dutyShareOverlay .btn:focus-visible,
+      #mpShareOverlay .btn:focus-visible { outline-color: #128c7e; }
+      #mpShareOverlay .share-actions { background: #ece5dd; }
+      #dutyShareOverlay .share-actions .share-wa-btn,
+      #mpShareOverlay .share-actions .share-wa-btn {
+        background: #25d366; color: #ffffff; border-color: #1faa55;
+      }
+      #dutyShareOverlay .share-actions .share-wa-btn:active,
+      #mpShareOverlay .share-actions .share-wa-btn:active { background: #1faa55; }
+      #dutyShareOverlay .share-team-info-text { color: #54656f; }
+      #dutyShareOverlay .share-team-info-text strong { color: #111b21; }
+      #dutyShareOverlay .share-team-remove {
+        background: #ffffff; color: #111b21; border-color: #aebac1;
+      }
+      #dutyShareOverlay .share-team-remove:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay .share-q-btn,
+      #mpShareOverlay .share-q-btn {
+        background: #ffffff; color: #075e54; border-color: #d1d7db;
+      }
+      #dutyShareOverlay .share-q-btn.selected,
+      #mpShareOverlay .share-q-btn.selected {
+        background: #dcf8c6; border-color: #25d366; color: #075e54;
+      }
+      #dutyShareOverlay .share-q-btn:focus-visible,
+      #mpShareOverlay .share-q-btn:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay input[type="text"],
+      #mpShareOverlay input[type="text"] {
+        background: #ffffff; color: #111b21; border-color: #d1d7db;
+      }
+      #dutyShareOverlay input[type="text"]::placeholder,
+      #mpShareOverlay input[type="text"]::placeholder { color: #8696a0; }
+      #dutyShareOverlay input[type="text"]:focus,
+      #mpShareOverlay input[type="text"]:focus {
+        outline-color: #128c7e; border-color: #128c7e;
+      }
+      #dutyShareOverlay .share-swap-tag,
+      #mpShareOverlay .share-swap-tag {
+        background: #ffffff; color: #075e54; border-color: #d1d7db;
+      }
+      #dutyShareOverlay .share-swap-tag button,
+      #mpShareOverlay .share-swap-tag button { color: #c62828; }
+      #dutyShareOverlay .share-swap-tag button:focus-visible,
+      #mpShareOverlay .share-swap-tag button:focus-visible { outline-color: #128c7e; }
+      #dutyShareOverlay .msg.ok,
+      #mpShareOverlay .msg.ok { color: #1b7a43; }
+      #dutyShareOverlay .msg.err,
+      #mpShareOverlay .msg.err { color: #b3261e; }
       /* Maç Skor düğmesi: ekranın sağ orta kenarında
          topun yarısı görünür (v82, Caner 2026-12-21:
          "topun yarısı gözüksün, parmağım değdiği zaman
@@ -9711,53 +9839,53 @@
         "2025-01-01": "Yılbaşı",
         "2025-03-30": "Ramazan Bayramı", "2025-03-31": "Ramazan Bayramı", "2025-04-01": "Ramazan Bayramı",
         "2025-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
-        "2025-05-01": "İşçi Bayramı",
-        "2025-05-19": "Gençlik ve Spor Bayramı",
+        "2025-05-01": "Emek ve Dayanışma Günü",
+        "2025-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
         "2025-06-06": "Kurban Bayramı", "2025-06-07": "Kurban Bayramı", "2025-06-08": "Kurban Bayramı", "2025-06-09": "Kurban Bayramı",
         "2025-07-15": "Demokrasi ve Millî Birlik Günü",
         "2025-07-20": "Barış ve Özgürlük Bayramı",
         "2025-08-01": "Toplumsal Direniş Bayramı",
         "2025-08-30": "Zafer Bayramı",
-        "2025-10-29": "Cumhuriyet Bayramı",
+        "2025-10-29": "Türkiye Cumhuriyet Bayramı",
         "2025-11-15": "KKTC Cumhuriyet Bayramı",
         /* 2026 */
         "2026-01-01": "Yılbaşı",
         "2026-03-20": "Ramazan Bayramı", "2026-03-21": "Ramazan Bayramı", "2026-03-22": "Ramazan Bayramı",
         "2026-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
-        "2026-05-01": "İşçi Bayramı",
-        "2026-05-19": "Gençlik ve Spor Bayramı",
+        "2026-05-01": "Emek ve Dayanışma Günü",
+        "2026-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
         "2026-05-27": "Kurban Bayramı", "2026-05-28": "Kurban Bayramı", "2026-05-29": "Kurban Bayramı", "2026-05-30": "Kurban Bayramı",
         "2026-07-15": "Demokrasi ve Millî Birlik Günü",
         "2026-07-20": "Barış ve Özgürlük Bayramı",
         "2026-08-01": "Toplumsal Direniş Bayramı",
         "2026-08-30": "Zafer Bayramı",
-        "2026-10-29": "Cumhuriyet Bayramı",
+        "2026-10-29": "Türkiye Cumhuriyet Bayramı",
         "2026-11-15": "KKTC Cumhuriyet Bayramı",
         /* 2027 */
         "2027-01-01": "Yılbaşı",
         "2027-03-09": "Ramazan Bayramı", "2027-03-10": "Ramazan Bayramı", "2027-03-11": "Ramazan Bayramı",
         "2027-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
-        "2027-05-01": "İşçi Bayramı",
+        "2027-05-01": "Emek ve Dayanışma Günü",
         "2027-05-16": "Kurban Bayramı", "2027-05-17": "Kurban Bayramı", "2027-05-18": "Kurban Bayramı",
-        "2027-05-19": "Gençlik ve Spor Bayramı / Kurban Bayramı",
+        "2027-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı / Kurban Bayramı",
         "2027-07-15": "Demokrasi ve Millî Birlik Günü",
         "2027-07-20": "Barış ve Özgürlük Bayramı",
         "2027-08-01": "Toplumsal Direniş Bayramı",
         "2027-08-30": "Zafer Bayramı",
-        "2027-10-29": "Cumhuriyet Bayramı",
+        "2027-10-29": "Türkiye Cumhuriyet Bayramı",
         "2027-11-15": "KKTC Cumhuriyet Bayramı",
         /* 2028 */
         "2028-01-01": "Yılbaşı",
         "2028-02-26": "Ramazan Bayramı", "2028-02-27": "Ramazan Bayramı", "2028-02-28": "Ramazan Bayramı",
         "2028-04-23": "Ulusal Egemenlik ve Çocuk Bayramı",
-        "2028-05-01": "İşçi Bayramı",
+        "2028-05-01": "Emek ve Dayanışma Günü",
         "2028-05-05": "Kurban Bayramı", "2028-05-06": "Kurban Bayramı", "2028-05-07": "Kurban Bayramı", "2028-05-08": "Kurban Bayramı",
-        "2028-05-19": "Gençlik ve Spor Bayramı",
+        "2028-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı",
         "2028-07-15": "Demokrasi ve Millî Birlik Günü",
         "2028-07-20": "Barış ve Özgürlük Bayramı",
         "2028-08-01": "Toplumsal Direniş Bayramı",
         "2028-08-30": "Zafer Bayramı",
-        "2028-10-29": "Cumhuriyet Bayramı",
+        "2028-10-29": "Türkiye Cumhuriyet Bayramı",
         "2028-11-15": "KKTC Cumhuriyet Bayramı"
       };
 
@@ -21907,97 +22035,16 @@
       var lastDutyTimeSig = null;
 
       /* Fazla mesai 10 saati aşarsa ilerleme çubuğunun altında yeşil
-         mesaj 15 saniye görünür, sonra silinir. Aynı ayda koşul sürerken
-         her çizimde yeniden gösterilmez; o ayda koşul ortadan kalkıp
-         yeniden oluşursa veya başka bir ayda aşılırsa yeniden gösterilir.
-         15 saniyelik süre, mesajın yeri ekranda gerçekten görünür olunca
-         başlar: uygulama açıldığında çubuk ekranın altında kalıyorsa
-         mesaj, kullanıcı çubuğa kaydırana kadar bekler; böylece süre
-         mesaj görülmeden dolmaz. Bilgilendirme kapısı açıkken veya
-         uygulama arka plandayken de süre başlamaz. */
-      var excessPraiseTimer = null;
-      var excessPraiseShownFor = null;   /* bu oturumda gösterilmiş ay */
-      var excessPraisePendingFor = null; /* gösterilmeyi bekleyen ay */
-      var excessPraiseInView = !("IntersectionObserver" in window);
-      var excessPraiseObserver = null;
-
-      function excessPraiseGateOpen() {
-        var gate = document.getElementById("disclaimerGate");
-        return !!(gate && !gate.hidden &&
-          !document.documentElement.classList.contains("already-approved"));
-      }
-      function tryShowExcessPraise() {
-        var el = document.getElementById("excessPraise");
-        if (!el || !excessPraisePendingFor) return;
-        if (excessPraiseShownFor === excessPraisePendingFor) return;
-        if (!excessPraiseInView || document.hidden || excessPraiseGateOpen()) return;
-        excessPraiseShownFor = excessPraisePendingFor;
-        excessPraisePendingFor = null;
-        el.hidden = false;
-        if (excessPraiseTimer) clearTimeout(excessPraiseTimer);
-        excessPraiseTimer = setTimeout(function () {
-          el.hidden = true;
-          excessPraiseTimer = null;
-        }, 15000);
-      }
-      function watchExcessPraiseArea() {
-        if (excessPraiseObserver || !("IntersectionObserver" in window)) return;
-        /* Mesaj gizliyken boyutu yoktur; bu yüzden hemen üstündeki
-           açıklama satırı izlenir. Alt kenardan 130px pay bırakılır ki
-           telefonda birkaç satıra bölünen mesajın tamamı da ekranın
-           içinde kalsın. */
-        var anchor = document.getElementById("progressSub");
-        if (!anchor) return;
-        excessPraiseObserver = new IntersectionObserver(function (entries) {
-          excessPraiseInView = entries[0].isIntersecting;
-          if (excessPraiseInView) tryShowExcessPraise();
-        }, { rootMargin: "0px 0px -130px 0px", threshold: 0 });
-        excessPraiseObserver.observe(anchor);
-      }
-      /* Uygulama mesaj görünürken arka plana alınırsa (veya bildirim
-         perdesi gibi bir ekran üstünü kapatırsa) süre boşa akmaz;
-         öne dönülünce mesaj yeniden 15 saniye gösterilir. */
-      function pauseExcessPraise() {
-        var el = document.getElementById("excessPraise");
-        if (excessPraiseTimer && excessPraiseShownFor) {
-          clearTimeout(excessPraiseTimer);
-          excessPraiseTimer = null;
-          excessPraisePendingFor = excessPraiseShownFor;
-          excessPraiseShownFor = null;
-          if (el) el.hidden = true;
-        }
-      }
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) pauseExcessPraise();
-        else tryShowExcessPraise();
-      });
-      window.addEventListener("blur", pauseExcessPraise);
-      window.addEventListener("focus", tryShowExcessPraise);
-      var excessPraiseGateBtn = document.getElementById("gateAcceptBtn");
-      if (excessPraiseGateBtn) {
-        excessPraiseGateBtn.addEventListener("click", function () {
-          setTimeout(tryShowExcessPraise, 60);
-        });
-      }
-
+         mesaj daimi görünür kalır (Caner, 2026-12-29: mesaj
+         kaybolmasın). 15 saniyelik gizleme ve ay başına bir kez
+         gösterme sınırı kaldırıldı. Koşul ortadan kalkarsa veya
+         koşulun olmadığı aya geçilirse mesaj gizlenir; koşulun
+         olduğu aya dönülünce yeniden görünür. Arka plana alıp
+         dönmek görünürlüğü değiştirmez. */
       function updateExcessPraise(ym, remaining) {
         var el = document.getElementById("excessPraise");
         if (!el) return;
-        watchExcessPraiseArea();
-        var monthKey = ym.y + "-" + ym.m;
-        if (-remaining > 10.001) {
-          if (excessPraiseShownFor !== monthKey) {
-            excessPraisePendingFor = monthKey;
-            tryShowExcessPraise();
-          }
-        } else {
-          /* Bakılan ayda koşul yoksa bekleyen/görünen mesaj kaldırılır;
-             koşulun olduğu aya dönülürse mesaj yeniden gösterilir. */
-          excessPraiseShownFor = null;
-          excessPraisePendingFor = null;
-          if (excessPraiseTimer) { clearTimeout(excessPraiseTimer); excessPraiseTimer = null; }
-          el.hidden = true;
-        }
+        el.hidden = !(-remaining > 10.001);
       }
 
       function render() {
@@ -25458,12 +25505,19 @@
           } else {
             dayHtml = "<span class='d-day'>" + dayNames + " · " + kind + "</span>";
           }
-          /* Çok günlü görevde tarih ve saat tek aralıkta yazılır:
-             "20 Aralık 17.00 - 21 Aralık 07.30". Tek günlü görevde
-             tarih üstte, "13.30 - 16.30" altında görünür. */
+          /* Çok günlü görevde başlangıç ve bitiş alt alta yazılır:
+             "20 Aralık / 17.00 - / 21 Aralık / 07.30". Tek satırda
+             "20 Aralık 17.00 - 21 Aralık 07.30" dar sütuna sığmayıp
+             görev adı ve saat sütunuyla üst üste biniyordu
+             (Caner, 2026-12-29). Tek günlü görevde tarih üstte,
+             "13.30 - 16.30" altında görünür. */
           var dateCell = (offset > 0 && d.start && d.end)
-            ? "<td class='date-cell'><span class='d-time'>" +
-              esc(dutyRangeText(d)) + "</span>" + dayHtml + "</td>"
+            ? "<td class='date-cell'><span class='d-date'>" +
+              esc(fmtDayMonth(d.date)) + "</span><span class='d-time'>" +
+              esc(d.start.replace(":", ".")) + " -</span>" +
+              "<span class='d-date'>" + esc(fmtDayMonth(endKey)) +
+              "</span><span class='d-time'>" +
+              esc(d.end.replace(":", ".")) + "</span>" + dayHtml + "</td>"
             : "<td class='date-cell'>" + enteredDateHtml(d) +
               "<span class='d-time'>" + esc(timeLabel) + "</span>" + dayHtml + "</td>";
           var checkCell = "<td class='sel-cell'><button type='button' class='sel-check" + (d.selected ? " on" : "") +
@@ -26573,8 +26627,16 @@
       /* Kaydedince metal parlaması görünsün diye pencere
          kısa süre sonra kapanır; form çoktan temizlendiği
          için bu arada Kaydet'e tekrar basmak kayıt yapmaz.
-         Kullanıcı X ile kapatırsa zamanlayıcı işlemez. */
+         Kullanıcı X ile kapatırsa zamanlayıcı işlemez.
+         Kayıt sonrası kapanışta ana ekranda görevin ayının
+         takvimi üste gelir (Caner, 2026-12-29): seçili ay
+         kayıt sırasında görevin başlangıç ayına geçer,
+         pencere kapanınca takvim kartına kaydırılır.
+         Vazgeç/X ile kapatmada bu işaret konmaz, ay ve
+         kaydırma değişmez. */
+      var kaydetSonrasiTakvim = false;
       function sheetKaydetSonrasiKapat() {
+        kaydetSonrasiTakvim = true;
         setTimeout(closeTemplateSheet, 850);
       }
       /* v243: Görev Ekle bildirim/uyarı yazıları form
@@ -26650,6 +26712,13 @@
         document.getElementById("fabAddBtn").setAttribute("aria-expanded", "false");
         if (lastFabFocus && lastFabFocus.focus) lastFabFocus.focus({ preventScroll: true });
         else document.getElementById("fabAddBtn").focus({ preventScroll: true });
+        /* Yalnızca kayıt sonrası kapanışta: görevin ayının
+           takvimi ana ekranda üste gelir */
+        if (kaydetSonrasiTakvim) {
+          kaydetSonrasiTakvim = false;
+          var calFrame = document.getElementById("calendarFrame");
+          if (calFrame) calFrame.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       }
       /* Yuvarlak Görev Ekle düğmesi: sayfa her açılışta
          tertemiz, 1. adımda ve hiçbir şey seçili olmadan açılır.
@@ -27683,7 +27752,7 @@
       /* ---------- Açılır kapanır bölümler ---------- */
       /* Başa Dön düğmesi yalnızca şu başlıklarda olur:
          DÖVİZ KURLARI (fxBody), Ek Mesai Dergisi (aiBodyWrap),
-         YILLIK
+         AYLIK GÖREV SAATLERİ GRAFİKLERİ (donutBody), YILLIK
          ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody), MESAİ NASIL
          HESAPLANIR (rulesBody) ve KKTC TÜM LİG MAÇLARI
          (matchesBody; açık lig tablosunda lig başlığına,
@@ -27776,6 +27845,7 @@
       function backToTopCandidates() {
         var candidates = [];
         [["fx", "fxBody", "fxSection"],
+         ["donut", "donutBody", "donutCard"],
          ["monthly", "monthlyBody", "monthlyCard"],
          ["rules", "rulesBody", "rulesCard"]].forEach(function (item) {
           var toggle = document.querySelector(
