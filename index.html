@@ -9,20 +9,20 @@
     <title>Polis Mesai Hesaplama</title>
     <!-- v237: arma/logo renkleri (gümüş-altın-açık mavi), gündüz/gece kontrastı -->
     <!-- Polis Mesai amblemi: tarayıcı sekmesi, paylaşım önizlemesi ve ana ekran simgesi -->
-    <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png?v=273" />
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=273" />
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=273" />
-    <link rel="shortcut icon" type="image/png" href="icon-192.png?v=273" />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=273" />
+    <link rel="icon" type="image/png" sizes="48x48" href="icon-48.png?v=274" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=274" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=274" />
+    <link rel="shortcut icon" type="image/png" href="icon-192.png?v=274" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=274" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Polis Mesai Hesapla" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="application-name" content="Polis Mesai Hesapla" />
     <meta name="description" content="Aylık polis mesai ve ek mesai hesabı" />
-    <link rel="manifest" href="manifest.webmanifest?v=273">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=273">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=273">
+    <link rel="manifest" href="manifest.webmanifest?v=274">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=274">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=274">
     <meta property="og:type" content="website" />
         <meta property="og:url" content="https://polismesai.github.io/">
     <meta property="og:title" content="Polis Mesai Hesaplama" />
@@ -6773,6 +6773,80 @@
       #mpShareOverlay .msg.ok { color: #1b7a43; }
       #dutyShareOverlay .msg.err,
       #mpShareOverlay .msg.err { color: #b3261e; }
+      /* Takvim Ayarları penceresi sayfanın koyu rengindedir
+         (Caner, 2026-12-29: parlak lacivert/altın hâlini de
+         krem eski rengi de beğenmedi; sayfanın koyu rengi
+         olsun dedi). Yalnızca bu pencere; sayfanın geri
+         kalanı tek koyu modda kalır, calinfo-panel ve
+         share-panel değişmez. Palet sayfadaki kartlarla
+         aynıdır: panel #142839, yazı #f0f4f7, bölüm
+         başlıkları düz lacivert #0a2342 beyaz yazı ince
+         gümüş kenar. */
+      #calSettingsOverlay {
+        --bg: #0a141f; --bg-soft: #0f2233; --card: #142839;
+        --ink: #f0f4f7; --ink-soft: #c6d1d9;
+        --line: #718391; --silver: #c0cad2; --silver-soft: #33475a;
+        --gold: #e8b237; --on-primary: #0a1119;
+        --primary: #e8b237; --primary-dark: #f2c94c;
+        --primary-soft: #123a75; --accent: #5ec7e8;
+        --good: #7fd79b; --good-soft: #123f2a;
+        --warn: #f2c879; --warn-soft: #453311;
+        --danger: #f2a19c; --holiday: #ce93d8;
+        --worked-color: #4a3a10; --worked-num: #f6dc8a;
+        color: #f0f4f7; color-scheme: dark;
+      }
+      #calSettingsOverlay .calset-panel {
+        background: #142839; color: #f0f4f7;
+        border: 1px solid #718391;
+      }
+      #calSettingsOverlay .sheet-head h2,
+      #calSettingsOverlay .calset-panel h3 { color: #ffffff; }
+      #calSettingsOverlay .sheet-hint { color: #c6d1d9; }
+      #calSettingsOverlay label,
+      #calSettingsOverlay p { color: #f0f4f7; }
+      #calSettingsOverlay .hint,
+      #calSettingsOverlay .calset-empty { color: #c6d1d9; }
+      #calSettingsOverlay .sheet-close {
+        color: #ffffff; background: #0a2342; border-color: #c0cad2;
+      }
+      #calSettingsOverlay .calset-section-toggle {
+        color: #ffffff; background: #0a2342; border-color: #c0cad2;
+      }
+      #calSettingsOverlay .calset-section-icon {
+        background: transparent; color: #ffffff; border-color: #c0cad2;
+      }
+      #calSettingsOverlay input,
+      #calSettingsOverlay select,
+      #calSettingsOverlay textarea {
+        background: #0a141f; color: #f0f4f7; border-color: #718391;
+        caret-color: #5ec7e8;
+      }
+      #calSettingsOverlay input::placeholder,
+      #calSettingsOverlay textarea::placeholder { color: #9fb0bc; opacity: 1; }
+      #calSettingsOverlay input[type="checkbox"],
+      #calSettingsOverlay input[type="radio"] { accent-color: #5ec7e8; }
+      #calSettingsOverlay .btn { background: #e8b237; color: #0a1119; }
+      #calSettingsOverlay .btn:active { background: #d99a00; }
+      #calSettingsOverlay .btn.secondary {
+        background: #0a2342; color: #ffffff; border-color: #c0cad2;
+      }
+      #calSettingsOverlay .btn.danger {
+        background: transparent; color: #f2a19c; border-color: #f2a19c;
+      }
+      #calSettingsOverlay .calset-toggle.selected {
+        background: #e8b237; color: #0a1119; border-color: #e8b237;
+      }
+      #calSettingsOverlay .calset-item,
+      #calSettingsOverlay .custom-pattern-panel,
+      #calSettingsOverlay .worked-hour-color-row {
+        background: #0f2233; border-color: #718391; color: #f0f4f7;
+      }
+      #calSettingsOverlay .worked-hour-color-label { color: #f0f4f7; }
+      #calSettingsOverlay .calset-color.selected {
+        border-color: #f0f4f7; box-shadow: 0 0 0 2px #142839 inset;
+      }
+      #calSettingsOverlay .msg.ok { color: #7fd79b; }
+      #calSettingsOverlay .msg.err { color: #f2a19c; }
       /* Maç Skor düğmesi: ekranın sağ orta kenarında
          topun yarısı görünür (v82, Caner 2026-12-21:
          "topun yarısı gözüksün, parmağım değdiği zaman
