@@ -8320,21 +8320,17 @@
               <button class="salary-reset-cancel" id="salaryResetCancelBtn" type="button">Vazgeç</button>
             </div>
           </div>
-          <div class="salary-era-row" id="salaryEraRow" role="group" aria-label="Göreve başlama dönemi">
-            <button class="salary-era-btn" id="salaryEraBeforeBtn" type="button" data-salary-era="before" aria-pressed="true">2011 Öncesi</button>
-            <button class="salary-era-btn" id="salaryEraAfterBtn" type="button" data-salary-era="after" aria-pressed="false">2011 Sonrası</button>
-          </div>
           <div class="salary-cal" id="salaryCalWrap" hidden>
             <button class="salary-cal-toggle" id="salaryCalToggle" type="button" aria-expanded="false" aria-controls="salaryCalPanel" aria-label="Kalibrasyon Yap; paneli açmak için ekran kilidi istenecek"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Kalibrasyon Yap</span></button>
-            <span class="salary-cal-done" id="salaryCalDone" hidden>✓ Kalibre edildi — hesabın kesin.</span>
-            <p class="salary-cal-hint" id="salaryCalHint">Her yıl için bir kez yapman yeterli; o yılın ek mesai hesabı kuruşu kuruşuna kesin olur.</p>
+            <span class="salary-cal-done" id="salaryCalDone" hidden>✓ Kalibre edildi.</span>
+            <p class="salary-cal-hint" id="salaryCalHint">Maaşın her değiştiğinde yeni dönem için bir kez yapman yeterli.</p>
             <div class="salary-cal-panel" id="salaryCalPanel" hidden>
-              <p class="salary-cal-era" id="salaryCalEra">2011 Öncesi için kalibrasyon yapıyorsun.</p>
+              <p class="salary-cal-era" id="salaryCalEra">Maaş dönemi için kalibrasyon yapıyorsun.</p>
               <ol class="salary-cal-steps">
                 <li><strong>Görev ayını seç:</strong> kalibrasyon ayı, görevi yaptığın aydır; paranın bankaya yattığı ay değildir. Ek mesai parası görev ayından 2-3 ay sonra bankaya yatar; bankada gördüğün ödeme, 2-3 ay önceki görev ayının parasıdır.</li>
                 <li><strong>Net maaş</strong> alanına görev ayının net maaşını yaz (bordrodaki net maaş; panel hazır getirir, yanlışsa düzelt). Saat ve tutardan net maaşın kendiliğinden de bulunur; istersen <strong>Maaşı Bul</strong> ile maaş alanına yazdır.</li>
                 <li><strong>Bankaya yatan ek mesai</strong> alanına o görev ayı için bankaya yatan tutarı yaz. İki seferde geldiyse toplamını yaz.</li>
-                <li>Kaydet'e bas. Hepsi bu; hesabın kesin olur.</li>
+                <li>Kaydet'e bas. Hepsi bu; katsayın maaş dönemine kaydedilir.</li>
               </ol>
               <p class="salary-cal-example">Örnek: Mart görevlerinin ek mesaisi Mayıs'ta 30.000 TL yattıysa kalibrasyon ayı Mart, net maaş Mart maaşı, tutar 30.000 TL'dir.</p>
               <p class="salary-cal-status" id="salaryCalStatus" hidden></p>
@@ -8371,6 +8367,8 @@
                   <button class="salary-cal-cancel" id="salaryCalCancelBtn" type="button">Vazgeç</button>
                 </div>
               </div>
+              <label for="salaryBankFee">Banka kesintisi (TL)</label>
+              <input type="text" id="salaryBankFee" inputmode="decimal" autocomplete="off" placeholder="5" />
               <p class="salary-cal-msg" id="salaryCalMsg" role="status" aria-live="polite"></p>
               <button class="salary-cal-remove" id="salaryCalRemoveBtn" type="button" hidden>Kalibrasyonu kaldır</button>
             </div>
@@ -8381,6 +8379,7 @@
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
             <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#0b9444" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#067a36">₺</text><circle cx="47" cy="13" r="11.5" fill="#0b9444" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
             <p class="salary-estimate-note" id="salaryEstimateNote">Bu tutar tahmini ek mesai tutarıdır.</p>
+            <p class="salary-hourly" id="salaryHourly" hidden></p>
             <div class="salary-paytime" id="salaryPayTime" hidden></div>
           </div>
           <div class="salary-fixed" id="salaryFixedWrap" hidden>
@@ -8933,9 +8932,9 @@
         </button>
         <div class="collapse-body" id="rulesBody" hidden>
           <ul class="rules">
-            <li>Toplam mesainin <strong>%25</strong>'i kadar saatin ücreti ödenir; ödenecek saat budur. Kota dolunca fazlası ödenmez.</li>
+            <li>Ek mesai, net maaşın <strong>%25</strong>'i ve kotanın doluluk oranıyla hesaplanır; kota dolunca fazlası ödenmez.</li>
             <li>Maç dışındaki görevler hafta içi <strong>×1,1</strong>, hafta sonu ve resmî tatilde <strong>×1,5</strong> ile çarpılır.</li>
-            <li>Maç'ta çarpan yoktur: hafta içi <strong>3 saat</strong>, hafta sonu ve resmî tatilde <strong>4,5 saat</strong> üzerinden hesaplanır.</li>
+            <li>Maç'ta çarpan yoktur: hafta içi <strong>3 saat</strong>, hafta sonu ve resmî tatilde <strong>4,5 saat</strong> üzerinden hesaplanır. Maaş dönemi kalibrasyonu tutarı kişiye özel yapar.</li>
           </ul>
         <button class="btn collapse-close-btn" type="button" data-collapse-close="rulesBody" aria-controls="rulesBody">Kapat <span aria-hidden="true">▴</span></button>
         </div>
@@ -12273,6 +12272,7 @@
           shareAttachNames: shareAttachNamesMeta(),
           salaryEra: salaryState.era,
           salaryCalibrations: copyCalibrations(),
+          salaryPeriodCals: copyPeriodCals(), salaryBankFee: salaryState.bankFee,
           salaryCalibration: legacyAfterCalibration(),
           backupInterval: getBackupInterval()
         });
@@ -12365,6 +12365,8 @@
                  yedeklerde seçim alanı yoktur; o durumda bu
                  telefondaki seçim aynen kalır */
               if (s.notifySound) rawRestore.notifySound = s.notifySound;
+              if (s.salaryPeriodCals) rawRestore.salaryPeriodCals = s.salaryPeriodCals;
+              if (typeof s.salaryBankFee === "number") rawRestore.salaryBankFee = s.salaryBankFee;
               askRestore(
                 rawRestore,
                 formatBackupWhen(s.savedAt) + " tarihli otomatik yedekte " +
@@ -12465,6 +12467,7 @@
              kaybolmasın. Tekil alan eski sürümlerin 2011 Sonrası
              kalibrasyonunu okuması için korunur. */
           salaryCalibrations: copyCalibrations(),
+          salaryPeriodCals: copyPeriodCals(), salaryBankFee: salaryState.bankFee,
           salaryCalibration: legacyAfterCalibration(),
           /* Yedek hatırlatma aralığı ve klasör adı da yedeğe
              girer: yeni telefonda aynı aralıkla devam edilir.
@@ -13000,6 +13003,10 @@
           salaryCalibrations: sanitizeCalibrations(raw.salaryCalibrations,
             raw.salaryCalibration,
             Object.prototype.hasOwnProperty.call(raw, "salaryCalibrations")),
+          hasPeriodCals: Object.prototype.hasOwnProperty.call(raw, "salaryPeriodCals"),
+          salaryPeriodCals: sanitizePeriodCals(raw.salaryPeriodCals),
+          hasBankFee: Object.prototype.hasOwnProperty.call(raw, "salaryBankFee"),
+          salaryBankFee: sanitizeBankFee(raw.salaryBankFee),
           /* Şarkılar yedek dosyasında ses verisiyle varsa o da
              geri yüklenir; eski yedeklerde ve otomatik
              yedeklerde ses verisi yoktur, bu telefondaki
@@ -13077,7 +13084,8 @@
         state.nextId = pendingRestore.nextId;
         if (pendingRestore.salaries || pendingRestore.hasCleared ||
             pendingRestore.hasHide || pendingRestore.salaryEra ||
-            pendingRestore.hasCalibration) {
+            pendingRestore.hasCalibration || pendingRestore.hasPeriodCals ||
+            pendingRestore.hasBankFee) {
           if (pendingRestore.salaries) {
             salaryState.salaries = pendingRestore.salaries;
           }
@@ -13101,6 +13109,14 @@
             salaryState.calibrations = pendingRestore.salaryCalibrations;
             calUiSig = "";
             calPrefilledFor = "";
+          }
+          if (pendingRestore.hasPeriodCals) {
+            salaryState.periodCals = pendingRestore.salaryPeriodCals;
+            calUiSig = "";
+            calPrefilledFor = "";
+          }
+          if (pendingRestore.hasBankFee) {
+            salaryState.bankFee = pendingRestore.salaryBankFee;
           }
           /* Ekran kilidi kaydı bu telefona aittir, yedekle taşınmaz;
              gizli yedek yeni telefonda maaşla açma yoluna düşer */
@@ -17644,13 +17660,101 @@
           }).join(",");
         }
         return mapSig(salaryState.calibrations.before) + "|" +
-          mapSig(salaryState.calibrations.after);
+          mapSig(salaryState.calibrations.after) + "|" +
+          (salaryState.periodCals || []).map(function (c) {
+            return c.monthKey + ":" + c.k;
+          }).join(",") + "|" + salaryState.bankFee;
       }
       /* Bölen dört basamakla gösterilir (örn. 177,4108);
          iç hesap yuvarlamasız sürer. */
       function fmtDivisor(n) {
         return Number(n).toLocaleString("tr-TR",
           { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+      }
+      /* v275: maaş dönemi kalibrasyonları. Eski dönem/yıl
+         kayıtları (calibrations) silinmez, yedekte aynen durur;
+         hesap artık periodCals listesindeki kişisel katsayı
+         (k) ile yapılır. Dönem, net maaş tutarı değiştiği ay
+         başlar. */
+      function sanitizePeriodCals(raw) {
+        var out = [];
+        if (!Array.isArray(raw)) return out;
+        raw.forEach(function (r) {
+          if (!r || typeof r !== "object") return;
+          if (!/^\d{4}-\d{2}$/.test(r.monthKey || "")) return;
+          var k = r.k, net = r.netSalary, amt = r.paidAmount, hrs = r.paidHours;
+          if (!(k > 0.5 && k < 1.5) || !(net > 0) || !(amt > 0)) return;
+          out.push({ monthKey: r.monthKey, netSalary: net, paidAmount: amt,
+            paidHours: (hrs > 0 ? hrs : null), k: k,
+            savedAt: typeof r.savedAt === "string" ? r.savedAt.slice(0, 40) : "" });
+        });
+        return out;
+      }
+      function sanitizeBankFee(v) {
+        return (typeof v === "number" && isFinite(v) && v >= 0 && v <= 10000) ? v : 5;
+      }
+      function copyPeriodCals() { return deepCopy(salaryState.periodCals || []); }
+      /* Maaş dönemi başlangıcı: kayıtlı maaşlar içinde, verilen
+         aydan geriye aynı tutarın sürdüğü ilk ay. Maaş kaydı
+         yoksa ayın kendisi dönem başıdır. */
+      function salaryPeriodStart(ymKey) {
+        var keys = Object.keys(salaryState.salaries).filter(function (k) {
+          return /^\d{4}-\d{2}$/.test(k) && k <= ymKey;
+        }).sort();
+        if (!keys.length) return ymKey;
+        var val = salaryState.salaries[keys[keys.length - 1]];
+        var start = keys[keys.length - 1];
+        for (var i = keys.length - 2; i >= 0; i--) {
+          if (salaryState.salaries[keys[i]] === val) start = keys[i];
+          else break;
+        }
+        return start;
+      }
+      function periodCalsFor(ymKey, netSalary) {
+        var start = salaryPeriodStart(ymKey);
+        return (salaryState.periodCals || []).filter(function (c) {
+          return salaryPeriodStart(c.monthKey) === start &&
+            Math.abs(c.netSalary - netSalary) < 1;
+        });
+      }
+      function medianK(list) {
+        if (!list.length) return null;
+        var ks = list.map(function (c) { return c.k; }).sort(function (a, b) { return a - b; });
+        var mid = Math.floor(ks.length / 2);
+        return ks.length % 2 ? ks[mid] : (ks[mid - 1] + ks[mid]) / 2;
+      }
+      /* Ayın katsayısı: dönemde kalibrasyon varsa medyan k;
+         yoksa en yakın önceki dönemin k'sı (kalibrasyon
+         önerilir); hiç yoksa varsayılan 0,95. */
+      function coefficientFor(ymKey, netSalary) {
+        var own = periodCalsFor(ymKey, netSalary);
+        if (own.length) return { k: medianK(own), calibrated: true, own: true };
+        var prev = (salaryState.periodCals || []).filter(function (c) {
+          return c.monthKey < ymKey;
+        }).sort(function (a, b) { return a.monthKey < b.monthKey ? 1 : -1; });
+        if (prev.length) {
+          var prevStart = salaryPeriodStart(prev[0].monthKey);
+          var group = prev.filter(function (c) {
+            return salaryPeriodStart(c.monthKey) === prevStart &&
+              Math.abs(c.netSalary - prev[0].netSalary) < 1;
+          });
+          return { k: medianK(group), calibrated: false, own: false };
+        }
+        return { k: 0.95, calibrated: false, own: false };
+      }
+      function weekdayHolidayCount(y, m) {
+        var n = 0, days = new Date(y, m, 0).getDate();
+        for (var d = 1; d <= days; d++) {
+          var g = new Date(y, m - 1, d).getDay();
+          if (g !== 0 && g !== 6 && holidayName(dateStr(y, m, d))) n++;
+        }
+        return n;
+      }
+      function overtimeCorrection(y, m) {
+        var normal = monthMesai(y, m);
+        if (!(normal > 0)) return 0;
+        var saatOran = ((163.5 / normal) - 1) * 100;
+        return -0.88 + 0.34 * weekdayHolidayCount(y, m) + 0.20 * saatOran;
       }
       /* salaries: "YYYY-MM" -> o ayın net maaşı. "0000-00" anahtarı
          eski tek maaş kaydıdır; ayına özel maaş girilene kadar her
@@ -17663,7 +17767,7 @@
          saklanır, uygulama kilitli açılır ve açmak için ekran
          kilidi istenir. Hiç kilitlenmemişse varsayılan açıktır. */
       var salaryState = { salaries: {}, cleared: {}, hide: false, era: "before", open: true,
-        calibrations: { before: {}, after: {} },
+        calibrations: { before: {}, after: {} }, periodCals: [], bankFee: 5,
         lockCredentialId: "", lockRpId: "", lockUserId: "" };
       var salaryInputBackup = null;
       var salaryHiddenDraft = null; /* gizliyken yazılan yeni maaş taslağı */
@@ -17733,6 +17837,8 @@
           salaryState.calibrations = sanitizeCalibrations(
             d && d.calibrations, d && d.calibration,
             !!(d && Object.prototype.hasOwnProperty.call(d, "calibrations")));
+          salaryState.periodCals = sanitizePeriodCals(d && d.periodCals);
+          salaryState.bankFee = sanitizeBankFee(d && d.bankFee);
           if (d && isBase64UrlText(d.lockCredentialId)) salaryState.lockCredentialId = d.lockCredentialId;
           if (d && typeof d.lockRpId === "string" && d.lockRpId.length <= 253) salaryState.lockRpId = d.lockRpId;
           if (d && isBase64UrlText(d.lockUserId)) salaryState.lockUserId = d.lockUserId;
@@ -17745,6 +17851,7 @@
             hide: salaryState.hide,
             era: salaryState.era, open: salaryState.open,
             calibrations: salaryState.calibrations,
+            periodCals: salaryState.periodCals, bankFee: salaryState.bankFee,
             calibration: legacyAfterCalibration(),
             lockCredentialId: salaryState.lockCredentialId,
             lockRpId: salaryState.lockRpId, lockUserId: salaryState.lockUserId
@@ -17982,9 +18089,12 @@
          yokken tahmini. Sayı içermediği için Gizle açıkken de
          aynen görünür. */
       function estimateNoteText() {
-        return currentCalibration()
-          ? "Kesin ek mesai tutarı (gerçek ödemeyle doğrulandı)."
-          : "Bu tutar tahmini ek mesai tutarıdır.";
+        var ym = monthOf();
+        var sal = salaryForMonth(ymKeyOf(ym));
+        if (sal && coefficientFor(ymKeyOf(ym), sal.value).own) {
+          return "Kalibre edilmiş ek mesai tutarıdır.";
+        }
+        return "Bu tutar tahmini ek mesai tutarıdır, kalibrasyon önerilir.";
       }
       /* 2011 Sonrası otomatik tahmin (kalibrasyonsuz): kümülatif
          matrahla yapılır; maaş geçmişi eksikse aylık yönteme
@@ -18061,54 +18171,13 @@
       function netSalaryFromOvertime(era, paidHours, paidAmount,
           year, month, referenceNet) {
         if (!(paidHours > 0) || !(paidAmount > 0)) return null;
-        if (era !== "after") {
-          return paidAmount * HOURLY_DIVISOR_BEFORE / paidHours;
-        }
-        var y = (year > 0) ? year : new Date().getFullYear();
-        var m = (month >= 1 && month <= 12) ? month : 1;
-        function diffAt(base) {
-          return payrollAfterEra(base, paidHours, y, m).netOvertime -
-            paidAmount;
-        }
-        var hi = Math.max(paidAmount * 400 / paidHours, 1000);
-        while (diffAt(hi) < 0 && hi < 1e12) hi *= 2;
-        if (diffAt(hi) < 0) return null;
-        var roots = [];
-        var steps = 2400;
-        var prevBase = 0, prevDiff = -paidAmount;
-        for (var i = 1; i <= steps; i++) {
-          var base = hi * i / steps;
-          var diff = diffAt(base);
-          if (diff === 0) {
-            roots.push(base);
-          } else if ((prevDiff < 0 && diff > 0) ||
-              (prevDiff > 0 && diff < 0)) {
-            var lo = prevBase, hiRoot = base, loDiff = prevDiff;
-            for (var j = 0; j < 70; j++) {
-              var mid = (lo + hiRoot) / 2;
-              var midDiff = diffAt(mid);
-              if ((loDiff < 0 && midDiff < 0) ||
-                  (loDiff > 0 && midDiff > 0)) {
-                lo = mid; loDiff = midDiff;
-              } else {
-                hiRoot = mid;
-              }
-            }
-            roots.push((lo + hiRoot) / 2);
-          }
-          prevBase = base; prevDiff = diff;
-        }
-        if (!roots.length) return null;
-        var chosen = roots[roots.length - 1];
-        if (referenceNet > 0 && roots.length > 1) {
-          var bestDist = Infinity;
-          roots.forEach(function (root) {
-            var net = payrollAfterEra(root, paidHours, y, m).net;
-            var dist = Math.abs(net - referenceNet);
-            if (dist < bestDist) { bestDist = dist; chosen = root; }
-          });
-        }
-        return payrollAfterEra(chosen, paidHours, y, m).net;
+        var normal = monthMesai(year, month);
+        if (!(normal > 0)) return null;
+        var doluluk = Math.min(1, paidHours / (normal * 0.25));
+        if (!(doluluk > 0)) return null;
+        var duz = overtimeCorrection(year, month);
+        return (paidAmount + sanitizeBankFee(salaryState.bankFee)) /
+          (0.25 * 0.95 * doluluk * (1 + duz / 100));
       }
       /* Ayın net ek mesaisi: dönem ve kalibrasyona göre tek yerden.
          paidHours kotayı dolduran ödenecek saattir. Ayın yılında
@@ -18117,10 +18186,15 @@
          dönülür. Başka yılın kalibrasyonu bu ayı etkilemez. */
       function netOvertimeFor(netSalary, paidHours, year, month) {
         if (!(netSalary > 0) || !(paidHours > 0)) return 0;
-        var cal = calibrationFor(salaryState.era, year);
-        if (cal) return netSalary / cal.divisor * paidHours;
-        return automaticEstimateForEra(
-          salaryState.era, netSalary, paidHours, year, month);
+        var normal = monthMesai(year, month);
+        if (!(normal > 0)) return 0;
+        var ymKey = year + "-" + (month < 10 ? "0" : "") + month;
+        var coef = coefficientFor(ymKey, netSalary);
+        var doluluk = Math.min(1, paidHours / (normal * 0.25));
+        var tutar = netSalary * 0.25 * coef.k * doluluk;
+        var duz = overtimeCorrection(year, month);
+        return Math.max(0, Math.floor(
+          tutar * (1 + duz / 100) - sanitizeBankFee(salaryState.bankFee)));
       }
       /* Gösterim amaçlı saat ücreti: brütten hesapta vergi
          dilimi nedeniyle ödenecek saate bağlıdır; referans
@@ -21202,11 +21276,8 @@
           textEl.textContent = "";
           return;
         }
-        var text = "Saat ve tutardan bulunan net maaş: " +
-          calFoundMoneyText(values.found) +
-          (salaryState.era === "after"
-            ? " (kesin, bordro hesabıyla)."
-            : " (kesin).");
+        var text = "Saat ve tutardan bulunan net maaş (tahmini): " +
+          calFoundMoneyText(values.found) + ".";
         if (values.net > 0) {
           var diffPct = Math.abs(values.net - values.found) /
             values.found * 100;
@@ -21252,7 +21323,9 @@
         var options = calibrationMonthOptions();
         /* Panel durumu seçili ayın yılına aittir. */
         var viewYear = monthOf().y;
-        var cal = calibrationFor(salaryState.era, viewYear);
+        var viewSal = salaryForMonth(ymKeyOf(monthOf()));
+        var periodList = viewSal ? periodCalsFor(ymKeyOf(monthOf()), viewSal.value) : [];
+        var cal = periodList.length ? periodList[periodList.length - 1] : null;
         if (!options.some(function (o) { return o.key === calSelectedKey; })) {
           var currentKey = ymKeyOf(monthOf());
           /* Hazır gelen ay: maaşı girilmiş ve görevleri olan en
@@ -21284,19 +21357,16 @@
         if (toggle) toggle.setAttribute("aria-expanded", calPanelOpen ? "true" : "false");
         if (panel) panel.hidden = !calPanelOpen;
         var eraEl = document.getElementById("salaryCalEra");
-        if (eraEl) eraEl.textContent = salaryState.era === "after"
-          ? "2011 Sonrası için kalibrasyon yapıyorsun."
-          : "2011 Öncesi için kalibrasyon yapıyorsun.";
+        if (eraEl) eraEl.textContent = "Maaş dönemi için kalibrasyon yapıyorsun.";
         var done = document.getElementById("salaryCalDone");
         var hint = document.getElementById("salaryCalHint");
         if (done) {
           done.hidden = !cal;
-          done.textContent = "✓ Kalibre edildi — hesabın kesin.";
+          done.textContent = "✓ Kalibre edildi.";
         }
         if (hint) {
           hint.hidden = !!cal;
-          hint.textContent = viewYear +
-            " için bir kez yapman yeterli; o yılın ek mesai hesabı kuruşu kuruşuna kesin olur.";
+          hint.textContent = "Maaşın her değiştiğinde yeni dönem için bir kez yapman yeterli; kalibrasyon önerilir.";
         }
         if (status) {
           status.hidden = !cal;
@@ -21307,10 +21377,10 @@
               ? MONTH_NAMES[+calParts[1] - 1] + " " + calParts[0] +
                 " görev ayıyla yapıldı"
               : viewYear + " yılı için yapıldı";
-            status.textContent = "✓ Kalibre edildi — hesabın kesin. " +
-              "Kalibrasyon: " + calWhen + ", bölen " +
+            status.textContent = "✓ Kalibre edildi. " +
+              "Kalibrasyon: " + calWhen + ", katsayı " +
               ((salaryState.hide || netSalaryHidden())
-                ? "*****" : fmtDivisor(cal.divisor));
+                ? "*****" : fmtDivisor(medianK(periodList)));
           } else {
             status.textContent = "";
           }
@@ -21354,11 +21424,23 @@
           if (hoursEl) {
             hoursEl.value = chosen.paidHours > 0 ? fmtFullHours(chosen.paidHours) : "";
           }
-          var chosenCal = calibrationFor(salaryState.era,
-            calSelectedKey.slice(0, 4));
+          var chosenCal = (salaryState.periodCals || []).filter(function (c) {
+            return c.monthKey === calSelectedKey;
+          })[0] || null;
           setCalMoneyInput(amountEl,
-            chosenCal && chosenCal.monthKey === calSelectedKey
-              ? chosenCal.paidAmount : null, salaryState.hide);
+            chosenCal ? chosenCal.paidAmount : null, salaryState.hide);
+          var feeEl = document.getElementById("salaryBankFee");
+          if (feeEl && document.activeElement !== feeEl) {
+            feeEl.value = String(sanitizeBankFee(salaryState.bankFee)).replace(".", ",");
+          }
+          var selParts = calSelectedKey.split("-");
+          var selY = +selParts[0], selM = +selParts[1];
+          if (selY > 0 && selM >= 1 && selM <= 12 &&
+              (weekdayHolidayCount(selY, selM) >= 3 ||
+               (chosen.paidHours > 0 &&
+                chosen.paidHours < monthMesai(selY, selM) * 0.25 - 0.001))) {
+            calMsg("En kesin sonuç için standart ve tavanı dolu bir ay seçin.", false);
+          }
         }
         updateCalibrationFound();
       }
@@ -21502,9 +21584,10 @@
           });
         }
         function saveCalibration(values) {
-          /* Kayıt, kalibrasyon ayının yılına yazılır; aynı
-             yıl + dönem yeniden kalibre edilirse o yılın kaydı
-             güncellenir, diğer yıllar ve dönem etkilenmez. */
+          /* v275: kayıt maaş dönemine yazılır; aynı ay yeniden
+             kalibre edilirse o ayın kaydı güncellenir, aynı
+             dönemdeki ayların medyanı katsayı olur. Eski
+             dönem/yıl kaydı da korunur (silinmez). */
           var year = String(values.monthKey || "").slice(0, 4);
           if (!/^\d{4}$/.test(year)) year = String(monthOf().y);
           if (!salaryState.calibrations[values.era]) {
@@ -21516,6 +21599,13 @@
             paidAmount: values.amount,
             savedAt: new Date().toISOString()
           };
+          salaryState.periodCals = (salaryState.periodCals || []).filter(
+            function (c) { return c.monthKey !== values.monthKey; });
+          salaryState.periodCals.push({
+            monthKey: values.monthKey, netSalary: values.net,
+            paidHours: values.hours, paidAmount: values.amount,
+            k: values.k, savedAt: new Date().toISOString()
+          });
           clearCalWarning();
           saveSalaryState();
           calUiSig = "";
@@ -21525,9 +21615,8 @@
              hemen girsin diye yedek zorlanır. */
           maybeAutoSnapshot(true);
           calMsg((salaryState.hide || netSalaryHidden())
-            ? "✓ Kalibrasyon yapıldı — " + year + " hesabın kesin."
-            : "✓ Kalibrasyon yapıldı — " + year +
-              " hesabın kesin. Bölen: " + fmtDivisor(values.divisor), true);
+            ? "✓ Kalibrasyon yapıldı."
+            : "✓ Kalibrasyon yapıldı. Katsayı: " + fmtDivisor(values.k), true);
           /* Kaydet başarılı: "Kalibrasyon yapıldı" kısa süre
              görünür, sonra panel kendiliğinden kapanır ve yüzen
              Görev Ekle / WhatsApp Grup düğmeleri geri gelir.
@@ -21617,9 +21706,20 @@
             }
           }
           var divisor = net * hours / amount;
-          if (!(divisor >= 100 && divisor <= 250)) {
+          var calParts2 = String(monthKey || "").split("-");
+          var calY = +calParts2[0] || monthOf().y;
+          var calM = +calParts2[1] || monthOf().m;
+          var calNormal = monthMesai(calY, calM);
+          var calDoluluk = calNormal > 0
+            ? Math.min(1, hours / (calNormal * 0.25)) : 0;
+          var calK = (net > 0 && calDoluluk > 0)
+            ? (amount + sanitizeBankFee(salaryState.bankFee)) /
+              (net * 0.25 * calDoluluk *
+               (1 + overtimeCorrection(calY, calM) / 100))
+            : 0;
+          if (!(calK > 0.5 && calK < 1.5)) {
             clearCalWarning();
-            calMsg("Bu tutarla hesap yapılamıyor; tutarı ve dönem seçimini kontrol et.", false);
+            calMsg("Bu tutarla hesap yapılamıyor; maaşı, saati ve tutarı kontrol et.", false);
             return;
           }
           if (!confirmed) {
@@ -21644,27 +21744,16 @@
                   calFoundMoneyText(values.recorded) +
                   "; girdiğin maaş: " + calFoundMoneyText(net) + ".");
               }
-              if (era !== "after" &&
-                  Math.abs(divisor - HOURLY_DIVISOR_BEFORE) /
-                    HOURLY_DIVISOR_BEFORE > 0.02) {
-                reasons.push("Türetilen bölen " +
-                  ((salaryState.hide || netSalaryHidden())
-                    ? "*****" : fmtDivisor(divisor)) +
-                  ", 2011 Öncesi böleni 166,1767'den %" +
-                  fmtPct(Math.abs(divisor - HOURLY_DIVISOR_BEFORE) /
-                    HOURLY_DIVISOR_BEFORE * 100) +
-                  " sapıyor. Maaşı kontrol et.");
-              }
-              var estimate = automaticEstimateForEra(era, net, hours, year, month);
+              var estimate = netOvertimeFor(net, hours, year, month);
               if (estimate > 0 &&
-                  Math.abs(amount - estimate) / estimate > 0.08) {
+                  Math.abs(amount - estimate) / estimate > 0.25) {
                 reasons.push("Girdiğin tutar tahminle uyuşmuyor. " +
-                  "2011 Öncesi / 2011 Sonrası seçimini ve tutarı kontrol et.");
+                  "Maaşı, saati ve tutarı kontrol et.");
               }
             }
             if (salaryMismatch || reasons.length) {
               calPending = { era: era, monthKey: monthKey, net: net,
-                hours: hours, amount: amount, divisor: divisor,
+                hours: hours, amount: amount, divisor: divisor, k: calK,
                 foundNet: (found > 0) ? found : null };
               calMsg("", true);
               if (warnTextEl) {
@@ -21694,11 +21783,24 @@
             }
           }
           saveCalibration({ era: era, monthKey: monthKey, net: net,
-            hours: hours, amount: amount, divisor: divisor });
+            hours: hours, amount: amount, divisor: divisor,
+            k: confirmed && confirmed.k ? confirmed.k : calK });
         }
         saveBtn.addEventListener("click", function () {
           attemptCalibrationSave(null);
         });
+        var bankFeeEl = document.getElementById("salaryBankFee");
+        if (bankFeeEl) {
+          bankFeeEl.addEventListener("change", function () {
+            var v = parseSalaryInput(bankFeeEl.value);
+            salaryState.bankFee = (v === null && String(bankFeeEl.value).trim() === "0")
+              ? 0 : sanitizeBankFee(v === null ? salaryState.bankFee : v);
+            saveSalaryState();
+            calUiSig = "";
+            render();
+            maybeAutoSnapshot(false);
+          });
+        }
         if (confirmBtn) {
           confirmBtn.addEventListener("click", function () {
             if (calPending) attemptCalibrationSave(calPending);
@@ -21719,7 +21821,7 @@
         if (cancelBtn) {
           cancelBtn.addEventListener("click", function () {
             clearCalWarning();
-            calMsg("Kalibrasyon kaydedilmedi; maaşı, dönem seçimini ve tutarı kontrol et.", false);
+            calMsg("Kalibrasyon kaydedilmedi; maaşı, saati ve tutarı kontrol et.", false);
           });
         }
         if (removeBtn) {
@@ -21727,6 +21829,12 @@
             /* Yalnızca seçili ayın yılı + seçili dönem kaydı
                kaldırılır; diğer yıllar ve dönem aynen kalır. */
             var removeYear = String(monthOf().y);
+            var rmSal = salaryForMonth(ymKeyOf(monthOf()));
+            var rmList = rmSal ? periodCalsFor(ymKeyOf(monthOf()), rmSal.value) : [];
+            var rmKeys = {};
+            rmList.forEach(function (c) { rmKeys[c.monthKey] = true; });
+            salaryState.periodCals = (salaryState.periodCals || []).filter(
+              function (c) { return !rmKeys[c.monthKey]; });
             if (salaryState.calibrations[salaryState.era]) {
               delete salaryState.calibrations[salaryState.era][removeYear];
             }
@@ -21736,7 +21844,7 @@
             calPrefilledFor = "";
             render();
             maybeAutoSnapshot(true);
-            calMsg(removeYear + " kalibrasyonu kaldırıldı; o yılın ek mesai hesabı yeniden tahmini olarak yapılıyor.", true);
+            calMsg("Bu maaş döneminin kalibrasyonu kaldırıldı; ek mesai hesabı yeniden tahmini olarak yapılıyor.", true);
           });
         }
       })();
@@ -22147,7 +22255,7 @@
             /* v256: "Kesin ek mesai tutarı..." yazısı sayfada
                gösterilmez (PDF raporunda aynen kalır); tahmini
                yazısı görünmeye devam eder. */
-            estimateNote.hidden = !earnings.salary || !!currentCalibration();
+            estimateNote.hidden = !earnings.salary;
             if (earnings.salary) estimateNote.textContent = estimateNoteText();
           }
         }
@@ -22177,15 +22285,28 @@
            notunun hemen altında durur. Kazanç yoksa görünmez;
            Gizle tikli olsa da tutar olmadığı için görünmeye
            devam eder. */
+        var salaryHourly = document.getElementById("salaryHourly");
+        if (salaryHourly) {
+          var showHourly = !!earnings.salary && earnings.paidHours > 0;
+          salaryHourly.hidden = !showHourly;
+          if (showHourly) {
+            var unit = earnings.total / earnings.paidHours;
+            salaryHourly.textContent = salaryState.hide ? "*****" :
+              ("Saatlik: 1,0x " + fmtMoney(unit) +
+               " · 1,1x (Hafta İçi) " + fmtMoney(unit * 1.1) +
+               " · 1,5x (Hafta Sonu/Tatil) " + fmtMoney(unit * 1.5));
+          }
+        }
         var salaryPayTime = document.getElementById("salaryPayTime");
         if (salaryPayTime) {
           var hasEarning = !!earnings.salary && earnings.total > 0;
           salaryPayTime.hidden = !hasEarning;
           if (hasEarning) {
-            salaryPayTime.textContent = "Tahmini Ödeme Zamanı: Genelde 3 ay geriden geliyor; 3 ay veya daha fazla gecikebilir (örn. " +
-              MONTH_NAMES[ym.m - 1] + " mesaisi " +
-              MONTH_NAMES[(ym.m - 1 + 3) % 12] +
-              " döneminde yatar).";
+            var pay2 = shiftYm(ym.y, ym.m, 2);
+            var pay3 = shiftYm(ym.y, ym.m, 3);
+            salaryPayTime.textContent = "Tahmini ödeme: " +
+              MONTH_NAMES[pay2.m - 1] + "-" + MONTH_NAMES[pay3.m - 1] +
+              " " + pay3.y;
           }
         }
 
@@ -44652,7 +44773,7 @@ function mpAddAsDuty(id) {
         { ad: "kutu", kap: ".salary-box",
           ogeler: ["salaryHeadRow","salaryBody","salaryTotalWrap","salaryFixedWrap","fxSection","salaryLockNote","salaryHpNote","salaryUnlockFallback","salaryMsg"] },
         { ad: "govde", kap: "#salaryBody",
-          ogeler: ["salaryInputBox","salaryResetConfirm","salaryEraRow","salaryCalWrap","salaryCloseBtn"] },
+          ogeler: ["salaryInputBox","salaryResetConfirm","salaryCalWrap","salaryCloseBtn"] },
         { ad: "toplam", kap: "#salaryTotalWrap",
           ogeler: ["salaryTotalLabel","salaryTotalBox","salaryEstimateNote","salaryPayTime"] }
       ];
@@ -44860,7 +44981,7 @@ function mpAddAsDuty(id) {
          kutusu içeren öğelere dokunulmaz. */
       var MAAS_YAZI = ["salaryHeadRow","salaryTotalWrap","salaryFixedWrap",
         "salaryLockNote","salaryHpNote","salaryMsg","salaryResetConfirm",
-        "salaryEraRow","salaryCloseBtn","salaryTotalLabel","salaryTotalBox",
+        "salaryCloseBtn","salaryTotalLabel","salaryTotalBox",
         "salaryEstimateNote","salaryPayTime"];
       MAAS_GRUPLAR.forEach(function (g) {
         g.ogeler.forEach(function (id) {
