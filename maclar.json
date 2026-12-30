@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-30T13:16:09+02:00",
+ "guncelleme": "2026-12-30T13:22:12+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (fikstür/saha/skor/puan yedeği)",
  "ligler": [
   {
@@ -268,6 +268,28 @@
        "_rf": 1
       }
      ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-ev_ilk11-727d6dc2fae8edd2.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-dep_ilk11-ca314b39adaee1e4.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-ev_yedekler-c6b1a602c0292662.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-dep_yedekler-7b7074ea836608c7.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2367-0692c1993dcb4bae.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
      "detay": "https://ktff.org/maclar/aksa-super-lig-15-degirmen-25426/25426"
     },
     {
@@ -296,6 +318,28 @@
        "oyuncu": "Mert Güçlücan",
        "takim": "Dumlupınar TSK",
        "_rf": 1
+      }
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-ev_ilk11-b45ef49d81393baf.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-dep_ilk11-10e0e1d2a856a606.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-ev_yedekler-df3da86cf743407f.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-dep_yedekler-fe9d1bf999718511.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2368-af7cd9fdfac92dbf.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
       }
      ],
      "detay": "https://ktff.org/maclar/aksa-super-lig-15-karsiyak-25427/25427"
@@ -363,6 +407,28 @@
        "_rf": 1
       }
      ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-ev_ilk11-9957176d9df960f8.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-dep_ilk11-58b596ad934b3d39.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-ev_yedekler-31d4a0d20b862c15.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-dep_yedekler-d56914afada126a5.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2369-f49d6264b18b0074.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
      "detay": "https://ktff.org/maclar/aksa-super-lig-15-mesarya-25428/25428"
     },
     {
@@ -405,6 +471,28 @@
        "oyuncu": "Kenan Özerinç",
        "takim": "Mağusa Türk Gücü",
        "_rf": 1
+      }
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-ev_ilk11-d2b5533589777759.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-dep_ilk11-dd2dbae9a107c5e8.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-ev_yedekler-ec82c8ce02ea58e7.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-dep_yedekler-7e11574cb81ca3d1.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2371-f5824d47dd2a4411.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
       }
      ],
      "detay": "https://ktff.org/maclar/aksa-super-lig-15-magusa-t-25430/25430"
@@ -463,6 +551,28 @@
        "oyuncu": "Eray Vudali",
        "takim": "Cihangir GSK",
        "_rf": 1
+      }
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-ev_ilk11-d33be373f0369465.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-dep_ilk11-8a9df24e51e3fea3.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-ev_yedekler-c9332d349001dfcd.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-dep_yedekler-25f9848d626788b4.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2372-53567fcf90d0b73b.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
       }
      ],
      "detay": "https://ktff.org/maclar/aksa-super-lig-15-cetinkay-25431/25431"
@@ -1050,6 +1160,28 @@
        "oyuncu": "Baran Derin",
        "takim": "Yeniboğaziçi DSK",
        "_rf": 1
+      }
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-ev_ilk11-4dddc8d65cdee1d7.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-dep_ilk11-eea4afa799120404.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-ev_yedekler-77f52caea5b9c6ec.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-dep_yedekler-c300a56a2e01d193.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2426-e52aef2399ca022e.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
       }
      ],
      "detay": "https://ktff.org/maclar/aksa-1lig-15-yenibogazici-25549/25549"
@@ -5184,6 +5316,28 @@
        "oyuncu": "Amara Fofana",
        "takim": "China Bazaar Gençlik Gücü TSK",
        "_rf": 1
+      }
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-ev_ilk11-c4010fcdbb3b8bff.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-dep_ilk11-8a9df24e51e3fea3.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-ev_yedekler-e144563e9671965e.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-dep_yedekler-c4019834118e01de.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2766-eb01717c851af0ba.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
       }
      ],
      "detay": "https://ktff.org/maclar/ktff-super-kupa-131-china-25777/25777"
