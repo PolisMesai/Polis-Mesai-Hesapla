@@ -716,7 +716,6 @@
       .salary-cal-warn[hidden] { display: none !important; }
       .salary-cal-warn p { margin: 0 0 9px; font-size: .92rem; line-height: 1.4; font-weight: 800; }
       /* Yanlış net maaş uyarısında bulunan miktar kırmızı yazılır. */
-      .salary-cal-warn-amount { color: var(--danger); font-weight: 900; white-space: nowrap; }
       .salary-cal-warn-row { display: flex; flex-wrap: wrap; gap: 8px; }
       .salary-cal-warn-row button {
         flex: 1 1 8rem; min-width: 0; padding: 8px 6px;
@@ -726,31 +725,6 @@
       }
       .salary-cal-confirm { color: #ffffff; background: var(--primary); border: 1.5px solid var(--primary); }
       .salary-cal-cancel { color: var(--primary-dark); background: var(--card); border: 1.5px solid var(--primary); }
-      .salary-cal-replace { color: var(--primary-dark); background: var(--good-soft); border: 1.5px solid var(--good); }
-      .salary-cal-warn-row .salary-cal-replace { white-space: normal; line-height: 1.25; }
-      /* Maaşı Bul: ödenecek saat ve yatan tutar girilince net
-         maaş geriye doğru bulunur ve burada gösterilir; düğme
-         bulunan maaşı net maaş alanına yazar. Tutarlar gizliyken
-         bulunan maaş da ***** görünür. */
-      .salary-cal-found {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-        margin-top: 9px; padding: 10px;
-        border: 1.5px solid var(--good); border-radius: 14px;
-        background: var(--good-soft); color: var(--ink);
-      }
-      .salary-cal-found p {
-        flex: 1 1 12rem; min-width: 0; margin: 0;
-        font-size: .94rem; line-height: 1.45; font-weight: 800;
-        overflow-wrap: break-word;
-      }
-      .salary-cal-found p[hidden] { display: none !important; }
-      .salary-cal-find {
-        flex: 0 1 auto; min-height: 2.7rem; padding: 8px 14px;
-        font: inherit; font-size: .95rem; font-weight: 900;
-        color: #ffffff; background: var(--good);
-        border: 1.5px solid var(--good); border-radius: 12px;
-        cursor: pointer; -webkit-tap-highlight-color: transparent;
-      }
       .salary-cal-panel {
         margin-top: 7px; padding: 10px;
         border: 2px solid #0a2a5e; border-radius: 11px;
@@ -760,14 +734,6 @@
       .salary-cal-status { margin: 8px 0 2px; font-size: .92rem; line-height: 1.4; font-weight: 900; color: var(--good); }
       .salary-cal-status[hidden] { display: none !important; }
       .salary-cal-help { margin: 0 0 9px; font-size: .84rem; line-height: 1.4; font-weight: 600; color: var(--ink-soft); }
-      /* Borç kesintisi uyarısı: tutar içermez, Gizle açıkken de görünür. */
-      .salary-cal-debt-note {
-        margin: 9px 0 2px; padding: 8px 10px;
-        border: 1.5px solid var(--warn); border-radius: 12px;
-        background: var(--warn-soft); color: var(--ink);
-        font-size: .92rem; line-height: 1.4; font-weight: 800;
-        overflow-wrap: break-word;
-      }
       /* Somut örnek ve görev ayını bulma notu: hangi ayın
          parasının hangi ayın maaşıyla eşleşeceğini gösterir. */
       .salary-cal-example {
@@ -8328,7 +8294,7 @@
               <p class="salary-cal-era" id="salaryCalEra">Maaş dönemi için kalibrasyon yapıyorsun.</p>
               <ol class="salary-cal-steps">
                 <li><strong>Görev ayını seç:</strong> kalibrasyon ayı, görevi yaptığın aydır; paranın bankaya yattığı ay değildir. Ek mesai parası görev ayından 2-3 ay sonra bankaya yatar; bankada gördüğün ödeme, 2-3 ay önceki görev ayının parasıdır.</li>
-                <li><strong>Net maaş</strong> alanına görev ayının net maaşını yaz (bordrodaki net maaş; panel hazır getirir, yanlışsa düzelt). Saat ve tutardan net maaşın kendiliğinden de bulunur; istersen <strong>Maaşı Bul</strong> ile maaş alanına yazdır.</li>
+                <li><strong>Net maaş</strong> alanına görev ayının net maaşını yaz (panel hazır getirir, yanlışsa düzelt).</li>
                 <li><strong>Bankaya yatan ek mesai</strong> alanına o görev ayı için bankaya yatan tutarı yaz. İki seferde geldiyse toplamını yaz.</li>
                 <li>Kaydet'e bas. Hepsi bu; katsayın maaş dönemine kaydedilir.</li>
               </ol>
@@ -8337,17 +8303,8 @@
               <label for="salaryCalMonth">Görev ayı (kalibrasyon ayı)</label>
               <select id="salaryCalMonth"></select>
               <p class="salary-cal-month-note">Paranın yattığı ayı değil, görevi yaptığın ayı seç. Emin değilsen ödemenin geldiği aydan 2-3 ay geriye bak.</p>
-              <p class="salary-cal-debt-note">Bankaya borç kesintisiyle düşük yatıyorsa bordrodaki net maaşını gir.</p>
-              <div class="salary-cal-grid">
-                <div>
-                  <label for="salaryCalNet">Görev ayının net maaşı (TL)</label>
-                  <input type="text" id="salaryCalNet" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 100.000" />
-                </div>
-                <div>
-                  <label for="salaryCalHours">Görev ayının ödenecek saati</label>
-                  <input type="text" id="salaryCalHours" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 40,875" />
-                </div>
-              </div>
+              <label for="salaryCalNet">Görev ayının net maaşı (TL)</label>
+              <input type="text" id="salaryCalNet" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="Örn. 100.000" />
               <label for="salaryCalAmount">O görev ayı için bankaya yatan ek mesai (TL)</label>
               <div class="salary-cal-row">
                 <div class="salary-cal-amount-wrap">
@@ -8355,20 +8312,15 @@
                 </div>
                 <button class="btn" id="salaryCalSaveBtn" type="button">Kaydet</button>
               </div>
-              <div class="salary-cal-found" id="salaryCalFound">
-                <p id="salaryCalFoundText" role="status" aria-live="polite" hidden></p>
-                <button class="salary-cal-find" id="salaryCalFindBtn" type="button">Maaşı Bul</button>
-              </div>
               <div class="salary-cal-warn" id="salaryCalWarn" role="alert" hidden>
-                <p id="salaryCalWarnText">Net Maaşınız budur: <strong class="salary-cal-warn-amount"></strong> Sizin yazdığınız kesintili maaş olabilir. (Bankaya yatan maaş + kesintiler = net maaşınızdır.) Bordrodaki net maaşınızı girin. Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz.</p>
+                <p id="salaryCalWarnText"></p>
                 <div class="salary-cal-warn-row">
-                  <button class="salary-cal-replace" id="salaryCalReplaceBtn" type="button" hidden>Maaşı bulunanla değiştir</button>
                   <button class="salary-cal-confirm" id="salaryCalConfirmBtn" type="button">Devam Et ve Kaydet</button>
                   <button class="salary-cal-cancel" id="salaryCalCancelBtn" type="button">Vazgeç</button>
                 </div>
               </div>
-              <label for="salaryBankFee">Banka kesintisi (TL)</label>
-              <input type="text" id="salaryBankFee" inputmode="decimal" autocomplete="off" placeholder="5" />
+              <label for="salaryBankFee">Kesilen Miktar (TL)</label>
+              <input type="text" id="salaryBankFee" inputmode="decimal" autocomplete="off" placeholder="5,000 TL" />
               <p class="salary-cal-msg" id="salaryCalMsg" role="status" aria-live="polite"></p>
               <button class="salary-cal-remove" id="salaryCalRemoveBtn" type="button" hidden>Kalibrasyonu kaldır</button>
             </div>
@@ -8379,7 +8331,6 @@
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
             <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#0b9444" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#067a36">₺</text><circle cx="47" cy="13" r="11.5" fill="#0b9444" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
             <p class="salary-estimate-note" id="salaryEstimateNote">Bu tutar tahmini ek mesai tutarıdır.</p>
-            <p class="salary-hourly" id="salaryHourly" hidden></p>
             <div class="salary-paytime" id="salaryPayTime" hidden></div>
           </div>
           <div class="salary-fixed" id="salaryFixedWrap" hidden>
@@ -17693,6 +17644,11 @@
       function sanitizeBankFee(v) {
         return (typeof v === "number" && isFinite(v) && v >= 0 && v <= 10000) ? v : 5;
       }
+      function fmtBankFeeInput(v) {
+        return sanitizeBankFee(v).toLocaleString("tr-TR", {
+          minimumFractionDigits: 3, maximumFractionDigits: 3
+        }) + " TL";
+      }
       function copyPeriodCals() { return deepCopy(salaryState.periodCals || []); }
       /* Maaş dönemi başlangıcı: kayıtlı maaşlar içinde, verilen
          aydan geriye aynı tutarın sürdüğü ilk ay. Maaş kaydı
@@ -18119,71 +18075,9 @@
         }
         return afterEraAutomaticEstimate(netSalary, paidHours, year, month);
       }
-      /* ---------- Maaşı Bul: saat + tutardan net maaşa ters çözüm ----------
-         2011 Öncesi kesin formül: net maaş = yatan ek mesai ×
-         166,17667357162485 ÷ ödenecek saat.
-         2011 Sonrası bordro yapısıyla kesin hesap (Ağustos 2026
-         bordro örneğiyle doğrulandı): Maaş (M) bilinmeyendir;
-         Ödenekler = M'nin %21,00'i, Brüt = M × 1,21;
-         Sosyal Sigorta = %7,50 × (M + M'nin %10,00'u) = M'nin
-         %8,25'i; İhtiyat Sandığı = %4,00 × (Brüt − M'nin
-         %6,00'sı) = M'nin %4,60'ı; safi = Brüt − SS − İhtiyat;
-         matrah = safi × 0,9 − aylık kişisel indirim (yıllık
-         655.000 TL, 13 maaşa bölünür; 2025 ve öncesi 480.000);
-         vergi, dilimlerin 13'e bölünmüş aylık hâliyle bulunur,
-         Belediye Meslek Vergisi mahsubu aylık 3.451 TL düşülür;
-         net maaş = safi − vergi. Brüt ek mesai = Brüt / 160 ×
-         ödenecek saat; ek mesai vergisi, görev ayından 3 ay
-         sonraki ödeme ayının kümülatif konumuyla fark vergisidir
-         (ödeme yılının ocak ayından ödeme ayına kadar aynı
-         maaşın matrahları birikir; fark = yıllık vergi
-         (kümülatif + brüt ek mesai × 0,9) − yıllık vergi
-         (kümülatif)). Girilen saat ve tutar için M, modelin
-         ürettiği net ek mesai girilen tutara eşitlenerek
-         ikiye bölmeyle çözülür; sonuç kesin etiketiyle
-         gösterilir. Doğrulama gerçek bordro örneğiyle
-         yapılmıştır (sapma kuruş düzeyindedir).
-         Kümülatif konum dilim sınırını aşarken model aynı tutarı
-         iki yakın maaşla da üretebilir; tarama bütün kökleri
-         bulur, girilen/kayıtlı maaşa en yakın kök seçilir,
-         başvuru maaşı yoksa en büyük kök (ana dal) alınır. */
-      function payrollAfterEra(baseSalary, paidHours, year, month) {
-        var gross = baseSalary * 1.21;
-        var social = baseSalary * 0.0825;
-        var ihtiyat = baseSalary * 0.046;
-        var safi = gross - social - ihtiyat;
-        var matrah = Math.max(0,
-          safi * 0.9 - personalAllowanceMonthly(year));
-        var tax = Math.max(0, monthlyTax(matrah) - BELEDIYE_MAHUP);
-        var grossOvertime = gross / 160 * paidHours;
-        var payYm = shiftYm(year, month, 3);
-        var payMatrah = Math.max(0,
-          safi * 0.9 - personalAllowanceMonthly(payYm.y));
-        var cumulative = payMatrah * payYm.m;
-        var overtimeTax = annualTax(cumulative + grossOvertime * 0.9) -
-          annualTax(cumulative);
-        return { base: baseSalary, gross: gross, safi: safi,
-          matrah: matrah, tax: tax, net: safi - tax,
-          grossOvertime: grossOvertime, cumulative: cumulative,
-          overtimeTax: overtimeTax,
-          netOvertime: grossOvertime - overtimeTax };
-      }
-      function netSalaryFromOvertime(era, paidHours, paidAmount,
-          year, month, referenceNet) {
-        if (!(paidHours > 0) || !(paidAmount > 0)) return null;
-        var normal = monthMesai(year, month);
-        if (!(normal > 0)) return null;
-        var doluluk = Math.min(1, paidHours / (normal * 0.25));
-        if (!(doluluk > 0)) return null;
-        var duz = overtimeCorrection(year, month);
-        return (paidAmount + sanitizeBankFee(salaryState.bankFee)) /
-          (0.25 * 0.95 * doluluk * (1 + duz / 100));
-      }
-      /* Ayın net ek mesaisi: dönem ve kalibrasyona göre tek yerden.
-         paidHours kotayı dolduran ödenecek saattir. Ayın yılında
-         ve seçili dönemde kalibrasyon varsa kişisel bölen
-         kullanılır; yoksa o dönemin kalibrasyonsuz hesabına
-         dönülür. Başka yılın kalibrasyonu bu ayı etkilemez. */
+      /* Ayın net ek mesaisi tek yerden: net maaş × %25 ×
+         maaş dönemi katsayısı × doluluk oranı, tatil düzeltmesi
+         uygulanır ve Kesilen Miktar düşülür. */
       function netOvertimeFor(netSalary, paidHours, year, month) {
         if (!(netSalary > 0) || !(paidHours > 0)) return 0;
         var normal = monthMesai(year, month);
@@ -20962,10 +20856,9 @@
             showSalaryMessage(forEdit
               ? "Ekran kilidi doğrulandı; net maaşını düzenleyebilirsin."
               : "Ekran kilidi doğrulandı; net maaşın görünüyor.", true);
-            if (forEdit) {
-              var inp = document.getElementById("salaryInput");
-              if (inp) { inp.focus(); inp.select(); }
-            }
+            /* v276: tutar açılınca metin kendiliğinden
+               seçili gelmez; düzenlemek isteyen kutuya
+               dokunur, imleç normal çalışır. */
             return;
           }
           if (result.unsupported) {
@@ -21044,10 +20937,9 @@
           showSalaryMessage(forEdit
             ? "Kayıtlı net maaş doğrulandı; tutarı düzenleyebilirsin."
             : "Kayıtlı net maaş doğrulandı; net maaşın görünüyor.", true);
-          if (forEdit) {
-            var inp = document.getElementById("salaryInput");
-            if (inp) { inp.focus(); inp.select(); }
-          }
+          /* v276: tutar açılınca metin kendiliğinden
+             seçili gelmez; düzenlemek isteyen kutuya
+             dokunur, imleç normal çalışır. */
         } else if (salaryState.hide) {
           finishSalaryUnlock(salaryAmountRevealed
             ? "Kayıtlı net maaş doğrulandı; ek mesai tutarları açıldı."
@@ -21075,53 +20967,16 @@
         });
       }
       /* ---------- Gerçek ödemeyle kalibrasyon arayüzü ----------
-         Dönem düğmeleri maaş kutusunun hemen altında, Kalibrasyon
-         Yap düğmesi onların altında durur. Düğme ekran kilidiyle
-         kilitlidir: basınca panel hemen açılmaz, önce Gizle'yi
-         açarken kullanılan aynı kilit doğrulaması istenir
-         (kilit kurulu değilse aynı kurulum akışı çalışır, ekran
-         kilidi kullanılamıyorsa kayıtlı net maaşın yeniden
-         yazıldığı yedek akışa düşülür). Doğrulama geçerse panel
-         aynı yerde açılır; iptal/başarısızlıkta panel açılmaz.
-         Panel açıkken dönem değiştirmek kilidi yeniden istemez;
-         panel kapatılıp yeniden açılırsa kilit tekrar sorulur.
-         Gizle açıkken de kilit istenir; doğrulama Gizle durumunu
-         değiştirmez, panelde tutarlar ***** kalır. Panelde dönem
-         seçimi adımı yoktur, dönem
-         ana ekrandaki düğmelerle seçilir ve açık panel dönem
-         değişince o döneme geçer. Panelde hangi
-         dönem için kalibrasyon yapıldığı açıkça yazar ve kayıt
-         yalnızca seçili döneme yapılır. Dönem değişince o
-         dönemin kalibrasyonu, hazır ayı ve durumu görünür.
-         Ay seçilince o ayın net maaşı ve ödenecek saati
-         kendiliğinden dolar; ikisi de elle düzeltilebilir.
-         Kaydet kişisel böleni çıkarır: bölen = net maaş ×
-         ödenecek saat / yatan ek mesai.
-         Dönem yanlışı koruması iki dönemde de geçerlidir: bölen
-         100-250 aralığı dışındaysa kayıt yapılmaz. Saat ve tutar
-         girilince net maaş geriye doğru bulunur (Maaşı Bul;
-         öncesi kesin formül, sonrası bordro yapısıyla kesin
-         hesap) ve panelde yüzde sapmasıyla gösterilir; düğme
-         bulunan maaşı maaş alanına yazar. Kaydet'te, iki
-         dönemde de girilen net maaş saat ve tutardan
-         bulunandan farklıysa (1 TL'den çok; kuruş yuvarlaması
-         sayılmaz) kesin uyarı çıkar: "Net Maaşınız budur:"
-         ardından bulunan miktar kırmızı yazıyla, altında
-         "Sizin yazdığınız kesintili maaş olabilir. Bankaya
-         yatan maaş + kesintiler = net maaşınızdır.
-         Bordrodaki net maaşınızı girin. Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz." açıklaması yazar;
-         kayıt yapılmaz. Kullanıcı "Maaşı bulunanla değiştir"
-         ile maaşı düzeltir, "Devam Et ve Kaydet" ile bilerek
-         kaydeder ya da "Vazgeç" ile kaydetmez. Doğru maaşta
-         uyarı çıkmaz, doğrudan kaydedilir. Kayıt başarılı
-         olunca panelde "✓ Kalibrasyon yapıldı" kısa süre görünür
-         ve panel yaklaşık 1,5 saniye sonra kendiliğinden kapanır;
-         uyarı durumlarında panel kapanmaz. Uyarı beklerken
-         ay/alan değişirse veya dönem değişirse bekleyen onay
-         düşer; eski değerler kaydedilemez.
-         Gizle açıkken tutarlar ***** görünür, bölen sayısı
-         görünmez; gizliyken dokununca yeni tutar yazılabilir,
-         alandan çıkınca yeniden ***** olur. */
+         Kalibrasyon Yap düğmesi ekran kilidiyle kilitlidir.
+         Panelde görev ayı, görev ayının net maaşı ve o görev
+         ayı için bankaya yatan ek mesai girilir; Kaydet,
+         maaş döneminin katsayısını çıkarır. Doluluk, seçili
+         ayın kayıtlı görev saatlerinden kendiliğinden alınır;
+         kayıt yoksa kota dolu sayılır. Girilen maaş kayıtlı
+         maaşla uyuşmazsa veya tutar tahminle belirgin
+         uyuşmazsa uyarı çıkar; kullanıcı Devam Et ve Kaydet
+         ile bilerek kaydedebilir ya da Vazgeç ile kaydetmez.
+         Gizle açıkken tutarlar ***** görünür. */
       var calPanelOpen = false;
       var calSelectedKey = "";
       var calUiSig = "";
@@ -21146,13 +21001,20 @@
         });
         return Math.min(worked, quota);
       }
+      function calibrationPaidHours(monthKey) {
+        var parts = String(monthKey || "").split("-");
+        var y = +parts[0], m = +parts[1];
+        if (!(y > 0) || !(m >= 1 && m <= 12)) return 0;
+        var quota = monthMesai(y, m) * 0.25;
+        var paid = monthPaidHours({ y: y, m: m });
+        return paid > 0 ? paid : quota;
+      }
       /* Kalibrasyon ayı seçenekleri: geçmiş yılların ayları da
          dahil her ay seçilebilir; ödeme hangi yıla aitse o yıl
          kalibre edilir. Aralık, en erken görev/maaş/kalibrasyon
          yılından (en az 2 yıl geriden) en geç görev/maaş ayı ile
          seçili/içinde bulunulan aydan hangisi sonraysa ona kadar
-         uzanır. Görevi olmayan ayda ödenecek saat 0 gelir, maaş
-         ve saat elle yazılabilir. */
+         uzanır. Görevi olmayan ayda doluluk kota dolu sayılır. */
       function calibrationMonthOptions() {
         var dutyMonths = {};
         var knownKeys = [];
@@ -21228,66 +21090,9 @@
         }
         return parseSalaryInput(el.value);
       }
-      function parseCalHoursInput(el) {
-        if (!el) return null;
-        var text = el.value.replace(/\s+/g, "").replace(",", ".");
-        if (!/^\d+(\.\d+)?$/.test(text)) return null;
-        var v = parseFloat(text);
-        return (isFinite(v) && v > 0 && v <= 24 * 31) ? v : null;
-      }
-      /* Paneldeki alanlardan Maaşı Bul hesabı: saat ve tutar
-         girilince bulunan net maaş; başvuru maaşı, dilim
-         sınırındaki çift kökte doğru dalı seçmek için girilen
-         ya da o ayın kayıtlı maaşıdır. */
-      function calibrationFoundValues() {
-        var netEl = document.getElementById("salaryCalNet");
-        var hoursEl = document.getElementById("salaryCalHours");
-        var amountEl = document.getElementById("salaryCalAmount");
-        var net = getCalMoneyInput(netEl);
-        var hours = parseCalHoursInput(hoursEl);
-        var amount = getCalMoneyInput(amountEl);
-        var parts = String(calSelectedKey || "").split("-");
-        var year = +parts[0], month = +parts[1];
-        if (!(year > 0) || !(month >= 1 && month <= 12)) {
-          var nowYm = monthOf(); year = nowYm.y; month = nowYm.m;
-        }
-        var recorded = salaryForMonth(calSelectedKey);
-        var found = (hours !== null && amount !== null)
-          ? netSalaryFromOvertime(salaryState.era, hours, amount,
-              year, month, net || (recorded ? recorded.value : null))
-          : null;
-        return { net: net, hours: hours, amount: amount,
-          year: year, month: month,
-          recorded: recorded ? recorded.value : null, found: found };
-      }
-      function calFoundMoneyText(value) {
+      function calMoneyText(value) {
         return (salaryState.hide || netSalaryHidden())
           ? "*****" : fmtMoney(value);
-      }
-      /* Bulunan maaş satırı: saat ve tutar girilince kendiliğinden
-         görünür; girilen maaşla arasındaki yüzde sapma da yazılır.
-         Uyarıya dokunmaz; uyarı yalnızca Kaydet'te çıkar. */
-      function updateCalibrationFound() {
-        var textEl = document.getElementById("salaryCalFoundText");
-        if (!textEl) return;
-        var values = calibrationFoundValues();
-        if (!(values.found > 0)) {
-          textEl.hidden = true;
-          textEl.textContent = "";
-          return;
-        }
-        var text = "Saat ve tutardan bulunan net maaş (tahmini): " +
-          calFoundMoneyText(values.found) + ".";
-        if (values.net > 0) {
-          var diffPct = Math.abs(values.net - values.found) /
-            values.found * 100;
-          text += Math.abs(values.net - values.found) > 1
-            ? " Girdiğin maaştan %" + fmtPct(diffPct) + " farklı."
-            : " Girdiğin maaşla uyuşuyor (sapma %" +
-              fmtPct(diffPct) + ").";
-        }
-        textEl.hidden = false;
-        textEl.textContent = text;
       }
       function calMsg(text, ok) {
         var el = document.getElementById("salaryCalMsg");
@@ -21299,8 +21104,6 @@
         calPending = null;
         var warn = document.getElementById("salaryCalWarn");
         if (warn) warn.hidden = true;
-        var replaceBtn = document.getElementById("salaryCalReplaceBtn");
-        if (replaceBtn) replaceBtn.hidden = true;
       }
       function updateCalibrationUi() {
         /* Panel açıkken yüzen Görev Ekle ve WhatsApp Grup
@@ -21347,7 +21150,7 @@
           options.map(function (o) {
             return o.key + ":" + (o.netSalary || "") + ":" + o.paidHours;
           }).join(";");
-        if (sig === calUiSig) { updateCalibrationFound(); return; }
+        if (sig === calUiSig) return;
         calUiSig = sig;
         var toggle = document.getElementById("salaryCalToggle");
         var panel = document.getElementById("salaryCalPanel");
@@ -21418,12 +21221,8 @@
           calPrefilledFor = prefillFor;
           clearCalWarning();
           var netEl = document.getElementById("salaryCalNet");
-          var hoursEl = document.getElementById("salaryCalHours");
           var amountEl = document.getElementById("salaryCalAmount");
           setCalMoneyInput(netEl, chosen.netSalary, netSalaryHidden());
-          if (hoursEl) {
-            hoursEl.value = chosen.paidHours > 0 ? fmtFullHours(chosen.paidHours) : "";
-          }
           var chosenCal = (salaryState.periodCals || []).filter(function (c) {
             return c.monthKey === calSelectedKey;
           })[0] || null;
@@ -21431,7 +21230,7 @@
             chosenCal ? chosenCal.paidAmount : null, salaryState.hide);
           var feeEl = document.getElementById("salaryBankFee");
           if (feeEl && document.activeElement !== feeEl) {
-            feeEl.value = String(sanitizeBankFee(salaryState.bankFee)).replace(".", ",");
+            feeEl.value = fmtBankFeeInput(salaryState.bankFee);
           }
           var selParts = calSelectedKey.split("-");
           var selY = +selParts[0], selM = +selParts[1];
@@ -21442,7 +21241,6 @@
             calMsg("En kesin sonuç için standart ve tavanı dolu bir ay seçin.", false);
           }
         }
-        updateCalibrationFound();
       }
       function openCalibrationPanel(message) {
         cancelCalAutoClose();
@@ -21509,20 +21307,17 @@
         var toggle = document.getElementById("salaryCalToggle");
         var select = document.getElementById("salaryCalMonth");
         var netEl = document.getElementById("salaryCalNet");
-        var hoursEl = document.getElementById("salaryCalHours");
         var amountEl = document.getElementById("salaryCalAmount");
         var saveBtn = document.getElementById("salaryCalSaveBtn");
         var removeBtn = document.getElementById("salaryCalRemoveBtn");
         var warnEl = document.getElementById("salaryCalWarn");
         var warnTextEl = document.getElementById("salaryCalWarnText");
         var confirmBtn = document.getElementById("salaryCalConfirmBtn");
-        var replaceBtn = document.getElementById("salaryCalReplaceBtn");
         var cancelBtn = document.getElementById("salaryCalCancelBtn");
-        var findBtn = document.getElementById("salaryCalFindBtn");
         toggle.addEventListener("click", requestCalibrationUnlock);
         /* Klavye açılınca yazılan alan klavyenin üstünde kalsın:
            alan odaklanınca görünür alana yumuşakça getirilir. */
-        [netEl, hoursEl, amountEl].forEach(function (el) {
+        [netEl, amountEl].forEach(function (el) {
           if (!el) return;
           el.addEventListener("focus", function () {
             setTimeout(function () {
@@ -21550,13 +21345,11 @@
           el.addEventListener("input", function () {
             clearCalWarning();
             if (el.value && el.value !== "*****") delete el.dataset.realValue;
-            updateCalibrationFound();
           });
           el.addEventListener("blur", function () {
             var raw = el.value.trim();
             if (!raw) {
               if (el.dataset.realValue) el.value = "*****";
-              updateCalibrationFound();
               return;
             }
             var v = parseSalaryInput(raw);
@@ -21564,7 +21357,6 @@
               setCalMoneyInput(el, v, el.id === "salaryCalNet"
                 ? netSalaryHidden() : salaryState.hide);
             }
-            updateCalibrationFound();
           });
           el.addEventListener("keydown", function (ev) {
             if (ev.key !== "Enter") return;
@@ -21572,17 +21364,6 @@
             saveBtn.click();
           });
         });
-        if (hoursEl) {
-          hoursEl.addEventListener("input", function () {
-            clearCalWarning();
-            updateCalibrationFound();
-          });
-          hoursEl.addEventListener("keydown", function (ev) {
-            if (ev.key !== "Enter") return;
-            ev.preventDefault();
-            saveBtn.click();
-          });
-        }
         function saveCalibration(values) {
           /* v275: kayıt maaş dönemine yazılır; aynı ay yeniden
              kalibre edilirse o ayın kaydı güncellenir, aynı
@@ -21630,46 +21411,10 @@
             if (calPanelOpen) closeCalibrationPanel();
           }, 1500);
         }
-        /* Maaşı Bul: saat ve tutardan bulunan net maaşı maaş
-           alanına yazar; kayıt yapmaz, kullanıcı kontrol edip
-           Kaydet'e basar. */
-        function findSalaryIntoField() {
-          var values = calibrationFoundValues();
-          if (values.hours === null) {
-            calMsg("Önce o ayın ödenecek saatini yaz. Örn. 40,875", false);
-            if (hoursEl) hoursEl.focus();
-            return null;
-          }
-          if (values.amount === null) {
-            calMsg("Önce o ay bankaya yatan ek mesaiyi TL olarak yaz. Örn. 25.000,00", false);
-            if (amountEl) amountEl.focus();
-            return null;
-          }
-          if (!(values.found > 0)) {
-            calMsg("Bu saat ve tutarla maaş bulunamıyor; saat ve tutarı kontrol et.", false);
-            return null;
-          }
-          clearCalWarning();
-          setCalMoneyInput(netEl, values.found, netSalaryHidden());
-          updateCalibrationFound();
-          calMsg("Net maaşın bulundu ve maaş alanına yazıldı: " +
-            calFoundMoneyText(values.found) +
-            ". Kontrol edip Kaydet'e bas.", true);
-          return values.found;
-        }
-        if (findBtn) {
-          findBtn.addEventListener("click", findSalaryIntoField);
-        }
-        /* Kaydetme kontrolü: önce bölen aralığı, sonra hata
-           yakalama uyarıları. Uyarı çıkarsa kayıt, kullanıcı
-           "Devam Et ve Kaydet"e basana kadar yapılmaz; "Maaşı
-           bulunanla değiştir" maaşı düzeltir, "Vazgeç" kaydetmez.
-           Uyarı: iki dönemde de girilen net maaş saat ve
-           tutardan bulunandan 1 TL'den çok farklıysa kesin
-           uyarı çıkar ("Net Maaşınız budur:" + kırmızı miktar
-           + kesintili maaş açıklaması); doğru maaşta uyarı
-           çıkmaz. Maaş bulunamazsa kayıtlı maaş, bölen ve
-           tahmin kontrolleri yedek olarak çalışır. */
+        /* Kaydetme kontrolü: girilen maaş kayıtlı maaşla
+           uyuşmazsa veya tutar tahminle belirgin uyuşmazsa
+           uyarı çıkar; kayıt kullanıcı Devam Et ve Kaydet'e
+           basana kadar yapılmaz. */
         function attemptCalibrationSave(confirmed) {
           var era = salaryState.era;
           var net, hours, amount, monthKey;
@@ -21679,24 +21424,12 @@
             amount = confirmed.amount; monthKey = confirmed.monthKey;
           } else {
             net = getCalMoneyInput(netEl);
-            hours = parseCalHoursInput(hoursEl);
             amount = getCalMoneyInput(amountEl);
             monthKey = calSelectedKey;
-            if (net === null && hours !== null && amount !== null) {
-              /* Maaş boşsa saat+tutardan bulunur ve alana
-                 yazılır; kayıt için kullanıcı yeniden Kaydet'e
-                 basar, bulunan maaş gözden kaçmaz. */
-              findSalaryIntoField();
-              return;
-            }
+            hours = calibrationPaidHours(monthKey);
             if (net === null) {
-              calMsg("Görev ayının net maaşını TL olarak yaz ya da saat ve tutarı yazıp Maaşı Bul'a bas. Örn. 100.000", false);
+              calMsg("Görev ayının net maaşını TL olarak yaz. Örn. 100.000", false);
               if (netEl) netEl.focus();
-              return;
-            }
-            if (hours === null) {
-              calMsg("O ayın ödenecek saatini yaz. Örn. 40,875", false);
-              if (hoursEl) hoursEl.focus();
               return;
             }
             if (amount === null) {
@@ -21719,64 +21452,30 @@
             : 0;
           if (!(calK > 0.5 && calK < 1.5)) {
             clearCalWarning();
-            calMsg("Bu tutarla hesap yapılamıyor; maaşı, saati ve tutarı kontrol et.", false);
+            calMsg("Bu tutarla hesap yapılamıyor; maaşı ve tutarı kontrol et.", false);
             return;
           }
           if (!confirmed) {
-            var values = calibrationFoundValues();
-            var year = values.year, month = values.month;
-            var found = values.found;
-            /* İki dönemde de: girilen net maaş, saat ve tutardan
-               bulunan maaşla uyuşmuyorsa (1 TL'den çok farklıysa;
-               kuruş yuvarlaması sayılmaz) kesin uyarı çıkar.
-               Bulunan maaş uyuşuyorsa doğru maaş girilmiştir,
-               uyarı çıkmaz ve kayıt doğrudan yapılır. */
-            var salaryMismatch = found > 0 &&
-              Math.abs(net - found) > 1;
+            var recordedSal = salaryForMonth(monthKey);
+            var recorded = recordedSal ? recordedSal.value : null;
             var reasons = [];
-            if (!(found > 0)) {
-              /* Maaş bulunamazsa eski kontroller yedek olarak
-                 çalışır. */
-              if (values.recorded > 0 &&
-                  Math.abs(net - values.recorded) > 1) {
-                reasons.push("Girdiğin net maaş, o ayın kayıtlı " +
-                  "maaşından farklı. Maaşı kontrol et. Kayıtlı maaş: " +
-                  calFoundMoneyText(values.recorded) +
-                  "; girdiğin maaş: " + calFoundMoneyText(net) + ".");
-              }
-              var estimate = netOvertimeFor(net, hours, year, month);
-              if (estimate > 0 &&
-                  Math.abs(amount - estimate) / estimate > 0.25) {
-                reasons.push("Girdiğin tutar tahminle uyuşmuyor. " +
-                  "Maaşı, saati ve tutarı kontrol et.");
-              }
+            if (recorded > 0 && Math.abs(net - recorded) > 1) {
+              reasons.push("Girdiğin net maaş, o ayın kayıtlı " +
+                "maaşından farklı. Maaşı kontrol et. Kayıtlı maaş: " +
+                calMoneyText(recorded) +
+                "; girdiğin maaş: " + calMoneyText(net) + ".");
             }
-            if (salaryMismatch || reasons.length) {
+            var estimate = netOvertimeFor(net, hours, calY, calM);
+            if (estimate > 0 &&
+                Math.abs(amount - estimate) / estimate > 0.25) {
+              reasons.push("Girdiğin tutar tahminle uyuşmuyor. " +
+                "Maaşı ve tutarı kontrol et.");
+            }
+            if (reasons.length) {
               calPending = { era: era, monthKey: monthKey, net: net,
-                hours: hours, amount: amount, divisor: divisor, k: calK,
-                foundNet: (found > 0) ? found : null };
+                hours: hours, amount: amount, divisor: divisor, k: calK };
               calMsg("", true);
-              if (warnTextEl) {
-                if (salaryMismatch) {
-                  /* Kesin uyarı biçimi: miktar kırmızı yazılır.
-                     Tutarlar gizliyken miktar ***** görünür. */
-                  warnTextEl.textContent = "";
-                  warnTextEl.appendChild(document.createTextNode(
-                    "Net Maaşınız budur: "));
-                  var warnAmountEl = document.createElement("strong");
-                  warnAmountEl.className = "salary-cal-warn-amount";
-                  warnAmountEl.textContent = calFoundMoneyText(found);
-                  warnTextEl.appendChild(warnAmountEl);
-                  warnTextEl.appendChild(document.createTextNode(
-                    " Sizin yazdığınız kesintili maaş olabilir. " +
-                    "(Bankaya yatan maaş + kesintiler = net " +
-                    "maaşınızdır.) Bordrodaki net maaşınızı girin." +
-                    " Net maaşınızı düzeltin veya 'Devam Et' deyip kaydedebilirsiniz."));
-                } else {
-                  warnTextEl.textContent = reasons.join(" ");
-                }
-              }
-              if (replaceBtn) replaceBtn.hidden = !(found > 0);
+              if (warnTextEl) warnTextEl.textContent = reasons.join(" ");
               if (warnEl) warnEl.hidden = false;
               if (cancelBtn) cancelBtn.focus();
               return;
@@ -21795,6 +21494,7 @@
             var v = parseSalaryInput(bankFeeEl.value);
             salaryState.bankFee = (v === null && String(bankFeeEl.value).trim() === "0")
               ? 0 : sanitizeBankFee(v === null ? salaryState.bankFee : v);
+            bankFeeEl.value = fmtBankFeeInput(salaryState.bankFee);
             saveSalaryState();
             calUiSig = "";
             render();
@@ -21806,22 +21506,10 @@
             if (calPending) attemptCalibrationSave(calPending);
           });
         }
-        if (replaceBtn) {
-          replaceBtn.addEventListener("click", function () {
-            if (!calPending || !(calPending.foundNet > 0)) return;
-            var foundNet = calPending.foundNet;
-            clearCalWarning();
-            setCalMoneyInput(netEl, foundNet, netSalaryHidden());
-            updateCalibrationFound();
-            calMsg("Net maaş bulunan tutarla değiştirildi: " +
-              calFoundMoneyText(foundNet) +
-              ". Kontrol edip Kaydet'e bas.", true);
-          });
-        }
         if (cancelBtn) {
           cancelBtn.addEventListener("click", function () {
             clearCalWarning();
-            calMsg("Kalibrasyon kaydedilmedi; maaşı, saati ve tutarı kontrol et.", false);
+            calMsg("Kalibrasyon kaydedilmedi; maaşı ve tutarı kontrol et.", false);
           });
         }
         if (removeBtn) {
@@ -22285,18 +21973,6 @@
            notunun hemen altında durur. Kazanç yoksa görünmez;
            Gizle tikli olsa da tutar olmadığı için görünmeye
            devam eder. */
-        var salaryHourly = document.getElementById("salaryHourly");
-        if (salaryHourly) {
-          var showHourly = !!earnings.salary && earnings.paidHours > 0;
-          salaryHourly.hidden = !showHourly;
-          if (showHourly) {
-            var unit = earnings.total / earnings.paidHours;
-            salaryHourly.textContent = salaryState.hide ? "*****" :
-              ("Saatlik: 1,0x " + fmtMoney(unit) +
-               " · 1,1x (Hafta İçi) " + fmtMoney(unit * 1.1) +
-               " · 1,5x (Hafta Sonu/Tatil) " + fmtMoney(unit * 1.5));
-          }
-        }
         var salaryPayTime = document.getElementById("salaryPayTime");
         if (salaryPayTime) {
           var hasEarning = !!earnings.salary && earnings.total > 0;
@@ -44797,7 +44473,21 @@ function mpAddAsDuty(id) {
         });
         return out;
       }
+      /* Net maaş başlığı her zaman gövdenin hemen üstünde
+         durur: kayıtlı/yedekten gelen sıra ya da sürükleme
+         gövdeyi başlığın üstüne koyamaz, içerik başlığın
+         altında açılır. */
+      function maasBaslikGovdeDuzelt() {
+        var kap = document.querySelector(".salary-box");
+        var baslik = el("salaryHeadRow"), govde = el("salaryBody");
+        if (kap && baslik && govde &&
+            baslik.parentNode === kap && govde.parentNode === kap &&
+            baslik.nextSibling !== govde) {
+          kap.insertBefore(baslik, govde);
+        }
+      }
       function maasKaydet() {
+        maasBaslikGovdeDuzelt();
         try { localStorage.setItem(MAAS_ANAHTAR, JSON.stringify(maasDomSirasi())); } catch (e) {}
       }
       function maasUygula(veri) {
@@ -44820,6 +44510,7 @@ function mpAddAsDuty(id) {
             if (e && e.parentNode === kap) kap.appendChild(e);
           });
         });
+        maasBaslikGovdeDuzelt();
       }
       window.maasDuzenYedektenUygula = function (veri) {
         if (veri && typeof veri === "object") {
