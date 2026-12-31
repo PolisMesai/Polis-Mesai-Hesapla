@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-31T06:03:13+02:00",
+ "guncelleme": "2026-12-31T06:11:23+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (fikstür/saha/skor/puan yedeği)",
  "ligler": [
   {
@@ -110,7 +110,6 @@
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
      "rfId": "2366",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-kucuk-ka-25425/25425",
      "olaylar": [
       {
        "dk": "19",
@@ -196,7 +195,8 @@
        "oyuncu": "Muhammet Hasan Çirkin",
        "takim": "Baf Ülkü Yurdu"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-kucuk-ka-25425/25425"
     },
     {
      "tarih": "2026-12-19",
@@ -210,7 +210,6 @@
      "evLogo": "armalar/esentepe-kskk.webp",
      "depLogo": "armalar/aslankoy-gsd.webp",
      "rfId": "2370",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-esentepe-25429/25429",
      "olaylar": [
       {
        "dk": "49",
@@ -224,7 +223,8 @@
        "oyuncu": "",
        "takim": "Aslanköy GSD"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-esentepe-25429/25429"
     },
     {
      "tarih": "2026-12-20",
@@ -238,7 +238,6 @@
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/yenicami-ak.webp",
      "rfId": "2367",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-degirmen-25426/25426",
      "olaylar": [
       {
        "dk": "1",
@@ -268,7 +267,30 @@
        "takim": "Yenicami AK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-ev_ilk11-727d6dc2fae8edd2.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-dep_ilk11-ca314b39adaee1e4.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-ev_yedekler-c6b1a602c0292662.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2367-dep_yedekler-7b7074ea836608c7.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2367-0692c1993dcb4bae.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-degirmen-25426/25426"
     },
     {
      "tarih": "2026-12-20",
@@ -282,7 +304,6 @@
      "evLogo": "armalar/karsiyaka-sk.webp",
      "depLogo": "armalar/dumlupinar-tsk.webp",
      "rfId": "2368",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-karsiyak-25427/25427",
      "olaylar": [
       {
        "dk": "6",
@@ -298,7 +319,30 @@
        "takim": "Dumlupınar TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-ev_ilk11-b45ef49d81393baf.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-dep_ilk11-10e0e1d2a856a606.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-ev_yedekler-df3da86cf743407f.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2368-dep_yedekler-fe9d1bf999718511.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2368-af7cd9fdfac92dbf.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-karsiyak-25427/25427"
     },
     {
      "tarih": "2026-12-20",
@@ -312,7 +356,6 @@
      "evLogo": "armalar/mesarya-sk.webp",
      "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "rfId": "2369",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-mesarya-25428/25428",
      "olaylar": [
       {
        "dk": "5",
@@ -363,7 +406,30 @@
        "takim": "China Bazaar Gençlik Gücü TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-ev_ilk11-9957176d9df960f8.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-dep_ilk11-58b596ad934b3d39.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-ev_yedekler-31d4a0d20b862c15.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2369-dep_yedekler-d56914afada126a5.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2369-f49d6264b18b0074.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-mesarya-25428/25428"
     },
     {
      "tarih": "2026-12-20",
@@ -377,7 +443,6 @@
      "evLogo": "armalar/magusa-turk-gucu.webp",
      "depLogo": "armalar/alsancak-yesilova-sk.webp",
      "rfId": "2371",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-magusa-t-25430/25430",
      "olaylar": [
       {
        "dk": "32",
@@ -407,7 +472,30 @@
        "takim": "Mağusa Türk Gücü",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-ev_ilk11-d2b5533589777759.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-dep_ilk11-dd2dbae9a107c5e8.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-ev_yedekler-ec82c8ce02ea58e7.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2371-dep_yedekler-7e11574cb81ca3d1.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2371-f5824d47dd2a4411.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-magusa-t-25430/25430"
     },
     {
      "tarih": "2026-12-20",
@@ -421,7 +509,6 @@
      "evLogo": "armalar/cetinkaya-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
      "rfId": "2372",
-     "detay": "https://ktff.org/maclar/aksa-super-lig-15-cetinkay-25431/25431",
      "olaylar": [
       {
        "dk": "5",
@@ -465,7 +552,30 @@
        "takim": "Cihangir GSK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-ev_ilk11-d33be373f0369465.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-dep_ilk11-8a9df24e51e3fea3.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-ev_yedekler-c9332d349001dfcd.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2372-dep_yedekler-25f9848d626788b4.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2372-53567fcf90d0b73b.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-super-lig-15-cetinkay-25431/25431"
     }
    ]
   },
@@ -577,7 +687,6 @@
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
      "rfId": "2422",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-lefke-tsk-goc-25544/25544",
      "olaylar": [
       {
        "dk": "17",
@@ -609,7 +718,8 @@
        "oyuncu": "Mevlüt Önal",
        "takim": "Göçmenköy İYSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-lefke-tsk-goc-25544/25544"
     },
     {
      "tarih": "2026-12-19",
@@ -623,7 +733,6 @@
      "evLogo": "armalar/gecitkale-gsk.webp",
      "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "rfId": "2423",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-gecitkale-gsk-25545/25545",
      "olaylar": [
       {
        "dk": "3",
@@ -715,7 +824,8 @@
        "oyuncu": "Tochi Shaun Ukpeli",
        "takim": "Geçitkale GSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-gecitkale-gsk-25545/25545"
     },
     {
      "tarih": "2026-12-19",
@@ -728,7 +838,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/akdogan-sk.webp",
      "depLogo": "armalar/mormenekse-gbsk.webp",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-akdogan-sk-mo-25546/25546",
      "olaylar": [
       {
        "dk": "14",
@@ -754,7 +863,8 @@
        "oyuncu": "Süleyman Şeb",
        "takim": "Akdoğan SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-akdogan-sk-mo-25546/25546"
     },
     {
      "tarih": "2026-12-19",
@@ -768,7 +878,6 @@
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
      "rfId": "2425",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-m-haciali-yil-25548/25548",
      "olaylar": [
       {
        "dk": "29",
@@ -800,7 +909,8 @@
        "oyuncu": "Yiğit Can Ayaz",
        "takim": "M. Hacıali Yılmazköy SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-m-haciali-yil-25548/25548"
     },
     {
      "tarih": "2026-12-19",
@@ -814,7 +924,6 @@
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
      "rfId": "2427",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-karaoglanoglu-25550/25550",
      "olaylar": [
       {
        "dk": "7",
@@ -936,7 +1045,8 @@
        "oyuncu": "Mustafa Yaşar → Ceylan Taneri",
        "takim": "Karaoğlanoğlu SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-karaoglanoglu-25550/25550"
     },
     {
      "tarih": "2026-12-19",
@@ -950,7 +1060,6 @@
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "rfId": "2428",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-maras-gsk-dnd-25551/25551",
      "olaylar": [
       {
        "dk": "15",
@@ -988,7 +1097,8 @@
        "oyuncu": "Efe Kanat",
        "takim": "DND L. Gençler Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-maras-gsk-dnd-25551/25551"
     },
     {
      "tarih": "2026-12-19",
@@ -1015,7 +1125,6 @@
      "evLogo": "armalar/yenibogazici-dsk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "rfId": "2426",
-     "detay": "https://ktff.org/maclar/aksa-1lig-15-yenibogazici-25549/25549",
      "olaylar": [
       {
        "dk": "6",
@@ -1052,7 +1161,30 @@
        "takim": "Yeniboğaziçi DSK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-ev_ilk11-4dddc8d65cdee1d7.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-dep_ilk11-eea4afa799120404.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-ev_yedekler-77f52caea5b9c6ec.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2426-dep_yedekler-c300a56a2e01d193.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2426-e52aef2399ca022e.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/aksa-1lig-15-yenibogazici-25549/25549"
     }
    ]
   },
@@ -1151,7 +1283,6 @@
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
      "rfId": "2478",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-kucuk-25650/25650",
      "olaylar": [
       {
        "dk": "",
@@ -1174,7 +1305,8 @@
        "takim": "Baf Ülkü Yurdu",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-kucuk-25650/25650"
     },
     {
      "tarih": "2026-12-19",
@@ -1188,7 +1320,6 @@
      "evLogo": "armalar/esentepe-kskk.webp",
      "depLogo": "armalar/aslankoy-gsd.webp",
      "rfId": "2482",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-esent-25654/25654",
      "olaylar": [
       {
        "dk": "",
@@ -1218,7 +1349,8 @@
        "takim": "Aslanköy GSD",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-esent-25654/25654"
     },
     {
      "tarih": "2026-12-20",
@@ -1232,7 +1364,6 @@
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/yenicami-ak.webp",
      "rfId": "2479",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-degir-25651/25651",
      "olaylar": [
       {
        "dk": "",
@@ -1283,7 +1414,8 @@
        "takim": "Yenicami AK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-degir-25651/25651"
     },
     {
      "tarih": "2026-12-20",
@@ -1297,7 +1429,6 @@
      "evLogo": "armalar/karsiyaka-sk.webp",
      "depLogo": "armalar/dumlupinar-tsk.webp",
      "rfId": "2480",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-karsi-25652/25652",
      "olaylar": [
       {
        "dk": "",
@@ -1348,7 +1479,8 @@
        "takim": "Dumlupınar TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-karsi-25652/25652"
     },
     {
      "tarih": "2026-12-20",
@@ -1362,7 +1494,6 @@
      "evLogo": "armalar/mesarya-sk.webp",
      "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "rfId": "2481",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-mesar-25653/25653",
      "olaylar": [
       {
        "dk": "",
@@ -1455,7 +1586,8 @@
        "takim": "China Bazaar Gençlik Gücü TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-mesar-25653/25653"
     },
     {
      "tarih": "2026-12-20",
@@ -1469,7 +1601,6 @@
      "evLogo": "armalar/magusa-turk-gucu.webp",
      "depLogo": "armalar/alsancak-yesilova-sk.webp",
      "rfId": "2483",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-magus-25655/25655",
      "olaylar": [
       {
        "dk": "",
@@ -1506,7 +1637,8 @@
        "takim": "Mağusa Türk Gücü",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-magus-25655/25655"
     },
     {
      "tarih": "2026-12-20",
@@ -1520,7 +1652,6 @@
      "evLogo": "armalar/cetinkaya-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
      "rfId": "2484",
-     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-cetin-25656/25656",
      "olaylar": [
       {
        "dk": "",
@@ -1557,7 +1688,8 @@
        "takim": "Cihangir GSK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-super-lig-15-cetin-25656/25656"
     }
    ]
   },
@@ -1656,7 +1788,6 @@
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
      "rfId": "2534",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-lefke-tsk-25769/25769",
      "olaylar": [
       {
        "dk": "13",
@@ -1784,7 +1915,8 @@
        "oyuncu": "Besim Özsezer",
        "takim": "Göçmenköy İYSK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-lefke-tsk-25769/25769"
     },
     {
      "tarih": "2026-12-19",
@@ -1811,7 +1943,6 @@
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
      "rfId": "2537",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-m-haciali-25773/25773",
      "olaylar": [
       {
        "dk": "",
@@ -1820,7 +1951,8 @@
        "takim": "M. Hacıali Yılmazköy SK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-m-haciali-25773/25773"
     },
     {
      "tarih": "2026-12-19",
@@ -1834,7 +1966,6 @@
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
      "rfId": "2539",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-karaoglano-25775/25775",
      "olaylar": [
       {
        "dk": "21",
@@ -1932,7 +2063,8 @@
        "oyuncu": "Atakan Türüt → Uğur Soyak",
        "takim": "Lapta Türk Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-karaoglano-25775/25775"
     },
     {
      "tarih": "2026-12-19",
@@ -1946,7 +2078,6 @@
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "rfId": "2540",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-maras-gsk-25776/25776",
      "olaylar": [
       {
        "dk": "39",
@@ -2014,7 +2145,8 @@
        "oyuncu": "Mustafa Eyüp Özsüner → Matsvei Melnikau",
        "takim": "DND L. Gençler Birliği SK"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-maras-gsk-25776/25776"
     },
     {
      "tarih": "2026-12-19",
@@ -2054,7 +2186,6 @@
      "evLogo": "armalar/yenibogazici-dsk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
      "rfId": "2538",
-     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-yenibogazi-25774/25774",
      "olaylar": [
       {
        "dk": "",
@@ -2077,7 +2208,8 @@
        "takim": "Yeniboğaziçi DSK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-yenibogazi-25774/25774"
     },
     {
      "tarih": "2026-12-26",
@@ -2087,7 +2219,7 @@
      "saha": "Mormenekşe Cemal Balses Stadı",
      "skorEv": null,
      "skorDep": null,
-     "durum": "oynandi",
+     "durum": "oynanacak",
      "evLogo": "armalar/mormenekse.png",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
      "erteleme": true,
@@ -2621,7 +2753,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/gonyeli-sk.webp",
      "depLogo": "armalar/cetinkaya-tsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26024/26024",
      "olaylar": [
       {
        "dk": "",
@@ -2637,7 +2768,8 @@
        "takim": "Çetinkaya TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26024/26024"
     },
     {
      "tarih": "2026-12-26",
@@ -2650,7 +2782,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/dumlupinar-tsk.webp",
      "depLogo": "armalar/dogan-turk-birligi.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26021/26021",
      "olaylar": [
       {
        "dk": "",
@@ -2687,7 +2818,8 @@
        "takim": "Doğan Türk Birliği",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26021/26021"
     },
     {
      "tarih": "2026-12-27",
@@ -2700,7 +2832,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
      "depLogo": "armalar/binatli-ysk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26022/26022",
      "olaylar": [
       {
        "dk": "",
@@ -2710,7 +2841,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26022/26022"
     },
     {
      "tarih": "2026-12-27",
@@ -2723,7 +2855,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26020/26020",
      "olaylar": [
       {
        "dk": "",
@@ -2741,7 +2872,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26020/26020"
     },
     {
      "tarih": "2026-12-29",
@@ -2758,7 +2890,6 @@
      "eskiTarih": "2026-12-27",
      "ertelemeSebep": "Olumsuz hava koşulları",
      "ertelemeSebepArama": "2026-12-29T00:27:06+02:00",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26023/26023",
      "olaylar": [
       {
        "dk": "",
@@ -2792,7 +2923,8 @@
        "_tahmini": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26023/26023"
     },
     {
      "tarih": "2027-01-02",
@@ -2877,7 +3009,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/alaykoy-genclik-sk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26052/26052",
      "olaylar": [
       {
        "dk": "",
@@ -2907,7 +3038,8 @@
        "takim": "Baf Ülkü Yurdu",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26052/26052"
     },
     {
      "tarih": "2026-12-26",
@@ -2992,7 +3124,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/yenikent-percinci-sk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26062/26062",
      "olaylar": [
       {
        "dk": "",
@@ -3042,7 +3173,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26062/26062"
     },
     {
      "tarih": "2026-12-27",
@@ -3055,7 +3187,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/taskent-tsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26063/26063",
      "olaylar": [
       {
        "dk": "",
@@ -3081,7 +3212,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26063/26063"
     },
     {
      "tarih": "2027-01-02",
@@ -3156,7 +3288,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/duzkaya-kosk.webp",
      "depLogo": "armalar/akdeniz-spor-birligi.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26073/26073",
      "olaylar": [
       {
        "dk": "",
@@ -3182,7 +3313,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26073/26073"
     },
     {
      "tarih": "2026-12-27",
@@ -3195,7 +3327,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/girne-halk-evi-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26072/26072",
      "olaylar": [
       {
        "dk": "",
@@ -3213,7 +3344,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26072/26072"
     },
     {
      "tarih": "2027-01-03",
@@ -3285,7 +3417,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/akdogan-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26085/26085",
      "olaylar": [
       {
        "dk": "",
@@ -3315,7 +3446,8 @@
        "takim": "Akdoğan SK",
        "_rf": 1
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26085/26085"
     },
     {
      "tarih": "2026-12-26",
@@ -3341,7 +3473,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/vadili-tcbsk.webp",
      "depLogo": "armalar/sinde-ask.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26083/26083",
      "olaylar": [
       {
        "dk": "",
@@ -3383,7 +3514,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26083/26083"
     },
     {
      "tarih": "2027-01-02",
@@ -3481,7 +3613,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/civisil-sk.webp",
      "depLogo": "armalar/mehmetcik-tcbsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26098/26098",
      "olaylar": [
       {
        "dk": "",
@@ -3499,7 +3630,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26098/26098"
     },
     {
      "tarih": "2026-12-27",
@@ -3512,7 +3644,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/tuzlaspor.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26099/26099",
      "olaylar": [
       {
        "dk": "",
@@ -3554,7 +3685,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26099/26099"
     },
     {
      "tarih": "2026-12-27",
@@ -3567,7 +3699,6 @@
      "durum": "oynandi",
      "evLogo": "armalar/1461-iskele-trabzonspor.webp",
      "depLogo": "armalar/mutluyaka-hsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26100/26100",
      "olaylar": [
       {
        "dk": "",
@@ -3577,7 +3708,8 @@
        "_rf": 1,
        "dkYaklasik": "80+3"
       }
-     ]
+     ],
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-bolges-26100/26100"
     },
     {
      "tarih": "2027-01-03",
@@ -4698,7 +4830,6 @@
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
      "rfId": "2766",
-     "detay": "https://ktff.org/maclar/ktff-super-kupa-131-china-25777/25777",
      "olaylar": [
       {
        "dk": "36",
@@ -4756,7 +4887,30 @@
        "takim": "China Bazaar Gençlik Gücü TSK",
        "_rf": 1
       }
-     ]
+     ],
+     "kadrolar": [
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-ev_ilk11-c4010fcdbb3b8bff.svg",
+       "caption": "Ev Sahibi Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-dep_ilk11-8a9df24e51e3fea3.svg",
+       "caption": "Deplasman Kadro"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-ev_yedekler-e144563e9671965e.svg",
+       "caption": "Ev Sahibi Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/kadrolar/ktff-2766-dep_yedekler-c4019834118e01de.svg",
+       "caption": "Deplasman Yedekler"
+      },
+      {
+       "url": "https://radyofutbol.net/wp-content/uploads/canli-skor/hakemler/ktff-hakem-2766-eb01717c851af0ba.svg",
+       "caption": "Hakemler ve Saha Bilgisi"
+      }
+     ],
+     "detay": "https://ktff.org/maclar/ktff-super-kupa-131-china-25777/25777"
     }
    ]
   },
