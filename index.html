@@ -1751,6 +1751,13 @@
       .progress-track { display: flex; height: 12px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 4px; }
       .progress-fill { height: 100%; width: 0%; flex: 0 0 auto; background: var(--primary); border-radius: 999px; transition: width .35s ease; }
       .progress-fill.done { background: var(--good); }
+      /* v277: saat özeti ilk çizimde "—" (düz çizgi) görünmez; bölümün
+         hemen arkasındaki küçük erken betik gerçek hesabı yapıp
+         değerleri ilk çizime yazar, gizleme o anda kalkar */
+      html.ozet-bekliyor #statTotal, html.ozet-bekliyor #statTarget,
+      html.ozet-bekliyor #statWorked, html.ozet-bekliyor #statRemain,
+      html.ozet-bekliyor #progressPct, html.ozet-bekliyor #progressSub { visibility: hidden; }
+      .progress-fill.ilk-dolum, .excess-fill.ilk-dolum { transition: none; }
       .progress-sub { font-size: .81rem; color: var(--ink-soft); margin-top: 3px; }
       /* Fazla çalışılan saat: ilerleme çubuğunun altında, aynı ölçekle
          (%25,00 Mesai saatine oranla) ilerleyen kırmızı çubuk.
@@ -8053,6 +8060,14 @@
       }
 </style>
     <script>
+      /* v277: saat özeti erken betikle hesaplanana kadar "—" yer
+         tutucuları görünmez; erken betik çalışmazsa bölüm gizli kalmaz */
+      try {
+        document.documentElement.classList.add("ozet-bekliyor");
+        setTimeout(function () {
+          document.documentElement.classList.remove("ozet-bekliyor");
+        }, 4000);
+      } catch (e) {}
       /* Onay daha önce verilmişse kapıyı hiç gösterme (yanıp sönmeyi önler) */
       try { if (localStorage.getItem("mesai-hesabi-onay-v1")) document.documentElement.classList.add("already-approved"); } catch (e) {}
 
@@ -8588,14 +8603,286 @@
         </div>
         <div class="progress-wrap" aria-label="Mesaide İlerleme">
           <div class="progress-head"><span>Mesaide İlerleme</span><span class="pct" id="progressPct">%0,00</span></div>
-          <div class="progress-track" role="progressbar" aria-label="Ödenecek saatin %25,00 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-track" role="progressbar" aria-label="Ödenecek saatin %25,00 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill ilk-dolum" id="progressFill"></div></div>
           <div class="excess-progress" id="excessProgress" hidden>
             <div class="excess-progress-head">Fazla mesai</div>
-            <div class="excess-track" role="progressbar" aria-label="Fazla çalışılan saatin %25,00 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="excessTrack"><div class="excess-fill" id="excessFill"></div><span class="excess-bar-label" id="excessHours">0 saat fazla</span></div>
+            <div class="excess-track" role="progressbar" aria-label="Fazla çalışılan saatin %25,00 Mesaiye oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="excessTrack"><div class="excess-fill ilk-dolum" id="excessFill"></div><span class="excess-bar-label" id="excessHours">0 saat fazla</span></div>
           </div>
           <div class="progress-sub" id="progressSub"></div>
           <p class="excess-praise" id="excessPraise" role="status" aria-live="polite" hidden>“Sınır tanımayan görev bilincinizin karşılığı maddi olarak ödenemez, manevi değeri ise paha biçilemez.”</p>
         </div>
+        <script>
+          /* v277: saat özeti açılışta gerçekten hemen görünür.
+             Bu küçük betik, bölümün hemen arkasında, ana betik
+             (3 MB dosyanın geri kalanı) ayrıştırılmadan çalışır:
+             görevleri telefondaki saklı veriden okuyup içinde
+             bulunulan ayın toplam / %25 / çalışılan / kalan
+             saatlerini ana hesapla birebir aynı kurallarla
+             hesaplayıp yazar. Saklanan özet kopyası kullanılmaz;
+             ilk açılışta da düz çizgi/boşluk beklemesi olmaz.
+             Kurallar: perşembe 9, diğer hafta içi 7,5 saat;
+             KKTC + Türkiye resmî tatilleri düşülür (25 Aralık
+             listede yoktur, düşülmez); görevler hafta içi x1,1,
+             hafta sonu/resmî tatil x1,5; Maç sabit hafta içi 3,
+             hafta sonu/resmî tatil 4,5 saat; yalnızca mavi
+             tikli ve bitişi geçmiş görevler çalışılana girer
+             (açılışta ana hesabın düşürdüğü erken tikler burada
+             da hesaba katılmaz). Ana betik açılışta hesabı
+             yeniden yapar; çelişki olursa son söz ana hesabındır. */
+          (function () {
+            try {
+              var HOL = {};
+              ("2025-01-01,2025-03-30,2025-03-31,2025-04-01,2025-04-23,2025-05-01,2025-05-19,2025-06-06,2025-06-07,2025-06-08,2025-06-09,2025-07-15,2025-07-20,2025-08-01,2025-08-30,2025-10-29,2025-11-15,2026-01-01,2026-03-20,2026-03-21,2026-03-22,2026-04-23,2026-05-01,2026-05-19,2026-05-27,2026-05-28,2026-05-29,2026-05-30,2026-07-15,2026-07-20,2026-08-01,2026-08-30,2026-10-29,2026-11-15,2027-01-01,2027-03-09,2027-03-10,2027-03-11,2027-04-23,2027-05-01,2027-05-16,2027-05-17,2027-05-18,2027-05-19,2027-07-15,2027-07-20,2027-08-01,2027-08-30,2027-10-29,2027-11-15,2028-01-01,2028-02-26,2028-02-27,2028-02-28,2028-04-23,2028-05-01,2028-05-05,2028-05-06,2028-05-07,2028-05-08,2028-05-19,2028-07-15,2028-07-20,2028-08-01,2028-08-30,2028-10-29,2028-11-15").split(",").forEach(function (k) { HOL[k] = 1; });
+              function pad(n) { return (n < 10 ? "0" : "") + n; }
+              function dateStr(y, m, d) { return y + "-" + pad(m) + "-" + pad(d); }
+              function parseDateStr(x) { var q = x.split("-"); return new Date(+q[0], +q[1] - 1, +q[2]); }
+              function isWeekend(x) { var g = parseDateStr(x).getDay(); return g === 0 || g === 6; }
+              function fmt(n) {
+                var r = Math.round(n * 100) / 100;
+                if (r === 0) r = 0;
+                return r.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+              }
+              function fmtPct(n) {
+                var r = Math.abs(n) < 0.005 ? 0 : n;
+                return r.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+              }
+              function norm(t) {
+                return String(t).toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c");
+              }
+              function isMatchDuty(title) {
+                return norm(title).split(/[^a-z0-9]+/).indexOf("mac") !== -1;
+              }
+              function dutyKind(title, duty) {
+                if (duty && duty.odeneksiz) return "excluded";
+                var n = norm(title || "");
+                if (n.indexOf("denetleme") !== -1 ||
+                    n.indexOf("huzur operasyonu") !== -1 ||
+                    n.indexOf("alarm") !== -1) return "excluded";
+                if (n.indexOf("secim") !== -1 || n.indexOf("ihrac") !== -1) return "fixed";
+                return "normal";
+              }
+              function timeToMinutes(t) {
+                if (!t) return null;
+                var q = t.split(":");
+                return (+q[0]) * 60 + (+q[1]);
+              }
+              function addDaysStr(dateKey, n) {
+                var dt = parseDateStr(dateKey);
+                dt.setDate(dt.getDate() + n);
+                return dateStr(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+              }
+              function dutyEndOffset(d) {
+                var endDate = (typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate)) ? d.endDate : "";
+                if (endDate && d.date) {
+                  return Math.max(0, Math.round((parseDateStr(endDate) - parseDateStr(d.date)) / 86400000));
+                }
+                if (d.start && d.end && d.end <= d.start) return 1;
+                return 0;
+              }
+              function multFor(x) { return (isWeekend(x) || HOL[x]) ? 1.5 : 1.1; }
+              function matchFeeDate(d) {
+                var sMin = timeToMinutes(d.start);
+                if (sMin === null || !d.macV2) return d.date;
+                return addDaysStr(d.date, Math.floor((sMin + 30) / 1440));
+              }
+              function segments(d) {
+                if (!d || d.hours === null || d.hours === undefined || !(d.hours > 0)) return [];
+                var segs;
+                if (isMatchDuty(d.title)) {
+                  var feeDate = matchFeeDate(d);
+                  segs = [{ date: feeDate, computed: (isWeekend(feeDate) || HOL[feeDate]) ? 4.5 : 3 }];
+                } else {
+                  var startMin = timeToMinutes(d.start), endMin = timeToMinutes(d.end);
+                  if (startMin === null || endMin === null || !d.date) {
+                    segs = [{ date: d.date, computed: d.hours * multFor(d.date) }];
+                  } else {
+                    var q = d.date.split("-");
+                    var baseDay = Math.floor(Date.UTC(+q[0], +q[1] - 1, +q[2]) / 86400000);
+                    var startAbs = baseDay * 1440 + startMin;
+                    var endAbs = (baseDay + dutyEndOffset(d)) * 1440 + endMin;
+                    if (endAbs <= startAbs) endAbs += 1440;
+                    var durationMin = endAbs - startAbs;
+                    var scale = durationMin > 0 ? d.hours / (durationMin / 60) : 1;
+                    segs = [];
+                    for (var dayIdx = baseDay; dayIdx * 1440 < endAbs; dayIdx++) {
+                      var segMin = Math.min(endAbs, (dayIdx + 1) * 1440) - Math.max(startAbs, dayIdx * 1440);
+                      if (segMin <= 0) continue;
+                      var dt = new Date(dayIdx * 86400000);
+                      var key = dateStr(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate());
+                      segs.push({ date: key, computed: segMin / 60 * scale * multFor(key) });
+                    }
+                    if (!segs.length) {
+                      segs = [{ date: d.date, computed: d.hours * multFor(d.date) }];
+                    }
+                  }
+                }
+                if (dutyKind(d.title, d) !== "normal") {
+                  segs.forEach(function (x) { x.computed = 0; });
+                }
+                return segs;
+              }
+              function dutyStartMs(d) {
+                var dt = parseDateStr(d.date);
+                if (d.start) {
+                  var q = d.start.split(":");
+                  dt.setHours(+q[0] || 0, +q[1] || 0, 0, 0);
+                }
+                return dt.getTime();
+              }
+              function dutyEndMs(d) {
+                if (d.end) {
+                  var dt = parseDateStr(addDaysStr(d.date, dutyEndOffset(d)));
+                  var q = d.end.split(":");
+                  dt.setHours(+q[0] || 0, +q[1] || 0, 0, 0);
+                  return dt.getTime();
+                }
+                if (d.start && typeof d.hours === "number") return dutyStartMs(d) + d.hours * 3600000;
+                var end = parseDateStr(d.date);
+                end.setHours(23, 59, 59, 999);
+                return end.getTime();
+              }
+              function isCompleted(d, now) {
+                if (!d || typeof d.hours !== "number") return false;
+                if (d.start || d.end) return dutyEndMs(d) <= now;
+                var n = new Date(now);
+                var todayStr = dateStr(n.getFullYear(), n.getMonth() + 1, n.getDate());
+                if (d.date !== todayStr) return d.date < todayStr;
+                var period = "";
+                if (isMatchDuty(d.title)) {
+                  var mm = timeToMinutes(d.start);
+                  if (mm !== null) {
+                    var h = Math.floor((mm + 30) / 60) % 24;
+                    period = (h >= 18 || h < 6) ? "gece" : "gunduz";
+                  } else if (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") {
+                    period = d.matchPeriod;
+                  }
+                }
+                if (period === "gece") return !(n.getHours() < 18);
+                if (period === "gunduz") return !(n.getHours() < 12);
+                return true;
+              }
+              /* Görevler ana hesabın okuduğu yerden, aynı süzgeçle okunur */
+              var duties = [];
+              try {
+                var data = null;
+                var dRaw = localStorage.getItem("mesai-hesabi-gorevler-v2");
+                var nRaw = localStorage.getItem("mesai-hesabi-notlar-v2");
+                if (dRaw || nRaw) {
+                  data = {};
+                  if (dRaw) { var dd = JSON.parse(dRaw); if (dd) data.duties = dd.duties; }
+                } else {
+                  var raw = localStorage.getItem("mesai-hesabi-veri-v1");
+                  if (raw) data = JSON.parse(raw);
+                }
+                if (data && Object.prototype.toString.call(data.duties) === "[object Array]") {
+                  duties = data.duties.filter(function (d) {
+                    return d && typeof d.id === "number" && typeof d.date === "string" && typeof d.title === "string" &&
+                      (typeof d.hours === "number" || d.hours === null);
+                  }).map(function (d) {
+                    return {
+                      date: d.date, title: d.title, hours: d.hours,
+                      selected: d.selected !== false,
+                      start: typeof d.start === "string" ? d.start : "",
+                      end: typeof d.end === "string" ? d.end : "",
+                      endDate: (typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate)) ? d.endDate : "",
+                      matchPeriod: (d.matchPeriod === "gunduz" || d.matchPeriod === "gece") ? d.matchPeriod : "",
+                      macV2: d.macV2 === true,
+                      odeneksiz: d.odeneksiz === true
+                    };
+                  });
+                }
+              } catch (e) { duties = []; }
+              /* Açılışta ay, ana hesapta olduğu gibi içinde bulunulan aydır */
+              var nowD = new Date();
+              var now = nowD.getTime();
+              var y = nowD.getFullYear(), m = nowD.getMonth() + 1;
+              var ymKey = y + "-" + pad(m);
+              var total = 0, days = new Date(y, m, 0).getDate();
+              for (var di = 1; di <= days; di++) {
+                var sKey = dateStr(y, m, di), g = new Date(y, m - 1, di).getDay();
+                if (g === 0 || g === 6) continue;
+                if (HOL[sKey]) continue;
+                total += (g === 4) ? 9 : 7.5;
+              }
+              var target = total * 0.25;
+              var worked = 0;
+              duties.forEach(function (d) {
+                if (!d.selected || !isCompleted(d, now)) return;
+                /* Toplama sırası ana hesapla aynı: önce görevin
+                   aya düşen kısmı, sonra genel toplam */
+                var dutySum = 0;
+                segments(d).forEach(function (x) {
+                  if (x.date.slice(0, 7) === ymKey) dutySum += x.computed;
+                });
+                worked += dutySum;
+              });
+              var remaining = target - worked;
+              var excess = Math.max(0, worked - target);
+              var pct = target > 0 ? (Math.min(worked, target) / target * 100) : 0;
+              var set = function (id, v, html) {
+                var e = document.getElementById(id);
+                if (e) { if (html) e.innerHTML = v; else e.textContent = v; }
+              };
+              var monthInput = document.getElementById("monthInput");
+              if (monthInput) monthInput.value = ymKey;
+              set("statTotal", fmt(total));
+              set("statTarget", fmt(target));
+              set("statWorked", fmt(worked) + " saat");
+              if (excess > 0.001) {
+                set("statWorkedSub", "ödenecek " + fmt(target) + " saat · " +
+                  "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat ödenmez", true);
+              } else {
+                set("statWorkedSub", "seçili görevler");
+              }
+              var rCard = document.getElementById("statRemainCard");
+              if (remaining < -0.001) {
+                set("statRemain", "0 saat");
+                set("statRemainSub", "hedef tamamlandı");
+                if (rCard) rCard.classList.add("good");
+              } else {
+                set("statRemain", fmt(remaining) + " saat");
+                set("statRemainSub", "daha çalışman gereken");
+                if (rCard) rCard.classList.remove("good");
+              }
+              var fill = document.getElementById("progressFill");
+              if (fill) {
+                fill.style.width = pct + "%";
+                fill.classList.toggle("done", pct >= 99.999);
+              }
+              set("progressPct", "%" + fmtPct(pct));
+              var track = document.getElementById("progressTrack");
+              if (track) track.setAttribute("aria-valuenow", String(Math.round(pct * 100) / 100));
+              if (remaining < -0.001) {
+                set("progressSub", "Ödenecek " + fmt(target) + " saat tamamlandı · " +
+                  "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat ödenmez", true);
+              } else {
+                set("progressSub", fmt(worked) + " saat / " + fmt(target) +
+                  " saat — kalan " + fmt(Math.max(0, remaining)) + " saat.");
+              }
+              var exWrap = document.getElementById("excessProgress");
+              if (exWrap) {
+                if (excess > 0.001) {
+                  var excessPct = target > 0 ? Math.min(100, excess / target * 100) : 100;
+                  exWrap.hidden = false;
+                  var exFill = document.getElementById("excessFill");
+                  if (exFill) exFill.style.width = excessPct + "%";
+                  set("excessHours", "<span class='unpaid-hours'>" + fmt(excess) + "</span> saat fazla, ödenmez", true);
+                  var exTrack = document.getElementById("excessTrack");
+                  if (exTrack) {
+                    exTrack.setAttribute("aria-valuenow", String(Math.round(excessPct * 100) / 100));
+                    exTrack.setAttribute("aria-valuetext", fmt(excess) + " saat fazla, ödenmez");
+                  }
+                } else {
+                  exWrap.hidden = true;
+                }
+              }
+              var praise = document.getElementById("excessPraise");
+              if (praise) praise.hidden = !(-remaining > 10.001);
+              try { localStorage.removeItem("polis-mesai-ozet-v1"); } catch (e) {}
+            } catch (e) {}
+            document.documentElement.classList.remove("ozet-bekliyor");
+          })();
+        </script>
       </section>
 
       <div class="backup-reminder app-only" id="backupReminder" hidden>
@@ -21917,7 +22204,7 @@
         el.hidden = !(-remaining > 10.001);
       }
 
-      function render() {
+      function render(deferHeavy) {
         var ym = monthOf();
         var total = monthMesai(ym.y, ym.m);
         var target = total * 0.25;
@@ -21963,9 +22250,6 @@
         /* Döviz karşılığı kutucukları toplam kazançla (Toplam
            Alacağın dahil) ve Gizle durumuyla birlikte güncellenir. */
         updateFxEarnings(earnings.grandTotal, earnings.fixedTotal);
-        /* Görevlerin döviz karşısındaki değişimi grafiği ve yapay zekâ
-           yorumu da aynı kazançlarla güncellenir. */
-        updateFxChart(ym, monthDuties, earnings);
         /* Tahmini ödeme zamanı: ek mesailer genellikle 3 ay
            geriden gelir, 3 ay veya daha fazla gecikebilir; seçili
            ayın 3 ay sonrasının adı yazılır (yıl aşımında ay adı
@@ -22065,6 +22349,26 @@
         }
         updateExcessPraise(ym, remaining);
 
+        /* v277: saat özeti açılışta erken betikle gerçek hesapla
+           yazılır; ana hesap burada son sözü söyler, gizleme kalkar.
+           Saklanan özet kopyası kullanılmaz, eski kopya silinir */
+        document.documentElement.classList.remove("ozet-bekliyor");
+        try { localStorage.removeItem("polis-mesai-ozet-v1"); } catch (e) {}
+        /* İlk dolum animasyonsuzdur; sonraki değişiklikler eskisi gibi akar */
+        if (fillEl && fillEl.classList.contains("ilk-dolum")) {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              fillEl.classList.remove("ilk-dolum");
+              if (excessFill) excessFill.classList.remove("ilk-dolum");
+            });
+          });
+        }
+
+        var renderHeavy = function () {
+        /* Görevlerin döviz karşısındaki değişimi grafiği ve yapay zekâ
+           yorumu da aynı kazançlarla güncellenir. */
+        updateFxChart(ym, monthDuties, earnings);
+
         lastDutyTimeSig = dutyTimeSig(state.duties);
         var mSig = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties) +
           "#" + dutyTimeSig(monthDuties);
@@ -22079,6 +22383,15 @@
         if (sigChanged("suggest", ym.y + "-" + ym.m + "#" + state.duties.map(function (d) { return d.date + "|" + d.title; }).join(";"))) renderSuggestions();
         scheduleSave("duties");
         updateBackupInfo();
+        };
+        if (deferHeavy) {
+          /* v277: açılışta saat özeti önce boyanır; takvim, grafikler,
+             görev listesi ve dergi gibi ağır bölümler ilk boyamadan
+             sonra çizilir, özeti bekletmez */
+          requestAnimationFrame(function () { setTimeout(renderHeavy, 0); });
+        } else {
+          renderHeavy();
+        }
       }
 
       /* Görev saati gelince / bitişi geçince ekran kendiliğinden
@@ -42909,9 +43222,10 @@ function mpAddAsDuty(id) {
         document.getElementById("dutyDate").value = "";
         document.getElementById("dutyEndDate").value = "";
         clearDutyNotifications();
-        render();
+        render(true);
         refreshHoursField();
-        renderNotes();
+        /* Notlar da saat özetinin ilk boyamasını bekletmez */
+        requestAnimationFrame(function () { setTimeout(renderNotes, 0); });
         /* Bugün doğum günü (yalnızca doğum gününde) veya
            hatırlatma varsa amblemli pencere kendiliğinden çıkar;
            ardından süresi geçmiş tiksiz görev uyarısı sıraya
