@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T00:56:00+02:00",
+ "guncelleme": "2027-01-01T01:01:56+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (fikstür/saha/skor/puan yedeği)",
  "ligler": [
   {
@@ -2225,7 +2225,7 @@
      "erteleme": true,
      "tarihBekleniyor": true,
      "eskiTarih": "2026-12-26",
-     "ertelemeSebepArama": "2026-12-31T02:06:21+02:00"
+     "ertelemeSebepArama": "2027-01-01T00:56:31+02:00"
     }
    ]
   },
