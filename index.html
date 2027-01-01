@@ -598,6 +598,7 @@
       .salary-money-box .salary-save {
         flex: 0 0 auto; min-width: 5.6rem; height: 2.5rem; min-height: 2.5rem;
         padding: 6px 11px; border-radius: 10px; font-size: .95rem; font-weight: 900;
+        color: #ffffff; background: #0a2342; border: 1px solid #c0cad2;
       }
       .salary-save[disabled] { opacity: .65; cursor: wait; }
       /* Net maaş görünürlüğü (göz simgesi): ek mesai kilidinden
@@ -633,8 +634,8 @@
       .salary-money-box .salary-reset {
         flex: 0 0 auto; min-width: 0; height: 2rem; min-height: 2rem;
         padding: 3px 8px; font: inherit; font-size: .78rem; font-weight: 800;
-        color: var(--danger); background: var(--card);
-        border: 1.5px solid var(--danger); border-radius: 999px;
+        color: #ffffff; background: #0a2342;
+        border: 1px solid #c0cad2; border-radius: 999px;
         cursor: pointer; white-space: nowrap;
         -webkit-tap-highlight-color: transparent;
       }
@@ -653,7 +654,7 @@
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
       .salary-reset-delete { color: #ffffff; background: var(--danger); border: 1.5px solid var(--danger); }
-      .salary-reset-cancel { color: var(--primary-dark); background: var(--card); border: 1.5px solid var(--primary); }
+      .salary-reset-cancel { color: #ffffff; background: #0a2342; border: 1px solid #c0cad2; }
       /* Göreve başlama dönemi seçimi: maaş kutusunun hemen
          altında yan yana iki düğme; seçili dönem mavi/açık,
          diğeri gri durur. Kullanıcı dönemini seçip net maaşını
@@ -683,20 +684,20 @@
          çerçeveyle durur. */
       .salary-cal {
         margin-top: 8px; padding: 8px;
-        border: 2px solid #0a2a5e; border-radius: 11px;
-        background: var(--primary-soft);
-        box-shadow: 0 2px 0 #0a2a5e, 0 3px 8px rgba(0, 0, 0, .18);
+        border: 1px solid #c0cad2; border-radius: 11px;
+        background: #142839;
+        box-shadow: none;
       }
       .salary-cal[hidden] { display: none !important; }
       .salary-cal-toggle {
         display: flex; align-items: center; justify-content: center; gap: 6px;
         width: 100%; min-height: 2.9rem; padding: 9px 20px;
         font: inherit; font-size: 1rem; font-weight: 900;
-        color: #ffffff; background: var(--primary);
-        border: 1.5px solid var(--primary); border-radius: 12px;
+        color: #ffffff; background: #0a2342;
+        border: 1px solid #c0cad2; border-radius: 12px;
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
-      .salary-cal-toggle[aria-expanded="true"] { background: var(--primary-dark); border-color: var(--primary-dark); }
+      .salary-cal-toggle[aria-expanded="true"] { background: #123a5c; border-color: #c0cad2; }
       .salary-cal-toggle[disabled] { opacity: .65; cursor: wait; }
       .salary-cal-toggle svg { flex: 0 0 auto; width: 16px; height: 16px; }
       .salary-cal-done { display: block; margin-top: 5px; font-size: .92rem; line-height: 1.35; font-weight: 900; color: var(--good); }
@@ -8367,6 +8368,12 @@
       #gemiCard>.collapse-toggle{background:#0a2342;color:#ffffff;border:1px solid #c0cad2}
       #gemiCard>.collapse-toggle .title-icon{color:#ffffff}
       #gemiCard>.collapse-toggle .collapse-icon{background:transparent;border:1px solid #c0cad2;color:#ffffff}
+      /* v344: EK GÖREV LİSTESİ ve DÖVİZ KURLARI başlıkları da
+         diğer ana başlıklarla aynı; altın çerçeve/yazı yok.
+         (Eski kurallar --primary-dark ile altın veriyordu.) */
+      #enteredCard>.collapse-toggle,#fxSection>.collapse-toggle{background:#0a2342;color:#ffffff;border:1px solid #c0cad2;border-radius:12px;outline:none;box-shadow:none;padding:10px 12px}
+      #enteredCard>.collapse-toggle .title-icon{color:#ffffff}
+      #enteredCard>.collapse-toggle .collapse-icon,#fxSection>.collapse-toggle .collapse-icon{background:transparent;border:1px solid #c0cad2;color:#ffffff}
       #gemiBody .gemi-bolum.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-katla-baslik{background:#0a2342;border-radius:11px}
@@ -8815,6 +8822,138 @@
       </section>
 
       </div>
+
+      <script>
+      /* v343 (Caner): sayfa açılınca takvim kapanıp açılıyordu.
+         Sebep: takvim ızgarası boş geliyor, ana betik ayrıştırılıp
+         ilk hesap bitince (ağır bölümler ilk boyamadan sonraya
+         bırakıldığı için) doluyordu; kart önce kısa, sonra tam
+         boy görünüyordu. Bu küçük betik takvimin hemen arkasında
+         çalışır, içinde bulunulan ayı saklı görev/işaretlerle
+         ilk boyamadan önce aynı boyda çizer; ana betik sonra
+         aynı takvimi kendi çizimiyle değiştirir, boy değişmez. */
+      (function () {
+        try {
+          var grid = document.getElementById("calGrid");
+          if (!grid || grid.children.length) return;
+          var HOL = {"2025-01-01": "Yılbaşı", "2025-03-30": "Ramazan Bayramı", "2025-03-31": "Ramazan Bayramı", "2025-04-01": "Ramazan Bayramı", "2025-04-23": "Ulusal Egemenlik ve Çocuk Bayramı", "2025-05-01": "Emek ve Dayanışma Günü", "2025-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı", "2025-06-06": "Kurban Bayramı", "2025-06-07": "Kurban Bayramı", "2025-06-08": "Kurban Bayramı", "2025-06-09": "Kurban Bayramı", "2025-07-15": "Demokrasi ve Millî Birlik Günü", "2025-07-20": "Barış ve Özgürlük Bayramı", "2025-08-01": "Toplumsal Direniş Bayramı", "2025-08-30": "Zafer Bayramı", "2025-10-29": "Türkiye Cumhuriyet Bayramı", "2025-11-15": "KKTC Cumhuriyet Bayramı", "2026-01-01": "Yılbaşı", "2026-03-20": "Ramazan Bayramı", "2026-03-21": "Ramazan Bayramı", "2026-03-22": "Ramazan Bayramı", "2026-04-23": "Ulusal Egemenlik ve Çocuk Bayramı", "2026-05-01": "Emek ve Dayanışma Günü", "2026-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı", "2026-05-27": "Kurban Bayramı", "2026-05-28": "Kurban Bayramı", "2026-05-29": "Kurban Bayramı", "2026-05-30": "Kurban Bayramı", "2026-07-15": "Demokrasi ve Millî Birlik Günü", "2026-07-20": "Barış ve Özgürlük Bayramı", "2026-08-01": "Toplumsal Direniş Bayramı", "2026-08-30": "Zafer Bayramı", "2026-10-29": "Türkiye Cumhuriyet Bayramı", "2026-11-15": "KKTC Cumhuriyet Bayramı", "2027-01-01": "Yılbaşı", "2027-03-09": "Ramazan Bayramı", "2027-03-10": "Ramazan Bayramı", "2027-03-11": "Ramazan Bayramı", "2027-04-23": "Ulusal Egemenlik ve Çocuk Bayramı", "2027-05-01": "Emek ve Dayanışma Günü", "2027-05-16": "Kurban Bayramı", "2027-05-17": "Kurban Bayramı", "2027-05-18": "Kurban Bayramı", "2027-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı / Kurban Bayramı", "2027-07-15": "Demokrasi ve Millî Birlik Günü", "2027-07-20": "Barış ve Özgürlük Bayramı", "2027-08-01": "Toplumsal Direniş Bayramı", "2027-08-30": "Zafer Bayramı", "2027-10-29": "Türkiye Cumhuriyet Bayramı", "2027-11-15": "KKTC Cumhuriyet Bayramı", "2028-01-01": "Yılbaşı", "2028-02-26": "Ramazan Bayramı", "2028-02-27": "Ramazan Bayramı", "2028-02-28": "Ramazan Bayramı", "2028-04-23": "Ulusal Egemenlik ve Çocuk Bayramı", "2028-05-01": "Emek ve Dayanışma Günü", "2028-05-05": "Kurban Bayramı", "2028-05-06": "Kurban Bayramı", "2028-05-07": "Kurban Bayramı", "2028-05-08": "Kurban Bayramı", "2028-05-19": "Atatürk'ü Anma, Gençlik ve Spor Bayramı", "2028-07-15": "Demokrasi ve Millî Birlik Günü", "2028-07-20": "Barış ve Özgürlük Bayramı", "2028-08-01": "Toplumsal Direniş Bayramı", "2028-08-30": "Zafer Bayramı", "2028-10-29": "Türkiye Cumhuriyet Bayramı", "2028-11-15": "KKTC Cumhuriyet Bayramı"};
+          var MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+          function pad(n) { return (n < 10 ? "0" : "") + n; }
+          function key(y, m, d) { return y + "-" + pad(m) + "-" + pad(d); }
+          function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+          function parseK(k) { var q = String(k).split("-"); return new Date(+q[0], +q[1] - 1, +q[2]); }
+          function addDays(k, n) { var dt = parseK(k); dt.setDate(dt.getDate() + n); return key(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()); }
+          function norm(t) { return String(t || "").toLocaleLowerCase("tr-TR").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c"); }
+          var duties = [];
+          try {
+            var data = null;
+            var dRaw = localStorage.getItem("mesai-hesabi-gorevler-v2");
+            var nRaw = localStorage.getItem("mesai-hesabi-notlar-v2");
+            if (dRaw || nRaw) { data = {}; if (dRaw) { var dd = JSON.parse(dRaw); if (dd) data.duties = dd.duties; } }
+            else { var raw = localStorage.getItem("mesai-hesabi-veri-v1"); if (raw) data = JSON.parse(raw); }
+            if (data && Object.prototype.toString.call(data.duties) === "[object Array]") {
+              duties = data.duties.filter(function (d) {
+                return d && typeof d.date === "string" && typeof d.title === "string";
+              });
+            }
+          } catch (e) { duties = []; }
+          var marks = {};
+          try { marks = JSON.parse(localStorage.getItem("mesai-hesabi-takvim-v1") || "{}") || {}; } catch (e) { marks = {}; }
+          var leaves = Object.prototype.toString.call(marks.leaves) === "[object Array]" ? marks.leaves : [];
+          var bdays = Object.prototype.toString.call(marks.birthdays) === "[object Array]" ? marks.birthdays : [];
+          var rems = Object.prototype.toString.call(marks.reminders) === "[object Array]" ? marks.reminders : [];
+          var workedOv = marks.workedOverrides && typeof marks.workedOverrides === "object" ? marks.workedOverrides : {};
+          function endOffset(d) {
+            if (typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate) && d.date) {
+              return Math.max(0, Math.round((parseK(d.endDate) - parseK(d.date)) / 86400000));
+            }
+            if (d.start && d.end && d.end <= d.start) return 1;
+            return 0;
+          }
+          function observed(day, month, year) {
+            if (month === 2 && day === 29 && new Date(year, 1, 29).getMonth() !== 1) return { day: 28, month: 2 };
+            return { day: day, month: month };
+          }
+          var now = new Date();
+          var y = now.getFullYear(), m = now.getMonth() + 1;
+          var title = document.getElementById("calTitle");
+          if (title) title.textContent = (MONTHS[m - 1] + " " + y + " takvimi").toLocaleUpperCase("tr-TR");
+          var first = new Date(y, m - 1, 1);
+          var startBlank = (first.getDay() + 6) % 7;
+          var days = new Date(y, m, 0).getDate();
+          var trailing = (7 - ((startBlank + days) % 7)) % 7;
+          var todayStr = key(y, m, now.getDate());
+          var html = "";
+          for (var d = 1 - startBlank; d <= days + trailing; d++) {
+            var cd = new Date(y, m - 1, d);
+            var s = key(cd.getFullYear(), cd.getMonth() + 1, cd.getDate());
+            var other = d < 1 || d > days;
+            var wknd = cd.getDay() === 0 || cd.getDay() === 6;
+            var leave = null;
+            leaves.forEach(function (x) { if (!leave && x && s >= x.start && s <= x.end) leave = x; });
+            var dayB = bdays.filter(function (b) {
+              if (!b) return false;
+              var o = observed(b.day, b.month, cd.getFullYear());
+              return o.day === cd.getDate() && o.month === cd.getMonth() + 1;
+            });
+            var dayR = rems.filter(function (r) {
+              if (!r || typeof r.date !== "string") return false;
+              if (!r.yearly) return r.date === s;
+              var rp = r.date.split("-");
+              var o = observed(+rp[2], +rp[1], cd.getFullYear());
+              return o.day === cd.getDate() && o.month === cd.getMonth() + 1;
+            });
+            var dayD = duties.filter(function (x) {
+              return x.date <= s && s <= addDays(x.date, endOffset(x));
+            });
+            var cls = "cal-day" + (other ? " other-month" : "") + (wknd ? " weekend" : "") +
+              (HOL[s] ? " holiday" : "") + (s === todayStr ? " today" : "") +
+              (leave ? " leave-day" : "") + (dayD.length ? " has-duty" : "");
+            var numCls = workedOv[s] === true ? " worked" : dayB.length ? " bday" : leave ? " leave-num" : dayR.length ? " rem-num" : "";
+            var cell = "<span class='dnum" + numCls + "'>" + cd.getDate() + "</span>";
+            if (HOL[s]) cell += "<span class='hol'>" + esc(HOL[s]) + "</span>";
+            if (leave) cell += "<span class='tag info-leave'>Yıllık izin" + (leave.note ? " · " + esc(leave.note) : "") + "</span>";
+            dayB.forEach(function (b) { cell += "<span class='tag info-bday'>Doğum günü: " + esc(b.name || "") + "</span>"; });
+            dayR.forEach(function (r) {
+              cell += "<span class='tag info-rem'" + (r.color ? " style='color:" + esc(r.color) + "'" : "") + ">" + esc(r.text || "") + "</span>";
+            });
+            dayD.forEach(function (x) {
+              var label = String(x.title);
+              var nTitle = norm(label);
+              if (nTitle.split(/[^a-z0-9]+/).indexOf("mac") !== -1 &&
+                  nTitle.indexOf("gunduz") === -1 && nTitle.indexOf("gece") === -1) {
+                var period = "";
+                if (x.start) {
+                  var q = String(x.start).split(":");
+                  var h = Math.floor(((+q[0] || 0) * 60 + (+q[1] || 0) + 30) / 60) % 24;
+                  period = (h >= 18 || h < 6) ? "Gece Maçı" : "Gündüz Maçı";
+                } else if (x.matchPeriod === "gunduz") period = "Gündüz Maçı";
+                else if (x.matchPeriod === "gece") period = "Gece Maçı";
+                if (period) label += " (" + period + ")";
+              }
+              var lab = esc(label);
+              if (x.start) {
+                var t, off = endOffset(x);
+                if (off > 0 && x.end) {
+                  if (s === x.date) t = x.start + " – 24:00";
+                  else if (s === addDays(x.date, off)) t = "00:00 – " + x.end;
+                  else t = "00:00 – 24:00";
+                } else if (off > 0) {
+                  t = s === x.date ? x.start + " –" : "devam";
+                } else {
+                  t = x.start + (x.end ? " – " + x.end : "");
+                }
+                lab += "<span class='ttime'>" + esc(t) + "</span>";
+              }
+              var tagCls = x.selected === false ? " off" : "";
+              cell += "<span class='tag" + tagCls + "'>" + lab + "</span>";
+            });
+            html += "<div class='" + cls + "' data-date='" + s + "'>" + cell + "</div>";
+          }
+          grid.innerHTML = html;
+        } catch (e) { /* erken çizim olmazsa ana betik eskisi gibi çizer */ }
+      })();
+      </script>
 
       <section class="card collapsible app-only" aria-label="Ek Görev Listesi" id="enteredCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="enteredBody">
@@ -22938,9 +23077,16 @@
         updateBackupInfo();
         };
         if (deferHeavy) {
-          /* v277: açılışta saat özeti önce boyanır; takvim, grafikler,
+          /* v277: açılışta saat özeti önce boyanır; grafikler,
              görev listesi ve dergi gibi ağır bölümler ilk boyamadan
-             sonra çizilir, özeti bekletmez */
+             sonra çizilir, özeti bekletmez.
+             v343 (Caner): takvim bu ertelemeye girmez; ilk boyamada
+             tam boyunda açık gelir, kapanıp açılma titremesi olmaz.
+             İmza burada işlenir, ağır çizim takvimi yeniden çizmez. */
+          var calSigIlk = ym.y + "-" + ym.m + "#" + dutiesSig(monthDuties) +
+            "#" + dutyTimeSig(monthDuties) + "#" + calMarksSig() + "#" +
+            (calMarkMode ? 1 : 0) + "#" + todayKey();
+          if (sigChanged("calendar", calSigIlk)) renderCalendar(ym, monthDuties);
           requestAnimationFrame(function () { setTimeout(renderHeavy, 0); });
         } else {
           renderHeavy();
