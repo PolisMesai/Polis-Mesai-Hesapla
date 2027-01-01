@@ -8094,6 +8094,9 @@
       .gemi-dugme.ikinci{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0}
       .gemi-harita{display:block;width:100%;max-width:100%;height:auto;background:#0a1a2b;border-radius:10px}
       .gemi-katla{padding:0;overflow:hidden}
+      /* v300 (Caner): açılan başlık ekranın üstünde,
+         üstte küçük boşlukla görünür. */
+      #gemiBody .gemi-katla{display:block;scroll-margin-top:.6rem}
       .gemi-katla-baslik{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:none;border:none;color:#f0f4f7;text-align:left;padding:.75rem;cursor:pointer;font:inherit}
       .gemi-katla-baslik>span:first-child{min-width:0;overflow-wrap:anywhere}
       .gemi-katla-baslik .gemi-katla-ad{color:#e8b237;font-weight:800;font-size:.95rem;overflow-wrap:break-word;word-break:normal}
@@ -46293,8 +46296,21 @@ function mpAddAsDuty(id) {
                 limanSadelestir(g.hedef) };
           });
         }
-        return bolum("Gelen Gemiler", gelenListe(0), gelenListe(1), false) +
-          bolum("Giden Gemiler", gidenListe(0), gidenListe(1), true);
+        /* v300: iki başlık da her durumda görünür; bilgi
+           hesabında hata olsa bile başlık "Beklenen gemi
+           yok" ile çizilir, biri diğerini düşürmez. */
+        var gelenHtml, gidenHtml;
+        try {
+          gelenHtml = bolum("Gelen Gemiler", gelenListe(0), gelenListe(1), false);
+        } catch (e) {
+          gelenHtml = bolum("Gelen Gemiler", [], [], false);
+        }
+        try {
+          gidenHtml = bolum("Giden Gemiler", gidenListe(0), gidenListe(1), true);
+        } catch (e) {
+          gidenHtml = bolum("Giden Gemiler", [], [], true);
+        }
+        return gelenHtml + gidenHtml;
       }
       function yogunlukHtml() {
         var sayilar = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
@@ -46448,6 +46464,49 @@ function mpAddAsDuty(id) {
         }
         return h + "</div>";
       }
+      /* v300 (Caner): hangi başlık veya alt başlık
+         açılırsa o başlık sayfanın üst tarafında
+         gözüksün. Çizimden sonra başlığa kaydırılır;
+         üstte küçük boşluk scroll-margin-top ile kalır. */
+      function basligaKaydir(bul) {
+        var kaydir = function () {
+          var kap = document.getElementById("gemiIcerik");
+          if (!kap) return;
+          var el = bul(kap);
+          if (el && el.scrollIntoView) {
+            try {
+              el.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (e) { el.scrollIntoView(); }
+          }
+        };
+        if (window.requestAnimationFrame) {
+          requestAnimationFrame(function () { setTimeout(kaydir, 30); });
+        } else {
+          setTimeout(kaydir, 30);
+        }
+      }
+      function katBasligiBul(anahtar) {
+        return function (kap) {
+          var bulunan = null;
+          kap.querySelectorAll("[data-kat]").forEach(function (b) {
+            if (!bulunan && b.getAttribute("data-kat") === anahtar) {
+              bulunan = b.closest(".gemi-katla") || b;
+            }
+          });
+          return bulunan;
+        };
+      }
+      function gemiBasligiBul(mmsi) {
+        return function (kap) {
+          var bulunan = null;
+          kap.querySelectorAll("[data-gemi-kat]").forEach(function (b) {
+            if (!bulunan && b.getAttribute("data-gemi-kat") === mmsi) {
+              bulunan = b.closest(".gemi-katla") || b;
+            }
+          });
+          return bulunan;
+        };
+      }
       function ciz() {
         var kap = document.getElementById("gemiIcerik");
         if (!kap) return;
@@ -46517,6 +46576,7 @@ function mpAddAsDuty(id) {
             var m = b.getAttribute("data-gemi-kat");
             acikGemi = (acikGemi === m) ? null : m;
             ciz();
+            if (acikGemi === m) basligaKaydir(gemiBasligiBul(m));
           });
         });
         kap.querySelectorAll("[data-kat]").forEach(function (b) {
@@ -46533,6 +46593,7 @@ function mpAddAsDuty(id) {
             if (grup === "ana" && anahtar !== "ana|Gemiler") acikGemi = null;
             if (!acilacak && anahtar === "ana|Gemiler") acikGemi = null;
             ciz();
+            if (acilacak) basligaKaydir(katBasligiBul(anahtar));
           });
         });
       }
