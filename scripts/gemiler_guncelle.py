@@ -30,6 +30,16 @@ sayılır; engel çıkarsa durulur, aşılmaya çalışılmaz,
 eski kayıt korunur. (Erk Akdeniz ve Via Mare VesselFinder'da
 bayat "seyirde" görünürken MarineTraffic'te Taşucu'nda
 bağlıydı; Caner'in düzeltmesiyle eklendi.)
+
+Elle doğrulanmış durum (Caner, 2027-01-01): Erk Akdeniz
+ve Via Mare VesselFinder'da güncel değil "seyirde"
+görünürken gerçekte Taşucu'nda bağlıydı (MarineTraffic'ten
+elle doğrulandı). VesselFinder konumu doğrulamadan eskiyse
+bağlı/Taşucu gösterilir; daha yeni konum gelirse normal
+akış geçerlidir (gemi hareket ederse kendiliğinden
+güncellenir). Genel kural: konumu 24 saatten eski ve varış
+saati geçmiş gemi "seyirde" gösterilmez; durumu
+bilinmiyor, son bilinen durum işaretlenir.
 """
 import html as html_mod
 import json
@@ -63,6 +73,13 @@ BASLIKLAR = {
 
 AYLAR_EN = {"Jan": 0, "Feb": 1, "Mar": 2, "Apr": 3, "May": 4, "Jun": 5,
             "Jul": 6, "Aug": 7, "Sep": 8, "Oct": 9, "Nov": 10, "Dec": 11}
+
+# Elle doğrulanmış bağlı durumu: mmsi -> (liman, doğrulama ms UTC)
+# 2027-01-01 07:15 UTC (09:15 KKTC) MarineTraffic'ten elle bakıldı.
+ELLE_DOGRULANAN = {
+    "271054648": ("Tasucu", 1798787700000),  # ERK AKDENIZ
+    "271055018": ("Tasucu", 1798787700000),  # VIA MARE
+}
 
 ZAMAN_ASIMI_SN = 15
 ARALIK_SN = 1.2
@@ -256,6 +273,30 @@ def marine_traffic_yedegi(gemiler, simdi_ms):
                 g.pop("eta", None)
 
 
+def durum_duzeltmeleri(gemiler, simdi_ms):
+    """Elle doğrulanmış durum + eski seyir kuralı (Caner)."""
+    for g in gemiler:
+        if g.get("hata"):
+            continue
+        dogrulama = ELLE_DOGRULANAN.get(g.get("mmsi"))
+        if dogrulama and g.get("konumZaman") and g["konumZaman"] < dogrulama[1]:
+            g["durum"] = "bagli"
+            g["liman"] = dogrulama[0]
+            g["hedef"] = dogrulama[0]
+            g["hiz"] = 0
+            g["kaynak"] = "MarineTraffic (elle doğrulandı)"
+            g["konumZaman"] = dogrulama[1]
+            g.pop("eta", None)
+        # Genel kural: konumu 24 saatten eski ve varış saati
+        # geçmiş gemi "seyirde" gösterilmez.
+        if (g.get("durum") == "seyirde" and g.get("konumZaman")
+                and simdi_ms - g["konumZaman"] > 24 * 3600000
+                and g.get("eta") and g["eta"] < simdi_ms):
+            g["sonBilinenDurum"] = "seyirde"
+            g["durum"] = "bilinmiyor"
+            g.pop("hiz", None)
+
+
 def gemileri_cek(simdi_ms):
     gemiler = []
     engel = False
@@ -285,8 +326,10 @@ def gemileri_cek(simdi_ms):
         if ayristirilan.get("hata") == "engel":
             engel = True
             break
+    durum_duzeltmeleri(gemiler, simdi_ms)
     if not engel:
         marine_traffic_yedegi(gemiler, simdi_ms)
+        durum_duzeltmeleri(gemiler, simdi_ms)
     return gemiler, engel
 
 
@@ -338,6 +381,7 @@ def main():
             elif yeni:
                 birlesik.append(yeni)
         gemiler = birlesik
+        durum_duzeltmeleri(gemiler, simdi_ms)
         durum_notu = ("Bazı gemilerin güncel bilgisi alınamadı; "
                       "son bilinen bilgi gösteriliyor.")
 
