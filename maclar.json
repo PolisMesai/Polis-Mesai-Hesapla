@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T14:06:38+02:00",
+ "guncelleme": "2027-01-01T14:16:19+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2029,7 +2029,7 @@
      "erteleme": true,
      "tarihBekleniyor": true,
      "eskiTarih": "2026-12-26",
-     "ertelemeSebepArama": "2027-01-01T00:56:31+02:00"
+     "ertelemeSebepArama": "2027-01-01T14:10:52+02:00"
     }
    ]
   },
@@ -3036,7 +3036,7 @@
      "saat": "14:30",
      "ev": "Çello Dikmen Gücü SK",
      "dep": "Taşkent TSK",
-     "saha": "Dikmen Dr. Fazıl Küçük Stadı",
+     "saha": "Pınarbaşı Stadı",
      "skorEv": null,
      "skorDep": null,
      "durum": "oynanacak",
