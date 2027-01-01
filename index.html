@@ -8064,7 +8064,7 @@
       #gemiBody{overflow-x:hidden;overflow-wrap:break-word}
       .gemi-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
       .gemi-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-      /* v285: süzme balonları kaldırıldı; Yenile ayrı satırda sağda */
+      /* v285: süzme balonları kaldırıldı; v295: Yenile Kapat'ın üstünde sağda */
       .gemi-yenile-satir{display:flex;justify-content:flex-end;margin:.5rem 0}
       .gemi-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .gemi-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
@@ -8143,6 +8143,12 @@
       .gemi-kars-satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem;padding:.22rem 0;border-top:1px solid #33506b;font-size:.85rem}
       .gemi-kars-satir .etiket{color:#aeb9c4;overflow-wrap:break-word;word-break:normal}
       .gemi-kars-satir .deger{text-align:right;overflow-wrap:break-word;word-break:normal}
+      /* Bugün/Yarın gelecek gemi satırları: açık mavi sol çizgi. */
+      .gemi-gelgit-satir{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:#142839;border:1px solid #33506b;border-left:5px solid #7fd4ff;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0}
+      .gemi-gelgit-bilgi{min-width:0;overflow-wrap:break-word;word-break:normal}
+      .gemi-gelgit-ad{color:#e8b237;font-weight:800;overflow-wrap:break-word;word-break:normal}
+      .gemi-gelgit-rota{color:#c7d2dc;font-size:.85rem;margin-top:.12rem;overflow-wrap:break-word;word-break:normal}
+      .gemi-gelgit-saat{flex:none;color:#f0f4f7;font-weight:800;font-size:1rem}
 
       /* HAVA DURUMU (v281) */
       #havaBody,#havaBody *{box-sizing:border-box;min-width:0}
@@ -46186,39 +46192,59 @@ function mpAddAsDuty(id) {
         return h + "</div>";
       }
 
+      /* v297 (Caner): eski düzen. Bugün Gelecek Gemiler ve
+         Yarın Beklenen Gemiler; hedefi Kıbrıs limanı, seyirde
+         ve ETA'sı bugün/yarın olan gemiler. Bilgi yoksa
+         "Beklenen gemi yok" yazar. */
       function bugunYarinHtml() {
         var simdi = Date.now(), p = kktcParcalar(simdi);
         function ayniGun(t, ekGun) {
+          if (!t) return false;
           var q = kktcParcalar(t);
           var hedef = new Date(Date.UTC(p.yil, p.ay - 1, p.gun + ekGun));
-          return q.yil === hedef.getUTCFullYear() && q.ay === hedef.getUTCMonth() + 1 &&
+          return q.yil === hedef.getUTCFullYear() &&
+            q.ay === hedef.getUTCMonth() + 1 &&
             q.gun === hedef.getUTCDate();
         }
-        function liste(ekGun, baslik) {
-          var gelenler = GEMILER.map(function (x) { return durum.guncel[x.mmsi]; })
-            .filter(function (g) {
-              return g && g.durum === "seyirde" && g.eta && ayniGun(g.eta, ekGun);
-            }).sort(function (a, b) { return a.eta - b.eta; });
-          var h = "<h4>" + baslik + "</h4><div class=\"gemi-alt\">";
-          h += gelenler.length ? gelenler.map(function (g) {
-            return saatYaz(g.eta) + " · " + esc(gorunenAd(g.ad)) + " → " + esc(g.hedef || "");
-          }).join("<br>") : "Beklenen gemi yok";
-          return h + "</div>";
+        function kibrisLimani(ad) {
+          return ad === "Gazimağusa" || ad === "Girne";
         }
-        function ozet(ekGun) {
-          var gelenler = GEMILER.map(function (x) { return durum.guncel[x.mmsi]; })
+        function gelenler(ekGun) {
+          return GEMILER.map(function (x) { return durum.guncel[x.mmsi]; })
             .filter(function (g) {
-              return g && g.durum === "seyirde" && g.eta && ayniGun(g.eta, ekGun);
+              return g && g.durum === "seyirde" && kibrisLimani(g.hedef) &&
+                g.eta && ayniGun(g.eta, ekGun);
             }).sort(function (a, b) { return a.eta - b.eta; });
-          return gelenler.length
-            ? saatYaz(gelenler[0].eta) + " · " + gorunenAd(gelenler[0].ad) + " → " + (gelenler[0].hedef || "") +
-              (gelenler.length > 1 ? " · +" + (gelenler.length - 1) + " gemi" : "")
+        }
+        function satir(g, zaman, rota) {
+          return '<div class="gemi-gelgit-satir">' +
+            '<div class="gemi-gelgit-bilgi">' +
+            '<div class="gemi-gelgit-ad">' + esc(gorunenAd(g.ad)) + "</div>" +
+            '<div class="gemi-gelgit-rota">' + esc(rota) + "</div></div>" +
+            '<div class="gemi-gelgit-saat">' + saatYaz(zaman) + "</div></div>";
+        }
+        function bolum(baslik, liste) {
+          var ozet = liste.length
+            ? saatYaz(liste[0].zaman) + " · " + gorunenAd(liste[0].g.ad) +
+              " · " + liste[0].rota +
+              (liste.length > 1 ? " · +" + (liste.length - 1) + " gemi" : "")
             : "Beklenen gemi yok";
+          var ic = liste.length
+            ? liste.map(function (x) {
+                return satir(x.g, x.zaman, x.rota);
+              }).join("")
+            : '<p class="gemi-not">Beklenen gemi yok</p>';
+          return katlanir(baslik, ozet, "ana",
+            '<div class="gemi-bolum"><h3>' + baslik + "</h3>" + ic + "</div>");
         }
-        return katlanir("Bugün Gelecek Gemiler", ozet(0), "ana",
-            '<div class="gemi-bolum"><h3>Bugün Gelecek Gemiler</h3>' + liste(0, "Bugün Gelecekler") + "</div>") +
-          katlanir("Yarın Beklenen Gemiler", ozet(1), "ana",
-            '<div class="gemi-bolum"><h3>Yarın Beklenen Gemiler</h3>' + liste(1, "Yarın Beklenenler") + "</div>");
+        function gelenListe(ekGun) {
+          return gelenler(ekGun).map(function (g) {
+            return { g: g, zaman: g.eta,
+              rota: (g.sonLiman ? g.sonLiman + " → " : "") + g.hedef };
+          });
+        }
+        return bolum("Bugün Gelecek Gemiler", gelenListe(0)) +
+          bolum("Yarın Beklenen Gemiler", gelenListe(1));
       }
       function yogunlukHtml() {
         var sayilar = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
@@ -46386,8 +46412,6 @@ function mpAddAsDuty(id) {
           (durum.sonHata ? "<br>" + esc(durum.sonHata) +
             "; son bilinen bilgi gösteriliyor." : "") +
           "</p>";
-        h += '<div class="gemi-yenile-satir">' +
-          '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
         /* Sıralama: takip edilenler önce; sonra Kıbrıs'a
            seyirde olanlar (Caner, 2027-01-01); bağlı ve
            bilinmeyenler sonra. Aynı grupta liste sırası. */
@@ -46421,6 +46445,10 @@ function mpAddAsDuty(id) {
         h += '<p class="gemi-not">İstatistikler, uygulama açıldıkça alınan güncel ' +
           "bilgilerden oluşur; kayıt biriktikçe dolar. Saatler KKTC saatiyledir. " +
           "Konumlar yaklaşık olabilir; görev öncesi teyit edin.</p>";
+        /* v295: Yenile, Kapat düğmesinin hemen üstünde
+           sağa yaslı küçük düğme (Caner). */
+        h += '<div class="gemi-yenile-satir">' +
+          '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
         kap.innerHTML = h;
         var yenileBtn = document.getElementById("gemiYenile");
         if (yenileBtn) yenileBtn.addEventListener("click", function () { cek(true); });
