@@ -8077,9 +8077,9 @@
       .gemi-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem;overflow-wrap:anywhere}
       .gemi-bolum h4{margin:.7rem 0 .3rem;color:#7fd4ff;font-size:.88rem;overflow-wrap:anywhere}
       .gemi-bar{display:grid;grid-template-columns:7.4rem minmax(2.2rem,1fr) 5.4rem;align-items:center;gap:.45rem;font-size:.82rem;margin:.22rem 0}
-      .gemi-bar .etiket{color:#aeb9c4;overflow-wrap:anywhere}
+      .gemi-bar .etiket{color:#aeb9c4;overflow-wrap:break-word;word-break:normal;hyphens:none}
       .gemi-bar .yol{background:#0a141f;border-radius:999px;height:.65rem;overflow:hidden}
-      .gemi-bar .deger{text-align:right;overflow-wrap:anywhere}
+      .gemi-bar .deger{text-align:right;overflow-wrap:break-word;word-break:normal;hyphens:none}
       .gemi-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
       .gemi-bar .dolgu.mavi{background:#7fd4ff}
       /* v284: Liman Yoğunluğu'nda gemi adları çubuk hizasında, alt satıra geçer */
@@ -8096,8 +8096,8 @@
       .gemi-katla{padding:0;overflow:hidden}
       .gemi-katla-baslik{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:none;border:none;color:#f0f4f7;text-align:left;padding:.75rem;cursor:pointer;font:inherit}
       .gemi-katla-baslik>span:first-child{min-width:0;overflow-wrap:anywhere}
-      .gemi-katla-baslik .gemi-katla-ad{color:#e8b237;font-weight:800;font-size:.95rem;overflow-wrap:anywhere}
-      .gemi-katla-baslik .gemi-katla-ozet{color:#aeb9c4;font-size:.82rem;margin-top:.15rem;overflow-wrap:anywhere}
+      .gemi-katla-baslik .gemi-katla-ad{color:#e8b237;font-weight:800;font-size:.95rem;overflow-wrap:break-word;word-break:normal}
+      .gemi-katla-baslik .gemi-katla-ozet{color:#aeb9c4;font-size:.82rem;margin-top:.15rem;overflow-wrap:break-word;word-break:normal}
       .gemi-katla-ok{color:#e8b237;font-weight:800;flex:none}
       .gemi-katla-govde{padding:0 .75rem .75rem}
       .gemi-kart .gemi-katla{margin:.55rem 0 0}
@@ -8112,9 +8112,37 @@
       .gemi-kart.gemi-katla.durum-bagli{border-left-color:#7fd4ff}
       .gemi-kart.gemi-katla.durum-seyirde{border-left-color:#e8b237}
       .gemi-kart.gemi-katla.durum-guncel-degil{border-left-color:#8a97a3}
+      /* v294 (Caner onayladı): başlık/sayfa ayırt edilir.
+         Ana başlık amblemle uyumlu lacivert/altın/gümüş;
+         kapalı başlık lacivert zemin altın yazı gümüş kenar,
+         açık başlık altın zemin lacivert yazı, açılan sayfa
+         daha açık zemin ve solda altın çizgi. Arka plan aynı. */
+      #gemiCard>.collapse-toggle{background:#0a2342;color:#e8b237;border:1px solid #c0c8d0}
+      #gemiCard>.collapse-toggle .title-icon{color:#e8b237}
+      #gemiCard>.collapse-toggle .collapse-icon{color:#c0c8d0}
+      #gemiBody .gemi-bolum.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
+      #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border-top:1px solid #c0c8d0;border-right:1px solid #c0c8d0;border-bottom:1px solid #c0c8d0}
+      #gemiBody .gemi-katla-baslik{background:#0a2342;border-radius:11px}
+      #gemiBody .gemi-katla-baslik .gemi-katla-ad{color:#e8b237}
+      #gemiBody .gemi-katla-baslik .gemi-katla-ozet{color:#c7d2dc}
+      #gemiBody .gemi-katla.acik>.gemi-katla-baslik,
+      #gemiBody .gemi-katla.acik>.gemi-gemi-baslik{background:#e8b237;border-radius:11px 11px 0 0}
+      #gemiBody .gemi-katla.acik>.gemi-katla-baslik .gemi-katla-ad,
+      #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-katla-ad,
+      #gemiBody .gemi-katla.acik>.gemi-katla-baslik .gemi-katla-ozet,
+      #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-gemi-ozet,
+      #gemiBody .gemi-katla.acik .gemi-katla-ok{color:#0a2342}
+      #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-yildiz{color:#0a2342}
+      #gemiBody .gemi-katla.acik>.gemi-katla-govde{background:#1c3a58;border-left:5px solid #e8b237;border-radius:0 0 11px 11px;padding-top:.75rem}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
       .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
-      .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+      .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:break-word;word-break:normal;hyphens:none;vertical-align:top}
+      /* v294: karşılaştırma gemi başına kart; isimler bölünmez */
+      .gemi-kars-kart{background:#142839;border:1px solid #33506b;border-radius:10px;padding:.6rem .7rem;margin:.5rem 0}
+      .gemi-kars-ad{color:#e8b237;font-weight:800;overflow-wrap:break-word;word-break:normal;margin-bottom:.35rem}
+      .gemi-kars-satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem;padding:.22rem 0;border-top:1px solid #33506b;font-size:.85rem}
+      .gemi-kars-satir .etiket{color:#aeb9c4;overflow-wrap:break-word;word-break:normal}
+      .gemi-kars-satir .deger{text-align:right;overflow-wrap:break-word;word-break:normal}
 
       /* HAVA DURUMU (v281) */
       #havaBody,#havaBody *{box-sizing:border-box;min-width:0}
@@ -45546,7 +45574,8 @@ function mpAddAsDuty(id) {
         var ic = String(icHtml)
           .replace(/^<div class="gemi-bolum"><h3>[\s\S]*?<\/h3>/, "")
           .replace(/<\/div>\s*$/, "");
-        return '<div class="gemi-bolum gemi-katla" data-kat-grup="' + esc(grup) + '">' +
+        return '<div class="gemi-bolum gemi-katla' + (acik ? " acik" : "") +
+          '" data-kat-grup="' + esc(grup) + '">' +
           '<button type="button" class="gemi-katla-baslik" data-kat="' + esc(anahtar) +
           '" aria-expanded="' + (acik ? "true" : "false") + '">' +
           '<span><span class="gemi-katla-ad">' + esc(baslik) + "</span>" +
@@ -45799,7 +45828,8 @@ function mpAddAsDuty(id) {
         var gemiAcik = acikGemi === mmsi;
         var durumSinif = (bayat || g.durum === "bilinmiyor") ? "durum-guncel-degil"
           : g.durum === "bagli" ? "durum-bagli" : "durum-seyirde";
-        var h = '<div class="gemi-kart gemi-katla ' + durumSinif + '" data-gemi="' + esc(mmsi) + '">';
+        var h = '<div class="gemi-kart gemi-katla ' + durumSinif +
+          (gemiAcik ? " acik" : "") + '" data-gemi="' + esc(mmsi) + '">';
         h += '<div class="gemi-gemi-baslik"><button type="button" class="gemi-katla-baslik" data-gemi-kat="' +
           esc(mmsi) + '" aria-expanded="' + (gemiAcik ? "true" : "false") + '">' +
           '<span><span class="gemi-katla-ad">' + esc(gorunenAd(g.ad)) + "</span>" +
@@ -46131,6 +46161,9 @@ function mpAddAsDuty(id) {
         });
         h += "<h4>Gün \u00d7 Saat Yoğunluğu</h4>" +
           '<table class="gemi-tablo" style="text-align:center">' +
+          '<colgroup><col style="width:34%"><col style="width:16.5%">' +
+          '<col style="width:16.5%"><col style="width:16.5%">' +
+          '<col style="width:16.5%"></colgroup>' +
           '<tr style="color:#aeb9c4"><th style="text-align:left">Gün</th>' +
           etiketler.map(function (e) { return "<th>" + e + "</th>"; }).join("") + "</tr>";
         [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
@@ -46182,9 +46215,9 @@ function mpAddAsDuty(id) {
               (gelenler.length > 1 ? " · +" + (gelenler.length - 1) + " gemi" : "")
             : "Beklenen gemi yok";
         }
-        return katlanir("Bugün Gelecek Gemiler", ozet(0), "ust",
+        return katlanir("Bugün Gelecek Gemiler", ozet(0), "ana",
             '<div class="gemi-bolum"><h3>Bugün Gelecek Gemiler</h3>' + liste(0, "Bugün Gelecekler") + "</div>") +
-          katlanir("Yarın Beklenen Gemiler", ozet(1), "ust",
+          katlanir("Yarın Beklenen Gemiler", ozet(1), "ana",
             '<div class="gemi-bolum"><h3>Yarın Beklenen Gemiler</h3>' + liste(1, "Yarın Beklenenler") + "</div>");
       }
       function yogunlukHtml() {
@@ -46216,7 +46249,7 @@ function mpAddAsDuty(id) {
         });
         var ozet = Object.keys(sayilar).map(function (k) {
           return k + " " + sayilar[k]; }).join(" · ");
-        return katlanir("Liman Yoğunluğu", ozet, "ust", h + "</div>");
+        return katlanir("Liman Yoğunluğu", ozet, "ana", h + "</div>");
       }
       function yogunSaatHtml() {
         var kalkis = [0, 0, 0, 0], varis = [0, 0, 0, 0];
@@ -46266,7 +46299,7 @@ function mpAddAsDuty(id) {
       function havaHtml() {
         var h = '<div class="gemi-bolum"><h3>Liman Hava Durumu</h3>';
         if (!durum.hava) {
-          return katlanir("Liman Hava Durumu", "Hava durumu henüz alınamadı", "ust",
+          return katlanir("Liman Hava Durumu", "Hava durumu henüz alınamadı", "ana",
             h + '<p class="gemi-not">Hava durumu henüz alınamadı.</p></div>');
         }
         Object.keys(LIMANLAR).forEach(function (ad) {
@@ -46281,7 +46314,7 @@ function mpAddAsDuty(id) {
         var ilk = durum.hava["Gazimağusa"];
         var ozet = ilk ? "Gazimağusa " + Math.round(ilk.sicaklik) + "°C · rüzgâr " +
           Math.round(ilk.ruzgar) + " km/saat" : "Liman liman sıcaklık, rüzgâr, dalga";
-        return katlanir("Liman Hava Durumu", ozet, "ust", h + "</div>");
+        return katlanir("Liman Hava Durumu", ozet, "ana", h + "</div>");
       }
 
       function karsilastirmaGrafikHtml() {
@@ -46314,22 +46347,26 @@ function mpAddAsDuty(id) {
             yuzde != null ? "%" + yuzde : "Bilgi yok");
         });
         h += "<h4>Karşılaştırma Tablosu</h4>";
-        h += '<table class="gemi-tablo">' +
-          '<tr style="color:#7fd4ff;text-align:left"><th>Gemi</th>' +
-          '<th>Haftada ortalama sefer</th><th>En sık rota</th>' +
-          '<th>En sık gün</th><th>Ortalama bekleme</th></tr>';
+        /* v294: dar telefonda tablo isimleri bölüyordu;
+           gemi başına kart, etiket-değer satırları. */
         satirlar.forEach(function (s) {
           var rotaAdlari = Object.keys(s.ist.rotalar).sort(function (a, b) {
             return s.ist.rotalar[b] - s.ist.rotalar[a]; });
-          h += '<tr style="border-top:1px solid #33506b"><td><b>' + esc(gorunenAd(s.ad)) + "</b></td>" +
-            "<td>" + (s.ist.toplam
-              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "Kayıt biriktikçe dolar") + "</td>" +
-            "<td>" + (rotaAdlari.length ? esc(rotaAdlari[0]) : "Bilgi yok") + "</td>" +
-            "<td>" + (s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "Bilgi yok") + "</td>" +
-            "<td>" + (s.ist.beklemeOrtalama != null
-              ? sureYaz(s.ist.beklemeOrtalama) : "Bilgi yok") + "</td></tr>";
+          function satir(etiket, deger) {
+            return '<div class="gemi-kars-satir"><span class="etiket">' +
+              etiket + '</span><span class="deger">' + deger + "</span></div>";
+          }
+          h += '<div class="gemi-kars-kart"><div class="gemi-kars-ad">' +
+            esc(gorunenAd(s.ad)) + "</div>" +
+            satir("Haftada ortalama sefer", s.ist.toplam
+              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer"
+              : "Kayıt biriktikçe dolar") +
+            satir("En sık rota", rotaAdlari.length ? esc(rotaAdlari[0]) : "Bilgi yok") +
+            satir("En sık gün", s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "Bilgi yok") +
+            satir("Ortalama bekleme", s.ist.beklemeOrtalama != null
+              ? sureYaz(s.ist.beklemeOrtalama) : "Bilgi yok") +
+            "</div>";
         });
-        h += "</table>";
         if (!durum.seferler.length) {
           h += '<p class="gemi-not">Kayıt biriktikçe dolar; grafikler kendi kaydımızdan oluşur.</p>';
         }
@@ -46338,6 +46375,9 @@ function mpAddAsDuty(id) {
       function ciz() {
         var kap = document.getElementById("gemiIcerik");
         if (!kap) return;
+        /* v294: saklı eski bilgi düzeltilmeden çizilmez;
+           Erk Akdeniz/Via Mare Taşucu sayısına girer. */
+        kayitlariSadelestir();
         var h = "";
         h += '<p class="gemi-not">Son güncelleme: ' +
           (durum.sonCekim ? tarihSaatYaz(durum.sonCekim) + " KKTC" : "henüz yok") +
@@ -46372,12 +46412,12 @@ function mpAddAsDuty(id) {
         });
         /* "Gemiler" en üstte (v290, Caner onayladı). */
         h += katlanir("Gemiler",
-          GEMILER.length + " gemi · Ayrıntı için gemiye dokunun", "gemiler",
+          GEMILER.length + " gemi · Ayrıntı için gemiye dokunun", "ana",
           '<div class="gemi-bolum"><h3>Gemiler</h3>' + gemilerHtml + "</div>");
         h += bugunYarinHtml() + yogunlukHtml() + havaHtml();
-        h += katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "alt",
+        h += katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "ana",
           karsilastirmaGrafikHtml().replace(/<\/div>\s*$/, "") + yogunSaatHtml() + "</div>");
-        h += katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "alt", karsilastirmaHtml());
+        h += katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "ana", karsilastirmaHtml());
         h += '<p class="gemi-not">İstatistikler, uygulama açıldıkça alınan güncel ' +
           "bilgilerden oluşur; kayıt biriktikçe dolar. Saatler KKTC saatiyledir. " +
           "Konumlar yaklaşık olabilir; görev öncesi teyit edin.</p>";
@@ -46410,7 +46450,10 @@ function mpAddAsDuty(id) {
               if (k.split("|")[0] === grup) delete acikKatlar[k];
             });
             if (acilacak) acikKatlar[anahtar] = true;
-            if (!acilacak && grup === "gemiler") acikGemi = null;
+            /* v294: üst başlıklarda tek açık; Gemiler
+               kapanınca açık gemi ayrıntısı da kapanır. */
+            if (grup === "ana" && anahtar !== "ana|Gemiler") acikGemi = null;
+            if (!acilacak && anahtar === "ana|Gemiler") acikGemi = null;
             ciz();
           });
         });
@@ -46527,18 +46570,18 @@ function mpAddAsDuty(id) {
           return r.json();
         });
       }
-      function cek(elle) {
+      function cek(elle, zorla) {
         if (cekiliyor) return;
         var gecen = Date.now() - durum.sonCekim;
         /* Yenile düğmesi: 30 dk dolmadıysa çekim yapılmaz,
            önbellekteki bilgi gösterilir. Kendiliğinden çekim
-           saatte birden sık olmaz. */
+           saatte birden sık olmaz; bölüm açılınca zorla çekilir. */
         if (elle && durum.sonCekim && gecen < 30 * 60000) {
           bildirim("Son güncelleme " + tarihSaatYaz(durum.sonCekim) +
             " KKTC; 30 dakika dolmadan yeniden çekilmez, önbellekteki bilgi gösteriliyor.");
           ciz(); return;
         }
-        if (!elle && durum.sonCekim && gecen < CEKIM_ARALIK) { ciz(); return; }
+        if (!elle && !zorla && durum.sonCekim && gecen < CEKIM_ARALIK) { ciz(); return; }
         cekiliyor = true;
         guvenliCiz(); /* saklı bilgi beklemeden gösterilir */
         /* Esas kaynak: aynı kökte gemiler.json (saatte bir
@@ -46579,8 +46622,12 @@ function mpAddAsDuty(id) {
         durum.seferler = Array.isArray(veri.seferler) ? veri.seferler : [];
         durum.ornekler = Array.isArray(veri.ornekler) ? veri.ornekler : [];
         durum.takip = Array.isArray(veri.takip) ? veri.takip : [];
-        durum.guncel = veri.guncel && typeof veri.guncel === "object" ? veri.guncel : {};
-        durum.sonCekim = typeof veri.sonCekim === "number" ? veri.sonCekim : 0;
+        /* v294: eski yedek, daha güncel bilgiyi ezmez. */
+        var yedekZaman = typeof veri.sonCekim === "number" ? veri.sonCekim : 0;
+        if (!(durum.sonCekim && yedekZaman < durum.sonCekim)) {
+          durum.guncel = veri.guncel && typeof veri.guncel === "object" ? veri.guncel : {};
+          durum.sonCekim = yedekZaman;
+        }
         kayitlariSadelestir();
         kaydet(); ciz();
       };
@@ -46590,6 +46637,17 @@ function mpAddAsDuty(id) {
         gemiIsle: gemiIsle, durumDuzelt: durumDuzelt, ciz: ciz, durum: function () { return durum; } };
       guvenliCiz();
       cek(false);
+      /* v294: bölüm açılınca güncel gemiler.json çekilir
+         (kendi sitemizden; saklı eski bilgi güncelin
+         üstüne yazılmaz, veriUygula eskiyi reddeder). */
+      var gemiBaslikBtn = document.querySelector(
+        '.collapse-toggle[aria-controls="gemiBody"]');
+      if (gemiBaslikBtn) gemiBaslikBtn.addEventListener("click", function () {
+        setTimeout(function () {
+          if (gemiBaslikBtn.getAttribute("aria-expanded") === "true")
+            cek(false, true);
+        }, 0);
+      });
       setInterval(function () {
         if (!document.hidden) cek(false);
       }, 5 * 60000);
