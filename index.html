@@ -8089,7 +8089,7 @@
       .gemi-yildiz.aktif{color:#e8b237}
       .gemi-dugme{background:#e8b237;color:#0a141f;border:none;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .gemi-dugme.ikinci{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0}
-      .gemi-harita{display:block;width:100%;max-width:100%;height:auto;background:#0a1a2b;border-radius:10px}
+      .gemi-harita{display:block;width:100%;max-width:100%;height:auto;background:#edf2f4;border:1px solid #546a76;border-radius:10px}
       .gemi-katla{padding:0;overflow:hidden}
       /* v300 (Caner): açılan başlık ekranın üstünde,
          üstte küçük boşlukla görünür. */
@@ -45761,75 +45761,79 @@ function mpAddAsDuty(id) {
         dk = Math.round(dk) % 1440;
         return pad(Math.floor(dk / 60)) + "." + pad(dk % 60);
       }
+      var TURKIYE_KIYI = [
+          [31.703,36.644],[31.737,36.642],[31.769,36.610],[31.817,36.590],[31.862,36.589],[31.888,36.581],
+          [31.908,36.563],[31.968,36.562],[32.026,36.543],[32.102,36.486],[32.132,36.439],[32.148,36.434],
+          [32.174,36.402],[32.192,36.358],[32.276,36.288],[32.287,36.245],[32.319,36.229],[32.365,36.178],
+          [32.420,36.159],[32.437,36.139],[32.513,36.103],[32.568,36.096],[32.671,36.047],[32.804,36.027],
+          [32.865,36.072],[32.941,36.104],[33.088,36.083],[33.134,36.132],[33.157,36.137],[33.212,36.124],
+          [33.308,36.132],[33.327,36.150],[33.386,36.137],[33.458,36.158],[33.544,36.144],[33.531,36.131],
+          [33.552,36.128],[33.620,36.185],[33.647,36.193],[33.688,36.137],[33.705,36.182],[33.743,36.213],
+          [33.799,36.231],[33.825,36.260],[33.811,36.267],[33.828,36.272],[33.871,36.315],[33.931,36.290],
+          [33.951,36.238],[33.941,36.213],[33.959,36.214],[33.969,36.247],[33.996,36.280],[33.998,36.286],
+          [33.989,36.282],[34.000,36.303],[34.078,36.329],[34.077,36.414],[34.178,36.473],[34.190,36.499],
+          [34.276,36.587],[34.415,36.663],[34.534,36.740],[34.555,36.768],[34.693,36.814],[34.736,36.822],
+          [34.765,36.809],[34.771,36.816],[34.853,36.781],[34.908,36.740],[34.900,36.720],[34.946,36.728],
+          [34.982,36.721],[35.320,36.565],[35.346,36.541],[35.445,36.596],[35.531,36.583],[35.479,36.599],
+          [35.490,36.614],[35.504,36.617],[35.557,36.587],[35.624,36.603],[35.658,36.675],[35.696,36.706],
+          [35.667,36.696],[35.609,36.647],[35.623,36.681],[35.709,36.720],[35.696,36.724],[35.665,36.712],
+          [35.648,36.733],[35.634,36.727],[35.640,36.713],[35.634,36.699],[35.620,36.712],[35.617,36.696],
+          [35.594,36.702],[35.579,36.685],[35.573,36.701],[35.607,36.740],[35.618,36.732],[35.614,36.720],
+          [35.648,36.754],[35.684,36.765],[35.805,36.775],[35.854,36.816],[35.894,36.835]
+      ];
+      var KIBRIS_KIYI = [
+          [34.544,35.678],[34.593,35.692],[34.579,35.678],[34.573,35.644],[34.542,35.637],[34.441,35.584],
+          [34.352,35.521],[34.138,35.415],[34.085,35.370],[34.059,35.324],[34.044,35.315],[33.971,35.321],
+          [33.924,35.279],[33.907,35.243],[33.900,35.164],[33.954,35.123],[33.979,35.087],[34.051,35.033],
+          [34.073,34.988],[34.099,34.965],[34.035,34.972],[34.012,34.988],[33.957,34.982],[33.910,34.970],
+          [33.862,34.938],[33.804,34.973],[33.760,34.980],[33.680,34.966],[33.647,34.932],[33.633,34.852],
+          [33.617,34.845],[33.606,34.822],[33.544,34.815],[33.513,34.785],[33.439,34.763],[33.415,34.758],
+          [33.400,34.773],[33.399,34.745],[33.260,34.701],[33.174,34.705],[33.086,34.695],[33.026,34.651],
+          [33.010,34.625],[33.009,34.597],[33.030,34.569],[32.941,34.569],[32.945,34.594],[32.914,34.657],
+          [32.834,34.671],[32.707,34.645],[32.666,34.652],[32.557,34.699],[32.493,34.707],[32.459,34.722],
+          [32.413,34.753],[32.379,34.849],[32.329,34.886],[32.323,34.911],[32.331,34.924],[32.312,34.950],
+          [32.306,35.001],[32.276,35.048],[32.275,35.091],[32.287,35.097],[32.372,35.041],[32.414,35.043],
+          [32.450,35.059],[32.480,35.083],[32.528,35.157],[32.554,35.178],[32.575,35.171],[32.650,35.188],
+          [32.745,35.178],[32.828,35.149],[32.865,35.157],[32.915,35.201],[32.929,35.233],[32.936,35.337],
+          [32.920,35.398],[32.985,35.375],[33.070,35.359],[33.140,35.362],[33.428,35.329],[33.660,35.359],
+          [33.784,35.417],[33.835,35.410],[34.036,35.471],[34.131,35.511],[34.182,35.554],[34.320,35.586]
+      ];
       function haritaSvg(g) {
-        /* Gerçek görünümlü harita (v301, Caner): Kıbrıs adası
-           gerçek biçimiyle (Akamas, Güzelyurt Körfezi,
-           Kormakitis, Karpaz burnu kuzeydoğuya uzanır,
-           Gazimağusa Körfezi, Karpaz/Greco burunları,
-           Akrotiri yarımadası), Türkiye güney kıyısı gerçek
-           çizgisiyle (Alanya-Anamur burnu-Taşucu-Mersin).
-           En-boy oranı gerçek ölçeğe yakın tutulur; basit
-           çokgen görünümü yoktur, kıyı yumuşak çizilir. */
-        var minLat = 34.42, maxLat = 36.95, minLon = 31.95, maxLon = 35.70;
-        var W = 320, H = 262;
+        /* MarineTraffic düzeninde harita (v303, Caner): açık
+           zemin deniz, gri-mavi kara, belirgin kıyı çizgisi.
+           Kıbrıs ve Türkiye güney kıyısı gerçek kıyı
+           koordinatlarıyla çizilir (Natural Earth 1:10m kara
+           verisi, kamu malı; Karpaz, Akamas, Güzelyurt
+           Körfezi, Akrotiri ve Greco gerçek biçiminde). */
+        var minLat = 34.42, maxLat = 36.98, minLon = 31.85, maxLon = 35.85;
+        var W = 340, H = 268;
         function X(lon) { return (lon - minLon) / (maxLon - minLon) * W; }
         function Y(lat) { return (maxLat - lat) / (maxLat - minLat) * H; }
         function n1(v) { return Math.round(v * 10) / 10; }
-        /* Kıyı noktalarından yumuşak kapalı yol (Catmull-Rom) */
-        function karaYolu(noktalar) {
-          var p = noktalar.map(function (n) { return [X(n[0]), Y(n[1])]; });
-          var d = "M" + n1(p[0][0]) + "," + n1(p[0][1]);
-          for (var i = 0; i < p.length; i++) {
-            var p0 = p[(i - 1 + p.length) % p.length], p1 = p[i];
-            var p2 = p[(i + 1) % p.length], p3 = p[(i + 2) % p.length];
-            d += "C" + n1(p1[0] + (p2[0] - p0[0]) / 12) + "," + n1(p1[1] + (p2[1] - p0[1]) / 12) +
-              " " + n1(p2[0] - (p3[0] - p1[0]) / 12) + "," + n1(p2[1] - (p3[1] - p1[1]) / 12) +
-              " " + n1(p2[0]) + "," + n1(p2[1]);
-          }
-          return d + "Z";
-        }
-        function kara(noktalar) {
-          return '<path d="' + karaYolu(noktalar) +
-            '" fill="#3d6350" stroke="#d8c58f" stroke-width="1.4" stroke-linejoin="round"/>';
+        function yol(noktalar) {
+          return noktalar.map(function (n, i) {
+            return (i ? "L" : "M") + n1(X(n[0])) + "," + n1(Y(n[1]));
+          }).join("");
         }
         var par = ['<svg class="gemi-harita" viewBox="0 0 ' + W + " " + H +
           '" role="img" aria-label="Konum haritası: Türkiye güney kıyısı, Kıbrıs adası ve limanlar">'];
-        par.push('<defs><linearGradient id="gemiDeniz" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0" stop-color="#10395e"/><stop offset="1" stop-color="#081c30"/>' +
-          "</linearGradient></defs>");
-        par.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#gemiDeniz)"/>');
-        /* Türkiye güney kıyısı: Alanya, Gazipaşa, Anamur burnu,
-           Taşucu, Erdemli, Mersin, doğuya kıyı */
-        par.push(kara([[31.95,36.95],[35.70,36.95],[35.70,36.52],[35.45,36.58],
-          [35.20,36.64],[35.00,36.71],[34.82,36.77],[34.63,36.80],[34.50,36.72],
-          [34.31,36.60],[34.15,36.47],[34.02,36.36],[33.88,36.32],[33.72,36.29],
-          [33.52,36.27],[33.34,36.21],[33.16,36.14],[32.98,36.07],[32.81,36.02],
-          [32.66,36.08],[32.48,36.16],[32.31,36.27],[32.16,36.39],[32.02,36.52],
-          [31.95,36.58]]));
-        /* Kıbrıs: Akamas, Güzelyurt Körfezi, Kormakitis burnu,
-           Girne kıyısı, Karpaz yarımadası ve burnu, Gazimağusa
-           Körfezi, Greco burnu, güney kıyısı, Akrotiri, Baf */
-        par.push(kara([[32.27,35.69],[32.35,35.64],[32.42,35.57],[32.49,35.56],
-          [32.58,35.61],[32.65,35.66],[32.71,35.61],[32.77,35.49],[32.83,35.35],
-          [32.89,35.23],[32.98,35.20],[33.06,35.27],[33.04,35.34],[32.99,35.38],
-          [32.94,35.41],[33.01,35.40],[33.09,35.36],[33.16,35.34],[33.24,35.35],[33.36,35.34],
-          [33.50,35.36],[33.66,35.35],[33.82,35.40],[33.97,35.43],[34.12,35.48],
-          [34.24,35.53],[34.36,35.59],[34.48,35.65],[34.59,35.69],[34.52,35.61],
-          [34.40,35.55],[34.28,35.49],[34.14,35.42],[34.02,35.34],[33.91,35.27],
-          [33.89,35.18],[33.95,35.11],[33.99,35.03],[34.04,34.97],[34.08,34.96],
-          [34.03,34.92],[33.90,34.90],[33.76,34.91],[33.64,34.92],[33.52,34.85],
-          [33.39,34.76],[33.30,34.72],[33.18,34.70],[33.10,34.66],[33.04,34.59],
-          [32.98,34.57],[32.92,34.62],[32.80,34.67],[32.68,34.66],[32.58,34.68],
-          [32.47,34.73],[32.40,34.80],[32.36,34.88],[32.33,34.98],[32.30,35.10],
-          [32.32,35.22],[32.29,35.35],[32.27,35.48],[32.25,35.59]]));
-        function yazi(x, y, metin, boyut) {
+        par.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#edf2f4"/>');
+        /* Türkiye güney kıyısı (batıdan doğuya gerçek kıyı) */
+        par.push('<path d="M0,0L' + W + ',0L' + W + ',' + n1(Y(36.83)) +
+          yol(TURKIYE_KIYI.slice().reverse()).replace(/^M/, "L") +
+          'L0,' + n1(Y(36.64)) + 'Z" fill="#aebec6" stroke="#546a76" ' +
+          'stroke-width="1.6" stroke-linejoin="round"/>');
+        /* Kıbrıs adası (gerçek kıyı) */
+        par.push('<path d="' + yol(KIBRIS_KIYI) + 'Z" fill="#aebec6" ' +
+          'stroke="#546a76" stroke-width="1.6" stroke-linejoin="round"/>');
+        function yazi(x, y, metin, boyut, anchor) {
           return '<text x="' + n1(x) + '" y="' + n1(y) +
-            '" fill="#f0f4f7" font-size="' + boyut + '" font-weight="700" ' +
-            'text-anchor="middle" style="paint-order:stroke" stroke="#0a1a2b" ' +
-            'stroke-width="3">' + metin + "</text>";
+            '" fill="#33454f" font-size="' + boyut + '" font-weight="700" ' +
+            'text-anchor="' + (anchor || "middle") + '" style="paint-order:stroke" ' +
+            'stroke="#edf2f4" stroke-width="3">' + metin + "</text>";
         }
-        par.push(yazi(X(33.15), Y(36.86), "TÜRKİYE", 13));
-        par.push(yazi(X(32.95), Y(35.02), "KIBRIS", 12));
+        par.push(yazi(X(32.62), Y(36.84), "Türkiye", 12));
+        par.push(yazi(X(33.02), Y(34.96), "Kıbrıs", 12));
         function icinde(lat, lon) {
           return lat >= minLat && lat <= maxLat && lon >= minLon && lon <= maxLon;
         }
@@ -45841,27 +45845,31 @@ function mpAddAsDuty(id) {
           var rota = noktalar.map(function (o) {
             return n1(X(o.lon)) + "," + n1(Y(o.lat));
           }).join(" ");
-          par.push('<polyline fill="none" stroke="#0a1a2b" stroke-width="3.4" ' +
+          par.push('<polyline fill="none" stroke="#ffffff" stroke-width="3.4" ' +
             'stroke-linejoin="round" stroke-linecap="round" points="' + rota + '"/>');
-          par.push('<polyline fill="none" stroke="#7fd4ff" stroke-width="1.8" ' +
+          par.push('<polyline fill="none" stroke="#1d7fb8" stroke-width="1.8" ' +
             'stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" points="' +
             rota + '"/>');
         }
-        var etiketYer = { "Gazimağusa": [8, 4, "start"], "Girne": [0, -9, "middle"],
-          "Mersin": [8, -5, "start"], "Taşucu": [-8, 13, "end"] };
+        var etiketYer = { "Gazimağusa": [7, 4, "start"], "Girne": [7, -4, "start"],
+          "Mersin": [7, -4, "start"], "Taşucu": [7, 4, "start"] };
         Object.keys(LIMANLAR).forEach(function (ad) {
-          var L = LIMANLAR[ad], e = etiketYer[ad] || [8, 4, "start"];
+          var L = LIMANLAR[ad], e = etiketYer[ad] || [7, 4, "start"];
           par.push('<circle cx="' + n1(X(L.lon)) + '" cy="' + n1(Y(L.lat)) +
-            '" r="4" fill="#e8b237" stroke="#0a141f" stroke-width="1.2"/>' +
-            '<text x="' + n1(X(L.lon) + e[0]) + '" y="' + n1(Y(L.lat) + e[1]) +
-            '" fill="#f0f4f7" font-size="11" font-weight="700" text-anchor="' +
-            e[2] + '" style="paint-order:stroke" stroke="#0a1a2b" stroke-width="3">' +
-            esc(ad) + "</text>");
+            '" r="3.6" fill="#d63a2f" stroke="#ffffff" stroke-width="1.4"/>' +
+            yazi(X(L.lon) + e[0], Y(L.lat) + e[1], esc(ad), 11, e[2]));
         });
+        /* Lefkoşa */
+        par.push('<circle cx="' + n1(X(33.38)) + '" cy="' + n1(Y(35.19)) +
+          '" r="2.8" fill="#33454f" stroke="#ffffff" stroke-width="1.2"/>' +
+          yazi(X(33.38) + 6, Y(35.19) + 4, "Lefkoşa", 11, "start"));
         if (g.lat != null && g.lon != null && icinde(g.lat, g.lon)) {
-          par.push('<text x="' + n1(X(g.lon)) + '" y="' + n1(Y(g.lat) + 6) +
-            '" fill="#7fd4ff" stroke="#0a141f" stroke-width="0.8" font-size="18" ' +
-            'text-anchor="middle">▲</text>');
+          /* Gemi işareti: yönüyle ok (rota derecesi, 0 = kuzey) */
+          var aci = (typeof g.rota === "number" ? g.rota : 0);
+          par.push('<g transform="translate(' + n1(X(g.lon)) + "," + n1(Y(g.lat)) +
+            ") rotate(" + Math.round(aci) + ')">' +
+            '<path d="M0,-11L6.5,8L0,3.5L-6.5,8Z" fill="#d63a2f" ' +
+            'stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></g>');
         }
         par.push("</svg>");
         return par.join("");
