@@ -8124,9 +8124,13 @@
       .hava-ara input{flex:1 1 10rem;min-width:0;background:#0a141f;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.5rem .9rem;font:inherit}
       .hava-sonuc{display:flex;flex-direction:column;gap:.35rem;margin:.4rem 0}
       .hava-sonuc button{background:#142839;color:#f0f4f7;border:1px solid #33506b;border-radius:10px;padding:.5rem .8rem;text-align:left;cursor:pointer;font:inherit;overflow-wrap:anywhere}
-      .hava-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-      .hava-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+      /* v291: şehir kutuları ince, düzgün ve aynı boyda (tek satır, sol-sağ kaydırmalı) */
+      .hava-chip-row{display:flex;flex-wrap:nowrap;gap:.4rem;margin:.45rem 0;overflow-x:auto;max-width:100%;padding-bottom:.15rem;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .hava-chip-row::-webkit-scrollbar{display:none}
+      .hava-chip{background:#142839;color:#f0f4f7;border:1px solid #5b7186;border-radius:10px;padding:.3rem .2rem;min-height:2.35rem;height:2.35rem;font-size:.85rem;line-height:1.15;font-weight:700;cursor:pointer;flex:0 0 6.4rem;width:6.4rem;max-width:6.4rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .hava-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
+      /* v292: Yenile düğmesi arama kutusunun yanında, aynı satırda */
+      .hava-yenile{background:#e8b237;color:#0a141f;border:none;border-radius:999px;padding:.3rem .9rem;min-height:2.6rem;height:2.6rem;font-size:.85rem;font-weight:800;cursor:pointer;flex:none;white-space:nowrap}
       .hava-bolum{background:#0a2342;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
       .hava-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem;overflow-wrap:anywhere}
       .hava-bolum h4{margin:.7rem 0 .3rem;color:#7fd4ff;font-size:.88rem;overflow-wrap:anywhere}
@@ -8150,8 +8154,8 @@
          gök mavisi degrade kahraman kart, yatay saatlik kartlar,
          7 günlük sıcaklık aralığı çubukları, küçük ayrıntı kartları.
          Arama kutusu sağda maç topunun altına girmez. */
-      .hava-ara{padding-right:2.9rem}
-      .hava-ara input{min-height:3.1rem;font-size:1rem;scroll-margin-top:5rem}
+      .hava-ara{padding-right:2.9rem;flex-wrap:nowrap;align-items:stretch}
+      .hava-ara input{flex:1 1 auto;min-height:2.6rem;height:2.6rem;font-size:.95rem;padding:.4rem .85rem;scroll-margin-top:5rem}
       .hava-sonuc,.hava-chip-row{padding-right:2.9rem}
       .hava-kahraman{background:linear-gradient(160deg,#38bdf8 0%,#2563eb 55%,#1e40af 100%);color:#fff;border-radius:20px;padding:1.1rem 1rem;margin:.6rem 0;box-shadow:0 8px 24px rgba(37,99,235,.35);overflow:hidden}
       .hava-kahraman.gece{background:linear-gradient(160deg,#1e3a8a 0%,#172554 60%,#0f172a 100%)}
@@ -45342,7 +45346,19 @@ function mpAddAsDuty(id) {
           durum = Object.assign(bosDurum(), kayitli);
         }
       } catch (e) {}
-      kayitlariSadelestir();
+      /* v293: saklı kayıt bozuk/eksik olsa bile bölüm
+         "yükleniyor" yazısında takılmasın. */
+      if (!durum.guncel || typeof durum.guncel !== "object" ||
+          Array.isArray(durum.guncel)) durum.guncel = {};
+      ["olaylar", "seferler", "ornekler", "takip"].forEach(function (k) {
+        durum[k] = Array.isArray(durum[k]) ? durum[k].filter(function (x) {
+          return k === "takip" ? typeof x === "string"
+            : x && typeof x === "object";
+        }) : [];
+      });
+      if (typeof durum.sonCekim !== "number" || !isFinite(durum.sonCekim))
+        durum.sonCekim = 0;
+      try { kayitlariSadelestir(); } catch (e) {}
       /* v285: limana göre süzme balonları kaldırıldı (Caner) */
       var acikKatlar = {}; /* katlanır alt başlık durumu (yeniden çizimde korunur) */
       var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
@@ -45440,7 +45456,8 @@ function mpAddAsDuty(id) {
         "271055018": 1798787700000 };
       function durumDuzelt(g) {
         if (!g || typeof g !== "object") return g;
-        var dogrulama = ELLE_DOGRULANAN[String(g.mmsi || "")];
+        var dogrulama = (typeof ELLE_DOGRULANAN !== "undefined" &&
+          ELLE_DOGRULANAN) ? ELLE_DOGRULANAN[String(g.mmsi || "")] : null;
         if (dogrulama && g.konumZaman && g.konumZaman < dogrulama) {
           g.durum = "bagli"; g.liman = "Taşucu"; g.hedef = "Taşucu";
           g.hiz = 0; g.kaynak = "MarineTraffic (elle doğrulandı)";
@@ -45469,14 +45486,17 @@ function mpAddAsDuty(id) {
           durumDuzelt(g);
         });
         (durum.olaylar || []).forEach(function (o) {
+          if (!o || typeof o !== "object") return;
           o.liman = limanSadelestir(o.liman);
           if (o.hedef) o.hedef = limanSadelestir(o.hedef);
         });
         (durum.seferler || []).forEach(function (x) {
+          if (!x || typeof x !== "object") return;
           x.kalkis = limanSadelestir(x.kalkis);
           x.varis = limanSadelestir(x.varis);
         });
         (durum.ornekler || []).forEach(function (o) {
+          if (!o || typeof o !== "object") return;
           o.liman = limanSadelestir(o.liman);
           o.hedef = limanSadelestir(o.hedef);
         });
@@ -46323,7 +46343,8 @@ function mpAddAsDuty(id) {
           (durum.sonCekim ? tarihSaatYaz(durum.sonCekim) + " KKTC" : "henüz yok") +
           " · Uygulama açılınca ve açıkken saatte bir yenilenir." +
           (durum.kaynakDurum ? "<br>" + esc(durum.kaynakDurum) : "") +
-          (durum.sonHata ? "<br>Son bilinen bilgi gösteriliyor: " + esc(durum.sonHata) : "") +
+          (durum.sonHata ? "<br>" + esc(durum.sonHata) +
+            "; son bilinen bilgi gösteriliyor." : "") +
           "</p>";
         h += '<div class="gemi-yenile-satir">' +
           '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
@@ -46393,6 +46414,23 @@ function mpAddAsDuty(id) {
             ciz();
           });
         });
+      }
+      /* v293: çizimde beklenmedik hata olursa saklı bilgi
+         sade listeyle gösterilir; yükleniyor kalmaz. */
+      function guvenliCiz() {
+        try { ciz(); } catch (e) {
+          var kap = document.getElementById("gemiIcerik");
+          if (!kap) return;
+          var h = '<p class="gemi-not">Güncel bilgi alınamadı; ' +
+            'son bilinen bilgi gösteriliyor.</p>';
+          GEMILER.forEach(function (x) {
+            var g = durum.guncel[x.mmsi];
+            h += '<div class="gemi-bolum"><h3>' + esc(gorunenAd(x.ad)) +
+              "</h3><p>" + esc(g ? (g.liman || g.hedef || g.durum || "")
+              : "Bilgi yok") + "</p></div>";
+          });
+          kap.innerHTML = h;
+        }
       }
       function paylas(mmsi) {
         var g = durum.guncel[mmsi];
@@ -46502,16 +46540,17 @@ function mpAddAsDuty(id) {
         }
         if (!elle && durum.sonCekim && gecen < CEKIM_ARALIK) { ciz(); return; }
         cekiliyor = true;
-        ciz(); /* elde olan bilgi beklemeden gösterilir */
+        guvenliCiz(); /* saklı bilgi beklemeden gösterilir */
         /* Esas kaynak: aynı kökte gemiler.json (saatte bir
            GitHub betiği günceller). Sorgu damgası, servis
            çalışanının eski kopyayı vermesini önler. */
-        zamanAsimliCek("gemiler.json?z=" + Date.now(), 10000)
+        zamanAsimliCek("gemiler.json?z=" + Date.now(), 6000)
           .then(function (veri) {
             var taze = veri && veri.guncelleme &&
               Date.now() - veri.guncelleme < 3 * 3600000;
             var uygulandi = veriUygula(veri);
-            if (taze && (uygulandi || durum.sonCekim)) {
+            if (veri && Array.isArray(veri.gemiler) &&
+                (taze || uygulandi || durum.sonCekim)) {
               cekiliyor = false; ciz(); return null;
             }
             throw new Error("gemiler.json yok ya da eski");
@@ -46519,14 +46558,14 @@ function mpAddAsDuty(id) {
           .catch(function () {
             /* Yedek: Worker /gemi, zaman aşımıyla; gelmezse
                son bilinen bilgi ekranda kalır. */
-            return zamanAsimliCek(UC, 12000)
+            return zamanAsimliCek(UC, 6000)
               .then(function (veri) { veriUygula(veri); })
               .catch(function () {
-                if (!durum.sonCekim) durum.sonHata = "güncel bilgi alınamadı";
+                durum.sonHata = "Güncel bilgi alınamadı";
                 kaydet();
               });
           })
-          .then(function () { cekiliyor = false; ciz(); });
+          .then(function () { cekiliyor = false; guvenliCiz(); });
       }
       /* Yedek: gemi geçmişi ve takip listesi yedeğe girer */
       window.gemiYedekAl = function () {
@@ -46549,7 +46588,7 @@ function mpAddAsDuty(id) {
         seferGunSaatHtml: seferGunSaatHtml,
         kktcLimanSaatleriHtml: kktcLimanSaatleriHtml,
         gemiIsle: gemiIsle, durumDuzelt: durumDuzelt, ciz: ciz, durum: function () { return durum; } };
-      ciz();
+      guvenliCiz();
       cek(false);
       setInterval(function () {
         if (!document.hidden) cek(false);
@@ -46719,7 +46758,8 @@ function mpAddAsDuty(id) {
         h += '<div class="hava-ara"><input type="search" id="havaArama" ' +
           'placeholder="Şehir veya köy ara" aria-label="Şehir veya köy ara" ' +
           'autocomplete="off" enterkeyhint="search" inputmode="search" value="' +
-          esc(aramaYazi) + '"></div>';
+          esc(aramaYazi) + '">' +
+          '<button type="button" class="hava-yenile" id="havaYenile">Yenile</button></div>';
         if (aramaSonuc.length) {
           h += '<div class="hava-sonuc">' + aramaSonuc.map(function (y, i) {
             return '<button type="button" data-hava-yer="' + i + '">' + esc(y.ad) +
@@ -46732,8 +46772,7 @@ function mpAddAsDuty(id) {
             return '<button type="button" class="hava-chip' +
               (durum.yer.ad === y.ad ? " aktif" : "") + '" data-hava-sehir="' +
               esc(y.ad) + '">' + esc(y.ad) + "</button>";
-          }).join("") +
-          '<button type="button" class="gemi-dugme" id="havaYenile">Yenile</button></div>';
+          }).join("") + "</div>";
         var v = durum.veri;
         if (!v || !v.current) {
           h += '<div class="hava-bolum"><h3>' + esc(durum.yer.ad) +

@@ -1,5 +1,5 @@
 // Polis Mesai Hesapla - service worker
-const CACHE = 'polis-mesai-v20270101-290';
+const CACHE = 'polis-mesai-v20270101-293';
 const CORE = [
   './',
   'index.html',
@@ -25,15 +25,16 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   // Maç verisi: önce ağdan taze al, ağ yoksa saklanan kopya
-  if (url.pathname.endsWith('/maclar.json')) {
+  if (url.pathname.endsWith('/maclar.json') || url.pathname.endsWith('/gemiler.json')) {
     e.respondWith(
       fetch(req).then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('maclar.json', copy));
+          const ad = url.pathname.endsWith('/gemiler.json') ? 'gemiler.json' : 'maclar.json';
+          caches.open(CACHE).then((c) => c.put(ad, copy));
         }
         return res;
-      }).catch(() => caches.match('maclar.json'))
+      }).catch(() => caches.match(url.pathname.endsWith('/gemiler.json') ? 'gemiler.json' : 'maclar.json'))
     );
     return;
   }
