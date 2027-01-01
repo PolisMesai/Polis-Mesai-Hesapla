@@ -8063,11 +8063,8 @@
       #gemiBody,#gemiBody *{box-sizing:border-box;min-width:0}
       #gemiBody{overflow-x:hidden;overflow-wrap:break-word}
       .gemi-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
-      .gemi-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
       /* v285: süzme balonları kaldırıldı; v295: Yenile Kapat'ın üstünde sağda */
       .gemi-yenile-satir{display:flex;justify-content:flex-end;margin:.5rem 0}
-      .gemi-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
-      .gemi-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
       .gemi-kart{background:#142839;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
       .gemi-kart h3{margin:0;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;overflow-wrap:anywhere}
       .gemi-durum{color:#7fd4ff;font-weight:800;font-size:.85rem;text-align:right}
@@ -8109,22 +8106,19 @@
       .gemi-gemi-baslik .gemi-yildiz{flex:none;padding:.4rem .55rem}
       .gemi-gemi-ozet{color:#7fd4ff;font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
       .gemi-gemi-ozet.bayat{color:#aeb9c4}
-      /* v287: gemi alt başlığında durum rengi sol çizgi:
-         bağlı açık mavi, seyirde altın, güncel değil/bilinmeyen gri */
-      .gemi-kart.gemi-katla{border-left:5px solid #8a97a3}
-      .gemi-kart.gemi-katla.durum-bagli{border-left-color:#7fd4ff}
-      .gemi-kart.gemi-katla.durum-seyirde{border-left-color:#e8b237}
-      .gemi-kart.gemi-katla.durum-guncel-degil{border-left-color:#8a97a3}
+      /* v301 (Caner): yan çizgiler iptal, sayfa daralmıyor;
+         gemi kartı çevresi tek ince kenar. */
+      .gemi-kart.gemi-katla{border:1px solid #c0c8d0}
       /* v294 (Caner onayladı): başlık/sayfa ayırt edilir.
          Ana başlık amblemle uyumlu lacivert/altın/gümüş;
          kapalı başlık lacivert zemin altın yazı gümüş kenar,
          açık başlık altın zemin lacivert yazı, açılan sayfa
-         daha açık zemin ve solda altın çizgi. Arka plan aynı. */
+         daha açık zemin. Yan çizgi yok (v301). Arka plan aynı. */
       #gemiCard>.collapse-toggle{background:#0a2342;color:#e8b237;border:1px solid #c0c8d0}
       #gemiCard>.collapse-toggle .title-icon{color:#e8b237}
       #gemiCard>.collapse-toggle .collapse-icon{color:#c0c8d0}
       #gemiBody .gemi-bolum.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
-      #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border-top:1px solid #c0c8d0;border-right:1px solid #c0c8d0;border-bottom:1px solid #c0c8d0}
+      #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-katla-baslik{background:#0a2342;border-radius:11px}
       #gemiBody .gemi-katla-baslik .gemi-katla-ad{color:#e8b237}
       #gemiBody .gemi-katla-baslik .gemi-katla-ozet{color:#c7d2dc}
@@ -8136,7 +8130,8 @@
       #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-gemi-ozet,
       #gemiBody .gemi-katla.acik .gemi-katla-ok{color:#0a2342}
       #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-yildiz{color:#0a2342}
-      #gemiBody .gemi-katla.acik>.gemi-katla-govde{background:#1c3a58;border-left:5px solid #e8b237;border-radius:0 0 11px 11px;padding-top:.75rem}
+      #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-katla-baslik{background:transparent}
+      #gemiBody .gemi-katla.acik>.gemi-katla-govde{background:#1c3a58;border-radius:0 0 11px 11px;padding-top:.75rem}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
       .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
       .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:break-word;word-break:normal;hyphens:none;vertical-align:top}
@@ -8146,9 +8141,11 @@
       .gemi-kars-satir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:.6rem;padding:.22rem 0;border-top:1px solid #33506b;font-size:.85rem}
       .gemi-kars-satir .etiket{color:#aeb9c4;overflow-wrap:break-word;word-break:normal}
       .gemi-kars-satir .deger{text-align:right;overflow-wrap:break-word;word-break:normal}
-      /* Gelen/Giden gemi satırları: gelen açık mavi, giden altın sol çizgi. */
-      .gemi-gelgit-satir{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:#142839;border:1px solid #33506b;border-left:5px solid #7fd4ff;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0}
-      .gemi-gelgit-satir.giden{border-left-color:#e8b237}
+      /* Gelen/Giden gemi satırları: yan çizgi yok (v301);
+         gelen saati açık mavi, giden saati altın. */
+      .gemi-gelgit-satir{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:#142839;border:1px solid #33506b;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0}
+      .gemi-gelgit-satir .gemi-gelgit-saat{color:#7fd4ff}
+      .gemi-gelgit-satir.giden .gemi-gelgit-saat{color:#e8b237}
       .gemi-gelgit-bilgi{min-width:0;overflow-wrap:break-word;word-break:normal}
       .gemi-gelgit-ad{color:#e8b237;font-weight:800;overflow-wrap:break-word;word-break:normal}
       .gemi-gelgit-rota{color:#c7d2dc;font-size:.85rem;margin-top:.12rem;overflow-wrap:break-word;word-break:normal}
@@ -45765,51 +45762,106 @@ function mpAddAsDuty(id) {
         return pad(Math.floor(dk / 60)) + "." + pad(dk % 60);
       }
       function haritaSvg(g) {
-        /* Şematik harita (v282): Türkiye kıyısı ve Kıbrıs
-           adası çizilir; limanlar etiketli, gemi konumu ve
-           kendi kaydımızdan rota çizgisi üstünde görünür. */
-        var minLat = 34.35, maxLat = 37.35, minLon = 31.95, maxLon = 35.45;
-        function X(lon) { return ((lon - minLon) / (maxLon - minLon) * 320).toFixed(1); }
-        function Y(lat) { return ((maxLat - lat) / (maxLat - minLat) * 190).toFixed(1); }
-        function cokgen(noktalar, dolgu) {
-          return '<polygon fill="' + dolgu + '" stroke="#c0c8d0" stroke-width="1.2" points="' +
-            noktalar.map(function (n) { return X(n[0]) + "," + Y(n[1]); }).join(" ") + '"/>';
+        /* Gerçek görünümlü harita (v301, Caner): Kıbrıs adası
+           gerçek biçimiyle (Akamas, Güzelyurt Körfezi,
+           Kormakitis, Karpaz burnu kuzeydoğuya uzanır,
+           Gazimağusa Körfezi, Karpaz/Greco burunları,
+           Akrotiri yarımadası), Türkiye güney kıyısı gerçek
+           çizgisiyle (Alanya-Anamur burnu-Taşucu-Mersin).
+           En-boy oranı gerçek ölçeğe yakın tutulur; basit
+           çokgen görünümü yoktur, kıyı yumuşak çizilir. */
+        var minLat = 34.42, maxLat = 36.95, minLon = 31.95, maxLon = 35.70;
+        var W = 320, H = 262;
+        function X(lon) { return (lon - minLon) / (maxLon - minLon) * W; }
+        function Y(lat) { return (maxLat - lat) / (maxLat - minLat) * H; }
+        function n1(v) { return Math.round(v * 10) / 10; }
+        /* Kıyı noktalarından yumuşak kapalı yol (Catmull-Rom) */
+        function karaYolu(noktalar) {
+          var p = noktalar.map(function (n) { return [X(n[0]), Y(n[1])]; });
+          var d = "M" + n1(p[0][0]) + "," + n1(p[0][1]);
+          for (var i = 0; i < p.length; i++) {
+            var p0 = p[(i - 1 + p.length) % p.length], p1 = p[i];
+            var p2 = p[(i + 1) % p.length], p3 = p[(i + 2) % p.length];
+            d += "C" + n1(p1[0] + (p2[0] - p0[0]) / 12) + "," + n1(p1[1] + (p2[1] - p0[1]) / 12) +
+              " " + n1(p2[0] - (p3[0] - p1[0]) / 12) + "," + n1(p2[1] - (p3[1] - p1[1]) / 12) +
+              " " + n1(p2[0]) + "," + n1(p2[1]);
+          }
+          return d + "Z";
         }
-        var par = ['<svg class="gemi-harita" viewBox="0 0 320 190" role="img" aria-label="Şematik konum haritası: Türkiye kıyısı, Kıbrıs ve limanlar">'];
-        par.push('<rect x="0" y="0" width="320" height="190" fill="#0a1a2b"/>');
-        /* Türkiye (Anadolu) kıyısı: üstte kara, kıyı çizgisi
-           Taşucu ve Mersin'den geçer */
-        par.push(cokgen([[31.95,37.35],[35.45,37.35],[35.45,36.5],[35.0,36.6],
-          [34.63,36.8],[34.25,36.68],[33.88,36.32],[33.45,36.22],
-          [32.9,36.12],[32.35,36.05],[31.95,36.0]], "#24425c"));
-        /* Kıbrıs adası (Karpaz yarımadası dahil) */
-        par.push(cokgen([[32.25,35.72],[33.0,35.72],[33.85,35.68],[34.62,35.72],
-          [34.05,35.28],[33.97,35.05],[33.35,34.95],[32.95,34.68],
-          [32.32,34.62],[32.12,35.05],[32.25,35.72]], "#24425c"));
-        par.push('<text x="' + X(33.7) + '" y="' + Y(37.18) +
-          '" fill="#f0f4f7" font-size="12" font-weight="700" text-anchor="middle">TÜRKİYE</text>');
-        par.push('<text x="' + X(33.05) + '" y="' + Y(35.32) +
-          '" fill="#f0f4f7" font-size="11" font-weight="700" text-anchor="middle">KIBRIS</text>');
+        function kara(noktalar) {
+          return '<path d="' + karaYolu(noktalar) +
+            '" fill="#3d6350" stroke="#d8c58f" stroke-width="1.4" stroke-linejoin="round"/>';
+        }
+        var par = ['<svg class="gemi-harita" viewBox="0 0 ' + W + " " + H +
+          '" role="img" aria-label="Konum haritası: Türkiye güney kıyısı, Kıbrıs adası ve limanlar">'];
+        par.push('<defs><linearGradient id="gemiDeniz" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#10395e"/><stop offset="1" stop-color="#081c30"/>' +
+          "</linearGradient></defs>");
+        par.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#gemiDeniz)"/>');
+        /* Türkiye güney kıyısı: Alanya, Gazipaşa, Anamur burnu,
+           Taşucu, Erdemli, Mersin, doğuya kıyı */
+        par.push(kara([[31.95,36.95],[35.70,36.95],[35.70,36.52],[35.45,36.58],
+          [35.20,36.64],[35.00,36.71],[34.82,36.77],[34.63,36.80],[34.50,36.72],
+          [34.31,36.60],[34.15,36.47],[34.02,36.36],[33.88,36.32],[33.72,36.29],
+          [33.52,36.27],[33.34,36.21],[33.16,36.14],[32.98,36.07],[32.81,36.02],
+          [32.66,36.08],[32.48,36.16],[32.31,36.27],[32.16,36.39],[32.02,36.52],
+          [31.95,36.58]]));
+        /* Kıbrıs: Akamas, Güzelyurt Körfezi, Kormakitis burnu,
+           Girne kıyısı, Karpaz yarımadası ve burnu, Gazimağusa
+           Körfezi, Greco burnu, güney kıyısı, Akrotiri, Baf */
+        par.push(kara([[32.27,35.69],[32.35,35.64],[32.42,35.57],[32.49,35.56],
+          [32.58,35.61],[32.65,35.66],[32.71,35.61],[32.77,35.49],[32.83,35.35],
+          [32.89,35.23],[32.98,35.20],[33.06,35.27],[33.04,35.34],[32.99,35.38],
+          [32.94,35.41],[33.01,35.40],[33.09,35.36],[33.16,35.34],[33.24,35.35],[33.36,35.34],
+          [33.50,35.36],[33.66,35.35],[33.82,35.40],[33.97,35.43],[34.12,35.48],
+          [34.24,35.53],[34.36,35.59],[34.48,35.65],[34.59,35.69],[34.52,35.61],
+          [34.40,35.55],[34.28,35.49],[34.14,35.42],[34.02,35.34],[33.91,35.27],
+          [33.89,35.18],[33.95,35.11],[33.99,35.03],[34.04,34.97],[34.08,34.96],
+          [34.03,34.92],[33.90,34.90],[33.76,34.91],[33.64,34.92],[33.52,34.85],
+          [33.39,34.76],[33.30,34.72],[33.18,34.70],[33.10,34.66],[33.04,34.59],
+          [32.98,34.57],[32.92,34.62],[32.80,34.67],[32.68,34.66],[32.58,34.68],
+          [32.47,34.73],[32.40,34.80],[32.36,34.88],[32.33,34.98],[32.30,35.10],
+          [32.32,35.22],[32.29,35.35],[32.27,35.48],[32.25,35.59]]));
+        function yazi(x, y, metin, boyut) {
+          return '<text x="' + n1(x) + '" y="' + n1(y) +
+            '" fill="#f0f4f7" font-size="' + boyut + '" font-weight="700" ' +
+            'text-anchor="middle" style="paint-order:stroke" stroke="#0a1a2b" ' +
+            'stroke-width="3">' + metin + "</text>";
+        }
+        par.push(yazi(X(33.15), Y(36.86), "TÜRKİYE", 13));
+        par.push(yazi(X(32.95), Y(35.02), "KIBRIS", 12));
+        function icinde(lat, lon) {
+          return lat >= minLat && lat <= maxLat && lon >= minLon && lon <= maxLon;
+        }
         var noktalar = durum.ornekler.filter(function (o) {
-          return o.mmsi === String(g.mmsi) && o.lat != null && o.lon != null;
+          return o.mmsi === String(g.mmsi) && o.lat != null && o.lon != null &&
+            icinde(o.lat, o.lon);
         }).slice(-40);
         if (noktalar.length > 1) {
-          par.push('<polyline fill="none" stroke="#7fd4ff" stroke-width="1.6" points="' +
-            noktalar.map(function (o) { return X(o.lon) + "," + Y(o.lat); }).join(" ") + '"/>');
+          var rota = noktalar.map(function (o) {
+            return n1(X(o.lon)) + "," + n1(Y(o.lat));
+          }).join(" ");
+          par.push('<polyline fill="none" stroke="#0a1a2b" stroke-width="3.4" ' +
+            'stroke-linejoin="round" stroke-linecap="round" points="' + rota + '"/>');
+          par.push('<polyline fill="none" stroke="#7fd4ff" stroke-width="1.8" ' +
+            'stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" points="' +
+            rota + '"/>');
         }
-        var etiketYer = { "Gazimağusa": [7, 4, "start"], "Girne": [0, -8, "middle"],
-          "Mersin": [7, -4, "start"], "Taşucu": [-7, 12, "end"] };
+        var etiketYer = { "Gazimağusa": [8, 4, "start"], "Girne": [0, -9, "middle"],
+          "Mersin": [8, -5, "start"], "Taşucu": [-8, 13, "end"] };
         Object.keys(LIMANLAR).forEach(function (ad) {
-          var L = LIMANLAR[ad], e = etiketYer[ad] || [7, 4, "start"];
-          par.push('<circle cx="' + X(L.lon) + '" cy="' + Y(L.lat) +
-            '" r="4" fill="#e8b237" stroke="#0a141f" stroke-width="1"/><text x="' +
-            (+X(L.lon) + e[0]) + '" y="' + (+Y(L.lat) + e[1]) +
+          var L = LIMANLAR[ad], e = etiketYer[ad] || [8, 4, "start"];
+          par.push('<circle cx="' + n1(X(L.lon)) + '" cy="' + n1(Y(L.lat)) +
+            '" r="4" fill="#e8b237" stroke="#0a141f" stroke-width="1.2"/>' +
+            '<text x="' + n1(X(L.lon) + e[0]) + '" y="' + n1(Y(L.lat) + e[1]) +
             '" fill="#f0f4f7" font-size="11" font-weight="700" text-anchor="' +
-            e[2] + '">' + esc(ad) + "</text>");
+            e[2] + '" style="paint-order:stroke" stroke="#0a1a2b" stroke-width="3">' +
+            esc(ad) + "</text>");
         });
-        if (g.lat != null && g.lon != null) {
-          par.push('<text x="' + X(g.lon) + '" y="' + Y(g.lat) +
-            '" fill="#7fd4ff" stroke="#0a141f" stroke-width="0.6" font-size="17" text-anchor="middle">▲</text>');
+        if (g.lat != null && g.lon != null && icinde(g.lat, g.lon)) {
+          par.push('<text x="' + n1(X(g.lon)) + '" y="' + n1(Y(g.lat) + 6) +
+            '" fill="#7fd4ff" stroke="#0a141f" stroke-width="0.8" font-size="18" ' +
+            'text-anchor="middle">▲</text>');
         }
         par.push("</svg>");
         return par.join("");
@@ -45906,8 +45958,6 @@ function mpAddAsDuty(id) {
         h += katlanir("KKTC Liman Saatleri", "Varış açık mavi · Ayrılış altın", grup, kktcLimanSaatleriHtml(g));
         h += katlanir("Sefer Gün ve Saatleri", "Günler alt alta gösterilir", grup, seferGunSaatHtml(g));
         h += katlanir("Son Seferler", ist.sonSeferler.length ? "Son " + ist.sonSeferler.length + " sefer" : "Kayıt biriktikçe dolar", grup, sonSeferlerHtml(g, ist));
-        h += '<div class="gemi-chip-row"><button type="button" class="gemi-chip" data-paylas="' +
-          esc(mmsi) + '">WhatsApp ile paylaş</button></div>';
         h += "</div></div>";
         return h;
       }
@@ -46568,9 +46618,6 @@ function mpAddAsDuty(id) {
             kaydet(); ciz();
           });
         });
-        kap.querySelectorAll("[data-paylas]").forEach(function (b) {
-          b.addEventListener("click", function () { paylas(b.getAttribute("data-paylas")); });
-        });
         kap.querySelectorAll("[data-gemi-kat]").forEach(function (b) {
           b.addEventListener("click", function () {
             var m = b.getAttribute("data-gemi-kat");
@@ -46613,21 +46660,6 @@ function mpAddAsDuty(id) {
           });
           kap.innerHTML = h;
         }
-      }
-      function paylas(mmsi) {
-        var g = durum.guncel[mmsi];
-        if (!g) return;
-        var satirlar = ["Gemi: " + gorunenAd(g.ad),
-          "Durum: " + (g.durum === "bagli" ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
-            : g.durum === "seyirde" ? "Seyirde"
-            : g.sonBilinenDurum === "seyirde" ? "Son bilinen: Seyirde (Güncel Değil)"
-            : "Bilgi yok")];
-        if (g.sonLiman && g.hedef) satirlar.push("Rota: " + g.sonLiman + " → " + g.hedef);
-        if (g.eta && g.durum === "seyirde") satirlar.push("Tahmini varış: " + tarihSaatYaz(g.eta) + " KKTC");
-        if (g.ata) satirlar.push("Varış: " + tarihSaatYaz(g.ata) + " KKTC");
-        if (typeof g.hiz === "number") satirlar.push("Hız: " + g.hiz.toFixed(1).replace(".", ",") + " knot");
-        window.open("https://wa.me/?text=" + encodeURIComponent(satirlar.join("\n")),
-          "_blank", "noopener");
       }
       function bildirim(metin) {
         var eski = document.querySelector(".gemi-toast");
