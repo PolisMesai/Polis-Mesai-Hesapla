@@ -8179,9 +8179,6 @@
       .gemi-gelgit-yon{min-width:0;overflow-wrap:anywhere;word-break:normal}
       .gemi-gelgit-saat{flex:0 1 auto;min-width:0;color:#f0f4f7;font-weight:800;font-size:.9rem;white-space:nowrap}
       .gemi-gelgit-bos{margin:.25rem 0;color:#c7d2dc;overflow-wrap:break-word;word-break:normal}
-      .gemi-haplar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
-      .gemi-hap{flex:1 1 30%;min-width:6.2rem;text-align:center;background:#122a40;border:1.5px solid #7fd4ff;border-radius:999px;padding:.42rem .35rem;font-weight:800;font-size:.82rem;overflow-wrap:anywhere}
-      .gemi-hap.altin{border-color:#e8b237}.gemi-hap.yesil{border-color:#78dcAA}.gemi-hap.gri{border-color:#c8c8d2}
       .gemi-gelgit-kartlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin:.55rem 0;min-width:0;max-width:100%}
       .gemi-gelgit-kart{background:#0f2438;border:1.5px solid #7fd4ff;border-radius:18px;padding:.65rem;min-width:0;max-width:100%;overflow:hidden}
       .gemi-gelgit-kart.giden{border-color:#e8b237}
@@ -8193,7 +8190,7 @@
       .gemi-ilerleme{display:block;height:.55rem;background:#0a141f;border-radius:999px;overflow:hidden;margin-top:.35rem}
       .gemi-ilerleme>span{display:block;height:100%;background:#e8b237;border-radius:999px}
       @media (max-width:380px){.gemi-gelgit-kartlar{grid-template-columns:minmax(0,1fr)}}
-      /* v309 (Caner): en altta yatay kayan hafta takvimi;
+      /* v309/v323 (Caner): en üstte yatay kayan hafta takvimi;
          ekranda tam 1 hafta (7 gün) görünür, sağa-sola
          kaydırılarak gezilir. Sefer olan günde nokta+sayı,
          bugün altın çerçeveli, seçili gün altın zeminli.
@@ -45497,7 +45494,10 @@ function mpAddAsDuty(id) {
         durum.sonCekim = 0;
       try { kayitlariSadelestir(); } catch (e) {}
       /* v285: limana göre süzme balonları kaldırıldı (Caner) */
-      var acikKatlar = {}; /* katlanır alt başlık durumu (yeniden çizimde korunur) */
+      /* v324 (Caner): Liman Yoğunluğu, Gemi Takvimi ve
+         Aylık Liste'nin altında kapalı başlık olarak
+         gelir; isteyen başlığa dokunup açar. */
+      var acikKatlar = {};
       var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
       var seciliGun = null; /* v309: takvimde seçili gün (KKTC, YYYY-AA-GG) */
       var aylikAy = null; /* v309: Aylık Liste'de gösterilen ay {yil, ay} */
@@ -46577,9 +46577,17 @@ function mpAddAsDuty(id) {
             .sort(function (a, b) { return sec(b.ist) - sec(a.ist); })[0];
           return aday ? esc(gorunenAd(aday.ad)) + " (" + bicim(sec(aday.ist)) + ")" : "Kayıt biriktikçe dolar";
         }
+        /* v320 (Caner): en az bekleyen ve en erken ayrılan
+           gemi de bu bölümde; ikisi de ortalamaya göre
+           seçilir, tek seferlik uç değer kazanmaz. */
+        function enDusuk(sec, bicim) {
+          var aday = satirlar.filter(function (s) { return sec(s.ist) != null; })
+            .sort(function (a, b) { return sec(a.ist) - sec(b.ist); })[0];
+          return aday ? esc(gorunenAd(aday.ad)) + " (" + bicim(sec(aday.ist)) + ")" : "Kayıt biriktikçe dolar";
+        }
         var rekorSefer = satirlar.slice().sort(function (a, b) {
           return b.ist.toplam - a.ist.toplam; })[0];
-        var h = '<div class="gemi-bolum"><h3>Rekorlar</h3><div class="gemi-alt">' +
+        var h = '<div class="gemi-bolum"><h3>Gemiler Hakkında</h3><div class="gemi-alt">' +
           "En çok sefer: " + (rekorSefer && rekorSefer.ist.toplam
             ? esc(gorunenAd(rekorSefer.ad)) + " (" + rekorSefer.ist.toplam + ")" : "Kayıt biriktikçe dolar") + "<br>" +
           "En hızlı ortalama: " + enIyi(function (i) { return i.hizOrtalama; },
@@ -46587,6 +46595,10 @@ function mpAddAsDuty(id) {
           "En düzenli varış: " + enIyi(function (i) {
             return i.gecikmeSayi ? i.zamaninda / i.gecikmeSayi : null; },
             function (v) { return "%" + Math.round(v * 100) + " zamanında"; }) + "<br>" +
+          "En az bekleyen: " + enDusuk(function (i) { return i.beklemeOrtalama; },
+            function (v) { return "ortalama " + sureYaz(v); }) + "<br>" +
+          "En erken ayrılan: " + enDusuk(function (i) { return i.kalkisOrtalamaDk; },
+            function (v) { return "ortalama " + dakikaSaatYaz(v); }) + "<br>" +
           "En uzun liman bekleme: " + enIyi(function (i) { return i.beklemeRekor; },
             function (v) { return sureYaz(v); }) + "<br>" +
           "En kısa sefer: " + (function () {
@@ -47048,6 +47060,10 @@ function mpAddAsDuty(id) {
           (durum.sonHata ? "<br>" + esc(durum.sonHata) +
             "; son bilinen bilgi gösteriliyor." : "") +
           "</p>";
+        /* v323 (Caner): Gemi Takvimi bölümün en üstünde,
+           son güncelleme yazısının altında durur.
+           v326 (Caner): Aylık Liste bölümün en altında. */
+        h += takvimHtml();
         /* Sıralama: takip edilenler önce; sonra Kıbrıs'a
            seyirde olanlar (Caner, 2027-01-01); bağlı ve
            bilinmeyenler sonra. Aynı grupta liste sırası. */
@@ -47062,24 +47078,20 @@ function mpAddAsDuty(id) {
           if (takipFark) return takipFark;
           return kibrisaSeyirde(b) - kibrisaSeyirde(a);
         });
-        /* v304 sade/modern düzen (Caner): liman hapları,
-           Gelecek/Gidecek kartları, gemi kartları tek
-           listede. v307 (Caner): Diğer Bilgiler sarmalayıcı
-           başlığı iptal; içindeki dört başlık gemi
-           bölümünde üst başlık olarak görünür, hiçbir
-           bilgi silinmedi. */
-        var hapSayi = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
-        GEMILER.forEach(function (x) {
-          var g = durum.guncel[x.mmsi];
-          if (!g) return;
-          if (g.durum === "seyirde") hapSayi["Seyirde"]++;
-          else if (g.durum === "bagli" && hapSayi[g.liman] != null) hapSayi[g.liman]++;
-        });
-        var hapSinif = { "Gazimağusa": "", "Mersin": " altin", "Taşucu": " yesil", "Girne": "", "Seyirde": " gri" };
-        h += '<div class="gemi-haplar">' + Object.keys(hapSayi).map(function (k) {
-          return '<span class="gemi-hap' + hapSinif[k] + '">' + k + " " + hapSayi[k] + "</span>";
-        }).join("") + "</div>";
+        /* v304 sade/modern düzen (Caner): Gelecek/Gidecek
+           kartları, gemi kartları tek listede. v307
+           (Caner): Diğer Bilgiler sarmalayıcı başlığı
+           iptal; içindeki dört başlık gemi bölümünde üst
+           başlık olarak görünür, hiçbir bilgi silinmedi.
+           v321 (Caner): liman hapları kaldırıldı; Liman
+           Yoğunluğu başlığı hapların yerinde, Gelecek/
+           Gidecek kartlarının üstünde durur. v324: bu
+           başlık kapalı gelir, isteyen açar. */
+        h += yogunlukHtml("ana");
         h += bugunYarinHtml();
+        /* v325 (Caner): Liman Hava Durumu başlığı
+           Gelecek/Gidecek kartlarının hemen altında. */
+        h += havaHtml("ana");
         sirali.forEach(function (x) {
           var g = durum.guncel[x.mmsi] || { ad: x.ad, imo: x.imo, mmsi: x.mmsi, durum: "bilinmiyor" };
           h += gemiKarti(g);
@@ -47087,17 +47099,17 @@ function mpAddAsDuty(id) {
         /* v307: dört başlık üst başlık; aynı "ana" grubunda
            tek açık kuralı ve açılanın üste gelmesi geçerli,
            yan çizgi yok. */
-        h += yogunlukHtml("ana") + havaHtml("ana") +
-          katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "ana",
+        h += katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "ana",
             karsilastirmaGrafikHtml().replace(/<\/div>\s*$/, "") + yogunSaatHtml() + "</div>") +
-          katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "ana", karsilastirmaHtml());
+          katlanir("Gemiler Hakkında",
+            "En çok sefer · En hızlı · En düzenli · En az bekleyen · En erken ayrılan",
+            "ana", karsilastirmaHtml());
         h += '<p class="gemi-not">İstatistikler, uygulama açıldıkça alınan güncel ' +
           "bilgilerden oluşur; kayıt biriktikçe dolar. Saatler KKTC saatiyledir. " +
           "Konumlar yaklaşık olabilir; görev öncesi teyit edin.</p>";
-        /* v309 (Caner): en altta yatay hafta takvimi ve
-           Aylık Liste (PDF düğmesiyle); Yenile yine
-           Kapat'ın hemen üstünde kalır. */
-        h += takvimHtml() + aylikListeHtml();
+        /* v326 (Caner): Aylık Liste bölümün en altında,
+           Yenile ve kaynak notunun üstünde durur. */
+        h += aylikListeHtml();
         /* v295: Yenile, Kapat düğmesinin hemen üstünde
            sağa yaslı küçük düğme (Caner). */
         h += '<div class="gemi-yenile-satir">' +
@@ -47354,8 +47366,16 @@ function mpAddAsDuty(id) {
         '.collapse-toggle[aria-controls="gemiBody"]');
       if (gemiBaslikBtn) gemiBaslikBtn.addEventListener("click", function () {
         setTimeout(function () {
-          if (gemiBaslikBtn.getAttribute("aria-expanded") === "true")
+          if (gemiBaslikBtn.getAttribute("aria-expanded") === "true") {
+            /* v324: bölüm her açılışında ana gruptaki
+               başlıklar kapalı gelir; Liman Yoğunluğu'nu
+               isteyen başlığa dokunup açar. */
+            Object.keys(acikKatlar).forEach(function (k) {
+              if (k.split("|")[0] === "ana") delete acikKatlar[k];
+            });
+            guvenliCiz();
             cek(false, true);
+          }
         }, 0);
       });
       setInterval(function () {
