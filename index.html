@@ -410,15 +410,17 @@
       html[data-mod="acik"] .calinfo-panel { background: #fffdf7; color: #182026; }
       /* Sade bölüm başlıkları: düz lacivert, beyaz yazı, tek ince gümüş kenar.
          İç çizgi/çift çerçeve yok; üç modda da aynı. Maç içeriği orijinal. */
-      [data-duzen] > .collapse-toggle, #enteredCard[data-duzen] > .collapse-toggle {
+      [data-duzen] > .collapse-toggle, #enteredCard > .collapse-toggle, #planCard > .collapse-toggle {
         background: #0a2342; color: #ffffff;
         border: 1px solid #c0cad2; outline: none;
         border-radius: 12px; box-shadow: none;
         padding: 10px 12px;
       }
       [data-duzen] > .collapse-toggle .collapse-title .title-chart-icon,
-      [data-duzen] > .collapse-toggle .collapse-title .title-icon { color: #ffffff; }
-      [data-duzen] > .collapse-toggle .collapse-icon, #enteredCard[data-duzen] > .collapse-toggle .collapse-icon {
+      [data-duzen] > .collapse-toggle .collapse-title .title-icon,
+      #enteredCard > .collapse-toggle .collapse-title .title-icon,
+      #planCard > .collapse-toggle .collapse-title .title-icon { color: #ffffff; }
+      [data-duzen] > .collapse-toggle .collapse-icon, #enteredCard > .collapse-toggle .collapse-icon, #planCard > .collapse-toggle .collapse-icon {
         background: transparent; border: 1px solid #c0cad2; color: #ffffff;
       }
       #calendarFrame .cal-title-row {
@@ -523,7 +525,7 @@
         display: block; margin: 0;
         font-size: clamp(.92rem, 4.2vw, 1.05rem); line-height: 1.15;
         font-weight: 900; letter-spacing: .3px;
-        color: var(--primary-dark); text-transform: uppercase;
+        color: #ffffff; text-transform: uppercase;
       }
       /* Ücretleri gizle/göster: ek mesai kutusunun sağında yalnızca
          büyük sarı kilit işareti durur, üzerinde yazı yoktur.
@@ -543,12 +545,12 @@
         background: transparent; border: 0; border-radius: 14px;
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
-      .salary-hide-btn:active { background: rgba(255, 193, 7, .22); }
+      .salary-hide-btn:active { background: rgba(192, 202, 210, .18); }
       .salary-hide-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
       .salary-hide-btn[disabled] { opacity: .65; cursor: wait; }
       .salary-hide-btn svg {
         flex: 0 0 auto; width: 32px; height: 32px; display: block;
-        filter: drop-shadow(0 1px 1px rgba(93, 67, 0, .35));
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .35));
       }
       /* Duruma göre tek kilit görünür: görünürken açık, gizliyken kapalı */
       .salary-hide-btn .lock-closed { display: none; }
@@ -558,7 +560,7 @@
         position: absolute; right: calc(100% + 4px); top: 50%; z-index: 6;
         transform: translate(6px, -50%);
         padding: 6px 11px; border-radius: 999px;
-        background: var(--primary-dark); color: #ffffff;
+        background: #0a2342; color: #ffffff; border: 1px solid #c0cad2;
         font-size: .86rem; font-weight: 900; line-height: 1.15;
         white-space: nowrap; pointer-events: none;
         opacity: 0; visibility: hidden;
@@ -579,7 +581,7 @@
       /* Net maaş kutusu ek mesai kutusuyla aynı renktedir:
          açık yeşil zemin, yeşil çerçeve (boş girişte de,
          "✓ Net maaş girildi" hâlinde de). */
-      .salary-input-box { background: var(--good-soft); border: 1.5px solid var(--good); }
+      .salary-input-box { background: #0a2342; border: 1.5px solid #c0cad2; }
       .salary-field { flex: 1 1 auto; min-width: 0; display: flex; }
       .salary-field input {
         width: 100%; min-width: 0; height: 2.5rem; min-height: 2.5rem;
@@ -590,7 +592,7 @@
       /* Kilit kapalıyken kutuda tutar görünmez; onay yazısıyla
          durur. Kilit açılınca tutar kutuda görünür. */
       .salary-field input.salary-entered {
-        color: var(--good); cursor: pointer; letter-spacing: 0;
+        color: #ffffff; cursor: pointer; letter-spacing: 0;
         font-size: clamp(.78rem, 3.4vw, .98rem); white-space: nowrap;
       }
       .salary-money-box .salary-save {
@@ -613,13 +615,13 @@
         flex: 0 0 auto; align-self: stretch;
         display: inline-flex; align-items: center; justify-content: center;
         width: 54px; min-width: 48px; min-height: 44px;
-        padding: 0; font: inherit; color: var(--primary-dark);
-        background: var(--good-soft); border: 2px solid #0a2a5e;
+        padding: 0; font: inherit; color: #ffffff;
+        background: #0a2342; border: 1px solid #c0cad2;
         border-radius: 11px;
-        box-shadow: 0 2px 0 #0a2a5e, 0 3px 8px rgba(0, 0, 0, .18);
+        box-shadow: none;
         cursor: pointer; -webkit-tap-highlight-color: transparent;
       }
-      .salary-reveal-btn:active { background: rgba(2, 136, 209, .16); }
+      .salary-reveal-btn:active { background: #123a5c; }
       .salary-reveal-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
       .salary-reveal-btn[disabled] { opacity: .65; cursor: wait; }
       .salary-reveal-btn svg { flex: 0 0 auto; width: 28px; height: 28px; display: block; }
@@ -795,9 +797,9 @@
       .salary-total[hidden] { display: none !important; }
       .salary-total-label { margin-bottom: 5px; }
       .salary-total-box {
-        background: var(--good-soft);
-        border: 1.5px solid var(--good);
-        font-weight: 900; color: var(--primary-dark); font-size: 1rem;
+        background: #0a2342;
+        border: 1.5px solid #c0cad2;
+        font-weight: 900; color: #ffffff; font-size: 1rem;
         /* Büyük Gizle düğmesi dar telefonda tutarla sığmazsa
            (örn. "Bekleniyor…" hâlinde) alt satırda sağa geçer;
            kutu taşmaz, tutarla çakışmaz. Normalde tek satırdır
@@ -845,15 +847,15 @@
          sayı bölünmez, etiket gerekirse alt satıra geçer. */
       .salary-fixed {
         margin-top: 6px; padding: 8px 10px; font-size: .92rem;
-        border: 1.5px solid var(--good); border-radius: 14px;
-        background: var(--card); font-weight: 700; color: var(--primary-dark);
+        border: 1.5px solid #c0cad2; border-radius: 14px;
+        background: #0a2342; font-weight: 700; color: #ffffff;
       }
       .salary-fixed[hidden] { display: none !important; }
       .salary-fixed-line, .salary-grand-line {
         display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px;
       }
-      .salary-grand-line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--good); font-weight: 900; }
-      .salary-fixed .earn-digital { font-size: clamp(.92rem, 4.5vw, 1.06rem); font-weight: 900; }
+      .salary-grand-line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #c0cad2; font-weight: 900; }
+      .salary-fixed .earn-digital { font-size: clamp(.92rem, 4.5vw, 1.06rem); font-weight: 900; color: #ffffff; }
       .salary-paytime { margin-top: 2px; font-size: .82rem; line-height: 1.35; font-weight: 600; color: var(--ink-soft); }
       .salary-paytime[hidden] { display: none !important; }
       .salary-hpnote { margin-top: 6px; font-size: .8rem; color: var(--ink-soft); }
@@ -864,7 +866,7 @@
       }
       /* Ek mesai ücret rakamları her yerde belirgin kalındır (900):
          ana kutudaki tutar, görev listesindeki ₺ tutarları ve TOPLAM. */
-      .salary-total .earn-digital { font-weight: 900; letter-spacing: .2px; }
+      .salary-total .earn-digital { font-weight: 900; letter-spacing: .2px; color: #ffffff; }
       .duty-earn, .entered-total .total-earn { font-weight: 900; }
       .salary-msg { margin-top: 5px; font-size: .84rem; line-height: 1.35; font-weight: 600; }
       .salary-msg:empty { display: none; }
@@ -1120,14 +1122,14 @@
       }
       .fx-ai-body p:last-child { margin-bottom: 0; }
       /* Daktilo yazarken sırası gelmemiş paragraflar gizlidir;
-         boş başlıkların alt çizgileri çizgi çizgi görünmez. */
+         boş başlıklar görünmez. */
       .fx-ai-body p.fx-type-pending { display: none; }
       .fx-ai-body .fx-ai-heading {
         margin: 18px 0 7px; text-indent: 0;
         font-size: 1.02rem; font-weight: 900;
         color: var(--primary-dark);
-        border-bottom: 2px solid var(--line);
-        padding-bottom: 4px;
+        border-bottom: none;
+        padding-bottom: 0;
       }
       .fx-ai-body .fx-ai-heading:first-child { margin-top: 0; }
       .fx-ai-body .fx-ai-heading + p { text-indent: 0; }
@@ -2611,18 +2613,17 @@
          çökme). Açılır kapanır davranışı ve ok simgesi aynen
          kalır; başlık boyutu/düzeni bozulmaz. */
       .collapse-toggle.salary-toggle {
-        border: 2px solid #0a2a5e; border-radius: 11px;
+        border: 1px solid #c0cad2; border-radius: 12px; outline: none;
         padding: 2px 10px;
-        background: var(--good-soft); color: var(--primary-dark);
-        box-shadow: 0 2px 0 #0a2a5e, 0 3px 8px rgba(0, 0, 0, .18);
-        transition: box-shadow .12s ease, transform .12s ease;
+        background: #0a2342; color: #ffffff;
+        box-shadow: none;
+        transition: transform .12s ease;
       }
       .collapse-toggle.salary-toggle:active {
         transform: translateY(1px);
-        box-shadow: 0 1px 0 #0a2a5e, 0 2px 5px rgba(0, 0, 0, .18);
       }
       .collapse-toggle.salary-toggle .collapse-icon {
-        background: var(--card); border-color: #0a2a5e;
+        background: transparent; border-color: #c0cad2; color: #ffffff;
       }
       @media (prefers-reduced-motion: reduce) {
         .collapse-toggle.salary-toggle { transition: none; }
@@ -5422,6 +5423,42 @@
       .note-att-item.expanded { flex-wrap: wrap; }
       .note-att-item.expanded .note-img { flex: 1 1 100%; }
 
+      /* v337: NOT EKLE renkleri sayfayla uyumlu (lacivert/gümüş/beyaz);
+         altın düğme yok. Yalnızca bu bölüme uygulanır. */
+      #notesCard .btn,
+      #notesCard .btn.secondary,
+      #notesCard .collapse-close-btn {
+        background: #0a2342; color: #ffffff;
+        border: 1.5px solid #c0cad2;
+      }
+      #notesCard .btn:active { background: #123a75; color: #ffffff; }
+      #notesCard .note-official-warning {
+        background: #0a2342; border-color: #c0cad2; color: #f0f4f7;
+      }
+      #notesCard .note-official-warning svg { color: #c0cad2; }
+      #notesCard .note-item {
+        background: #0a2342; border-color: #c0cad2; color: #f0f4f7;
+      }
+      #notesCard .note-item .when { color: #ffffff; }
+      #notesCard .note-item .txt { color: #f0f4f7; }
+      #notesCard .note-item .edit,
+      #notesCard .note-item .del,
+      #notesCard .note-att-remove {
+        background: transparent; border-color: #c0cad2; color: #ffffff;
+      }
+      #notesCard .note-item .del.confirming,
+      #notesCard .note-att-remove.confirming {
+        background: #123a75; border-color: #c0cad2; color: #ffffff;
+      }
+      #notesCard .note-att-item {
+        background: #0a141f; border-color: #c0cad2; color: #f0f4f7;
+      }
+      #notesCard .note-att-icon {
+        background: #0a2342; border-color: #c0cad2; color: #ffffff;
+      }
+      #notesCard .note-att-size { color: #c6d1d9; }
+      #notesCard .note-attachments a.note-att-name { color: #ffffff; }
+
       /* Tablodaki satır işlemleri (Düzenle / Sil) */
       .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
       .row-actions .btn.small { white-space: nowrap; }
@@ -5678,6 +5715,57 @@
         .share-duty-label { font-size: 11.5px; }
         .share-duty-icon { width: 48px; height: 48px; border-radius: 12px; }
       }
+
+      /* v339: EK GÖREV LİSTESİ ve görev kutuları sayfayla uyumlu
+         (lacivert/gümüş/beyaz); altın düğme ve parlak mavi satır
+         yok. WhatsApp simgesi/yazısı aynen kalır. */
+      #enteredCard table.entered th,
+      #enteredCard table.entered td { border-bottom-color: #33475a; }
+      #enteredCard table.entered tr.selected-row td,
+      #enteredCard table.entered tr.earn-row.selected-row td { background: #1c3a58; }
+      #enteredCard table.entered tr.pending-row td,
+      #enteredCard table.entered tr.earn-row.pending-earn-row td { background: #0a2342; }
+      #enteredCard table.entered tr.cal-highlight td { background: #1c3a58; }
+      #enteredCard table.entered th .check-mini {
+        background: #0a2342; color: #ffffff;
+        border: 1px solid #c0cad2;
+      }
+      #enteredCard .sel-check {
+        background: #0a2342; color: #ffffff;
+        border-color: #c0cad2;
+      }
+      #enteredCard .sel-check.on {
+        background: #5ec7e8; color: #0a2342;
+        border-color: #c0cad2;
+      }
+      #enteredCard .entered-sub.saha-sub { color: #5ec7e8; }
+      #enteredCard .duty-earn { color: #ffffff; }
+      #enteredCard .row-actions .entered-edit,
+      #enteredCard .row-actions .entered-del {
+        background: #0a2342; color: #ffffff;
+        border: 1.5px solid #c0cad2;
+      }
+      #enteredCard .row-actions .entered-del.confirming {
+        background: #1c3a58; color: #ffffff;
+        border-color: #c0cad2;
+      }
+      #enteredCard .entered-total {
+        background: #0a2342; color: #ffffff;
+        border: 1.5px solid #c0cad2;
+      }
+      #enteredCard .entered-total .total-earn,
+      #enteredCard .entered-total .total-value { color: #ffffff; }
+      #enteredCard .collapse-close-btn {
+        background: #0a2342; color: #ffffff;
+        border: 1.5px solid #c0cad2;
+      }
+      #enteredCard .collapse-close-btn:active { background: #1c3a58; }
+      #enteredCard .entered-explain {
+        background: #0a2342; color: #f0f4f7;
+        border-color: #c0cad2;
+      }
+      #enteredCard .entered-explain-head strong,
+      #enteredCard .entered-explain-body strong { color: #ffffff; }
       .cal-day .tag { cursor: pointer; }
       input[readonly] { background: var(--primary-soft); color: var(--ink-soft); }
 
@@ -6674,8 +6762,9 @@
       /* Görevi Paylaş ve Maçı Paylaş pencereleri eski açık
          WhatsApp renklerindedir (Caner, 2026-12-29: koyu
          lacivert/yeşil hâli beğenmedi). Yalnızca bu iki
-         pencere; sayfanın geri kalanı tek koyu modda kalır,
-         hatırlatma formu/sonuç pencereleri değişmez. */
+         pencere; sayfanın geri kalanı tek koyu modda kalır.
+         Otomatik hatırlatma formu aşağıda ayrıca aynı eski
+         açık WhatsApp renklerine çevrilmiştir. */
       #dutyShareOverlay .share-panel,
       #mpShareOverlay .share-panel { background: #ece5dd; color: #111b21; }
       #dutyShareOverlay .sheet-head,
@@ -6797,6 +6886,51 @@
       #mpShareOverlay .msg.ok { color: #1b7a43; }
       #dutyShareOverlay .msg.err,
       #mpShareOverlay .msg.err { color: #b3261e; }
+      /* Otomatik hatırlatma penceresi de WhatsApp renkleriyle
+         uyumludur (Caner, 2027-01-02): bej zemin, koyu yeşil
+         başlık, açık yeşil seçili düğmeler ve yeşil Kaydet.
+         Yalnızca bu pencere; hatırlatma zamanı geldi penceresi
+         ile sayfanın geri kalanı tek koyu modda kalır. */
+      #shareRemindFormOverlay .remind-form-panel {
+        background: #ece5dd; color: #111b21;
+      }
+      #shareRemindFormOverlay .remind-form-head {
+        background: #075e54; color: #ffffff;
+      }
+      #shareRemindFormOverlay .remind-form-close { color: #ffffff; }
+      #shareRemindFormOverlay .remind-form-close:focus-visible {
+        outline-color: #25d366;
+      }
+      #shareRemindFormOverlay .remind-label { color: #075e54; }
+      #shareRemindFormOverlay .remind-onoff,
+      #shareRemindFormOverlay .remind-chip {
+        background: #ffffff; color: #075e54; border-color: #d1d7db;
+      }
+      #shareRemindFormOverlay .remind-onoff { color: #54656f; }
+      #shareRemindFormOverlay .remind-onoff.on,
+      #shareRemindFormOverlay .remind-chip.selected {
+        background: #dcf8c6; border-color: #25d366; color: #075e54;
+      }
+      #shareRemindFormOverlay .remind-onoff:focus-visible,
+      #shareRemindFormOverlay .remind-chip:focus-visible {
+        outline-color: #128c7e;
+      }
+      #shareRemindFormOverlay .remind-time-row input[type="time"] {
+        background: #ffffff; color: #111b21; border-color: #d1d7db;
+        color-scheme: light;
+      }
+      #shareRemindFormOverlay .remind-next {
+        background: #dcf8c6; color: #075e54;
+      }
+      #shareRemindFormOverlay .remind-save-btn {
+        background: #25d366; border-color: #1faa55; color: #ffffff;
+      }
+      #shareRemindFormOverlay .remind-save-btn:active {
+        background: #1faa55;
+      }
+      #shareRemindFormOverlay .remind-save-btn:focus-visible {
+        outline-color: #128c7e;
+      }
       /* Takvim Ayarları penceresi sayfanın koyu rengindedir
          (Caner, 2026-12-29: parlak lacivert/altın hâlini de
          krem eski rengi de beğenmedi; sayfanın koyu rengi
@@ -8229,9 +8363,10 @@
          kapalı başlık lacivert zemin altın yazı gümüş kenar,
          açık başlık altın zemin lacivert yazı, açılan sayfa
          daha açık zemin. Yan çizgi yok (v301). Arka plan aynı. */
-      #gemiCard>.collapse-toggle{background:#0a2342;color:#e8b237;border:1px solid #c0c8d0}
-      #gemiCard>.collapse-toggle .title-icon{color:#e8b237}
-      #gemiCard>.collapse-toggle .collapse-icon{color:#c0c8d0}
+      /* v342: ana başlık diğer başlıklarla aynı; beyaz yazı/simge */
+      #gemiCard>.collapse-toggle{background:#0a2342;color:#ffffff;border:1px solid #c0cad2}
+      #gemiCard>.collapse-toggle .title-icon{color:#ffffff}
+      #gemiCard>.collapse-toggle .collapse-icon{background:transparent;border:1px solid #c0cad2;color:#ffffff}
       #gemiBody .gemi-bolum.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-katla-baslik{background:#0a2342;border-radius:11px}
@@ -8346,11 +8481,10 @@
       .hava-bar .deger{text-align:right;overflow-wrap:anywhere}
       .hava-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
       .hava-bar .dolgu.mavi{background:#7fd4ff}
-      .hava-takvim-kart{display:flex;align-items:center;gap:.6rem;width:100%;background:#0a2342;color:#f0f4f7;border:1px solid #33506b;border-radius:12px;padding:.55rem .8rem;margin:16px 0 0;cursor:pointer;font:inherit;text-align:left;box-sizing:border-box}
-      .hava-takvim-kart .hava-simge{color:#e8b237}
-      .hava-takvim-yer{font-weight:800;overflow-wrap:anywhere;min-width:0}
-      .hava-takvim-durum{color:#aeb9c4;font-size:.82rem;overflow-wrap:anywhere}
-      .hava-takvim-sicaklik{margin-left:auto;font-size:1.3rem;font-weight:800;flex:none}
+
+
+
+
 
       /* v289: HAVA DURUMU hava sayfaları düzeni (Caner istedi):
          gök mavisi degrade kahraman kart, yatay saatlik kartlar,
@@ -9102,7 +9236,7 @@
           </div>
           <div class="salary-total" id="salaryTotalWrap" hidden>
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
-            <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#0b9444" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#067a36">₺</text><circle cx="47" cy="13" r="11.5" fill="#0b9444" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a5c00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#f9a825" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#ffca28" stroke="#7a5c00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#5d4300"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#5d4300"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
+            <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#0a2342" stroke="#c0cad2" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#ffffff">₺</text><circle cx="47" cy="13" r="11.5" fill="#c0cad2" stroke="#0a2342" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#0a2342" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#c0cad2" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#0a2342" stroke="#c0cad2" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#ffffff"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#ffffff"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#c0cad2" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#0a2342" stroke="#c0cad2" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#ffffff"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#ffffff"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
             <p class="salary-estimate-note" id="salaryEstimateNote">Bu tutar tahmini ek mesai tutarıdır.</p>
             <div class="salary-paytime" id="salaryPayTime" hidden></div>
           </div>
@@ -9186,8 +9320,6 @@
         </div>
 
               </header>
-
-      <button type="button" class="hava-takvim-kart app-only" id="havaTakvimKart" aria-label="Hava durumu bölümünü aç"></button>
 
       <section class="store-card store-only" aria-label="Tanıtım videosu">
         <div class="shots-head">
@@ -9578,7 +9710,7 @@
 
       <section class="card collapsible app-only" aria-label="Notlar" id="notesCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="notesBody">
-          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3" width="13" height="18" rx="1.5" fill="var(--primary-soft)"/><path d="M7 3v18M10 7.5h3.5M10 11h3.5M10 14.5h2"/><path d="m14.2 17.8 5.6-5.6 2 2-5.6 5.6-2.7.7z" fill="#f9a825" stroke="#8d6e00"/></svg></span>NOT EKLE</span>
+          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3" width="13" height="18" rx="1.5" fill="var(--primary-soft)"/><path d="M7 3v18M10 7.5h3.5M10 11h3.5M10 14.5h2"/><path d="m14.2 17.8 5.6-5.6 2 2-5.6 5.6-2.7.7z" fill="#c0cad2" stroke="#0a2342"/></svg></span>NOT EKLE</span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="notesBody" hidden>
@@ -47686,25 +47818,7 @@ function mpAddAsDuty(id) {
         var yonler = ["Kuzey","Kuzeydoğu","Doğu","Güneydoğu","Güney","Güneybatı","Batı","Kuzeybatı"];
         return yonler[Math.round(((der % 360) + 360) % 360 / 45) % 8];
       }
-      function takvimKartCiz() {
-        var kart = document.getElementById("havaTakvimKart");
-        if (!kart) return;
-        var c = durum.veri && durum.veri.current;
-        if (!c) {
-          kart.innerHTML = simgeSvg("bulut", 30) +
-            '<span><span class="hava-takvim-yer">' + esc(durum.yer.ad) +
-            '</span><br><span class="hava-takvim-durum">Hava durumu yükleniyor…</span></span>';
-          return;
-        }
-        var b = durumBilgi(c.weather_code, c.is_day);
-        kart.innerHTML = simgeSvg(b.simge, 34) +
-          '<span><span class="hava-takvim-yer">' + esc(durum.yer.ad) +
-          '</span><br><span class="hava-takvim-durum">' + esc(b.ad) +
-          " · Hissedilen " + Math.round(c.apparent_temperature) + "°C</span></span>" +
-          '<span class="hava-takvim-sicaklik">' + Math.round(c.temperature_2m) + "°C</span>";
-      }
       function ciz() {
-        takvimKartCiz();
         var kap = document.getElementById("havaIcerik");
         if (!kap) return;
         /* v289: arama yazılırken bölüm yeniden çizilir; odak ve
@@ -47925,14 +48039,6 @@ function mpAddAsDuty(id) {
           durum.hata = "alinamadi"; kaydet();
         }).then(function () { cekiliyor = false; ciz(); });
       }
-      var kart = document.getElementById("havaTakvimKart");
-      if (kart) kart.addEventListener("click", function () {
-        var toggle = document.querySelector(
-          '.collapse-toggle[aria-controls="havaBody"]');
-        if (!toggle) return;
-        if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
-        else toggle.scrollIntoView({ block: "start", behavior: "smooth" });
-      });
       window.havaYedekAl = function () { return durum.yer; };
       window.havaYedektenUygula = function (yer) {
         if (!yer || typeof yer.lat !== "number" || typeof yer.lon !== "number") return;
