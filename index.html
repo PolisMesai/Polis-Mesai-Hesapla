@@ -8144,19 +8144,23 @@
       .gemi-kars-satir .etiket{color:#aeb9c4;overflow-wrap:break-word;word-break:normal}
       .gemi-kars-satir .deger{text-align:right;overflow-wrap:break-word;word-break:normal}
       /* Gelen/Giden gemi satırları: yan çizgi yok (v301);
-         gelen saati açık mavi, giden saati altın. */
-      .gemi-gelgit-satir{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:#142839;border:1px solid #33506b;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0}
+         v308 (Caner): 1. satır Bugün/Yarın + gemi adı,
+         2. satır saat + seyir yönü. Gelen saati açık mavi,
+         giden saati altın; yazılar taşmadan sarılır. */
+      .gemi-gelgit-satir{display:block;min-width:0;background:#142839;border:1px solid #33506b;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0;overflow-wrap:break-word;word-break:normal}
       .gemi-gelgit-satir .gemi-gelgit-saat{color:#7fd4ff}
       .gemi-gelgit-satir.giden .gemi-gelgit-saat{color:#e8b237}
-      .gemi-gelgit-bilgi{min-width:0;overflow-wrap:break-word;word-break:normal}
+      .gemi-gelgit-gun{color:#f0f4f7;font-weight:800}
       .gemi-gelgit-ad{color:#e8b237;font-weight:800;overflow-wrap:break-word;word-break:normal}
-      .gemi-gelgit-rota{color:#c7d2dc;font-size:.85rem;margin-top:.12rem;overflow-wrap:break-word;word-break:normal}
-      .gemi-gelgit-saat{flex:none;color:#f0f4f7;font-weight:800;font-size:1rem}
+      .gemi-gelgit-rota{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35rem;row-gap:.05rem;min-width:0;max-width:100%;color:#c7d2dc;font-size:.82rem;margin-top:.12rem}
+      .gemi-gelgit-yon{min-width:0;overflow-wrap:anywhere;word-break:normal}
+      .gemi-gelgit-saat{flex:0 1 auto;min-width:0;color:#f0f4f7;font-weight:800;font-size:.9rem;white-space:nowrap}
+      .gemi-gelgit-bos{margin:.25rem 0;color:#c7d2dc;overflow-wrap:break-word;word-break:normal}
       .gemi-haplar{display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
       .gemi-hap{flex:1 1 30%;min-width:6.2rem;text-align:center;background:#122a40;border:1.5px solid #7fd4ff;border-radius:999px;padding:.42rem .35rem;font-weight:800;font-size:.82rem;overflow-wrap:anywhere}
       .gemi-hap.altin{border-color:#e8b237}.gemi-hap.yesil{border-color:#78dcAA}.gemi-hap.gri{border-color:#c8c8d2}
-      .gemi-gelgit-kartlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin:.55rem 0}
-      .gemi-gelgit-kart{background:#0f2438;border:1.5px solid #7fd4ff;border-radius:18px;padding:.65rem;min-width:0}
+      .gemi-gelgit-kartlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem;margin:.55rem 0;min-width:0;max-width:100%}
+      .gemi-gelgit-kart{background:#0f2438;border:1.5px solid #7fd4ff;border-radius:18px;padding:.65rem;min-width:0;max-width:100%;overflow:hidden}
       .gemi-gelgit-kart.giden{border-color:#e8b237}
       .gemi-gelgit-kart h4{margin:0 0 .35rem;color:#7fd4ff;font-size:1rem}
       .gemi-gelgit-kart.giden h4{color:#e8b237}
@@ -8166,6 +8170,41 @@
       .gemi-ilerleme{display:block;height:.55rem;background:#0a141f;border-radius:999px;overflow:hidden;margin-top:.35rem}
       .gemi-ilerleme>span{display:block;height:100%;background:#e8b237;border-radius:999px}
       @media (max-width:380px){.gemi-gelgit-kartlar{grid-template-columns:minmax(0,1fr)}}
+      /* v309 (Caner): en altta yatay kayan hafta takvimi;
+         ekranda tam 1 hafta (7 gün) görünür, sağa-sola
+         kaydırılarak gezilir. Sefer olan günde nokta+sayı,
+         bugün altın çerçeveli, seçili gün altın zeminli.
+         Yan çizgi yok. */
+      .gemi-takvim-serit{display:flex;flex-wrap:nowrap;gap:.45rem;overflow-x:auto;max-width:100%;padding:.25rem .1rem .55rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+      .gemi-takvim-serit::-webkit-scrollbar{display:none}
+      .gemi-takvim-gun{flex:0 0 calc((100% - 2.7rem)/7);scroll-snap-align:start;background:#0f2438;color:#f0f4f7;border:1.5px solid #33506b;border-radius:14px;padding:.5rem .1rem .45rem;font:inherit;cursor:pointer;text-align:center;min-height:4.6rem}
+      .gemi-takvim-gun .gun-ad{display:block;color:#aeb9c4;font-size:.72rem;font-weight:700}
+      .gemi-takvim-gun .gun-no{display:block;font-size:1.15rem;font-weight:900;line-height:1.25}
+      .gemi-takvim-gun .gun-ay{display:block;color:#aeb9c4;font-size:.68rem}
+      .gemi-takvim-gun .gun-isaret{display:block;color:#7fd4ff;font-size:.72rem;font-weight:900;min-height:1rem;line-height:1.2}
+      .gemi-takvim-gun.bugun{border-color:#e8b237}
+      .gemi-takvim-gun.bugun .gun-ad{color:#e8b237}
+      .gemi-takvim-gun.secili{background:#e8b237;border-color:#e8b237;color:#0a2342}
+      .gemi-takvim-gun.secili .gun-ad,.gemi-takvim-gun.secili .gun-ay{color:#0a2342}
+      .gemi-takvim-gun.secili .gun-isaret{color:#0a2342}
+      .gemi-gun-baslik{color:#e8b237;font-weight:800;margin:.35rem 0 .15rem;overflow-wrap:break-word}
+      .gemi-gun-kayit{display:block;background:#142839;border:1px solid #33506b;border-radius:10px;padding:.55rem .7rem;margin:.45rem 0;overflow-wrap:break-word;word-break:normal}
+      .gemi-gun-kayit .yon{font-weight:900}
+      .gemi-gun-kayit .yon.gelen{color:#7fd4ff}
+      .gemi-gun-kayit .yon.giden{color:#e8b237}
+      .gemi-gun-kayit .ad{color:#e8b237;font-weight:800;overflow-wrap:break-word;word-break:normal}
+      .gemi-gun-kayit .rota{display:flex;flex-wrap:wrap;column-gap:.35rem;color:#c7d2dc;font-size:.85rem;margin-top:.12rem;min-width:0}
+      .gemi-gun-kayit .saat{color:#f0f4f7;font-weight:800;white-space:nowrap}
+      .gemi-ay-gez{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.2rem 0 .5rem}
+      .gemi-ay-gez .ay-ad{color:#f0f4f7;font-weight:900;text-align:center;overflow-wrap:break-word}
+      .gemi-ay-ok{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#e8b237;color:#0a2342;border:none;font:inherit;font-size:1.25rem;font-weight:900;cursor:pointer}
+      .gemi-ay-gun{border-top:1px solid #33506b;padding:.5rem 0}
+      .gemi-ay-gun .tarih{color:#7fd4ff;font-weight:800;overflow-wrap:break-word}
+      .gemi-ay-gun .yok{color:#aeb9c4;font-size:.85rem;margin-top:.15rem}
+      .gemi-takvim-ust{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+      .gemi-takvim-ust h3{margin:0}
+      .gemi-hafta-ok{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:#e8b237;color:#0a2342;border:none;font:inherit;font-size:1.25rem;font-weight:900;cursor:pointer}
+      .gemi-pdf-satir{display:flex;justify-content:flex-end;margin:.2rem 0 .5rem}
 
       /* HAVA DURUMU (v281) */
       #havaBody,#havaBody *{box-sizing:border-box;min-width:0}
@@ -37749,6 +37788,8 @@
         push(xref + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF");
         return new Blob(parts, { type: "application/pdf" });
       }
+      /* v309: gemi aylık listesi de aynı cihazda PDF düzenini kullanır */
+      window.__polisPdfBlob = makePdfBlob;
 
       var REPORT_DISCLAIMER = [
         ["Resmî Bağlantı Yoktur: ", "Bu uygulama bağımsız bir geliştirici tarafından hazırlanmıştır; herhangi bir resmî kurumla bağlantısı yoktur."],
@@ -45385,6 +45426,8 @@ function mpAddAsDuty(id) {
       var GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
       var GUN_KISA = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"];
       var AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+      var AYLAR_UZUN = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+        "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
       function bosDurum() {
         return { guncel: {}, olaylar: [], seferler: [], ornekler: [],
@@ -45413,6 +45456,8 @@ function mpAddAsDuty(id) {
       /* v285: limana göre süzme balonları kaldırıldı (Caner) */
       var acikKatlar = {}; /* katlanır alt başlık durumu (yeniden çizimde korunur) */
       var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
+      var seciliGun = null; /* v309: takvimde seçili gün (KKTC, YYYY-AA-GG) */
+      var aylikAy = null; /* v309: Aylık Liste'de gösterilen ay {yil, ay} */
       var cekiliyor = false;
 
       function kaydet() {
@@ -45616,7 +45661,8 @@ function mpAddAsDuty(id) {
         if (!varMi) { durum.olaylar.push(o); yeniOlaylar.push(o); }
       }
       function seferEkle(s) {
-        if (!s.kalkis || !s.varis || !s.baslangic || !s.bitis) return;
+        if (!s.kalkis || !s.varis || s.kalkis === s.varis ||
+            !s.baslangic || !s.bitis) return;
         var varMi = durum.seferler.some(function (x) {
           return x.mmsi === s.mmsi && x.baslangic === s.baslangic && x.bitis === s.bitis;
         });
@@ -45686,7 +45732,9 @@ function mpAddAsDuty(id) {
       /* ---- İstatistik hesabı (saf; benzetimde de kullanılır) ---- */
       function istatistikHesapla(mmsi, seferler, olaylar, ornekler, simdi) {
         simdi = simdi || Date.now();
-        var sf = seferler.filter(function (s) { return s.mmsi === mmsi; })
+        var sf = seferler.filter(function (s) {
+          return s.mmsi === mmsi && s.kalkis && s.varis && s.kalkis !== s.varis;
+        })
           .sort(function (a, b) { return a.baslangic - b.baslangic; });
         var ol = olaylar.filter(function (o) { return o.mmsi === mmsi; })
           .sort(function (a, b) { return a.zaman - b.zaman; });
@@ -45905,9 +45953,27 @@ function mpAddAsDuty(id) {
           : g.sonBilinenDurum === "seyirde" ? "Son bilinen: Seyirde" : "Bilgi yok";
         if (bayat) durumYazi += " (Güncel Değil)";
         var rotaSatir = "";
-        if (g.sonLiman && g.hedef) rotaSatir = g.sonLiman + " → " + g.hedef;
-        else if (g.hedef) rotaSatir = "Hedef: " + g.hedef;
-        else if (g.liman) rotaSatir = g.liman;
+        /* v306 (Caner): kartta önce nerede bağlı olduğu,
+           alt satırda nereden nereye geldiği yazılır.
+           Kalkış ve varış aynı limansa rota satırı
+           yazılmaz (Kıbrıs Yıldızı'nda iki kez
+           Gazimağusa görünüyordu). */
+        /* Rota yalnızca kaynak saatleriyle doğrulanıyorsa
+           yazılır: bağlı gemide kalkış (ATD) varıştan (ATA)
+           önce ve hedef, bağlı olduğu liman olmalı;
+           seyirdeki gemide kalkış, tahmini varıştan (ETA)
+           önce olmalı. Doğrulanamayan yön uydurulmaz. */
+        var rotaDogrulandi = g.sonLiman && g.hedef &&
+          g.sonLiman !== g.hedef && g.atd &&
+          ((g.durum === "bagli" && g.ata && g.atd < g.ata &&
+            g.hedef === g.liman) ||
+           (g.durum === "seyirde" && g.eta && g.atd < g.eta));
+        if (rotaDogrulandi) {
+          rotaSatir = g.sonLiman + " → " + g.hedef;
+        } else if (g.durum === "seyirde" && g.hedef &&
+                   g.hedef !== g.liman) {
+          rotaSatir = "Hedef: " + g.hedef;
+        }
         /* Her gemi katlanır alt başlık (v282): kapalı gelir,
            başlıkta ad + durum + rota özeti + takip yıldızı;
            tıklayınca açılır, tek gemi açık kalır. */
@@ -45931,17 +45997,25 @@ function mpAddAsDuty(id) {
           esc(mmsi) + '" aria-expanded="' + (gemiAcik ? "true" : "false") + '">' +
           '<span><span class="gemi-katla-ad">' + esc(gorunenAd(g.ad)) + "</span>" +
           '<span class="gemi-gemi-ozet' + (bayat || g.durum === "bilinmiyor" ? " bayat" : "") +
-          '" style="display:block">' + esc(durumYazi + (rotaSatir ? " · " + rotaSatir : "")) + "</span>" + varisOzet + "</span>" +
+          '" style="display:block">' + esc(durumYazi) + "</span>" +
+          (rotaSatir ? '<span class="gemi-gemi-ozet' +
+            (bayat || g.durum === "bilinmiyor" ? " bayat" : "") +
+            '" style="display:block">' + esc(rotaSatir) + "</span>" : "") +
+          varisOzet + "</span>" +
           '<span class="gemi-ok-dugme" aria-hidden="true">' + (gemiAcik ? "\u25b4" : "\u203a") + "</span></button>" +
           '<button type="button" class="gemi-yildiz' + (takipte ? " aktif" : "") +
           '" data-takip="' + esc(mmsi) + '" aria-label="Takip et">' +
           (takipte ? "★" : "☆") + "</button></div>";
         h += '<div class="gemi-katla-govde"' + (gemiAcik ? "" : " hidden") + ">";
         h += '<div class="gemi-guncel-baslik">Güncel Durum</div>';
-        h += '<div class="gemi-alt">' + esc(rotaSatir);
-        if (g.ata) h += " · Varış " + tarihSaatYaz(g.ata);
-        if (g.atd) h += " · Ayrılış " + tarihSaatYaz(g.atd);
-        if (g.durum === "seyirde" && g.eta) h += " · Tahmini varış " + tarihSaatYaz(g.eta);
+        var guncelParcalar = [];
+        if (rotaSatir) guncelParcalar.push(esc(rotaSatir));
+        if (g.ata) guncelParcalar.push("Varış " + tarihSaatYaz(g.ata));
+        if (g.atd) guncelParcalar.push("Ayrılış " + tarihSaatYaz(g.atd));
+        if (g.durum === "seyirde" && g.eta) {
+          guncelParcalar.push("Tahmini varış " + tarihSaatYaz(g.eta));
+        }
+        h += '<div class="gemi-alt">' + guncelParcalar.join(" · ");
         h += "<br>Konum: " + yasYaz(g.konumZaman) +
           (g.kaynak ? " · Kaynak: " + esc(g.kaynak) : "") + "</div>";
         /* Hız + yön */
@@ -46344,20 +46418,23 @@ function mpAddAsDuty(id) {
               return kalkisZamani(a) - kalkisZamani(b);
             });
         }
-        function satir(g, zaman, rota, giden) {
+        /* v308 (Caner): 1. satır Bugün/Yarın + geminin adı,
+           alt satır KKTC saati ve seyir yönü. */
+        function satir(gun, g, zaman, rota, giden) {
           return '<div class="gemi-gelgit-satir' + (giden ? " giden" : "") + '">' +
-            '<div class="gemi-gelgit-bilgi">' +
-            '<div class="gemi-gelgit-ad">' + esc(gorunenAd(g.ad)) + "</div>" +
-            '<div class="gemi-gelgit-rota">' + esc(rota) + "</div></div>" +
-            '<div class="gemi-gelgit-saat">' + saatYaz(zaman) + "</div></div>";
+            '<div class="gemi-gelgit-ad"><span class="gemi-gelgit-gun">' +
+            gun + ":</span> " + esc(gorunenAd(g.ad)) + "</div>" +
+            '<div class="gemi-gelgit-rota"><span class="gemi-gelgit-saat">' +
+            saatYaz(zaman) + ' ·</span><span class="gemi-gelgit-yon">' +
+            esc(rota) + "</span></div></div>";
         }
         function altBolum(baslik, liste, giden) {
-          var ic = liste.length
+          return liste.length
             ? liste.map(function (x) {
-                return satir(x.g, x.zaman, x.rota, giden);
+                return satir(baslik, x.g, x.zaman, x.rota, giden);
               }).join("")
-            : '<p class="gemi-not">Beklenen gemi yok</p>';
-          return "<h4>" + baslik + "</h4>" + ic;
+            : '<p class="gemi-gelgit-bos"><span class="gemi-gelgit-gun">' +
+              baslik + ":</span> Beklenen gemi yok</p>";
         }
         function bolum(baslik, bugunListe, yarinListe, giden) {
           var ic = altBolum("Bugün", bugunListe, giden) +
@@ -46369,8 +46446,13 @@ function mpAddAsDuty(id) {
           return gelenler(ekGun).map(function (g) {
             var hedef = limanSadelestir(g.hedef);
             var sonLiman = limanSadelestir(g.sonLiman);
+            /* Kalkış limanı yalnızca kalkış saati tahmini
+               varıştan önceyse ve hedefden farklıysa yazılır;
+               doğrulanamayan yön uydurulmaz. */
+            var rotaDogrulandi = sonLiman && sonLiman !== hedef &&
+              g.atd && g.atd < g.eta;
             return { g: g, zaman: g.eta,
-              rota: (sonLiman ? sonLiman + " → " : "") + hedef };
+              rota: rotaDogrulandi ? sonLiman + " → " + hedef : hedef };
           });
         }
         function gidenListe(ekGun) {
@@ -46548,6 +46630,277 @@ function mpAddAsDuty(id) {
         }
         return h + "</div>";
       }
+
+      /* v309 (Caner): gemi bölümünün en altında yatay
+         kayan hafta takvimi + Aylık Liste. Bilgi yalnızca
+         telefondaki gemi geçmişinden (olaylar/seferler)
+         gelir; kayıt yoksa uydurulmaz, "Bu gün için kayıt
+         yok" yazar. Saatler KKTC saatiyledir. */
+      function gunAnahtar(t) {
+        var q = kktcParcalar(t);
+        return q.yil + "-" + pad(q.ay) + "-" + pad(q.gun);
+      }
+      function anahtarTarih(anahtar) {
+        var a = String(anahtar).split("-");
+        return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2]));
+      }
+      function anahtarEkle(anahtar, gun) {
+        var d = anahtarTarih(anahtar);
+        d.setUTCDate(d.getUTCDate() + gun);
+        return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) +
+          "-" + pad(d.getUTCDate());
+      }
+      function anahtarYaz(anahtar) {
+        var d = anahtarTarih(anahtar);
+        return d.getUTCDate() + " " + AYLAR_UZUN[d.getUTCMonth()] + " " +
+          d.getUTCFullYear() + " " + GUNLER[d.getUTCDay()];
+      }
+      function gemiAdi(mmsi) {
+        var x = GEMILER.filter(function (g) { return g.mmsi === String(mmsi); })[0];
+        return x ? gorunenAd(x.ad) : String(mmsi || "");
+      }
+      /* Gün kayıtları: kalkış = Giden, varış = Gelen.
+         Rota yalnızca kayıtta doğrulanıyorsa yazılır;
+         sefer kaydı olayla eşleşirse yön tamamlanır,
+         olayı olmayan seferden de kayıt çıkar (çift yok). */
+      function gunKayitlari() {
+        var harita = {};
+        function ekle(k) {
+          var anahtar = gunAnahtar(k.zaman);
+          (harita[anahtar] = harita[anahtar] || []).push(k);
+        }
+        function seferBul(mmsi, zaman, tip) {
+          var bulunan = null;
+          (durum.seferler || []).forEach(function (x) {
+            if (x.mmsi !== mmsi) return;
+            var t = tip === "kalkis" ? x.baslangic : x.bitis;
+            if (t && Math.abs(t - zaman) <= 60000) bulunan = x;
+          });
+          return bulunan;
+        }
+        (durum.olaylar || []).forEach(function (o) {
+          if (!o || !o.zaman || (o.tip !== "kalkis" && o.tip !== "varis")) return;
+          var liman = limanSadelestir(o.liman);
+          if (!liman) return;
+          var sefer = seferBul(String(o.mmsi || ""), o.zaman, o.tip);
+          var rota = liman;
+          if (o.tip === "kalkis") {
+            var hedef = limanSadelestir(o.hedef) ||
+              (sefer ? limanSadelestir(sefer.varis) : "");
+            if (hedef && hedef !== liman) rota = liman + " → " + hedef;
+          } else {
+            var kalkis = sefer ? limanSadelestir(sefer.kalkis) : "";
+            if (kalkis && kalkis !== liman) rota = kalkis + " → " + liman;
+          }
+          ekle({ mmsi: String(o.mmsi || ""), tip: o.tip, zaman: o.zaman,
+            liman: liman, rota: rota });
+        });
+        (durum.seferler || []).forEach(function (x) {
+          if (!x || !x.baslangic || !x.bitis) return;
+          var kalkis = limanSadelestir(x.kalkis), varis = limanSadelestir(x.varis);
+          if (!kalkis || !varis || kalkis === varis) return;
+          var rota = kalkis + " → " + varis;
+          [["kalkis", x.baslangic, kalkis], ["varis", x.bitis, varis]]
+            .forEach(function (u) {
+              var varMi = (durum.olaylar || []).some(function (o) {
+                return String(o.mmsi || "") === String(x.mmsi || "") &&
+                  o.tip === u[0] && Math.abs(o.zaman - u[1]) <= 60000;
+              });
+              if (!varMi) ekle({ mmsi: String(x.mmsi || ""), tip: u[0],
+                zaman: u[1], liman: u[2], rota: rota });
+            });
+        });
+        Object.keys(harita).forEach(function (k) {
+          harita[k].sort(function (a, b) { return a.zaman - b.zaman; });
+        });
+        return harita;
+      }
+      function gunKayitHtml(kayitlar) {
+        if (!kayitlar || !kayitlar.length) {
+          return '<p class="gemi-gelgit-bos">Bu gün için kayıt yok</p>';
+        }
+        return kayitlar.map(function (k) {
+          var gelen = k.tip === "varis";
+          return '<div class="gemi-gun-kayit"><span class="yon ' +
+            (gelen ? "gelen" : "giden") + '">' + (gelen ? "Gelen" : "Giden") +
+            '</span> · <span class="ad">' + esc(gemiAdi(k.mmsi)) + "</span>" +
+            '<div class="rota"><span class="saat">' + saatYaz(k.zaman) +
+            " ·</span><span>" + esc(k.rota) + "</span></div></div>";
+        }).join("");
+      }
+      function takvimHtml() {
+        var harita = gunKayitlari();
+        var bugun = gunAnahtar(Date.now());
+        if (!seciliGun) seciliGun = bugun;
+        var anahtarlar = Object.keys(harita).sort();
+        var bas = anahtarEkle(bugun, -182), son = anahtarEkle(bugun, 28);
+        if (anahtarlar.length && anahtarlar[0] < bas) {
+          bas = anahtarEkle(anahtarlar[0], -7);
+        }
+        if (anahtarlar.length && anahtarlar[anahtarlar.length - 1] > son) {
+          son = anahtarEkle(anahtarlar[anahtarlar.length - 1], 7);
+        }
+        if (seciliGun < bas) bas = anahtarEkle(seciliGun, -7);
+        if (seciliGun > son) son = anahtarEkle(seciliGun, 7);
+        /* En çok yaklaşık iki yıl çizilir; daha eskisi
+           Aylık Liste'den ay ay gezilir. */
+        var enErken = anahtarEkle(son, -729);
+        if (bas < enErken) bas = enErken;
+        var h = '<div class="gemi-bolum"><div class="gemi-takvim-ust">' +
+          '<button type="button" class="gemi-hafta-ok" data-gemi-hafta="-7" ' +
+          'aria-label="Önceki hafta">‹</button><h3>Gemi Takvimi</h3>' +
+          '<button type="button" class="gemi-hafta-ok" data-gemi-hafta="7" ' +
+          'aria-label="Sonraki hafta">›</button></div>' +
+          '<p class="gemi-not">Sağa-sola kaydırın ya da oklarla haftayı ' +
+          "ileri/geri alın; güne dokununca o günkü gemi bilgileri açılır.</p>" +
+          '<div class="gemi-takvim-serit" id="gemiTakvimSerit">';
+        for (var a = bas; ; a = anahtarEkle(a, 1)) {
+          var d = anahtarTarih(a);
+          var sayi = (harita[a] || []).length;
+          h += '<button type="button" class="gemi-takvim-gun' +
+            (a === bugun ? " bugun" : "") + (a === seciliGun ? " secili" : "") +
+            '" data-gemi-gun="' + a + '" aria-pressed="' +
+            (a === seciliGun ? "true" : "false") + '" aria-label="' +
+            esc(anahtarYaz(a)) + (sayi ? ", " + sayi + " kayıt" : "") + '">' +
+            '<span class="gun-ad">' + (a === bugun ? "Bugün" : GUN_KISA[d.getUTCDay()]) +
+            '</span><span class="gun-no">' + d.getUTCDate() + "</span>" +
+            '<span class="gun-ay">' + AYLAR[d.getUTCMonth()] + "</span>" +
+            '<span class="gun-isaret">' + (sayi ? "● " + sayi : "") +
+            "</span></button>";
+          if (a === son) break;
+        }
+        h += '</div><div class="gemi-gun-baslik">' + esc(anahtarYaz(seciliGun)) +
+          "</div>" + gunKayitHtml(harita[seciliGun]) + "</div>";
+        return h;
+      }
+      function aylikListeHtml() {
+        var harita = gunKayitlari();
+        var p = kktcParcalar(Date.now());
+        if (!aylikAy) aylikAy = { yil: p.yil, ay: p.ay };
+        var gunSayisi = new Date(Date.UTC(aylikAy.yil, aylikAy.ay, 0)).getUTCDate();
+        var toplam = 0;
+        var h = '<div class="gemi-bolum"><h3>Aylık Liste</h3>' +
+          '<div class="gemi-ay-gez">' +
+          '<button type="button" class="gemi-ay-ok" data-gemi-ay="-1" ' +
+          'aria-label="Önceki ay">‹</button>' +
+          '<span class="ay-ad">' + AYLAR_UZUN[aylikAy.ay - 1] + " " + aylikAy.yil +
+          "</span>" +
+          '<button type="button" class="gemi-ay-ok" data-gemi-ay="1" ' +
+          'aria-label="Sonraki ay">›</button></div>' +
+          '<div class="gemi-pdf-satir"><button type="button" class="gemi-dugme" ' +
+          'data-gemi-pdf="1">PDF Al</button></div>';
+        for (var gun = 1; gun <= gunSayisi; gun++) {
+          var anahtar = aylikAy.yil + "-" + pad(aylikAy.ay) + "-" + pad(gun);
+          var kayitlar = harita[anahtar] || [];
+          toplam += kayitlar.length;
+          var d = anahtarTarih(anahtar);
+          h += '<div class="gemi-ay-gun"><div class="tarih">' + gun + " " +
+            AYLAR_UZUN[aylikAy.ay - 1] + " " + GUNLER[d.getUTCDay()] + "</div>" +
+            (kayitlar.length ? gunKayitHtml(kayitlar)
+              : '<div class="yok">Bu gün için kayıt yok</div>') + "</div>";
+        }
+        h += "</div>";
+        return katlanir("Aylık Liste",
+          AYLAR_UZUN[aylikAy.ay - 1] + " " + aylikAy.yil + " · " +
+            (toplam ? toplam + " kayıt" : "Kayıt yok") + " · gün gün liste",
+          "ana", h);
+      }
+      /* Aylık Liste PDF'i: mevcut aylık PDF düzeniyle
+         (tuvale çiz, JPEG'i tek sayfa A4 PDF'e göm)
+         telefonda internetsiz üretilir. */
+      function aylikPdfAl() {
+        var harita = gunKayitlari();
+        var p = kktcParcalar(Date.now());
+        if (!aylikAy) aylikAy = { yil: p.yil, ay: p.ay };
+        var yil = aylikAy.yil, ay = aylikAy.ay;
+        var gunSayisi = new Date(Date.UTC(yil, ay, 0)).getUTCDate();
+        var W = 794, H = 1123, MX = 34, CW = W - MX * 2, FS = 2;
+        var satirlar = [];
+        for (var gun = 1; gun <= gunSayisi; gun++) {
+          var anahtar = yil + "-" + pad(ay) + "-" + pad(gun);
+          var kayitlar = harita[anahtar] || [];
+          var d = anahtarTarih(anahtar);
+          satirlar.push({ baslik: true, metin: gun + " " + AYLAR_UZUN[ay - 1] +
+            " " + yil + " " + GUNLER[d.getUTCDay()] });
+          if (!kayitlar.length) {
+            satirlar.push({ baslik: false, metin: "Bu gün için kayıt yok" });
+          } else {
+            kayitlar.forEach(function (k) {
+              satirlar.push({ baslik: false, metin: (k.tip === "varis" ? "Gelen" : "Giden") +
+                " · " + gemiAdi(k.mmsi) + " · " + saatYaz(k.zaman) + " · " + k.rota });
+            });
+          }
+        }
+        var ust = 96, alt = 44;
+        var satirYuk = Math.min(19, (H - ust - alt) / Math.max(1, satirlar.length));
+        var yaziBoy = Math.max(8.5, Math.min(12.5, satirYuk * 0.68));
+        var page = document.createElement("canvas");
+        page.width = W * FS; page.height = H * FS;
+        var ctx = page.getContext("2d");
+        ctx.scale(FS, FS);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#0a2342"; ctx.fillRect(0, 0, W, 74);
+        ctx.fillStyle = "#e8b237"; ctx.textAlign = "left";
+        ctx.font = "800 24px 'Segoe UI', system-ui, Arial, sans-serif";
+        ctx.fillText("GEMİ AYLIK LİSTESİ", MX, 36);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 15px 'Segoe UI', system-ui, Arial, sans-serif";
+        ctx.fillText(AYLAR_UZUN[ay - 1] + " " + yil + " · Saatler KKTC saatiyledir", MX, 60);
+        var y = ust;
+        satirlar.forEach(function (satir) {
+          if (satir.baslik) {
+            ctx.fillStyle = "#eef4f9"; ctx.fillRect(MX - 6, y - yaziBoy - 2, CW + 12, satirYuk);
+            ctx.fillStyle = "#0a2342";
+            ctx.font = "800 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
+            ctx.fillText(satir.metin, MX, y);
+          } else {
+            ctx.fillStyle = "#33475a";
+            ctx.font = "400 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
+            var metin = satir.metin;
+            while (ctx.measureText(metin).width > CW - 18 && metin.length > 4) {
+              metin = metin.slice(0, -2);
+            }
+            if (metin !== satir.metin) metin = metin.slice(0, -1) + "…";
+            ctx.fillText(metin, MX + 18, y);
+          }
+          y += satirYuk;
+        });
+        ctx.fillStyle = "#5a7486";
+        ctx.font = "400 10px 'Segoe UI', system-ui, Arial, sans-serif";
+        ctx.fillText("Bilgiler telefondaki gemi geçmişinden alınmıştır; kayıt olmayan gün uydurulmaz.", MX, H - 20);
+        if (!page.toBlob || !window.__polisPdfBlob) {
+          bildirim("PDF oluşturulamadı. Sayfayı yenileyip tekrar deneyin.");
+          return;
+        }
+        page.toBlob(function (jpegBlob) {
+          if (!jpegBlob) { bildirim("PDF oluşturulamadı."); return; }
+          var fr = new FileReader();
+          fr.onload = function () {
+            try {
+              var pdfBlob = window.__polisPdfBlob(new Uint8Array(fr.result), page.width, page.height);
+              var url = URL.createObjectURL(pdfBlob);
+              var a = document.createElement("a");
+              a.href = url;
+              a.download = "gemi-aylik-liste-" + yil + "-" + pad(ay) + ".pdf";
+              document.body.appendChild(a); a.click(); a.remove();
+              setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+              bildirim("Aylık gemi listesi tek sayfa PDF olarak indirildi.");
+            } catch (e) { bildirim("PDF oluşturulamadı."); }
+          };
+          fr.onerror = function () { bildirim("PDF oluşturulamadı."); };
+          fr.readAsArrayBuffer(jpegBlob);
+        }, "image/jpeg", 0.92);
+      }
+      function takvimSeciliyeKaydir() {
+        var serit = document.getElementById("gemiTakvimSerit");
+        if (!serit) return;
+        var secili = serit.querySelector(".gemi-takvim-gun.secili");
+        if (!secili) return;
+        /* Seçili gün haftanın ilk günü gibi sola yaslanır;
+           ekranda tam 1 hafta görünür. */
+        serit.scrollLeft = Math.max(0, secili.offsetLeft - serit.offsetLeft);
+      }
+
       /* v300 (Caner): hangi başlık veya alt başlık
          açılırsa o başlık sayfanın üst tarafında
          gözüksün. Çizimden sonra başlığa kaydırılır;
@@ -46621,8 +46974,10 @@ function mpAddAsDuty(id) {
         });
         /* v304 sade/modern düzen (Caner): liman hapları,
            Gelecek/Gidecek kartları, gemi kartları tek
-           listede; kalan her bilgi Diğer Bilgiler altında
-           eksiksiz durur, hiçbir bilgi silinmedi. */
+           listede. v307 (Caner): Diğer Bilgiler sarmalayıcı
+           başlığı iptal; içindeki dört başlık gemi
+           bölümünde üst başlık olarak görünür, hiçbir
+           bilgi silinmedi. */
         var hapSayi = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
         GEMILER.forEach(function (x) {
           var g = durum.guncel[x.mmsi];
@@ -46639,16 +46994,20 @@ function mpAddAsDuty(id) {
           var g = durum.guncel[x.mmsi] || { ad: x.ad, imo: x.imo, mmsi: x.mmsi, durum: "bilinmiyor" };
           h += gemiKarti(g);
         });
-        var digerIc = yogunlukHtml("diger") + havaHtml("diger") +
-          katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "diger",
+        /* v307: dört başlık üst başlık; aynı "ana" grubunda
+           tek açık kuralı ve açılanın üste gelmesi geçerli,
+           yan çizgi yok. */
+        h += yogunlukHtml("ana") + havaHtml("ana") +
+          katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "ana",
             karsilastirmaGrafikHtml().replace(/<\/div>\s*$/, "") + yogunSaatHtml() + "</div>") +
-          katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "diger", karsilastirmaHtml());
-        h += katlanir("Diğer Bilgiler",
-          "Liman yoğunluğu · Hava · Karşılaştırma · Rekorlar", "ana",
-          '<div class="gemi-bolum"><h3>Diğer Bilgiler</h3>' + digerIc + "</div>");
+          katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "ana", karsilastirmaHtml());
         h += '<p class="gemi-not">İstatistikler, uygulama açıldıkça alınan güncel ' +
           "bilgilerden oluşur; kayıt biriktikçe dolar. Saatler KKTC saatiyledir. " +
           "Konumlar yaklaşık olabilir; görev öncesi teyit edin.</p>";
+        /* v309 (Caner): en altta yatay hafta takvimi ve
+           Aylık Liste (PDF düğmesiyle); Yenile yine
+           Kapat'ın hemen üstünde kalır. */
+        h += takvimHtml() + aylikListeHtml();
         /* v295: Yenile, Kapat düğmesinin hemen üstünde
            sağa yaslı küçük düğme (Caner). */
         h += '<div class="gemi-yenile-satir">' +
@@ -46691,17 +47050,40 @@ function mpAddAsDuty(id) {
               if (k.split("|")[0] === grup) delete acikKatlar[k];
             });
             if (acilacak) acikKatlar[anahtar] = true;
-            /* v304: Diğer Bilgiler açılınca gemi ayrıntısı
-               kapanmaz; kapanınca iç başlıklar da kapanır. */
-            if (!acilacak && anahtar === "ana|Diğer Bilgiler") {
-              Object.keys(acikKatlar).forEach(function (k) {
-                if (k.split("|")[0] === "diger") delete acikKatlar[k];
-              });
-            }
             ciz();
             if (acilacak) basligaKaydir(katBasligiBul(anahtar));
           });
         });
+        kap.querySelectorAll("[data-gemi-gun]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            seciliGun = b.getAttribute("data-gemi-gun");
+            ciz();
+          });
+        });
+        kap.querySelectorAll("[data-gemi-hafta]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            if (!seciliGun) seciliGun = gunAnahtar(Date.now());
+            seciliGun = anahtarEkle(seciliGun,
+              parseInt(b.getAttribute("data-gemi-hafta"), 10) || 0);
+            ciz();
+          });
+        });
+        kap.querySelectorAll("[data-gemi-ay]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var p2 = kktcParcalar(Date.now());
+            if (!aylikAy) aylikAy = { yil: p2.yil, ay: p2.ay };
+            var toplamAy = aylikAy.yil * 12 + (aylikAy.ay - 1) +
+              (parseInt(b.getAttribute("data-gemi-ay"), 10) || 0);
+            aylikAy = { yil: Math.floor(toplamAy / 12),
+              ay: toplamAy % 12 + 1 };
+            ciz();
+            basligaKaydir(katBasligiBul("ana|Aylık Liste"));
+          });
+        });
+        kap.querySelectorAll("[data-gemi-pdf]").forEach(function (b) {
+          b.addEventListener("click", function () { aylikPdfAl(); });
+        });
+        takvimSeciliyeKaydir();
       }
       /* v293: çizimde beklenmedik hata olursa saklı bilgi
          sade listeyle gösterilir; yükleniyor kalmaz. */
@@ -46864,7 +47246,10 @@ function mpAddAsDuty(id) {
       window.__gemiTest = { istatistikHesapla: istatistikHesapla,
         seferGunSaatHtml: seferGunSaatHtml,
         kktcLimanSaatleriHtml: kktcLimanSaatleriHtml,
-        gemiIsle: gemiIsle, durumDuzelt: durumDuzelt, ciz: ciz, durum: function () { return durum; } };
+        gemiIsle: gemiIsle, durumDuzelt: durumDuzelt, ciz: ciz,
+        gunKayitlari: gunKayitlari, takvimHtml: takvimHtml,
+        aylikListeHtml: aylikListeHtml, anahtarEkle: anahtarEkle,
+        durum: function () { return durum; } };
       guvenliCiz();
       cek(false);
       /* v294: bölüm açılınca güncel gemiler.json çekilir
