@@ -8133,6 +8133,8 @@
       #gemiBody .gemi-katla.acik>.gemi-gemi-baslik .gemi-katla-baslik{background:transparent}
       #gemiBody .gemi-katla.acik>.gemi-katla-govde{background:#1c3a58;border-radius:0 0 11px 11px;padding-top:.75rem}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
+      /* v305 (Caner): gemi ayrıntısının en altında altın Kapat */
+      .gemi-ayrinti-kapat{display:block;width:100%;background:#e8b237;color:#0a141f;border:none;border-radius:12px;padding:.8rem 1rem;margin:.8rem 0 .1rem;font:inherit;font-weight:800;cursor:pointer}
       .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
       .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:break-word;word-break:normal;hyphens:none;vertical-align:top}
       /* v294: karşılaştırma gemi başına kart; isimler bölünmez */
@@ -45991,6 +45993,11 @@ function mpAddAsDuty(id) {
         h += katlanir("KKTC Liman Saatleri", "Varış açık mavi · Ayrılış altın", grup, kktcLimanSaatleriHtml(g));
         h += katlanir("Sefer Gün ve Saatleri", "Günler alt alta gösterilir", grup, seferGunSaatHtml(g));
         h += katlanir("Son Seferler", ist.sonSeferler.length ? "Son " + ist.sonSeferler.length + " sefer" : "Kayıt biriktikçe dolar", grup, sonSeferlerHtml(g, ist));
+        /* v305 (Caner): her gemi ayrıntısının en altında
+           altın Kapat düğmesi; basınca ayrıntı kapanır,
+           gemi listesine dönülür. */
+        h += '<button type="button" class="gemi-ayrinti-kapat" data-gemi-kapat="' +
+          esc(mmsi) + '">Kapat <span aria-hidden="true">\u25b4</span></button>';
         h += "</div></div>";
         return h;
       }
@@ -46662,6 +46669,17 @@ function mpAddAsDuty(id) {
             acikGemi = (acikGemi === m) ? null : m;
             ciz();
             if (acikGemi === m) basligaKaydir(gemiBasligiBul(m));
+          });
+        });
+        kap.querySelectorAll("[data-gemi-kapat]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var m = b.getAttribute("data-gemi-kapat");
+            acikGemi = null;
+            Object.keys(acikKatlar).forEach(function (k) {
+              if (k.split("|")[0] === "gemi-" + m) delete acikKatlar[k];
+            });
+            ciz();
+            basligaKaydir(gemiBasligiBul(m));
           });
         });
         kap.querySelectorAll("[data-kat]").forEach(function (b) {
