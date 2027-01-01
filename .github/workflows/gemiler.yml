@@ -1,0 +1,81 @@
+name: Gemileri Güncelle
+
+on:
+  schedule:
+    # Saatte bir (dakika 7: yoğun saat başından kaçınılır).
+    # Betik 7 gemiyi tek tek aralıklı çeker; engel çıkarsa
+    # durur ve eski gemiler.json ezilmez.
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Aynı grupta tek çalışma sürer; üst üste binme olmaz.
+concurrency:
+  group: gemiler-guncelle
+  cancel-in-progress: false
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # Sırada bekleyen çalışma en güncel main ile başlasın;
+          # bayat gemiler.json yeni veriyi geri almasın.
+          ref: main
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Taban sürümü kaydet
+        run: |
+          python3 -c "import json; print(json.load(open('gemiler.json')).get('guncelleme',''))" > "$RUNNER_TEMP/taban-guncelleme.txt" 2>/dev/null || echo "" > "$RUNNER_TEMP/taban-guncelleme.txt"
+
+      - name: Gemileri çek
+        run: python3 scripts/gemiler_guncelle.py
+
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Betik dosyayı değiştirmediyse (engel/başarısız
+          # çalışmada eski dosya korunur) kaydetme yapma.
+          if [ -z "$(git status --porcelain -- gemiler.json)" ]; then
+            echo "Betik değişiklik üretmedi; kaydetme atlandı."
+            exit 0
+          fi
+          # Üretilen gemiler.json her zaman kazanır: önce
+          # güncel main alınır, dosya onun üstüne yeniden
+          # commit edilir (maclar.yml ile aynı düzen).
+          for deneme in 1 2 3; do
+            git fetch origin main
+            # Bayat taban koruması: main, çalışma başındaki
+            # tabandan ileri gittiyse bu kopyayı üstüne yazma.
+            TABAN="$(cat "$RUNNER_TEMP/taban-guncelleme.txt" 2>/dev/null || echo "")"
+            GUNCEL="$(git show origin/main:gemiler.json 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('guncelleme',''))" 2>/dev/null || echo "")"
+            if [ -n "$TABAN" ] && [ -n "$GUNCEL" ] && [ "$TABAN" != "$GUNCEL" ]; then
+              echo "Main arada güncellendi ($TABAN -> $GUNCEL); bayat kopya kaydedilmedi."
+              exit 0
+            fi
+            git reset origin/main
+            git add gemiler.json
+            if git diff --cached --quiet; then
+              echo "gemiler.json değişmedi."
+              exit 0
+            fi
+            git commit -m "Gemi verileri güncellendi (VesselFinder)"
+            if git push origin HEAD:main; then
+              echo "Kaydedildi."
+              exit 0
+            fi
+            echo "Push reddedildi; güncel main ile tekrar deneniyor ($deneme)."
+          done
+          echo "Push üç denemede de olmadı."
+          exit 1
