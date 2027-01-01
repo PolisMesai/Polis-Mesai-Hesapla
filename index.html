@@ -8064,12 +8064,14 @@
       #gemiBody{overflow-x:hidden;overflow-wrap:break-word}
       .gemi-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
       .gemi-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+      /* v285: süzme balonları kaldırıldı; Yenile ayrı satırda sağda */
+      .gemi-yenile-satir{display:flex;justify-content:flex-end;margin:.5rem 0}
       .gemi-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .gemi-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
       .gemi-kart{background:#142839;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
       .gemi-kart h3{margin:0;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;overflow-wrap:anywhere}
       .gemi-durum{color:#7fd4ff;font-weight:800;font-size:.85rem;text-align:right}
-      .gemi-durum.bayat{color:#e8b237}
+      .gemi-durum.bayat{color:#aeb9c4}
       .gemi-alt{color:#c7d2dc;font-size:.88rem;margin-top:.3rem;line-height:1.5;overflow-wrap:anywhere}
       .gemi-bolum{background:#0a2342;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
       .gemi-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem;overflow-wrap:anywhere}
@@ -8080,6 +8082,8 @@
       .gemi-bar .deger{text-align:right;overflow-wrap:anywhere}
       .gemi-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
       .gemi-bar .dolgu.mavi{background:#7fd4ff}
+      /* v284: Liman Yoğunluğu'nda gemi adları çubuk hizasında, alt satıra geçer */
+      .gemi-yogunluk-isimler{color:#c7d2dc;font-size:.82rem;line-height:1.4;margin:-.05rem 0 .35rem calc(7.4rem + .45rem);overflow-wrap:break-word}
       .gemi-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
       .gemi-sayi{background:#142839;border-radius:10px;padding:.55rem}
       .gemi-sayi .bas{color:#aeb9c4;font-size:.75rem}
@@ -8101,7 +8105,13 @@
       .gemi-gemi-baslik .gemi-katla-baslik{flex:1;min-width:0}
       .gemi-gemi-baslik .gemi-yildiz{flex:none;padding:.4rem .55rem}
       .gemi-gemi-ozet{color:#7fd4ff;font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
-      .gemi-gemi-ozet.bayat{color:#e8b237}
+      .gemi-gemi-ozet.bayat{color:#aeb9c4}
+      /* v287: gemi alt başlığında durum rengi sol çizgi:
+         bağlı açık mavi, seyirde altın, güncel değil/bilinmeyen gri */
+      .gemi-kart.gemi-katla{border-left:5px solid #8a97a3}
+      .gemi-kart.gemi-katla.durum-bagli{border-left-color:#7fd4ff}
+      .gemi-kart.gemi-katla.durum-seyirde{border-left-color:#e8b237}
+      .gemi-kart.gemi-katla.durum-guncel-degil{border-left-color:#8a97a3}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
       .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
       .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
@@ -8136,6 +8146,45 @@
       .hava-takvim-durum{color:#aeb9c4;font-size:.82rem;overflow-wrap:anywhere}
       .hava-takvim-sicaklik{margin-left:auto;font-size:1.3rem;font-weight:800;flex:none}
 
+      /* v289: HAVA DURUMU hava sayfaları düzeni (Caner istedi):
+         gök mavisi degrade kahraman kart, yatay saatlik kartlar,
+         7 günlük sıcaklık aralığı çubukları, küçük ayrıntı kartları.
+         Arama kutusu sağda maç topunun altına girmez. */
+      .hava-ara{padding-right:2.9rem}
+      .hava-ara input{min-height:3.1rem;font-size:1rem;scroll-margin-top:5rem}
+      .hava-sonuc,.hava-chip-row{padding-right:2.9rem}
+      .hava-kahraman{background:linear-gradient(160deg,#38bdf8 0%,#2563eb 55%,#1e40af 100%);color:#fff;border-radius:20px;padding:1.1rem 1rem;margin:.6rem 0;box-shadow:0 8px 24px rgba(37,99,235,.35);overflow:hidden}
+      .hava-kahraman.gece{background:linear-gradient(160deg,#1e3a8a 0%,#172554 60%,#0f172a 100%)}
+      .hava-kahraman .hava-yer{font-size:1.25rem;font-weight:800;overflow-wrap:anywhere}
+      .hava-kahraman .hava-ust{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-top:.3rem}
+      .hava-kahraman .hava-simge{color:#fde68a}
+      .hava-kahraman.gece .hava-simge{color:#e2e8f0}
+      .hava-buyuk-sicaklik{font-size:4.2rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+      .hava-kahraman .hava-durum{font-size:1.05rem;font-weight:700;overflow-wrap:anywhere}
+      .hava-kahraman .hava-ozet{color:#dbeafe;font-size:.9rem;margin-top:.25rem;line-height:1.5;overflow-wrap:anywhere}
+      .hava-bolum{background:linear-gradient(160deg,#123a63,#0a2342);border-radius:16px}
+      .hava-saatlik{display:flex;gap:.5rem;overflow-x:auto;max-width:100%;padding:.15rem .1rem .5rem;-webkit-overflow-scrolling:touch}
+      .hava-saat-kart{flex:0 0 4.3rem;background:rgba(56,189,248,.14);border:1px solid rgba(125,211,252,.35);border-radius:14px;padding:.55rem .25rem;text-align:center;color:#f0f9ff}
+      .hava-saat-kart .saat{font-size:.8rem;color:#bae6fd;font-weight:700}
+      .hava-saat-kart .hava-simge{color:#fde68a;margin:.3rem auto}
+      .hava-saat-kart .sicaklik{font-weight:800;font-size:1rem}
+      .hava-saat-kart .yagis{font-size:.75rem;color:#7dd3fc;margin-top:.2rem}
+      .hava-gun-satir{display:grid;grid-template-columns:5.4rem 1.9rem 2.3rem minmax(2rem,1fr) 2.3rem;align-items:center;gap:.4rem;font-size:.85rem;margin:.45rem 0}
+      .hava-gun-satir .gun{font-weight:700;overflow-wrap:break-word;line-height:1.3}
+      .hava-gun-satir .hava-simge{color:#fde68a}
+      .hava-gun-satir .en-dusuk{color:#7dd3fc;text-align:right;font-weight:700}
+      .hava-gun-satir .en-yuksek{text-align:right;font-weight:800}
+      .hava-aralik{position:relative;background:rgba(148,163,184,.25);border-radius:999px;height:.5rem;overflow:hidden}
+      .hava-aralik .aralik-dolgu{position:absolute;top:0;height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#fbbf24)}
+      .hava-ayrinti{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin:.6rem 0}
+      .hava-ayrinti-kart{background:linear-gradient(160deg,#123a63,#0a2342);border:1px solid #33506b;border-radius:16px;padding:.7rem .8rem;min-width:0}
+      .hava-ayrinti-kart .baslik{color:#7dd3fc;font-size:.8rem;font-weight:700;overflow-wrap:anywhere}
+      .hava-ayrinti-kart .deger{font-size:1.35rem;font-weight:800;margin-top:.2rem;overflow-wrap:anywhere}
+      .hava-ayrinti-kart .ek{color:#aeb9c4;font-size:.8rem;margin-top:.15rem;overflow-wrap:anywhere}
+      @media (max-width:420px){
+        .hava-buyuk-sicaklik{font-size:3.4rem}
+        .hava-gun-satir{grid-template-columns:4.6rem 1.7rem 2.1rem minmax(1.6rem,1fr) 2.1rem;gap:.3rem;font-size:.8rem}
+      }
       /* v283: grafik yazıları 360px dar telefonda taşmaz;
          çubuklar aynı hizada, etiket/değer sütunları sabit */
       #donutBody,#monthlyBody,#aiBodyWrap{overflow-x:hidden}
@@ -8167,6 +8216,7 @@
       .gemi-bar .deger,.hava-bar .deger{overflow-wrap:break-word;line-height:1.35}
       @media (max-width:420px){
         .gemi-bar,.hava-bar{grid-template-columns:6.1rem minmax(1.6rem,1fr) 4.7rem;gap:.35rem;font-size:.78rem}
+        .gemi-yogunluk-isimler{margin-left:calc(6.1rem + .35rem)}
         .mchart-group{grid-template-columns:3.4rem minmax(0,1fr);gap:.45rem}
         .mchart-bar-row{grid-template-columns:2.7rem minmax(0,1fr) 4.3rem;gap:.4rem}
         .weekly-bars,.weekly-labels{gap:.3rem}
@@ -45292,7 +45342,8 @@ function mpAddAsDuty(id) {
           durum = Object.assign(bosDurum(), kayitli);
         }
       } catch (e) {}
-      var suzme = "Tümü";
+      kayitlariSadelestir();
+      /* v285: limana göre süzme balonları kaldırıldı (Caner) */
       var acikKatlar = {}; /* katlanır alt başlık durumu (yeniden çizimde korunur) */
       var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
       var cekiliyor = false;
@@ -45306,6 +45357,12 @@ function mpAddAsDuty(id) {
         });
       }
       function pad(n) { return (n < 10 ? "0" : "") + n; }
+      /* v286: görünen ad eşlemesi (Caner: "biz via famagusta
+         olarak biliyoruz"). Kaynak/veri adı değişmez. */
+      var GORUNEN_AD = { "VIA FAMA": "VIA FAMAGUSTA" };
+      function gorunenAd(ad) {
+        return GORUNEN_AD[String(ad == null ? "" : ad).toUpperCase()] || ad;
+      }
       /* KKTC saati: kışın UTC+2, yazın UTC+3 (Avrupa düzeni).
          Intl ile Europe/Nicosia kullanılır; destek yoksa +2. */
       function kktcParcalar(t) {
@@ -45369,6 +45426,60 @@ function mpAddAsDuty(id) {
           "Taşucu": { de: "'nda", e: "'na", den: "'ndan" },
           "Girne": { de: "'de", e: "'ye", den: "'den" } };
         return ad + ((ekler[ad] && ekler[ad][tip]) || (tip === "de" ? "'da" : tip === "e" ? "'a" : "'dan"));
+      }
+      /* v288 (Caner: "bu gemiler seyirde değil"): Erk Akdeniz
+         ve Via Mare VesselFinder'da güncel değil seyirde
+         görünürken gerçekte Taşucu'nda bağlıydı (2027-01-01
+         MarineTraffic'ten elle doğrulandı). VesselFinder
+         konumu doğrulamadan eskiyse bağlı/Taşucu gösterilir;
+         daha yeni konum gelirse normal akış geçerlidir.
+         Genel kural: konumu 24 saatten eski ve varış saati
+         geçmiş gemi "seyirde" gösterilmez; son bilinen
+         durum işaretlenir. */
+      var ELLE_DOGRULANAN = { "271054648": 1798787700000,
+        "271055018": 1798787700000 };
+      function durumDuzelt(g) {
+        if (!g || typeof g !== "object") return g;
+        var dogrulama = ELLE_DOGRULANAN[String(g.mmsi || "")];
+        if (dogrulama && g.konumZaman && g.konumZaman < dogrulama) {
+          g.durum = "bagli"; g.liman = "Taşucu"; g.hedef = "Taşucu";
+          g.hiz = 0; g.kaynak = "MarineTraffic (elle doğrulandı)";
+          g.konumZaman = dogrulama; delete g.eta;
+          g.elleDogrulandi = true;
+        }
+        if (g.durum === "seyirde" && g.konumZaman &&
+            Date.now() - g.konumZaman > 24 * 3600000 &&
+            g.eta && g.eta < Date.now()) {
+          g.sonBilinenDurum = "seyirde";
+          g.durum = "bilinmiyor";
+          delete g.hiz;
+        }
+        return g;
+      }
+      /* Eski kayıtlardaki liman kodları (örn. CYMFG) her
+         yerde Gazimağusa gibi düzgün adla görünsün (v285). */
+      function kayitlariSadelestir() {
+        Object.keys(durum.guncel || {}).forEach(function (m) {
+          var g = durum.guncel[m];
+          if (!g || typeof g !== "object") return;
+          g.hedef = limanSadelestir(g.hedef);
+          g.sonLiman = limanSadelestir(g.sonLiman);
+          g.liman = limanSadelestir(g.liman ||
+            (g.durum === "bagli" ? g.hedef : ""));
+          durumDuzelt(g);
+        });
+        (durum.olaylar || []).forEach(function (o) {
+          o.liman = limanSadelestir(o.liman);
+          if (o.hedef) o.hedef = limanSadelestir(o.hedef);
+        });
+        (durum.seferler || []).forEach(function (x) {
+          x.kalkis = limanSadelestir(x.kalkis);
+          x.varis = limanSadelestir(x.varis);
+        });
+        (durum.ornekler || []).forEach(function (o) {
+          o.liman = limanSadelestir(o.liman);
+          o.hedef = limanSadelestir(o.hedef);
+        });
       }
       function tipYaz(tip) {
         var t = String(tip || "").toLowerCase();
@@ -45450,6 +45561,7 @@ function mpAddAsDuty(id) {
         g.hedef = limanSadelestir(g.hedef);
         g.sonLiman = limanSadelestir(g.sonLiman);
         g.liman = limanSadelestir(g.liman || (g.durum === "bagli" ? g.hedef : ""));
+        durumDuzelt(g);
         /* Sayfadaki son kalkış/varış: kendi kaydımıza olay olur */
         if (g.sonLiman && g.atd) {
           olayEkle(yeniOlaylar, { mmsi: mmsi, tip: "kalkis", liman: g.sonLiman,
@@ -45463,7 +45575,7 @@ function mpAddAsDuty(id) {
           }
         }
         /* Durum değişimi: bağlı -> seyirde kalkış, seyirde -> bağlı varış */
-        if (onceki && onceki.durum !== g.durum) {
+        if (onceki && onceki.durum !== g.durum && !g.elleDogrulandi) {
           if (onceki.durum === "bagli" && g.durum === "seyirde" && onceki.liman) {
             olayEkle(yeniOlaylar, { mmsi: mmsi, tip: "kalkis", liman: onceki.liman,
               zaman: g.atd || Date.now(), hedef: g.hedef || "" });
@@ -45645,13 +45757,18 @@ function mpAddAsDuty(id) {
       }
       function gemiKarti(g) {
         var mmsi = String(g.mmsi);
+        g.hedef = limanSadelestir(g.hedef);
+        g.sonLiman = limanSadelestir(g.sonLiman);
+        g.liman = limanSadelestir(g.liman ||
+          (g.durum === "bagli" ? g.hedef : ""));
         var ist = istatistikHesapla(mmsi, durum.seferler, durum.olaylar, durum.ornekler);
         var takipte = durum.takip.indexOf(mmsi) >= 0;
         var bayat = g.konumZaman && (Date.now() - g.konumZaman > 12 * 3600000);
         var durumYazi = g.durum === "bagli"
           ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
-          : g.durum === "seyirde" ? "Seyirde" : "Bilgi yok";
-        if (bayat) durumYazi += " (bayat)";
+          : g.durum === "seyirde" ? "Seyirde"
+          : g.sonBilinenDurum === "seyirde" ? "Son bilinen: Seyirde" : "Bilgi yok";
+        if (bayat) durumYazi += " (Güncel Değil)";
         var rotaSatir = "";
         if (g.sonLiman && g.hedef) rotaSatir = g.sonLiman + " → " + g.hedef;
         else if (g.hedef) rotaSatir = "Hedef: " + g.hedef;
@@ -45660,10 +45777,12 @@ function mpAddAsDuty(id) {
            başlıkta ad + durum + rota özeti + takip yıldızı;
            tıklayınca açılır, tek gemi açık kalır. */
         var gemiAcik = acikGemi === mmsi;
-        var h = '<div class="gemi-kart gemi-katla" data-gemi="' + esc(mmsi) + '">';
+        var durumSinif = (bayat || g.durum === "bilinmiyor") ? "durum-guncel-degil"
+          : g.durum === "bagli" ? "durum-bagli" : "durum-seyirde";
+        var h = '<div class="gemi-kart gemi-katla ' + durumSinif + '" data-gemi="' + esc(mmsi) + '">';
         h += '<div class="gemi-gemi-baslik"><button type="button" class="gemi-katla-baslik" data-gemi-kat="' +
           esc(mmsi) + '" aria-expanded="' + (gemiAcik ? "true" : "false") + '">' +
-          '<span><span class="gemi-katla-ad">' + esc(g.ad) + "</span>" +
+          '<span><span class="gemi-katla-ad">' + esc(gorunenAd(g.ad)) + "</span>" +
           '<span class="gemi-gemi-ozet' + (bayat || g.durum === "bilinmiyor" ? " bayat" : "") +
           '" style="display:block">' + esc(durumYazi + (rotaSatir ? " · " + rotaSatir : "")) + "</span></span>" +
           '<span class="gemi-katla-ok" aria-hidden="true">' + (gemiAcik ? "\u25b4" : "\u25be") + "</span></button>" +
@@ -45733,7 +45852,7 @@ function mpAddAsDuty(id) {
         return h;
       }
       function istatistikHtml(g, ist) {
-        var h = '<div class="gemi-bolum"><h3>İstatistik — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>İstatistik — ' + esc(gorunenAd(g.ad)) + "</h3>";
         if (!ist.toplam) {
           h += '<p class="gemi-not">Henüz kayıt yok; kayıt biriktikçe dolar. ' +
             "İstatistik, uygulama açıldıkça alınan güncel bilgilerden oluşur.</p></div>";
@@ -45823,7 +45942,7 @@ function mpAddAsDuty(id) {
         return h;
       }
       function sonSeferlerHtml(g, ist) {
-        var h = '<div class="gemi-bolum"><h3>Son Seferler — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Son Seferler — ' + esc(gorunenAd(g.ad)) + "</h3>";
         if (!ist.sonSeferler.length) {
           return h + '<p class="gemi-not">Henüz sefer kaydı yok; kayıt biriktikçe dolar.</p></div>';
         }
@@ -45835,7 +45954,7 @@ function mpAddAsDuty(id) {
       }
       function limanSaatleriHtml(g) {
         var mmsi = String(g.mmsi);
-        var h = '<div class="gemi-bolum"><h3>Liman Saatleri — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Liman Saatleri — ' + esc(gorunenAd(g.ad)) + "</h3>";
         ["Gazimağusa", "Mersin", "Taşucu", "Girne"].forEach(function (liman) {
           var varislar = durum.olaylar.filter(function (o) {
             return o.mmsi === mmsi && o.tip === "varis" && o.liman === liman;
@@ -45877,7 +45996,7 @@ function mpAddAsDuty(id) {
       function kktcLimanSaatleriHtml(g) {
         var mmsi = String(g.mmsi);
         var etiketler = ["00–06", "06–12", "12–18", "18–24"];
-        var h = '<div class="gemi-bolum"><h3>KKTC Liman Saatleri — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>KKTC Liman Saatleri — ' + esc(gorunenAd(g.ad)) + "</h3>";
         var hicKayit = true;
         ["Gazimağusa", "Girne"].forEach(function (liman) {
           var varislar = durum.olaylar.filter(function (o) {
@@ -45945,7 +46064,7 @@ function mpAddAsDuty(id) {
       function seferGunSaatHtml(g) {
         var mmsi = String(g.mmsi);
         var sf = durum.seferler.filter(function (x) { return x.mmsi === mmsi; });
-        var h = '<div class="gemi-bolum"><h3>Sefer Gün ve Saatleri — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Sefer Gün ve Saatleri — ' + esc(gorunenAd(g.ad)) + "</h3>";
         if (!sf.length) {
           return h + '<p class="gemi-not">Henüz sefer kaydı yok; kayıt biriktikçe dolar.</p></div>';
         }
@@ -46029,7 +46148,7 @@ function mpAddAsDuty(id) {
             }).sort(function (a, b) { return a.eta - b.eta; });
           var h = "<h4>" + baslik + "</h4><div class=\"gemi-alt\">";
           h += gelenler.length ? gelenler.map(function (g) {
-            return saatYaz(g.eta) + " · " + esc(g.ad) + " → " + esc(g.hedef || "");
+            return saatYaz(g.eta) + " · " + esc(gorunenAd(g.ad)) + " → " + esc(g.hedef || "");
           }).join("<br>") : "Beklenen gemi yok";
           return h + "</div>";
         }
@@ -46039,7 +46158,7 @@ function mpAddAsDuty(id) {
               return g && g.durum === "seyirde" && g.eta && ayniGun(g.eta, ekGun);
             }).sort(function (a, b) { return a.eta - b.eta; });
           return gelenler.length
-            ? saatYaz(gelenler[0].eta) + " · " + gelenler[0].ad + " → " + (gelenler[0].hedef || "") +
+            ? saatYaz(gelenler[0].eta) + " · " + gorunenAd(gelenler[0].ad) + " → " + (gelenler[0].hedef || "") +
               (gelenler.length > 1 ? " · +" + (gelenler.length - 1) + " gemi" : "")
             : "Beklenen gemi yok";
         }
@@ -46050,17 +46169,30 @@ function mpAddAsDuty(id) {
       }
       function yogunlukHtml() {
         var sayilar = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
+        var isimler = { "Gazimağusa": [], "Mersin": [], "Taşucu": [], "Girne": [], "Seyirde": [] };
+        /* v284: bu listede gemi adları düzgün yazımla görünür */
+        var DUZGUN_AD = { "DEEP KARPAZ": "Deep Karpaz", "ERK AKDENIZ": "Erk Akdeniz",
+          "SAMPIYON MELEKLER": "Sampiyon Melekler",
+          "KIBRIS YILDIZI III": "Kıbrıs Yıldızı III", "MARIN": "Marin",
+          "VIA MARE": "Via Mare", "VIA FAMA": "Via Famagusta" };
         GEMILER.forEach(function (x) {
           var g = durum.guncel[x.mmsi];
           if (!g) return;
-          if (g.durum === "seyirde") sayilar["Seyirde"]++;
-          else if (g.durum === "bagli" && sayilar[g.liman] != null) sayilar[g.liman]++;
+          var anahtar = g.durum === "seyirde" ? "Seyirde"
+            : (g.durum === "bagli" && sayilar[g.liman] != null ? g.liman : null);
+          if (!anahtar) return;
+          sayilar[anahtar]++;
+          isimler[anahtar].push(DUZGUN_AD[x.ad] || gorunenAd(x.ad));
         });
         var enCok = Math.max.apply(null, Object.keys(sayilar).map(function (k) {
           return sayilar[k]; }).concat([1]));
         var h = '<div class="gemi-bolum"><h3>Liman Yoğunluğu (Şu An)</h3>';
         Object.keys(sayilar).forEach(function (k) {
           h += bar(k, sayilar[k], enCok, sayilar[k] + " gemi", k === "Seyirde");
+          if (isimler[k].length) {
+            h += '<div class="gemi-yogunluk-isimler">' +
+              isimler[k].map(esc).join(", ") + "</div>";
+          }
         });
         var ozet = Object.keys(sayilar).map(function (k) {
           return k + " " + sayilar[k]; }).join(" · ");
@@ -46089,13 +46221,13 @@ function mpAddAsDuty(id) {
         function enIyi(sec, bicim) {
           var aday = satirlar.filter(function (s) { return sec(s.ist) != null; })
             .sort(function (a, b) { return sec(b.ist) - sec(a.ist); })[0];
-          return aday ? esc(aday.ad) + " (" + bicim(sec(aday.ist)) + ")" : "Kayıt biriktikçe dolar";
+          return aday ? esc(gorunenAd(aday.ad)) + " (" + bicim(sec(aday.ist)) + ")" : "Kayıt biriktikçe dolar";
         }
         var rekorSefer = satirlar.slice().sort(function (a, b) {
           return b.ist.toplam - a.ist.toplam; })[0];
         var h = '<div class="gemi-bolum"><h3>Rekorlar</h3><div class="gemi-alt">' +
           "En çok sefer: " + (rekorSefer && rekorSefer.ist.toplam
-            ? esc(rekorSefer.ad) + " (" + rekorSefer.ist.toplam + ")" : "Kayıt biriktikçe dolar") + "<br>" +
+            ? esc(gorunenAd(rekorSefer.ad)) + " (" + rekorSefer.ist.toplam + ")" : "Kayıt biriktikçe dolar") + "<br>" +
           "En hızlı ortalama: " + enIyi(function (i) { return i.hizOrtalama; },
             function (v) { return v.toFixed(1).replace(".", ",") + " knot"; }) + "<br>" +
           "En düzenli varış: " + enIyi(function (i) {
@@ -46106,7 +46238,7 @@ function mpAddAsDuty(id) {
           "En kısa sefer: " + (function () {
             var aday = satirlar.filter(function (s) { return s.ist.sureEnKisa != null; })
               .sort(function (a, b) { return a.ist.sureEnKisa - b.ist.sureEnKisa; })[0];
-            return aday ? esc(aday.ad) + " (" + sureYaz(aday.ist.sureEnKisa) + ")"
+            return aday ? esc(gorunenAd(aday.ad)) + " (" + sureYaz(aday.ist.sureEnKisa) + ")"
               : "Kayıt biriktikçe dolar";
           })() + "</div></div>";
         return h;
@@ -46144,13 +46276,13 @@ function mpAddAsDuty(id) {
           return s.ist.aylar[ayAnahtar] || 0; }).concat([1]));
         satirlar.forEach(function (s) {
           var n = s.ist.aylar[ayAnahtar] || 0;
-          h += bar(s.ad, n, enCokAy, n ? n + " sefer" : "Bilgi yok");
+          h += bar(gorunenAd(s.ad), n, enCokAy, n ? n + " sefer" : "Bilgi yok");
         });
         h += "<h4>Ortalama Hız</h4>";
         var enCokHiz = Math.max.apply(null, satirlar.map(function (s) {
           return s.ist.hizOrtalama || 0; }).concat([1]));
         satirlar.forEach(function (s) {
-          h += bar(s.ad, s.ist.hizOrtalama || 0, enCokHiz,
+          h += bar(gorunenAd(s.ad), s.ist.hizOrtalama || 0, enCokHiz,
             s.ist.hizOrtalama != null
               ? s.ist.hizOrtalama.toFixed(1).replace(".", ",") + " knot" : "Bilgi yok", true);
         });
@@ -46158,7 +46290,7 @@ function mpAddAsDuty(id) {
         satirlar.forEach(function (s) {
           var yuzde = s.ist.gecikmeSayi
             ? Math.round(s.ist.zamaninda / s.ist.gecikmeSayi * 100) : null;
-          h += bar(s.ad, yuzde || 0, 100,
+          h += bar(gorunenAd(s.ad), yuzde || 0, 100,
             yuzde != null ? "%" + yuzde : "Bilgi yok");
         });
         h += "<h4>Karşılaştırma Tablosu</h4>";
@@ -46169,7 +46301,7 @@ function mpAddAsDuty(id) {
         satirlar.forEach(function (s) {
           var rotaAdlari = Object.keys(s.ist.rotalar).sort(function (a, b) {
             return s.ist.rotalar[b] - s.ist.rotalar[a]; });
-          h += '<tr style="border-top:1px solid #33506b"><td><b>' + esc(s.ad) + "</b></td>" +
+          h += '<tr style="border-top:1px solid #33506b"><td><b>' + esc(gorunenAd(s.ad)) + "</b></td>" +
             "<td>" + (s.ist.toplam
               ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "Kayıt biriktikçe dolar") + "</td>" +
             "<td>" + (rotaAdlari.length ? esc(rotaAdlari[0]) : "Bilgi yok") + "</td>" +
@@ -46193,12 +46325,7 @@ function mpAddAsDuty(id) {
           (durum.kaynakDurum ? "<br>" + esc(durum.kaynakDurum) : "") +
           (durum.sonHata ? "<br>Son bilinen bilgi gösteriliyor: " + esc(durum.sonHata) : "") +
           "</p>";
-        h += bugunYarinHtml() + yogunlukHtml() + havaHtml();
-        h += '<div class="gemi-chip-row" role="group" aria-label="Limana göre süz">' +
-          ["Tümü", "Gazimağusa", "Mersin", "Taşucu", "Girne", "Seyirde"].map(function (x) {
-            return '<button type="button" class="gemi-chip' + (suzme === x ? " aktif" : "") +
-              '" data-suz="' + esc(x) + '">' + esc(x) + "</button>";
-          }).join("") +
+        h += '<div class="gemi-yenile-satir">' +
           '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
         /* Sıralama: takip edilenler önce; sonra Kıbrıs'a
            seyirde olanlar (Caner, 2027-01-01); bağlı ve
@@ -46214,15 +46341,19 @@ function mpAddAsDuty(id) {
           if (takipFark) return takipFark;
           return kibrisaSeyirde(b) - kibrisaSeyirde(a);
         });
-        var gosterilen = 0;
+        /* Gemi adları tek başlık altında (v285, Caner):
+           "Gemiler" kapalı gelir; açılınca gemi adları
+           görünür, ayrıntı için gemiye tıklanır. */
+        var gemilerHtml = "";
         sirali.forEach(function (x) {
           var g = durum.guncel[x.mmsi] || { ad: x.ad, imo: x.imo, mmsi: x.mmsi, durum: "bilinmiyor" };
-          if (suzme === "Seyirde" && g.durum !== "seyirde") return;
-          if (suzme !== "Tümü" && suzme !== "Seyirde" &&
-              g.liman !== suzme && g.hedef !== suzme) return;
-          h += gemiKarti(g); gosterilen++;
+          gemilerHtml += gemiKarti(g);
         });
-        if (!gosterilen) h += '<p class="gemi-not">Bu süzmeye uyan gemi yok.</p>';
+        /* "Gemiler" en üstte (v290, Caner onayladı). */
+        h += katlanir("Gemiler",
+          GEMILER.length + " gemi · Ayrıntı için gemiye dokunun", "gemiler",
+          '<div class="gemi-bolum"><h3>Gemiler</h3>' + gemilerHtml + "</div>");
+        h += bugunYarinHtml() + yogunlukHtml() + havaHtml();
         h += katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "alt",
           karsilastirmaGrafikHtml().replace(/<\/div>\s*$/, "") + yogunSaatHtml() + "</div>");
         h += katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "alt", karsilastirmaHtml());
@@ -46232,9 +46363,6 @@ function mpAddAsDuty(id) {
         kap.innerHTML = h;
         var yenileBtn = document.getElementById("gemiYenile");
         if (yenileBtn) yenileBtn.addEventListener("click", function () { cek(true); });
-        kap.querySelectorAll("[data-suz]").forEach(function (b) {
-          b.addEventListener("click", function () { suzme = b.getAttribute("data-suz"); ciz(); });
-        });
         kap.querySelectorAll("[data-takip]").forEach(function (b) {
           b.addEventListener("click", function () {
             var m = b.getAttribute("data-takip"), i = durum.takip.indexOf(m);
@@ -46261,6 +46389,7 @@ function mpAddAsDuty(id) {
               if (k.split("|")[0] === grup) delete acikKatlar[k];
             });
             if (acilacak) acikKatlar[anahtar] = true;
+            if (!acilacak && grup === "gemiler") acikGemi = null;
             ciz();
           });
         });
@@ -46268,9 +46397,11 @@ function mpAddAsDuty(id) {
       function paylas(mmsi) {
         var g = durum.guncel[mmsi];
         if (!g) return;
-        var satirlar = ["Gemi: " + g.ad,
+        var satirlar = ["Gemi: " + gorunenAd(g.ad),
           "Durum: " + (g.durum === "bagli" ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
-            : g.durum === "seyirde" ? "Seyirde" : "Bilgi yok")];
+            : g.durum === "seyirde" ? "Seyirde"
+            : g.sonBilinenDurum === "seyirde" ? "Son bilinen: Seyirde (Güncel Değil)"
+            : "Bilgi yok")];
         if (g.sonLiman && g.hedef) satirlar.push("Rota: " + g.sonLiman + " → " + g.hedef);
         if (g.eta && g.durum === "seyirde") satirlar.push("Tahmini varış: " + tarihSaatYaz(g.eta) + " KKTC");
         if (g.ata) satirlar.push("Varış: " + tarihSaatYaz(g.ata) + " KKTC");
@@ -46336,7 +46467,7 @@ function mpAddAsDuty(id) {
           return Date.now() - o.zaman < 2 * 3600000;
         }).slice(0, 3).forEach(function (o) {
           var gemi = GEMILER.filter(function (x) { return x.mmsi === o.mmsi; })[0];
-          bildirim((gemi ? gemi.ad : o.mmsi) + " " +
+          bildirim((gemi ? gorunenAd(gemi.ad) : o.mmsi) + " " +
             limanEk(o.liman, o.tip === "varis" ? "e" : "den") +
             (o.tip === "varis" ? " vardı" : " ayrıldı") +
             " (" + saatYaz(o.zaman) + " KKTC)");
@@ -46411,12 +46542,13 @@ function mpAddAsDuty(id) {
         durum.takip = Array.isArray(veri.takip) ? veri.takip : [];
         durum.guncel = veri.guncel && typeof veri.guncel === "object" ? veri.guncel : {};
         durum.sonCekim = typeof veri.sonCekim === "number" ? veri.sonCekim : 0;
+        kayitlariSadelestir();
         kaydet(); ciz();
       };
       window.__gemiTest = { istatistikHesapla: istatistikHesapla,
         seferGunSaatHtml: seferGunSaatHtml,
         kktcLimanSaatleriHtml: kktcLimanSaatleriHtml,
-        gemiIsle: gemiIsle, ciz: ciz, durum: function () { return durum; } };
+        gemiIsle: gemiIsle, durumDuzelt: durumDuzelt, ciz: ciz, durum: function () { return durum; } };
       ciz();
       cek(false);
       setInterval(function () {
@@ -46564,12 +46696,29 @@ function mpAddAsDuty(id) {
         takvimKartCiz();
         var kap = document.getElementById("havaIcerik");
         if (!kap) return;
+        /* v289: arama yazılırken bölüm yeniden çizilir; odak ve
+           imleç korunur, klavye kapanmaz. */
+        var odakArama = document.activeElement &&
+          document.activeElement.id === "havaArama";
+        var imlec = odakArama ? document.activeElement.selectionStart : null;
+        function bitir() {
+          kap.innerHTML = h;
+          bagla(kap);
+          if (odakArama) {
+            var yeni = document.getElementById("havaArama");
+            if (yeni) {
+              yeni.focus({ preventScroll: true });
+              try { yeni.setSelectionRange(imlec, imlec); } catch (e) {}
+            }
+          }
+        }
         var h = '<p class="hava-not">Son güncelleme: ' +
           (durum.zaman ? kktcSaat(durum.zaman) + " KKTC" : "henüz yok") +
           " · Açılışta ve açıkken yarım saatte bir yenilenir." +
           (durum.hata ? "<br>Son bilinen bilgi gösteriliyor." : "") + "</p>";
         h += '<div class="hava-ara"><input type="search" id="havaArama" ' +
-          'placeholder="Şehir veya köy ara" aria-label="Şehir veya köy ara" value="' +
+          'placeholder="Şehir veya köy ara" aria-label="Şehir veya köy ara" ' +
+          'autocomplete="off" enterkeyhint="search" inputmode="search" value="' +
           esc(aramaYazi) + '"></div>';
         if (aramaSonuc.length) {
           h += '<div class="hava-sonuc">' + aramaSonuc.map(function (y, i) {
@@ -46589,20 +46738,31 @@ function mpAddAsDuty(id) {
         if (!v || !v.current) {
           h += '<div class="hava-bolum"><h3>' + esc(durum.yer.ad) +
             '</h3><p class="hava-not">Hava durumu henüz alınamadı. İnternet varken Yenile düğmesine basın.</p></div>';
-          kap.innerHTML = h; bagla(kap); return;
+          bitir(); return;
         }
         var c = v.current, b = durumBilgi(c.weather_code, c.is_day);
-        h += '<div class="hava-bolum"><h3>' + esc(durum.yer.ad) + " — Şu an</h3>" +
-          '<div class="hava-simdiki">' + simgeSvg(b.simge, 54) +
-          '<span class="hava-sicaklik">' + Math.round(c.temperature_2m) + '°C</span>' +
-          '<span><b>' + esc(b.ad) + '</b><br><span class="hava-alt">Hissedilen ' +
-          Math.round(c.apparent_temperature) + "°C</span></span></div>" +
-          '<div class="hava-alt">Rüzgâr ' + Math.round(c.wind_speed_10m) + " km/saat " +
-          yonYazi(c.wind_direction_10m) + " · Nem %" + Math.round(c.relative_humidity_2m) +
-          " · Yağış " + String(c.precipitation).replace(".", ",") + " mm</div>";
-        h += bar("Rüzgâr", c.wind_speed_10m, 80, Math.round(c.wind_speed_10m) + " km/saat", true);
-        h += bar("Nem", c.relative_humidity_2m, 100, "%" + Math.round(c.relative_humidity_2m), true);
-        h += "</div>";
+        var bugun = v.daily && v.daily.temperature_2m_max
+          ? "En yüksek " + Math.round(v.daily.temperature_2m_max[0]) +
+            "°C · En düşük " + Math.round(v.daily.temperature_2m_min[0]) + "°C"
+          : "";
+        h += '<div class="hava-kahraman' + (c.is_day === 0 ? " gece" : "") + '">' +
+          '<div class="hava-yer">' + esc(durum.yer.ad) + "</div>" +
+          '<div class="hava-ust">' + simgeSvg(b.simge, 72) +
+          '<span class="hava-buyuk-sicaklik">' + Math.round(c.temperature_2m) + '°</span>' +
+          '<span><span class="hava-durum">' + esc(b.ad) + "</span>" +
+          '<div class="hava-ozet">Hissedilen ' + Math.round(c.apparent_temperature) +
+          "°C" + (bugun ? "<br>" + bugun : "") + "</div></span></div></div>";
+        h += '<div class="hava-ayrinti">' +
+          '<div class="hava-ayrinti-kart"><div class="baslik">Rüzgâr</div>' +
+          '<div class="deger">' + Math.round(c.wind_speed_10m) + ' km/saat</div>' +
+          '<div class="ek">' + yonYazi(c.wind_direction_10m) + " yönünden</div></div>" +
+          '<div class="hava-ayrinti-kart"><div class="baslik">Nem</div>' +
+          '<div class="deger">%' + Math.round(c.relative_humidity_2m) + "</div></div>" +
+          '<div class="hava-ayrinti-kart"><div class="baslik">Hissedilen</div>' +
+          '<div class="deger">' + Math.round(c.apparent_temperature) + '°C</div></div>' +
+          '<div class="hava-ayrinti-kart"><div class="baslik">Yağış</div>' +
+          '<div class="deger">' + String(c.precipitation).replace(".", ",") +
+          ' mm</div><div class="ek">Son bir saat</div></div></div>';
         /* Saatlik: şimdiden sonraki 24 saat */
         if (v.hourly && v.hourly.time) {
           var simdi = Date.now(), satirlar = [];
@@ -46615,35 +46775,44 @@ function mpAddAsDuty(id) {
               kod: v.hourly.weather_code[i] });
           }
           if (satirlar.length) {
-            var enCok = Math.max.apply(null, satirlar.map(function (x) {
-              return Math.abs(x.sicaklik); }).concat([1]));
-            h += '<div class="hava-bolum"><h3>Saatlik Tahmin</h3>';
+            h += '<div class="hava-bolum"><h3>Saatlik Tahmin</h3><div class="hava-saatlik">';
             satirlar.forEach(function (x) {
-              var bb = durumBilgi(x.kod, 1);
-              h += bar(kktcSaat(x.t) + " " + bb.ad, Math.abs(x.sicaklik), enCok,
-                Math.round(x.sicaklik) + "°C" +
-                (x.yagis != null ? " · %" + Math.round(x.yagis) : ""));
+              var saat = Number(kktcSaat(x.t).slice(0, 2));
+              var bb = durumBilgi(x.kod, saat >= 7 && saat < 19 ? 1 : 0);
+              h += '<div class="hava-saat-kart"><div class="saat">' + kktcSaat(x.t) +
+                "</div>" + simgeSvg(bb.simge, 30) +
+                '<div class="sicaklik">' + Math.round(x.sicaklik) + "°C</div>" +
+                (x.yagis != null
+                  ? '<div class="yagis">%' + Math.round(x.yagis) + " yağış</div>" : "") +
+                "</div>";
             });
-            h += '<p class="hava-not">Yüzde, yağış olasılığıdır. Saatler KKTC saatiyledir.</p></div>';
+            h += '</div><p class="hava-not">Yüzde, yağış olasılığıdır. Saatler KKTC saatiyledir.</p></div>';
           }
         }
         /* 7 günlük */
         if (v.daily && v.daily.time) {
-          var enYuksek = Math.max.apply(null,
-            v.daily.temperature_2m_max.map(Math.abs).concat([1]));
+          var genelDusuk = Math.min.apply(null, v.daily.temperature_2m_min);
+          var genelYuksek = Math.max.apply(null, v.daily.temperature_2m_max);
+          var aralik = Math.max(1, genelYuksek - genelDusuk);
           h += '<div class="hava-bolum"><h3>Yedi Günlük Tahmin</h3>';
           v.daily.time.forEach(function (gun, i) {
             var d = new Date(gun + "T12:00:00");
             var bb = durumBilgi(v.daily.weather_code[i], 1);
-            h += bar(GUNLER[d.getDay()] + " " + bb.ad,
-              Math.abs(v.daily.temperature_2m_max[i]), enYuksek,
-              Math.round(v.daily.temperature_2m_min[i]) + "° / " +
-              Math.round(v.daily.temperature_2m_max[i]) + "°C");
+            var dusuk = v.daily.temperature_2m_min[i];
+            var yuksek = v.daily.temperature_2m_max[i];
+            var sol = (dusuk - genelDusuk) / aralik * 100;
+            var genislik = Math.max(4, (yuksek - dusuk) / aralik * 100);
+            h += '<div class="hava-gun-satir"><span class="gun">' +
+              (i === 0 ? "Bugün" : GUNLER[d.getDay()]) + "</span>" +
+              simgeSvg(bb.simge, 26) +
+              '<span class="en-dusuk">' + Math.round(dusuk) + '°</span>' +
+              '<span class="hava-aralik"><span class="aralik-dolgu" style="left:' +
+              sol.toFixed(1) + "%;width:" + genislik.toFixed(1) + '%"></span></span>' +
+              '<span class="en-yuksek">' + Math.round(yuksek) + "°C</span></div>";
           });
-          h += '<p class="hava-not">Çubuk, günün en yüksek sıcaklığıdır; yazıda en düşük / en yüksek sıcaklık durur.</p></div>';
+          h += '<p class="hava-not">Çubuk, günün en düşük–en yüksek sıcaklık aralığıdır.</p></div>';
         }
-        kap.innerHTML = h;
-        bagla(kap);
+        bitir();
       }
       function yerSec(yer) {
         durum.yer = { ad: yer.ad, lat: yer.lat, lon: yer.lon };
@@ -46670,10 +46839,20 @@ function mpAddAsDuty(id) {
         var arama = document.getElementById("havaArama");
         if (arama) {
           var zamanlayici = null;
+          arama.addEventListener("focus", function () {
+            /* Yeniden çizimde odak geri verilince sayfa zıplamaz;
+               yalnızca ilk dokunuşta kutu üste alınır, sonuçlar
+               klavyenin üstünde görünür kalır. */
+            if (aramaYazi) return;
+            setTimeout(function () {
+              arama.scrollIntoView({ block: "start", behavior: "smooth" });
+            }, 250);
+          });
           arama.addEventListener("input", function () {
             aramaYazi = arama.value;
             clearTimeout(zamanlayici);
-            zamanlayici = setTimeout(function () { ara(aramaYazi); }, 350);
+            ara(aramaYazi, false);
+            zamanlayici = setTimeout(function () { ara(aramaYazi, true); }, 400);
           });
         }
       }
@@ -46682,7 +46861,7 @@ function mpAddAsDuty(id) {
           .replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s")
           .replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c");
       }
-      function ara(yazi) {
+      function ara(yazi, uzakAra) {
         aramaYazi = yazi;
         var q = normalize(yazi).trim();
         if (q.length < 2) { aramaSonuc = []; ciz(); return; }
@@ -46690,6 +46869,7 @@ function mpAddAsDuty(id) {
           return normalize(y.ad).indexOf(q) >= 0;
         }).slice(0, 8);
         aramaSonuc = yerel; ciz();
+        if (uzakAra === false) return;
         /* Hazır listede yoksa Open-Meteo yer araması; yalnızca
            Kıbrıs çevresindeki sonuçlar gösterilir. */
         var adres = "https://geocoding-api.open-meteo.com/v1/search?name=" +
