@@ -8097,9 +8097,84 @@
       .gemi-katla-ok{color:#e8b237;font-weight:800;flex:none}
       .gemi-katla-govde{padding:0 .75rem .75rem}
       .gemi-kart .gemi-katla{margin:.55rem 0 0}
+      .gemi-gemi-baslik{display:flex;align-items:center;gap:.2rem}
+      .gemi-gemi-baslik .gemi-katla-baslik{flex:1;min-width:0}
+      .gemi-gemi-baslik .gemi-yildiz{flex:none;padding:.4rem .55rem}
+      .gemi-gemi-ozet{color:#7fd4ff;font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
+      .gemi-gemi-ozet.bayat{color:#e8b237}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
       .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
       .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+
+      /* HAVA DURUMU (v281) */
+      #havaBody,#havaBody *{box-sizing:border-box;min-width:0}
+      #havaBody{overflow-x:hidden;overflow-wrap:break-word}
+      .hava-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
+      .hava-ara{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+      .hava-ara input{flex:1 1 10rem;min-width:0;background:#0a141f;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.5rem .9rem;font:inherit}
+      .hava-sonuc{display:flex;flex-direction:column;gap:.35rem;margin:.4rem 0}
+      .hava-sonuc button{background:#142839;color:#f0f4f7;border:1px solid #33506b;border-radius:10px;padding:.5rem .8rem;text-align:left;cursor:pointer;font:inherit;overflow-wrap:anywhere}
+      .hava-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+      .hava-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+      .hava-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
+      .hava-bolum{background:#0a2342;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
+      .hava-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem;overflow-wrap:anywhere}
+      .hava-bolum h4{margin:.7rem 0 .3rem;color:#7fd4ff;font-size:.88rem;overflow-wrap:anywhere}
+      .hava-simdiki{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+      .hava-simge{color:#e8b237;flex:none}
+      .hava-sicaklik{font-size:2rem;font-weight:800;line-height:1}
+      .hava-alt{color:#c7d2dc;font-size:.88rem;margin-top:.3rem;line-height:1.5;overflow-wrap:anywhere}
+      .hava-bar{display:grid;grid-template-columns:7.4rem minmax(2.2rem,1fr) 5.4rem;align-items:center;gap:.45rem;font-size:.82rem;margin:.22rem 0}
+      .hava-bar .etiket{color:#aeb9c4;overflow-wrap:anywhere}
+      .hava-bar .yol{background:#0a141f;border-radius:999px;height:.65rem;overflow:hidden}
+      .hava-bar .deger{text-align:right;overflow-wrap:anywhere}
+      .hava-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
+      .hava-bar .dolgu.mavi{background:#7fd4ff}
+      .hava-takvim-kart{display:flex;align-items:center;gap:.6rem;width:100%;background:#0a2342;color:#f0f4f7;border:1px solid #33506b;border-radius:12px;padding:.55rem .8rem;margin:0 0 .6rem;cursor:pointer;font:inherit;text-align:left;box-sizing:border-box}
+      .hava-takvim-kart .hava-simge{color:#e8b237}
+      .hava-takvim-yer{font-weight:800;overflow-wrap:anywhere;min-width:0}
+      .hava-takvim-durum{color:#aeb9c4;font-size:.82rem;overflow-wrap:anywhere}
+      .hava-takvim-sicaklik{margin-left:auto;font-size:1.3rem;font-weight:800;flex:none}
+
+      /* v283: grafik yazıları 360px dar telefonda taşmaz;
+         çubuklar aynı hizada, etiket/değer sütunları sabit */
+      #donutBody,#monthlyBody,#aiBodyWrap{overflow-x:hidden}
+      #donutBody *,#monthlyBody *,#aiBodyWrap *{box-sizing:border-box;min-width:0}
+      .donut-panel h3,.donut-panel .donut-sub{overflow-wrap:break-word}
+      .donut-legend .val{white-space:normal;text-align:right;overflow-wrap:break-word}
+      .count-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+      .count-val{white-space:normal;text-align:right;overflow-wrap:break-word}
+      .mstats-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+      .mstats-v{white-space:normal;text-align:right;overflow-wrap:break-word}
+      .clock-legend-item{max-width:100%;overflow-wrap:break-word}
+      .clock-detail-title,.clock-detail-sum{overflow-wrap:break-word;white-space:normal}
+      .clock-duty-name{flex:1 1 8rem}
+      .weekly-val{white-space:normal;text-align:center;overflow-wrap:break-word;line-height:1.25}
+      .weekly-label{overflow-wrap:break-word}
+      .mchart-month{white-space:normal;overflow-wrap:break-word;line-height:1.3}
+      .mchart-bar-label{white-space:normal;overflow-wrap:break-word;line-height:1.3}
+      .mchart-value{white-space:normal;overflow-wrap:break-word;line-height:1.3}
+      .mchart-track{min-width:0}
+      .chart-legend span{max-width:100%;overflow-wrap:break-word}
+      .year-fx-range{white-space:normal;text-align:right;overflow-wrap:break-word}
+      .year-fx-cur-name{white-space:normal;overflow-wrap:break-word}
+      .year-fx-vals{white-space:normal;overflow-wrap:break-word}
+      .ai-bar-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+      .ai-bar-val{white-space:normal;text-align:right;overflow-wrap:break-word}
+      .ai-legend span{max-width:100%;overflow-wrap:break-word}
+      .ai-stat-num{overflow-wrap:break-word}
+      .gemi-bar .etiket,.hava-bar .etiket{overflow-wrap:break-word;line-height:1.35}
+      .gemi-bar .deger,.hava-bar .deger{overflow-wrap:break-word;line-height:1.35}
+      @media (max-width:420px){
+        .gemi-bar,.hava-bar{grid-template-columns:6.1rem minmax(1.6rem,1fr) 4.7rem;gap:.35rem;font-size:.78rem}
+        .mchart-group{grid-template-columns:3.4rem minmax(0,1fr);gap:.45rem}
+        .mchart-bar-row{grid-template-columns:2.7rem minmax(0,1fr) 4.3rem;gap:.4rem}
+        .weekly-bars,.weekly-labels{gap:.3rem}
+        .weekly-val{font-size:.72rem;padding:0 .15rem}
+        .weekly-label{font-size:.68rem}
+        .ai-figure{padding:.8rem .7rem .65rem}
+        .donut-panel{padding:.7rem .6rem}
+      }
       .gemi-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:5.5rem;z-index:9999;background:#0a2342;color:#f0f4f7;border:1px solid #e8b237;border-radius:12px;padding:.7rem 1rem;max-width:92vw;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 </style>
     <script>
@@ -9094,6 +9169,17 @@
         </div>
       </section>
 
+      <section class="card collapsible app-only" aria-label="Hava Durumu" id="havaCard">
+        <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="havaBody">
+          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 2v1.6M2 8h1.6M3.8 3.8l1.1 1.1M12.2 3.8l-1.1 1.1"/><path d="M10 20h8.2a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 8.2 14 3.4 3.4 0 0 0 10 20z"/></svg></span>HAVA DURUMU</span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
+        </button>
+        <div class="collapse-body" id="havaBody" hidden>
+          <div id="havaIcerik"><p class="hint">Hava durumu yükleniyor…</p></div>
+          <button class="btn collapse-close-btn" type="button" data-collapse-close="havaBody" aria-controls="havaBody">Kapat <span aria-hidden="true">▴</span></button>
+        </div>
+      </section>
+
       <section class="card collapsible app-only" aria-label="Kalan saatlerimi nasıl tamamlayabilirim" id="planCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="planBodyWrap">
           <span class="collapse-title"><img class="title-ai-icon" src="data:image/jpeg;base64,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" alt="" width="384" height="384" loading="lazy" decoding="async" />KALAN SAATLERİMİ NASIL TAMAMLAYABİLİRİM?</span>
@@ -9111,6 +9197,7 @@
 
       <div class="black-frame app-only" id="calendarFrame">
       <section class="card app-only" aria-label="Aylık takvim" id="calendarCard">
+        <button type="button" class="hava-takvim-kart" id="havaTakvimKart" aria-label="Hava durumu bölümünü aç"></button>
         <div class="cal-title-row">
           <button class="cal-month-btn" id="calPrevMonthBtn" type="button" aria-label="Önceki ay" title="Önceki ay">‹</button>
           <h2 id="calTitle">TAKVİM</h2>
@@ -9156,7 +9243,7 @@
             </div>
             <div class="donut-panel">
               <h3>Görevlere Göre Saatler</h3>
-              <p class="donut-sub">Sonuç saatleri (çarpan sonrası), çoktan aza</p>
+              <p class="donut-sub">Sonuç saatleri (çarpan sonrası), çoktan aza sıralı</p>
               <div id="monthlyStatsBars"></div>
             </div>
             <div class="donut-panel">
@@ -9180,7 +9267,7 @@
             </div>
             <div class="donut-panel weekly-panel">
               <h3>Haftalık Çalışma Saatleri</h3>
-              <p class="donut-sub">Haftalar Pazartesi-Pazar; gece yarısını aşan kısım ertesi güne yazılır (bilgi amaçlıdır)</p>
+              <p class="donut-sub">Haftalar Pazartesi–Pazar; gece yarısını aşan kısım ertesi güne yazılır (bilgi amaçlıdır)</p>
               <div id="weeklyWorkedChart"></div>
             </div>
           </div>
@@ -12559,6 +12646,7 @@
           /* Sayfa düzeni de yedeğe girer */
           pageOrder: (function () { try { var v = localStorage.getItem("polis-mesai-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           salaryOrder: (function () { try { var v = localStorage.getItem("polis-mesai-maas-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
+          havaYer: (window.havaYedekAl ? window.havaYedekAl() : null),
           /* Otomatik yedekte paylaşım eklerinin yalnızca
              adları durur, ek verisi girmez */
           shareAttachNames: shareAttachNamesMeta(),
@@ -12777,6 +12865,7 @@
           salaryOrder: (function () { try { var v = localStorage.getItem("polis-mesai-maas-duzen-v1"); return v ? JSON.parse(v) : null; } catch (e) { return null; } })(),
           /* Gemi geçmişi/istatistiği de yedeğe girer */
           gemi: (window.gemiYedekAl ? window.gemiYedekAl() : null),
+          havaYer: (window.havaYedekAl ? window.havaYedekAl() : null),
           nextId: state.nextId
         };
       }
@@ -13332,6 +13421,8 @@
           notifySound: sanitizeNotifyMeta(raw.notifySound),
           hasGemi: Object.prototype.hasOwnProperty.call(raw, "gemi"),
           gemi: raw.gemi || null,
+          hasHavaYer: Object.prototype.hasOwnProperty.call(raw, "havaYer"),
+          havaYer: raw.havaYer || null,
           hasRfAktarim: Object.prototype.hasOwnProperty.call(raw, "rfAktarimAdres"),
           rfAktarimAdres: (typeof sanitizeRfAddress==='function'?sanitizeRfAddress(raw.rfAktarimAdres):null),
           hasNotifySoundCustom: Object.prototype.hasOwnProperty.call(raw, "notifySoundCustom"),
@@ -13433,6 +13524,9 @@
         }
         if (pendingRestore.hasGemi && window.gemiYedektenUygula) {
           window.gemiYedektenUygula(pendingRestore.gemi);
+        }
+        if (pendingRestore.hasHavaYer && window.havaYedektenUygula) {
+          window.havaYedektenUygula(pendingRestore.havaYer);
         }
         if (pendingRestore.hasCalMarks) {
           calMarks = pendingRestore.calMarks || emptyCalMarks();
@@ -23027,7 +23121,7 @@
             ";background:linear-gradient(180deg," + tones.circle + "," + tones.num + ")";
           var valStyle = " style='background:" + tones.circle + ";color:" + tones.num + "'";
           return "<div class='weekly-col'>" +
-            "<span class='weekly-val'" + valStyle + ">" + fmt(w.total) + " sa</span>" +
+            "<span class='weekly-val'" + valStyle + ">" + fmt(w.total) + " saat</span>" +
             "<div class='weekly-bar' style='" + barStyle + "' role='img' aria-label='" +
             esc(w.label) + " haftası " + fmt(w.total) + " saat'></div></div>";
         }).join("");
@@ -23038,7 +23132,7 @@
           "<div class='weekly-bars'>" + bars + "</div>" +
           "<div class='weekly-axis'></div>" +
           "<div class='weekly-labels'>" + labels + "</div></div>" +
-          "<p class='weekly-month-total'>Bu ayın toplamı: <b>" + fmt(weekly.monthTotal) + " sa</b></p>";
+          "<p class='weekly-month-total'>Bu ayın toplamı: <b>" + fmt(weekly.monthTotal) + " saat</b></p>";
       }
 
       function renderCalendar(ym, monthDuties) {
@@ -28097,7 +28191,8 @@
         [["fx", "fxBody", "fxSection"],
          ["donut", "donutBody", "donutCard"],
          ["monthly", "monthlyBody", "monthlyCard"],
-         ["rules", "rulesBody", "rulesCard"]].forEach(function (item) {
+         ["rules", "rulesBody", "rulesCard"],
+         ["hava", "havaBody", "havaCard"]].forEach(function (item) {
           var toggle = document.querySelector(
             '.collapse-toggle[aria-controls="' + item[1] + '"]');
           if (!toggle ||
@@ -28291,7 +28386,12 @@
             candidate.containsButtonLine;
         });
         if (gemiAltContaining.length) {
+          /* İç içe başlıklarda en derindeki (grafik alt
+             başlığı, sonra gemi alt başlığı) seçilir */
           var gac = gemiAltContaining[0];
+          gemiAltContaining.forEach(function (candidate) {
+            if (candidate.targetY > gac.targetY) gac = candidate;
+          });
           return (gac.onScreen && gac.awayY > awayThreshold) ? gac : null;
         }
         /* Maçlar bölümünde düğme, orta hizanın içinde
@@ -28398,7 +28498,7 @@
          önce açılan başlık kapanır; aynı anda yalnızca bir
          başlık açık kalır. Maaş kartı ve içindeki döviz
          bu kuralın dışındadır. */
-      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody", "gemiBody",
+      var ACCORDION_BODIES = ["enteredBody", "shareRemBody", "matchesBody", "gemiBody", "havaBody",
         "planBodyWrap", "donutBody", "monthlyBody", "aiBodyWrap", "rulesBody",
         "notesBody", "musicBody", "backupBody", "shareBody", "infoBody"];
       function setCollapsible(toggle, open) {
@@ -36494,9 +36594,9 @@
         /* 1) Bu ayın özeti */
         html += "<h3>" + esc(cur.label) + " Özeti</h3>";
         html += "<div class='ai-stat-grid'>" +
-          "<div class='ai-stat'><p class='ai-stat-label'>Çalışılan</p><p class='ai-stat-num'>" + fmt(cur.worked) + " sa</p></div>" +
-          "<div class='ai-stat alt'><p class='ai-stat-label'>Ödenecek (%25)</p><p class='ai-stat-num'>" + fmt(payable) + " / " + fmt(cur.target) + " sa</p></div>" +
-          "<div class='ai-stat " + (excess > 0.001 ? "red" : "green") + "'><p class='ai-stat-label'>" + (excess > 0.001 ? "Fazla (ödenmez)" : "Kalan") + "</p><p class='ai-stat-num'>" + fmt(excess > 0.001 ? excess : Math.max(0, cur.remaining)) + " sa</p></div>" +
+          "<div class='ai-stat'><p class='ai-stat-label'>Çalışılan</p><p class='ai-stat-num'>" + fmt(cur.worked) + " saat</p></div>" +
+          "<div class='ai-stat alt'><p class='ai-stat-label'>Ödenecek (%25)</p><p class='ai-stat-num'>" + fmt(payable) + " / " + fmt(cur.target) + " saat</p></div>" +
+          "<div class='ai-stat " + (excess > 0.001 ? "red" : "green") + "'><p class='ai-stat-label'>" + (excess > 0.001 ? "Fazla (ödenmez)" : "Kalan") + "</p><p class='ai-stat-num'>" + fmt(excess > 0.001 ? excess : Math.max(0, cur.remaining)) + " saat</p></div>" +
           "<div class='ai-stat'><p class='ai-stat-label'>Doluluk</p><p class='ai-stat-num'>%" + fmtPct(pctDone) + "</p></div></div>";
         html += "<p>Toplam mesai <strong>" + fmt(cur.total) + " saat</strong>.</p>";
         var monthMax = Math.max(cur.target, cur.worked, 0.001);
@@ -36690,9 +36790,9 @@
               "<span style='width:" + (weekend / typeTotal * 100) + "%;background:#fb8c00'></span>" +
               "<span style='width:" + (holiday / typeTotal * 100) + "%;background:#8e24aa'></span></div>";
             html += "<div class='ai-legend'>" +
-              "<span><i style='background:#0288d1'></i>Hafta içi " + fmt(weekday) + " sa (%" + fmtPct(weekday / typeTotal * 100) + ")</span>" +
-              "<span><i style='background:#fb8c00'></i>Hafta sonu " + fmt(weekend) + " sa (%" + fmtPct(weekend / typeTotal * 100) + ")</span>" +
-              "<span><i style='background:#8e24aa'></i>Resmî tatil " + fmt(holiday) + " sa (%" + fmtPct(holiday / typeTotal * 100) + ")</span></div>";
+              "<span><i style='background:#0288d1'></i>Hafta içi " + fmt(weekday) + " saat (%" + fmtPct(weekday / typeTotal * 100) + ")</span>" +
+              "<span><i style='background:#fb8c00'></i>Hafta sonu " + fmt(weekend) + " saat (%" + fmtPct(weekend / typeTotal * 100) + ")</span>" +
+              "<span><i style='background:#8e24aa'></i>Resmî tatil " + fmt(holiday) + " saat (%" + fmtPct(holiday / typeTotal * 100) + ")</span></div>";
             var highShare = (weekend + holiday) / typeTotal * 100;
             html += "<p>Sonuç saatlerinin %" + fmtPct(highShare) +
               "'i ×1,5 çarpanlı günlerden geliyor; bu oran yükseldikçe " +
@@ -36704,8 +36804,8 @@
               "<span style='width:" + (dayH / dnTotal * 100) + "%;background:#f9a825'></span>" +
               "<span style='width:" + (nightH / dnTotal * 100) + "%;background:#3949ab'></span></div>";
             html += "<div class='ai-legend'>" +
-              "<span><i style='background:#f9a825'></i>Gündüz " + fmt(dayH) + " sa (%" + fmtPct(dayH / dnTotal * 100) + ")</span>" +
-              "<span><i style='background:#3949ab'></i>Gece " + fmt(nightH) + " sa (%" + fmtPct(nightH / dnTotal * 100) + ")</span></div>";
+              "<span><i style='background:#f9a825'></i>Gündüz " + fmt(dayH) + " saat (%" + fmtPct(dayH / dnTotal * 100) + ")</span>" +
+              "<span><i style='background:#3949ab'></i>Gece " + fmt(nightH) + " saat (%" + fmtPct(nightH / dnTotal * 100) + ")</span></div>";
             html += "<p>Çalışmanın çoğu <strong>" + (nightH > dayH ? "geceye" : "gündüze") + "</strong> denk geliyor.</p>";
           }
         }
@@ -36789,7 +36889,7 @@
             fmtDateDots(weekOrder.reduce(function (a, b) { return weekMap[b] > weekMap[a] ? b : a; })) +
             "</strong> haftası (" + fmt(maxWeek) + " sonuç saati).</p>";
           weekOrder.forEach(function (w) {
-            html += aiBar(fmtDateDots(w) + " haftası", weekMap[w], maxWeek, fmt(weekMap[w]) + " sa", "alt");
+            html += aiBar(fmtDateDots(w) + " haftası", weekMap[w], maxWeek, fmt(weekMap[w]) + " saat", "alt");
           });
         }
         if (clockTotalMin > 0) {
@@ -36797,18 +36897,18 @@
           [0, 6, 12, 18].forEach(function (h0) {
             var mins = 0;
             for (var hh = h0; hh < h0 + 6; hh++) mins += clockMins[hh];
-            html += aiBar(pad(h0) + ".00-" + pad(h0 + 6) + ".00", mins, Math.max(1, clockTotalMin), fmt(mins / 60) + " sa");
+            html += aiBar(pad(h0) + ".00–" + pad(h0 + 6) + ".00", mins, Math.max(1, clockTotalMin), fmt(mins / 60) + " saat");
           });
           html += "<p><strong>Hangi saatlerde çalışıldı:</strong> en " +
-            "yoğun saat aralığın <strong>" + pad(clockPeakHour) + ".00-" +
+            "yoğun saat aralığın <strong>" + pad(clockPeakHour) + ".00–" +
             pad((clockPeakHour + 1) % 24) + ".00</strong> (toplam " +
             fmt(clockMins[clockPeakHour] / 60) + " saat). " +
-            "00.00-06.00 arası gece çalışman, saati belli çalışmanın " +
+            "00.00–06.00 arası gece çalışman, saati belli çalışmanın " +
             "%" + fmtPct(clockNightMin / clockTotalMin * 100) + "'i" +
             (clockNightMin / clockTotalMin > 0.25 ? "; gece ağırlığı belirgin." : ".") + "</p>";
         } else {
           html += "<p><strong>Hangi saatlerde çalışıldı:</strong> bu ay " +
-            "başlangıç-bitiş saati belli seçili görev yok; saatleri " +
+            "başlangıç–bitiş saati belli seçili görev yok; saatleri " +
             "girilen görevler kadran grafiğine ve bu yoruma katılır.</p>";
         }
         if (excess > 0.001) {
@@ -44805,8 +44905,8 @@ function mpAddAsDuty(id) {
     <script>
     (function () {
       var ANAHTAR = "polis-mesai-duzen-v1";
-      var VARSAYILAN = ["fxSection","hesapBolumu","enteredCard","shareRemCard","matchesEntryCard","gemiCard","planCard","calendarFrame","donutCard","monthlyCard","aiCard","rulesCard","notesCard","musicCard","backupCard","shareCard","infoCard"];
-      var ADLAR = { fxSection:"DÖVİZ KURLARI", hesapBolumu:"Ay Seçimi ve Özet", enteredCard:"Görev Listesi", shareRemCard:"PAYLAŞIM HATIRLATMALARI", matchesEntryCard:"KKTC TÜM LİG MAÇLARI", gemiCard:"GEMİ SEYİR BİLGİLERİ", planCard:"Kalan Saatlerimi Nasıl Tamamlayabilirim", calendarFrame:"Takvim", donutCard:"AYLIK GÖREV SAATLERİ GRAFİKLERİ", monthlyCard:"YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ", aiCard:"EK MESAİ DERGİSİ", rulesCard:"Mesai Nasıl Hesaplanır", notesCard:"NOT EKLE", musicCard:"MÜZİK", backupCard:"YEDEKLEME", shareCard:"UYGULAMAYI PAYLAŞ", infoCard:"BİLGİLENDİRME VE SORUMLULUK" };
+      var VARSAYILAN = ["fxSection","hesapBolumu","enteredCard","shareRemCard","matchesEntryCard","gemiCard","havaCard","planCard","calendarFrame","donutCard","monthlyCard","aiCard","rulesCard","notesCard","musicCard","backupCard","shareCard","infoCard"];
+      var ADLAR = { fxSection:"DÖVİZ KURLARI", hesapBolumu:"Ay Seçimi ve Özet", enteredCard:"Görev Listesi", shareRemCard:"PAYLAŞIM HATIRLATMALARI", matchesEntryCard:"KKTC TÜM LİG MAÇLARI", gemiCard:"GEMİ SEYİR BİLGİLERİ", havaCard:"HAVA DURUMU", planCard:"Kalan Saatlerimi Nasıl Tamamlayabilirim", calendarFrame:"Takvim", donutCard:"AYLIK GÖREV SAATLERİ GRAFİKLERİ", monthlyCard:"YILLIK ÇALIŞMA SAATLERİ GRAFİĞİ", aiCard:"EK MESAİ DERGİSİ", rulesCard:"Mesai Nasıl Hesaplanır", notesCard:"NOT EKLE", musicCard:"MÜZİK", backupCard:"YEDEKLEME", shareCard:"UYGULAMAYI PAYLAŞ", infoCard:"BİLGİLENDİRME VE SORUMLULUK" };
       function el(id) { return document.getElementById(id); }
       function temizSira(sira) {
         var gorulen = {}, out = [];
@@ -45194,6 +45294,7 @@ function mpAddAsDuty(id) {
       } catch (e) {}
       var suzme = "Tümü";
       var acikKatlar = {}; /* katlanır alt başlık durumu (yeniden çizimde korunur) */
+      var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
       var cekiliyor = false;
 
       function kaydet() {
@@ -45241,12 +45342,12 @@ function mpAddAsDuty(id) {
         var g = Math.floor(dk / 1440), s = Math.floor((dk % 1440) / 60), d = dk % 60;
         var par = [];
         if (g) par.push(g + " gün");
-        if (s) par.push(s + " sa");
-        if (d || !par.length) par.push(d + " dk");
+        if (s) par.push(s + " saat");
+        if (d || !par.length) par.push(d + " dakika");
         return par.join(" ");
       }
       function yasYaz(t) {
-        if (!t) return "bilinmiyor";
+        if (!t) return "Bilinmiyor";
         var dk = Math.max(0, Math.round((Date.now() - t) / 60000));
         if (dk < 2) return "az önce";
         if (dk < 90) return dk + " dakika önce";
@@ -45256,7 +45357,7 @@ function mpAddAsDuty(id) {
       function limanSadelestir(ad) {
         if (!ad) return "";
         var a = String(ad).toLowerCase();
-        if (/famagusta|gazima|cyfmg/.test(a)) return "Gazimağusa";
+        if (/famagusta|gazima|cymfg|cyfmg/.test(a)) return "Gazimağusa";
         if (/mersin/.test(a)) return "Mersin";
         if (/tasucu|taşucu|trtas/.test(a)) return "Taşucu";
         if (/kyrenia|girne/.test(a)) return "Girne";
@@ -45493,13 +45594,31 @@ function mpAddAsDuty(id) {
         return pad(Math.floor(dk / 60)) + "." + pad(dk % 60);
       }
       function haritaSvg(g) {
-        /* Şematik harita: limanlar + gemi yaklaşık konumu +
-           kendi kaydımızdan rota çizgisi (örnek noktaları) */
-        var minLat = 34.6, maxLat = 37.2, minLon = 32.6, maxLon = 35.2;
+        /* Şematik harita (v282): Türkiye kıyısı ve Kıbrıs
+           adası çizilir; limanlar etiketli, gemi konumu ve
+           kendi kaydımızdan rota çizgisi üstünde görünür. */
+        var minLat = 34.35, maxLat = 37.35, minLon = 31.95, maxLon = 35.45;
         function X(lon) { return ((lon - minLon) / (maxLon - minLon) * 320).toFixed(1); }
         function Y(lat) { return ((maxLat - lat) / (maxLat - minLat) * 190).toFixed(1); }
-        var par = ['<svg class="gemi-harita" viewBox="0 0 320 190" role="img" aria-label="Şematik konum haritası">'];
+        function cokgen(noktalar, dolgu) {
+          return '<polygon fill="' + dolgu + '" stroke="#c0c8d0" stroke-width="1.2" points="' +
+            noktalar.map(function (n) { return X(n[0]) + "," + Y(n[1]); }).join(" ") + '"/>';
+        }
+        var par = ['<svg class="gemi-harita" viewBox="0 0 320 190" role="img" aria-label="Şematik konum haritası: Türkiye kıyısı, Kıbrıs ve limanlar">'];
         par.push('<rect x="0" y="0" width="320" height="190" fill="#0a1a2b"/>');
+        /* Türkiye (Anadolu) kıyısı: üstte kara, kıyı çizgisi
+           Taşucu ve Mersin'den geçer */
+        par.push(cokgen([[31.95,37.35],[35.45,37.35],[35.45,36.5],[35.0,36.6],
+          [34.63,36.8],[34.25,36.68],[33.88,36.32],[33.45,36.22],
+          [32.9,36.12],[32.35,36.05],[31.95,36.0]], "#24425c"));
+        /* Kıbrıs adası (Karpaz yarımadası dahil) */
+        par.push(cokgen([[32.25,35.72],[33.0,35.72],[33.85,35.68],[34.62,35.72],
+          [34.05,35.28],[33.97,35.05],[33.35,34.95],[32.95,34.68],
+          [32.32,34.62],[32.12,35.05],[32.25,35.72]], "#24425c"));
+        par.push('<text x="' + X(33.7) + '" y="' + Y(37.18) +
+          '" fill="#f0f4f7" font-size="12" font-weight="700" text-anchor="middle">TÜRKİYE</text>');
+        par.push('<text x="' + X(33.05) + '" y="' + Y(35.32) +
+          '" fill="#f0f4f7" font-size="11" font-weight="700" text-anchor="middle">KIBRIS</text>');
         var noktalar = durum.ornekler.filter(function (o) {
           return o.mmsi === String(g.mmsi) && o.lat != null && o.lon != null;
         }).slice(-40);
@@ -45507,15 +45626,19 @@ function mpAddAsDuty(id) {
           par.push('<polyline fill="none" stroke="#7fd4ff" stroke-width="1.6" points="' +
             noktalar.map(function (o) { return X(o.lon) + "," + Y(o.lat); }).join(" ") + '"/>');
         }
+        var etiketYer = { "Gazimağusa": [7, 4, "start"], "Girne": [0, -8, "middle"],
+          "Mersin": [7, -4, "start"], "Taşucu": [-7, 12, "end"] };
         Object.keys(LIMANLAR).forEach(function (ad) {
-          var L = LIMANLAR[ad];
+          var L = LIMANLAR[ad], e = etiketYer[ad] || [7, 4, "start"];
           par.push('<circle cx="' + X(L.lon) + '" cy="' + Y(L.lat) +
-            '" r="4" fill="#e8b237"/><text x="' + (+X(L.lon) + 7) + '" y="' +
-            (+Y(L.lat) + 4) + '" fill="#f0f4f7" font-size="11">' + esc(ad) + "</text>");
+            '" r="4" fill="#e8b237" stroke="#0a141f" stroke-width="1"/><text x="' +
+            (+X(L.lon) + e[0]) + '" y="' + (+Y(L.lat) + e[1]) +
+            '" fill="#f0f4f7" font-size="11" font-weight="700" text-anchor="' +
+            e[2] + '">' + esc(ad) + "</text>");
         });
         if (g.lat != null && g.lon != null) {
           par.push('<text x="' + X(g.lon) + '" y="' + Y(g.lat) +
-            '" fill="#7fd4ff" font-size="17" text-anchor="middle">▲</text>');
+            '" fill="#7fd4ff" stroke="#0a141f" stroke-width="0.6" font-size="17" text-anchor="middle">▲</text>');
         }
         par.push("</svg>");
         return par.join("");
@@ -45529,16 +45652,25 @@ function mpAddAsDuty(id) {
           ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
           : g.durum === "seyirde" ? "Seyirde" : "Bilgi yok";
         if (bayat) durumYazi += " (bayat)";
-        var h = '<div class="gemi-kart" data-gemi="' + esc(mmsi) + '">';
-        h += "<h3><span>" + esc(g.ad) +
-          ' <button type="button" class="gemi-yildiz' + (takipte ? " aktif" : "") +
-          '" data-takip="' + esc(mmsi) + '" aria-label="Takip et">' +
-          (takipte ? "★" : "☆") + '</button></span><span class="gemi-durum' +
-          (bayat || g.durum === "bilinmiyor" ? " bayat" : "") + '">' + esc(durumYazi) + "</span></h3>";
         var rotaSatir = "";
         if (g.sonLiman && g.hedef) rotaSatir = g.sonLiman + " → " + g.hedef;
         else if (g.hedef) rotaSatir = "Hedef: " + g.hedef;
         else if (g.liman) rotaSatir = g.liman;
+        /* Her gemi katlanır alt başlık (v282): kapalı gelir,
+           başlıkta ad + durum + rota özeti + takip yıldızı;
+           tıklayınca açılır, tek gemi açık kalır. */
+        var gemiAcik = acikGemi === mmsi;
+        var h = '<div class="gemi-kart gemi-katla" data-gemi="' + esc(mmsi) + '">';
+        h += '<div class="gemi-gemi-baslik"><button type="button" class="gemi-katla-baslik" data-gemi-kat="' +
+          esc(mmsi) + '" aria-expanded="' + (gemiAcik ? "true" : "false") + '">' +
+          '<span><span class="gemi-katla-ad">' + esc(g.ad) + "</span>" +
+          '<span class="gemi-gemi-ozet' + (bayat || g.durum === "bilinmiyor" ? " bayat" : "") +
+          '" style="display:block">' + esc(durumYazi + (rotaSatir ? " · " + rotaSatir : "")) + "</span></span>" +
+          '<span class="gemi-katla-ok" aria-hidden="true">' + (gemiAcik ? "\u25b4" : "\u25be") + "</span></button>" +
+          '<button type="button" class="gemi-yildiz' + (takipte ? " aktif" : "") +
+          '" data-takip="' + esc(mmsi) + '" aria-label="Takip et">' +
+          (takipte ? "★" : "☆") + "</button></div>";
+        h += '<div class="gemi-katla-govde"' + (gemiAcik ? "" : " hidden") + ">";
         h += '<div class="gemi-guncel-baslik">Güncel Durum</div>';
         h += '<div class="gemi-alt">' + esc(rotaSatir);
         if (g.ata) h += " · Varış " + tarihSaatYaz(g.ata);
@@ -45548,7 +45680,7 @@ function mpAddAsDuty(id) {
           (g.kaynak ? " · Kaynak: " + esc(g.kaynak) : "") + "</div>";
         /* Hız + yön */
         if (typeof g.hiz === "number") {
-          h += "<h4>Hız ve yön</h4>" + bar("Hız", g.hiz, Math.max(16, ist.hizEnYuksek || 0),
+          h += "<h4>Hız ve Yön</h4>" + bar("Hız", g.hiz, Math.max(16, ist.hizEnYuksek || 0),
             g.hiz.toFixed(1).replace(".", ",") + " knot" +
             (typeof g.rota === "number" ? " · Rota " + Math.round(g.rota) + "°" : ""));
         }
@@ -45562,12 +45694,12 @@ function mpAddAsDuty(id) {
             mesafe = " · Kalan yaklaşık " +
               Math.round(mesafeMil(g.lat, g.lon, LIMANLAR[g.hedef].lat, LIMANLAR[g.hedef].lon)) + " mil";
           }
-          h += "<h4>Varış ilerlemesi</h4>" + bar(g.sonLiman || "Kalkış", ilerleme, 100,
+          h += "<h4>Varış İlerlemesi</h4>" + bar(g.sonLiman || "Kalkış", ilerleme, 100,
             "%" + Math.round(ilerleme) + " · " + (g.hedef || ""), true) +
             '<div class="gemi-alt">Kalan süre: ' +
-            (kalanDk > 0 ? sureYaz(kalanDk) : "varış saati geçti") + mesafe + "</div>";
+            (kalanDk > 0 ? sureYaz(kalanDk) : "Varış saati geçti") + mesafe + "</div>";
         }
-        h += "<h4>Konum haritası</h4>" + haritaSvg(g);
+        h += "<h4>Konum Haritası</h4>" + haritaSvg(g);
         /* Su çekimi */
         if (typeof g.suCekimi === "number") {
           var orn = durum.ornekler.filter(function (o) {
@@ -45578,7 +45710,7 @@ function mpAddAsDuty(id) {
           var yuk = enCok > enAz
             ? (g.suCekimi >= (enAz + enCok) / 2 ? "Yüklü görünüyor" : "Boş görünüyor")
             : "Karşılaştırma için kayıt birikiyor";
-          h += "<h4>Su çekimi (yük durumu)</h4>" +
+          h += "<h4>Su Çekimi (Yük Durumu)</h4>" +
             bar("Su çekimi", g.suCekimi, Math.max(enCok, g.suCekimi, 1),
               g.suCekimi.toFixed(1).replace(".", ",") + " m · " + yuk, true);
         }
@@ -45586,18 +45718,18 @@ function mpAddAsDuty(id) {
         h += '<div class="gemi-alt"><b>Künye:</b> ' +
           esc([tipYaz(g.tip), g.boyEn, g.bayrak ? bayrakYaz(g.bayrak) + " bayrağı" : "",
             g.yapimYili ? g.yapimYili + " yapımı" : "",
-            g.grosTonaj ? g.grosTonaj + " GT" : ""].filter(Boolean).join(" · ")) +
+            g.grosTonaj ? g.grosTonaj + " gros ton" : ""].filter(Boolean).join(" · ")) +
           "<br>IMO " + esc(g.imo || "—") + " · MMSI " + esc(mmsi) +
           (g.cagri ? " · Çağrı " + esc(g.cagri) : "") + "</div>";
         var grup = "gemi-" + mmsi;
         h += katlanir("İstatistik", ist.toplam ? ist.toplam + " sefer kaydı" : "Kayıt biriktikçe dolar", grup, istatistikHtml(g, ist));
         h += katlanir("Liman Saatleri", "Gazimağusa · Mersin · Taşucu · Girne", grup, limanSaatleriHtml(g));
         h += katlanir("KKTC Liman Saatleri", "Varış açık mavi · Ayrılış altın", grup, kktcLimanSaatleriHtml(g));
-        h += katlanir("Sefer Gün ve Saatleri", "Günler alt alta", grup, seferGunSaatHtml(g));
+        h += katlanir("Sefer Gün ve Saatleri", "Günler alt alta gösterilir", grup, seferGunSaatHtml(g));
         h += katlanir("Son Seferler", ist.sonSeferler.length ? "Son " + ist.sonSeferler.length + " sefer" : "Kayıt biriktikçe dolar", grup, sonSeferlerHtml(g, ist));
         h += '<div class="gemi-chip-row"><button type="button" class="gemi-chip" data-paylas="' +
           esc(mmsi) + '">WhatsApp ile paylaş</button></div>';
-        h += "</div>";
+        h += "</div></div>";
         return h;
       }
       function istatistikHtml(g, ist) {
@@ -45642,7 +45774,7 @@ function mpAddAsDuty(id) {
           "</div>";
         /* Hız istatistiği */
         if (ist.hizOrtalama != null) {
-          h += "<h4>Hız istatistiği</h4>" +
+          h += "<h4>Hız İstatistiği</h4>" +
             bar("Ortalama hız", ist.hizOrtalama, Math.max(16, ist.hizEnYuksek || 0),
               ist.hizOrtalama.toFixed(1).replace(".", ",") + " knot", true) +
             bar("En yüksek hız", ist.hizEnYuksek || 0, Math.max(16, ist.hizEnYuksek || 0),
@@ -45650,7 +45782,7 @@ function mpAddAsDuty(id) {
         }
         /* Gecikme */
         if (ist.gecikmeSayi) {
-          h += "<h4>Varış gecikmesi</h4>" +
+          h += "<h4>Varış Gecikmesi</h4>" +
             '<div class="gemi-alt">Ortalama gecikme: ' +
             (ist.gecikmeOrtalama > 0 ? "+" : "") + Math.round(ist.gecikmeOrtalama) + " dk</div>" +
             bar("Zamanında", ist.zamaninda, ist.gecikmeSayi,
@@ -45663,7 +45795,7 @@ function mpAddAsDuty(id) {
         /* Gece/gündüz, hafta sonu/tatil */
         var toplamGun = ist.gece + ist.gunduz;
         if (toplamGun) {
-          h += "<h4>Sefer düzeni</h4>" +
+          h += "<h4>Sefer Düzeni</h4>" +
             bar("Gündüz kalkış", ist.gunduz, toplamGun, "%" + Math.round(ist.gunduz / toplamGun * 100), true) +
             bar("Gece kalkış", ist.gece, toplamGun, "%" + Math.round(ist.gece / toplamGun * 100)) +
             bar("Hafta sonu", ist.haftaSonu, ist.toplam, ist.haftaSonu + " sefer") +
@@ -45673,7 +45805,7 @@ function mpAddAsDuty(id) {
         var ayAnahtarlari = Object.keys(ist.aylar).sort().slice(-12);
         if (ayAnahtarlari.length) {
           var enCokAy = Math.max.apply(null, ayAnahtarlari.map(function (a) { return ist.aylar[a]; }).concat([1]));
-          h += "<h4>Aylık sefer grafiği</h4>";
+          h += "<h4>Aylık Sefer Grafiği</h4>";
           ayAnahtarlari.forEach(function (a) {
             var par = a.split("-");
             h += bar(AYLAR[+par[1] - 1] + " " + par[0], ist.aylar[a], enCokAy, ist.aylar[a] + " sefer");
@@ -45682,7 +45814,7 @@ function mpAddAsDuty(id) {
         var yilAnahtarlari = Object.keys(ist.yillar).sort();
         if (yilAnahtarlari.length > 1) {
           var enCokYil = Math.max.apply(null, yilAnahtarlari.map(function (y) { return ist.yillar[y]; }).concat([1]));
-          h += "<h4>Yıllık karşılaştırma</h4>";
+          h += "<h4>Yıllık Karşılaştırma</h4>";
           yilAnahtarlari.forEach(function (y) {
             h += bar(y, ist.yillar[y], enCokYil, ist.yillar[y] + " sefer", true);
           });
@@ -45691,7 +45823,7 @@ function mpAddAsDuty(id) {
         return h;
       }
       function sonSeferlerHtml(g, ist) {
-        var h = '<div class="gemi-bolum"><h3>Son seferler — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Son Seferler — ' + esc(g.ad) + "</h3>";
         if (!ist.sonSeferler.length) {
           return h + '<p class="gemi-not">Henüz sefer kaydı yok; kayıt biriktikçe dolar.</p></div>';
         }
@@ -45703,7 +45835,7 @@ function mpAddAsDuty(id) {
       }
       function limanSaatleriHtml(g) {
         var mmsi = String(g.mmsi);
-        var h = '<div class="gemi-bolum"><h3>Liman saatleri — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Liman Saatleri — ' + esc(g.ad) + "</h3>";
         ["Gazimağusa", "Mersin", "Taşucu", "Girne"].forEach(function (liman) {
           var varislar = durum.olaylar.filter(function (o) {
             return o.mmsi === mmsi && o.tip === "varis" && o.liman === liman;
@@ -45728,7 +45860,7 @@ function mpAddAsDuty(id) {
         var hareketler = durum.olaylar.filter(function (o) { return o.mmsi === mmsi; })
           .sort(function (a, b) { return b.zaman - a.zaman; }).slice(0, 6);
         if (hareketler.length) {
-          h += "<h4>Son hareketler</h4><div class=\"gemi-alt\">" +
+          h += "<h4>Son Hareketler</h4><div class=\"gemi-alt\">" +
             hareketler.map(function (o) {
               return tarihSaatYaz(o.zaman) + " · " + esc(limanEk(o.liman, o.tip === "varis" ? "e" : "den")) +
                 (o.tip === "varis" ? " vardı" : " ayrıldı");
@@ -45744,8 +45876,8 @@ function mpAddAsDuty(id) {
          alt alta. Kendi kaydımızdan, KKTC saatiyle. */
       function kktcLimanSaatleriHtml(g) {
         var mmsi = String(g.mmsi);
-        var etiketler = ["00-06", "06-12", "12-18", "18-24"];
-        var h = '<div class="gemi-bolum"><h3>KKTC liman saatleri — ' + esc(g.ad) + "</h3>";
+        var etiketler = ["00–06", "06–12", "12–18", "18–24"];
+        var h = '<div class="gemi-bolum"><h3>KKTC Liman Saatleri — ' + esc(g.ad) + "</h3>";
         var hicKayit = true;
         ["Gazimağusa", "Girne"].forEach(function (liman) {
           var varislar = durum.olaylar.filter(function (o) {
@@ -45813,11 +45945,11 @@ function mpAddAsDuty(id) {
       function seferGunSaatHtml(g) {
         var mmsi = String(g.mmsi);
         var sf = durum.seferler.filter(function (x) { return x.mmsi === mmsi; });
-        var h = '<div class="gemi-bolum"><h3>Sefer gün ve saatleri — ' + esc(g.ad) + "</h3>";
+        var h = '<div class="gemi-bolum"><h3>Sefer Gün ve Saatleri — ' + esc(g.ad) + "</h3>";
         if (!sf.length) {
           return h + '<p class="gemi-not">Henüz sefer kaydı yok; kayıt biriktikçe dolar.</p></div>';
         }
-        var etiketler = ["00-06", "06-12", "12-18", "18-24"];
+        var etiketler = ["00–06", "06–12", "12–18", "18–24"];
         var rotalar = {};
         sf.forEach(function (x) {
           var r = x.kalkis + " \u2192 " + x.varis;
@@ -45858,7 +45990,7 @@ function mpAddAsDuty(id) {
           yogK[q.haftaGunu][Math.floor(q.saat / 6)]++;
           yogV[w.haftaGunu][Math.floor(w.saat / 6)]++;
         });
-        h += "<h4>Gün \u00d7 saat yoğunluğu</h4>" +
+        h += "<h4>Gün \u00d7 Saat Yoğunluğu</h4>" +
           '<table class="gemi-tablo" style="text-align:center">' +
           '<tr style="color:#aeb9c4"><th style="text-align:left">Gün</th>' +
           etiketler.map(function (e) { return "<th>" + e + "</th>"; }).join("") + "</tr>";
@@ -45912,9 +46044,9 @@ function mpAddAsDuty(id) {
             : "Beklenen gemi yok";
         }
         return katlanir("Bugün Gelecek Gemiler", ozet(0), "ust",
-            '<div class="gemi-bolum"><h3>Bugün Gelecek Gemiler</h3>' + liste(0, "Bugün gelecekler") + "</div>") +
+            '<div class="gemi-bolum"><h3>Bugün Gelecek Gemiler</h3>' + liste(0, "Bugün Gelecekler") + "</div>") +
           katlanir("Yarın Beklenen Gemiler", ozet(1), "ust",
-            '<div class="gemi-bolum"><h3>Yarın Beklenen Gemiler</h3>' + liste(1, "Yarın beklenenler") + "</div>");
+            '<div class="gemi-bolum"><h3>Yarın Beklenen Gemiler</h3>' + liste(1, "Yarın Beklenenler") + "</div>");
       }
       function yogunlukHtml() {
         var sayilar = { "Gazimağusa": 0, "Mersin": 0, "Taşucu": 0, "Girne": 0, "Seyirde": 0 };
@@ -45926,7 +46058,7 @@ function mpAddAsDuty(id) {
         });
         var enCok = Math.max.apply(null, Object.keys(sayilar).map(function (k) {
           return sayilar[k]; }).concat([1]));
-        var h = '<div class="gemi-bolum"><h3>Liman yoğunluğu (şu an)</h3>';
+        var h = '<div class="gemi-bolum"><h3>Liman Yoğunluğu (Şu An)</h3>';
         Object.keys(sayilar).forEach(function (k) {
           h += bar(k, sayilar[k], enCok, sayilar[k] + " gemi", k === "Seyirde");
         });
@@ -45940,9 +46072,9 @@ function mpAddAsDuty(id) {
           var q = kktcParcalar(o.zaman), dilim = Math.floor(q.saat / 6);
           if (o.tip === "kalkis") kalkis[dilim]++; else varis[dilim]++;
         });
-        var etiketler = ["00-06", "06-12", "12-18", "18-24"];
+        var etiketler = ["00–06", "06–12", "12–18", "18–24"];
         var enCok = Math.max.apply(null, kalkis.concat(varis).concat([1]));
-        var h = '<div class="gemi-bolum"><h3>En yoğun saatler</h3><h4>Kalkış</h4>';
+        var h = '<div class="gemi-bolum"><h3>En Yoğun Saatler</h3><h4>Kalkış</h4>';
         etiketler.forEach(function (e, i) { h += bar(e, kalkis[i], enCok, kalkis[i] + " kalkış"); });
         h += "<h4>Varış</h4>";
         etiketler.forEach(function (e, i) { h += bar(e, varis[i], enCok, varis[i] + " varış", true); });
@@ -45957,13 +46089,13 @@ function mpAddAsDuty(id) {
         function enIyi(sec, bicim) {
           var aday = satirlar.filter(function (s) { return sec(s.ist) != null; })
             .sort(function (a, b) { return sec(b.ist) - sec(a.ist); })[0];
-          return aday ? esc(aday.ad) + " (" + bicim(sec(aday.ist)) + ")" : "kayıt biriktikçe dolar";
+          return aday ? esc(aday.ad) + " (" + bicim(sec(aday.ist)) + ")" : "Kayıt biriktikçe dolar";
         }
         var rekorSefer = satirlar.slice().sort(function (a, b) {
           return b.ist.toplam - a.ist.toplam; })[0];
         var h = '<div class="gemi-bolum"><h3>Rekorlar</h3><div class="gemi-alt">' +
           "En çok sefer: " + (rekorSefer && rekorSefer.ist.toplam
-            ? esc(rekorSefer.ad) + " (" + rekorSefer.ist.toplam + ")" : "kayıt biriktikçe dolar") + "<br>" +
+            ? esc(rekorSefer.ad) + " (" + rekorSefer.ist.toplam + ")" : "Kayıt biriktikçe dolar") + "<br>" +
           "En hızlı ortalama: " + enIyi(function (i) { return i.hizOrtalama; },
             function (v) { return v.toFixed(1).replace(".", ",") + " knot"; }) + "<br>" +
           "En düzenli varış: " + enIyi(function (i) {
@@ -45971,16 +46103,16 @@ function mpAddAsDuty(id) {
             function (v) { return "%" + Math.round(v * 100) + " zamanında"; }) + "<br>" +
           "En uzun liman bekleme: " + enIyi(function (i) { return i.beklemeRekor; },
             function (v) { return sureYaz(v); }) + "<br>" +
-          "En hızlı sefer (kısa süre): " + (function () {
+          "En kısa sefer: " + (function () {
             var aday = satirlar.filter(function (s) { return s.ist.sureEnKisa != null; })
               .sort(function (a, b) { return a.ist.sureEnKisa - b.ist.sureEnKisa; })[0];
             return aday ? esc(aday.ad) + " (" + sureYaz(aday.ist.sureEnKisa) + ")"
-              : "kayıt biriktikçe dolar";
+              : "Kayıt biriktikçe dolar";
           })() + "</div></div>";
         return h;
       }
       function havaHtml() {
-        var h = '<div class="gemi-bolum"><h3>Liman hava durumu</h3>';
+        var h = '<div class="gemi-bolum"><h3>Liman Hava Durumu</h3>';
         if (!durum.hava) {
           return katlanir("Liman Hava Durumu", "Hava durumu henüz alınamadı", "ust",
             h + '<p class="gemi-not">Hava durumu henüz alınamadı.</p></div>');
@@ -45989,14 +46121,14 @@ function mpAddAsDuty(id) {
           var v = durum.hava[ad];
           h += "<h4>" + esc(ad.toLocaleUpperCase("tr-TR")) + '</h4><div class="gemi-alt">' +
             (v ? ("Sıcaklık " + Math.round(v.sicaklik) + "°C · Rüzgâr " +
-              Math.round(v.ruzgar) + " km/sa" +
+              Math.round(v.ruzgar) + " km/saat" +
               (v.dalga != null ? " · Dalga " + v.dalga.toFixed(1).replace(".", ",") + " m" : ""))
               : "Bilgi yok") + "</div>";
-          if (v) h += bar("Rüzgâr", v.ruzgar, 80, Math.round(v.ruzgar) + " km/sa", true);
+          if (v) h += bar("Rüzgâr", v.ruzgar, 80, Math.round(v.ruzgar) + " km/saat", true);
         });
         var ilk = durum.hava["Gazimağusa"];
         var ozet = ilk ? "Gazimağusa " + Math.round(ilk.sicaklik) + "°C · rüzgâr " +
-          Math.round(ilk.ruzgar) + " km/sa" : "Liman liman sıcaklık, rüzgâr, dalga";
+          Math.round(ilk.ruzgar) + " km/saat" : "Liman liman sıcaklık, rüzgâr, dalga";
         return katlanir("Liman Hava Durumu", ozet, "ust", h + "</div>");
       }
 
@@ -46007,43 +46139,43 @@ function mpAddAsDuty(id) {
         var h = '<div class="gemi-bolum"><h3>Gemi Karşılaştırması</h3>';
         var p = kktcParcalar(Date.now());
         var ayAnahtar = p.yil + "-" + pad(p.ay);
-        h += "<h4>Aylık sefer sayısı (" + AYLAR[p.ay - 1] + " " + p.yil + ")</h4>";
+        h += "<h4>Aylık Sefer Sayısı (" + AYLAR[p.ay - 1] + " " + p.yil + ")</h4>";
         var enCokAy = Math.max.apply(null, satirlar.map(function (s) {
           return s.ist.aylar[ayAnahtar] || 0; }).concat([1]));
         satirlar.forEach(function (s) {
           var n = s.ist.aylar[ayAnahtar] || 0;
-          h += bar(s.ad, n, enCokAy, n ? n + " sefer" : "bilgi yok");
+          h += bar(s.ad, n, enCokAy, n ? n + " sefer" : "Bilgi yok");
         });
-        h += "<h4>Ortalama hız</h4>";
+        h += "<h4>Ortalama Hız</h4>";
         var enCokHiz = Math.max.apply(null, satirlar.map(function (s) {
           return s.ist.hizOrtalama || 0; }).concat([1]));
         satirlar.forEach(function (s) {
           h += bar(s.ad, s.ist.hizOrtalama || 0, enCokHiz,
             s.ist.hizOrtalama != null
-              ? s.ist.hizOrtalama.toFixed(1).replace(".", ",") + " knot" : "bilgi yok", true);
+              ? s.ist.hizOrtalama.toFixed(1).replace(".", ",") + " knot" : "Bilgi yok", true);
         });
-        h += "<h4>Zamanında varış</h4>";
+        h += "<h4>Zamanında Varış</h4>";
         satirlar.forEach(function (s) {
           var yuzde = s.ist.gecikmeSayi
             ? Math.round(s.ist.zamaninda / s.ist.gecikmeSayi * 100) : null;
           h += bar(s.ad, yuzde || 0, 100,
-            yuzde != null ? "%" + yuzde : "bilgi yok");
+            yuzde != null ? "%" + yuzde : "Bilgi yok");
         });
-        h += "<h4>Karşılaştırma tablosu</h4>";
+        h += "<h4>Karşılaştırma Tablosu</h4>";
         h += '<table class="gemi-tablo">' +
           '<tr style="color:#7fd4ff;text-align:left"><th>Gemi</th>' +
-          '<th>Haftada ortalama</th><th>En sık rota</th>' +
+          '<th>Haftada ortalama sefer</th><th>En sık rota</th>' +
           '<th>En sık gün</th><th>Ortalama bekleme</th></tr>';
         satirlar.forEach(function (s) {
           var rotaAdlari = Object.keys(s.ist.rotalar).sort(function (a, b) {
             return s.ist.rotalar[b] - s.ist.rotalar[a]; });
           h += '<tr style="border-top:1px solid #33506b"><td><b>' + esc(s.ad) + "</b></td>" +
             "<td>" + (s.ist.toplam
-              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "kayıt biriktikçe dolar") + "</td>" +
-            "<td>" + (rotaAdlari.length ? esc(rotaAdlari[0]) : "bilgi yok") + "</td>" +
-            "<td>" + (s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "bilgi yok") + "</td>" +
+              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "Kayıt biriktikçe dolar") + "</td>" +
+            "<td>" + (rotaAdlari.length ? esc(rotaAdlari[0]) : "Bilgi yok") + "</td>" +
+            "<td>" + (s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "Bilgi yok") + "</td>" +
             "<td>" + (s.ist.beklemeOrtalama != null
-              ? sureYaz(s.ist.beklemeOrtalama) : "bilgi yok") + "</td></tr>";
+              ? sureYaz(s.ist.beklemeOrtalama) : "Bilgi yok") + "</td></tr>";
         });
         h += "</table>";
         if (!durum.seferler.length) {
@@ -46068,8 +46200,19 @@ function mpAddAsDuty(id) {
               '" data-suz="' + esc(x) + '">' + esc(x) + "</button>";
           }).join("") +
           '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
+        /* Sıralama: takip edilenler önce; sonra Kıbrıs'a
+           seyirde olanlar (Caner, 2027-01-01); bağlı ve
+           bilinmeyenler sonra. Aynı grupta liste sırası. */
+        function kibrisaSeyirde(x) {
+          var g = durum.guncel[x.mmsi];
+          return !!(g && g.durum === "seyirde" &&
+            (g.hedef === "Gazimağusa" || g.hedef === "Girne"));
+        }
         var sirali = GEMILER.slice().sort(function (a, b) {
-          return (durum.takip.indexOf(b.mmsi) >= 0) - (durum.takip.indexOf(a.mmsi) >= 0);
+          var takipFark = (durum.takip.indexOf(b.mmsi) >= 0) -
+            (durum.takip.indexOf(a.mmsi) >= 0);
+          if (takipFark) return takipFark;
+          return kibrisaSeyirde(b) - kibrisaSeyirde(a);
         });
         var gosterilen = 0;
         sirali.forEach(function (x) {
@@ -46082,7 +46225,7 @@ function mpAddAsDuty(id) {
         if (!gosterilen) h += '<p class="gemi-not">Bu süzmeye uyan gemi yok.</p>';
         h += katlanir("Gemi Karşılaştırması", "Tüm gemiler yan yana", "alt",
           karsilastirmaGrafikHtml().replace(/<\/div>\s*$/, "") + yogunSaatHtml() + "</div>");
-        h += katlanir("Rekorlar", "En çok sefer · en hızlı · en düzenli", "alt", karsilastirmaHtml());
+        h += katlanir("Rekorlar", "En çok sefer · En hızlı · En düzenli", "alt", karsilastirmaHtml());
         h += '<p class="gemi-not">İstatistikler, uygulama açıldıkça alınan güncel ' +
           "bilgilerden oluşur; kayıt biriktikçe dolar. Saatler KKTC saatiyledir. " +
           "Konumlar yaklaşık olabilir; görev öncesi teyit edin.</p>";
@@ -46101,6 +46244,13 @@ function mpAddAsDuty(id) {
         });
         kap.querySelectorAll("[data-paylas]").forEach(function (b) {
           b.addEventListener("click", function () { paylas(b.getAttribute("data-paylas")); });
+        });
+        kap.querySelectorAll("[data-gemi-kat]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var m = b.getAttribute("data-gemi-kat");
+            acikGemi = (acikGemi === m) ? null : m;
+            ciz();
+          });
         });
         kap.querySelectorAll("[data-kat]").forEach(function (b) {
           b.addEventListener("click", function () {
@@ -46272,6 +46422,340 @@ function mpAddAsDuty(id) {
       setInterval(function () {
         if (!document.hidden) cek(false);
       }, 5 * 60000);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) cek(false);
+      });
+    })();
+    </script>
+    <script>
+    /* HAVA DURUMU (v281, Caner 2027-01-01): KKTC şehir ve
+       köyleri ayrı başlıkta; takvimin üstünde seçilen yerin
+       hava kartı durur, tıklayınca başlık açılır. Kaynak
+       Open-Meteo (ücretsiz, anahtarsız). Liman hava durumu
+       gemi bölümünde yalnızca limanlarla aynen kalır. */
+    (function () {
+      "use strict";
+      var ANAHTAR = "polis-mesai-hava-v1";
+      var CEKIM_ARALIK = 30 * 60000;
+      var YERLER = [
+        ["Lefkoşa",35.1856,33.3823],["Gazimağusa",35.1264,33.9423],
+        ["Girne",35.3417,33.3225],["Güzelyurt",35.2008,32.9900],
+        ["İskele",35.2869,33.8911],["Lefke",35.1117,32.8500],
+        ["Akdoğan",35.1667,33.6833],["Akıncılar",35.0167,33.4500],
+        ["Alayköy",35.2167,33.2833],["Alsancak",35.3500,33.2167],
+        ["Arapköy",35.3167,33.4833],["Balıkesir",35.2167,33.5333],
+        ["Beyarmudu",35.0333,33.6833],["Boğaz",35.3833,33.9333],
+        ["Bostancı",35.1167,32.9500],["Büyükkonuk",35.4500,34.1667],
+        ["Çatalköy",35.3167,33.4167],["Değirmenlik",35.2833,33.4833],
+        ["Dikmen",35.2833,33.3167],["Dilekkaya",35.0833,33.4500],
+        ["Dipkarpaz",35.6167,34.3833],["Doğanköy",35.3167,33.3500],
+        ["Düzova",35.1167,33.7167],["Erdemli",35.0500,33.4833],
+        ["Esentepe",35.3500,33.6333],["Gaziköy",35.1167,33.4500],
+        ["Geçitkale",35.2500,33.6833],["Gönendere",35.2833,33.6500],
+        ["Gönyeli",35.2167,33.3333],["Hamitköy",35.2000,33.4167],
+        ["Haspolat",35.1500,33.4500],["Kalecik",35.2833,33.8833],
+        ["Karaoğlanoğlu",35.3500,33.2667],["Kaymaklı",35.1667,33.3667],
+        ["Kırıkkale",35.2500,33.5500],["Korkuteli",35.2167,33.4167],
+        ["Kumyalı",35.4500,34.0500],["Lapta",35.3500,33.1667],
+        ["Mehmetçik",35.4500,34.0500],["Mormenekşe",35.1167,33.7833],
+        ["Mutluyaka",35.1500,33.8500],["Ozanköy",35.3167,33.3833],
+        ["Paşaköy",35.1667,33.6000],["Serdarlı",35.3500,33.7833],
+        ["Sınırüstü",35.1167,33.8000],["Tatlısu",35.4167,33.7667],
+        ["Tuzla",35.0500,33.8500],["Ulukışla",35.2167,33.7167],
+        ["Vadili",35.1500,33.6333],["Yedikonuk",35.4667,34.2000],
+        ["Yeni Erenköy",35.5500,34.2000],["Yeniboğaziçi",35.1833,33.8167],
+        ["Yıldırım",35.1333,33.7833],["Yiğitler",35.0833,33.3833],
+        ["Zeytinlik",35.3500,33.3000]
+      ].map(function (x) { return { ad: x[0], lat: x[1], lon: x[2] }; });
+      var GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+      var durum = { yer: { ad: "Gazimağusa", lat: 35.1264, lon: 33.9423 },
+        veri: null, zaman: 0, hata: "" };
+      var cekiliyor = false, aramaSonuc = [], aramaYazi = "";
+      function esc(x) {
+        return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) {
+          return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c];
+        });
+      }
+      function kaydet() {
+        try { localStorage.setItem(ANAHTAR, JSON.stringify(durum)); } catch (e) {}
+      }
+      function yukle() {
+        try {
+          var v = JSON.parse(localStorage.getItem(ANAHTAR) || "null");
+          if (v && v.yer && typeof v.yer.lat === "number") durum = v;
+        } catch (e) {}
+      }
+      function kktcSaat(ms) {
+        /* KKTC: kışın UTC+2, yazın UTC+3 (Europe/Nicosia) */
+        try {
+          return new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Nicosia",
+            hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
+        } catch (e) {
+          var d = new Date(ms + 2 * 3600000);
+          return ("0" + d.getUTCHours()).slice(-2) + "." +
+            ("0" + d.getUTCMinutes()).slice(-2);
+        }
+      }
+      function durumBilgi(kod, gunduz) {
+        if (kod === 0) return { ad: gunduz === 0 ? "Açık" : "Güneşli", simge: gunduz === 0 ? "ay" : "gunes" };
+        if (kod === 1 || kod === 2) return { ad: "Parçalı bulutlu", simge: "parcali" };
+        if (kod === 3) return { ad: "Bulutlu", simge: "bulut" };
+        if (kod === 45 || kod === 48) return { ad: "Sisli", simge: "sis" };
+        if (kod >= 51 && kod <= 57) return { ad: "Çisenti", simge: "yagmur" };
+        if ((kod >= 61 && kod <= 67) || (kod >= 80 && kod <= 82))
+          return { ad: "Yağmurlu", simge: "yagmur" };
+        if ((kod >= 71 && kod <= 77) || kod === 85 || kod === 86)
+          return { ad: "Karlı", simge: "kar" };
+        if (kod >= 95) return { ad: "Gök gürültülü sağanak", simge: "firtina" };
+        return { ad: "Bulutlu", simge: "bulut" };
+      }
+      function simgeSvg(simge, boy) {
+        boy = boy || 30;
+        var ic = "";
+        if (simge === "gunes")
+          ic = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
+        else if (simge === "ay")
+          ic = '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
+        else if (simge === "parcali")
+          ic = '<circle cx="8" cy="8" r="3"/><path d="M8 2v1.5M2 8h1.5M3.8 3.8l1 1M12.2 3.8l-1 1"/><path d="M10 20h8.2a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 8.2 14 3.4 3.4 0 0 0 10 20z"/>';
+        else if (simge === "yagmur")
+          ic = '<path d="M7 15h10.2a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 8.6 3.6 3.6 0 0 0 7 15z"/><path d="M8 18l-1 2.5M12.5 18l-1 2.5M17 18l-1 2.5"/>';
+        else if (simge === "kar")
+          ic = '<path d="M7 14h10.2a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 7.6 3.6 3.6 0 0 0 7 14z"/><path d="M8 17.5h.01M12.5 19h.01M17 17.5h.01M10.2 20.8h.01M14.8 20.8h.01"/>';
+        else if (simge === "firtina")
+          ic = '<path d="M7 14h10.2a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 7.6 3.6 3.6 0 0 0 7 14z"/><path d="M12.5 15L10 19h3l-1.5 3.5"/>';
+        else if (simge === "sis")
+          ic = '<path d="M7 12h10.2a4 4 0 0 0 .6-7.9A5.5 5.5 0 0 0 7.2 5.6 3.6 3.6 0 0 0 7 12z"/><path d="M5 16.5h14M7 20h10"/>';
+        else
+          ic = '<path d="M7 19h10.2a4.2 4.2 0 0 0 .6-8.3A6 6 0 0 0 6.2 12 3.8 3.8 0 0 0 7 19z"/>';
+        return '<svg class="hava-simge" width="' + boy + '" height="' + boy +
+          '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+          'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + "</svg>";
+      }
+      function bar(etiket, deger, enCok, degerYazi, mavi) {
+        var oran = enCok > 0 ? Math.max(0, Math.min(100, deger / enCok * 100)) : 0;
+        return '<div class="hava-bar"><span class="etiket">' + esc(etiket) +
+          '</span><span class="yol"><span class="dolgu' + (mavi ? " mavi" : "") +
+          '" style="display:block;width:' + oran.toFixed(1) + '%"></span></span>' +
+          '<span class="deger">' + esc(degerYazi) + "</span></div>";
+      }
+      function yonYazi(der) {
+        var yonler = ["Kuzey","Kuzeydoğu","Doğu","Güneydoğu","Güney","Güneybatı","Batı","Kuzeybatı"];
+        return yonler[Math.round(((der % 360) + 360) % 360 / 45) % 8];
+      }
+      function takvimKartCiz() {
+        var kart = document.getElementById("havaTakvimKart");
+        if (!kart) return;
+        var c = durum.veri && durum.veri.current;
+        if (!c) {
+          kart.innerHTML = simgeSvg("bulut", 30) +
+            '<span><span class="hava-takvim-yer">' + esc(durum.yer.ad) +
+            '</span><br><span class="hava-takvim-durum">Hava durumu yükleniyor…</span></span>';
+          return;
+        }
+        var b = durumBilgi(c.weather_code, c.is_day);
+        kart.innerHTML = simgeSvg(b.simge, 34) +
+          '<span><span class="hava-takvim-yer">' + esc(durum.yer.ad) +
+          '</span><br><span class="hava-takvim-durum">' + esc(b.ad) +
+          " · Hissedilen " + Math.round(c.apparent_temperature) + "°C</span></span>" +
+          '<span class="hava-takvim-sicaklik">' + Math.round(c.temperature_2m) + "°C</span>";
+      }
+      function ciz() {
+        takvimKartCiz();
+        var kap = document.getElementById("havaIcerik");
+        if (!kap) return;
+        var h = '<p class="hava-not">Son güncelleme: ' +
+          (durum.zaman ? kktcSaat(durum.zaman) + " KKTC" : "henüz yok") +
+          " · Açılışta ve açıkken yarım saatte bir yenilenir." +
+          (durum.hata ? "<br>Son bilinen bilgi gösteriliyor." : "") + "</p>";
+        h += '<div class="hava-ara"><input type="search" id="havaArama" ' +
+          'placeholder="Şehir veya köy ara" aria-label="Şehir veya köy ara" value="' +
+          esc(aramaYazi) + '"></div>';
+        if (aramaSonuc.length) {
+          h += '<div class="hava-sonuc">' + aramaSonuc.map(function (y, i) {
+            return '<button type="button" data-hava-yer="' + i + '">' + esc(y.ad) +
+              (y.ek ? ' <span style="color:#aeb9c4">' + esc(y.ek) + "</span>" : "") +
+              "</button>";
+          }).join("") + "</div>";
+        }
+        h += '<div class="hava-chip-row" role="group" aria-label="Şehir seç">' +
+          YERLER.slice(0, 6).map(function (y) {
+            return '<button type="button" class="hava-chip' +
+              (durum.yer.ad === y.ad ? " aktif" : "") + '" data-hava-sehir="' +
+              esc(y.ad) + '">' + esc(y.ad) + "</button>";
+          }).join("") +
+          '<button type="button" class="gemi-dugme" id="havaYenile">Yenile</button></div>';
+        var v = durum.veri;
+        if (!v || !v.current) {
+          h += '<div class="hava-bolum"><h3>' + esc(durum.yer.ad) +
+            '</h3><p class="hava-not">Hava durumu henüz alınamadı. İnternet varken Yenile düğmesine basın.</p></div>';
+          kap.innerHTML = h; bagla(kap); return;
+        }
+        var c = v.current, b = durumBilgi(c.weather_code, c.is_day);
+        h += '<div class="hava-bolum"><h3>' + esc(durum.yer.ad) + " — Şu an</h3>" +
+          '<div class="hava-simdiki">' + simgeSvg(b.simge, 54) +
+          '<span class="hava-sicaklik">' + Math.round(c.temperature_2m) + '°C</span>' +
+          '<span><b>' + esc(b.ad) + '</b><br><span class="hava-alt">Hissedilen ' +
+          Math.round(c.apparent_temperature) + "°C</span></span></div>" +
+          '<div class="hava-alt">Rüzgâr ' + Math.round(c.wind_speed_10m) + " km/saat " +
+          yonYazi(c.wind_direction_10m) + " · Nem %" + Math.round(c.relative_humidity_2m) +
+          " · Yağış " + String(c.precipitation).replace(".", ",") + " mm</div>";
+        h += bar("Rüzgâr", c.wind_speed_10m, 80, Math.round(c.wind_speed_10m) + " km/saat", true);
+        h += bar("Nem", c.relative_humidity_2m, 100, "%" + Math.round(c.relative_humidity_2m), true);
+        h += "</div>";
+        /* Saatlik: şimdiden sonraki 24 saat */
+        if (v.hourly && v.hourly.time) {
+          var simdi = Date.now(), satirlar = [];
+          for (var i = 0; i < v.hourly.time.length && satirlar.length < 24; i++) {
+            var t = new Date(v.hourly.time[i]).getTime();
+            if (t + 3600000 <= simdi) continue;
+            satirlar.push({ t: t, sicaklik: v.hourly.temperature_2m[i],
+              yagis: v.hourly.precipitation_probability
+                ? v.hourly.precipitation_probability[i] : null,
+              kod: v.hourly.weather_code[i] });
+          }
+          if (satirlar.length) {
+            var enCok = Math.max.apply(null, satirlar.map(function (x) {
+              return Math.abs(x.sicaklik); }).concat([1]));
+            h += '<div class="hava-bolum"><h3>Saatlik Tahmin</h3>';
+            satirlar.forEach(function (x) {
+              var bb = durumBilgi(x.kod, 1);
+              h += bar(kktcSaat(x.t) + " " + bb.ad, Math.abs(x.sicaklik), enCok,
+                Math.round(x.sicaklik) + "°C" +
+                (x.yagis != null ? " · %" + Math.round(x.yagis) : ""));
+            });
+            h += '<p class="hava-not">Yüzde, yağış olasılığıdır. Saatler KKTC saatiyledir.</p></div>';
+          }
+        }
+        /* 7 günlük */
+        if (v.daily && v.daily.time) {
+          var enYuksek = Math.max.apply(null,
+            v.daily.temperature_2m_max.map(Math.abs).concat([1]));
+          h += '<div class="hava-bolum"><h3>Yedi Günlük Tahmin</h3>';
+          v.daily.time.forEach(function (gun, i) {
+            var d = new Date(gun + "T12:00:00");
+            var bb = durumBilgi(v.daily.weather_code[i], 1);
+            h += bar(GUNLER[d.getDay()] + " " + bb.ad,
+              Math.abs(v.daily.temperature_2m_max[i]), enYuksek,
+              Math.round(v.daily.temperature_2m_min[i]) + "° / " +
+              Math.round(v.daily.temperature_2m_max[i]) + "°C");
+          });
+          h += '<p class="hava-not">Çubuk, günün en yüksek sıcaklığıdır; yazıda en düşük / en yüksek sıcaklık durur.</p></div>';
+        }
+        kap.innerHTML = h;
+        bagla(kap);
+      }
+      function yerSec(yer) {
+        durum.yer = { ad: yer.ad, lat: yer.lat, lon: yer.lon };
+        durum.veri = null; durum.zaman = 0; durum.hata = "";
+        aramaSonuc = []; aramaYazi = "";
+        kaydet(); ciz(); cek(true);
+      }
+      function bagla(kap) {
+        var yenile = document.getElementById("havaYenile");
+        if (yenile) yenile.addEventListener("click", function () { cek(true); });
+        kap.querySelectorAll("[data-hava-sehir]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var y = YERLER.filter(function (x) {
+              return x.ad === btn.getAttribute("data-hava-sehir"); })[0];
+            if (y) yerSec(y);
+          });
+        });
+        kap.querySelectorAll("[data-hava-yer]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var y = aramaSonuc[Number(btn.getAttribute("data-hava-yer"))];
+            if (y) yerSec(y);
+          });
+        });
+        var arama = document.getElementById("havaArama");
+        if (arama) {
+          var zamanlayici = null;
+          arama.addEventListener("input", function () {
+            aramaYazi = arama.value;
+            clearTimeout(zamanlayici);
+            zamanlayici = setTimeout(function () { ara(aramaYazi); }, 350);
+          });
+        }
+      }
+      function normalize(x) {
+        return String(x || "").toLocaleLowerCase("tr-TR")
+          .replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s")
+          .replace(/ı/g,"i").replace(/ö/g,"o").replace(/ç/g,"c");
+      }
+      function ara(yazi) {
+        aramaYazi = yazi;
+        var q = normalize(yazi).trim();
+        if (q.length < 2) { aramaSonuc = []; ciz(); return; }
+        var yerel = YERLER.filter(function (y) {
+          return normalize(y.ad).indexOf(q) >= 0;
+        }).slice(0, 8);
+        aramaSonuc = yerel; ciz();
+        /* Hazır listede yoksa Open-Meteo yer araması; yalnızca
+           Kıbrıs çevresindeki sonuçlar gösterilir. */
+        var adres = "https://geocoding-api.open-meteo.com/v1/search?name=" +
+          encodeURIComponent(yazi) + "&count=10&language=tr&format=json";
+        fetch(adres).then(function (r) { return r.json(); }).then(function (v) {
+          if (normalize(aramaYazi).trim() !== q) return;
+          var uzak = (v.results || []).filter(function (x) {
+            return x.latitude >= 34.9 && x.latitude <= 35.8 &&
+              x.longitude >= 32.2 && x.longitude <= 34.7;
+          }).map(function (x) {
+            return { ad: x.name, lat: x.latitude, lon: x.longitude,
+              ek: x.admin1 || "" };
+          }).filter(function (x) {
+            return !yerel.some(function (y) { return normalize(y.ad) === normalize(x.ad); });
+          });
+          if (uzak.length) { aramaSonuc = yerel.concat(uzak).slice(0, 10); ciz(); }
+        }).catch(function () {});
+      }
+      function cek(elle) {
+        if (cekiliyor) return;
+        if (!elle && durum.veri && Date.now() - durum.zaman < CEKIM_ARALIK) return;
+        cekiliyor = true;
+        var adres = "https://api.open-meteo.com/v1/forecast?latitude=" + durum.yer.lat +
+          "&longitude=" + durum.yer.lon +
+          "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,wind_direction_10m" +
+          "&hourly=temperature_2m,precipitation_probability,weather_code" +
+          "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max" +
+          "&timezone=Europe%2FNicosia&forecast_days=7";
+        var secenek = { headers: { "Accept": "application/json" } };
+        if (typeof AbortController !== "undefined") {
+          var denetci = new AbortController();
+          secenek.signal = denetci.signal;
+          setTimeout(function () { denetci.abort(); }, 12000);
+        }
+        fetch(adres, secenek).then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        }).then(function (v) {
+          durum.veri = v; durum.zaman = Date.now(); durum.hata = "";
+          kaydet();
+        }).catch(function () {
+          durum.hata = "alinamadi"; kaydet();
+        }).then(function () { cekiliyor = false; ciz(); });
+      }
+      var kart = document.getElementById("havaTakvimKart");
+      if (kart) kart.addEventListener("click", function () {
+        var toggle = document.querySelector(
+          '.collapse-toggle[aria-controls="havaBody"]');
+        if (!toggle) return;
+        if (toggle.getAttribute("aria-expanded") !== "true") toggle.click();
+        else toggle.scrollIntoView({ block: "start", behavior: "smooth" });
+      });
+      window.havaYedekAl = function () { return durum.yer; };
+      window.havaYedektenUygula = function (yer) {
+        if (!yer || typeof yer.lat !== "number" || typeof yer.lon !== "number") return;
+        durum.yer = { ad: String(yer.ad || "Gazimağusa"), lat: yer.lat, lon: yer.lon };
+        durum.veri = null; durum.zaman = 0; durum.hata = "";
+        kaydet(); ciz(); cek(true);
+      };
+      window.__havaTest = { durumBilgi: durumBilgi, simgeSvg: simgeSvg,
+        ara: ara, yerSec: yerSec, ciz: ciz,
+        durum: function () { return durum; }, YERLER: YERLER };
+      yukle();
+      ciz();
+      cek(false);
+      setInterval(function () { if (!document.hidden) cek(false); }, 5 * 60000);
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) cek(false);
       });
