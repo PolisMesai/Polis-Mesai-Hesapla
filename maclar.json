@@ -1,6 +1,6 @@
 {
- "guncelleme": "2027-01-01T16:11:04+02:00",
- "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
+ "guncelleme": "2027-01-01T16:16:55+02:00",
+ "kaynak": "KTFF (ktff.org) + Radyo Futbol (fikstür/saha/skor/puan yedeği)",
  "ligler": [
   {
    "ad": "AKSA Süper Lig",
@@ -109,6 +109,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
+     "rfId": "2366",
      "olaylar": [
       {
        "dk": "19",
@@ -208,6 +209,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/esentepe-kskk.webp",
      "depLogo": "armalar/aslankoy-gsd.webp",
+     "rfId": "2370",
      "olaylar": [
       {
        "dk": "49",
@@ -235,6 +237,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/yenicami-ak.webp",
+     "rfId": "2367",
      "olaylar": [
       {
        "dk": "1",
@@ -278,6 +281,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/karsiyaka-sk.webp",
      "depLogo": "armalar/dumlupinar-tsk.webp",
+     "rfId": "2368",
      "olaylar": [
       {
        "dk": "6",
@@ -307,6 +311,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/mesarya-sk.webp",
      "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "rfId": "2369",
      "olaylar": [
       {
        "dk": "5",
@@ -371,6 +376,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
      "depLogo": "armalar/alsancak-yesilova-sk.webp",
+     "rfId": "2371",
      "olaylar": [
       {
        "dk": "32",
@@ -414,6 +420,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/cetinkaya-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
+     "rfId": "2372",
      "olaylar": [
       {
        "dk": "5",
@@ -569,6 +576,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
+     "rfId": "2422",
      "olaylar": [
       {
        "dk": "17",
@@ -614,6 +622,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/gecitkale-gsk.webp",
      "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "rfId": "2423",
      "olaylar": [
       {
        "dk": "3",
@@ -758,6 +767,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
+     "rfId": "2425",
      "olaylar": [
       {
        "dk": "29",
@@ -803,6 +813,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
+     "rfId": "2427",
      "olaylar": [
       {
        "dk": "7",
@@ -938,6 +949,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "rfId": "2428",
      "olaylar": [
       {
        "dk": "15",
@@ -979,6 +991,19 @@
      "detay": "https://ktff.org/maclar/aksa-1lig-15-maras-gsk-dnd-25551/25551"
     },
     {
+     "tarih": "2026-12-19",
+     "saat": "14:00",
+     "ev": "Akdoğan SK",
+     "dep": "Mormenekşe",
+     "saha": "",
+     "skorEv": 3,
+     "skorDep": 1,
+     "durum": "oynandi",
+     "rfId": "2424",
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse.png"
+    },
+    {
      "tarih": "2026-12-20",
      "saat": "14:00",
      "ev": "Yeniboğaziçi DSK",
@@ -989,6 +1014,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/yenibogazici-dsk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "rfId": "2426",
      "olaylar": [
       {
        "dk": "6",
@@ -1124,6 +1150,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/kucuk-kaymakli-tsk.webp",
      "depLogo": "armalar/baf-ulku-yurdu.webp",
+     "rfId": "2478",
      "olaylar": [
       {
        "dk": "",
@@ -1160,6 +1187,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/esentepe-kskk.webp",
      "depLogo": "armalar/aslankoy-gsd.webp",
+     "rfId": "2482",
      "olaylar": [
       {
        "dk": "",
@@ -1203,6 +1231,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/degirmenlik-sk.webp",
      "depLogo": "armalar/yenicami-ak.webp",
+     "rfId": "2479",
      "olaylar": [
       {
        "dk": "",
@@ -1267,6 +1296,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/karsiyaka-sk.webp",
      "depLogo": "armalar/dumlupinar-tsk.webp",
+     "rfId": "2480",
      "olaylar": [
       {
        "dk": "",
@@ -1331,6 +1361,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/mesarya-sk.webp",
      "depLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
+     "rfId": "2481",
      "olaylar": [
       {
        "dk": "",
@@ -1437,6 +1468,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/magusa-turk-gucu.webp",
      "depLogo": "armalar/alsancak-yesilova-sk.webp",
+     "rfId": "2483",
      "olaylar": [
       {
        "dk": "",
@@ -1487,6 +1519,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/cetinkaya-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
+     "rfId": "2484",
      "olaylar": [
       {
        "dk": "",
@@ -1622,6 +1655,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/lefke-tsk.webp",
      "depLogo": "armalar/gocmenkoy-iysk.webp",
+     "rfId": "2534",
      "olaylar": [
       {
        "dk": "13",
@@ -1776,6 +1810,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/m-haciali-yilmazkoy-sk.webp",
      "depLogo": "armalar/gonyeli-sk.webp",
+     "rfId": "2537",
      "olaylar": [
       {
        "dk": "",
@@ -1798,6 +1833,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/karaoglanoglu-sk.webp",
      "depLogo": "armalar/lapta-turk-birligi-sk.webp",
+     "rfId": "2539",
      "olaylar": [
       {
        "dk": "21",
@@ -1909,6 +1945,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/maras-gsk.webp",
      "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "rfId": "2540",
      "olaylar": [
       {
        "dk": "39",
@@ -1980,6 +2017,32 @@
      "detay": "https://ktff.org/maclar/aksa-a2-1lig-15-maras-gsk-25776/25776"
     },
     {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Geçitkale GSK",
+     "dep": "Türk Ocağı Limasol SK",
+     "saha": "",
+     "skorEv": 0,
+     "skorDep": 10,
+     "durum": "oynandi",
+     "rfId": "2535",
+     "evLogo": "armalar/gecitkale-gsk.webp",
+     "depLogo": "armalar/turk-ocagi-limasol-sk.webp"
+    },
+    {
+     "tarih": "2026-12-19",
+     "saat": "11:30",
+     "ev": "Akdoğan SK",
+     "dep": "Mormenekşe",
+     "saha": "",
+     "skorEv": 0,
+     "skorDep": 0,
+     "durum": "oynandi",
+     "rfId": "2536",
+     "evLogo": "armalar/akdogan-sk.webp",
+     "depLogo": "armalar/mormenekse.png"
+    },
+    {
      "tarih": "2026-12-20",
      "saat": "11:30",
      "ev": "Yeniboğaziçi DSK",
@@ -1990,6 +2053,7 @@
      "durum": "oynandi",
      "evLogo": "armalar/yenibogazici-dsk.webp",
      "depLogo": "armalar/cello-dikmen-gucu-sk.webp",
+     "rfId": "2538",
      "olaylar": [
       {
        "dk": "",
@@ -4632,6 +4696,7 @@
      "not": "Final",
      "evLogo": "armalar/china-bazaar-genclik-gucu-tsk.webp",
      "depLogo": "armalar/cihangir-gsk.webp",
+     "rfId": "2766",
      "olaylar": [
       {
        "dk": "36",
