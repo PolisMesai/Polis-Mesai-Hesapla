@@ -8060,41 +8060,46 @@
       }
 
       /* GEMİ SEYİR BİLGİLERİ (v278) */
-      .gemi-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem}
+      #gemiBody,#gemiBody *{box-sizing:border-box;min-width:0}
+      #gemiBody{overflow-x:hidden;overflow-wrap:break-word}
+      .gemi-not{color:#aeb9c4;font-size:.82rem;margin:.35rem 0 .6rem;overflow-wrap:anywhere}
       .gemi-chip-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
-      .gemi-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer}
+      .gemi-chip{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0;border-radius:999px;padding:.35rem .8rem;font-weight:700;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .gemi-chip.aktif{background:#e8b237;color:#0a141f;border-color:#e8b237}
       .gemi-kart{background:#142839;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
-      .gemi-kart h3{margin:0;font-size:1rem;display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+      .gemi-kart h3{margin:0;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;overflow-wrap:anywhere}
       .gemi-durum{color:#7fd4ff;font-weight:800;font-size:.85rem;text-align:right}
       .gemi-durum.bayat{color:#e8b237}
-      .gemi-alt{color:#c7d2dc;font-size:.88rem;margin-top:.3rem;line-height:1.5}
+      .gemi-alt{color:#c7d2dc;font-size:.88rem;margin-top:.3rem;line-height:1.5;overflow-wrap:anywhere}
       .gemi-bolum{background:#0a2342;border:1px solid #33506b;border-radius:12px;padding:.75rem;margin:.6rem 0}
-      .gemi-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem}
-      .gemi-bolum h4{margin:.7rem 0 .3rem;color:#7fd4ff;font-size:.88rem}
+      .gemi-bolum h3{margin:0 0 .5rem;color:#e8b237;font-size:.95rem;overflow-wrap:anywhere}
+      .gemi-bolum h4{margin:.7rem 0 .3rem;color:#7fd4ff;font-size:.88rem;overflow-wrap:anywhere}
       .gemi-bar{display:grid;grid-template-columns:7.4rem minmax(2.2rem,1fr) 5.4rem;align-items:center;gap:.45rem;font-size:.82rem;margin:.22rem 0}
-      .gemi-bar .etiket{color:#aeb9c4;overflow-wrap:break-word}
+      .gemi-bar .etiket{color:#aeb9c4;overflow-wrap:anywhere}
       .gemi-bar .yol{background:#0a141f;border-radius:999px;height:.65rem;overflow:hidden}
-      .gemi-bar .deger{text-align:right;overflow-wrap:break-word}
+      .gemi-bar .deger{text-align:right;overflow-wrap:anywhere}
       .gemi-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
       .gemi-bar .dolgu.mavi{background:#7fd4ff}
-      .gemi-iki{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+      .gemi-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
       .gemi-sayi{background:#142839;border-radius:10px;padding:.55rem}
       .gemi-sayi .bas{color:#aeb9c4;font-size:.75rem}
-      .gemi-sayi .deger{font-size:1.15rem;font-weight:800}
+      .gemi-sayi .deger{font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
       .gemi-yildiz{background:none;border:none;color:#aeb9c4;font-size:1.25rem;cursor:pointer;padding:.1rem .3rem}
       .gemi-yildiz.aktif{color:#e8b237}
-      .gemi-dugme{background:#e8b237;color:#0a141f;border:none;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;cursor:pointer}
+      .gemi-dugme{background:#e8b237;color:#0a141f;border:none;border-radius:999px;padding:.45rem 1.1rem;font-weight:800;cursor:pointer;max-width:100%;white-space:normal;overflow-wrap:anywhere}
       .gemi-dugme.ikinci{background:#142839;color:#f0f4f7;border:1px solid #c0c8d0}
-      .gemi-harita{width:100%;height:auto;background:#0a1a2b;border-radius:10px}
+      .gemi-harita{display:block;width:100%;max-width:100%;height:auto;background:#0a1a2b;border-radius:10px}
       .gemi-katla{padding:0;overflow:hidden}
       .gemi-katla-baslik{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:none;border:none;color:#f0f4f7;text-align:left;padding:.75rem;cursor:pointer;font:inherit}
-      .gemi-katla-baslik .gemi-katla-ad{color:#e8b237;font-weight:800;font-size:.95rem}
-      .gemi-katla-baslik .gemi-katla-ozet{color:#aeb9c4;font-size:.82rem;margin-top:.15rem}
+      .gemi-katla-baslik>span:first-child{min-width:0;overflow-wrap:anywhere}
+      .gemi-katla-baslik .gemi-katla-ad{color:#e8b237;font-weight:800;font-size:.95rem;overflow-wrap:anywhere}
+      .gemi-katla-baslik .gemi-katla-ozet{color:#aeb9c4;font-size:.82rem;margin-top:.15rem;overflow-wrap:anywhere}
       .gemi-katla-ok{color:#e8b237;font-weight:800;flex:none}
       .gemi-katla-govde{padding:0 .75rem .75rem}
       .gemi-kart .gemi-katla{margin:.55rem 0 0}
       .gemi-guncel-baslik{color:#e8b237;font-size:.95rem;margin:.7rem 0 .2rem}
+      .gemi-tablo{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem}
+      .gemi-tablo th,.gemi-tablo td{padding:.28rem .22rem;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
       .gemi-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:5.5rem;z-index:9999;background:#0a2342;color:#f0f4f7;border:1px solid #e8b237;border-radius:12px;padding:.7rem 1rem;max-width:92vw;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 </style>
     <script>
@@ -9080,7 +9085,7 @@
 
       <section class="card collapsible app-only" aria-label="Gemi Seyir Bilgileri" id="gemiCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="gemiBody">
-          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l1.5 4h13L20 16"/><path d="M12 16V5"/><path d="M12 5l6 8h-6"/><path d="M12 8L7 13h5"/></svg></span>GEMİ SEYİR BİLGİLERİ</span>
+          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 22V8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/></svg></span>GEMİ SEYİR BİLGİLERİ</span>
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="gemiBody" hidden>
@@ -27995,10 +28000,14 @@
          DÖVİZ KURLARI (fxBody), Ek Mesai Dergisi (aiBodyWrap),
          AYLIK GÖREV SAATLERİ GRAFİKLERİ (donutBody), YILLIK
          ÇALIŞMA SAATLERİ GRAFİĞİ (monthlyBody), MESAİ NASIL
-         HESAPLANIR (rulesBody) ve KKTC TÜM LİG MAÇLARI
+         HESAPLANIR (rulesBody), KKTC TÜM LİG MAÇLARI
          (matchesBody; açık lig tablosunda lig başlığına,
          sıralama başlığı açıkken o başlığa, açık bölge
-         başlığına, açık bölge yoksa bölüm başlığına döner).
+         başlığına, açık bölge yoksa bölüm başlığına döner)
+         ve GEMİ SEYİR BİLGİLERİ (gemiBody; açık alt
+         başlıkta aşağı kaydırıldıysa önce o alt başlığa,
+         alt başlık yoksa ya da alt başlık geçildiyse ana
+         başlığa döner; v279, Caner 2027-01-01).
          Düğme, bu başlıklardan biri
          açıkken, o bölümün kendisi ekrandayken ve başlıktan
          aşağı uzaklaşılmışken görünür; takvimde ve diğer
@@ -28104,6 +28113,44 @@
           var dergiCandidate = backToTopCandidate("dergi",
             aiToggle, document.getElementById("aiCard"));
           if (dergiCandidate) candidates.push(dergiCandidate);
+        }
+        /* GEMİ SEYİR BİLGİLERİ: tek Başa Dön düğmesi bağlama
+           göre hedef seçer. Açık alt başlıkta (üst katlanır
+           başlıklar ve gemi kartı içindeki İstatistik /
+           Liman Saatleri / KKTC Liman Saatleri / Sefer Gün
+           ve Saatleri / Son Seferler) aşağı kaydırıldıysa
+           önce o alt başlığın başına, alt başlık yoksa ya
+           da geçildiyse ana başlığın başına döner. Alt
+           başlık adayında bölüm kartı ekrandayken düğme
+           çalışır; hiza alt başlığa göre hesaplanır
+           (maçlardaki bölge mantığı; v279). */
+        var gemiToggle = document.querySelector(
+          '.collapse-toggle[aria-controls="gemiBody"]');
+        if (gemiToggle &&
+            gemiToggle.getAttribute("aria-expanded") === "true") {
+          var gemiCard = document.getElementById("gemiCard");
+          var openGemiHeads = Array.prototype.slice.call(
+            document.querySelectorAll(
+              '#gemiBody .gemi-katla-baslik[aria-expanded="true"]')
+          ).filter(function (head) {
+            return head.getBoundingClientRect().height > 0;
+          });
+          openGemiHeads.forEach(function (head) {
+            var altEl = head.closest(".gemi-katla");
+            var gcand = backToTopCandidate("gemi-alt", head, altEl);
+            if (!gcand) return;
+            if (gemiCard) {
+              var gcardRect = gemiCard.getBoundingClientRect();
+              var gvh = window.innerHeight ||
+                document.documentElement.clientHeight || 0;
+              gcand.onScreen = gcardRect.bottom > 40 &&
+                gcardRect.top < gvh - 40;
+            }
+            candidates.push(gcand);
+          });
+          var gemiCandidate = backToTopCandidate("gemi",
+            gemiToggle, gemiCard);
+          if (gemiCandidate) candidates.push(gemiCandidate);
         }
         /* KKTC TÜM LİG MAÇLARI: tek Başa Dön düğmesi bağlama
            göre hedef seçer. Maç detayı açıkken açık maç
@@ -28233,6 +28280,19 @@
         if (detailCandidates.length) {
           var dc = detailCandidates[0];
           return dc.awayY > awayThreshold ? dc : null;
+        }
+        /* Gemi bölümünde düğme, orta hizanın içinde
+           bulunduğu açık alt başlığa aittir: o alt başlık
+           hizadaysa düğme gizlenir; üstteki ana başlık
+           düğmeyi göstermez. Alt başlık geçildiyse ana
+           başlık adayı genel kuraldan seçilir (v279). */
+        var gemiAltContaining = allCandidates.filter(function (candidate) {
+          return candidate.key === "gemi-alt" &&
+            candidate.containsButtonLine;
+        });
+        if (gemiAltContaining.length) {
+          var gac = gemiAltContaining[0];
+          return (gac.onScreen && gac.awayY > awayThreshold) ? gac : null;
         }
         /* Maçlar bölümünde düğme, orta hizanın içinde
            bulunduğu açık tarihe, tarih yoksa açık bölgeye
@@ -45202,6 +45262,29 @@ function mpAddAsDuty(id) {
         if (/kyrenia|girne/.test(a)) return "Girne";
         return String(ad).split(",")[0].trim();
       }
+      function limanEk(ad, tip) {
+        var ekler = { "Gazimağusa": { de: "'da", e: "'ya", den: "'dan" },
+          "Mersin": { de: "'de", e: "'e", den: "'den" },
+          "Taşucu": { de: "'nda", e: "'na", den: "'ndan" },
+          "Girne": { de: "'de", e: "'ye", den: "'den" } };
+        return ad + ((ekler[ad] && ekler[ad][tip]) || (tip === "de" ? "'da" : tip === "e" ? "'a" : "'dan"));
+      }
+      function tipYaz(tip) {
+        var t = String(tip || "").toLowerCase();
+        if (!t) return "";
+        if (/passenger.*ro-ro|ro-ro.*passenger|ferry/.test(t)) return "Ro-Pax yolcu gemisi";
+        if (/ro-ro/.test(t)) return "Ro-Ro yük gemisi";
+        if (/cargo/.test(t)) return "Yük gemisi";
+        if (/passenger/.test(t)) return "Yolcu gemisi";
+        if (/tanker/.test(t)) return "Tanker";
+        return String(tip);
+      }
+      function bayrakYaz(bayrak) {
+        var b = { "Turkey": "Türkiye", "Cameroon": "Kamerun",
+          "Sierra Leone": "Sierra Leone", "Tanzania": "Tanzanya",
+          "Cyprus": "Kıbrıs" };
+        return b[bayrak] || String(bayrak || "");
+      }
       function mesafeMil(lat1, lon1, lat2, lon2) {
         var R = 3440.065, dLat = (lat2 - lat1) * Math.PI / 180,
           dLon = (lon2 - lon1) * Math.PI / 180;
@@ -45443,7 +45526,7 @@ function mpAddAsDuty(id) {
         var takipte = durum.takip.indexOf(mmsi) >= 0;
         var bayat = g.konumZaman && (Date.now() - g.konumZaman > 12 * 3600000);
         var durumYazi = g.durum === "bagli"
-          ? (g.liman ? g.liman + "'da bağlı" : "Bağlı")
+          ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
           : g.durum === "seyirde" ? "Seyirde" : "Bilgi yok";
         if (bayat) durumYazi += " (bayat)";
         var h = '<div class="gemi-kart" data-gemi="' + esc(mmsi) + '">';
@@ -45479,8 +45562,8 @@ function mpAddAsDuty(id) {
             mesafe = " · Kalan yaklaşık " +
               Math.round(mesafeMil(g.lat, g.lon, LIMANLAR[g.hedef].lat, LIMANLAR[g.hedef].lon)) + " mil";
           }
-          h += "<h4>Varış ilerlemesi</h4>" + bar(esc(g.sonLiman || "Kalkış"), ilerleme, 100,
-            "%" + Math.round(ilerleme) + " · " + esc(g.hedef || ""), true) +
+          h += "<h4>Varış ilerlemesi</h4>" + bar(g.sonLiman || "Kalkış", ilerleme, 100,
+            "%" + Math.round(ilerleme) + " · " + (g.hedef || ""), true) +
             '<div class="gemi-alt">Kalan süre: ' +
             (kalanDk > 0 ? sureYaz(kalanDk) : "varış saati geçti") + mesafe + "</div>";
         }
@@ -45501,7 +45584,7 @@ function mpAddAsDuty(id) {
         }
         /* Künye */
         h += '<div class="gemi-alt"><b>Künye:</b> ' +
-          esc([g.tip, g.boyEn, g.bayrak ? g.bayrak + " bayrağı" : "",
+          esc([tipYaz(g.tip), g.boyEn, g.bayrak ? bayrakYaz(g.bayrak) + " bayrağı" : "",
             g.yapimYili ? g.yapimYili + " yapımı" : "",
             g.grosTonaj ? g.grosTonaj + " GT" : ""].filter(Boolean).join(" · ")) +
           "<br>IMO " + esc(g.imo || "—") + " · MMSI " + esc(mmsi) +
@@ -45628,9 +45711,9 @@ function mpAddAsDuty(id) {
           var kalkislar = durum.olaylar.filter(function (o) {
             return o.mmsi === mmsi && o.tip === "kalkis" && o.liman === liman;
           }).sort(function (a, b) { return b.zaman - a.zaman; });
-          h += "<h4>" + esc(liman.toUpperCase()) + "</h4><div class=\"gemi-alt\">";
+          h += "<h4>" + esc(liman.toLocaleUpperCase("tr-TR")) + "</h4><div class=\"gemi-alt\">";
           if (!varislar.length && !kalkislar.length) {
-            h += "Bu gemi " + esc(liman) + "'a uğramadı (kayıt biriktikçe dolar)";
+            h += "Bu gemi " + esc(limanEk(liman, "e")) + " uğramadı (kayıt biriktikçe dolar).";
           } else {
             h += "Son varış: " + (varislar.length ? tarihSaatYaz(varislar[0].zaman) : "—") +
               "<br>Son ayrılış: " + (kalkislar.length ? tarihSaatYaz(kalkislar[0].zaman) : "—") +
@@ -45647,8 +45730,8 @@ function mpAddAsDuty(id) {
         if (hareketler.length) {
           h += "<h4>Son hareketler</h4><div class=\"gemi-alt\">" +
             hareketler.map(function (o) {
-              return tarihSaatYaz(o.zaman) + " · " + esc(o.liman) +
-                (o.tip === "varis" ? "'a vardı" : "'dan ayrıldı");
+              return tarihSaatYaz(o.zaman) + " · " + esc(limanEk(o.liman, o.tip === "varis" ? "e" : "den")) +
+                (o.tip === "varis" ? " vardı" : " ayrıldı");
             }).join("<br>") + "</div>";
         }
         h += "</div>";
@@ -45699,12 +45782,12 @@ function mpAddAsDuty(id) {
           var enCokDilim = Math.max.apply(null,
             varisDilim.concat(kalkisDilim).concat([1]));
           h += '<div class="gemi-alt" style="margin-top:.4rem"><b>' +
-            esc(liman) + "'a varış saatleri</b></div>";
+            esc(limanEk(liman, "e")) + " varış saatleri</b></div>";
           etiketler.forEach(function (e, i) {
             h += bar(e, varisDilim[i], enCokDilim, varisDilim[i] + " varış", true);
           });
           h += '<div class="gemi-alt" style="margin-top:.4rem"><b>' +
-            esc(liman) + "'dan ayrılış saatleri</b></div>";
+            esc(limanEk(liman, "den")) + " ayrılış saatleri</b></div>";
           etiketler.forEach(function (e, i) {
             h += bar(e, kalkisDilim[i], enCokDilim, kalkisDilim[i] + " ayrılış");
           });
@@ -45776,15 +45859,15 @@ function mpAddAsDuty(id) {
           yogV[w.haftaGunu][Math.floor(w.saat / 6)]++;
         });
         h += "<h4>Gün \u00d7 saat yoğunluğu</h4>" +
-          '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.8rem;text-align:center">' +
-          '<tr style="color:#aeb9c4"><th style="padding:.3rem;text-align:left">Gün</th>' +
-          etiketler.map(function (e) { return '<th style="padding:.3rem">' + e + "</th>"; }).join("") + "</tr>";
+          '<table class="gemi-tablo" style="text-align:center">' +
+          '<tr style="color:#aeb9c4"><th style="text-align:left">Gün</th>' +
+          etiketler.map(function (e) { return "<th>" + e + "</th>"; }).join("") + "</tr>";
         [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
-          h += '<tr style="border-top:1px solid #33506b"><td style="padding:.3rem;text-align:left">' +
+          h += '<tr style="border-top:1px solid #33506b"><td style="text-align:left">' +
             GUNLER[i] + "</td>";
           for (var b = 0; b < 4; b++) {
             var k = yogK[i][b], v = yogV[i][b];
-            h += '<td style="padding:.3rem">' +
+            h += "<td>" +
               (k ? '<span style="color:#e8b237;font-weight:800">\u25cf ' + k + "</span>" : "") +
               (k && v ? " " : "") +
               (v ? '<span style="color:#7fd4ff;font-weight:800">\u25cf ' + v + "</span>" : "") +
@@ -45792,7 +45875,7 @@ function mpAddAsDuty(id) {
           }
           h += "</tr>";
         });
-        h += '</table></div><p class="gemi-not">' +
+        h += '</table><p class="gemi-not">' +
           '<span style="color:#e8b237;font-weight:800">\u25cf</span> kalkış · ' +
           '<span style="color:#7fd4ff;font-weight:800">\u25cf</span> varış · ' +
           "Saatler KKTC saatiyledir; kayıt biriktikçe dolar.</p>";
@@ -45904,7 +45987,7 @@ function mpAddAsDuty(id) {
         }
         Object.keys(LIMANLAR).forEach(function (ad) {
           var v = durum.hava[ad];
-          h += "<h4>" + esc(ad.toUpperCase()) + '</h4><div class="gemi-alt">' +
+          h += "<h4>" + esc(ad.toLocaleUpperCase("tr-TR")) + '</h4><div class="gemi-alt">' +
             (v ? ("Sıcaklık " + Math.round(v.sicaklik) + "°C · Rüzgâr " +
               Math.round(v.ruzgar) + " km/sa" +
               (v.dalga != null ? " · Dalga " + v.dalga.toFixed(1).replace(".", ",") + " m" : ""))
@@ -45947,24 +46030,24 @@ function mpAddAsDuty(id) {
             yuzde != null ? "%" + yuzde : "bilgi yok");
         });
         h += "<h4>Karşılaştırma tablosu</h4>";
-        h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:.8rem">' +
-          '<tr style="color:#7fd4ff;text-align:left"><th style="padding:.3rem">Gemi</th>' +
-          '<th style="padding:.3rem">Haftada ort.</th><th style="padding:.3rem">En sık rota</th>' +
-          '<th style="padding:.3rem">En sık gün</th><th style="padding:.3rem">Ort. bekleme</th></tr>';
+        h += '<table class="gemi-tablo">' +
+          '<tr style="color:#7fd4ff;text-align:left"><th>Gemi</th>' +
+          '<th>Haftada ortalama</th><th>En sık rota</th>' +
+          '<th>En sık gün</th><th>Ortalama bekleme</th></tr>';
         satirlar.forEach(function (s) {
           var rotaAdlari = Object.keys(s.ist.rotalar).sort(function (a, b) {
             return s.ist.rotalar[b] - s.ist.rotalar[a]; });
-          h += '<tr style="border-top:1px solid #33506b"><td style="padding:.3rem"><b>' + esc(s.ad) + "</b></td>" +
-            '<td style="padding:.3rem">' + (s.ist.toplam
-              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "kayıt birikiyor") + "</td>" +
-            '<td style="padding:.3rem">' + (rotaAdlari.length ? esc(rotaAdlari[0]) : "bilgi yok") + "</td>" +
-            '<td style="padding:.3rem">' + (s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "bilgi yok") + "</td>" +
-            '<td style="padding:.3rem">' + (s.ist.beklemeOrtalama != null
+          h += '<tr style="border-top:1px solid #33506b"><td><b>' + esc(s.ad) + "</b></td>" +
+            "<td>" + (s.ist.toplam
+              ? s.ist.haftadaOrtalama.toFixed(1).replace(".", ",") + " sefer" : "kayıt biriktikçe dolar") + "</td>" +
+            "<td>" + (rotaAdlari.length ? esc(rotaAdlari[0]) : "bilgi yok") + "</td>" +
+            "<td>" + (s.ist.enSikGun != null ? GUNLER[s.ist.enSikGun] : "bilgi yok") + "</td>" +
+            "<td>" + (s.ist.beklemeOrtalama != null
               ? sureYaz(s.ist.beklemeOrtalama) : "bilgi yok") + "</td></tr>";
         });
-        h += "</table></div>";
+        h += "</table>";
         if (!durum.seferler.length) {
-          h += '<p class="gemi-not">Kayıt birikiyor; grafikler kendi kaydımızdan oluşur.</p>';
+          h += '<p class="gemi-not">Kayıt biriktikçe dolar; grafikler kendi kaydımızdan oluşur.</p>';
         }
         return h + "</div>";
       }
@@ -46036,7 +46119,7 @@ function mpAddAsDuty(id) {
         var g = durum.guncel[mmsi];
         if (!g) return;
         var satirlar = ["Gemi: " + g.ad,
-          "Durum: " + (g.durum === "bagli" ? (g.liman || "") + " bağlı"
+          "Durum: " + (g.durum === "bagli" ? (g.liman ? limanEk(g.liman, "de") + " bağlı" : "Bağlı")
             : g.durum === "seyirde" ? "Seyirde" : "Bilgi yok")];
         if (g.sonLiman && g.hedef) satirlar.push("Rota: " + g.sonLiman + " → " + g.hedef);
         if (g.eta && g.durum === "seyirde") satirlar.push("Tahmini varış: " + tarihSaatYaz(g.eta) + " KKTC");
@@ -46103,8 +46186,9 @@ function mpAddAsDuty(id) {
           return Date.now() - o.zaman < 2 * 3600000;
         }).slice(0, 3).forEach(function (o) {
           var gemi = GEMILER.filter(function (x) { return x.mmsi === o.mmsi; })[0];
-          bildirim((gemi ? gemi.ad : o.mmsi) + " " + o.liman +
-            (o.tip === "varis" ? "'a vardı" : "'dan ayrıldı") +
+          bildirim((gemi ? gemi.ad : o.mmsi) + " " +
+            limanEk(o.liman, o.tip === "varis" ? "e" : "den") +
+            (o.tip === "varis" ? " vardı" : " ayrıldı") +
             " (" + saatYaz(o.zaman) + " KKTC)");
         });
         return true;
