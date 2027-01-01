@@ -2699,17 +2699,26 @@
          tonunda, artısı ve yazısı beyaz; WhatsApp düğmesinde
          gönderilen resimdeki gibi beyaz zemin üzerinde yeşil
          konuşma balonu/telefon simgesi. */
+      /* v318 (Caner, 2027-01-01): yüzen düğmeler küçülmez, eski
+         büyüklüğündedir; sayfa kaydırılırken yazının üstüne
+         gelince yarı saydam olup kaybolur gibi görünürler,
+         kaydırma durunca geri gelirler. Dokunma engellenmez. */
       .fab-add, .fab-wa {
         position: fixed; z-index: 800;
         bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-        width: 5.4rem; height: 5.4rem; padding: 7px;
+        display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+        width: 5.4rem; height: 5.4rem; padding: 6px;
         border: 1.5px solid rgba(17, 17, 17, .5); border-radius: 50%; cursor: pointer;
         box-shadow: none;
         text-decoration: none;
-        font: inherit; font-size: .74rem; font-weight: 900; line-height: 1.15; text-align: center;
+        font: inherit; font-size: .8rem; font-weight: 900; line-height: 1.1; text-align: center;
         -webkit-tap-highlight-color: transparent;
         transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+      }
+      /* v318: kaydırma sürerken düğmeler yarı saydamlaşır,
+         altındaki yazı okunur; dokunma açık kalır. */
+      body.fab-fading .fab-add, body.fab-fading .fab-wa {
+        opacity: .12;
       }
       /* Kalibrasyon paneli açıkken yüzen düğmeler gizlenir:
          klavye açılınca düğmeler klavyenin kenarında görünmez,
@@ -2745,9 +2754,10 @@
       }
       .fab-add:active, .fab-wa:active { filter: brightness(.93); }
       .fab-add:focus-visible, .fab-wa:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
-      .fab-add svg, .fab-wa svg { flex: 0 0 auto; display: block; }
-      /* Yüzen düğme sayfanın en altındaki düğme ve yazıları kapatmasın */
-      .wrap { padding-bottom: 136px; }
+      .fab-add svg, .fab-wa svg { flex: 0 0 auto; display: block; width: 30px; height: 30px; }
+      /* Yüzen düğmeler sayfanın en altındaki düğme ve yazıları
+         kapatmasın: düğme yüksekliği ve güvenli alan kadar boşluk. */
+      .wrap { padding-bottom: calc(8.5rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
       @media print { .fab-add, .fab-wa, .sheet-overlay, .share-overlay, .added-toast { display: none !important; } }
 
       /* Sol altta sabit yuvarlak WhatsApp grup düğmesi: Görev Ekle
@@ -28800,6 +28810,18 @@
         });
       }
       window.addEventListener("scroll", queueBackToTopUpdate, { passive: true });
+      /* v318 (Caner, 2027-01-01): sayfa kaydırılırken yüzen
+         Görev Ekle ve WhatsApp Grup düğmeleri yarı saydam olur,
+         yazı okunur; kaydırma durunca yumuşakça geri gelirler.
+         Dokunma engellenmez, düğmeler basılabilir kalır. */
+      var fabFadeTimer = null;
+      window.addEventListener("scroll", function () {
+        document.body.classList.add("fab-fading");
+        if (fabFadeTimer) window.clearTimeout(fabFadeTimer);
+        fabFadeTimer = window.setTimeout(function () {
+          document.body.classList.remove("fab-fading");
+        }, 650);
+      }, { passive: true });
       window.addEventListener("resize", queueBackToTopUpdate);
       document.getElementById("backToTopBtn").addEventListener("click", function () {
         var candidate = backToTopActiveCandidate(
@@ -46814,29 +46836,56 @@ function mpAddAsDuty(id) {
         if (!aylikAy) aylikAy = { yil: p.yil, ay: p.ay };
         var yil = aylikAy.yil, ay = aylikAy.ay;
         var gunSayisi = new Date(Date.UTC(yil, ay, 0)).getUTCDate();
-        var W = 794, H = 1123, MX = 34, CW = W - MX * 2, FS = 2;
-        var satirlar = [];
+        /* v315 (Caner): sayfa ikiye ayrılır; 1-16 sol,
+           17-son gün sağ sütunda. Gün başlığının altında
+           her gemi ayrı satırda alt alta yazılır (örn.
+           15.04 Gelen DEEP KARPAZ). Yazı boyu, en uzun
+           sütunun satır sayısına göre tek sayfaya
+           sığacak en büyük boy seçilir. */
+        var W = 794, H = 1123, MX = 34, FS = 2;
+        var gunler = [];
         for (var gun = 1; gun <= gunSayisi; gun++) {
           var anahtar = yil + "-" + pad(ay) + "-" + pad(gun);
           var kayitlar = harita[anahtar] || [];
           var d = anahtarTarih(anahtar);
-          satirlar.push({ baslik: true, metin: gun + " " + AYLAR_UZUN[ay - 1] +
-            " " + yil + " " + GUNLER[d.getUTCDay()] });
-          if (!kayitlar.length) {
-            satirlar.push({ baslik: false, metin: "Bu gün için kayıt yok" });
-          } else {
-            kayitlar.forEach(function (k) {
-              satirlar.push({ baslik: false, metin: (k.tip === "varis" ? "Gelen" : "Giden") +
-                " · " + gemiAdi(k.mmsi) + " · " + saatYaz(k.zaman) + " · " + k.rota });
-            });
-          }
+          gunler.push({
+            baslik: gun + " " + AYLAR_UZUN[ay - 1] + " " + yil + " " +
+              GUNLER[d.getUTCDay()],
+            gemiler: kayitlar.map(function (k) {
+              return saatYaz(k.zaman) + " " +
+                (k.tip === "varis" ? "Gelen" : "Giden") + " " +
+                gemiAdi(k.mmsi);
+            })
+          });
         }
-        var ust = 96, alt = 44;
-        var satirYuk = Math.min(19, (H - ust - alt) / Math.max(1, satirlar.length));
-        var yaziBoy = Math.max(8.5, Math.min(12.5, satirYuk * 0.68));
+        var ust = 100, alt = 48;
         var page = document.createElement("canvas");
         page.width = W * FS; page.height = H * FS;
         var ctx = page.getContext("2d");
+        function gunSatirlari(liste, baslangic) {
+          var satirlar = [];
+          liste.forEach(function (g, gi) {
+            if (!g.gemiler.length) {
+              satirlar.push({ baslik: g.baslik, metin: "", gunNo: gi + baslangic });
+              satirlar.push({ baslik: "", metin: "Bu gün için kayıt yok", gunNo: gi + baslangic });
+              return;
+            }
+            satirlar.push({ baslik: g.baslik, metin: "", gunNo: gi + baslangic });
+            g.gemiler.forEach(function (gemi) {
+              satirlar.push({ baslik: "", metin: gemi, gunNo: gi + baslangic });
+            });
+          });
+          return satirlar;
+        }
+        var sutunlar = [gunSatirlari(gunler.slice(0, 16), 0),
+          gunSatirlari(gunler.slice(16), 16)];
+        var enUzun = Math.max(sutunlar[0].length, sutunlar[1].length, 1);
+        var satirYuk = 27, yaziBoy = 15.5;
+        satirYuk = Math.min(27, (H - ust - alt) / enUzun);
+        for (var boy = 15.5; boy >= 3.5; boy -= 0.5) {
+          yaziBoy = boy;
+          if (boy <= satirYuk * 0.8) break;
+        }
         ctx.scale(FS, FS);
         ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = "#0a2342"; ctx.fillRect(0, 0, W, 74);
@@ -46846,24 +46895,44 @@ function mpAddAsDuty(id) {
         ctx.fillStyle = "#ffffff";
         ctx.font = "700 15px 'Segoe UI', system-ui, Arial, sans-serif";
         ctx.fillText(AYLAR_UZUN[ay - 1] + " " + yil + " · Saatler KKTC saatiyledir", MX, 60);
-        var y = ust;
-        satirlar.forEach(function (satir) {
-          if (satir.baslik) {
-            ctx.fillStyle = "#eef4f9"; ctx.fillRect(MX - 6, y - yaziBoy - 2, CW + 12, satirYuk);
-            ctx.fillStyle = "#0a2342";
-            ctx.font = "800 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
-            ctx.fillText(satir.metin, MX, y);
-          } else {
-            ctx.fillStyle = "#33475a";
-            ctx.font = "400 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
-            var metin = satir.metin;
-            while (ctx.measureText(metin).width > CW - 18 && metin.length > 4) {
-              metin = metin.slice(0, -2);
+        var sutunGen = (W - MX * 2 - 24) / 2;
+        ctx.strokeStyle = "#c8d6e2"; ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, ust - yaziBoy - 6);
+        ctx.lineTo(W / 2, H - alt + 6);
+        ctx.stroke();
+        sutunlar.forEach(function (satirlar, si) {
+          var sx = MX + si * (sutunGen + 24);
+          var y = ust;
+          satirlar.forEach(function (satir) {
+            if (satir.gunNo % 2 === 0) {
+              ctx.fillStyle = "#eef4f9";
+              ctx.fillRect(sx - 6, y - yaziBoy - 3, sutunGen + 12, satirYuk);
             }
-            if (metin !== satir.metin) metin = metin.slice(0, -1) + "…";
-            ctx.fillText(metin, MX + 18, y);
-          }
-          y += satirYuk;
+            if (satir.baslik) {
+              ctx.fillStyle = "#0a2342";
+              ctx.font = "800 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
+              var baslik = satir.baslik;
+              while (ctx.measureText(baslik).width > sutunGen && baslik.length > 4) {
+                baslik = baslik.slice(0, -2);
+              }
+              if (baslik !== satir.baslik) baslik = baslik.slice(0, -1) + "…";
+              ctx.fillText(baslik, sx, y);
+            }
+            if (satir.metin) {
+              ctx.fillStyle = "#33475a";
+              ctx.font = "400 " + yaziBoy + "px 'Segoe UI', system-ui, Arial, sans-serif";
+              var metin = satir.metin;
+              var metinX = satir.baslik ? sx + ctx.measureText(satir.baslik + "  ").width : sx + 18;
+              var gemiGen2 = sx + sutunGen - metinX;
+              while (ctx.measureText(metin).width > gemiGen2 && metin.length > 4) {
+                metin = metin.slice(0, -2);
+              }
+              if (metin !== satir.metin) metin = metin.slice(0, -1) + "…";
+              ctx.fillText(metin, metinX, y);
+            }
+            y += satirYuk;
+          });
         });
         ctx.fillStyle = "#5a7486";
         ctx.font = "400 10px 'Segoe UI', system-ui, Arial, sans-serif";
@@ -47012,6 +47081,11 @@ function mpAddAsDuty(id) {
            sağa yaslı küçük düğme (Caner). */
         h += '<div class="gemi-yenile-satir">' +
           '<button type="button" class="gemi-dugme" id="gemiYenile">Yenile</button></div>';
+        /* v316 (Caner): kaynak notu bölümün en altında,
+           Kapat düğmesinin hemen üstünde. */
+        h += '<p class="gemi-not">Gemi bilgileri VesselFinder ve ' +
+          "MarineTraffic'ten alınır; saatler KKTC saatiyledir, " +
+          "gecikme olabilir.</p>";
         kap.innerHTML = h;
         var yenileBtn = document.getElementById("gemiYenile");
         if (yenileBtn) yenileBtn.addEventListener("click", function () { cek(true); });
