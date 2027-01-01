@@ -17,6 +17,19 @@ Düzen (Caner: "Engellenmeyelim"):
 Cloudflare Worker, VesselFinder'a ulaşamadığı için
 (zaman aşımı) esas kaynak bu betiktir; Worker /gemi
 uygulamada yalnızca yedek olarak kalır.
+
+MarineTraffic yedeği (Worker'daki mantık): VesselFinder
+konumu 24 saatten bayat ve mtId'si bilinen gemide, bir
+çalışmada en çok 2 gemi için MarineTraffic'e bakılır.
+Limanda bağlı (bagli) gemiye bakılmaz (Caner: "gemi
+herhangi bir limanda bekliyorsa hareket etmezse ona
+bakmayız"); yalnızca seyirde görünen ya da durumu
+bilinmeyen bayat gemiye bakılır.
+Sayfada bağlı (moored) ve liman bulunursa durum bağlı
+sayılır; engel çıkarsa durulur, aşılmaya çalışılmaz,
+eski kayıt korunur. (Erk Akdeniz ve Via Mare VesselFinder'da
+bayat "seyirde" görünürken MarineTraffic'te Taşucu'nda
+bağlıydı; Caner'in düzeltmesiyle eklendi.)
 """
 import html as html_mod
 import json
@@ -30,11 +43,11 @@ from datetime import datetime, timezone
 
 GEMILER = [
     {"ad": "DEEP KARPAZ", "imo": "8302791", "mmsi": "271055001"},
-    {"ad": "ERK AKDENIZ", "imo": "9007879", "mmsi": "271054648"},
+    {"ad": "ERK AKDENIZ", "imo": "9007879", "mmsi": "271054648", "mtId": "374179"},
     {"ad": "SAMPIYON MELEKLER", "imo": "8401145", "mmsi": "271055044"},
     {"ad": "KIBRIS YILDIZI III", "imo": "", "mmsi": "271055033"},
     {"ad": "MARIN", "imo": "8912376", "mmsi": "271055037"},
-    {"ad": "VIA MARE", "imo": "7411258", "mmsi": "271055018"},
+    {"ad": "VIA MARE", "imo": "7411258", "mmsi": "271055018", "mtId": "764307"},
     {"ad": "VIA FAMA", "imo": "7802756", "mmsi": "613517801"},
 ]
 
@@ -178,6 +191,71 @@ def sayfa_cek(adres):
         return yanit.status, yanit.read().decode("utf-8", "replace")
 
 
+def kibrisa_seyirde(g):
+    """Hedefi Kıbrıs limanı olan ve seyirde görünen gemi."""
+    hedef = (g.get("hedef") or "").lower()
+    return (g.get("durum") == "seyirde"
+            and re.search(r"famagusta|gazima|cymfg|cyfmg|kyrenia|girne",
+                          hedef) is not None)
+
+
+def marine_traffic_yedegi(gemiler, simdi_ms):
+    """Bayat konumda MarineTraffic yedeği (Worker'daki mantık).
+
+    Yalnızca konumu 24 saatten bayat ve mtId'si bilinen
+    gemide, bir çalışmada en çok 2 gemi, aralıklı bakılır.
+    Limanda bağlı (bagli) gemiye bakılmaz (Caner: "gemi
+    herhangi bir limanda bekliyorsa hareket etmezse ona
+    bakmayız"); yalnızca seyirde görünen ya da durumu
+    bilinmeyen bayat gemiye bakılır.
+    Kıbrıs'a seyirde görünen bayat gemiler önce denenir
+    (Caner: "Kıbrısa seyir halinde olanlara öncelik ver");
+    sonra diğer bayat gemiler. Bağlı (moored) ve liman
+    bulunursa durum bağlı yapılır. Engel çıkarsa durulur;
+    kayıt olduğu gibi korunur.
+    """
+    sirali = sorted(gemiler,
+                    key=lambda g: 0 if kibrisa_seyirde(g) else 1)
+    denenen = 0
+    for g in sirali:
+        if denenen >= 2:
+            break
+        tanim = next((x for x in GEMILER if x["mmsi"] == g["mmsi"]), None)
+        bayat = (not g.get("konumZaman")
+                 or simdi_ms - g["konumZaman"] > 24 * 3600000)
+        if not tanim or not tanim.get("mtId") or not bayat:
+            continue
+        if g.get("durum") == "bagli":
+            continue  # limanda bekleyen gemiye bakılmaz (Caner)
+        denenen += 1
+        time.sleep(2)  # tek tek, aralıklı
+        adres = ("https://www.marinetraffic.com/en/ais/details/ships/shipid:"
+                 + tanim["mtId"] + "/mmsi:" + tanim["mmsi"]
+                 + "/imo:" + tanim["imo"])
+        try:
+            durum_kodu, sayfa = sayfa_cek(adres)
+        except urllib.error.HTTPError as e:
+            durum_kodu, sayfa = e.code, ""
+        except Exception:
+            g["mtDurum"] = "MarineTraffic'e ulaşılamadı"
+            continue
+        if durum_kodu in (403, 429):
+            g["mtDurum"] = "MarineTraffic engel verdi; aşılmaya çalışılmadı"
+            break  # engelde dur: ısrar yok, kayıt korunur
+        metin = metin_temizle(sayfa)
+        if re.search(r"moored", metin, re.I):
+            liman = re.search(r"(Tasucu|Mersin|Famagusta|Kyrenia)",
+                              metin, re.I)
+            if liman:
+                g["durum"] = "bagli"
+                g["kaynak"] = "MarineTraffic"
+                g["liman"] = liman.group(1)
+                g["hedef"] = liman.group(1)
+                g["hiz"] = 0
+                g["konumZaman"] = simdi_ms
+                g.pop("eta", None)
+
+
 def gemileri_cek(simdi_ms):
     gemiler = []
     engel = False
@@ -207,6 +285,8 @@ def gemileri_cek(simdi_ms):
         if ayristirilan.get("hata") == "engel":
             engel = True
             break
+    if not engel:
+        marine_traffic_yedegi(gemiler, simdi_ms)
     return gemiler, engel
 
 
