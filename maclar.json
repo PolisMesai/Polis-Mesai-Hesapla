@@ -1,5 +1,5 @@
 {
- "guncelleme": "2027-01-01T14:26:13+02:00",
+ "guncelleme": "2027-01-01T14:36:30+02:00",
  "kaynak": "KTFF (ktff.org) + Radyo Futbol (skor/dakika yedeği)",
  "ligler": [
   {
@@ -2479,73 +2479,8 @@
   {
    "ad": "DIGITURK KIBRIS U17 Elit Lig",
    "slug": "u17-elit-lig-245",
-   "hafta": 13,
+   "hafta": 14,
    "maclar": [
-    {
-     "tarih": "2026-12-19",
-     "saat": "14:30",
-     "ev": "Binatlı YSK",
-     "dep": "Dumlupınar TSK",
-     "saha": "Güzelyurt Binatlı Erhan Şendur Sahası",
-     "skorEv": 1,
-     "skorDep": 0,
-     "durum": "oynandi",
-     "evLogo": "armalar/binatli-ysk.webp",
-     "depLogo": "armalar/dumlupinar-tsk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26016/26016"
-    },
-    {
-     "tarih": "2026-12-19",
-     "saat": "14:30",
-     "ev": "Çetinkaya TSK",
-     "dep": "Yenicami AK",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 4,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/cetinkaya-tsk.webp",
-     "depLogo": "armalar/yenicami-ak.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26018/26018"
-    },
-    {
-     "tarih": "2026-12-20",
-     "saat": "09:00",
-     "ev": "Göçmenköy İYSK",
-     "dep": "Gönyeli SK",
-     "saha": "Göçmenköy Sentetik Sahası",
-     "skorEv": 1,
-     "skorDep": 2,
-     "durum": "oynandi",
-     "evLogo": "armalar/gocmenkoy-iysk.webp",
-     "depLogo": "armalar/gonyeli-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26019/26019"
-    },
-    {
-     "tarih": "2026-12-20",
-     "saat": "14:30",
-     "ev": "Doğan Türk Birliği",
-     "dep": "DND L. Gençler Birliği SK",
-     "saha": "Ağırdağ Boğaz Ahmet Dayı Stadı",
-     "skorEv": 1,
-     "skorDep": 3,
-     "durum": "oynandi",
-     "evLogo": "armalar/dogan-turk-birligi.webp",
-     "depLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26015/26015"
-    },
-    {
-     "tarih": "2026-12-20",
-     "saat": "14:30",
-     "ev": "Mağusa Türk Gücü",
-     "dep": "Türk Ocağı Limasol SK",
-     "saha": "Gazimağusa Canbulat Stadı",
-     "skorEv": 7,
-     "skorDep": 1,
-     "durum": "oynandi",
-     "evLogo": "armalar/magusa-turk-gucu.webp",
-     "depLogo": "armalar/turk-ocagi-limasol-sk.webp",
-     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26017/26017"
-    },
     {
      "tarih": "2026-12-26",
      "saat": "11:30",
@@ -2793,6 +2728,71 @@
      "evLogo": "armalar/binatli-ysk.webp",
      "depLogo": "armalar/yenicami-ak.webp",
      "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26028/26028"
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "11:30",
+     "ev": "Göçmenköy İYSK",
+     "dep": "Çetinkaya TSK",
+     "saha": "Göçmenköy Sentetik Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/gocmenkoy-iysk.webp",
+     "depLogo": "armalar/cetinkaya-tsk.webp",
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26030/26030"
+    },
+    {
+     "tarih": "2027-01-09",
+     "saat": "14:30",
+     "ev": "Türk Ocağı Limasol SK",
+     "dep": "Doğan Türk Birliği",
+     "saha": "Arkın Bellapais Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/turk-ocagi-limasol-sk.webp",
+     "depLogo": "armalar/dogan-turk-birligi.webp",
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26032/26032"
+    },
+    {
+     "tarih": "2027-01-10",
+     "saat": "11:30",
+     "ev": "DND L. Gençler Birliği SK",
+     "dep": "Mağusa Türk Gücü",
+     "saha": "İskele Cumhuriyet Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/dnd-l-gencler-birligi-sk.webp",
+     "depLogo": "armalar/magusa-turk-gucu.webp",
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26031/26031"
+    },
+    {
+     "tarih": "2027-01-10",
+     "saat": "11:30",
+     "ev": "Gönyeli SK",
+     "dep": "Binatlı YSK",
+     "saha": "Gönyeli Stadı",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/gonyeli-sk.webp",
+     "depLogo": "armalar/binatli-ysk.webp",
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26034/26034"
+    },
+    {
+     "tarih": "2027-01-10",
+     "saat": "14:30",
+     "ev": "Yenicami AK",
+     "dep": "Dumlupınar TSK",
+     "saha": "Lefkoşa Attila Topaloğlu Sahası",
+     "skorEv": null,
+     "skorDep": null,
+     "durum": "oynanacak",
+     "evLogo": "armalar/yenicami-ak.webp",
+     "depLogo": "armalar/dumlupinar-tsk.webp",
+     "detay": "https://ktff.org/maclar/digiturk-kibris-u17-elit-l-26033/26033"
     }
    ]
   },
