@@ -8102,6 +8102,70 @@
       .gemi-bar .deger{text-align:right;overflow-wrap:break-word;word-break:normal;hyphens:none}
       .gemi-bar .dolgu{background:#e8b237;height:100%;border-radius:999px}
       .gemi-bar .dolgu.mavi{background:#7fd4ff}
+      /* v327 (Caner): Liman Hava Durumu'nda hava durumu
+         sitelerindeki gibi güneş/bulut/yağmur simgeleri. */
+      .gemi-hava-ozet{display:flex;align-items:center;gap:.4rem;min-width:0}
+      .gemi-hava-ozet svg,.gemi-liman-hava svg{flex:none;display:block}
+      .gemi-liman-hava{display:flex;align-items:center;gap:.65rem;margin:.65rem 0 .25rem;min-width:0}
+      .gemi-liman-hava-yazi{min-width:0;overflow-wrap:anywhere}
+      .gemi-liman-hava-yazi h4{margin:0}
+      .gemi-liman-hava-durum{color:#f0f4f7;font-weight:800;font-size:.9rem;line-height:1.35}
+      /* v331 (Caner): hava kartı başlık büyüklüğünde ince;
+         simge/sıcaklık/durum tek satırda, efekt aynen. */
+      /* Açık gök mavisi içerik zemini; yazılar koyu ve okunur. */
+      .gemi-liman-hava-sayfa{background:linear-gradient(160deg,#e0f2fe 0%,#bae6fd 55%,#7dd3fc 100%);border:1px solid #7dd3fc;border-radius:12px;padding:.4rem .55rem .45rem;margin:-.35rem -.3rem -.3rem;color:#0c2d48}
+      .gemi-liman-hava-sayfa .gemi-liman-hava-yazi h4{color:#075985}
+      .gemi-liman-hava-sayfa .gemi-liman-hava-durum{color:#082f49}
+      .gemi-liman-hava-sayfa .gemi-alt{color:#164e63}
+      .gemi-liman-hava-sayfa .gemi-not{color:#164e63}
+      .gemi-liman-hava-sayfa .gemi-bar .etiket,.gemi-liman-hava-sayfa .gemi-bar .deger{color:#0c2d48;font-weight:700}
+      .gemi-liman-hava-sayfa .gemi-bar .yol{background:rgba(255,255,255,.72);border:1px solid rgba(7,89,133,.25)}
+      .gemi-liman-hava-sayfa .gemi-bar .dolgu{background:#0284c7}
+      .gemi-liman-hava-sayfa .gemi-bar .dolgu.mavi{background:#0369a1}
+      /* v328 (Caner): seçili liman tek başına görünür;
+         liman seçimi çiplerle yapılır, varsayılan
+         Gazimağusa. Diğer limanların havası görünmez. */
+      .gemi-hava-limanlar{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.3rem;margin:0 0 .35rem;min-width:0}
+      .gemi-hava-limanlar::-webkit-scrollbar{display:none}
+      .gemi-hava-liman{flex:0 0 auto;background:rgba(255,255,255,.65);color:#075985;border:1.5px solid #0284c7;border-radius:999px;padding:.18rem .55rem;font:inherit;font-size:.78rem;line-height:1.35;font-weight:800;cursor:pointer;white-space:nowrap}
+      .gemi-hava-liman.secili{background:#075985;border-color:#075985;color:#fff}
+      .gemi-liman-hava-buyuk{display:flex;align-items:center;gap:.45rem;margin:0;min-width:0}
+      .gemi-liman-hava-buyuk .gemi-liman-hava-yazi{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .5rem}
+      .gemi-liman-hava-buyuk .gemi-alt{margin:0;font-size:.8rem;line-height:1.35;white-space:nowrap}
+      .gemi-liman-hava-sayfa .gemi-not{margin:.15rem 0}
+      .gemi-liman-hava-sicaklik{color:#082f49;font-size:1.15rem;font-weight:900;line-height:1.2;white-space:nowrap}
+      .gemi-liman-hava-buyuk .gemi-liman-hava-durum{font-size:.88rem;line-height:1.35;white-space:nowrap}
+      /* v328 (Caner): günün saatine göre değişir;
+         gündüz açık zemin/güneş, gece koyu zemin/ay
+         (Open-Meteo is_day, yoksa KKTC saati). */
+      .gemi-liman-hava-sayfa.gece{background:linear-gradient(160deg,#0b1e3a 0%,#10294d 55%,#173a63 100%);border-color:#2c4a6e;color:#e8f2fb}
+      .gemi-liman-hava-sayfa.gece .gemi-liman-hava-yazi h4{color:#7fd4ff}
+      .gemi-liman-hava-sayfa.gece .gemi-liman-hava-durum,
+      .gemi-liman-hava-sayfa.gece .gemi-liman-hava-sicaklik{color:#ffffff}
+      .gemi-liman-hava-sayfa.gece .gemi-alt,
+      .gemi-liman-hava-sayfa.gece .gemi-not{color:#b9cfe2}
+      .gemi-liman-hava-sayfa.gece .gemi-bar .etiket,
+      .gemi-liman-hava-sayfa.gece .gemi-bar .deger{color:#e8f2fb}
+      .gemi-liman-hava-sayfa.gece .gemi-bar .yol{background:rgba(255,255,255,.16);border-color:rgba(191,227,255,.35)}
+      .gemi-liman-hava-sayfa.gece .gemi-bar .dolgu{background:#facc15}
+      .gemi-liman-hava-sayfa.gece .gemi-hava-liman{background:rgba(255,255,255,.08);color:#bfe3ff;border-color:#3d6ea5}
+      .gemi-liman-hava-sayfa.gece .gemi-hava-liman.secili{background:#e8b237;border-color:#e8b237;color:#0a2342}
+      /* v329 (Caner): yağmurda damla, karda kar,
+         gök gürültülünde şimşek parlaması efekti.
+         Hafif CSS animasyonu; yazı efektin üstünde
+         ve okunur kalır, dokunmayı engellemez. */
+      .gemi-liman-hava-sayfa{position:relative;overflow:hidden}
+      .gemi-liman-hava-sayfa>*:not(.gemi-hava-efekt){position:relative;z-index:1}
+      .gemi-hava-efekt{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+      .gemi-hava-efekt i{position:absolute;top:-8%;display:block;will-change:transform}
+      .gemi-hava-efekt.yagmur i,.gemi-hava-efekt.firtina i{width:2px;height:15px;border-radius:999px;background:linear-gradient(rgba(2,132,199,0),rgba(2,132,199,.55));transform:rotate(12deg);animation:gemiYagmur .95s linear infinite}
+      .gemi-liman-hava-sayfa.gece .gemi-hava-efekt.yagmur i,.gemi-liman-hava-sayfa.gece .gemi-hava-efekt.firtina i{background:linear-gradient(rgba(186,230,253,0),rgba(186,230,253,.65))}
+      .gemi-hava-efekt.kar i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 4px rgba(125,211,252,.8);animation:gemiKar 6s linear infinite}
+      .gemi-hava-efekt.firtina::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 12%,rgba(254,240,138,.85),rgba(254,240,138,0) 55%);opacity:0;animation:gemiSimsek 6s linear infinite}
+      @keyframes gemiYagmur{to{transform:translate3d(-2.2rem,19rem,0) rotate(12deg)}}
+      @keyframes gemiKar{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(.8rem,4.75rem,0)}50%{transform:translate3d(-.6rem,9.5rem,0)}75%{transform:translate3d(.8rem,14.25rem,0)}100%{transform:translate3d(0,19rem,0)}}
+      @keyframes gemiSimsek{0%,88%,92%,96%,100%{opacity:0}90%,94%{opacity:.75}}
+      @media (prefers-reduced-motion:reduce){.gemi-hava-efekt{display:none}}
       /* v284: Liman Yoğunluğu'nda gemi adları çubuk hizasında, alt satıra geçer */
       .gemi-yogunluk-isimler{color:#c7d2dc;font-size:.82rem;line-height:1.4;margin:-.05rem 0 .35rem calc(7.4rem + .45rem);overflow-wrap:break-word}
       .gemi-iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem}
@@ -45501,6 +45565,7 @@ function mpAddAsDuty(id) {
       var acikGemi = null; /* tek açık gemi alt başlığı (v282) */
       var seciliGun = null; /* v309: takvimde seçili gün (KKTC, YYYY-AA-GG) */
       var aylikAy = null; /* v309: Aylık Liste'de gösterilen ay {yil, ay} */
+      var seciliHavaLiman = "Gazimağusa"; /* v328: Liman Hava Durumu'nda seçili liman */
       var cekiliyor = false;
 
       function kaydet() {
@@ -45679,7 +45744,7 @@ function mpAddAsDuty(id) {
       /* Katlanır alt başlık: kapalı gelir, dokununca açılır;
          aynı grupta biri açılınca diğerleri kapanır. İçerik
          mevcut .gemi-bolum HTML'idir; dış kabuk ve h3 soyulur. */
-      function katlanir(baslik, ozet, grup, icHtml) {
+      function katlanir(baslik, ozet, grup, icHtml, ozetHtml) {
         var anahtar = grup + "|" + baslik;
         var acik = !!acikKatlar[anahtar];
         var ic = String(icHtml)
@@ -45690,7 +45755,8 @@ function mpAddAsDuty(id) {
           '<button type="button" class="gemi-katla-baslik" data-kat="' + esc(anahtar) +
           '" aria-expanded="' + (acik ? "true" : "false") + '">' +
           '<span><span class="gemi-katla-ad">' + esc(baslik) + "</span>" +
-          (ozet ? '<span class="gemi-katla-ozet" style="display:block">' + esc(ozet) + "</span>" : "") +
+          (ozetHtml ? '<span class="gemi-katla-ozet" style="display:block">' + ozetHtml + "</span>"
+            : ozet ? '<span class="gemi-katla-ozet" style="display:block">' + esc(ozet) + "</span>" : "") +
           '</span><span class="gemi-katla-ok" aria-hidden="true">' + (acik ? "\u25b4" : "\u25be") + "</span></button>" +
           '<div class="gemi-katla-govde"' + (acik ? "" : " hidden") + ">" + ic + "</div></div>";
       }
@@ -46609,25 +46675,125 @@ function mpAddAsDuty(id) {
           })() + "</div></div>";
         return h;
       }
-      function havaHtml(grup) {
-        var h = '<div class="gemi-bolum"><h3>Liman Hava Durumu</h3>';
-        if (!durum.hava) {
-          return katlanir("Liman Hava Durumu", "Hava durumu henüz alınamadı", grup || "ana",
-            h + '<p class="gemi-not">Hava durumu henüz alınamadı.</p></div>');
+      /* v327 (Caner): liman havası hava durumu sitelerindeki
+         gibi simgeli; simgeler gömülü SVG, dosya büyümez.
+         Durum Open-Meteo weather_code değerinden gelir;
+         kod yoksa durum uydurulmaz, nötr bulut görünür. */
+      function limanHavaBilgi(v) {
+        var kod = v && v.kod != null ? Number(v.kod) : null;
+        if (kod === 0) return { ad: v.gunduz === 0 ? "Açık" : "Güneşli",
+          simge: v.gunduz === 0 ? "ay" : "gunes" };
+        if (kod === 1 || kod === 2) return { ad: "Parçalı bulutlu",
+          simge: v.gunduz === 0 ? "parcaliGece" : "parcali" };
+        if (kod === 3) return { ad: "Bulutlu", simge: "bulut" };
+        if (kod === 45 || kod === 48) return { ad: "Sisli", simge: "sis" };
+        if (kod >= 51 && kod <= 57) return { ad: "Çisenti", simge: "yagmur" };
+        if ((kod >= 61 && kod <= 67) || (kod >= 80 && kod <= 82))
+          return { ad: "Yağmurlu", simge: "yagmur" };
+        if ((kod >= 71 && kod <= 77) || kod === 85 || kod === 86)
+          return { ad: "Karlı", simge: "kar" };
+        if (kod >= 95) return { ad: "Gök gürültülü sağanak", simge: "firtina" };
+        return { ad: "Hava durumu", simge: "bulut" };
+      }
+      function limanHavaSimge(simge, boy, ad) {
+        boy = boy || 42;
+        var bulut = '<path d="M20 47h27a11 11 0 0 0 1-22 16 16 0 0 0-30-3A12 12 0 0 0 20 47z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round"/>';
+        var bulutUst = '<path d="M20 40h27a11 11 0 0 0 1-22 16 16 0 0 0-30-3A12 12 0 0 0 20 40z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round"/>';
+        var ic = "";
+        if (simge === "gunes")
+          ic = '<g stroke="#f59e0b" stroke-width="4" stroke-linecap="round"><path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5"/></g><circle cx="32" cy="32" r="12" fill="#facc15" stroke="#f59e0b" stroke-width="2.5"/>';
+        else if (simge === "ay")
+          ic = '<path d="M45 47A21 21 0 1 1 17 19a17 17 0 0 0 28 28z" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>';
+        else if (simge === "parcali")
+          ic = '<g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"><path d="M22 5v5M5 22h5M10 10l3.5 3.5M34 10l-3.5 3.5"/></g><circle cx="22" cy="22" r="9" fill="#facc15" stroke="#f59e0b" stroke-width="2.5"/><path d="M25 52h24a10 10 0 0 0 1-20 15 15 0 0 0-28-2A11 11 0 0 0 25 52z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round"/>';
+        else if (simge === "parcaliGece")
+          ic = '<path d="M36 5a14 14 0 1 0 9 24A17 17 0 0 1 36 5z" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 52h24a10 10 0 0 0 1-20 15 15 0 0 0-28-2A11 11 0 0 0 25 52z" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5" stroke-linejoin="round"/>';
+        else if (simge === "yagmur")
+          ic = bulutUst + '<g stroke="#38bdf8" stroke-width="4" stroke-linecap="round"><path d="M24 47l-3 8M34 47l-3 8M44 47l-3 8"/></g>';
+        else if (simge === "kar")
+          ic = bulutUst + '<g stroke="#bae6fd" stroke-width="3" stroke-linecap="round"><path d="M23 47v9M19 49.5l8 4M27 49.5l-8 4M41 47v9M37 49.5l8 4M45 49.5l-8 4"/></g>';
+        else if (simge === "firtina")
+          ic = bulutUst + '<path d="M35 39L25 55h8l-4 9 14-18h-9l5-7z" fill="#facc15" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/>';
+        else if (simge === "sis")
+          ic = bulutUst + '<g stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"><path d="M17 49h34M23 57h24"/></g>';
+        else ic = bulut;
+        return '<svg width="' + boy + '" height="' + boy + '" viewBox="0 0 64 64" role="img" aria-label="' +
+          esc(ad || "Hava durumu") + '"><title>' + esc(ad || "Hava durumu") + "</title>" + ic + "</svg>";
+      }
+      /* v329 (Caner): yağmur/kar/gök gürültülü
+         durumunda hafif efekt katmanı. */
+      function limanHavaEfekt(simge) {
+        if (simge !== "yagmur" && simge !== "kar" &&
+            simge !== "firtina") return "";
+        var adet = simge === "kar" ? 14 : 16, h =
+          '<div class="gemi-hava-efekt ' + simge +
+          '" aria-hidden="true">';
+        for (var i = 0; i < adet; i++) {
+          var sol = (i * 37 + 7) % 100;
+          var gecikme = -(i * 0.37);
+          var sure = simge === "kar"
+            ? 5 + (i % 5) * 0.7 : 0.8 + (i % 4) * 0.12;
+          h += '<i style="left:' + sol +
+            "%;animation-delay:" + gecikme.toFixed(2) +
+            "s;animation-duration:" + sure.toFixed(2) + 's"></i>';
         }
+        return h + "</div>";
+      }
+      function havaHtml(grup) {
+        /* v328 (Caner): seçili liman tek başına büyük
+           simge/sıcaklık/durum/rüzgâr ile görünür;
+           diğer limanların havası görünmez. Seçim
+           çiplerle yapılır, varsayılan Gazimağusa. */
+        if (!LIMANLAR[seciliHavaLiman]) seciliHavaLiman = "Gazimağusa";
+        var secim = '<div class="gemi-hava-limanlar" role="group" ' +
+          'aria-label="Liman seçimi">';
         Object.keys(LIMANLAR).forEach(function (ad) {
-          var v = durum.hava[ad];
-          h += "<h4>" + esc(ad.toLocaleUpperCase("tr-TR")) + '</h4><div class="gemi-alt">' +
-            (v ? ("Sıcaklık " + Math.round(v.sicaklik) + "°C · Rüzgâr " +
-              Math.round(v.ruzgar) + " km/saat" +
-              (v.dalga != null ? " · Dalga " + v.dalga.toFixed(1).replace(".", ",") + " m" : ""))
-              : "Bilgi yok") + "</div>";
-          if (v) h += bar("Rüzgâr", v.ruzgar, 80, Math.round(v.ruzgar) + " km/saat", true);
+          var secili = ad === seciliHavaLiman;
+          secim += '<button type="button" class="gemi-hava-liman' +
+            (secili ? " secili" : "") + '" data-hava-liman="' + esc(ad) +
+            '" aria-pressed="' + (secili ? "true" : "false") + '">' +
+            esc(ad) + "</button>";
         });
-        var ilk = durum.hava["Gazimağusa"];
-        var ozet = ilk ? "Gazimağusa " + Math.round(ilk.sicaklik) + "°C · rüzgâr " +
-          Math.round(ilk.ruzgar) + " km/saat" : "Liman liman sıcaklık, rüzgâr, dalga";
-        return katlanir("Liman Hava Durumu", ozet, grup || "ana", h + "</div>");
+        secim += "</div>";
+        var v = durum.hava ? durum.hava[seciliHavaLiman] : null;
+        /* Gündüz/gece: is_day varsa o, yoksa KKTC saati
+           (06.00-19.00 gündüz sayılır). */
+        var gece;
+        if (v && v.gunduz != null) gece = v.gunduz === 0;
+        else {
+          var kktcSaat = kktcParcalar(Date.now()).saat;
+          gece = kktcSaat < 6 || kktcSaat >= 19;
+        }
+        var bilgi = limanHavaBilgi(v
+          ? Object.assign({}, v, { gunduz: gece ? 0 : 1 }) : v);
+        var h = '<div class="gemi-bolum"><h3>Liman Hava Durumu</h3>' +
+          '<div class="gemi-liman-hava-sayfa' + (gece ? " gece" : "") +
+          '">' + (v ? limanHavaEfekt(bilgi.simge) : "") + secim;
+        if (!v) {
+          h += '<p class="gemi-not">Hava durumu henüz alınamadı.</p>';
+        } else {
+          /* v331: simge/sıcaklık/durum tek satırda;
+             seçili liman çipte belli, rüzgâr çubuğu yok. */
+          h += '<div class="gemi-liman-hava-buyuk">' +
+            limanHavaSimge(bilgi.simge, 30, bilgi.ad) +
+            '<div class="gemi-liman-hava-yazi">' +
+            '<span class="gemi-liman-hava-sicaklik">' +
+            Math.round(v.sicaklik) + "°C</span>" +
+            '<span class="gemi-liman-hava-durum">' + esc(bilgi.ad) +
+            '</span><span class="gemi-alt">Rüzgâr ' +
+            Math.round(v.ruzgar) + " km/saat" +
+            (v.dalga != null ? " · Dalga " +
+              v.dalga.toFixed(1).replace(".", ",") + " m" : "") +
+            "</span></div></div>";
+        }
+        var ozet = v ? seciliHavaLiman + " " + Math.round(v.sicaklik) +
+          "°C · " + bilgi.ad + " · rüzgâr " + Math.round(v.ruzgar) +
+          " km/saat" : "Hava durumu henüz alınamadı";
+        var ozetHtml = v ? '<span class="gemi-hava-ozet">' +
+          limanHavaSimge(bilgi.simge, 24, bilgi.ad) +
+          "<span>" + esc(ozet) + "</span></span>" : "";
+        return katlanir("Liman Hava Durumu", ozet, grup || "ana",
+          h + "</div></div>", ozetHtml);
       }
 
       function karsilastirmaGrafikHtml() {
@@ -47190,6 +47356,13 @@ function mpAddAsDuty(id) {
         kap.querySelectorAll("[data-gemi-pdf]").forEach(function (b) {
           b.addEventListener("click", function () { aylikPdfAl(); });
         });
+        /* v328: liman hava seçimi; seçili liman tek görünür */
+        kap.querySelectorAll("[data-hava-liman]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            seciliHavaLiman = b.getAttribute("data-hava-liman");
+            ciz();
+          });
+        });
         takvimSeciliyeKaydir();
       }
       /* v293: çizimde beklenmedik hata olursa saklı bilgi
@@ -47220,12 +47393,13 @@ function mpAddAsDuty(id) {
       }
 
       function havaCek() {
-        if (Date.now() - durum.havaZaman < CEKIM_ARALIK && durum.hava) return;
+        if (Date.now() - durum.havaZaman < CEKIM_ARALIK && durum.hava &&
+            durum.hava["Gazimağusa"] && durum.hava["Gazimağusa"].kod != null) return;
         var adlar = Object.keys(LIMANLAR);
         var lat = adlar.map(function (a) { return LIMANLAR[a].lat; }).join(",");
         var lon = adlar.map(function (a) { return LIMANLAR[a].lon; }).join(",");
         var havaUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + lat +
-          "&longitude=" + lon + "&current=temperature_2m,wind_speed_10m&timezone=Europe%2FNicosia";
+          "&longitude=" + lon + "&current=temperature_2m,wind_speed_10m,weather_code,is_day&timezone=Europe%2FNicosia";
         var dalgaUrl = "https://marine-api.open-meteo.com/v1/marine?latitude=" + lat +
           "&longitude=" + lon + "&current=wave_height&timezone=Europe%2FNicosia";
         Promise.all([
@@ -47241,6 +47415,7 @@ function mpAddAsDuty(id) {
             var c = havaListe[i] && havaListe[i].current;
             if (!c) return;
             yeni[ad] = { sicaklik: c.temperature_2m, ruzgar: c.wind_speed_10m,
+              kod: c.weather_code, gunduz: c.is_day,
               dalga: dalgaListe[i] && dalgaListe[i].current
                 ? dalgaListe[i].current.wave_height : null };
           });
