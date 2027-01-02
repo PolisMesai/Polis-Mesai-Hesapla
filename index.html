@@ -5826,17 +5826,25 @@
         background: #1c3a58; color: #ffffff;
         border-color: #c0cad2;
       }
+      /* TOPLAM kutusu ek mesai tutar kutusuyla aynı yeşil;
+         Açıklama sayfayla uyumlu lacivert, Kapat altın. */
       #enteredCard .entered-total {
-        background: #0a2342; color: #ffffff;
-        border: 1.5px solid #c0cad2;
+        background: #14432e; color: #4ade80;
+        border: 1.5px solid #7fd6a4;
       }
       #enteredCard .entered-total .total-earn,
-      #enteredCard .entered-total .total-value { color: #ffffff; }
-      #enteredCard .collapse-close-btn {
+      #enteredCard .entered-total .total-value { color: #4ade80; }
+      #enteredCard .entered-explain-btn {
         background: #0a2342; color: #ffffff;
         border: 1.5px solid #c0cad2;
       }
-      #enteredCard .collapse-close-btn:active { background: #1c3a58; }
+      #enteredCard .entered-explain-btn:active { background: #1c3a58; }
+      #enteredCard .collapse-close-btn:not(.entered-explain-btn) {
+        background: #e8b237; color: #0a141f;
+        border: 1.5px solid #e8b237;
+      }
+      #enteredCard .collapse-close-btn:not(.entered-explain-btn):active { background: #d9a521; }
+      #enteredCard .collapse-close-btn:not(.entered-explain-btn):focus-visible { outline-color: #e8b237; }
       #enteredCard .entered-explain {
         background: #0a2342; color: #f0f4f7;
         border-color: #c0cad2;
@@ -46465,7 +46473,8 @@ function mpAddAsDuty(id) {
         { ad: "KIBRIS YILDIZI III", imo: "", mmsi: "271055033" },
         { ad: "MARIN", imo: "8912376", mmsi: "271055037" },
         { ad: "VIA MARE", imo: "7411258", mmsi: "271055018" },
-        { ad: "VIA FAMA", imo: "7802756", mmsi: "613517801" }
+        { ad: "VIA FAMA", imo: "7802756", mmsi: "613517801" },
+        { ad: "MERT L", imo: "8818300", mmsi: "613992601" }
       ];
       var LIMANLAR = {
         "Gazimağusa": { lat: 35.12, lon: 33.95 },
@@ -47540,7 +47549,8 @@ function mpAddAsDuty(id) {
         var DUZGUN_AD = { "DEEP KARPAZ": "Deep Karpaz", "ERK AKDENIZ": "Erk Akdeniz",
           "SAMPIYON MELEKLER": "Sampiyon Melekler",
           "KIBRIS YILDIZI III": "Kıbrıs Yıldızı III", "MARIN": "Marin",
-          "VIA MARE": "Via Mare", "VIA FAMA": "Via Famagusta" };
+          "VIA MARE": "Via Mare", "VIA FAMA": "Via Famagusta",
+          "MERT L": "Mert L" };
         GEMILER.forEach(function (x) {
           var g = durum.guncel[x.mmsi];
           if (!g) return;
