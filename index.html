@@ -64,6 +64,7 @@
         --leave-bg: #ffe0b2;
         --leave-ink: #bf360c;
         --leave-frame: #9c4a00;
+        --bday-ink: #c2185b; --bday-dot: #c2185b;
         --good-soft: #e2f4e8;
         --warn: #9a6206;
         --warn-soft: #fdf0d5;
@@ -115,6 +116,7 @@
           --leave-bg: #5c3608;
           --leave-ink: #ffb74d;
           --leave-frame: #ffcc80;
+          --bday-ink: #f48fb1; --bday-dot: #c2185b;
           --warn: #f2c879;
           --warn-soft: #453311;
           --pending-bg: #0e3552;
@@ -153,7 +155,7 @@
         --primary: #e8b237; --primary-dark: #f2c94c; --primary-soft: #123a75;
         --duty-selected-bg: #f2c94c; --duty-selected-ink: #0a1630; --duty-selected-sub: #3a2f10;
         --accent: #5ec7e8; --good: #7fd79b; --worked-color: #4a3a10; --worked-num: #f6dc8a;
-        --leave-bg: #5c3608; --leave-ink: #ffb74d; --leave-frame: #ffcc80;
+        --leave-bg: #5c3608; --leave-ink: #ffb74d; --leave-frame: #ffcc80; --bday-ink: #f48fb1; --bday-dot: #c2185b;
         --good-soft: #123f2a; --warn: #f2c879; --warn-soft: #453311;
         --pending-bg: #123a75; --pending-ink: #5ec7e8; --danger: #f2a19c; --holiday: #ce93d8;
         --chart-normal-1: #5ec7e8; --chart-normal-2: #0f7fc4; --chart-excess-1: #ffcdd2; --chart-excess-2: #ef5350;
@@ -177,7 +179,7 @@
         --primary: #0a2a5e; --primary-dark: #0a2a5e; --primary-soft: #efe6cf;
         --duty-selected-bg: #fdf0d5; --duty-selected-ink: #0a2a5e; --duty-selected-sub: #44557a;
         --accent: #9c6a0e; --good: #1b7a43; --worked-color: #f7ddb6; --worked-num: #84530b;
-        --leave-bg: #ffe0b2; --leave-ink: #bf360c; --leave-frame: #9c4a00;
+        --leave-bg: #ffe0b2; --leave-ink: #bf360c; --leave-frame: #9c4a00; --bday-ink: #c2185b; --bday-dot: #c2185b;
         --good-soft: #e2f4e8; --warn: #9a6206; --warn-soft: #fdf0d5;
         --pending-bg: #fffdf7; --pending-ink: #18659e; --danger: #b3261e; --holiday: #7b1fa2;
         --chart-normal-1: #f2c94c; --chart-normal-2: #d99a00; --chart-excess-1: #ef9a9a; --chart-excess-2: #e53935;
@@ -581,18 +583,19 @@
       /* Net maaş kutusu ek mesai kutusuyla aynı renktedir:
          açık yeşil zemin, yeşil çerçeve (boş girişte de,
          "✓ Net maaş girildi" hâlinde de). */
-      .salary-input-box { background: #0a2342; border: 1.5px solid #c0cad2; }
+      .salary-input-box { background: #14432e; border: 1.5px solid #7fd6a4; }
       .salary-field { flex: 1 1 auto; min-width: 0; display: flex; }
       .salary-field input {
         width: 100%; min-width: 0; height: 2.5rem; min-height: 2.5rem;
-        padding: 4px 5px; border: 0; border-radius: 9px; background: transparent;
+        padding: 4px 5px; border: 0; border-radius: 9px; background: #14432e; color: #4ade80;
         font-size: clamp(1rem, 4.6vw, 1.15rem); font-weight: 900; letter-spacing: .2px;
       }
-      .salary-field input:focus { outline: 2px solid var(--accent); outline-offset: 2px; background: var(--card); }
+      .salary-field input:focus { outline: 2px solid #7fd6a4; outline-offset: 2px; background: #14432e; }
+      .salary-field input::placeholder { color: #a7d8bb; }
       /* Kilit kapalıyken kutuda tutar görünmez; onay yazısıyla
          durur. Kilit açılınca tutar kutuda görünür. */
       .salary-field input.salary-entered {
-        color: #ffffff; cursor: pointer; letter-spacing: 0;
+        color: #4ade80; background: #14432e; cursor: pointer; letter-spacing: 0;
         font-size: clamp(.78rem, 3.4vw, .98rem); white-space: nowrap;
       }
       .salary-money-box .salary-save {
@@ -798,9 +801,9 @@
       .salary-total[hidden] { display: none !important; }
       .salary-total-label { margin-bottom: 5px; }
       .salary-total-box {
-        background: #0a2342;
-        border: 1.5px solid #c0cad2;
-        font-weight: 900; color: #ffffff; font-size: 1rem;
+        background: #14432e;
+        border: 1.5px solid #7fd6a4;
+        font-weight: 900; color: #4ade80; font-size: 1rem;
         /* Büyük Gizle düğmesi dar telefonda tutarla sığmazsa
            (örn. "Bekleniyor…" hâlinde) alt satırda sağa geçer;
            kutu taşmaz, tutarla çakışmaz. Normalde tek satırdır
@@ -867,7 +870,7 @@
       }
       /* Ek mesai ücret rakamları her yerde belirgin kalındır (900):
          ana kutudaki tutar, görev listesindeki ₺ tutarları ve TOPLAM. */
-      .salary-total .earn-digital { font-weight: 900; letter-spacing: .2px; color: #ffffff; }
+      .salary-total .earn-digital { font-weight: 900; letter-spacing: .2px; color: #4ade80; }
       .duty-earn, .entered-total .total-earn { font-weight: 900; }
       .salary-msg { margin-top: 5px; font-size: .84rem; line-height: 1.35; font-weight: 600; }
       .salary-msg:empty { display: none; }
@@ -1960,23 +1963,15 @@
           width: 26px; height: 26px; top: calc(50% + 3px);
         }
       }
-      .cal-day .dnum.leave-num { color: #e65100; }
-      .cal-day .dnum.bday { color: #c2185b; }
-      @media (min-width: 0px) /* v257 tek koyu mod: telefon modu görünümü değiştirmez */ {
-        .cal-day .dnum.leave-num { color: #ffb74d; }
-        .cal-day .dnum.bday { color: #f48fb1; }
-      }
+      .cal-day .dnum.leave-num { color: var(--leave-ink); }
+      .cal-day .dnum.bday { color: var(--bday-ink); }
       /* Bilgi yazıları etiketsiz, yalnızca renkli küçük yazı */
       .cal-day .tag.info-leave, .cal-day .tag.info-bday, .cal-day .tag.info-rem {
         background: transparent; padding: 0 1px; font-weight: 800;
       }
-      .cal-day .tag.info-leave { color: #e65100; }
+      .cal-day .tag.info-leave { color: var(--leave-ink); }
       .cal-day .tag.info-rem { text-shadow: 0 1px 2px rgba(0, 0, 0, .65), 0 0 3px rgba(0, 0, 0, .45); }
-      .cal-day .tag.info-bday { color: #c2185b; }
-      @media (min-width: 0px) /* v257 tek koyu mod: telefon modu görünümü değiştirmez */ {
-        .cal-day .tag.info-leave { color: #ffb74d; }
-        .cal-day .tag.info-bday { color: #f48fb1; }
-      }
+      .cal-day .tag.info-bday { color: var(--bday-ink); }
       /* Yıllık izin günü: hücrenin arka planı açık turuncu
          tonla dolar (hafta sonu ve bugün arka planının yerine
          geçer; bugünün çerçevesi ve resmî tatil çerçevesi
@@ -2024,7 +2019,7 @@
         box-sizing: border-box;
       }
       .legend .lg-dot-leave { background: #e65100; }
-      .legend .lg-dot-bday { background: #c2185b; }
+      .legend .lg-dot-bday { background: var(--bday-dot); }
       .legend .lg-dot-rem { background: #7b1fa2; }
       .legend .lg-dot-leave { background: var(--leave-bg); border: 1.5px solid var(--leave-ink); box-sizing: border-box; }
       .cal-day { -webkit-touch-callout: none; }
@@ -2158,6 +2153,17 @@
       .calset-section-body[hidden] { display: none !important; }
       .calset-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .calset-actions .btn { flex: 1 1 160px; }
+      /* Bu Ayı Varsayılana Döndür onayı (v350): yanlışlıkla
+         basılırsa önce sorulur; Vazgeç hiçbir şeyi değiştirmez */
+      .cal-reset-confirm {
+        margin-top: 10px; padding: 12px;
+        border: 1px solid #c0cad2; border-radius: 14px;
+        background: #0a2342; color: #ffffff;
+      }
+      .cal-reset-confirm[hidden] { display: none !important; }
+      .cal-reset-confirm p { margin: 0 0 10px; font-size: .95rem; line-height: 1.45; font-weight: 700; color: #ffffff; }
+      .cal-reset-confirm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cal-reset-confirm-row .btn { flex: 1 1 140px; min-height: 48px; }
       .calset-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
       .calset-grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; }
       .calset-list { display: grid; gap: 7px; margin-top: 10px; }
@@ -2282,6 +2288,65 @@
 
       /* Ay ay grafik: her ay için iki ayrı yatay çubuk (normal + fazla), küçük ve sade */
       .monthly-chart { margin: 2px 0 14px; }
+      /* v356: yıllık grafikte sağa sola kayan yıl şeridi;
+         seçili yıl Ocak-Aralık aylarıyla gösterilir. */
+      .monthly-year-strip {
+        display: flex; gap: 8px; overflow-x: auto;
+        padding: 2px 2px 10px; margin-bottom: 4px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .monthly-year-strip::-webkit-scrollbar { display: none; }
+      .monthly-year-btn {
+        flex: 0 0 auto; min-width: 4.6rem; padding: 8px 14px;
+        border: 1.5px solid var(--silver); border-radius: 999px;
+        background: #0a2342; color: #ffffff;
+        font: inherit; font-weight: 800; font-size: .95rem;
+        cursor: pointer; white-space: nowrap;
+      }
+      .monthly-year-btn.selected {
+        background: var(--silver); border-color: var(--silver);
+        color: #0a2342;
+      }
+      /* v360: aylık grafiklerin üstünde tek ince şeritte
+         ay+yıl kaydırma; seçili ay gümüş hap içinde ortada. */
+      .donut-month-strip {
+        display: flex; gap: 6px; overflow-x: auto;
+        padding: 2px 2px 8px; margin-bottom: 2px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+      }
+      .donut-month-strip::-webkit-scrollbar { display: none; }
+      .donut-month-btn {
+        flex: 0 0 auto; padding: 6px 12px;
+        border: 1.5px solid var(--silver); border-radius: 999px;
+        background: #0a2342; color: #ffffff;
+        font: inherit; font-weight: 800; font-size: .88rem;
+        cursor: pointer; white-space: nowrap;
+      }
+      .donut-month-btn.selected {
+        background: var(--silver); border-color: var(--silver);
+        color: #0a2342;
+      }
+      .donut-month-secili {
+        margin: 0 0 8px; font-size: .85rem; font-weight: 700;
+        color: var(--ink-soft); text-align: center;
+      }
+      /* v357: O Yıl Gidilen Tüm Görevler grafiği; yıllık
+         grafiğin üstünde, seçili yılda mavi tikli ve bitişi
+         geçmiş görevler ada göre, çoktan aza çubuklarla. */
+      .year-duty-chart { margin: 2px 0 16px; }
+      .year-duty-title { margin: 4px 0 4px; font-size: 1.02rem; font-weight: 900; color: var(--ink); line-height: 1.35; }
+      .year-duty-desc { margin: 0 0 9px; font-size: .88rem; font-weight: 600; line-height: 1.45; color: var(--ink-soft); }
+      .year-duty-row { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 3.8rem; gap: .6rem; align-items: center; padding: 6px 0; }
+      .year-duty-row + .year-duty-row { border-top: 1px solid var(--line); }
+      .year-duty-name { font-size: .85rem; font-weight: 700; color: var(--ink); line-height: 1.3; overflow-wrap: break-word; }
+      .year-duty-track { position: relative; height: 12px; border-radius: 999px; background: var(--primary-soft); min-width: 0; }
+      .year-duty-fill { position: absolute; left: 0; top: 0; height: 100%; min-width: 4px; border-radius: 999px; background: linear-gradient(90deg, var(--chart-normal-1), var(--chart-normal-2)); }
+      .year-duty-count { font-size: .85rem; font-weight: 800; color: var(--ink); text-align: right; white-space: nowrap; }
+      @media (max-width: 420px) {
+        .year-duty-row { grid-template-columns: 6.1rem minmax(0, 1fr) 3.4rem; gap: .45rem; }
+        .year-duty-name, .year-duty-count { font-size: .8rem; }
+      }
       .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .78rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
       .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
       .chart-legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; flex: 0 0 auto; }
@@ -3387,17 +3452,16 @@
       .remind-manage-stop:focus-visible { outline: 3px solid #c62828; outline-offset: 2px; }
       .remind-manage-chev { flex: 0 0 auto; font-weight: 900; color: #54656f; font-size: 1.15rem; }
       .remind-empty { font-size: .93rem; line-height: 1.5; color: #54656f; background: #ffffff; border: 1.5px solid #d1d7db; border-radius: 12px; padding: 10px 12px; }
-      /* Yönetim bölümünün gövdesi WhatsApp sohbet beji zemin;
-         satırlar beyaz kartlar hâlinde durur. Bölüm başlığı
-         siteyle uyumlu hâliyle aynen kalır. */
+      /* v355: PAYLAŞIM HATIRLATMALARI gövdesi sayfayla uyumlu
+         (lacivert/gümüş/beyaz); Kapat diğer Kapat düğmeleriyle aynı. */
       #shareRemBody {
-        background: #ece5dd; border-radius: 12px; padding: 10px;
+        background: #142839; border-radius: 12px; padding: 10px;
       }
       #shareRemBody .collapse-close-btn {
-        background: #ffffff; color: #075e54; border: 1.5px solid #d1d7db;
+        background: #0a2342; color: #ffffff; border: 1.5px solid #c0cad2;
       }
-      #shareRemBody .collapse-close-btn:active { background: #f0f2f5; }
-      #shareRemBody .collapse-close-btn:focus-visible { outline: 3px solid #128c7e; outline-offset: 2px; }
+      #shareRemBody .collapse-close-btn:active { background: #1c3a58; }
+      #shareRemBody .collapse-close-btn:focus-visible { outline: 2px solid #c0cad2; outline-offset: 2px; }
 
       /* Paylaşım sayfalarında karanlık kip: WhatsApp koyu tonları
          (koyu zemin, koyu başlık/kartlar, açık yazılar) */
@@ -3464,16 +3528,16 @@
         .remind-later-btn:focus-visible, .remind-stop-btn:focus-visible { outline-color: #00a884; }
         .entered-remind { color: #00a884; }
         .entered-remind:focus-visible { outline-color: #00a884; }
-        #shareRemBody { background: #0a141f; }
-        #shareRemBody .collapse-close-btn { background: #123a75; color: #e9edef; border-color: #2a3942; }
-        #shareRemBody .collapse-close-btn:active { background: #17457f; }
-        #shareRemBody .collapse-close-btn:focus-visible { outline-color: #00a884; }
-        .remind-manage-row { background: #123a75; color: #e9edef; border-color: #2a3942; }
-        .remind-manage-row:focus-visible { outline-color: #00a884; }
-        .remind-manage-sub { color: #00a884; }
-        .remind-manage-stop { background: #123a75; color: #ef5350; border-color: #ef5350; }
-        .remind-manage-chev { color: #8696a0; }
-        .remind-empty { background: #123a75; color: #aebac1; border-color: #2a3942; }
+        #shareRemBody { background: #142839; }
+        #shareRemBody .collapse-close-btn { background: #0a2342; color: #ffffff; border-color: #c0cad2; }
+        #shareRemBody .collapse-close-btn:active { background: #1c3a58; }
+        #shareRemBody .collapse-close-btn:focus-visible { outline-color: #c0cad2; }
+        .remind-manage-row { background: #0a2342; color: #ffffff; border-color: #c0cad2; }
+        .remind-manage-row:focus-visible { outline-color: #c0cad2; }
+        .remind-manage-sub { color: #c0cad2; }
+        .remind-manage-stop { background: #0a2342; color: #ffffff; border-color: #c0cad2; }
+        .remind-manage-chev { color: #c0cad2; }
+        .remind-empty { background: #0a2342; color: #f0f4f7; border-color: #c0cad2; }
       }
 
       /* Görev Ekle sayfası: alttan açılan panel */
@@ -5433,6 +5497,18 @@
         border: 1.5px solid #c0cad2;
       }
       #notesCard .btn:active { background: #123a75; color: #ffffff; }
+      /* v359: Notu ekle ve Kapat, diğer düğmelerle aynı renklerde
+         (lacivert zemin, beyaz yazı, gümüş kenar); basılı hâli de
+         diğer Kapat düğmeleriyle aynı. */
+      #notesCard #addNoteBtn,
+      #notesCard .collapse-close-btn {
+        background: #0a2342; color: #ffffff;
+        border: 1.5px solid #c0cad2;
+      }
+      #notesCard #addNoteBtn:active,
+      #notesCard .collapse-close-btn:active { background: #1c3a58; color: #ffffff; }
+      #notesCard #addNoteBtn:focus-visible,
+      #notesCard .collapse-close-btn:focus-visible { outline: 2px solid #c0cad2; outline-offset: 2px; }
       #notesCard .note-official-warning {
         background: #0a2342; border-color: #c0cad2; color: #f0f4f7;
       }
@@ -8374,6 +8450,11 @@
       #enteredCard>.collapse-toggle,#fxSection>.collapse-toggle{background:#0a2342;color:#ffffff;border:1px solid #c0cad2;border-radius:12px;outline:none;box-shadow:none;padding:10px 12px}
       #enteredCard>.collapse-toggle .title-icon{color:#ffffff}
       #enteredCard>.collapse-toggle .collapse-icon,#fxSection>.collapse-toggle .collapse-icon{background:transparent;border:1px solid #c0cad2;color:#ffffff}
+      /* v353: KALAN bölümünde hoparlör ve daktilo imleci sayfayla
+         uyumlu; altın yok (lacivert/beyaz/gümüş, imleç açık mavi). */
+      #planCard .plan-ai-row .ai-voice-btn{background:#0a2342;border-color:#c0cad2;color:#ffffff}
+      #planCard .plan-body .plan-type-cursor{color:#5ec7e8}
+      #planCard .plan-ai-row .ai-voice-btn.reading{background:#c62828;border-color:#8e0000;color:#ffffff}
       #gemiBody .gemi-bolum.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-kart.gemi-katla{background:#0a2342;border:1px solid #c0c8d0}
       #gemiBody .gemi-katla-baslik{background:#0a2342;border-radius:11px}
@@ -8432,7 +8513,8 @@
       .gemi-takvim-serit{display:flex;flex-wrap:nowrap;gap:.45rem;overflow-x:auto;max-width:100%;padding:.25rem .1rem .55rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
       .gemi-takvim-serit::-webkit-scrollbar{display:none}
       .gemi-takvim-gun{flex:0 0 calc((100% - 2.7rem)/7);scroll-snap-align:start;background:#0f2438;color:#f0f4f7;border:1.5px solid #33506b;border-radius:14px;padding:.5rem .1rem .45rem;font:inherit;cursor:pointer;text-align:center;min-height:4.6rem}
-      .gemi-takvim-gun .gun-ad{display:block;color:#aeb9c4;font-size:.72rem;font-weight:700}
+      .gemi-takvim-gun .gun-ad{display:block;color:#aeb9c4;font-size:.72rem;font-weight:700;white-space:nowrap;word-break:keep-all;overflow-wrap:normal}
+      .gemi-takvim-gun.bugun .gun-ad{font-size:.62rem;letter-spacing:-.02em}
       .gemi-takvim-gun .gun-no{display:block;font-size:1.15rem;font-weight:900;line-height:1.25}
       .gemi-takvim-gun .gun-ay{display:block;color:#aeb9c4;font-size:.68rem}
       .gemi-takvim-gun .gun-isaret{display:block;color:#7fd4ff;font-size:.72rem;font-weight:900;min-height:1rem;line-height:1.2}
@@ -8863,6 +8945,18 @@
           var bdays = Object.prototype.toString.call(marks.birthdays) === "[object Array]" ? marks.birthdays : [];
           var rems = Object.prototype.toString.call(marks.reminders) === "[object Array]" ? marks.reminders : [];
           var workedOv = marks.workedOverrides && typeof marks.workedOverrides === "object" ? marks.workedOverrides : {};
+          /* v348: yıllık izin / doğum günü rengi ilk boyamadan önce */
+          if (typeof marks.leaveColor === "string" && /^#[0-9a-fA-F]{6}$/.test(marks.leaveColor)) {
+            var lc = marks.leaveColor.toLowerCase();
+            document.documentElement.style.setProperty("--leave-bg", "color-mix(in srgb, " + lc + " 38%, #142839)");
+            document.documentElement.style.setProperty("--leave-ink", "color-mix(in srgb, " + lc + " 45%, #ffffff)");
+            document.documentElement.style.setProperty("--leave-frame", "color-mix(in srgb, " + lc + " 70%, #ffffff)");
+          }
+          if (typeof marks.bdayColor === "string" && /^#[0-9a-fA-F]{6}$/.test(marks.bdayColor)) {
+            var bc = marks.bdayColor.toLowerCase();
+            document.documentElement.style.setProperty("--bday-ink", "color-mix(in srgb, " + bc + " 55%, #ffffff)");
+            document.documentElement.style.setProperty("--bday-dot", bc);
+          }
           function endOffset(d) {
             if (typeof d.endDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.endDate) && d.date) {
               return Math.max(0, Math.round((parseK(d.endDate) - parseK(d.date)) / 86400000));
@@ -9375,7 +9469,7 @@
           </div>
           <div class="salary-total" id="salaryTotalWrap" hidden>
             <div class="salary-total-label" id="salaryTotalLabel">Bu Ay Ek Mesai Kazancın</div>
-            <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#0a2342" stroke="#c0cad2" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#ffffff">₺</text><circle cx="47" cy="13" r="11.5" fill="#c0cad2" stroke="#0a2342" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#0a2342" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#c0cad2" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#0a2342" stroke="#c0cad2" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#ffffff"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#ffffff"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#c0cad2" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#0a2342" stroke="#c0cad2" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#ffffff"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#ffffff"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
+            <div class="salary-money-box salary-total-box" id="salaryTotalBox"><span class="salary-total-sign" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-hidden="true" focusable="false"><circle cx="31" cy="33" r="26" fill="#ffffff" stroke="#22a35a" stroke-width="6"/><text x="31" y="35" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="900" fill="#15803d">₺</text><circle cx="47" cy="13" r="11.5" fill="#22a35a" stroke="#ffffff" stroke-width="2.5"/><path d="M47 7.5v11M41.5 13h11" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/></svg></span><span class="earn-digital" id="salaryTotal">0,00 TL</span><button class="salary-hide-btn" id="salaryHideBtn" type="button" aria-pressed="false" aria-label="Ücretleri gizle"><svg class="lock-open" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#7a4a00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5V10.5a6 6 0 0 1 11.8-2.2" fill="none" stroke="#e8b237" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#e8b237" stroke="#7a4a00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#3a2a00"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#3a2a00"/></svg><svg class="lock-closed" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#7a4a00" stroke-width="5.2" stroke-linecap="round"/><path d="M10 14.5v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#e8b237" stroke-width="3.2" stroke-linecap="round"/><rect x="6" y="14" width="20" height="14" rx="3" fill="#e8b237" stroke="#7a4a00" stroke-width="1.8"/><circle cx="16" cy="20" r="2.4" fill="#3a2a00"/><rect x="15.1" y="20.6" width="1.8" height="4" rx=".9" fill="#3a2a00"/></svg><span class="salary-hide-tip" id="salaryHideTip" aria-hidden="true"></span></button></div>
             <p class="salary-estimate-note" id="salaryEstimateNote">Bu tutar tahmini ek mesai tutarıdır.</p>
             <div class="salary-paytime" id="salaryPayTime" hidden></div>
           </div>
@@ -9762,6 +9856,8 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="donutBody" hidden>
+          <div id="donutMonthStrip" class="donut-month-strip" role="group" aria-label="Ay ve yıl seç"></div>
+          <p class="donut-month-secili" id="donutMonthSecili"></p>
           <p class="hint" id="donutHint">Seçili ayda seçili görevlerin hesaplanan saatleri, hangi göreve kaç kez gidildiği ve hangi saatlerde çalışıldığı gösterilir.</p>
           <div class="donut-grid">
             <div class="donut-panel">
@@ -9810,6 +9906,8 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="monthlyBody" hidden>
+          <div id="monthlyYearStrip" class="monthly-year-strip" role="group" aria-label="Yıl seç"></div>
+          <div id="monthlyDutyChart" class="year-duty-chart"></div>
           <p class="hint">Her ay için iki ayrı çubuk vardır: mavi çubuk %25,00 Mesaiye kadar olan normal çalışma, açık kırmızı çubuk %25,00 Mesaiyi aşan fazla çalışmadır; ince çizgi %25,00 Mesai çizgisidir.</p>
           <div id="monthlyChart" class="monthly-chart"></div>
           <div id="monthlyBreakdown"></div>
@@ -9824,6 +9922,8 @@
           <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">▾</span></span>
         </button>
         <div class="collapse-body" id="aiBodyWrap" hidden>
+          <div id="aiMonthStrip" class="donut-month-strip" role="group" aria-label="Ay ve yıl seç"></div>
+          <p class="donut-month-secili" id="aiMonthSecili"></p>
           <div class="ai-mag-voice-row">
             <button class="ai-voice-btn" type="button" data-ai-voice="aiDetails" aria-pressed="false" aria-label="Ek Mesai Dergisini sesli oku" title="Sesli oku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="voice-wave" d="M16 9.5a4 4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="voice-wave voice-wave-2" d="M18.5 7a7.5 7.5 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           </div>
@@ -10116,10 +10216,10 @@
 
         <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetWorkedBody"><span>Çalışılan Günler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
         <div class="calset-section-body" id="calsetWorkedBody" hidden>
-        <p class="hint">Çalışma düzenini seçersen seçili ayın günleri kendiliğinden işaretlenir: Vardiya 1'de ayın 1, 4, 7, 10... günleri, Vardiya 2'de 2, 5, 8, 11..., Vardiya 3'te 3, 6, 9, 12... (üç günde bir); Mesai (Hafta İçi) düzeninde hafta içi günler resmî tatiller hariç işaretlenir. Düzen yalnızca seçili ayı etkiler, diğer ayların işaretleri değişmez. Gün sayısının arkası seçtiğin rengin çok açık tonunda küçük bir daire olur, sayı aynı rengin koyu tonuyla yazılır; bu işaret tek başına hücrenin tamamını boyamaz. Özel renkte de daire kendiliğinden açık, sayı koyu tona çevrilir. İşareti sonradan değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun; dokununca o günün çalışma saatini yazma alanı açılır, işareti kaldırma da oradadır.</p>
+        <p class="hint">Düzen seçersen seçili ay işaretlenir. Vardiya 1, 2 ve 3 üç günde bir çalışır. Mesai düzeninde hafta içi günler işaretlenir; resmî tatiller işaretlenmez. Diğer aylar değişmez. İşaret, gün sayısının arkasında renkli dairedir. Günü değiştirmek için Gün İşaretleme'yi açıp güne dokun.</p>
         <label for="patternStartInput">Düzenin başlayacağı gün</label>
         <input type="date" id="patternStartInput" aria-label="Çalışma düzeninin başlayacağı gün">
-        <p class="hint">Düzen, seçtiğin günden ayın sonuna kadar uygulanır; o günden öncesi aynen kalır. Ayın tamamı için ayın ilk gününü seç. Örneğin çalışma gününü ayın 2'si seçersen ayın geri kalanı çalışma saatine göre kendiliğinden işaretlenir; ayın yarısında vardiyan ya da çalışma saatin değişirse değiştiği günü seçip yeni düzeni uygula, yalnızca o gün ve sonraki günler değişir.</p>
+        <p class="hint">Düzen, seçtiğin günden ay sonuna kadar uygulanır; öncesi değişmez. Ayın tamamı için ilk günü seç. Vardiyan ay ortasında değişirse değiştiği günü seçip yeni düzeni uygula.</p>
         <label>Çalışma düzeni (seçili ay)</label>
         <div class="calset-patterns" id="workedPatterns" role="group" aria-label="Çalışma düzeni">
           <button class="btn secondary calset-toggle" type="button" data-worked-pattern="v1" aria-pressed="false">Vardiya 1</button>
@@ -10141,7 +10241,7 @@
           </div>
           <label for="customFirstInput">İlk çalışma günü</label>
           <input type="date" id="customFirstInput" aria-label="Kendi düzenimde ilk çalışma günü">
-          <p class="hint">Örn. 24 saat çalış, 48 saat dinlen. Çalışma, ilk çalışma gününde vardiya başlangıç saatinde başlar; gece yarısını aşan kısım ertesi güne yazılır. Düzen yalnızca seçili ayı işaretler, günler seçtiğin renkte görünür. İlk çalışma günü ayın ortasındaysa o günden öncesi aynen kalır, yalnızca o gün ve sonraki günler yeni düzene göre değişir.</p>
+          <p class="hint">Örn. 24 saat çalış, 48 saat dinlen. Gece yarısını aşan kısım ertesi güne yazılır. Düzen yalnızca seçili ayı işaretler; ilk günden öncesi değişmez.</p>
           <div class="calset-actions"><button class="btn" id="customPatternApplyBtn" type="button">Kendi Düzenimi Uygula</button></div>
         </div>
         <p class="hint" id="workedPatternState"></p>
@@ -10154,8 +10254,8 @@
         <div class="shift-hours-row">
           <input type="text" id="shiftStartInput" readonly autocomplete="off" aria-label="Vardiya başlangıç saati, dokununca saat seçici açılır">
         </div>
-        <p class="hint">24 saatlik vardiyada saat başlangıç saatinden başlar; gece yarısını aşan kısım ertesi güne yazılır. Örn. Pazar 08.00 + 24 saat: Pazar 16, Pazartesi 8; haftalık grafikte 8 saat ertesi haftaya geçer.</p>
-        <p class="hint">Vardiya düzeninde işaretli günler bu saati alır; haftalık toplam kendiliğinden hesaplanır. Mesai düzeninde saatler kendiliğinden gelir (Perşembe 9, diğer günler 7,5). Herhangi bir günün saatini değiştirmek için gün işaretlemeyi açıp takvime dön, güne dokun; yazdığın saat o gün için korunur. Saatler yalnızca bilgi amaçlıdır; mesai hesabını ve %25 kotayı değiştirmez.</p>
+        <p class="hint">Gece yarısını aşan kısım ertesi güne yazılır. Örn. Pazar 08.00 + 24 saat: Pazar 16, Pazartesi 8 saat.</p>
+        <p class="hint">Vardiyada işaretli günler bu saati alır. Mesai düzeninde Perşembe 9, diğer günler 7,5 saattir. Günün saatini değiştirmek için Gün İşaretleme'yi açıp güne dokun. Saatler hesaba katılmaz.</p>
         <label>Çalışılan gün rengi</label>
         <div class="calset-colors" id="workedColors" role="group" aria-label="Çalışılan gün rengi">
           <button class="calset-color" type="button" data-worked-color="#a5d6a7" style="background:#a5d6a7" aria-label="Açık yeşil" aria-pressed="false"></button>
@@ -10168,13 +10268,20 @@
           <button class="calset-color" type="button" data-worked-color="#cfd8dc" style="background:#cfd8dc" aria-label="Açık gri" aria-pressed="false"></button>
           <label class="calset-color calset-color-custom" id="workedColorCustomWrap" title="Özel renk seç"><input type="color" id="workedColorCustom" value="#ffcc80" aria-label="Özel renk seç"></label>
         </div>
-        <p class="hint worked-preview-row">Önizleme: <span class="worked-preview" id="workedColorPreview">12</span> çalışılan gün takviminde böyle görünür. Renk bu telefonda saklanır, yedeklere girer.</p>
+        <p class="hint worked-preview-row">Önizleme: <span class="worked-preview" id="workedColorPreview">12</span> çalışılan gün böyle görünür. Renk saklanır, yedeğe girer.</p>
         <label>Çalışma saatine göre renk (isteğe bağlı)</label>
-        <p class="hint">İstersen her çalışma saatine ayrı renk verebilirsin; örneğin 24 saat bir renk, 12 saat başka renk olur. Renk vermezsen yukarıdaki çalışılan gün rengi kullanılır.</p>
+        <p class="hint">İstersen her çalışma saatine ayrı renk ver. Vermezsen yukarıdaki renk kullanılır.</p>
         <div id="workedHourColors"></div>
         <div class="calset-actions">
           <button class="btn secondary calset-toggle" id="calMarkModeBtn" type="button" aria-pressed="false">Gün İşaretleme: Kapalı</button>
           <button class="btn secondary" id="calResetMonthBtn" type="button">Bu Ayı Varsayılana Döndür</button>
+        </div>
+        <div class="cal-reset-confirm" id="calResetConfirm" role="alert" hidden>
+          <p id="calResetConfirmText">Bu ayın elle işaretlediğin günleri silinecek. Emin misin?</p>
+          <div class="cal-reset-confirm-row">
+            <button class="btn" id="calResetYesBtn" type="button">Evet, Döndür</button>
+            <button class="btn secondary" id="calResetNoBtn" type="button">Vazgeç</button>
+          </div>
         </div>
         </div>
 
@@ -10245,7 +10352,19 @@
 
         <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetLeaveBody"><span>Yıllık İzinler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
         <div class="calset-section-body" id="calsetLeaveBody" hidden>
-        <p class="hint">İzin günlerinde takvimin o günü açık turuncu olur, "Yıllık izin" yazısı hücrenin ortasında görünür.</p>
+        <p class="hint">İzin günlerinde takvimin o günü seçtiğin renkte olur, "Yıllık izin" yazısı hücrenin ortasında görünür. Renk bu telefonda saklanır, yedeklere girer.</p>
+        <label>Yıllık izin rengi</label>
+        <div class="calset-colors" id="leaveColors" role="group" aria-label="Yıllık izin rengi">
+          <button class="calset-color selected" type="button" data-leave-color="#e65100" style="background:#e65100" aria-label="Turuncu" aria-pressed="true"></button>
+          <button class="calset-color" type="button" data-leave-color="#1b7a43" style="background:#1b7a43" aria-label="Yeşil" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#0077cc" style="background:#0077cc" aria-label="Mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#5ec7e8" style="background:#5ec7e8" aria-label="Açık mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#7b1fa2" style="background:#7b1fa2" aria-label="Mor" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#00838f" style="background:#00838f" aria-label="Turkuaz" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#c2185b" style="background:#c2185b" aria-label="Pembe" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-leave-color="#90a4ae" style="background:#90a4ae" aria-label="Gümüş" aria-pressed="false"></button>
+          <label class="calset-color calset-color-custom" id="leaveColorCustomWrap" title="Özel renk seç"><input type="color" id="leaveColorCustom" value="#e65100" aria-label="Özel renk seç"></label>
+        </div>
         <div class="calset-grid2">
           <div><label for="leaveStart">Başlangıç tarihi</label><input type="date" id="leaveStart" /></div>
           <div><label for="leaveEnd">Bitiş tarihi</label><input type="date" id="leaveEnd" /></div>
@@ -10258,12 +10377,25 @@
 
         <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetBdayBody"><span>Doğum Günleri</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
         <div class="calset-section-body" id="calsetBdayBody" hidden>
+        <p class="hint">Doğum günleri takvimde seçtiğin renkte görünür. Renk bu telefonda saklanır, yedeklere girer.</p>
+        <label>Doğum günü rengi</label>
+        <div class="calset-colors" id="bdayColors" role="group" aria-label="Doğum günü rengi">
+          <button class="calset-color selected" type="button" data-bday-color="#c2185b" style="background:#c2185b" aria-label="Pembe" aria-pressed="true"></button>
+          <button class="calset-color" type="button" data-bday-color="#e65100" style="background:#e65100" aria-label="Turuncu" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#1b7a43" style="background:#1b7a43" aria-label="Yeşil" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#0077cc" style="background:#0077cc" aria-label="Mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#5ec7e8" style="background:#5ec7e8" aria-label="Açık mavi" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#7b1fa2" style="background:#7b1fa2" aria-label="Mor" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#00838f" style="background:#00838f" aria-label="Turkuaz" aria-pressed="false"></button>
+          <button class="calset-color" type="button" data-bday-color="#90a4ae" style="background:#90a4ae" aria-label="Gümüş" aria-pressed="false"></button>
+          <label class="calset-color calset-color-custom" id="bdayColorCustomWrap" title="Özel renk seç"><input type="color" id="bdayColorCustom" value="#c2185b" aria-label="Özel renk seç"></label>
+        </div>
         <label for="bdayName">Kişi adı</label>
         <input type="text" id="bdayName" maxlength="80" autocomplete="off" />
         <div class="calset-grid3">
-          <div><label for="bdayDay">Gün</label><input type="number" id="bdayDay" min="1" max="31" inputmode="numeric" /></div>
-          <div><label for="bdayMonth">Ay</label><input type="number" id="bdayMonth" min="1" max="12" inputmode="numeric" /></div>
-          <div><label for="bdayYear">Yıl (isteğe bağlı)</label><input type="number" id="bdayYear" min="1900" max="2100" inputmode="numeric" /></div>
+          <div><label for="bdayDay">Gün</label><input type="text" id="bdayDay" maxlength="2" inputmode="numeric" pattern="[0-9]*" autocomplete="off" /></div>
+          <div><label for="bdayMonth">Ay</label><input type="text" id="bdayMonth" maxlength="2" inputmode="numeric" pattern="[0-9]*" autocomplete="off" /></div>
+          <div><label for="bdayYear">Yıl (isteğe bağlı)</label><input type="text" id="bdayYear" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" /></div>
         </div>
         
         <div class="calset-actions"><button class="btn" id="bdayAddBtn" type="button">Doğum Günü Ekle</button></div>
@@ -10889,7 +11021,7 @@
          hatırlatma penceresinin o gün kendiliğinden gösterildiğini
          işaretler ki aynı gün tekrar çıkmasın. */
       var CAL_MARKS_KEY = "mesai-hesabi-takvim-v1";
-      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       var calMarkMode = false; /* Gün işaretleme modu (yalnızca bu oturum) */
       var calInfoDateKey = ""; /* bilgi penceresi hangi gün için açıldı */
       var editingId = null;
@@ -11037,7 +11169,7 @@
 
       /* ---------- Takvim bilgi işaretleri: saklama ---------- */
       function emptyCalMarks() {
-        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       }
       function validDateKey(s) {
         if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -11153,6 +11285,46 @@
             "color-mix(in srgb, " + c + " 55%, var(--card))");
           else document.documentElement.style.removeProperty(f.cssVar);
         });
+      }
+      /* Yıllık izin / doğum günü rengi (v348): hazır palet +
+         özel renk. Boşsa varsayılan turuncu / pembe kalır;
+         seçim telefonda saklanır ve yedeğe girer. Seçilen
+         renkten koyu zemin + açık yazı üretilir, yazı okunur. */
+      var CAL_LEAVE_DEFAULT = "#e65100";
+      var CAL_BDAY_DEFAULT = "#c2185b";
+      var CAL_LEAVE_COLORS = ["#e65100", "#1b7a43", "#0077cc", "#5ec7e8",
+        "#7b1fa2", "#00838f", "#c2185b", "#90a4ae"];
+      var CAL_BDAY_COLORS = ["#c2185b", "#e65100", "#1b7a43", "#0077cc",
+        "#5ec7e8", "#7b1fa2", "#00838f", "#90a4ae"];
+      function leaveColorOf() {
+        return validHexColor(calMarks.leaveColor)
+          ? calMarks.leaveColor.toLowerCase() : "";
+      }
+      function bdayColorOf() {
+        return validHexColor(calMarks.bdayColor)
+          ? calMarks.bdayColor.toLowerCase() : "";
+      }
+      function applyLeaveColor() {
+        var c = leaveColorOf(), root = document.documentElement.style;
+        if (c) {
+          root.setProperty("--leave-bg", "color-mix(in srgb, " + c + " 38%, #142839)");
+          root.setProperty("--leave-ink", "color-mix(in srgb, " + c + " 45%, #ffffff)");
+          root.setProperty("--leave-frame", "color-mix(in srgb, " + c + " 70%, #ffffff)");
+        } else {
+          root.removeProperty("--leave-bg");
+          root.removeProperty("--leave-ink");
+          root.removeProperty("--leave-frame");
+        }
+      }
+      function applyBdayColor() {
+        var c = bdayColorOf(), root = document.documentElement.style;
+        if (c) {
+          root.setProperty("--bday-ink", "color-mix(in srgb, " + c + " 55%, #ffffff)");
+          root.setProperty("--bday-dot", c);
+        } else {
+          root.removeProperty("--bday-ink");
+          root.removeProperty("--bday-dot");
+        }
       }
       /* Yedekten / telefondan gelen işaretler temizlenerek alınır;
          bozuk kayıt takvimi bozamaz. */
@@ -11275,6 +11447,14 @@
         ["todayColor", "weekendColor", "holidayColor"].forEach(function (k) {
           if (validHexColor(raw[k])) out[k] = raw[k].toLowerCase();
         });
+        if (validHexColor(raw.leaveColor) &&
+            raw.leaveColor.toLowerCase() !== CAL_LEAVE_DEFAULT) {
+          out.leaveColor = raw.leaveColor.toLowerCase();
+        }
+        if (validHexColor(raw.bdayColor) &&
+            raw.bdayColor.toLowerCase() !== CAL_BDAY_DEFAULT) {
+          out.bdayColor = raw.bdayColor.toLowerCase();
+        }
         if (Object.prototype.toString.call(raw.leaves) === "[object Array]") {
           raw.leaves.slice(0, 300).forEach(function (x) {
             if (!x || !validDateKey(x.start) || !validDateKey(x.end) || x.end < x.start) return;
@@ -11336,6 +11516,8 @@
         applyWorkedColor();
         applyDutyColor();
         applyDayColors();
+        applyLeaveColor();
+        applyBdayColor();
       }
       function saveCalMarks() {
         try {
@@ -11349,6 +11531,7 @@
           dayColorOf("todayColor") !== "" ||
           dayColorOf("weekendColor") !== "" ||
           dayColorOf("holidayColor") !== "" ||
+          leaveColorOf() !== "" || bdayColorOf() !== "" ||
           Object.keys(calMarks.workedOverrides).length > 0 ||
           Object.keys(calMarks.workedPatterns || {}).length > 0 ||
           Object.keys(calMarks.workedHours || {}).length > 0 ||
@@ -11366,7 +11549,7 @@
           hp: calMarks.workedHourPatterns || {},
           h: calMarks.workedHours || {}, ws: calMarks.workedStarts || {}, cp: calMarks.customPattern || null, sh: calMarks.shiftHours || 12, ss: calMarks.shiftStart || "08:00",
           ps: calMarks.workedPatternStarts || {}, hc: calMarks.workedHourColors || {},
-          c: workedColorOf(), dc: dutyColorOf(), tc: dayColorOf("todayColor"), wc2: dayColorOf("weekendColor"), hc2: dayColorOf("holidayColor"),
+          c: workedColorOf(), dc: dutyColorOf(), tc: dayColorOf("todayColor"), wc2: dayColorOf("weekendColor"), hc2: dayColorOf("holidayColor"), lc: leaveColorOf(), bc: bdayColorOf(),
           l: calMarks.leaves, b: calMarks.birthdays, r: calMarks.reminders
         }));
       }
@@ -14068,7 +14251,15 @@
           calMarks = pendingRestore.calMarks || emptyCalMarks();
           saveCalMarks();
           applyWorkedColor();
+          applyDutyColor();
+          applyDayColors();
+          applyLeaveColor();
+          applyBdayColor();
           renderWorkedColorPicker();
+          renderDutyColorPicker();
+          renderDayColorPickers();
+          renderLeaveColorPicker();
+          renderBdayColorPicker();
         }
         if (pendingRestore.hasShareReminders) {
           shareRemState = pendingRestore.shareReminders;
@@ -23066,7 +23257,13 @@
           "#" + dutyTimeSig(monthDuties);
         if (sigChanged("calendar", mSig + "#" + calMarksSig() + "#" + (calMarkMode ? 1 : 0) + "#" + todayKey())) renderCalendar(ym, monthDuties);
         renderPlan(remaining, ym, monthDuties, target, worked);
-        if (sigChanged("donuts", mSig + "#" + calMarksSig())) renderDonuts(ym, monthDuties);
+        var donutYm = donutGrafikYm();
+        var donutDuties = dutiesInMonth(donutYm);
+        if (sigChanged("donuts", ymKeyOf(donutYm) + "#" + dutiesSig(state.duties) +
+          "#" + dutyTimeSig(state.duties) + "#" + calMarksSig() + "#" +
+          Object.keys(salaryState.salaries || {}).join(","))) {
+          renderDonuts(donutYm, donutDuties);
+        }
         if (sigChanged("entered", mSig + "#" + (earnings.salary || "") + "#" + (salaryState.hide ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig() + "#" + shareRemSig())) renderEntered(ym, monthDuties, earnings);
         renderShareReminders();
         if (sigChanged("monthly", ym.y + "-" + ym.m + "#" + dutiesSig(state.duties) + "#" + dutyTimeSig(state.duties) + "#" + JSON.stringify(salaryState.salaries) + "#" + JSON.stringify(salaryState.cleared) + "#" + (salaryState.hide ? 1 : 0) + "#" + (netSalaryHidden() ? 1 : 0) + "#" + salaryState.era + "#" + calibrationSig())) renderMonthlyBreakdown();
@@ -23548,7 +23745,99 @@
         }
       }
 
+      /* v360: aylık grafiklerin ayı. Varsayılan içinde
+         bulunulan aydır; bölümün üstündeki tek ince şeritte
+         ay+yıl sağa sola kaydırılır, dokunulan ayın
+         grafikleri gösterilir. Ana ay seçiminden bağımsızdır,
+         seçim sayfa yenilenene kadar kalır. */
+      var donutSeciliYm = null;
+      var donutStripObserver = null;
+      function donutGrafikYm() {
+        if (!donutSeciliYm) {
+          var n = new Date();
+          donutSeciliYm = { y: n.getFullYear(), m: n.getMonth() + 1 };
+        }
+        return donutSeciliYm;
+      }
+      function renderDonutMonthStrip(secili) {
+        var strip = document.getElementById("donutMonthStrip");
+        var seciliYazi = document.getElementById("donutMonthSecili");
+        if (seciliYazi) {
+          seciliYazi.textContent = "Seçili: " +
+            MONTH_NAMES[secili.m - 1] + " " + secili.y +
+            " · sağa sola kaydırarak seç";
+        }
+        if (!strip) return;
+        var minYil = secili.y, maxYil = secili.y;
+        function yilEkle(y) {
+          y = +y;
+          if (y >= 2000 && y <= 2100) {
+            if (y < minYil) minYil = y;
+            if (y > maxYil) maxYil = y;
+          }
+        }
+        var bugun = new Date();
+        yilEkle(bugun.getFullYear());
+        state.duties.forEach(function (d) {
+          yilEkle(String(d.date || "").slice(0, 4));
+          dutySegments(d).forEach(function (seg) {
+            yilEkle(String(seg.date || "").slice(0, 4));
+          });
+        });
+        Object.keys(salaryState.salaries || {}).forEach(function (k) {
+          yilEkle(k.slice(0, 4));
+        });
+        var html = "";
+        for (var y = minYil; y <= maxYil; y++) {
+          for (var m = 1; m <= 12; m++) {
+            var sec = (y === secili.y && m === secili.m);
+            html += "<button type='button' class='donut-month-btn" +
+              (sec ? " selected" : "") + "' data-ym='" + y + "-" + pad(m) +
+              "' aria-pressed='" + (sec ? "true" : "false") + "'>" +
+              MONTH_NAMES[m - 1].slice(0, 3) + " " + y + "</button>";
+          }
+        }
+        strip.innerHTML = html;
+        strip.onclick = function (ev) {
+          var btn = ev.target.closest(".donut-month-btn");
+          if (!btn) return;
+          var parcalar = String(btn.getAttribute("data-ym") || "").split("-");
+          var yeni = { y: +parcalar[0], m: +parcalar[1] };
+          if (!yeni.y || !yeni.m) return;
+          if (yeni.y === donutSeciliYm.y && yeni.m === donutSeciliYm.m) return;
+          donutSeciliYm = yeni;
+          renderDonuts(yeni, dutiesInMonth(yeni));
+        };
+        function ortala() {
+          var seciliBtn = strip.querySelector(".donut-month-btn.selected");
+          if (seciliBtn && strip.clientWidth) {
+            strip.scrollLeft = Math.max(0, seciliBtn.offsetLeft -
+              (strip.clientWidth - seciliBtn.offsetWidth) / 2);
+            return true;
+          }
+          return false;
+        }
+        if (donutStripObserver) {
+          donutStripObserver.disconnect();
+          donutStripObserver = null;
+        }
+        if (!ortala() && window.IntersectionObserver) {
+          /* Bölüm kapalıyken çizilirse seçili ay, bölüm
+             ilk açıldığında ortada görünür. */
+          donutStripObserver = new IntersectionObserver(function (girisler) {
+            if (girisler.some(function (g) { return g.isIntersecting; })) {
+              ortala();
+              if (donutStripObserver) donutStripObserver.disconnect();
+              donutStripObserver = null;
+            }
+          });
+          donutStripObserver.observe(strip);
+        }
+      }
+
       function renderDonuts(ym, monthDuties) {
+        donutSeciliYm = { y: ym.y, m: ym.m };
+        renderDonutMonthStrip(donutSeciliYm);
         var hint = document.getElementById("donutHint");
         var typeBox = document.getElementById("donutDayType");
         var nightBox = document.getElementById("donutDayNight");
@@ -23713,7 +24002,7 @@
           if (!legendRemColor && rems.length) legendRemColor = rems[0].color;
           cell.className = "cal-day" + (otherMonth ? " other-month" : "") + (isWeekend(s) ? " weekend" : "") + (holidayName(s) ? " holiday" : "") + (s === todayStr ? " today" : "") + (leave ? " leave-day" : "");
           cell.setAttribute("data-date", s);
-          var ringColor = bdays.length ? "#c2185b" : leave ? "#e65100" :
+          var ringColor = bdays.length ? (bdayColorOf() || CAL_BDAY_DEFAULT) : leave ? (leaveColorOf() || CAL_LEAVE_DEFAULT) :
             rems.length ? rems[0].color : "";
           var numClass = workedDay ? " worked" : bdays.length ? " bday" :
             leave ? " leave-num" : rems.length ? " rem-num" : "";
@@ -24846,9 +25135,9 @@
             (current
               ? WORKED_PATTERN_NAMES[current] + " düzeni " +
                 (segStart && segStart > dateStr(ym.y, ym.m, 1)
-                  ? fmtDateLong(segStart) + " gününden ay sonuna uygulanıyor; öncesi aynen kaldı."
+                  ? fmtDateLong(segStart) + " gününden ay sonuna uygulanıyor; öncesi değişmedi."
                   : "uygulanıyor.")
-              : "düzen seçilmedi; günler varsayılan ya da elle işaretli.");
+              : "düzen seçilmedi.");
         }
         renderWorkedHourColors();
         var shiftInput = document.getElementById("shiftHoursInput");
@@ -25287,9 +25576,13 @@
         applyWorkedColor();
         applyDutyColor();
         applyDayColors();
+        applyLeaveColor();
+        applyBdayColor();
         renderWorkedColorPicker();
         renderDutyColorPicker();
         renderDayColorPickers();
+        renderLeaveColorPicker();
+        renderBdayColorPicker();
         renderWorkedPattern();
         renderCalSettingsLists();
         render();
@@ -25462,6 +25755,46 @@
             : label + " arka plan rengi varsayılan altına döndü.", true);
         }
       }
+      function renderMarkColorPicker(kind, current, palette, defaultColor) {
+        var shown = current || defaultColor;
+        var inPalette = palette.indexOf(shown) >= 0;
+        document.querySelectorAll("#" + kind + "Colors [data-" + kind + "-color]").forEach(function (btn) {
+          var selected = btn.getAttribute("data-" + kind + "-color") === shown;
+          btn.classList.toggle("selected", selected);
+          btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        });
+        var wrap = document.getElementById(kind + "ColorCustomWrap");
+        var input = document.getElementById(kind + "ColorCustom");
+        if (wrap) {
+          wrap.classList.toggle("selected", !!current && !inPalette);
+          wrap.style.background = (current && !inPalette) ? current : "";
+        }
+        if (input && input.value !== shown) input.value = shown;
+      }
+      function renderLeaveColorPicker() {
+        renderMarkColorPicker("leave", leaveColorOf(), CAL_LEAVE_COLORS, CAL_LEAVE_DEFAULT);
+      }
+      function renderBdayColorPicker() {
+        renderMarkColorPicker("bday", bdayColorOf(), CAL_BDAY_COLORS, CAL_BDAY_DEFAULT);
+      }
+      function setLeaveColor(color, announce) {
+        if (!validHexColor(color)) return;
+        var c = color.toLowerCase();
+        calMarks.leaveColor = c === CAL_LEAVE_DEFAULT ? "" : c;
+        calMarksChanged();
+        if (announce) {
+          calSetMsg("Yıllık izin rengi değişti; izin günleri takvimde yeni renkte görünür.", true);
+        }
+      }
+      function setBdayColor(color, announce) {
+        if (!validHexColor(color)) return;
+        var c = color.toLowerCase();
+        calMarks.bdayColor = c === CAL_BDAY_DEFAULT ? "" : c;
+        calMarksChanged();
+        if (announce) {
+          calSetMsg("Doğum günü rengi değişti; doğum günleri takvimde yeni renkte görünür.", true);
+        }
+      }
       function renderCalSettingsLists() {
         var leaveList = document.getElementById("leaveList");
         var bdayList = document.getElementById("bdayList");
@@ -25576,16 +25909,17 @@
         document.querySelectorAll(".calset-section-toggle").forEach(function (toggle) {
           toggle.addEventListener("click", function () {
             var isOpen = toggle.getAttribute("aria-expanded") === "true";
+            hideCalResetConfirm();
             setCalSettingsSection(toggle.getAttribute("aria-controls"), !isOpen);
           });
         });
-        gear.addEventListener("click", function () { openCalSettings(); });
-        document.getElementById("calSettingsClose").addEventListener("click", function () { closeCalSettings(true); });
+        gear.addEventListener("click", function () { hideCalResetConfirm(); openCalSettings(); });
+        document.getElementById("calSettingsClose").addEventListener("click", function () { hideCalResetConfirm(); closeCalSettings(true); });
         var bottomClose = document.getElementById("calSettingsBottomClose");
-        if (bottomClose) bottomClose.addEventListener("click", function () { closeCalSettings(true); });
+        if (bottomClose) bottomClose.addEventListener("click", function () { hideCalResetConfirm(); closeCalSettings(true); });
         var overlay = document.getElementById("calSettingsOverlay");
         overlay.addEventListener("click", function (ev) {
-          if (ev.target === overlay) closeCalSettings();
+          if (ev.target === overlay) { hideCalResetConfirm(); closeCalSettings(); }
         });
         document.getElementById("calMarkModeBtn").addEventListener("click", function () {
           var on = !calMarkMode;
@@ -25599,8 +25933,28 @@
         document.getElementById("calMarkDoneBtn").addEventListener("click", function () {
           setCalMarkMode(false);
         });
+        var calResetPending = null; /* onay bekleyen ay {y, m} */
+        function hideCalResetConfirm() {
+          calResetPending = null;
+          var box = document.getElementById("calResetConfirm");
+          if (box) box.hidden = true;
+        }
         document.getElementById("calResetMonthBtn").addEventListener("click", function () {
           var ym = monthOf();
+          calResetPending = { y: ym.y, m: ym.m };
+          document.getElementById("calResetConfirmText").textContent = "Bu ayın elle işaretlediğin günleri silinecek. Emin misin?";
+          var box = document.getElementById("calResetConfirm");
+          box.hidden = false;
+          box.scrollIntoView({ block: "nearest" });
+          document.getElementById("calResetNoBtn").focus({ preventScroll: true });
+        });
+        document.getElementById("calResetNoBtn").addEventListener("click", function () {
+          hideCalResetConfirm();
+        });
+        document.getElementById("calResetYesBtn").addEventListener("click", function () {
+          if (!calResetPending) { hideCalResetConfirm(); return; }
+          var ym = calResetPending;
+          hideCalResetConfirm();
           var prefix = ym.y + "-" + pad(ym.m) + "-";
           Object.keys(calMarks.workedOverrides).forEach(function (k) {
             if (k.indexOf(prefix) === 0) delete calMarks.workedOverrides[k];
@@ -25642,8 +25996,8 @@
           if (!target) return;
           editingBdayId = id;
           document.getElementById("bdayName").value = target.name;
-          document.getElementById("bdayDay").value = target.day;
-          document.getElementById("bdayMonth").value = target.month;
+          document.getElementById("bdayDay").value = ("0" + target.day).slice(-2);
+          document.getElementById("bdayMonth").value = ("0" + target.month).slice(-2);
           document.getElementById("bdayYear").value = target.year || "";
           document.getElementById("bdayAddBtn").textContent = "Doğum Gününü Kaydet";
           setCalSettingsSection("calsetBdayBody", true);
@@ -25672,14 +26026,24 @@
           document.getElementById("leaveNote").value = "";
           calMarksChanged();
           calSetMsg(wasEditingLeave ? "Yıllık izin güncellendi."
-            : "Yıllık izin eklendi; izin günleri açık turuncu olur, yazı hücrenin ortasında görünür. Mesai hesabı değişmez.", true);
+            : "Yıllık izin eklendi; izin günleri seçtiğin renkte olur, yazı hücrenin ortasında görünür. Mesai hesabı değişmez.", true);
         }
         document.getElementById("leaveAddBtn").addEventListener("click", addLeave);
         function addBirthday() {
           var name = document.getElementById("bdayName").value.trim().slice(0, 80);
-          var day = Math.floor(+document.getElementById("bdayDay").value);
-          var month = Math.floor(+document.getElementById("bdayMonth").value);
-          var yearRaw = document.getElementById("bdayYear").value;
+          var dayEl = document.getElementById("bdayDay");
+          var monthEl = document.getElementById("bdayMonth");
+          var yearEl = document.getElementById("bdayYear");
+          if (/^[1-9]$/.test(dayEl.value)) dayEl.value = "0" + dayEl.value;
+          if (/^[1-9]$/.test(monthEl.value)) monthEl.value = "0" + monthEl.value;
+          var day = Math.floor(+dayEl.value);
+          var month = Math.floor(+monthEl.value);
+          var yearRaw = String(yearEl.value || "").replace(/\D/g, "");
+          if (yearRaw.length === 2) {
+            var yy = +yearRaw;
+            yearRaw = String((yy <= new Date().getFullYear() % 100 ? 2000 : 1900) + yy);
+            yearEl.value = yearRaw;
+          }
           var year = yearRaw ? Math.floor(+yearRaw) : null;
           if (!name) { calSetMsg("Doğum günü için kişi adını yaz.", false); return; }
           var maxDay = (month >= 1 && month <= 12)
@@ -25713,6 +26077,80 @@
             : name + " doğum günü eklendi; o gün rakam pembe görünür.", true);
         }
         document.getElementById("bdayAddBtn").addEventListener("click", addBirthday);
+        (function () {
+          function ikiBasamak(deger) {
+            return deger.length === 1 ? "0" + deger : deger;
+          }
+          function tamYil(deger) {
+            if (deger.length !== 2) return deger;
+            var yy = +deger;
+            // 27 -> 2027, 84 -> 1984 (bu yılın son iki rakamından büyükse 1900'ler)
+            return String((yy <= new Date().getFullYear() % 100 ? 2000 : 1900) + yy);
+          }
+          function sonrakineGit(sonrakiId) {
+            var sonraki = document.getElementById(sonrakiId);
+            if (!sonraki) return;
+            sonraki.focus();
+            if (sonraki.select) sonraki.select();
+          }
+          function ileriGit(el, sonrakiId, azamiIlkRakam) {
+            if (!el) return;
+            var bekleme = null;
+            function beklemeyiDurdur() {
+              if (bekleme) { clearTimeout(bekleme); bekleme = null; }
+            }
+            el.addEventListener("input", function () {
+              beklemeyiDurdur();
+              var deger = String(el.value || "").replace(/\D/g, "").slice(0, 2);
+              if (deger !== String(el.value || "")) el.value = deger;
+              if (deger.length >= 2) { sonrakineGit(sonrakiId); return; }
+              if (deger.length === 1 && +deger > azamiIlkRakam) {
+                el.value = ikiBasamak(deger);
+                sonrakineGit(sonrakiId);
+                return;
+              }
+              if (deger.length === 1 && +deger > 0) {
+                // Gün 3 / ay 1 gibi tek rakam: ikinci rakam gelmezse
+                // 03 / 01 yapıp ilerle. Böylece 30, 31, 10, 11, 12 de yazılabilir.
+                bekleme = setTimeout(function () {
+                  bekleme = null;
+                  if (String(el.value || "") !== deger) return;
+                  el.value = ikiBasamak(deger);
+                  sonrakineGit(sonrakiId);
+                }, 800);
+              }
+            });
+            el.addEventListener("blur", function () {
+              beklemeyiDurdur();
+              var deger = String(el.value || "").replace(/\D/g, "").slice(0, 2);
+              if (deger.length === 1 && +deger > 0) deger = ikiBasamak(deger);
+              if (deger !== String(el.value || "")) el.value = deger;
+            });
+          }
+          ileriGit(document.getElementById("bdayDay"), "bdayMonth", 3);
+          ileriGit(document.getElementById("bdayMonth"), "bdayYear", 1);
+          var yilEl = document.getElementById("bdayYear");
+          if (yilEl) {
+            yilEl.addEventListener("input", function () {
+              var deger = String(yilEl.value || "").replace(/\D/g, "").slice(0, 4);
+              if (deger !== String(yilEl.value || "")) yilEl.value = deger;
+              // 27 -> 2027, 84 -> 1984. 19 / 20 ile başlayan tam yıl
+              // (1984, 2027) yazılabilsin diye o ikisinde bekle.
+              if (deger.length === 2 && deger !== "19" && deger !== "20") {
+                yilEl.value = tamYil(deger);
+                sonrakineGit("bdayAddBtn");
+                return;
+              }
+              if (deger.length < 4) return;
+              sonrakineGit("bdayAddBtn");
+            });
+            yilEl.addEventListener("blur", function () {
+              var deger = String(yilEl.value || "").replace(/\D/g, "").slice(0, 4);
+              if (deger.length === 2) deger = tamYil(deger);
+              if (deger !== String(yilEl.value || "")) yilEl.value = deger;
+            });
+          }
+        })();
         document.querySelectorAll("#workedPatterns [data-worked-pattern]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             applyWorkedPattern(btn.getAttribute("data-worked-pattern"));
@@ -25788,6 +26226,34 @@
             calMarks.holidayColor = "";
             calMarksChanged();
             calSetMsg("Bugün, hafta sonu ve resmî tatil renkleri varsayılan altına döndü.", true);
+          });
+        }
+        document.querySelectorAll("#leaveColors [data-leave-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setLeaveColor(btn.getAttribute("data-leave-color"), true);
+          });
+        });
+        var leaveCustom = document.getElementById("leaveColorCustom");
+        if (leaveCustom) {
+          leaveCustom.addEventListener("input", function () {
+            setLeaveColor(leaveCustom.value, false);
+          });
+          leaveCustom.addEventListener("change", function () {
+            setLeaveColor(leaveCustom.value, true);
+          });
+        }
+        document.querySelectorAll("#bdayColors [data-bday-color]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setBdayColor(btn.getAttribute("data-bday-color"), true);
+          });
+        });
+        var bdayCustom = document.getElementById("bdayColorCustom");
+        if (bdayCustom) {
+          bdayCustom.addEventListener("input", function () {
+            setBdayColor(bdayCustom.value, false);
+          });
+          bdayCustom.addEventListener("change", function () {
+            setBdayColor(bdayCustom.value, true);
           });
         }
         var remColor = CAL_REM_COLORS[0];
@@ -26714,25 +27180,129 @@
         chartBox.innerHTML = s;
       }
 
+      /* v356: yıllık grafikte seçili yıl. Varsayılan içinde
+         bulunulan yıldır; bölümün üstündeki sağa sola kayan
+         yıl şeridinden yıl seçilir, seçili yılın Ocak-Aralık
+         ayları (o yılda ne varsa o) grafik ve tablolarda
+         gösterilir. Seçim sayfa yenilenene kadar kalır. */
+      var monthlySeciliYil = null;
+      /* v357: O Yıl Gidilen Tüm Görevler. Seçili yılda
+         başlayan, mavi tikli ve bitişi geçmiş görevler ada
+         göre sayılır; çoktan aza çubuklarla, ad ve kaç kez
+         gidildiği yazılır. Aynı adın yazım farkları tek
+         görev sayılır, en son yazılan adı görünür. */
+      function buildYearDutyChart(seciliYil) {
+        var box = document.getElementById("monthlyDutyChart");
+        if (!box) return;
+        var map = {}, order = [], toplam = 0, now = Date.now();
+        state.duties.forEach(function (d) {
+          if (!d.selected || !isDutyCompleted(d, now)) return;
+          if (!d.date || +d.date.slice(0, 4) !== seciliYil) return;
+          var ad = String(d.title || "").trim();
+          var k = norm(ad).trim();
+          if (!k) return;
+          if (!map[k]) { map[k] = { title: ad, count: 0, last: "" }; order.push(k); }
+          map[k].count++; toplam++;
+          if (d.date >= map[k].last) { map[k].last = d.date; map[k].title = ad; }
+        });
+        var list = order.map(function (k) { return map[k]; })
+          .sort(function (a, b) {
+            return b.count - a.count ||
+              a.title.localeCompare(b.title, "tr-TR");
+          });
+        var s = "<h3 class='year-duty-title'>" + seciliYil +
+          " Yılında Gidilen Tüm Görevler</h3>";
+        if (!list.length) {
+          s += "<p class='year-duty-desc'>" + seciliYil +
+            " yılında gidilen görev yok.</p>";
+          box.innerHTML = s;
+          return;
+        }
+        s += "<p class='year-duty-desc'>" + seciliYil +
+          " yılında mavi tikli ve bitişi geçmiş görevler; toplam " +
+          toplam + " görev.</p>";
+        var maxCount = list[0].count;
+        list.forEach(function (x) {
+          var pct = Math.round((x.count / maxCount) * 10000) / 100;
+          var tip = esc(x.title) + ": " + x.count + " kez";
+          s += "<div class='year-duty-row' title='" + tip +
+            "' role='img' aria-label='" + tip + "'>" +
+            "<span class='year-duty-name'>" + esc(x.title) + "</span>" +
+            "<span class='year-duty-track'>" +
+            "<span class='year-duty-fill' style='width:" + pct + "%'></span>" +
+            "</span>" +
+            "<span class='year-duty-count'>" + x.count + " kez</span>" +
+            "</div>";
+        });
+        box.innerHTML = s;
+      }
       function renderMonthlyBreakdown() {
         var box = document.getElementById("monthlyBreakdown");
         if (!box) return;
-        var map = {};
-        state.duties.forEach(function (d) {
-          map[d.date.slice(0, 7)] = true;
-          dutySegments(d).forEach(function (seg) { map[seg.date.slice(0, 7)] = true; });
-        });
         var ym = monthOf();
-        map[ym.y + "-" + pad(ym.m)] = true;
-        var keys = Object.keys(map).sort();
-        var data = keys.map(function (key) {
-          var parts = key.split("-");
-          var y = +parts[0], m = +parts[1];
-          var total = monthMesai(y, m);
-          var target = total * 0.25;
-          var worked = monthWorkedHours(key);
-          return { key: key, y: y, m: m, total: total, target: target, worked: worked, excess: worked - target, label: MONTH_NAMES[m - 1] + " " + y };
+        var buYil = new Date().getFullYear();
+        var yilSet = {};
+        function yilEkle(y) {
+          y = +y;
+          if (y >= 2000 && y <= 2100) yilSet[y] = true;
+        }
+        yilEkle(buYil); yilEkle(ym.y);
+        if (monthlySeciliYil) yilEkle(monthlySeciliYil);
+        state.duties.forEach(function (d) {
+          yilEkle(d.date.slice(0, 4));
+          dutySegments(d).forEach(function (seg) {
+            yilEkle(seg.date.slice(0, 4));
+          });
         });
+        Object.keys(salaryState.salaries || {}).forEach(function (k) {
+          yilEkle(k.slice(0, 4));
+        });
+        var yilListe = Object.keys(yilSet).map(Number).sort(function (a, b) {
+          return a - b;
+        });
+        var yillar = [];
+        for (var yy = yilListe[0]; yy <= yilListe[yilListe.length - 1]; yy++) {
+          yillar.push(yy);
+        }
+        var seciliYil = monthlySeciliYil || buYil;
+        if (yillar.indexOf(seciliYil) < 0) seciliYil = buYil;
+        monthlySeciliYil = seciliYil;
+        var strip = document.getElementById("monthlyYearStrip");
+        if (strip) {
+          strip.innerHTML = yillar.map(function (y) {
+            var secili = y === seciliYil;
+            return "<button type='button' class='monthly-year-btn" +
+              (secili ? " selected" : "") + "' data-year='" + y +
+              "' aria-pressed='" + (secili ? "true" : "false") +
+              "'>" + y + "</button>";
+          }).join("");
+          strip.onclick = function (ev) {
+            var btn = ev.target.closest(".monthly-year-btn");
+            if (!btn) return;
+            var y = +btn.getAttribute("data-year");
+            if (y && y !== monthlySeciliYil) {
+              monthlySeciliYil = y;
+              renderMonthlyBreakdown();
+            }
+          };
+          var seciliBtn = strip.querySelector(".monthly-year-btn.selected");
+          if (seciliBtn && strip.clientWidth) {
+            strip.scrollLeft = Math.max(0, seciliBtn.offsetLeft -
+              (strip.clientWidth - seciliBtn.offsetWidth) / 2);
+          }
+        }
+        var data = [];
+        for (var mm = 1; mm <= 12; mm++) {
+          var mkey = seciliYil + "-" + pad(mm);
+          var mtotal = monthMesai(seciliYil, mm);
+          var mtarget = mtotal * 0.25;
+          var mworked = monthWorkedHours(mkey);
+          data.push({ key: mkey, y: seciliYil, m: mm, total: mtotal,
+            target: mtarget, worked: mworked,
+            excess: mworked - mtarget,
+            label: MONTH_NAMES[mm - 1] + " " + seciliYil });
+        }
+        buildYearDutyChart(seciliYil);
         buildMonthlyChart(data);
 
         /* Yıllık ay ay tablolar (grafiğin altında): seçili
@@ -26742,7 +27312,7 @@
            alış-satış TL değerleri ile yüzde değişimi. Gizle
            açıkken maaş ve ek mesai ***** olur; saatler ve
            döviz değerleri görünür kalır. */
-        ensureYearlyFx(ym.y);
+        ensureYearlyFx(seciliYil);
         function fxVals(pair) {
           if (!pair) return "—<span class='year-fx-slash'>/</span>—";
           return yearlyFxRateText(pair.buy) +
@@ -26801,16 +27371,16 @@
         }
         var mesaiRows = "", fxBlocks = "";
         for (var m = 1; m <= 12; m++) {
-          var key = ym.y + "-" + pad(m);
-          var total = monthMesai(ym.y, m);
+          var key = seciliYil + "-" + pad(m);
+          var total = monthMesai(seciliYil, m);
           var target = total * 0.25;
           var worked = monthWorkedHours(key);
           var excess = Math.max(0, worked - target);
           var ownSalary = (!salaryState.cleared[key] &&
             typeof salaryState.salaries[key] === "number" &&
             salaryState.salaries[key] > 0) ? salaryState.salaries[key] : null;
-          var earnings = monthEarnings({ y: ym.y, m: m }, dutiesInMonth({ y: ym.y, m: m }));
-          var rowCls = m === ym.m ? " class='year-current'" : "";
+          var earnings = monthEarnings({ y: seciliYil, m: m }, dutiesInMonth({ y: seciliYil, m: m }));
+          var rowCls = (seciliYil === ym.y && m === ym.m) ? " class='year-current'" : "";
           mesaiRows += "<tr" + rowCls + ">" +
             "<td class='year-month'>" + MONTH_NAMES[m - 1] + "</td>" +
             "<td class='num'><span class='ym-label'>Net Maaş</span>" +
@@ -26831,10 +27401,10 @@
             "<td class='num ym-earn'><span class='ym-label'>Ek Mesai</span>" +
               (earnings.salary ? moneyText(earnings.total) : "—") + "</td>" +
             "</tr>";
-          fxBlocks += fxMonthBlock(ym.y, m, m === ym.m);
+          fxBlocks += fxMonthBlock(seciliYil, m, seciliYil === ym.y && m === ym.m);
         }
         box.innerHTML =
-          "<h3 class='year-table-title'>" + ym.y +
+          "<h3 class='year-table-title'>" + seciliYil +
           " Yılı Ay Ay Mesai ve Ek Mesai Tablosu</h3>" +
           "<p class='year-table-desc'>Her ayın net maaşı, normal " +
           "mesaisi, %25,00 Mesai saati, çalışılan ve fazla saati " +
@@ -36766,6 +37336,94 @@
          Ücretler gizliyken paralar ***** olur. */
       var aiLast = null;
       var aiRenderedSig = "";
+      /* v361: derginin ayı. Varsayılan içinde bulunulan aydır;
+         bölümün üstündeki tek ince şeritte ay+yıl sağa sola
+         kaydırılır, dergi dokunulan ayı değerlendirir. Ana ay
+         seçiminden bağımsızdır, seçim sayfa yenilenene kadar kalır. */
+      var aiSeciliYm = null;
+      var aiStripObserver = null;
+      function aiDergiYm() {
+        if (!aiSeciliYm) {
+          var n = new Date();
+          aiSeciliYm = { y: n.getFullYear(), m: n.getMonth() + 1 };
+        }
+        return aiSeciliYm;
+      }
+      function renderAiMonthStrip(secili) {
+        var strip = document.getElementById("aiMonthStrip");
+        var seciliYazi = document.getElementById("aiMonthSecili");
+        if (seciliYazi) {
+          seciliYazi.textContent = "Seçili: " +
+            MONTH_NAMES[secili.m - 1] + " " + secili.y +
+            " · sağa sola kaydırarak seç";
+        }
+        if (!strip) return;
+        var minYil = secili.y, maxYil = secili.y;
+        function yilEkle(y) {
+          y = +y;
+          if (y >= 2000 && y <= 2100) {
+            if (y < minYil) minYil = y;
+            if (y > maxYil) maxYil = y;
+          }
+        }
+        var bugun = new Date();
+        yilEkle(bugun.getFullYear());
+        state.duties.forEach(function (d) {
+          yilEkle(String(d.date || "").slice(0, 4));
+          dutySegments(d).forEach(function (seg) {
+            yilEkle(String(seg.date || "").slice(0, 4));
+          });
+        });
+        Object.keys(salaryState.salaries || {}).forEach(function (k) {
+          yilEkle(k.slice(0, 4));
+        });
+        var html = "";
+        for (var y = minYil; y <= maxYil; y++) {
+          for (var m = 1; m <= 12; m++) {
+            var sec = (y === secili.y && m === secili.m);
+            html += "<button type='button' class='donut-month-btn" +
+              (sec ? " selected" : "") + "' data-ym='" + y + "-" + pad(m) +
+              "' aria-pressed='" + (sec ? "true" : "false") + "'>" +
+              MONTH_NAMES[m - 1].slice(0, 3) + " " + y + "</button>";
+          }
+        }
+        strip.innerHTML = html;
+        strip.onclick = function (ev) {
+          var btn = ev.target.closest(".donut-month-btn");
+          if (!btn) return;
+          var parcalar = String(btn.getAttribute("data-ym") || "").split("-");
+          var yeni = { y: +parcalar[0], m: +parcalar[1] };
+          if (!yeni.y || !yeni.m) return;
+          if (yeni.y === aiSeciliYm.y && yeni.m === aiSeciliYm.m) return;
+          aiSeciliYm = yeni;
+          renderAnalysis(true);
+        };
+        function ortala() {
+          var seciliBtn = strip.querySelector(".donut-month-btn.selected");
+          if (seciliBtn && strip.clientWidth) {
+            strip.scrollLeft = Math.max(0, seciliBtn.offsetLeft -
+              (strip.clientWidth - seciliBtn.offsetWidth) / 2);
+            return true;
+          }
+          return false;
+        }
+        if (aiStripObserver) {
+          aiStripObserver.disconnect();
+          aiStripObserver = null;
+        }
+        if (!ortala() && window.IntersectionObserver) {
+          /* Bölüm kapalıyken çizilirse seçili ay, bölüm
+             ilk açıldığında ortada görünür. */
+          aiStripObserver = new IntersectionObserver(function (girisler) {
+            if (girisler.some(function (g) { return g.isIntersecting; })) {
+              ortala();
+              if (aiStripObserver) aiStripObserver.disconnect();
+              aiStripObserver = null;
+            }
+          });
+          aiStripObserver.observe(strip);
+        }
+      }
       function aiSectionOpen() {
         var toggle = document.querySelector("#aiCard .collapse-toggle");
         return !!toggle && toggle.getAttribute("aria-expanded") === "true";
@@ -36917,7 +37575,8 @@
       function renderAnalysis(force) {
         var body = document.getElementById("aiBody");
         if (!body) return;
-        var ym = aiLast ? aiLast.ym : monthOf();
+        var ym = aiDergiYm();
+        renderAiMonthStrip(ym);
         var sig = ymKeyOf(ym) + "#" + dutiesSig(state.duties) + "#" +
           JSON.stringify(salaryState.salaries) + "#" + (salaryState.hide ? 1 : 0) +
           "#" + (netSalaryHidden() ? 1 : 0) +
