@@ -59,6 +59,7 @@ GEMILER = [
     {"ad": "MARIN", "imo": "8912376", "mmsi": "271055037"},
     {"ad": "VIA MARE", "imo": "7411258", "mmsi": "271055018", "mtId": "764307"},
     {"ad": "VIA FAMA", "imo": "7802756", "mmsi": "613517801"},
+    {"ad": "MERT L", "imo": "8818300", "mmsi": "613992601"},
 ]
 
 BASLIKLAR = {
