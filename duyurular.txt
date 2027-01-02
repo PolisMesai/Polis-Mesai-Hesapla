@@ -1,0 +1,8 @@
+# DUYURULAR
+# Yeni duyuruyu bu satırların altına düz yazıyla yazın.
+# İlk satıra tarih yazabilirsiniz. Örnek: 2 Ocak 2027
+# Birden çok duyuru için aralarına --- koyun.
+# En yeni duyuru en üstte olsun.
+# Duyuruyu kaldırmak için yazısını silin.
+# # ile başlayan satırlar duyuru sayılmaz, silmeyin.
+

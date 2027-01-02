@@ -1,5 +1,5 @@
 // Polis Mesai Hesapla - service worker
-const CACHE = 'polis-mesai-v20270102-363';
+const CACHE = 'polis-mesai-v20270102-365';
 const CORE = [
   './',
   'index.html',
@@ -24,17 +24,20 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Maç verisi: önce ağdan taze al, ağ yoksa saklanan kopya
-  if (url.pathname.endsWith('/maclar.json') || url.pathname.endsWith('/gemiler.json')) {
+  // Maç/gemi verisi ve duyurular: önce ağdan taze al,
+  // ağ yoksa saklanan kopya
+  const tazeDosya = url.pathname.endsWith('/maclar.json') ? 'maclar.json'
+    : url.pathname.endsWith('/gemiler.json') ? 'gemiler.json'
+    : url.pathname.endsWith('/duyurular.txt') ? 'duyurular.txt' : null;
+  if (tazeDosya) {
     e.respondWith(
       fetch(req).then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
-          const ad = url.pathname.endsWith('/gemiler.json') ? 'gemiler.json' : 'maclar.json';
-          caches.open(CACHE).then((c) => c.put(ad, copy));
+          caches.open(CACHE).then((c) => c.put(tazeDosya, copy));
         }
         return res;
-      }).catch(() => caches.match(url.pathname.endsWith('/gemiler.json') ? 'gemiler.json' : 'maclar.json'))
+      }).catch(() => caches.match(tazeDosya))
     );
     return;
   }

@@ -2061,6 +2061,30 @@
       .cal-day-confirm { display: grid; gap: 10px; margin-top: 14px; }
       .cal-day-confirm[hidden] { display: none; }
       .cal-day-confirm .btn { width: 100%; min-height: 52px; font-size: 1.05rem; }
+      /* v365 (Caner): gün penceresi siteyle uyumlu; panel sayfanın
+         koyu rengi, düğmeler düz lacivert/beyaz/ince gümüş kenar.
+         Yalnızca bu pencere; doğum günü penceresi değişmez. */
+      #calDayMenuOverlay .calinfo-panel {
+        background: #142839; color: #f0f4f7; border: 1px solid #718391;
+      }
+      #calDayMenuOverlay .calinfo-panel h2 { color: #ffffff; }
+      #calDayMenuOverlay .sheet-close {
+        color: #ffffff; background: #0a2342; border-color: #c0cad2;
+      }
+      #calDayMenuOverlay .btn {
+        background: #0a2342 !important; color: #ffffff !important;
+        border: 1px solid #c0cad2 !important; box-shadow: none !important;
+      }
+      #calDayMenuOverlay .btn:active { background: #1c3a58 !important; }
+      #calDayMenuOverlay .cal-day-record {
+        background: #0a2342; color: #ffffff; border-color: #c0cad2;
+      }
+      #calDayMenuOverlay .cal-day-record .rec-check { border-color: #c0cad2; }
+      #calDayMenuOverlay .cal-day-record.selected { border-color: #5ec7e8; }
+      #calDayMenuOverlay .cal-day-record.selected .rec-check {
+        background: #5ec7e8; border-color: #5ec7e8; color: #0a141f;
+      }
+      #calDayMenuOverlay .cal-day-menu-msg { color: #f0f4f7; }
       .odeneksiz-row { display: flex; align-items: center; gap: 10px; margin: 12px 2px 4px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg-soft); font-weight: 800; cursor: pointer; }
       .odeneksiz-row input { width: 26px; height: 26px; flex: 0 0 auto; accent-color: var(--primary); }
       .odeneksiz-row small { display: block; font-weight: 600; color: var(--ink-soft); margin-top: 2px; }
@@ -8663,6 +8687,27 @@
         .donut-panel{padding:.7rem .6rem}
       }
       .gemi-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:5.5rem;z-index:9999;background:#0a2342;color:#f0f4f7;border:1px solid #e8b237;border-radius:12px;padding:.7rem 1rem;max-width:92vw;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+
+      /* v364 (Caner): DUYURULAR, EK GÖREV LİSTESİ'nin üstünde.
+         Başlık diğer ana başlıklarla aynı lacivert/beyaz/gümüş;
+         tıklayınca sayfadan bağımsız pencere açılır. */
+      #duyurularCard{margin-top:16px}
+      #duyurularCard .duyuru-baslik{width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0a2342;color:#ffffff;border:1px solid #c0cad2;border-radius:12px;padding:10px 12px;margin:0;cursor:pointer;font:inherit;text-align:left;min-height:2.75rem;-webkit-tap-highlight-color:transparent}
+      #duyurularCard .duyuru-baslik:focus-visible{outline:2px solid #5ec7e8;outline-offset:2px}
+      #duyurularCard .collapse-icon{background:transparent;border:1px solid #c0cad2;color:#ffffff}
+      #duyurularCard .duyuru-yeni{background:#e8b237;color:#0a141f;border-radius:999px;padding:.12rem .55rem;font-size:.78rem;font-weight:900;text-transform:none;letter-spacing:0}
+      .duyuru-overlay{position:fixed;inset:0;z-index:10050;background:rgba(4,10,18,.78);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+      .duyuru-overlay[hidden]{display:none!important}
+      .duyuru-panel{width:100%;max-width:34rem;max-height:86vh;overflow:auto;background:#142839;color:#f0f4f7;border:1px solid #c0cad2;border-radius:16px;padding:16px;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+      .duyuru-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+      .duyuru-panel-title{font-size:1.15rem;font-weight:900;letter-spacing:.02em}
+      .duyuru-x{flex:0 0 auto;width:40px;height:40px;border:1px solid #c0cad2;border-radius:10px;background:#0a2342;color:#ffffff;font:inherit;font-size:1.1rem;font-weight:900;cursor:pointer}
+      .duyuru-oge{background:#0a2342;border:1px solid #33506b;border-radius:12px;padding:12px 14px;margin:0 0 10px}
+      .duyuru-tarih{color:#5ec7e8;font-weight:800;font-size:.9rem;margin-bottom:5px}
+      .duyuru-metin{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:1rem}
+      .duyuru-metin a{color:#5ec7e8;overflow-wrap:anywhere}
+      .duyuru-bos{color:#c6d1d9;line-height:1.55;margin:0 0 10px}
+      .duyuru-kapat{display:block;width:100%;background:#e8b237;color:#0a141f;border:none;border-radius:12px;padding:.85rem 1rem;margin-top:4px;font:inherit;font-weight:900;cursor:pointer}
 </style>
     <script>
       /* v277: saat özeti erken betikle hesaplanana kadar "—" yer
@@ -9056,6 +9101,13 @@
         } catch (e) { /* erken çizim olmazsa ana betik eskisi gibi çizer */ }
       })();
       </script>
+
+      <section class="card app-only" aria-label="Duyurular" id="duyurularCard">
+        <button class="duyuru-baslik" id="duyurularBtn" type="button" aria-haspopup="dialog" aria-controls="duyuruOverlay">
+          <span class="collapse-title"><span class="title-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3l4 .8V10.2L3 11z"/><path d="M7 10.2L19 5v13l-12-3.2"/><path d="M8.5 15.2V19a1.8 1.8 0 0 0 3.6 0v-3"/></svg></span>DUYURULAR<span class="duyuru-yeni" id="duyuruYeni" hidden>Yeni</span></span>
+          <span class="collapse-icon" aria-hidden="true"><span class="collapse-arrow">›</span></span>
+        </button>
+      </section>
 
       <section class="card collapsible app-only" aria-label="Ek Görev Listesi" id="enteredCard">
         <button class="collapse-toggle" type="button" aria-expanded="false" aria-controls="enteredBody">
@@ -10222,7 +10274,7 @@
         </div>
         <p class="sheet-hint">Buradaki işaretler yalnızca bilgi amaçlıdır; normal mesai saatinden ve hiçbir hesaptan düşülmez.</p>
 
-        <h3 class="calset-section-head"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetWorkedBody"><span>Çalışılan Günler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
+        <h3 class="calset-section-head" id="workedHeading"><button class="calset-section-toggle" type="button" aria-expanded="false" aria-controls="calsetWorkedBody"><span>Çalışılan Günler</span><span class="calset-section-icon" aria-hidden="true"><span class="calset-section-arrow">▾</span></span></button></h3>
         <div class="calset-section-body" id="calsetWorkedBody" hidden>
         <p class="hint">Düzen seçersen seçili ay işaretlenir. Vardiya 1, 2 ve 3 üç günde bir çalışır. Mesai düzeninde hafta içi günler işaretlenir; resmî tatiller işaretlenmez. Diğer aylar değişmez. İşaret, gün sayısının arkasında renkli dairedir. Günü değiştirmek için Gün İşaretleme'yi açıp güne dokun.</p>
         <label for="patternStartInput">Düzenin başlayacağı gün</label>
@@ -10447,7 +10499,7 @@
         <div class="cal-day-menu-actions">
           <button class="btn" id="calDayMenuDutyBtn" type="button">Görev Ekle</button>
           <button class="btn" id="calDayMenuRemBtn" type="button">Hatırlatma</button>
-          <button class="btn" id="calDayMenuWorkedBtn" type="button">Çalışılan Gün</button>
+          <button class="btn" id="calDayMenuWorkedBtn" type="button">Çalışılan Gün Ekle</button>
         </div>
         <div class="cal-day-records" id="calDayRecords" role="group" aria-label="Bu gündeki kayıtlar"></div>
         <div class="cal-day-ops" role="group" aria-label="Seçili kayıt işlemleri">
@@ -11029,7 +11081,7 @@
          hatırlatma penceresinin o gün kendiliğinden gösterildiğini
          işaretler ki aynı gün tekrar çıkmasın. */
       var CAL_MARKS_KEY = "mesai-hesabi-takvim-v1";
-      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+      var calMarks = { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 3, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       var calMarkMode = false; /* Gün işaretleme modu (yalnızca bu oturum) */
       var calInfoDateKey = ""; /* bilgi penceresi hangi gün için açıldı */
       var editingId = null;
@@ -11177,7 +11229,7 @@
 
       /* ---------- Takvim bilgi işaretleri: saklama ---------- */
       function emptyCalMarks() {
-        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 2, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
+        return { workedOverrides: {}, workedPatterns: {}, workedHourPatterns: {}, workedPatternStarts: {}, workedHours: {}, workedStarts: {}, workedHourColors: {}, customPattern: null, shiftHours: 12, shiftStart: "08:00", workedColor: "#ffcc80", dutyColor: "", todayColor: "", weekendColor: "", holidayColor: "", leaveColor: "", bdayColor: "", wcV: 3, leaves: [], birthdays: [], reminders: [], shown: {}, nextId: 1 };
       }
       function validDateKey(s) {
         if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
@@ -11445,7 +11497,7 @@
              yeni varsayılan açık turuncuya bir kez çevrilir;
              wcV:2 ile saklanan seçimler, açık yeşil de olsa,
              aynen korunur. */
-          out.workedColor = (raw.wcV !== 2 &&
+          out.workedColor = (raw.wcV !== 2 && raw.wcV !== 3 &&
             (wc === "#1b7a43" || wc === "#a5d6a7"))
             ? CAL_WORKED_DEFAULT : wc;
         }
@@ -11511,6 +11563,32 @@
           if (!x.id) x.id = nextId++;
         });
         out.nextId = nextId;
+        /* v365 (Caner): yeni ayda çalışılan günler kendiliğinden
+           işaretli gelmez; kullanıcı düzeni seçince işaretlenir.
+           Eski sürümde hafta içi günler kendiliğinden işaretliydi;
+           geçişte o günkü görünüm, içinde bulunulan ay ve çalışılan
+           gün kaydı/düzeni olan aylar için açık işarete çevrilir,
+           böylece eski işaretler kaybolmaz. Kaydı olmayan gelecek
+           aylar boş gelir. */
+        if (raw.wcV !== 3) {
+          var workedMonths = {};
+          [out.workedOverrides, out.workedHours, out.workedStarts].forEach(function (obj) {
+            Object.keys(obj).forEach(function (k) { workedMonths[k.slice(0, 7)] = true; });
+          });
+          Object.keys(out.workedPatterns).forEach(function (k) { workedMonths[k] = true; });
+          workedMonths[todayKey().slice(0, 7)] = true;
+          Object.keys(workedMonths).forEach(function (ym) {
+            var yy = +ym.slice(0, 4), mm = +ym.slice(5, 7);
+            var dim = new Date(yy, mm, 0).getDate();
+            for (var dd = 1; dd <= dim; dd++) {
+              var dk = dateStr(yy, mm, dd);
+              if (!Object.prototype.hasOwnProperty.call(out.workedOverrides, dk)) {
+                var gd = new Date(yy, mm - 1, dd).getDay();
+                out.workedOverrides[dk] = gd !== 0 && gd !== 6 && !HOLIDAYS[dk];
+              }
+            }
+          });
+        }
         return out;
       }
       function loadCalMarks() {
@@ -24266,8 +24344,7 @@
         var title = document.getElementById("calDayMenuTitle");
         if (title) title.textContent = fmtDateLong(dateKey);
         var workedBtn = document.getElementById("calDayMenuWorkedBtn");
-        if (workedBtn) workedBtn.textContent = isWorkedDay(dateKey)
-          ? "Çalışılan Gün İşaretini Kaldır" : "Çalışılan Gün";
+        if (workedBtn) workedBtn.textContent = "Çalışılan Gün Ekle";
         var confirm = document.getElementById("calDayConfirm");
         if (confirm) confirm.hidden = true;
         calDayMenuMsg(calDayClipboard
@@ -24344,8 +24421,7 @@
           : "Kayıt kopyalandı. Yapıştıracağın güne basılı tutup Yapıştır'a bas.");
       }
       function calDayUnmarkWorked(dateKey) {
-        if (defaultWorkedDay(dateKey)) calMarks.workedOverrides[dateKey] = false;
-        else delete calMarks.workedOverrides[dateKey];
+        calMarks.workedOverrides[dateKey] = false;
         if (calMarks.workedHours) delete calMarks.workedHours[dateKey];
         if (calMarks.workedStarts) delete calMarks.workedStarts[dateKey];
       }
@@ -24401,8 +24477,7 @@
               start: addDaysKey(leave.start, delta),
               end: addDaysKey(leave.end, delta), note: leave.note });
           } else if (item.type === "worked") {
-            if (defaultWorkedDay(target)) delete calMarks.workedOverrides[target];
-            else calMarks.workedOverrides[target] = true;
+            calMarks.workedOverrides[target] = true;
             if (!calMarks.workedHours) calMarks.workedHours = {};
             if (!calMarks.workedStarts) calMarks.workedStarts = {};
             if (typeof item.hours === "number") calMarks.workedHours[target] = item.hours;
@@ -24493,10 +24568,13 @@
           closeCalDayMenu();
           openCalSettings(dateKey, true);
         });
+        /* v365 (Caner): Çalışılan Gün Ekle, Takvim Ayarları'nı
+           Çalışılan Günler başlığı açık olarak açar; düzenin
+           başlayacağı gün, basılan gün olur. */
         document.getElementById("calDayMenuWorkedBtn").addEventListener("click", function () {
           var dateKey = calDayMenuDateKey || todayKey();
           closeCalDayMenu();
-          toggleWorkedDay(dateKey);
+          openCalSettings(dateKey, false, true);
         });
         document.getElementById("calDayEditBtn").addEventListener("click", calDayEdit);
         document.getElementById("calDayCopyBtn").addEventListener("click", function () { calDayTake("copy"); });
@@ -24539,16 +24617,15 @@
       function defaultWorkedDay(s) {
         return !isWeekend(s) && !holidayName(s);
       }
+      /* v365: çalışılan gün yalnızca kullanıcı düzeni seçtiyse
+         ya da günü elle işaretlediyse işaretlidir; yeni ay
+         kendiliğinden işaretli gelmez. */
       function isWorkedDay(s) {
-        if (Object.prototype.hasOwnProperty.call(calMarks.workedOverrides, s)) {
-          return calMarks.workedOverrides[s] === true;
-        }
-        return defaultWorkedDay(s);
+        return calMarks.workedOverrides[s] === true;
       }
       function toggleWorkedDay(s) {
         var next = !isWorkedDay(s);
-        if (next === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
-        else calMarks.workedOverrides[s] = next;
+        calMarks.workedOverrides[s] = next;
         /* İşaret kaldırılınca o güne elle yazılan saat de kalkar */
         if (!next && calMarks.workedHours) delete calMarks.workedHours[s];
         if (!next && calMarks.workedStarts) delete calMarks.workedStarts[s];
@@ -24893,8 +24970,7 @@
           var s = dateStr(ym.y, ym.m, d);
           var want = workedPatternDay(pattern, s, d);
           if (want) count++;
-          if (want === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
-          else calMarks.workedOverrides[s] = want;
+          calMarks.workedOverrides[s] = want;
           if (segment) {
             /* Yeni düzen başlangıç gününden ay sonuna kadar
                geçerlidir: işaretli gün yeni düzenin saatini
@@ -25062,8 +25138,7 @@
           var s = dateStr(ym.y, ym.m, d);
           var want = !!marked[s];
           if (want) count++;
-          if (want === defaultWorkedDay(s)) delete calMarks.workedOverrides[s];
-          else calMarks.workedOverrides[s] = want;
+          calMarks.workedOverrides[s] = want;
         }
         /* Ay sınırından sarkan çalışma günü (önceki ayın son
            günü gibi) gerçekten çalışılan gündür; sarkan saat
@@ -25071,8 +25146,7 @@
            ayların başka günlerine dokunulmaz. */
         Object.keys(marked).forEach(function (key) {
           if (!segment && (key < monthStart || key > monthEnd)) {
-            if (defaultWorkedDay(key)) delete calMarks.workedOverrides[key];
-            else calMarks.workedOverrides[key] = true;
+            calMarks.workedOverrides[key] = true;
           }
         });
         calMarks.customPattern = { work: work, rest: rest, first: first };
@@ -25870,7 +25944,7 @@
         });
       }
       var calSettingsEdit = null;
-      function openCalSettings(dateKey, focusReminder) {
+      function openCalSettings(dateKey, focusReminder, focusWorked) {
         var overlay = document.getElementById("calSettingsOverlay");
         if (!overlay) return;
         var today = todayKey();
@@ -25881,6 +25955,10 @@
         if (dateKey && validDateKey(dateKey)) {
           var remDateEl = document.getElementById("remDate");
           if (remDateEl) remDateEl.value = dateKey;
+          if (focusWorked) {
+            var patternStartEl = document.getElementById("patternStartInput");
+            if (patternStartEl) patternStartEl.value = dateKey;
+          }
         }
         calSetMsg("", true);
         renderWorkedColorPicker();
@@ -25888,10 +25966,15 @@
         renderDayColorPickers();
         renderWorkedPattern();
         renderCalSettingsLists();
-        setCalSettingsSection(focusReminder ? "calsetRemBody" : null, !!focusReminder);
+        setCalSettingsSection(focusReminder ? "calsetRemBody"
+          : focusWorked ? "calsetWorkedBody" : null,
+          !!(focusReminder || focusWorked));
         overlay.hidden = false;
         document.body.classList.add("sheet-open");
-        if (focusReminder) {
+        if (focusWorked) {
+          var workedHeading = document.getElementById("workedHeading");
+          if (workedHeading) workedHeading.scrollIntoView({ block: "start" });
+        } else if (focusReminder) {
           var heading = document.getElementById("remHeading");
           if (heading) heading.scrollIntoView({ block: "start" });
           var remTextEl = document.getElementById("remText");
@@ -25982,7 +26065,7 @@
           if (calMarks.workedPatternStarts) delete calMarks.workedPatternStarts[ymKeyOf(ym)];
           calMarksChanged();
           calSetMsg(MONTH_NAMES[ym.m - 1] + " " + ym.y +
-            " çalışılan gün işaretleri varsayılana döndü.", true);
+            " çalışılan gün işaretleri silindi.", true);
         });
         var editingLeaveId = null;
         var editingBdayId = null;
@@ -48871,6 +48954,161 @@ function mpAddAsDuty(id) {
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) cek(false);
       });
+    })();
+    </script>
+    <div class="duyuru-overlay app-only" id="duyuruOverlay" hidden>
+      <div class="duyuru-panel" role="dialog" aria-modal="true" aria-labelledby="duyuruTitle">
+        <div class="duyuru-panel-head">
+          <span class="duyuru-panel-title" id="duyuruTitle">DUYURULAR</span>
+          <button class="duyuru-x" id="duyuruX" type="button" aria-label="Kapat">×</button>
+        </div>
+        <div id="duyuruListe"><p class="duyuru-bos">Duyurular yükleniyor…</p></div>
+        <button class="duyuru-kapat" id="duyuruKapat" type="button">Kapat</button>
+      </div>
+    </div>
+    <script>
+    /* v364 (Caner): DUYURULAR. Duyurular kökteki duyurular.txt
+       düz yazı dosyasından okunur; Caner GitHub'da dosyayı
+       düzenleyip duyuruyu yazar, kod gerekmez. Biçim: # ile
+       başlayan satırlar açıklama sayılır, duyurular --- ile
+       ayrılır, en yeni duyuru en üstte olur, ilk satır tarih
+       olabilir. Yeni duyuru uygulama açılınca pencerede çıkar;
+       kapatınca bir daha kendiliğinden çıkmaz. DUYURULAR
+       başlığına tıklayınca pencere yine açılır. */
+    (function () {
+      "use strict";
+      var GORULEN = "polis-mesai-duyuru-gorulen-v1";
+      var btn = document.getElementById("duyurularBtn");
+      var rozet = document.getElementById("duyuruYeni");
+      var overlay = document.getElementById("duyuruOverlay");
+      var liste = document.getElementById("duyuruListe");
+      if (!btn || !overlay || !liste) return;
+      var duyurular = null; /* null: henüz alınmadı */
+      var imza = "";
+      var yukleniyor = false;
+
+      function esc(x) {
+        return String(x == null ? "" : x)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function baglanti(html) {
+        return html.replace(/(https?:\/\/[^\s<]+)/g,
+          '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      }
+      function ayristir(metin) {
+        var satirlar = String(metin || "").replace(/\r\n?/g, "\n").split("\n")
+          .filter(function (x) { return x.trim().charAt(0) !== "#"; });
+        return satirlar.join("\n").split(/^\s*-{3,}\s*$/m)
+          .map(function (x) { return x.trim(); })
+          .filter(function (x) { return x.length > 0; })
+          .map(function (x) {
+            var ls = x.split("\n");
+            var tarih = "";
+            if (ls.length > 1 && /^\d{1,2}[.\/ ]\s*\S+\s+\d{4}$/.test(ls[0].trim()) ||
+                ls.length > 1 && /^\d{1,2}\s+\S+\s+\d{4}$/.test(ls[0].trim())) {
+              tarih = ls.shift().trim();
+            }
+            return { tarih: tarih, metin: ls.join("\n").trim() };
+          })
+          .filter(function (x) { return x.metin.length > 0; });
+      }
+      function imzaHesapla(metin) {
+        var h = 5381, i;
+        for (i = 0; i < metin.length; i++) h = ((h << 5) + h + metin.charCodeAt(i)) >>> 0;
+        return metin.length + "-" + h.toString(36);
+      }
+      function gorulen() {
+        try { return localStorage.getItem(GORULEN) || ""; } catch (e) { return ""; }
+      }
+      function rozetGuncelle() {
+        if (rozet) rozet.hidden = !(duyurular && duyurular.length && imza !== gorulen());
+      }
+      function ciz() {
+        if (duyurular === null) {
+          liste.innerHTML = '<p class="duyuru-bos">Duyurular yükleniyor…</p>';
+          return;
+        }
+        if (!duyurular.length) {
+          liste.innerHTML = '<p class="duyuru-bos">Henüz duyuru yok.</p>';
+          return;
+        }
+        liste.innerHTML = duyurular.map(function (d) {
+          return '<div class="duyuru-oge">' +
+            (d.tarih ? '<div class="duyuru-tarih">' + esc(d.tarih) + "</div>" : "") +
+            '<div class="duyuru-metin">' + baglanti(esc(d.metin)) + "</div></div>";
+        }).join("");
+      }
+      function ac() {
+        ciz();
+        overlay.hidden = false;
+        var kapat = document.getElementById("duyuruKapat");
+        if (kapat) { try { kapat.focus(); } catch (e) {} }
+      }
+      function kapat() {
+        overlay.hidden = true;
+        if (imza) {
+          try { localStorage.setItem(GORULEN, imza); } catch (e) {}
+        }
+        rozetGuncelle();
+        try { btn.focus(); } catch (e) {}
+      }
+      function cek(acilista) {
+        if (yukleniyor) return;
+        yukleniyor = true;
+        var secenek = { cache: "no-store" };
+        if (typeof AbortController !== "undefined") {
+          var denetci = new AbortController();
+          secenek.signal = denetci.signal;
+          setTimeout(function () { denetci.abort(); }, 10000);
+        }
+        fetch("duyurular.txt?v=" + Date.now(), secenek)
+          .then(function (r) {
+            if (!r.ok) throw new Error("http " + r.status);
+            return r.text();
+          })
+          .then(function (metin) {
+            duyurular = ayristir(metin);
+            imza = duyurular.length ? imzaHesapla(metin) : "";
+            rozetGuncelle();
+            if (!overlay.hidden) ciz();
+            /* Yeni duyuru uygulama açılınca pencerede çıkar;
+               bilgilendirme kapısı açıksa onun kapanması beklenir. */
+            if (acilista && duyurular.length && imza !== gorulen()) {
+              var kapı = document.getElementById("disclaimerGate");
+              var bekle = function () {
+                if (kapı && !kapı.hidden &&
+                    getComputedStyle(kapı).display !== "none" &&
+                    !document.documentElement.classList.contains("already-approved")) {
+                  setTimeout(bekle, 600);
+                  return;
+                }
+                if (overlay.hidden) ac();
+              };
+              setTimeout(bekle, 700);
+            }
+          })
+          .catch(function () {
+            if (duyurular === null) duyurular = [];
+            if (!overlay.hidden) ciz();
+          })
+          .then(function () { yukleniyor = false; });
+      }
+      btn.addEventListener("click", function () {
+        ac();
+        cek(false);
+      });
+      document.getElementById("duyuruKapat").addEventListener("click", kapat);
+      document.getElementById("duyuruX").addEventListener("click", kapat);
+      overlay.addEventListener("click", function (ev) {
+        if (ev.target === overlay) kapat();
+      });
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && !overlay.hidden) kapat();
+      });
+      window.__duyuruTest = { ayristir: ayristir, imzaHesapla: imzaHesapla,
+        durum: function () { return { duyurular: duyurular, imza: imza }; } };
+      cek(true);
     })();
     </script>
   </body>
